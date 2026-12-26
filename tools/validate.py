@@ -154,6 +154,10 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         w, h = dims
         if w < 1600 and rel_shot not in compact_exempt and not legacy_lowres:
             errors.append(f"{app_id}: screenshot {rel_shot} is low-res ({w}x{h}); must be >= 1600px wide (Retina 2K+ preferred)")
+        if h > 0 and rel_shot not in compact_exempt:
+            ratio = w / h
+            if ratio < 1.25 or ratio > 2.40:
+                print(f"WARN {app_id}: screenshot {rel_shot} has unusual aspect ratio ({w}x{h}, {ratio:.2f}:1; prefer 16:10 or 16:9)")
 
     # High-res square icon check (SVG or PNG >= 256x256)
     icons_dir = app_dir / "icons"
