@@ -255,7 +255,8 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
             ],
             env=env,
         )
-    # 2. Mutable refs (--delete removes any healed/pruned refs) & summaries & config AFTER all objects exist
+    # 2. Mutable refs (--delete removes pruned refs; cp --recursive overwrites unconditionally
+    # because every OSTree ref is identically 65 bytes and s3 sync can skip older mtimes)
     if (state_repo / "refs").exists():
         run_with_retry(
             [
@@ -264,6 +265,17 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
                 "--endpoint-url", endpoint_url,
                 "--no-progress",
                 "--delete",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+        run_with_retry(
+            [
+                "aws", "s3", "cp",
+                str(state_repo / "refs"), f"{r2_uri.rstrip('/')}/refs",
+                "--recursive",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
                 "--cache-control", "public, max-age=300",
             ],
             env=env,
