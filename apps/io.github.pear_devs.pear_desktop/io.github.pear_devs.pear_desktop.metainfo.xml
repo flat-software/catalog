@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.pear_devs.pear_desktop</id>
+  <launchable type="desktop-id">io.github.pear_devs.pear_desktop.desktop</launchable>
+  <name>Pear Desktop</name>
+  <summary>Desktop music streaming client with a plugin system</summary>
+  <summary xml:lang="de">Desktop-Musikstreaming-Client mit Plugin-System</summary>
+  <summary xml:lang="es">Cliente de escritorio para música en streaming con sistema de complementos</summary>
+  <summary xml:lang="fr">Client de streaming musical de bureau avec système d'extensions</summary>
+  <summary xml:lang="ja">プラグイン機能を備えたデスクトップ音楽ストリーミングクライアント</summary>
+  <summary xml:lang="zh-Hans">支持插件扩展的桌面音乐流媒体客户端</summary>
+  <developer id="io.github.pear_devs">
+    <name>Pear Desktop Contributors</name>
+  </developer>
+  <url type="homepage">https://github.com/pear-devs/pear-desktop</url>
+  <url type="bugtracker">https://github.com/pear-devs/pear-desktop/issues</url>
+  <url type="vcs-browser">https://github.com/pear-devs/pear-desktop</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Pear Desktop is an open-source desktop client for YouTube Music featuring native media controls, system tray support, and an extensible plugin ecosystem.</p>
+    <p>Customize playback with synchronized lyrics, SponsorBlock, audio normalizer, custom themes, scrobbling, and hardware media keys inside a clean Wayland sandbox.</p>
+    <p xml:lang="de">Pear Desktop ist ein Open-Source-Desktop-Client für YouTube Music mit nativer Mediensteuerung, System-Tray und erweiterbarem Plugin-System.</p>
+    <p xml:lang="de">Passen Sie die Wiedergabe mit synchronisierten Songtexten, SponsorBlock, Audio-Normalisierung, Themes und Medientasten unter Wayland an.</p>
+    <p xml:lang="es">Pear Desktop es un cliente de escritorio de código abierto para YouTube Music con controles multimedia nativos, icono de bandeja y complementos integrados.</p>
+    <p xml:lang="es">Personaliza tu escucha con letras sincronizadas, SponsorBlock, normalizador de audio, temas y teclas multimedia en un entorno Wayland aislado.</p>
+    <p xml:lang="fr">Pear Desktop est un client de bureau open source pour YouTube Music doté de contrôles multimédias natifs, d'une icône de zone de notification et d'extensions.</p>
+    <p xml:lang="fr">Personnalisez votre écoute avec paroles synchronisées, SponsorBlock, normaliseur audio, thèmes et touches multimédias dans un bac à sable Wayland.</p>
+    <p xml:lang="ja">Pear Desktopは、ネイティブのメディア操作、システムトレイ対応、豊富なプラグイン機能を備えたオープンソースのYouTube Musicクライアントです。</p>
+    <p xml:lang="ja">同期歌詞、SponsorBlock、音量正規化、カスタムテーマ、メディアキー操作をWaylandサンドボックス内で快適に利用できます。</p>
+    <p xml:lang="zh-Hans">Pear Desktop 是一款开源的 YouTube Music 桌面客户端，内置原生媒体控制、系统托盘与可扩展插件生态。</p>
+    <p xml:lang="zh-Hans">支持同步歌词、SponsorBlock、音量均衡、自定义主题及硬件多媒体键，在原生 Wayland 沙盒中流畅运行。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/pear-devs/pear-desktop/master/web/screenshot.png</image>
+      <caption>Main player window with library and playback controls</caption>
+      <caption xml:lang="de">Hauptfenster des Players mit Bibliothek und Steuerung</caption>
+      <caption xml:lang="es">Ventana principal del reproductor con biblioteca y controles</caption>
+      <caption xml:lang="fr">Fenêtre principale du lecteur avec bibliothèque et contrôles</caption>
+      <caption xml:lang="ja">ライブラリと再生コントロールを表示したメインプレーヤー画面</caption>
+      <caption xml:lang="zh-Hans">包含音乐库与播放控制的主播放器界面</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="3.12.1" date="2026-11-15">
+      <url>https://github.com/pear-devs/pear-desktop/releases/tag/v3.12.1</url>
+      <description>
+        <p>Maintenance release with plugin compatibility fixes and updated Electron runtime.</p>
+      </description>
+    </release>
+  </releases>
+</component>

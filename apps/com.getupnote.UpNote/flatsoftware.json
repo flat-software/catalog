@@ -1,0 +1,26 @@
+{
+  "id": "com.getupnote.UpNote",
+  "packaging": "extra-data",
+  "arches": ["x86_64", "aarch64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.getupnote.UpNote.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": [
+      "proprietary-extra-data"
+    ],
+    "tested": null
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "pro.affine.AFFiNE",
+  "packaging": "hosted",
+  "arches": ["x86_64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "pro.affine.AFFiNE.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ],
+    "tested": null
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg"
+    ]
+  }
+}

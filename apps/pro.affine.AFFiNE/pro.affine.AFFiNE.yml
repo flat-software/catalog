@@ -1,0 +1,59 @@
+app-id: pro.affine.AFFiNE
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: affine
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: affine
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf affine.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - cp -a stage/usr/lib/affine /app/affine
+      - rm -f /app/affine/resources/app-update.yml
+      - patch-electron-desktop-filename /app/affine/resources/app.asar || true
+      - install -Dm755 affine.sh /app/bin/affine
+      - install -Dm644 pro.affine.AFFiNE.desktop /app/share/applications/pro.affine.AFFiNE.desktop
+      - install -Dm644 pro.affine.AFFiNE.metainfo.xml /app/share/metainfo/pro.affine.AFFiNE.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/pro.affine.AFFiNE.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: affine.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/toeverything/AFFiNE/releases/download/v0.27.4/affine-0.27.4-stable-linux-x64.deb
+        sha256: c92c859aa96964d967ac840ccefbee645925dc2aa28cd31f44536c20b883a8d4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/toeverything/AFFiNE/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^affine-[0-9].*-stable-linux-x64\\.deb$")) | .browser_download_url
+      - type: file
+        path: affine.sh
+      - type: file
+        path: pro.affine.AFFiNE.desktop
+      - type: file
+        path: pro.affine.AFFiNE.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

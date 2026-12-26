@@ -1,0 +1,76 @@
+app-id: io.github.pear_devs.pear_desktop
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: pear-desktop
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-music
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.gnome.SessionManager
+  - --own-name=org.mpris.MediaPlayer2.YoutubeMusic
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: pear-desktop
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf pear.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - |
+        APP_DIR="$(find stage/opt -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+        test -n "$APP_DIR"
+        cp -a "$APP_DIR" /app/pear-desktop
+        LAUNCHER="$(find /app/pear-desktop -maxdepth 1 -type f -executable ! -name '*.so*' ! -name 'chrome-sandbox' ! -name 'chrome_crashpad_handler' | head -n 1)"
+        test -x "$LAUNCHER"
+        ln -sf "$(basename "$LAUNCHER")" /app/pear-desktop/launch
+      - rm -f /app/pear-desktop/resources/app-update.yml
+      - patch-electron-desktop-filename /app/pear-desktop/resources/app.asar || true
+      - install -Dm755 pear-desktop.sh /app/bin/pear-desktop
+      - install -Dm644 io.github.pear_devs.pear_desktop.desktop /app/share/applications/io.github.pear_devs.pear_desktop.desktop
+      - install -Dm644 io.github.pear_devs.pear_desktop.metainfo.xml /app/share/metainfo/io.github.pear_devs.pear_desktop.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.pear_devs.pear_desktop.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: pear.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/pear-devs/pear-desktop/releases/download/v3.12.1/youtube-music_3.12.1_amd64.deb
+        sha256: be08b48dd9d43c8c468e06890dc84cce2950f93d38b4b854d5ccaf0e4127b2d6
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/pear-devs/pear-desktop/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^youtube-music_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: pear.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/pear-devs/pear-desktop/releases/download/v3.12.1/youtube-music_3.12.1_arm64.deb
+        sha256: 3987bad0b7c1b5aedb5f5b7965fd41cd3ea714de6ee6d6b78bd3ebe7d09f82a1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/pear-devs/pear-desktop/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^youtube-music_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: pear-desktop.sh
+      - type: file
+        path: io.github.pear_devs.pear_desktop.desktop
+      - type: file
+        path: io.github.pear_devs.pear_desktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
