@@ -214,7 +214,7 @@ jobs:
           chmod 700 "$GNUPGHOME"
           printf '%s' "$OSTREE_GPG_PRIVATE_KEY" | base64 -d | gpg --batch --import
 
-          ARGS=(--state-dir /tmp/ostree-state --gpg-key "$OSTREE_GPG_KEY_ID" --gpg-homedir "$GNUPGHOME")
+          ARGS=(--state-dir /tmp/ostree-state --gpg-homedir "$GNUPGHOME")
           for d in unpacked/repo-*/repo; do
             ARGS+=(--built-repo "$d")
           done
@@ -222,7 +222,7 @@ jobs:
 
   deploy-website:
     needs: [detect, publish-ostree]
-    if: needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
+    if: always() && needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

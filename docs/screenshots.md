@@ -1,0 +1,36 @@
+# Screenshot Capture & Store Quality Guidelines
+
+Consistent, sharp screenshots are a core part of our catalog's reputation. Every app listing in this repository must follow these guidelines.
+
+## 1. Resolution & Aspect Ratio
+
+- **Target (Retina / 2× HiDPI):** **`2560×1600` (16:10)** or **`2560×1440` (16:9)** lossless PNG (or crisp high-quality JPEG/WebP for photographic/video UIs).
+- **Hard CI minimum:** **`≥ 1600px` wide** for standard desktop windows (`tools/validate.py` fails CI on low-res screenshots unless explicitly flagged `compact_screenshots` for small floating widgets like mini-players).
+- **Aspect ratio:** Prefer **16:10** (`1.60`) or **16:9** (`1.78`). Standard desktop screenshots outside `4:3` (`1.33`) to `21:9` (`2.35`) trigger a validation warning unless exempted as a compact widget.
+- **Never stretch or crop UI chrome:** Preserve the natural window aspect ratio—the store UI handles consistent gallery framing without cutting off toolbars or menus.
+
+## 2. Capture & Composition Checklist
+
+1. **Show the real app in action:** Capture populated, realistic sample content (a real project, playlist, document, or API request) rather than an empty sign-in wall whenever possible.
+2. **Privacy & cleanliness:** Never show personal emails, real chats, API keys, desktop notifications, debug overlays, or unrelated background windows.
+3. **HiDPI scaling:** Capture at **2× scale** (`scale=2`) on a native Wayland session so text, icons, and vector elements stay razor-sharp on Retina displays.
+4. **Window framing:** Capture either a clean full-bleed viewport or a single well-proportioned window (`1280×800` or `1280×720` logical pixels at 2× = `2560×1600` / `2560×1440` physical pixels).
+5. **Coverage (2–4 screenshots per app):**
+   - `screenshot1`: Primary hero view (default/dark or flagship workspace).
+   - `screenshot2`: Secondary workflow or alternate theme (light/dark counterpart).
+   - `screenshot3–4` (optional): Key differentiating views (e.g., timeline, node editor, settings, compact mini-player).
+6. **Descriptive captions:** Every screenshot must have a concise, user-facing English caption in `<app-id>.metainfo.xml` plus matching translations in `translations/<lang>.json`.
+
+## 3. Repository Storage & Metadata
+
+- Place files in `apps/<app-id>/screenshots/screenshot1.{png,jpg,webp}` (sequentially numbered).
+- List them in `apps/<app-id>/flatsoftware.json` under `store.screenshots`.
+- If an app includes an intentionally small widget screenshot (e.g., a floating mini-player), add its relative path to `store.compact_screenshots`.
+- Run `python3 tools/validate.py` and `python3 tools/sync-website.py` to verify pixel dimensions and populate `width`, `height`, and `retina` (`width >= 2000`) in `catalog.json`.
+
+## 4. Store UI Rendering Contract
+
+To keep store pages visually uniform across mixed upstream aspect ratios without distorting screenshots:
+
+- Render carousel cards inside a **uniform `16:10` stage** (or fixed-height gallery row) using **`object-fit: contain`** on a subtle neutral or app-`<branding>` tinted backdrop with crisp rounded corners.
+- Serve responsive `@1x` / `@2x` thumbnails for gallery strips and open the full-resolution Retina asset on click/lightbox.
