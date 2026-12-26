@@ -25,7 +25,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p stage
-      - tar -xzf LocalSend.tar.gz -C stage
+      - tar --no-same-owner -xzf LocalSend.tar.gz -C stage
       - install -d /app/lib /app/data
       - cp -a stage/lib/. /app/lib/
       - cp -a stage/data/. /app/data/

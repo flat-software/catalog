@@ -29,7 +29,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p /app/Bitwarden
-      - tar -xzf bitwarden.tar.gz -C /app/Bitwarden
+      - tar --no-same-owner -xzf bitwarden.tar.gz -C /app/Bitwarden
       - rm -f /app/Bitwarden/resources/app-update.yml
       - install -Dm755 bitwarden.sh /app/bin/bitwarden
       - install -Dm644 com.bitwarden.desktop.desktop /app/share/applications/com.bitwarden.desktop.desktop

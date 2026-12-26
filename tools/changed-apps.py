@@ -113,7 +113,8 @@ def main() -> int:
     all_apps = load_all_apps()
 
     if args.app:
-        selected_ids = [args.app] if args.app in all_apps else []
+        requested = [a.strip() for a in args.app.split(",") if a.strip()]
+        selected_ids = sorted(a for a in requested if a in all_apps)
     elif args.all:
         selected_ids = sorted(all_apps)
     else:
@@ -132,11 +133,26 @@ def main() -> int:
                             continue
                         touched.add(parts[1])
                 elif f.startswith("shared/"):
-                    ref_name = Path(f).name
+                    names = {Path(f).name}
+                    # Also follow transitive references within shared/ (e.g. patch -> module json)
+                    shared_dir = ROOT / "shared"
+                    if shared_dir.is_dir():
+                        changed_names = True
+                        while changed_names:
+                            changed_names = False
+                            for sf in shared_dir.rglob("*"):
+                                if not sf.is_file() or sf.name in names:
+                                    continue
+                                txt = sf.read_text(encoding="utf-8", errors="ignore")
+                                if any(n in txt for n in names):
+                                    names.add(sf.name)
+                                    changed_names = True
                     for aid, meta in all_apps.items():
                         mpath = APPS_DIR / aid / ((meta.get("build") or {}).get("manifest") or f"{aid}.yml")
-                        if mpath.is_file() and ref_name in mpath.read_text(encoding="utf-8", errors="ignore"):
-                            touched.add(aid)
+                        if mpath.is_file():
+                            mtxt = mpath.read_text(encoding="utf-8", errors="ignore")
+                            if any(n in mtxt for n in names):
+                                touched.add(aid)
             selected_ids = sorted(touched)
 
     entries = [base_entry(aid, all_apps[aid]) for aid in selected_ids]
