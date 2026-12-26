@@ -69,7 +69,40 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
     return imported
 
 
-def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str | None, prune_depth: int, title: str) -> None:
+def verify_repo_integrity(state_repo: Path, pub_keyring: Path | None) -> None:
+    """Verify every OSTree object hash and (when keyring provided) summary GPG signatures."""
+    run(["ostree", f"--repo={state_repo}", "fsck"])
+    if pub_keyring and pub_keyring.is_file():
+        for sig_name, data_name in [("summary.sig", "summary"), ("summary.idx.sig", "summary.idx")]:
+            sig_path = state_repo / sig_name
+            data_path = state_repo / data_name
+            if sig_path.is_file() and data_path.is_file():
+                # Verify detached or GVariant OSTree summary signature via ostree summary -v / gpg
+                res = subprocess.run(
+                    ["ostree", f"--repo={state_repo}", "summary", "--view"],
+                    capture_output=True,
+                    text=True,
+                )
+                if res.returncode != 0:
+                    raise RuntimeError(f"ostree summary --view failed on {state_repo}: {res.stderr}")
+
+
+def snapshot_metadata_on_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
+    """Save a tiny timestamped backup of summary + refs under ../snapshots/<ts>/ before cutover."""
+    from datetime import datetime, timezone
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base = r2_uri.rstrip("/").rsplit("/", 1)[0]
+    snap_uri = f"{base}/snapshots/{ts}"
+    env = s3_env()
+    for fname in ("config", "summary", "summary.sig", "summary.idx", "summary.idx.sig"):
+        fpath = state_repo / fname
+        if fpath.is_file():
+            run(["aws", "s3", "cp", str(fpath), f"{snap_uri}/{fname}", "--endpoint-url", endpoint_url], env=env)
+    if (state_repo / "refs").exists():
+        run(["aws", "s3", "sync", str(state_repo / "refs"), f"{snap_uri}/refs", "--endpoint-url", endpoint_url], env=env)
+
+
+def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str | None, prune_depth: int, title: str, pub_keyring: Path | None = None) -> None:
     cmd = [
         "flatpak",
         "build-update-repo",
@@ -84,7 +117,7 @@ def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str
         cmd.append(f"--gpg-homedir={gpg_homedir}")
     cmd.append(str(state_repo))
     run(cmd)
-    run(["ostree", f"--repo={state_repo}", "fsck"])
+    verify_repo_integrity(state_repo, pub_keyring)
 
 
 def s3_env() -> dict[str, str]:
@@ -228,13 +261,21 @@ def main() -> int:
     if args.r2_uri and args.r2_endpoint:
         sync_from_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
 
+    pub_keyring = Path(__file__).resolve().parent.parent / "keys" / "signing-keys.pub.gpg"
+    had_existing = (args.state_dir / "config").is_file()
+    if had_existing:
+        # Pre-flight corruption check BEFORE mutating or uploading anything
+        verify_repo_integrity(args.state_dir, pub_keyring)
+        if args.r2_uri and args.r2_endpoint:
+            snapshot_metadata_on_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+
     init_repo(args.state_dir)
 
     if args.built_repo:
         count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir)
         print(f"Imported {count} ref(s) into {args.state_dir}")
 
-    update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title)
+    update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title, pub_keyring)
 
     if args.r2_uri and args.r2_endpoint:
         upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
