@@ -22,7 +22,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p unpack stage
-      - tar -xzf LibreOffice.tar.gz -C unpack
+      - tar --no-same-owner -xzf LibreOffice.tar.gz -C unpack
       - |
         for deb in unpack/*/DEBS/*.deb; do
           base="$(basename "$deb")"
