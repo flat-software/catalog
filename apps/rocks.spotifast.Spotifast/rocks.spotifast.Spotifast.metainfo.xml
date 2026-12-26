@@ -4,6 +4,11 @@
   <launchable type="desktop-id">rocks.spotifast.Spotifast.desktop</launchable>
   <name>Spotifast</name>
   <summary>A native Spotify client</summary>
+  <summary xml:lang="de">Nativer Spotify-Client in Rust</summary>
+  <summary xml:lang="es">Cliente nativo de Spotify escrito en Rust</summary>
+  <summary xml:lang="fr">Client Spotify natif écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のネイティブSpotifyクライアント</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 编写的原生 Spotify 客户端</summary>
   <developer id="me.paolino">
     <name>Carmine Paolino</name>
   </developer>
@@ -16,15 +21,35 @@
   <description>
     <p>A Spotify client written in Rust with no browser engine. It starts in well under a second, plays music on this computer, and controls other Spotify Connect devices.</p>
     <p>Browse your library, search Spotify, edit playlists, manage the queue, and view lyrics. It also has keyboard shortcuts, media-key support, background playback, and a mini player for classic Winamp skins. Playback needs Spotify Premium.</p>
+    <p xml:lang="de">Ein in Rust geschriebener Spotify-Client ganz ohne Browser-Engine. Startet in unter einer Sekunde, spielt Musik lokal ab und steuert Spotify-Connect-Geräte.</p>
+    <p xml:lang="de">Durchsuchen Sie Ihre Bibliothek, bearbeiten Sie Playlists, sehen Sie Songtexte, nutzen Sie Medientasten und den Mini-Player im klassischen Winamp-Design. Erfordert Spotify Premium.</p>
+    <p xml:lang="es">Un cliente de Spotify escrito en Rust sin motor de navegador. Arranca en menos de un segundo, reproduce música en tu equipo y controla dispositivos Spotify Connect.</p>
+    <p xml:lang="es">Explora tu biblioteca, edita listas de reproducción, consulta letras sincronizadas, usa teclas multimedia y disfruta del minirreproductor con skins clásicos de Winamp. Requiere Spotify Premium.</p>
+    <p xml:lang="fr">Un client Spotify écrit en Rust sans moteur de navigateur. Il démarre en moins d'une seconde, lit votre musique localement et pilote vos appareils Spotify Connect.</p>
+    <p xml:lang="fr">Parcourez votre bibliothèque, gérez playlists, file d'attente et paroles, utilisez les touches multimédia et profitez du mini-lecteur compatible skins Winamp. Nécessite Spotify Premium.</p>
+    <p xml:lang="ja">ブラウザエンジンを使わずRustで構築されたネイティブSpotifyクライアントです。1秒未満で起動し、ローカル再生やSpotify Connectデバイスの操作が可能です。</p>
+    <p xml:lang="ja">ライブラリ閲覧、プレイリスト編集、歌詞表示、メディアキー操作、クラシックなWinampスキン対応ミニプレーヤーを備えています。再生にはSpotify Premiumが必要です。</p>
+    <p xml:lang="zh-Hans">无需浏览器内核、采用 Rust 打造的原生 Spotify 桌面客户端。不到一秒即可启动，支持本地播放与 Spotify Connect 设备控制。</p>
+    <p xml:lang="zh-Hans">支持音乐库浏览、歌单管理、歌词显示、多媒体快捷键、后台播放以及经典 Winamp 皮肤迷你播放器。播放需要 Spotify Premium。</p>
   </description>
   <screenshots>
     <screenshot type="default">
       <image>https://raw.githubusercontent.com/crmne/spotifast/v0.19.0/docs/screenshot.png</image>
       <caption>A playlist, with the queue open and a track playing on a remote speaker</caption>
+      <caption xml:lang="de">Playlist mit geöffneter Warteschlange und Wiedergabe auf einem externen Lautsprecher</caption>
+      <caption xml:lang="es">Lista de reproducción con cola abierta y reproducción en un altavoz remoto</caption>
+      <caption xml:lang="fr">Playlist avec file d'attente ouverte et lecture sur une enceinte distante</caption>
+      <caption xml:lang="ja">キューを表示しながらリモートスピーカーで再生中のプレイリスト</caption>
+      <caption xml:lang="zh-Hans">打开播放队列并在远程音箱上播放歌单</caption>
     </screenshot>
     <screenshot>
       <image>https://raw.githubusercontent.com/crmne/spotifast/v0.19.0/docs/assets/images/winamp.png</image>
       <caption>The mini player wearing the built-in Winamp skin</caption>
+      <caption xml:lang="de">Mini-Player im integrierten Winamp-Skin</caption>
+      <caption xml:lang="es">Minirreproductor con el tema clásico de Winamp integrado</caption>
+      <caption xml:lang="fr">Le mini-lecteur habillé du skin Winamp intégré</caption>
+      <caption xml:lang="ja">内蔵Winampスキンを適用したミニプレーヤー</caption>
+      <caption xml:lang="zh-Hans">启用内置经典 Winamp 皮肤的迷你播放器</caption>
     </screenshot>
   </screenshots>
   <branding>

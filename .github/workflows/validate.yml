@@ -26,6 +26,9 @@ jobs:
       - name: Test website catalog sync
         run: python3 tools/sync-website.py
 
+      - name: Self-test OSTree GPG publisher
+        run: python3 tools/publish-ostree.py --self-test
+
   validate-website:
     runs-on: ubuntu-latest
     steps:

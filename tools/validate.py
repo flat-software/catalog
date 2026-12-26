@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
 
-VALID_PACKAGING = {"hosted-oci", "extra-data"}
+VALID_PACKAGING = {"hosted", "hosted-oci", "extra-data"}
 VALID_BADGES = {"gold", "verified", "xwayland-only", "pending"}
 VALID_WAYLAND = {"native", "xwayland-required"}
 VALID_SANDBOX = {"strict", "disclosed"}

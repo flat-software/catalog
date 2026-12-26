@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.tangencylabs.solidcraft</id>
+  <launchable type="desktop-id">io.tangencylabs.solidcraft.desktop</launchable>
+  <name>SolidCraft</name>
+  <summary>Open-source parametric 3D CAD built in Rust</summary>
+  <summary xml:lang="de">Open-Source parametrisches 3D-CAD in Rust</summary>
+  <summary xml:lang="es">CAD 3D paramétrico de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">CAO 3D paramétrique open source écrite en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース・パラメトリック3D CAD</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 开发的开源参数化 3D CAD</summary>
+  <developer id="io.tangencylabs">
+    <name>Tangency Labs</name>
+  </developer>
+  <url type="homepage">https://solidcraft.io/</url>
+  <url type="help">https://docs.solidcraft.io/</url>
+  <url type="bugtracker">https://github.com/tangency-labs/solidcraft/issues</url>
+  <url type="vcs-browser">https://github.com/tangency-labs/solidcraft</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>SolidCraft is a fast, open-source parametric 3D CAD application built in pure Rust with a hardware-accelerated Vulkan/OpenGL viewport.</p>
+    <p>Sketch 2D profiles with geometric constraints, extrude and loft solids, edit your parametric feature timeline, and import or export STEP, IGES, STL, and 3MF models offline without cloud lock-in.</p>
+    <p xml:lang="de">SolidCraft ist eine schnelle, quelloffene parametrische 3D-CAD-Anwendung in Rust mit GPU-beschleunigtem Viewport.</p>
+    <p xml:lang="de">Erstellen Sie 2D-Skizzen mit geometrischen Zwangsbedingungen, extrudieren Sie Körper, bearbeiten Sie die Historie und nutzen Sie STEP, IGES, STL und 3MF komplett offline.</p>
+    <p xml:lang="es">SolidCraft es una aplicación CAD 3D paramétrica rápida y de código abierto escrita en Rust con visor acelerado por GPU.</p>
+    <p xml:lang="es">Crea bocetos 2D con restricciones geométricas, extruye sólidos, edita la línea de tiempo paramétrica e importa o exporta modelos STEP, IGES, STL y 3MF sin conexión.</p>
+    <p xml:lang="fr">SolidCraft est un logiciel de CAO 3D paramétrique rapide et open source écrit en Rust avec rendu GPU Vulkan/OpenGL.</p>
+    <p xml:lang="fr">Esquissez des profils 2D contraints, extrudez des solides, modifiez l'historique paramétrique et importez ou exportez en STEP, IGES, STL et 3MF hors ligne.</p>
+    <p xml:lang="ja">SolidCraftは、GPUアクセラレーション対応ビューポートを備えた純粋なRust製の高速オープンソース・パラメトリック3D CADです。</p>
+    <p xml:lang="ja">拘束付き2Dスケッチ、押し出し、履歴ベースのパラメトリック編集、STEP/IGES/STL/3MF入出力をクラウド不要のオフライン環境で行えます。</p>
+    <p xml:lang="zh-Hans">SolidCraft 是一款采用纯 Rust 编写、支持 GPU 加速视口的快速开源参数化 3D CAD 软件。</p>
+    <p xml:lang="zh-Hans">支持带几何约束的 2D 草图绘制、实体拉伸、特征时间线编辑，并可完全离线导入导出 STEP、IGES、STL 和 3MF 模型。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.73.0/docs/book/src/media/ui-tour/walk-done.png</image>
+      <caption>Parametric 3D part modeling in dark mode</caption>
+      <caption xml:lang="de">Parametrische 3D-Bauteilmodellierung im dunklen Modus</caption>
+      <caption xml:lang="es">Modelado paramétrico de piezas 3D en modo oscuro</caption>
+      <caption xml:lang="fr">Modélisation paramétrique 3D en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでのパラメトリック3D部品モデリング</caption>
+      <caption xml:lang="zh-Hans">深色模式下的参数化 3D 零件建模</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.73.0/docs/book/src/media/ui-tour/walk-done.light.png</image>
+      <caption>Light theme viewport and feature timeline</caption>
+      <caption xml:lang="de">Viewport und Feature-Timeline im hellen Design</caption>
+      <caption xml:lang="es">Visor y línea de tiempo en tema claro</caption>
+      <caption xml:lang="fr">Vue 3D et chronologie en thème clair</caption>
+      <caption xml:lang="ja">ライトテーマのビューポートと機能タイムライン</caption>
+      <caption xml:lang="zh-Hans">浅色主题视口与特征时间线</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.73.0/docs/book/src/media/ui-tour/walk-extrude.png</image>
+      <caption>Interactive sketch extrusion and constraints</caption>
+      <caption xml:lang="de">Interaktive Skizzenextrusion und Zwangsbedingungen</caption>
+      <caption xml:lang="es">Extrusión interactiva de bocetos y restricciones</caption>
+      <caption xml:lang="fr">Extrusion interactive d'esquisse et contraintes</caption>
+      <caption xml:lang="ja">対話的なスケッチ押し出しと拘束編集</caption>
+      <caption xml:lang="zh-Hans">交互式草图拉伸与几何约束</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.73.0" date="2026-12-26">
+      <url>https://github.com/tangency-labs/solidcraft/releases/tag/v0.73.0</url>
+      <description>
+        <p>Added Inset Surface trimming along sheet edges along with continued parametric modeling, sketching, and stability improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

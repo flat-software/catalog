@@ -1,0 +1,64 @@
+app-id: app.yaak.Yaak
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: yaak-app-client
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - name: yaak
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 yaak.sh /app/bin/yaak-app-client
+      - install -Dm644 app.yaak.Yaak.desktop /app/share/applications/app.yaak.Yaak.desktop
+      - install -Dm644 app.yaak.Yaak.metainfo.xml /app/share/metainfo/app.yaak.Yaak.metainfo.xml
+      - |
+        for s in 32 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/app.yaak.Yaak.png"
+        done
+    sources:
+      - type: extra-data
+        filename: yaak.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/yaak_2026.9.1_amd64.deb
+        sha256: d67d029ef4f5bd0a48d9ddb35c52c7810a7524e49a5aa3d7a04026a0df5cd15e
+        size: 84802166
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/mountain-loop/yaak/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^yaak_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: extra-data
+        filename: yaak.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/yaak_2026.9.1_arm64.deb
+        sha256: 131a82e19d614dd89021b1dfda59dec70c2070c26417267dd14fcfdf466b5827
+        size: 85598644
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/mountain-loop/yaak/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^yaak_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: yaak.sh
+      - type: file
+        path: app.yaak.Yaak.desktop
+      - type: file
+        path: app.yaak.Yaak.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
