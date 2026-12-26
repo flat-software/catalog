@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>pro.affine.AFFiNE</id>
+  <launchable type="desktop-id">pro.affine.AFFiNE.desktop</launchable>
+  <name>AFFiNE</name>
+  <summary>Local-first workspace with docs, whiteboards, and databases</summary>
+  <summary xml:lang="de">Lokaler Arbeitsbereich für Dokumente, Whiteboards und Datenbanken</summary>
+  <summary xml:lang="es">Espacio de trabajo local con documentos, pizarras y bases de datos</summary>
+  <summary xml:lang="fr">Espace de travail local réunissant documents, tableaux blancs et bases de données</summary>
+  <summary xml:lang="ja">ドキュメント・ホワイトボード・データベースを統合したローカル優先ワークスペース</summary>
+  <summary xml:lang="zh-Hans">融合文档、白板与数据库的本地优先工作空间</summary>
+  <developer id="pro.affine">
+    <name>Toeverything</name>
+  </developer>
+  <url type="homepage">https://affine.pro/</url>
+  <url type="bugtracker">https://github.com/toeverything/AFFiNE/issues</url>
+  <url type="vcs-browser">https://github.com/toeverything/AFFiNE</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>AFFiNE is a privacy-focused, local-first workspace that seamlessly merges block-based documents, infinite edgeless whiteboards, and structured databases into one canvas.</p>
+    <p>Write specs, sketch architecture diagrams, organize projects, and sync across devices or self-host your data without vendor lock-in.</p>
+    <p xml:lang="de">AFFiNE ist ein datenschutzfreundlicher, lokal orientierter Arbeitsbereich, der blockbasierte Dokumente, endlose Whiteboards und strukturierte Datenbanken vereint.</p>
+    <p xml:lang="de">Schreiben Sie Konzepte, skizzieren Sie Diagramme, planen Sie Projekte und synchronisieren oder betreiben Sie Ihre Daten selbst.</p>
+    <p xml:lang="es">AFFiNE es un espacio de trabajo local y privado que combina documentos por bloques, pizarras infinitas sin bordes y bases de datos estructuradas en un solo lienzo.</p>
+    <p xml:lang="es">Redacta especificaciones, dibuja diagramas, organiza proyectos y sincroniza o aloja tus propios datos sin depender de un proveedor.</p>
+    <p xml:lang="fr">AFFiNE est un espace de travail local axé sur la confidentialité qui fusionne documents en blocs, tableaux blancs infinis et bases de données structurées.</p>
+    <p xml:lang="fr">Rédigez des documents, esquissez des schémas, organisez vos projets et synchronisez ou auto-hébergez vos données en toute liberté.</p>
+    <p xml:lang="ja">AFFiNEは、ブロック型ドキュメント、無限ホワイトボード、構造化データベースを1つのキャンバスに統合したプライバシー重視のローカル優先ワークスペースです。</p>
+    <p xml:lang="ja">仕様書作成、図解、プロジェクト管理をオフラインでも快適に行え、セルフホストにも対応します。</p>
+    <p xml:lang="zh-Hans">AFFiNE 是一款注重隐私的本地优先一体化工作空间，将块级文档、无限画布白板与结构化数据库无缝结合。</p>
+    <p xml:lang="zh-Hans">可用于撰写文档、绘制架构图与项目管理，并支持多端同步或完全自托管，告别平台锁定。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://affine.pro/overview/Write.jpg</image>
+      <caption>Block-based document editing</caption>
+      <caption xml:lang="de">Blockbasierte Dokumentenbearbeitung</caption>
+      <caption xml:lang="es">Edición de documentos basada en bloques</caption>
+      <caption xml:lang="fr">Édition de documents par blocs</caption>
+      <caption xml:lang="ja">ブロックベースのドキュメント編集</caption>
+      <caption xml:lang="zh-Hans">块级结构化文档编辑</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://affine.pro/overview/Draw.jpg</image>
+      <caption>Edgeless whiteboard and visual diagramming</caption>
+      <caption xml:lang="de">Endloses Whiteboard und visuelle Diagramme</caption>
+      <caption xml:lang="es">Pizarra infinita y diagramación visual</caption>
+      <caption xml:lang="fr">Tableau blanc infini et schémas visuels</caption>
+      <caption xml:lang="ja">無限キャンバスでのホワイトボードと図解</caption>
+      <caption xml:lang="zh-Hans">无界白板与可视化绘图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://affine.pro/overview/Plan.jpg</image>
+      <caption>Project planning and structured databases</caption>
+      <caption xml:lang="de">Projektplanung mit strukturierten Datenbanken</caption>
+      <caption xml:lang="es">Planificación de proyectos con bases de datos estructuradas</caption>
+      <caption xml:lang="fr">Planification et gestion de tâches avec bases de données</caption>
+      <caption xml:lang="ja">データベースを活用したプロジェクト計画</caption>
+      <caption xml:lang="zh-Hans">结合数据库的项目规划与任务管理</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.27.4" date="2026-08-18">
+      <url>https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4</url>
+      <description>
+        <p>Stability, sync, and editor improvements for AFFiNE desktop.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,76 @@
+app-id: com.getupnote.UpNote
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: upnote
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: electron-arm64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/electron
+      - cp -a . /app/electron/
+      - chmod +x /app/electron/electron
+    sources:
+      - type: archive
+        strip-components: 0
+        url: https://github.com/electron/electron/releases/download/v43.8.3/electron-v43.8.3-linux-arm64.zip
+        sha256: b814ab22abf0bce90fd2fffc1490efc94f388353bcdb2f744950744998fd97b1
+
+  - name: classic-level-arm64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 prebuilds/linux-arm64/node.napi.armv8.node /app/lib/classic-level/linux-arm64/node.napi.armv8.node
+    sources:
+      - type: archive
+        url: https://registry.npmjs.org/classic-level/-/classic-level-1.4.1.tgz
+        sha256: 60efaa69af0f6b703085ced30026f492c9ba237c9ad6d6a812801f0a4de056a3
+
+  - name: upnote
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 upnote.sh /app/bin/upnote
+      - install -Dm644 com.getupnote.UpNote.desktop /app/share/applications/com.getupnote.UpNote.desktop
+      - install -Dm644 com.getupnote.UpNote.metainfo.xml /app/share/metainfo/com.getupnote.UpNote.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.getupnote.UpNote.png
+    sources:
+      - type: extra-data
+        filename: upnote.deb
+        url: https://download.getupnote.com/app/upnote_amd64.deb
+        sha256: eb9badaccc379008c590de9662638bc86fe944c02d8ec4b001a9ed5683f31e47
+        size: 106635800
+        x-checker-data:
+          type: http
+          url: https://download.getupnote.com/app/upnote_amd64.deb
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: upnote.sh
+      - type: file
+        path: com.getupnote.UpNote.desktop
+      - type: file
+        path: com.getupnote.UpNote.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,22 @@
+{
+  "id": "io.github.pear_devs.pear_desktop",
+  "packaging": "hosted",
+  "arches": ["x86_64", "aarch64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.pear_devs.pear_desktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": [],
+    "tested": null
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png"
+    ]
+  }
+}

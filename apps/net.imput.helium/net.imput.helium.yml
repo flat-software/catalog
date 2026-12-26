@@ -1,0 +1,69 @@
+app-id: net.imput.helium
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: helium
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --socket=pcsc
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --own-name=org.mpris.MediaPlayer2.helium
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: helium
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/helium
+      - cp -a . /app/helium/
+      - install -Dm755 helium.sh /app/bin/helium
+      - install -Dm644 net.imput.helium.desktop /app/share/applications/net.imput.helium.desktop
+      - install -Dm644 net.imput.helium.metainfo.xml /app/share/metainfo/net.imput.helium.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/net.imput.helium.svg
+      - rm -f /app/helium/helium.sh /app/helium/net.imput.helium.desktop /app/helium/net.imput.helium.metainfo.xml
+      - rm -rf /app/helium/icons
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64_linux.tar.xz
+        sha256: 05ecfa04c5a3297046156afccb72c3962d2108fa46d9566399e03a763d3fd3fa
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/imputnet/helium-linux/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^helium-[0-9].*-x86_64_linux\\.tar\\.xz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64_linux.tar.xz
+        sha256: 3a7c85705098e1cf9ec539686e954a7eab4ab1a639402d1f1bd9e52410bb410f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/imputnet/helium-linux/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^helium-[0-9].*-arm64_linux\\.tar\\.xz$")) | .browser_download_url
+      - type: file
+        path: helium.sh
+      - type: file
+        path: net.imput.helium.desktop
+      - type: file
+        path: net.imput.helium.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

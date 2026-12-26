@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.imput.helium</id>
+  <launchable type="desktop-id">net.imput.helium.desktop</launchable>
+  <name>Helium</name>
+  <summary>Private, fast, and honest web browser</summary>
+  <summary xml:lang="de">Privater, schneller und ehrlicher Webbrowser</summary>
+  <summary xml:lang="es">Navegador web privado, rápido y honesto</summary>
+  <summary xml:lang="fr">Navigateur web privé, rapide et honnête</summary>
+  <summary xml:lang="ja">プライバシー重視で高速・誠実なWebブラウザ</summary>
+  <summary xml:lang="zh-Hans">隐私优先、快速纯粹的网页浏览器</summary>
+  <developer id="net.imput">
+    <name>imput</name>
+  </developer>
+  <url type="homepage">https://helium.computer/</url>
+  <url type="bugtracker">https://github.com/imputnet/helium-linux/issues</url>
+  <url type="vcs-browser">https://github.com/imputnet/helium-linux</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Helium is a fast, privacy-first web browser built on ungoogled Chromium with sane defaults, zero bloat, split-view tabs, and built-in ad and tracker blocking.</p>
+    <p>Engineered for clean Wayland integration, low background overhead, and full Chrome extension compatibility without accounts, telemetry, or crypto add-ons.</p>
+    <p xml:lang="de">Helium ist ein schneller, datenschutzorientierter Webbrowser auf Basis von ungoogled Chromium mit Split-View-Tabs und integriertem Werbe- und Tracker-Blocker.</p>
+    <p xml:lang="de">Entwickelt für saubere Wayland-Integration, geringen Ressourcenverbrauch und volle Chrome-Erweiterungskompatibilität ganz ohne Telemetrie.</p>
+    <p xml:lang="es">Helium es un navegador web rápido y centrado en la privacidad basado en Chromium sin servicios de Google, con vista dividida y bloqueo de rastreadores integrado.</p>
+    <p xml:lang="es">Diseñado para ofrecer una integración limpia con Wayland, bajo consumo en segundo plano y compatibilidad completa con extensiones de Chrome sin telemetría.</p>
+    <p xml:lang="fr">Helium est un navigateur web rapide axé sur la vie privée, basé sur Chromium sans services Google, avec vue scindée et blocage intégré des traqueurs.</p>
+    <p xml:lang="fr">Conçu pour une intégration Wayland soignée, une faible empreinte mémoire et la compatibilité avec les extensions Chrome sans compte ni télémétrie.</p>
+    <p xml:lang="ja">Heliumはungoogled Chromiumをベースにした高速・プライバシー重視のWebブラウザで、分割表示タブや広告・トラッカーブロックを標準搭載しています。</p>
+    <p xml:lang="ja">Waylandネイティブ対応、低いバックグラウンド負荷、アカウントやテレメトリなしの完全なChrome拡張機能互換性を実現します。</p>
+    <p xml:lang="zh-Hans">Helium 是一款基于去谷歌化 Chromium 打造的极速隐私浏览器，内置分屏标签页与广告及追踪器拦截功能。</p>
+    <p xml:lang="zh-Hans">专为原生 Wayland 体验与低后台开销优化，完全兼容 Chrome 扩展且不含账号绑定、遥测或冗余组件。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/imputnet/helium-linux/refs/heads/main/package/screenshots/lead.png</image>
+      <caption>Clean browsing experience with minimal chrome</caption>
+      <caption xml:lang="de">Aufgeräumtes Surfen mit minimalistischer Oberfläche</caption>
+      <caption xml:lang="es">Navegación limpia con interfaz minimalista</caption>
+      <caption xml:lang="fr">Navigation épurée avec une interface minimaliste</caption>
+      <caption xml:lang="ja">ミニマルなUIによるすっきりとしたブラウジング体験</caption>
+      <caption xml:lang="zh-Hans">极简界面的纯净浏览体验</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/imputnet/helium-linux/refs/heads/main/package/screenshots/split-view.png</image>
+      <caption>Built-in split view for side-by-side browsing</caption>
+      <caption xml:lang="de">Integrierte geteilte Ansicht für paralleles Arbeiten</caption>
+      <caption xml:lang="es">Vista dividida integrada para navegar en paralelo</caption>
+      <caption xml:lang="fr">Vue scindée intégrée pour consulter deux pages côte à côte</caption>
+      <caption xml:lang="ja">2つのページを並べて見られる内蔵スプリットビュー</caption>
+      <caption xml:lang="zh-Hans">内置分屏视图，支持并排浏览网页</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.23.4.1" date="2026-12-18">
+      <url>https://github.com/imputnet/helium-linux/releases/tag/0.23.4.1</url>
+      <description>
+        <p>Latest Helium Linux release with updated Chromium security fixes and Wayland refinements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

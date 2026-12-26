@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.automattic.Beeper</id>
+  <launchable type="desktop-id">com.automattic.Beeper.desktop</launchable>
+  <name>Beeper</name>
+  <summary>All your chats in one app</summary>
+  <summary xml:lang="de">Alle deine Chats in einer einzigen App</summary>
+  <summary xml:lang="es">Todos tus chats en una sola aplicación</summary>
+  <summary xml:lang="fr">Toutes vos messageries réunies dans une seule application</summary>
+  <summary xml:lang="ja">すべてのチャットを1つのアプリに統合</summary>
+  <summary xml:lang="zh-Hans">将所有聊天聚合于一处的桌面应用</summary>
+  <developer id="com.automattic">
+    <name>Automattic Inc.</name>
+  </developer>
+  <url type="homepage">https://www.beeper.com/</url>
+  <url type="help">https://help.beeper.com/</url>
+  <project_license>LicenseRef-proprietary=https://www.beeper.com/terms</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Beeper brings WhatsApp, Signal, Telegram, Instagram, Messenger, Slack, Discord, Google Messages, LinkedIn, and Matrix together into one fast, unified inbox.</p>
+    <p>Search across every conversation, mute noisy threads, pin priority chats, and stay connected with native Wayland rendering and system notifications.</p>
+    <p xml:lang="de">Beeper vereint WhatsApp, Signal, Telegram, Instagram, Messenger, Slack, Discord, Google Messages, LinkedIn und Matrix in einem schnellen Posteingang.</p>
+    <p xml:lang="de">Durchsuchen Sie alle Unterhaltungen zentral, schalten Sie laute Threads stumm, pinnen Sie wichtige Chats und nutzen Sie native Wayland-Benachrichtigungen.</p>
+    <p xml:lang="es">Beeper reúne WhatsApp, Signal, Telegram, Instagram, Messenger, Slack, Discord, Google Messages, LinkedIn y Matrix en una única bandeja de entrada rápida.</p>
+    <p xml:lang="es">Busca en todas tus conversaciones, silencia hilos ruidosos, fija chats prioritarios y recibe notificaciones nativas en Wayland.</p>
+    <p xml:lang="fr">Beeper regroupe WhatsApp, Signal, Telegram, Instagram, Messenger, Slack, Discord, Google Messages, LinkedIn et Matrix dans une boîte de réception unifiée.</p>
+    <p xml:lang="fr">Recherchez dans toutes vos conversations, mettez en sourdine les fils bruyants, épinglez les discussions importantes et profitez d'un rendu Wayland natif.</p>
+    <p xml:lang="ja">Beeperは、WhatsApp・Signal・Telegram・Instagram・Messenger・Slack・Discord・Google Messages・LinkedIn・Matrixを1つの高速な受信トレイにまとめます。</p>
+    <p xml:lang="ja">横断検索、通知ミュート、重要スレッドのピン留め、Waylandネイティブ表示とデスクトップ通知に対応します。</p>
+    <p xml:lang="zh-Hans">Beeper 将 WhatsApp、Signal、Telegram、Instagram、Messenger、Slack、Discord、Google Messages、LinkedIn 与 Matrix 整合到同一个高速收件箱中。</p>
+    <p xml:lang="zh-Hans">支持跨平台全局搜索、免打扰静音、置顶重要对话，并提供原生 Wayland 渲染与桌面通知。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://www.beeper.com/wp-content/uploads/2026/10/beeper-app-screenshot-scaled.png</image>
+      <caption>Unified inbox bringing all messaging networks together</caption>
+      <caption xml:lang="de">Einheitlicher Posteingang für alle Messaging-Netzwerke</caption>
+      <caption xml:lang="es">Bandeja de entrada unificada para todas tus redes de mensajería</caption>
+      <caption xml:lang="fr">Boîte de réception unifiée réunissant tous vos réseaux de messagerie</caption>
+      <caption xml:lang="ja">あらゆるメッセージングサービスを集約した統合受信トレイ</caption>
+      <caption xml:lang="zh-Hans">汇聚所有主流聊天网络的统一收件箱</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="4.3.462" date="2026-12-20">
+      <description>
+        <p>Latest Beeper Desktop release with stability and messaging bridge improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>
