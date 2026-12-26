@@ -73,6 +73,34 @@ def expand_arches(entries: list[dict]) -> list[dict]:
     return expanded
 
 
+def flatsoftware_build_config_changed(base: str, head: str, rel_path: str) -> bool:
+    """Return True if flatsoftware.json changed build-affecting fields (arches/build/runtime), not just store/validation."""
+    if not base or set(base) == {"0"}:
+        return True
+    try:
+        old_raw = subprocess.check_output(["git", "show", f"{base}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+        new_raw = subprocess.check_output(["git", "show", f"{head}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+        old = json.loads(old_raw)
+        new = json.loads(new_raw)
+    except Exception:
+        return True
+    build_keys = ("arches", "runtime", "packaging", "build")
+    return any(old.get(k) != new.get(k) for k in build_keys)
+
+
+def is_store_only_change(base: str, head: str, rel_path: str) -> bool:
+    """Return True if a file under apps/<id>/ only affects storefront/website metadata, not the Flatpak binary."""
+    parts = rel_path.split("/")
+    if len(parts) < 3:
+        return False
+    sub = parts[2]
+    if sub == "screenshots":
+        return True
+    if sub == "flatsoftware.json":
+        return not flatsoftware_build_config_changed(base, head, rel_path)
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="", help="Git base SHA")
@@ -100,6 +128,8 @@ def main() -> int:
                 if f.startswith("apps/"):
                     parts = f.split("/")
                     if len(parts) >= 2 and parts[1] in all_apps:
+                        if args.mode == "build" and is_store_only_change(args.base, args.head, f):
+                            continue
                         touched.add(parts[1])
                 elif f.startswith("shared/"):
                     ref_name = Path(f).name

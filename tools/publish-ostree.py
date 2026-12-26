@@ -49,8 +49,50 @@ def list_refs(repo_dir: Path) -> list[str]:
     return [r.strip() for r in res.stdout.splitlines() if r.strip()]
 
 
+def ref_content_fingerprint(repo_dir: Path, ref: str) -> tuple[str, ...] | None:
+    """Return a deterministic fingerprint of a ref's full file tree + Flatpak commit metadata."""
+    ls = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "ls", "-C", ref, "/"],
+        capture_output=True,
+        text=True,
+    )
+    if ls.returncode != 0 or not ls.stdout.strip():
+        return None
+    root_line = ls.stdout.splitlines()[0].split()
+    if len(root_line) < 6:
+        return None
+    dirtree, dirmeta = root_line[-3], root_line[-2]
+    meta_vals: list[str] = [dirtree, dirmeta]
+    for key in ("xa.metadata", "xa.extra-data", "xa.appdata-version", "xa.appdata-license"):
+        m = subprocess.run(
+            ["ostree", f"--repo={repo_dir}", "show", f"--print-metadata-key={key}", ref],
+            capture_output=True,
+            text=True,
+        )
+        meta_vals.append(m.stdout.strip() if m.returncode == 0 else "")
+    return tuple(meta_vals)
+
+
+def ref_has_all_gpg_sigs(repo_dir: Path, ref: str, gpg_keys: list[str], gpg_homedir: str | None) -> bool:
+    """Return True if the existing commit for ref has valid signatures from every active GPG key."""
+    cmd = ["ostree", f"--repo={repo_dir}", "show"]
+    if gpg_homedir:
+        cmd.append(f"--gpg-homedir={gpg_homedir}")
+    cmd.append(ref)
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        return False
+    out = res.stdout.upper()
+    for key in gpg_keys:
+        key_id = key.strip().upper()[-16:]
+        if not key_id or key_id not in out:
+            return False
+    return "GOOD SIGNATURE" in out
+
+
 def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None, delete_imported: bool = False) -> int:
     imported = 0
+    existing_refs = set(list_refs(state_repo))
     for src in built_repos:
         if not (src / "config").is_file():
             print(f"Skipping non-repo path: {src}", file=sys.stderr)
@@ -60,6 +102,12 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
             print(f"No app/runtime refs in {src}", file=sys.stderr)
             continue
         for ref in refs:
+            if ref in existing_refs:
+                src_fp = ref_content_fingerprint(src, ref)
+                dst_fp = ref_content_fingerprint(state_repo, ref)
+                if src_fp is not None and src_fp == dst_fp and ref_has_all_gpg_sigs(state_repo, ref, gpg_keys, gpg_homedir):
+                    print(f"No-op skip: {ref} content tree and GPG signatures are unchanged.", flush=True)
+                    continue
             cmd = [
                 "flatpak",
                 "build-commit-from",
@@ -72,6 +120,7 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
                 cmd.append(f"--gpg-homedir={gpg_homedir}")
             cmd.extend([str(state_repo), ref])
             run(cmd)
+            existing_refs.add(ref)
             imported += 1
         if delete_imported:
             shutil.rmtree(src, ignore_errors=True)
@@ -356,6 +405,22 @@ def run_self_test() -> int:
         fpr = next(line.split(":")[9] for line in out.splitlines() if line.startswith("fpr:"))
         repo = tmp / "repo"
         init_repo(repo)
+        # Verify content-tree no-op skip: first import commits, identical re-import is skipped
+        src_repo = tmp / "src-repo"
+        init_repo(src_repo)
+        tree = tmp / "tree"
+        (tree / "files").mkdir(parents=True)
+        (tree / "files" / "hello.txt").write_text("hello\n", encoding="utf-8")
+        (tree / "metadata").write_text("[Application]\nname=org.example.Test\n", encoding="utf-8")
+        ref = "app/org.example.Test/x86_64/stable"
+        run(["ostree", f"--repo={src_repo}", "commit", "-b", ref, str(tree)])
+        first_count = pull_built_repos(repo, [src_repo], [fpr], str(gnupg))
+        assert first_count == 1, f"expected first import count 1, got {first_count}"
+        rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        second_count = pull_built_repos(repo, [src_repo], [fpr], str(gnupg))
+        assert second_count == 0, f"expected no-op re-import count 0, got {second_count}"
+        rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
         update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
@@ -400,6 +465,7 @@ def main() -> int:
 
     pub_keyring = Path(__file__).resolve().parent.parent / "keys" / "signing-keys.pub.gpg"
     had_existing = (args.state_dir / "config").is_file()
+    recovered = False
     if had_existing:
         # Pre-flight corruption check BEFORE mutating or uploading anything
         try:
@@ -409,12 +475,16 @@ def main() -> int:
         except subprocess.CalledProcessError:
             if not (args.r2_uri and args.r2_endpoint and restore_latest_snapshot_refs(args.state_dir, args.r2_uri, args.r2_endpoint, pub_keyring)):
                 raise
+            recovered = True
 
     init_repo(args.state_dir)
 
     if args.built_repo:
         count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
         print(f"Imported {count} ref(s) into {args.state_dir}")
+        if count == 0 and not recovered and had_existing:
+            print("All built refs are unchanged; skipping metadata update and R2 upload.")
+            return 0
 
     update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title, pub_keyring)
 
