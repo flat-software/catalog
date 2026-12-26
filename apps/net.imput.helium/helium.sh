@@ -8,4 +8,7 @@ export CHROME_WRAPPER="/app/bin/helium"
 export CHROME_DESKTOP="net.imput.helium.desktop"
 export ZYPAK_LD_PRELOAD="${ZYPAK_LD_PRELOAD:-}"
 
-exec zypak-wrapper /app/helium/helium --ozone-platform-hint=auto "$@"
+exec zypak-wrapper /app/helium/helium \
+  --ozone-platform-hint=auto \
+  --enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption \
+  "$@"

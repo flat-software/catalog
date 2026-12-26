@@ -10,10 +10,14 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "date": "2026-12-26",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [
