@@ -67,6 +67,7 @@ jobs:
       - name: Build Flatpak into single-app OSTree repo
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
+          arch: ${{ matrix.app.arch }}
           branch: stable
           manifest-path: apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
           build-bundle: false
@@ -136,6 +137,7 @@ jobs:
       - name: Build Flatpak into single-app OSTree repo
         uses: flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17
         with:
+          arch: ${{ matrix.app.arch }}
           branch: stable
           manifest-path: apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
           cache: false
