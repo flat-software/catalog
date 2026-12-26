@@ -12,6 +12,11 @@ Each app lives under `apps/<app-id>/` and must contain:
 - `translations/*.json` (optional) — Per-locale JSON (`summary`, `description`, `captions`), compiled into `<app-id>.metainfo.xml` via `python3 tools/compile-i18n.py`.
 - `flatsoftware.json` — Build configuration, validation badge tier, disclosures, and store media paths.
 
+## App ID Convention
+
+- **When upstream already defines a Linux reverse-DNS App ID** (in its binary/Wayland `app_id`, D-Bus name, `.desktop` file, upstream Flatpak, or Flathub listing): preserve upstream's exact App ID verbatim so dock icons, D-Bus activation, and cross-remote upgrades/user data stay intact.
+- **When we choose the App ID** (upstream only ships macOS/Windows/generic `.deb`/AppImage with no Linux reverse-DNS ID, or for our own packages): always use `<tld>.<vendor>.<AppName>` with **lowercase** domain segments and a **PascalCase** final segment matching the app name (e.g. `com.front.Front`, `com.getupnote.UpNote`, `com.automattic.Beeper`, `software.flat.Select`).
+
 ## Hard Policy Rules (Enforced by `tools/validate.py`)
 
 1. **No host escapes:** `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host`) is forbidden.
