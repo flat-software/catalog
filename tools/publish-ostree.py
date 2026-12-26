@@ -136,9 +136,21 @@ def s3_env() -> dict[str, str]:
     return env
 
 
+def run_with_retry(cmd: list[str], env: dict[str, str] | None = None, attempts: int = 3) -> subprocess.CompletedProcess:
+    import time
+    for attempt in range(1, attempts + 1):
+        res = run(cmd, env=env, check=False)
+        if res.returncode == 0:
+            return res
+        if attempt < attempts:
+            print(f"Command failed (exit {res.returncode}); retrying ({attempt}/{attempts})...", file=sys.stderr, flush=True)
+            time.sleep(5 * attempt)
+    raise subprocess.CalledProcessError(res.returncode, cmd)
+
+
 def sync_from_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
     state_repo.mkdir(parents=True, exist_ok=True)
-    run(
+    run_with_retry(
         ["aws", "s3", "sync", r2_uri, str(state_repo), "--endpoint-url", endpoint_url],
         env=s3_env(),
     )
@@ -148,7 +160,7 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
     """Upload immutable content first (no deletes), then summary + summary.idx last."""
     env = s3_env()
     # 1. Immutable objects, static deltas, refs, appstream2, config — NEVER delete during upload
-    run(
+    run_with_retry(
         [
             "aws", "s3", "sync",
             str(state_repo), r2_uri,
