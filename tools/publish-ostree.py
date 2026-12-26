@@ -151,47 +151,107 @@ def run_with_retry(cmd: list[str], env: dict[str, str] | None = None, attempts: 
 def sync_from_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
     state_repo.mkdir(parents=True, exist_ok=True)
     run_with_retry(
-        ["aws", "s3", "sync", r2_uri, str(state_repo), "--endpoint-url", endpoint_url],
+        ["aws", "s3", "sync", r2_uri, str(state_repo), "--endpoint-url", endpoint_url, "--no-progress"],
         env=s3_env(),
     )
 
 
-def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
-    """Upload immutable content first (no deletes), then summary + summary.idx last."""
+def restore_latest_snapshot_refs(state_repo: Path, r2_uri: str, endpoint_url: str, pub_keyring: Path | None) -> bool:
+    """Recover refs/ and summary* from the latest clean R2 snapshot after an interrupted upload."""
+    base = r2_uri.rstrip("/").rsplit("/", 1)[0]
+    snaps_uri = f"{base}/snapshots/"
     env = s3_env()
-    # 1. Immutable objects, static deltas, refs, appstream2, config — NEVER delete during upload
+    res = subprocess.run(
+        ["aws", "s3", "ls", snaps_uri, "--endpoint-url", endpoint_url],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return False
+    dirs = sorted(
+        [line.split()[-1].rstrip("/") for line in res.stdout.splitlines() if "PRE " in line],
+        reverse=True,
+    )
+    for ts in dirs[:5]:
+        snap_uri = f"{base}/snapshots/{ts}"
+        print(f"Attempting pre-flight recovery from snapshot {snap_uri}...", flush=True)
+        refs_dir = state_repo / "refs"
+        if refs_dir.exists():
+            shutil.rmtree(refs_dir)
+        refs_dir.mkdir(parents=True, exist_ok=True)
+        run_with_retry(
+            ["aws", "s3", "sync", f"{snap_uri}/refs", str(refs_dir), "--endpoint-url", endpoint_url, "--no-progress"],
+            env=env,
+        )
+        for fname in ("config", "summary", "summary.sig", "summary.idx", "summary.idx.sig"):
+            subprocess.run(
+                ["aws", "s3", "cp", f"{snap_uri}/{fname}", str(state_repo / fname), "--endpoint-url", endpoint_url, "--no-progress"],
+                env=env,
+                check=False,
+            )
+        ensure_ostree_dirs(state_repo)
+        chk = subprocess.run(["ostree", f"--repo={state_repo}", "fsck"], capture_output=True, text=True)
+        if chk.returncode == 0:
+            print(f"Recovered clean OSTree state from snapshot {snap_uri}.", flush=True)
+            verify_repo_integrity(state_repo, pub_keyring)
+            return True
+    return False
+
+
+def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
+    """Upload immutable objects/deltas FIRST (never refs), then refs/summaries, then summary* LAST."""
+    env = s3_env()
+    # 1. Pure immutable content (objects/, deltas/) — NEVER refs/, summaries/, config, or summary*
     run_with_retry(
         [
             "aws", "s3", "sync",
             str(state_repo), r2_uri,
             "--endpoint-url", endpoint_url,
+            "--no-progress",
             "--exclude", "summary",
             "--exclude", "summary.sig",
             "--exclude", "summary.idx",
             "--exclude", "summary.idx.sig",
+            "--exclude", "refs/*",
+            "--exclude", "summaries/*",
+            "--exclude", "config",
             "--exclude", "tmp/*",
             "--cache-control", "public, max-age=31536000, immutable",
         ],
         env=env,
     )
-    # 2. Mutable refs & config with short cache
-    for sub in ("refs", "summaries"):
-        if (state_repo / sub).exists():
-            run(
-                [
-                    "aws", "s3", "sync",
-                    str(state_repo / sub), f"{r2_uri.rstrip('/')}/{sub}",
-                    "--endpoint-url", endpoint_url,
-                    "--cache-control", "public, max-age=300",
-                ],
-                env=env,
-            )
+    # 2. Mutable refs (--delete removes any healed/pruned refs) & summaries & config AFTER all objects exist
+    if (state_repo / "refs").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "refs"), f"{r2_uri.rstrip('/')}/refs",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--delete",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+    if (state_repo / "summaries").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "summaries"), f"{r2_uri.rstrip('/')}/summaries",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
     if (state_repo / "config").is_file():
-        run(
+        run_with_retry(
             [
                 "aws", "s3", "cp",
                 str(state_repo / "config"), f"{r2_uri.rstrip('/')}/config",
                 "--endpoint-url", endpoint_url,
+                "--no-progress",
                 "--cache-control", "public, max-age=300",
             ],
             env=env,
@@ -200,11 +260,12 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
     for fname in ("summary.sig", "summary", "summary.idx.sig", "summary.idx"):
         fpath = state_repo / fname
         if fpath.is_file():
-            run(
+            run_with_retry(
                 [
                     "aws", "s3", "cp",
                     str(fpath), f"{r2_uri.rstrip('/')}/{fname}",
                     "--endpoint-url", endpoint_url,
+                    "--no-progress",
                     "--cache-control", "public, max-age=60",
                 ],
                 env=env,
@@ -295,9 +356,13 @@ def main() -> int:
     had_existing = (args.state_dir / "config").is_file()
     if had_existing:
         # Pre-flight corruption check BEFORE mutating or uploading anything
-        verify_repo_integrity(args.state_dir, pub_keyring)
-        if args.r2_uri and args.r2_endpoint:
-            snapshot_metadata_on_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+        try:
+            verify_repo_integrity(args.state_dir, pub_keyring)
+            if args.r2_uri and args.r2_endpoint:
+                snapshot_metadata_on_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+        except subprocess.CalledProcessError:
+            if not (args.r2_uri and args.r2_endpoint and restore_latest_snapshot_refs(args.state_dir, args.r2_uri, args.r2_endpoint, pub_keyring)):
+                raise
 
     init_repo(args.state_dir)
 
