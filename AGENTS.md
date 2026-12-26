@@ -18,7 +18,18 @@ Each app lives under `apps/<app-id>/` and must contain:
 2. **No broad host filesystem grants:** `--filesystem=host` and `--filesystem=home` are forbidden; use portals or narrow `xdg-*` grants only when required.
 3. **No first-launch stub installers:** Apps must install cleanly at `flatpak install` time and update through `flatpak update`.
 4. **No wildcard bus ownership:** Never use `--own-name=org.mpris.MediaPlayer2.*` or `--own-name=org.kde.*`.
-5. **Runtime hygiene:** Set `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"` in wrapper scripts, strip upstream auto-updaters (`app-update.yml`), and prefer `hosted-oci` for redistributable FOSS apps.
+5. **Runtime hygiene:** Set `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"` in wrapper scripts, strip upstream auto-updaters (`app-update.yml`), and prefer `hosted` OSTree binaries for redistributable FOSS apps (`extra-data` only when proprietary licensing disallows redistribution).
+
+## Release Notes Workflow
+
+Every app update PR must prepend a new `<release version="..." date="YYYY-MM-DD">` entry (reverse chronological order) in `apps/<app-id>/<app-id>.metainfo.xml` with concise, accurate bulleted release notes from upstream.
+
+### DaVinci Resolve Studio (`com.blackmagicdesign.ResolveStudio`)
+
+- **Do not use BMD's `downloads.json` `desc` field** — it only contains a brief 2–3 sentence marketing summary rather than the actual changelog.
+- **Primary source (complete Studio changelog):** Use Blackmagic Design's official **"Read More"** release notes page (`https://www.blackmagicdesign.com/support/readme/<releaseId>`, where `<releaseId>` comes from `https://www.blackmagicdesign.com/api/support/latest-stable-version/davinci-resolve-studio/linux`) or the `ReadMe` bundled in the Linux installer zip. This includes Studio-only features and fixes (e.g., tethered camera control, DCDM encode, Fusion/AI/scripting updates).
+- **Fallback / cross-check:** Apple's Mac App Store API (`https://itunes.apple.com/lookup?id=571213070`) returns clean bulleted release notes with matching wording, but reflects the free macOS edition (omits Studio-only bullets and typically lags BMD's website by 1–2 days).
+- After updating `<releases>` in `com.blackmagicdesign.ResolveStudio.metainfo.xml`, run `python3 tools/validate.py` and `python3 tools/compile-i18n.py --check`.
 
 ## Commit Guidelines
 
