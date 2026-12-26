@@ -147,6 +147,7 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
             "--exclude", "summary.sig",
             "--exclude", "summary.idx",
             "--exclude", "summary.idx.sig",
+            "--exclude", "tmp/*",
             "--cache-control", "public, max-age=31536000, immutable",
         ],
         env=env,

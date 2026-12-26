@@ -54,7 +54,7 @@ def base_entry(app_id: str, meta: dict) -> dict:
         "builder_action": build.get("builder_action") or "flatpak/flatpak-github-actions/flatpak-builder@v6",
         "pre_build_dir": pre.get("working_directory") or "",
         "pre_build_wait_on": pre.get("wait_on") or "",
-        "pre_build_node": str(pre.get("node_version") or "24"),
+        "pre_build_node": str(pre.get("node_version") or "26"),
         "checker_uses_local_server": bool(build.get("checker_uses_local_server", False)),
     }
 
