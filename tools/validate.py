@@ -30,12 +30,32 @@ FORBIDDEN_FINISH_ARGS = [
 ]
 
 
-def png_dimensions(path: Path) -> tuple[int, int] | None:
+def image_dimensions(path: Path) -> tuple[int, int] | None:
     data = path.read_bytes()
-    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
-        return None
-    w, h = struct.unpack(">II", data[16:24])
-    return (w, h)
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if len(data) >= 10 and data[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(data) - 9:
+            if data[i] != 0xFF:
+                break
+            marker = data[i + 1]
+            length = struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return (w, h)
+            i += 2 + length
+    if len(data) >= 30 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h)
+    return None
+
+
+def png_dimensions(path: Path) -> tuple[int, int] | None:
+    return image_dimensions(path)
 
 
 def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
@@ -115,14 +135,25 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         except ET.ParseError as e:
             errors.append(f"{app_id}: invalid XML in {metainfo_path.name}: {e}")
 
-    # Store screenshots check
-    store_shots = (meta.get("store") or {}).get("screenshots") or []
+    # Store screenshots check (Retina/HiDPI quality gate: >= 1600px wide unless explicitly exempted)
+    store_cfg = meta.get("store") or {}
+    store_shots = store_cfg.get("screenshots") or []
+    compact_exempt = set(store_cfg.get("compact_screenshots") or [])
+    legacy_lowres = bool(store_cfg.get("screenshot_upgrade_pending", False))
     if not store_shots:
         errors.append(f"{app_id}: flatsoftware.json store.screenshots must list at least one local screenshot")
     for rel_shot in store_shots:
         sp = app_dir / rel_shot
         if not sp.is_file() or sp.stat().st_size == 0:
             errors.append(f"{app_id}: missing or empty screenshot {rel_shot}")
+            continue
+        dims = image_dimensions(sp)
+        if not dims:
+            errors.append(f"{app_id}: could not read image dimensions of {rel_shot}")
+            continue
+        w, h = dims
+        if w < 1600 and rel_shot not in compact_exempt and not legacy_lowres:
+            errors.append(f"{app_id}: screenshot {rel_shot} is low-res ({w}x{h}); must be >= 1600px wide (Retina 2K+ preferred)")
 
     # High-res square icon check (SVG or PNG >= 256x256)
     icons_dir = app_dir / "icons"

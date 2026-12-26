@@ -18,12 +18,30 @@ SITE_ORIGIN = "https://flat.software"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 
-def png_size(path: Path) -> int:
+def image_dimensions(path: Path) -> tuple[int, int] | None:
     data = path.read_bytes()
-    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
-        return 0
-    w, h = struct.unpack(">II", data[16:24])
-    return min(w, h)
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if len(data) >= 10 and data[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(data) - 9:
+            if data[i] != 0xFF:
+                break
+            marker = data[i + 1]
+            length = struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return (w, h)
+            i += 2 + length
+    if len(data) >= 30 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        if data[12:16] == b"VP8X":
+            return (1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little"))
+    return None
+
+
+def png_size(path: Path) -> int:
+    dims = image_dimensions(path)
+    return min(dims) if dims else 0
 
 
 def pick_best_icon(app_dir: Path) -> Path | None:
@@ -150,9 +168,14 @@ def main() -> int:
             shots_dir.mkdir(parents=True, exist_ok=True)
             dest = shots_dir / src.name
             shutil.copy2(src, dest)
+            dims = image_dimensions(src)
+            w, h = dims if dims else (None, None)
             caps = info["captions"][idx] if idx < len(info["captions"]) else {}
             shots_out.append({
                 "url": f"{SITE_ORIGIN}/media/{app_id}/screenshots/{src.name}",
+                "width": w,
+                "height": h,
+                "retina": bool(w and w >= 2000),
                 "captions": caps,
             })
 

@@ -8,7 +8,7 @@ Each app lives under `apps/<app-id>/` and must contain:
 - `<app-id>.desktop` — Valid Freedesktop desktop entry (`StartupNotify=true`, proper `Categories`, `%U` if URLs/files supported).
 - `<app-id>.metainfo.xml` — Valid AppStream metadata with `<summary>`, multi-paragraph `<description>`, `<screenshots>`, `<releases>`, and accurate `project_license`.
 - `icons/` — Must include an SVG or at least a 256×256 / 512×512 PNG icon (plus symbolic icon when available).
-- `screenshots/` — Local PNG/WebP screenshots committed in the app directory (synced to `https://flat.software/media/<app-id>/screenshots/`).
+- `screenshots/` — Local Retina/HiDPI PNG/JPEG/WebP screenshots committed in the app directory (synced to `https://flat.software/media/<app-id>/screenshots/`). Target **≥ 2000px wide (2× Retina)**; hard CI minimum is **≥ 1600px wide** for standard desktop windows (`tools/validate.py` rejects blurry low-res screenshots).
 - `translations/*.json` (optional) — Per-locale JSON (`summary`, `description`, `captions`), compiled into `<app-id>.metainfo.xml` via `python3 tools/compile-i18n.py`.
 - `flatsoftware.json` — Build configuration, validation badge tier, disclosures, and store media paths.
 
