@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Sync catalog app metadata, icons, and screenshots into website/packages/home/public/."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import struct
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APPS_DIR = ROOT / "apps"
+PUBLIC_DIR = ROOT / "website" / "packages" / "home" / "public"
+MEDIA_DIR = PUBLIC_DIR / "media"
+SITE_ORIGIN = "https://flat.software"
+XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+
+
+def png_size(path: Path) -> int:
+    data = path.read_bytes()
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return 0
+    w, h = struct.unpack(">II", data[16:24])
+    return min(w, h)
+
+
+def pick_best_icon(app_dir: Path) -> Path | None:
+    icons_dir = app_dir / "icons"
+    if not icons_dir.is_dir():
+        return None
+    svgs = [p for p in sorted(icons_dir.rglob("*.svg")) if "symbolic" not in p.name.lower()]
+    if svgs:
+        return svgs[0]
+    pngs = [p for p in sorted(icons_dir.rglob("*.png")) if "symbolic" not in p.name.lower()]
+    if not pngs:
+        return None
+    return max(pngs, key=png_size)
+
+
+def parse_metainfo(metainfo_path: Path) -> dict:
+    tree = ET.parse(metainfo_path)
+    root = tree.getroot()
+
+    names: dict[str, str] = {}
+    for el in root.findall("name"):
+        lang = el.attrib.get(XML_LANG, "en")
+        if el.text:
+            names[lang] = el.text.strip()
+
+    summaries: dict[str, str] = {}
+    for el in root.findall("summary"):
+        lang = el.attrib.get(XML_LANG, "en")
+        if el.text:
+            summaries[lang] = el.text.strip()
+
+    descriptions: dict[str, list[str]] = {}
+    desc = root.find("description")
+    if desc is not None:
+        for child in desc:
+            lang = child.attrib.get(XML_LANG, "en")
+            if child.tag == "p" and child.text:
+                descriptions.setdefault(lang, []).append(" ".join(child.text.split()))
+            elif child.tag == "ul":
+                for li in child.findall("li"):
+                    li_lang = li.attrib.get(XML_LANG, lang)
+                    if li.text:
+                        descriptions.setdefault(li_lang, []).append("• " + " ".join(li.text.split()))
+
+    urls = {u.attrib.get("type", "homepage"): (u.text or "").strip() for u in root.findall("url") if u.text}
+    categories = [c.text.strip() for c in root.findall("./categories/category") if c.text]
+
+    releases = []
+    for rel in root.findall("./releases/release")[:10]:
+        notes = []
+        rdesc = rel.find("description")
+        if rdesc is not None:
+            for child in rdesc:
+                if child.tag == "p" and child.text:
+                    notes.append(" ".join(child.text.split()))
+                elif child.tag == "ul":
+                    for li in child.findall("li"):
+                        if li.text:
+                            notes.append("• " + " ".join(li.text.split()))
+        releases.append({
+            "version": rel.attrib.get("version", ""),
+            "date": rel.attrib.get("date", ""),
+            "notes": notes,
+        })
+
+    captions_by_index: list[dict[str, str]] = []
+    for shot in root.findall("./screenshots/screenshot"):
+        caps: dict[str, str] = {}
+        for cap in shot.findall("caption"):
+            lang = cap.attrib.get(XML_LANG, "en")
+            if cap.text:
+                caps[lang] = cap.text.strip()
+        captions_by_index.append(caps)
+
+    return {
+        "name": names.get("en", ""),
+        "names": names,
+        "summary": summaries.get("en", ""),
+        "summaries": summaries,
+        "description": descriptions.get("en", []),
+        "descriptions": descriptions,
+        "license": (root.findtext("project_license") or "").strip(),
+        "developer": (root.findtext("./developer/name") or root.findtext("developer_name") or "").strip(),
+        "urls": urls,
+        "categories": categories,
+        "releases": releases,
+        "captions": captions_by_index,
+    }
+
+
+def main() -> int:
+    if MEDIA_DIR.exists():
+        shutil.rmtree(MEDIA_DIR)
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+    catalog_apps = []
+    for app_dir in sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        meta_path = app_dir / "flatsoftware.json"
+        metainfo_path = app_dir / f"{app_dir.name}.metainfo.xml"
+        if not meta_path.is_file() or not metainfo_path.is_file():
+            continue
+
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        app_id = meta["id"]
+        app_media = MEDIA_DIR / app_id
+        app_media.mkdir(parents=True, exist_ok=True)
+
+        info = parse_metainfo(metainfo_path)
+
+        icon_url = None
+        best_icon = pick_best_icon(app_dir)
+        if best_icon:
+            dest_icon = app_media / f"icon{best_icon.suffix.lower()}"
+            shutil.copy2(best_icon, dest_icon)
+            icon_url = f"{SITE_ORIGIN}/media/{app_id}/{dest_icon.name}"
+
+        shots_out = []
+        store_shots = (meta.get("store") or {}).get("screenshots") or []
+        for idx, rel_shot in enumerate(store_shots):
+            src = app_dir / rel_shot
+            if not src.is_file():
+                continue
+            shots_dir = app_media / "screenshots"
+            shots_dir.mkdir(parents=True, exist_ok=True)
+            dest = shots_dir / src.name
+            shutil.copy2(src, dest)
+            caps = info["captions"][idx] if idx < len(info["captions"]) else {}
+            shots_out.append({
+                "url": f"{SITE_ORIGIN}/media/{app_id}/screenshots/{src.name}",
+                "captions": caps,
+            })
+
+        catalog_apps.append({
+            "id": app_id,
+            "name": info["name"],
+            "names": info["names"],
+            "summary": info["summary"],
+            "summaries": info["summaries"],
+            "description": info["description"],
+            "descriptions": info["descriptions"],
+            "developer": info["developer"],
+            "license": info["license"],
+            "categories": info["categories"],
+            "urls": info["urls"],
+            "packaging": meta["packaging"],
+            "arches": meta["arches"],
+            "runtime": meta["runtime"],
+            "validation": meta["validation"],
+            "icon": icon_url,
+            "screenshots": shots_out,
+            "latest_release": info["releases"][0] if info["releases"] else None,
+            "releases": info["releases"],
+        })
+
+    catalog_payload = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(catalog_apps),
+        "apps": catalog_apps,
+    }
+    out_file = PUBLIC_DIR / "catalog.json"
+    out_file.write_text(json.dumps(catalog_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + media/")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

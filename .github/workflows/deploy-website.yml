@@ -1,0 +1,44 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - "tools/sync-website.py"
+      - "apps/*/flatsoftware.json"
+      - "apps/*/*.metainfo.xml"
+      - "apps/*/screenshots/**"
+      - "apps/*/icons/**"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync catalog media and JSON
+        run: python3 tools/sync-website.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "yarn"
+          cache-dependency-path: website/yarn.lock
+
+      - name: Build index and deploy
+        working-directory: website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          yarn install --immutable
+          yarn home:db:build
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            yarn home:deploy
+          else
+            echo "::warning::CF_API_TOKEN is not set on this repo; skipped Cloudflare deploy."
+          fi

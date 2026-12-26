@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=ZapFast
+GenericName=WhatsApp Client
+Comment=A native WhatsApp client
+Exec=zapfast %U
+Icon=rocks.zapfast.ZapFast
+Terminal=false
+StartupNotify=true
+StartupWMClass=rocks.zapfast.ZapFast
+Categories=Network;InstantMessaging;Chat;
+Keywords=whatsapp;chat;messaging;
+MimeType=x-scheme-handler/whatsapp;x-scheme-handler/wa;
+SingleMainWindow=true
+Actions=quit;
+
+[Desktop Action quit]
+Name=Quit ZapFast
+Exec=zapfast quit

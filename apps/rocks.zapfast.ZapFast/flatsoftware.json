@@ -1,0 +1,30 @@
+{
+  "id": "rocks.zapfast.ZapFast",
+  "packaging": "hosted-oci",
+  "arches": ["x86_64", "aarch64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "rocks.zapfast.ZapFast.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "verified",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring",
+      "direct-camera-v4l2"
+    ],
+    "tested": {
+      "version": "0.22.2",
+      "date": "2026-12-25",
+      "environment": "wayland-nvidia"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png"
+    ]
+  }
+}

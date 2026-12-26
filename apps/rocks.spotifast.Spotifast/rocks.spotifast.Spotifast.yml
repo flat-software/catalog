@@ -1,0 +1,89 @@
+app-id: rocks.spotifast.Spotifast
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: spotifast
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Soloist's private audio route, for its equalizer and visualizers.
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.spotifast
+  - --persist=.local/state
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: spotifast
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 spotifast /app/bin/spotifast
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+
+      - |
+        for s in 16 32 64 128 256 512; do
+          install -Dm644 icon${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
+        done
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+
+    sources:
+      - type: archive
+        url: https://github.com/crmne/spotifast/releases/download/v0.19.0/spotifast-v0.19.0-x86_64-unknown-linux-gnu.tar.gz
+        sha256: ccd85d39fc1f89a01d52ad1cfdb9ff839592c38c6fcc36e556f4b0b0f2f82b09
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/crmne/spotifast/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: >
+            .assets[] | select(.name=="spotifast-v" + $version +
+            "-x86_64-unknown-linux-gnu.tar.gz") | .browser_download_url
+
+      - type: archive
+        url: https://github.com/crmne/spotifast/releases/download/v0.19.0/spotifast-v0.19.0-aarch64-unknown-linux-gnu.tar.gz
+        sha256: 45a2ab3699d3dcc273735c6b517871acdfe2abae519bcd1bddc52abdc10d8d6e
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/crmne/spotifast/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: >
+            .assets[] | select(.name=="spotifast-v" + $version +
+            "-aarch64-unknown-linux-gnu.tar.gz") | .browser_download_url
+
+      - type: file
+        path: rocks.spotifast.Spotifast.desktop
+
+      - type: file
+        path: rocks.spotifast.Spotifast.metainfo.xml
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon16.png
+
+      - type: file
+        path: icons/icon32.png
+
+      - type: file
+        path: icons/icon64.png
+
+      - type: file
+        path: icons/icon128.png
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png

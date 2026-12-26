@@ -1,0 +1,43 @@
+{
+  "id": "com.blackmagicdesign.ResolveStudio",
+  "packaging": "hosted-oci",
+  "arches": ["x86_64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.blackmagicdesign.ResolveStudio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "pre_build_service": {
+      "working_directory": "downloadserver",
+      "wait_on": "http-get://localhost:5173/info",
+      "node_version": "24"
+    },
+    "builder_action": "flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17",
+    "use_hostfs_mount": true,
+    "checker_uses_local_server": true
+  },
+  "validation": {
+    "badge": "xwayland-only",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "media-folders-access",
+      "usb-license-dongle"
+    ],
+    "tested": {
+      "version": "21.2.2",
+      "date": "2026-12-23",
+      "environment": "ci-build-verified"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png",
+      "screenshots/screenshot5.png"
+    ]
+  }
+}

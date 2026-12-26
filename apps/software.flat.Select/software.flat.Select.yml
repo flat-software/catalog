@@ -1,0 +1,117 @@
+app-id: software.flat.Select
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: software.flat.Select
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: select
+    buildsystem: simple
+    build-commands:
+      - ar x select.deb
+      - rm select.deb
+      - tar xf data.tar.xz
+      - cp -r opt/figma-linux-next /app/select
+
+      - rm -f /app/select/resources/app-update.yml
+      - mv /app/select/figma-linux-next /app/select/select
+
+      - python3 patch-asar.py /app/select/resources/app.asar Select
+      - patch-electron-desktop-filename /app/select/resources/app.asar
+
+      - |
+        for s in 16 24 36 48 64 72 96 128 192 256 384 512; do
+          install -Dm644 ${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
+        done
+      - install -Dm644 scalable.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 symbolic.png /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.png
+
+      - install -Dm755 select.sh /app/bin/${FLATPAK_ID}
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+    sources:
+      - type: file
+        dest-filename: select.deb
+        url: https://github.com/arximus88/figma-linux-next/releases/download/v0.27.0/figma-linux-next_0.27.0_linux_amd64.deb
+        sha256: 8a5f94553faf99f28eecfa6a3e97e6f35c7fc16062113f175a805f1aaf0b1611
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/arximus88/figma-linux-next/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: >
+            .assets[] | select(.name=="figma-linux-next_" + $version +
+            "_linux_amd64.deb") | .browser_download_url
+
+      - type: file
+        path: patch-asar.py
+
+      - type: file
+        path: select.sh
+
+      - type: file
+        path: software.flat.Select.desktop
+
+      - type: file
+        path: software.flat.Select.metainfo.xml
+
+      - type: file
+        path: icons/16.png
+
+      - type: file
+        path: icons/24.png
+
+      - type: file
+        path: icons/36.png
+
+      - type: file
+        path: icons/48.png
+
+      - type: file
+        path: icons/64.png
+
+      - type: file
+        path: icons/72.png
+
+      - type: file
+        path: icons/96.png
+
+      - type: file
+        path: icons/128.png
+
+      - type: file
+        path: icons/192.png
+
+      - type: file
+        path: icons/256.png
+
+      - type: file
+        path: icons/384.png
+
+      - type: file
+        path: icons/512.png
+
+      - type: file
+        path: icons/scalable.svg
+
+      - type: file
+        path: icons/symbolic.png

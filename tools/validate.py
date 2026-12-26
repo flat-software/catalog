@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Validate flat-software catalog apps, manifests, metadata, icons, and policies."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APPS_DIR = ROOT / "apps"
+
+VALID_PACKAGING = {"hosted-oci", "extra-data"}
+VALID_BADGES = {"gold", "verified", "xwayland-only", "pending"}
+VALID_WAYLAND = {"native", "xwayland-required"}
+VALID_SANDBOX = {"strict", "disclosed"}
+
+FORBIDDEN_FINISH_ARGS = [
+    (re.compile(r"--talk-name=org\.freedesktop\.Flatpak\b"), "host command execution (flatpak-spawn) is not allowed"),
+    (re.compile(r"--filesystem=host(?::(?:ro|rw|create))?$"), "--filesystem=host is not allowed"),
+    (re.compile(r"--filesystem=home(?::(?:ro|rw|create))?$"), "--filesystem=home is not allowed"),
+    (re.compile(r"--own-name=org\.mpris\.MediaPlayer2\.\*$"), "wildcard MPRIS ownership is not allowed; declare a single bus name"),
+    (re.compile(r"--own-name=org\.kde\.\*$"), "wildcard org.kde.* ownership is not allowed"),
+]
+
+
+def png_dimensions(path: Path) -> tuple[int, int] | None:
+    data = path.read_bytes()
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    w, h = struct.unpack(">II", data[16:24])
+    return (w, h)
+
+
+def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
+    errors: list[str] = []
+    app_id = app_dir.name
+
+    meta_json_path = app_dir / "flatsoftware.json"
+    if not meta_json_path.is_file():
+        return [f"{app_id}: missing flatsoftware.json"]
+
+    try:
+        meta = json.loads(meta_json_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"{app_id}: invalid flatsoftware.json: {e}"]
+
+    if meta.get("id") != app_id:
+        errors.append(f"{app_id}: flatsoftware.json id ({meta.get('id')!r}) != directory name")
+    if meta.get("packaging") not in VALID_PACKAGING:
+        errors.append(f"{app_id}: invalid packaging {meta.get('packaging')!r}")
+    if not meta.get("arches"):
+        errors.append(f"{app_id}: arches must be non-empty")
+
+    val = meta.get("validation") or {}
+    if val.get("badge") not in VALID_BADGES:
+        errors.append(f"{app_id}: invalid validation.badge {val.get('badge')!r}")
+    if val.get("wayland") not in VALID_WAYLAND:
+        errors.append(f"{app_id}: invalid validation.wayland {val.get('wayland')!r}")
+    if val.get("sandbox") not in VALID_SANDBOX:
+        errors.append(f"{app_id}: invalid validation.sandbox {val.get('sandbox')!r}")
+    if val.get("badge") == "gold" and (val.get("wayland") != "native" or val.get("sandbox") != "strict"):
+        errors.append(f"{app_id}: gold badge requires wayland=native and sandbox=strict")
+
+    manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
+    manifest_path = app_dir / manifest_name
+    desktop_path = app_dir / f"{app_id}.desktop"
+    metainfo_path = app_dir / f"{app_id}.metainfo.xml"
+
+    for label, p in [("manifest", manifest_path), ("desktop", desktop_path), ("metainfo", metainfo_path)]:
+        if not p.is_file():
+            errors.append(f"{app_id}: missing {label} file ({p.name})")
+
+    # Policy scan on manifest finish-args
+    if manifest_path.is_file():
+        manifest_text = manifest_path.read_text(encoding="utf-8", errors="ignore")
+        for line in manifest_text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            token = stripped.lstrip("- ").strip().strip("'\"")
+            for pattern, reason in FORBIDDEN_FINISH_ARGS:
+                if pattern.search(token):
+                    errors.append(f"{app_id}: forbidden finish-arg {token!r} ({reason})")
+
+    # Parse metainfo XML
+    if metainfo_path.is_file():
+        try:
+            tree = ET.parse(metainfo_path)
+            root = tree.getroot()
+            cid = (root.findtext("id") or "").strip()
+            if cid != app_id:
+                errors.append(f"{app_id}: metainfo <id> ({cid!r}) != {app_id!r}")
+            name = (root.findtext("name") or "").strip()
+            summary = (root.findtext("summary") or "").strip()
+            if not name:
+                errors.append(f"{app_id}: metainfo missing <name>")
+            if not summary:
+                errors.append(f"{app_id}: metainfo missing <summary>")
+            desc = root.find("description")
+            if desc is None or not list(desc):
+                errors.append(f"{app_id}: metainfo missing <description>")
+            rel = root.find("./releases/release")
+            if rel is None or not rel.get("version") or not rel.get("date"):
+                errors.append(f"{app_id}: metainfo missing <releases><release version=... date=...>")
+            screenshots = root.findall("./screenshots/screenshot")
+            if not screenshots:
+                errors.append(f"{app_id}: metainfo must define at least one screenshot")
+        except ET.ParseError as e:
+            errors.append(f"{app_id}: invalid XML in {metainfo_path.name}: {e}")
+
+    # Store screenshots check
+    store_shots = (meta.get("store") or {}).get("screenshots") or []
+    if not store_shots:
+        errors.append(f"{app_id}: flatsoftware.json store.screenshots must list at least one local screenshot")
+    for rel_shot in store_shots:
+        sp = app_dir / rel_shot
+        if not sp.is_file() or sp.stat().st_size == 0:
+            errors.append(f"{app_id}: missing or empty screenshot {rel_shot}")
+
+    # High-res icon check (SVG or PNG >= 256x256)
+    icons_dir = app_dir / "icons"
+    has_hires_icon = False
+    if icons_dir.is_dir():
+        for icon in icons_dir.rglob("*"):
+            if not icon.is_file():
+                continue
+            if icon.suffix.lower() == ".svg":
+                has_hires_icon = True
+                break
+            if icon.suffix.lower() == ".png":
+                dims = png_dimensions(icon)
+                if dims and dims[0] >= 256 and dims[1] >= 256:
+                    has_hires_icon = True
+                    break
+    if not has_hires_icon:
+        errors.append(f"{app_id}: icons/ must contain an SVG or at least a 256x256 PNG icon")
+
+    # Shell script syntax check
+    for sh in app_dir.rglob("*.sh"):
+        res = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        if res.returncode != 0:
+            errors.append(f"{app_id}: bash -n failed on {sh.relative_to(app_dir)}: {res.stderr.strip()}")
+
+    # Translations JSON check
+    trans_dir = app_dir / "translations"
+    if trans_dir.is_dir():
+        for tf in sorted(trans_dir.glob("*.json")):
+            try:
+                tdata = json.loads(tf.read_text(encoding="utf-8"))
+                if not isinstance(tdata, dict):
+                    errors.append(f"{app_id}: {tf.name} must be a JSON object")
+            except json.JSONDecodeError as e:
+                errors.append(f"{app_id}: invalid JSON in translations/{tf.name}: {e}")
+
+    # System Flatpak/AppStream validators when available (Linux / CI container)
+    if run_system_tools:
+        if desktop_path.is_file() and shutil.which("desktop-file-validate"):
+            res = subprocess.run(["desktop-file-validate", str(desktop_path)], capture_output=True, text=True)
+            if res.returncode != 0:
+                errors.append(f"{app_id}: desktop-file-validate failed:\n{res.stdout}{res.stderr}".strip())
+        if metainfo_path.is_file() and shutil.which("appstreamcli"):
+            res = subprocess.run(["appstreamcli", "validate", "--no-net", str(metainfo_path)], capture_output=True, text=True)
+            if res.returncode != 0:
+                errors.append(f"{app_id}: appstreamcli validate failed:\n{res.stdout}{res.stderr}".strip())
+
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate flat-software catalog apps")
+    parser.add_argument("--app", action="append", help="Specific app ID(s) to validate (default: all)")
+    parser.add_argument("--no-system-tools", action="store_true", help="Skip desktop-file-validate and appstreamcli")
+    args = parser.parse_args()
+
+    if args.app:
+        targets = [APPS_DIR / a for a in args.app]
+    else:
+        targets = sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+    if not targets:
+        print("No apps found to validate.", file=sys.stderr)
+        return 1
+
+    all_errors: list[str] = []
+    for app_dir in targets:
+        errs = validate_app(app_dir, run_system_tools=not args.no_system_tools)
+        if errs:
+            all_errors.extend(errs)
+            print(f"FAIL {app_dir.name} ({len(errs)} error(s))")
+        else:
+            print(f"PASS {app_dir.name}")
+
+    if all_errors:
+        print("\nValidation errors:", file=sys.stderr)
+        for e in all_errors:
+            print(f"  - {e}", file=sys.stderr)
+        return 1
+
+    print(f"\nValidated {len(targets)} app(s) cleanly.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

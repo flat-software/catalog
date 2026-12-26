@@ -1,0 +1,14 @@
+name = "website-home"
+main = "./src/index.ts"
+compatibility_date = "2025-04-02"
+send_metrics = false
+
+routes = [{ pattern = "flat.software", custom_domain = true }]
+
+[observability]
+enabled = true
+
+[assets]
+directory = "./public"
+binding = "PUBLIC"
+not_found_handling = "single-page-application"

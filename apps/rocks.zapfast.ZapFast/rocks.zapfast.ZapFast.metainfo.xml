@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>rocks.zapfast.ZapFast</id>
+  <launchable type="desktop-id">rocks.zapfast.ZapFast.desktop</launchable>
+  <name>ZapFast</name>
+  <summary>A native WhatsApp client</summary>
+  <developer id="me.paolino">
+    <name>Carmine Paolino</name>
+  </developer>
+  <url type="homepage">https://zapfast.rocks/</url>
+  <url type="help">https://zapfast.rocks/getting-started/</url>
+  <url type="bugtracker">https://github.com/crmne/zapfast/issues</url>
+  <url type="vcs-browser">https://github.com/crmne/zapfast</url>
+  <project_license>MIT AND GPL-2.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>A native WhatsApp companion for Linux, macOS and Windows, written in Rust without a browser engine. Link your phone to read and send messages.</p>
+    <p>Browse chats, search your local archive, send attachments and voice messages, and use emoji, GIFs and stickers. Closing the window can keep the connection running in the system tray. ZapFast is an independent project, not affiliated with WhatsApp or Meta.</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/crmne/zapfast/v0.22.2/docs/screenshot.png</image>
+      <caption>A conversation with pictures, voice messages and replies</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/crmne/zapfast/v0.22.2/docs/screenshot-light.png</image>
+      <caption>Light theme</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.22.2" date="2026-12-23">
+      <url>https://github.com/crmne/zapfast/releases/tag/v0.22.2</url>
+      <description>
+        <p>Device selection for calls plus stability, Wayland, and search fixes:</p>
+        <ul>
+          <li>Choose your microphone, speaker, and camera in Settings or during a call, with automatic fallback when unplugged.</li>
+          <li>Fixed voice crackling on calls, group call ringing for calls you started, missed group call attribution, and calling unmessaged contacts.</li>
+          <li>Fixed Wayland freeze when pasting text copied from ZapFast, touchscreen scrolling, YouTube link previews, and large account search smoothness.</li>
+          <li>Improved sticker ordering/throttling, voice recording playback handling, Save As folder persistence, and download safety.</li>
+          <li>Fixed multi-user coexistence on the same machine, window position restoration, connection banner clearing, and linking screen persistence.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

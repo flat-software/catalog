@@ -1,0 +1,49 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate-apps:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate all catalog apps
+        run: python3 tools/validate.py
+
+      - name: Verify i18n compilation is in sync
+        run: python3 tools/compile-i18n.py --check
+
+      - name: Test website catalog sync
+        run: python3 tools/sync-website.py
+
+  validate-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync catalog media and JSON
+        run: python3 tools/sync-website.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "yarn"
+          cache-dependency-path: website/yarn.lock
+
+      - name: Typecheck website
+        working-directory: website
+        run: |
+          yarn install --immutable
+          yarn build
