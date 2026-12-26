@@ -28,41 +28,58 @@ finish-args:
   - --env=ELECTRON_TRASH=gio
 
 modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: electron-arm64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/electron
+      - cp -a . /app/electron/
+      - chmod +x /app/electron/electron
+    sources:
+      - type: archive
+        strip-components: 0
+        url: https://github.com/electron/electron/releases/download/v43.8.7/electron-v43.8.7-linux-arm64.zip
+        sha256: 896adbfc3e6002ba64e93a80ed59ac0fa7b266a483537ae4fb1cc328c852b61a
+
+  - name: bugsnag-stub
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - gcc -shared -fPIC -O2 -Wall -Wextra bugsnag-stub.c -o bugsnag-stub.node
+      - install -Dm755 bugsnag-stub.node /app/lib/bugsnag-stub.node
+    sources:
+      - type: file
+        path: bugsnag-stub.c
+
   - name: front
     buildsystem: simple
     build-commands:
-      - chmod +x front.AppImage
-      - ./front.AppImage --appimage-extract
-
-      - mkdir /app/front
-      - mv squashfs-root/* /app/front
-      - chmod -R u+w,a+rX /app/front
-
-      - |
-        if [ -d /app/front/usr/lib ]; then
-          mv /app/front/usr/lib/* /app/lib
-        fi
-      - rm -rf /app/front/usr
-      - rm -f /app/front/resources/app-update.yml
-      - patch-electron-desktop-filename /app/front/resources/app.asar
-
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 front.sh /app/bin/${FLATPAK_ID}
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
       - |
         for s in 16 32 64 128 256 512; do
           install -Dm644 icon${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
         done
       - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
-      - install -Dm755 front.sh /app/bin/${FLATPAK_ID}
-      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
-      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
 
     sources:
-      - type: file
-        dest-filename: front.AppImage
+      - type: extra-data
+        filename: front.AppImage
         url: https://dl.frontapp.com/desktop/builds/3.84.1/Front-3.84.1-x86_64.AppImage
-        sha512: c658a18fa1368ee05e862d67ba3a35e1f20c27c2a4c8c9bf5e48c61064a4e37dadda83f5450b1b9272c730785430044db468440c91afa18a6c74cb17b21630e0
+        sha256: b50bcca9a19de89049644f701ca7b4f7f14ab73fd40964a6a5a47a9c766e7add
+        size: 135359806
         x-checker-data:
           type: electron-updater
           url: https://dl.frontapp.com/desktop/updates/latest/linux-x64-AppImage/latest-linux.yml
+
+      - type: file
+        path: apply_extra.sh
 
       - type: file
         path: front.sh

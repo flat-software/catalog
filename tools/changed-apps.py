@@ -102,7 +102,11 @@ def main() -> int:
                     if len(parts) >= 2 and parts[1] in all_apps:
                         touched.add(parts[1])
                 elif f.startswith("shared/"):
-                    touched.update(all_apps.keys())
+                    ref_name = Path(f).name
+                    for aid, meta in all_apps.items():
+                        mpath = APPS_DIR / aid / ((meta.get("build") or {}).get("manifest") or f"{aid}.yml")
+                        if mpath.is_file() and ref_name in mpath.read_text(encoding="utf-8", errors="ignore"):
+                            touched.add(aid)
             selected_ids = sorted(touched)
 
     entries = [base_entry(aid, all_apps[aid]) for aid in selected_ids]

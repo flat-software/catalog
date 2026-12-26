@@ -1,5 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
 export TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"
-export SIMULATE_WIN32_UI=true
-exec zypak-wrapper /app/front/front "$@"
+mkdir -p "$TMPDIR"
+
+if [ -x /app/electron/electron ]; then
+  exec zypak-wrapper /app/electron/electron /app/extra/front/resources/app.asar "$@"
+fi
+
+exec zypak-wrapper /app/extra/front/front "$@"

@@ -1,8 +1,9 @@
 {
   "id": "com.front.Front",
-  "packaging": "hosted",
+  "packaging": "extra-data",
   "arches": [
-    "x86_64"
+    "x86_64",
+    "aarch64"
   ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
@@ -14,7 +15,8 @@
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
-      "secret-service-keyring"
+      "secret-service-keyring",
+      "proprietary-extra-data"
     ],
     "tested": {
       "version": "3.84.1",

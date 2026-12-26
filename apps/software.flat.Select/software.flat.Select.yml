@@ -52,6 +52,8 @@ modules:
     sources:
       - type: file
         dest-filename: select.deb
+        only-arches:
+          - x86_64
         url: https://github.com/arximus88/figma-linux-next/releases/download/v0.27.0/figma-linux-next_0.27.0_linux_amd64.deb
         sha256: 8a5f94553faf99f28eecfa6a3e97e6f35c7fc16062113f175a805f1aaf0b1611
         x-checker-data:
@@ -61,6 +63,20 @@ modules:
           url-query: >
             .assets[] | select(.name=="figma-linux-next_" + $version +
             "_linux_amd64.deb") | .browser_download_url
+
+      - type: file
+        dest-filename: select.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/arximus88/figma-linux-next/releases/download/v0.27.0/figma-linux-next_0.27.0_linux_arm64.deb
+        sha256: 5aeae5634c1058f3da83683e7a01ec26b66a99461e9a197314eca2afeebd6c46
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/arximus88/figma-linux-next/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: >
+            .assets[] | select(.name=="figma-linux-next_" + $version +
+            "_linux_arm64.deb") | .browser_download_url
 
       - type: file
         path: patch-asar.py
