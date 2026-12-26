@@ -26,10 +26,17 @@ def run(cmd: list[str], env: dict[str, str] | None = None, check: bool = True) -
     return subprocess.run(cmd, env=env, check=check)
 
 
+def ensure_ostree_dirs(repo_dir: Path) -> None:
+    """Recreate empty OSTree skeleton directories that S3/R2 object storage omits."""
+    for rel in ("objects", "refs/heads", "refs/mirrors", "refs/remotes", "extensions", "state", "tmp/cache"):
+        (repo_dir / rel).mkdir(parents=True, exist_ok=True)
+
+
 def init_repo(repo_dir: Path) -> None:
     if not (repo_dir / "config").is_file():
         repo_dir.mkdir(parents=True, exist_ok=True)
         run(["ostree", f"--repo={repo_dir}", "init", "--mode=archive-z2"])
+    ensure_ostree_dirs(repo_dir)
 
 
 def list_refs(repo_dir: Path) -> list[str]:
@@ -42,7 +49,7 @@ def list_refs(repo_dir: Path) -> list[str]:
     return [r.strip() for r in res.stdout.splitlines() if r.strip()]
 
 
-def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None) -> int:
+def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None, delete_imported: bool = False) -> int:
     imported = 0
     for src in built_repos:
         if not (src / "config").is_file():
@@ -66,11 +73,14 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
             cmd.extend([str(state_repo), ref])
             run(cmd)
             imported += 1
+        if delete_imported:
+            shutil.rmtree(src, ignore_errors=True)
     return imported
 
 
 def verify_repo_integrity(state_repo: Path, pub_keyring: Path | None) -> None:
     """Verify every OSTree object hash and (when keyring provided) summary GPG signatures."""
+    ensure_ostree_dirs(state_repo)
     run(["ostree", f"--repo={state_repo}", "fsck"])
     if pub_keyring and pub_keyring.is_file():
         for sig_name, data_name in [("summary.sig", "summary"), ("summary.idx.sig", "summary.idx")]:
@@ -230,6 +240,12 @@ def run_self_test() -> int:
         update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
+        # Simulate S3/R2 sync dropping empty skeleton dirs (e.g. refs/remotes)
+        for empty_dir in ("refs/remotes", "refs/mirrors", "extensions", "state", "tmp"):
+            p = repo / empty_dir
+            if p.exists():
+                shutil.rmtree(p)
+        verify_repo_integrity(repo, None)
         print("OSTree self-test passed cleanly.")
     return 0
 
@@ -246,6 +262,7 @@ def main() -> int:
     parser.add_argument("--r2-uri", default=os.environ.get("R2_OSTREE_URI", ""), help="s3://<bucket>/repo")
     parser.add_argument("--r2-endpoint", default=os.environ.get("R2_ENDPOINT_URL", ""), help="Cloudflare R2 S3 endpoint URL")
     parser.add_argument("--clean", action="store_true", help="Also prune deleted objects on R2 after cutover")
+    parser.add_argument("--delete-imported", action="store_true", help="Delete each built-repo dir immediately after importing to conserve CI disk space")
     args = parser.parse_args()
 
     if args.self_test:
@@ -273,7 +290,7 @@ def main() -> int:
     init_repo(args.state_dir)
 
     if args.built_repo:
-        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir)
+        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
         print(f"Imported {count} ref(s) into {args.state_dir}")
 
     update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title, pub_keyring)
