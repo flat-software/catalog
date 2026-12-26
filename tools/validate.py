@@ -124,7 +124,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         if not sp.is_file() or sp.stat().st_size == 0:
             errors.append(f"{app_id}: missing or empty screenshot {rel_shot}")
 
-    # High-res icon check (SVG or PNG >= 256x256)
+    # High-res square icon check (SVG or PNG >= 256x256)
     icons_dir = app_dir / "icons"
     has_hires_icon = False
     if icons_dir.is_dir():
@@ -132,13 +132,23 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             if not icon.is_file():
                 continue
             if icon.suffix.lower() == ".svg":
+                try:
+                    svg_root = ET.parse(icon).getroot()
+                    vb = (svg_root.attrib.get("viewBox") or "").replace(",", " ").split()
+                    if len(vb) == 4:
+                        vw, vh = float(vb[2]), float(vb[3])
+                        if abs(vw - vh) > 1.0:
+                            errors.append(f"{app_id}: SVG icon {icon.name} is not square (viewBox {vw:g}x{vh:g})")
+                except Exception:
+                    pass
                 has_hires_icon = True
-                break
-            if icon.suffix.lower() == ".png":
+            elif icon.suffix.lower() == ".png":
                 dims = png_dimensions(icon)
-                if dims and dims[0] >= 256 and dims[1] >= 256:
-                    has_hires_icon = True
-                    break
+                if dims:
+                    if dims[0] != dims[1]:
+                        errors.append(f"{app_id}: PNG icon {icon.name} is not square ({dims[0]}x{dims[1]})")
+                    if dims[0] >= 256 and dims[1] >= 256:
+                        has_hires_icon = True
     if not has_hires_icon:
         errors.append(f"{app_id}: icons/ must contain an SVG or at least a 256x256 PNG icon")
 

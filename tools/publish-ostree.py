@@ -42,7 +42,7 @@ def list_refs(repo_dir: Path) -> list[str]:
     return [r.strip() for r in res.stdout.splitlines() if r.strip()]
 
 
-def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_key: str, gpg_homedir: str | None) -> int:
+def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None) -> int:
     imported = 0
     for src in built_repos:
         if not (src / "config").is_file():
@@ -58,8 +58,9 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_key: str, gp
                 "build-commit-from",
                 f"--src-repo={src}",
                 f"--src-ref={ref}",
-                f"--gpg-sign={gpg_key}",
             ]
+            for key in gpg_keys:
+                cmd.append(f"--gpg-sign={key}")
             if gpg_homedir:
                 cmd.append(f"--gpg-homedir={gpg_homedir}")
             cmd.extend([str(state_repo), ref])
@@ -68,16 +69,17 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_key: str, gp
     return imported
 
 
-def update_repo_metadata(state_repo: Path, gpg_key: str, gpg_homedir: str | None, prune_depth: int, title: str) -> None:
+def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str | None, prune_depth: int, title: str) -> None:
     cmd = [
         "flatpak",
         "build-update-repo",
-        f"--gpg-sign={gpg_key}",
         "--generate-static-deltas",
         "--prune",
         f"--prune-depth={prune_depth}",
         f"--title={title}",
     ]
+    for key in gpg_keys:
+        cmd.append(f"--gpg-sign={key}")
     if gpg_homedir:
         cmd.append(f"--gpg-homedir={gpg_homedir}")
     cmd.append(str(state_repo))
@@ -191,7 +193,7 @@ def run_self_test() -> int:
         fpr = next(line.split(":")[9] for line in out.splitlines() if line.startswith("fpr:"))
         repo = tmp / "repo"
         init_repo(repo)
-        update_repo_metadata(repo, fpr, str(gnupg), prune_depth=4, title="flat test")
+        update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
         print("OSTree self-test passed cleanly.")
@@ -203,7 +205,7 @@ def main() -> int:
     parser.add_argument("--self-test", action="store_true", help="Run local GPG+OSTree self-test")
     parser.add_argument("--state-dir", type=Path, help="Local OSTree state repository directory")
     parser.add_argument("--built-repo", type=Path, action="append", default=[], help="Built single-app OSTree repo(s) to import")
-    parser.add_argument("--gpg-key", default=os.environ.get("OSTREE_GPG_KEY_ID", ""), help="GPG key fingerprint")
+    parser.add_argument("--gpg-key", action="append", default=[], help="GPG key fingerprint (repeatable for dual-key rotation; defaults to comma-separated OSTREE_GPG_KEY_ID)")
     parser.add_argument("--gpg-homedir", default=os.environ.get("GNUPGHOME"), help="GPG homedir")
     parser.add_argument("--title", default="flat", help="Repository title")
     parser.add_argument("--prune-depth", type=int, default=4, help="Number of historical commits to keep per ref")
@@ -215,8 +217,13 @@ def main() -> int:
     if args.self_test:
         return run_self_test()
 
-    if not args.state_dir or not args.gpg_key:
-        parser.error("--state-dir and --gpg-key (or OSTREE_GPG_KEY_ID) are required")
+    gpg_keys = [k.strip() for k in args.gpg_key if k.strip()]
+    if not gpg_keys:
+        env_keys = os.environ.get("OSTREE_GPG_KEY_ID", "")
+        gpg_keys = [k.strip() for k in env_keys.split(",") if k.strip()]
+
+    if not args.state_dir or not gpg_keys:
+        parser.error("--state-dir and at least one --gpg-key (or OSTREE_GPG_KEY_ID) are required")
 
     if args.r2_uri and args.r2_endpoint:
         sync_from_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
@@ -224,10 +231,10 @@ def main() -> int:
     init_repo(args.state_dir)
 
     if args.built_repo:
-        count = pull_built_repos(args.state_dir, args.built_repo, args.gpg_key, args.gpg_homedir)
+        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir)
         print(f"Imported {count} ref(s) into {args.state_dir}")
 
-    update_repo_metadata(args.state_dir, args.gpg_key, args.gpg_homedir, args.prune_depth, args.title)
+    update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title)
 
     if args.r2_uri and args.r2_endpoint:
         upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
