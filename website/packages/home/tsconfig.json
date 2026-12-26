@@ -1,0 +1,13 @@
+{
+  "extends": ["../../tsconfig.base"],
+  "compilerOptions": {
+    "outDir": "./build",
+    "declaration": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": false,
+    "jsxImportSource": "hono/jsx"
+  },
+  "include": ["src"]
+}

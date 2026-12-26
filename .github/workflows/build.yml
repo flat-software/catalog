@@ -1,0 +1,223 @@
+name: Build & Publish
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/**"
+      - "shared/**"
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Specific app ID to build (leave empty to build all standard apps)"
+        required: false
+        default: ""
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      standard: ${{ steps.plan.outputs.standard }}
+      custom: ${{ steps.plan.outputs.custom }}
+      has_standard: ${{ steps.plan.outputs.has_standard }}
+      has_custom: ${{ steps.plan.outputs.has_custom }}
+      has_any: ${{ steps.plan.outputs.has_any }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Compute build matrix
+        id: plan
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.app_id }}" ]; then
+              PLAN=$(python3 tools/changed-apps.py --app "${{ inputs.app_id }}")
+            else
+              PLAN=$(python3 tools/changed-apps.py --all)
+            fi
+          else
+            PLAN=$(python3 tools/changed-apps.py --base "${{ github.event.before }}" --head "${{ github.sha }}")
+          fi
+          echo "Plan: $PLAN"
+          echo "standard=$(echo "$PLAN" | jq -c '.standard')" >> "$GITHUB_OUTPUT"
+          echo "custom=$(echo "$PLAN" | jq -c '.custom')" >> "$GITHUB_OUTPUT"
+          echo "has_standard=$(echo "$PLAN" | jq -r '.has_standard')" >> "$GITHUB_OUTPUT"
+          echo "has_custom=$(echo "$PLAN" | jq -r '.has_custom')" >> "$GITHUB_OUTPUT"
+          echo "has_any=$(echo "$PLAN" | jq -r '.has_any')" >> "$GITHUB_OUTPUT"
+
+  build-standard:
+    needs: detect
+    if: needs.detect.outputs.has_standard == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.detect.outputs.standard) }}
+    container:
+      image: ${{ matrix.app.container }}
+      options: --privileged
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install regctl
+        run: |
+          curl -fsSL https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 -o /usr/bin/regctl
+          chmod 755 /usr/bin/regctl
+
+      - name: Build Flatpak
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          branch: stable
+          manifest-path: apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
+          build-bundle: false
+
+      - name: Build OCI bundle
+        run: flatpak build-bundle ./repo ./image "${{ matrix.app.id }}" stable --oci
+
+      - name: Login to registry
+        run: printf '%s' "$REGISTRY_PASSWORD" | regctl registry login artifacts.flat.software -u "$REGISTRY_USERNAME" --pass-stdin
+        env:
+          REGISTRY_USERNAME: ${{ vars.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push OCI tags
+        run: |
+          ID="${{ matrix.app.id }}"
+          ID_LOWER="${{ matrix.app.id_lower }}"
+          jq --arg ref "repo/$ID_LOWER:stable" '.manifests[0].annotations["org.opencontainers.image.ref.name"] = $ref' ./image/index.json > tmp.json
+          mv tmp.json ./image/index.json
+
+          version=$(xmllint --xpath 'string(//release[1]/@version)' "apps/$ID/$ID.metainfo.xml")
+          echo "Publishing $ID version $version"
+
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:latest"
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:stable"
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:$version"
+
+  build-custom:
+    needs: detect
+    if: needs.detect.outputs.has_custom == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.detect.outputs.custom) }}
+    container:
+      image: ${{ matrix.app.container }}
+      options: --privileged
+      volumes:
+        - /:/hostfs
+
+    steps:
+      - name: Maximize build space
+        if: matrix.app.extra_disk_space
+        run: |
+          df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install regctl
+        run: |
+          curl -fsSL https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 -o /usr/bin/regctl
+          chmod 755 /usr/bin/regctl
+
+      - name: Setup Node for pre-build service
+        if: matrix.app.pre_build_dir != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.app.pre_build_node }}
+
+      - name: Run pre-build service
+        if: matrix.app.pre_build_dir != ''
+        uses: JarvusInnovations/background-action@v1
+        with:
+          working-directory: apps/${{ matrix.app.id }}/${{ matrix.app.pre_build_dir }}
+          wait-on: ${{ matrix.app.pre_build_wait_on }}
+          run: |
+            npm ci
+            npm run start
+
+      - name: Build Flatpak
+        uses: flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17
+        with:
+          branch: stable
+          manifest-path: apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
+          cache: false
+          restore-cache: false
+          build-bundle: false
+          repository-path: /hostfs/mnt/repo
+          build-dir: /hostfs/mnt/flatpak_app
+          state-dir: /hostfs/mnt/flatpak_state
+
+      - name: Build OCI bundle
+        run: flatpak build-bundle /hostfs/mnt/repo ./image "${{ matrix.app.id }}" stable --oci
+
+      - name: Login to registry
+        run: printf '%s' "$REGISTRY_PASSWORD" | regctl registry login artifacts.flat.software -u "$REGISTRY_USERNAME" --pass-stdin
+        env:
+          REGISTRY_USERNAME: ${{ vars.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push OCI tags
+        run: |
+          ID="${{ matrix.app.id }}"
+          ID_LOWER="${{ matrix.app.id_lower }}"
+          jq --arg ref "repo/$ID_LOWER:stable" '.manifests[0].annotations["org.opencontainers.image.ref.name"] = $ref' ./image/index.json > tmp.json
+          mv tmp.json ./image/index.json
+
+          version=$(xmllint --xpath 'string(//release[1]/@version)' "apps/$ID/$ID.metainfo.xml")
+          echo "Publishing $ID version $version"
+
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:latest"
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:stable"
+          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:$version"
+
+  deploy-website:
+    needs: [detect, build-standard, build-custom]
+    if: always() && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync catalog media and JSON
+        run: python3 tools/sync-website.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "yarn"
+          cache-dependency-path: website/yarn.lock
+
+      - name: Rebuild index and deploy website
+        working-directory: website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          yarn install --immutable
+          yarn home:db:build
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            yarn home:deploy
+          else
+            echo "::warning::CF_API_TOKEN is not set on this repo; skipped Cloudflare deploy after rebuilding index."
+          fi

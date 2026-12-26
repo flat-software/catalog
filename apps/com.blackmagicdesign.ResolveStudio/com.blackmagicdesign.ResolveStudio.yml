@@ -1,0 +1,175 @@
+app-id: com.blackmagicdesign.ResolveStudio
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: com.blackmagicdesign.ResolveStudio
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=pulseaudio
+  - --socket=wayland
+  - --socket=x11
+  - --device=dri
+  # USB license key.
+  - --device=usb
+  - --usb=vnd:096e
+  # Common media folders.
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  # Removable media and network shares.
+  - --filesystem=xdg-run/gvfs
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  # Writeable locations.
+  - --persist=.local/share/DaVinciResolve
+  - --persist=Documents/BlackmagicDesign
+  - --persist=Videos/CacheClip
+  - --persist=Videos/.gallery
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  # Dependencies.
+  - ../../shared/modules/glu/glu-9.json
+
+  - name: libxcrypt
+    buildsystem: autotools
+    config-opts:
+      - --enable-obsolete-api=glibc
+    cleanup:
+      - /include
+      - /lib/*.a
+      - /lib/*.la
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: git
+        url: https://github.com/besser82/libxcrypt.git
+        commit: 174c24d6e87aeae631bc0a7bb1ba983cf8def4de
+
+  - name: onetbb
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -Wno-dev
+      - -DTBB_TEST=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share/doc
+    sources:
+      - type: git
+        url: https://github.com/uxlfoundation/oneTBB.git
+        tag: v2023.3.0
+
+  # Resolve.
+  - name: resolve
+    buildsystem: simple
+    build-commands:
+      - pwd
+      - chmod +x setup.sh
+      - ./setup.sh
+
+      - |
+        for s in 16 32 64 128 256 512; do
+          install -Dm644 icon${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
+        done
+
+      - install -Dm755 resolve.sh /app/bin/${FLATPAK_ID}
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+
+    sources:
+      - type: archive
+        dest-filename: resolve.zip
+        url: http://localhost:5173/download/d1c3ff4332d14ffc904fbd7d1a80d6b9
+        sha256: 8cb1aea1c3d564f004a006c44c8f3fdc4f21b0cb14e8a598900a3f20e17db3cf
+        x-checker-data:
+          type: json
+          url: http://localhost:5173/version/stable
+          version-query: .version
+          url-query: .url
+
+      - type: file
+        path: shell/setup.sh
+
+      - type: file
+        path: shell/resolve.sh
+
+      - type: file
+        path: com.blackmagicdesign.ResolveStudio.desktop
+
+      - type: file
+        path: com.blackmagicdesign.ResolveStudio.metainfo.xml
+
+      - type: file
+        path: icons/icon16.png
+
+      - type: file
+        path: icons/icon32.png
+
+      - type: file
+        path: icons/icon64.png
+
+      - type: file
+        path: icons/icon128.png
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png
+
+  # AAC audio decoder bridge and encoder plugins (dvcp-aac + FDK-AAC).
+  - name: libfdk-aac
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=OFF
+      - -DBUILD_PROGRAMS=OFF
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DCMAKE_INSTALL_LIBDIR=lib
+    cleanup:
+      - /include
+      - /lib/*.a
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: git
+        url: https://github.com/mstorsjo/fdk-aac.git
+        tag: v3.0.0
+
+  - name: dvcp-aac
+    buildsystem: simple
+    build-commands:
+      - |
+        cmake -S . -B build -G Ninja \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DRESOLVE_SDK=/app/Developer/CodecPlugin/Examples/x264_encoder_plugin \
+          -DFDK_ROOT=/app
+      - cmake --build build
+      - ctest --test-dir build --output-on-failure
+      - install -Dm755 build/aac_decoder_probe.dvcp /app/IOPlugins/aac_decoder_probe.dvcp.bundle/Contents/Linux-x86-64/aac_decoder_probe.dvcp
+      - |
+        (cd encoder && patch -p1 < ../packaging/encoder-esds.patch)
+        install -d /app/IOPlugins/aac_fdk_plugin.dvcp.bundle/Contents/Linux-x86-64
+        (cd encoder/src && g++ -std=c++11 -O2 -fPIC -shared -I. -Iinclude -I/app/include \
+          plugin.cpp aac_encoder.cpp wrapper/host_api.cpp wrapper/plugin_api.cpp \
+          /app/lib/libfdk-aac.a -Wl,-z,defs -lpthread -lm \
+          -o /app/IOPlugins/aac_fdk_plugin.dvcp.bundle/Contents/Linux-x86-64/aac_fdk_plugin.dvcp)
+    sources:
+      - type: git
+        url: https://github.com/AquaroTorres/dvcp-aac.git
+        commit: 568a710b9efa60bb68caebf2d1964978bed8e4a7
+      - type: git
+        url: https://github.com/hexitnz/Resolve-Linux-Studio-AAC-FDK-Encoder-plugin.git
+        commit: 232a5e04cb605236541cf0cd08bde3eed9f1f20a
+        dest: encoder

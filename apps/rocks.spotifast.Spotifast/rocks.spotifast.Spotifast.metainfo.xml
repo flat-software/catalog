@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>rocks.spotifast.Spotifast</id>
+  <launchable type="desktop-id">rocks.spotifast.Spotifast.desktop</launchable>
+  <name>Spotifast</name>
+  <summary>A native Spotify client</summary>
+  <developer id="me.paolino">
+    <name>Carmine Paolino</name>
+  </developer>
+  <url type="homepage">https://spotifast.rocks/</url>
+  <url type="help">https://spotifast.rocks/getting-started/</url>
+  <url type="bugtracker">https://github.com/crmne/spotifast/issues</url>
+  <url type="vcs-browser">https://github.com/crmne/spotifast</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>A Spotify client written in Rust with no browser engine. It starts in well under a second, plays music on this computer, and controls other Spotify Connect devices.</p>
+    <p>Browse your library, search Spotify, edit playlists, manage the queue, and view lyrics. It also has keyboard shortcuts, media-key support, background playback, and a mini player for classic Winamp skins. Playback needs Spotify Premium.</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/crmne/spotifast/v0.19.0/docs/screenshot.png</image>
+      <caption>A playlist, with the queue open and a track playing on a remote speaker</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/crmne/spotifast/v0.19.0/docs/assets/images/winamp.png</image>
+      <caption>The mini player wearing the built-in Winamp skin</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#1ed760</color>
+    <color type="primary" scheme_preference="dark">#144a2a</color>
+  </branding>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.19.0" date="2026-12-25">
+      <url>https://github.com/crmne/spotifast/releases/tag/v0.19.0</url>
+      <description>
+        <p>Playback reliability and UI improvements:</p>
+        <ul>
+          <li>New Spotify-style player bar layout showing audio format, mini player button, and listening activity.</li>
+          <li>Added a sleep timer (5 to 60 minutes or end of track), word-by-word lyrics, Ctrl+K quick jump, and drag-and-drop albums into playlists.</li>
+          <li>Added Indonesian and Vietnamese translations.</li>
+          <li>Improved Spotify Connect handoff, faster large Liked Songs startup, chosen audio quality restoration, smoother long-list scrolling, and reduced Web API quota usage.</li>
+          <li>Improved Linux Soloist audio routing for screen sharing/mixers and restored Flatpak media keys.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

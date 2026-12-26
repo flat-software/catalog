@@ -1,0 +1,84 @@
+name: Check for updates
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Specific app ID to check (leave empty to check all)"
+        required: false
+        default: ""
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.plan.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          if [ -n "${{ inputs.app_id }}" ]; then
+            PLAN=$(python3 tools/changed-apps.py --app "${{ inputs.app_id }}" --mode check)
+          else
+            PLAN=$(python3 tools/changed-apps.py --all --mode check)
+          fi
+          echo "apps=$(echo "$PLAN" | jq -c '.all')" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: list
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJson(needs.list.outputs.apps) }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node for local update server
+        if: matrix.app.checker_uses_local_server
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.app.pre_build_node }}
+
+      - name: Run local update server
+        if: matrix.app.checker_uses_local_server
+        uses: JarvusInnovations/background-action@v1
+        with:
+          working-directory: apps/${{ matrix.app.id }}/${{ matrix.app.pre_build_dir }}
+          wait-on: ${{ matrix.app.pre_build_wait_on }}
+          run: |
+            npm ci
+            npm run start
+
+      - name: Run flatpak-external-data-checker (standard)
+        if: ${{ !matrix.app.checker_uses_local_server }}
+        uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        with:
+          args: --edit-only apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
+
+      - name: Run flatpak-external-data-checker (local server)
+        if: matrix.app.checker_uses_local_server
+        uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        with:
+          entrypoint: /bin/sh
+          args: >
+            -c "
+              echo '172.17.0.1 localhost' > /etc/hosts &&
+              exec /app/flatpak-external-data-checker --edit-only apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
+            "
+
+      - name: Open update PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: update/${{ matrix.app.id }}
+          delete-branch: true
+          commit-message: "Update ${{ matrix.app.id }}"
+          title: "Update ${{ matrix.app.id }}"
+          body: "Automated upstream update detected for `${{ matrix.app.id }}`."

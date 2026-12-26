@@ -1,0 +1,31 @@
+{
+  "id": "software.flat.Select",
+  "packaging": "hosted-oci",
+  "arches": ["x86_64"],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "software.flat.Select.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "verified",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ],
+    "tested": {
+      "version": "0.27.0",
+      "date": "2026-12-23",
+      "environment": "wayland-nvidia"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ]
+  }
+}

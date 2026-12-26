@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Determine which catalog apps to validate or build and emit GitHub Actions matrix JSON."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APPS_DIR = ROOT / "apps"
+
+
+def load_all_apps() -> dict[str, dict]:
+    apps: dict[str, dict] = {}
+    for d in sorted(APPS_DIR.iterdir()):
+        meta_path = d / "flatsoftware.json"
+        if d.is_dir() and meta_path.is_file():
+            apps[d.name] = json.loads(meta_path.read_text(encoding="utf-8"))
+    return apps
+
+
+def git_changed_files(base: str, head: str) -> list[str]:
+    if not base or set(base) == {"0"}:
+        return []
+    res = subprocess.run(
+        ["git", "diff", "--name-only", base, head],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return []
+    return [line.strip() for line in res.stdout.splitlines() if line.strip()]
+
+
+def matrix_entry(app_id: str, meta: dict) -> dict:
+    build = meta.get("build") or {}
+    pre = build.get("pre_build_service") or {}
+    return {
+        "id": app_id,
+        "id_lower": app_id.lower(),
+        "manifest": build.get("manifest") or f"{app_id}.yml",
+        "container": build.get("container") or "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+        "extra_disk_space": bool(build.get("extra_disk_space", False)),
+        "use_hostfs_mount": bool(build.get("use_hostfs_mount", False)),
+        "builder_action": build.get("builder_action") or "flatpak/flatpak-github-actions/flatpak-builder@v6",
+        "pre_build_dir": pre.get("working_directory") or "",
+        "pre_build_wait_on": pre.get("wait_on") or "",
+        "pre_build_node": str(pre.get("node_version") or "24"),
+        "checker_uses_local_server": bool(build.get("checker_uses_local_server", False)),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", default="", help="Git base SHA")
+    parser.add_argument("--head", default="HEAD", help="Git head SHA")
+    parser.add_argument("--app", default="", help="Explicit single app ID (for workflow_dispatch)")
+    parser.add_argument("--all", action="store_true", help="Include all apps")
+    parser.add_argument("--mode", choices=["validate", "build", "check"], default="build")
+    args = parser.parse_args()
+
+    all_apps = load_all_apps()
+
+    if args.app:
+        selected_ids = [args.app] if args.app in all_apps else []
+    elif args.all:
+        selected_ids = sorted(all_apps)
+    else:
+        changed = git_changed_files(args.base, args.head)
+        if args.mode == "validate" and any(
+            f.startswith(("tools/", "shared/", ".github/workflows/validate.yml")) for f in changed
+        ):
+            selected_ids = sorted(all_apps)
+        else:
+            touched = set()
+            for f in changed:
+                if f.startswith("apps/"):
+                    parts = f.split("/")
+                    if len(parts) >= 2 and parts[1] in all_apps:
+                        touched.add(parts[1])
+                elif f.startswith("shared/"):
+                    touched.update(all_apps.keys())
+            selected_ids = sorted(touched)
+
+    entries = [matrix_entry(aid, all_apps[aid]) for aid in selected_ids]
+    standard = [e for e in entries if not e["use_hostfs_mount"]]
+    custom = [e for e in entries if e["use_hostfs_mount"]]
+
+    out = {
+        "all": entries,
+        "standard": standard,
+        "custom": custom,
+        "has_standard": len(standard) > 0,
+        "has_custom": len(custom) > 0,
+        "has_any": len(entries) > 0,
+        "app_ids": selected_ids,
+    }
+    print(json.dumps(out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

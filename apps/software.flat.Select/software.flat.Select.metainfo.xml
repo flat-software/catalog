@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<component type="desktop-application">
+  <id>software.flat.Select</id>
+  <launchable type="desktop-id">software.flat.Select.desktop</launchable>
+  <name>Select</name>
+  <summary>Unofficial desktop client for Figma</summary>
+  <developer id="io.github.arximus88">
+    <name>Figma Linux Community</name>
+  </developer>
+  <url type="homepage">https://github.com/arximus88/figma-linux-next</url>
+  <url type="bugtracker">https://github.com/arximus88/figma-linux-next/issues</url>
+  <project_license>GPL-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Figma is the first interface design tool based in the browser, making it easier for
+    teams to create software.</p>
+
+    <p>NOTE: This wrapper is not verified by, affiliated with, or
+    supported by Figma, Inc.</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/software.flat.Select/b49ab1276559acea73eecf95f49b34eca8680b1b/screenshots/screenshot1.png</image>
+      <caption>The full power of Figma, now on Linux.</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/software.flat.Select/b49ab1276559acea73eecf95f49b34eca8680b1b/screenshots/screenshot2.png</image>
+      <caption>Customize the interface down to every color.</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/software.flat.Select/b49ab1276559acea73eecf95f49b34eca8680b1b/screenshots/screenshot3.png</image>
+      <caption>Supports display scaling and custom fonts.</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/software.flat.Select/b49ab1276559acea73eecf95f49b34eca8680b1b/screenshots/screenshot4.png</image>
+      <caption>Built-in themes from the community.</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">moderate</content_attribute>
+    <content_attribute id="social-contacts">intense</content_attribute>
+    <content_attribute id="money-purchasing">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.27.0" date="2026-12-07">
+      <description>
+        <p>Switched upstream to figma-linux-next (Electron 45.6.1 / Chromium 156, native Wayland support).</p>
+        <ul>
+          <li>Added MCP version history inspection and diffing tools (<code>get_version_tree</code>, <code>get_version_diff</code>, and paginated <code>get_versions</code>).</li>
+          <li>Hardened settings persistence, Chromium switch merging, URL handler quoting, and live <code>fontDirs</code> cache refresh.</li>
+          <li>Fixed window teardown memory growth and exceptions when closing windows via the window manager.</li>
+          <li>Fixed Sign Out and Community tab lifecycle.</li>
+          <li>Improved preload, IPC, permission, and token isolation.</li>
+          <li>Fixed MCP capture pump timeouts, duplicate file watchers, and <code>figma://</code> protocol handler recursion.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.5-2" date="2024-10-10" />
+    <release version="0.11.5-1" date="2024-10-10" />
+    <release version="0.11.5" date="2024-10-10" />
+  </releases>
+</component>
