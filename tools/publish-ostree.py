@@ -157,7 +157,7 @@ def sync_from_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
 
 
 def restore_latest_snapshot_refs(state_repo: Path, r2_uri: str, endpoint_url: str, pub_keyring: Path | None) -> bool:
-    """Recover refs/ and summary* from the latest clean R2 snapshot after an interrupted upload."""
+    """Recover refs/ and summary* from the latest clean R2 snapshot and drop orphan broken commits."""
     base = r2_uri.rstrip("/").rsplit("/", 1)[0]
     snaps_uri = f"{base}/snapshots/"
     env = s3_env()
@@ -173,6 +173,10 @@ def restore_latest_snapshot_refs(state_repo: Path, r2_uri: str, endpoint_url: st
         [line.split()[-1].rstrip("/") for line in res.stdout.splitlines() if "PRE " in line],
         reverse=True,
     )
+    before_commits = {
+        p.relative_to(state_repo).as_posix()
+        for p in (state_repo / "objects").rglob("*.commit*")
+    } if (state_repo / "objects").exists() else set()
     for ts in dirs[:5]:
         snap_uri = f"{base}/snapshots/{ts}"
         print(f"Attempting pre-flight recovery from snapshot {snap_uri}...", flush=True)
@@ -191,18 +195,31 @@ def restore_latest_snapshot_refs(state_repo: Path, r2_uri: str, endpoint_url: st
                 check=False,
             )
         ensure_ostree_dirs(state_repo)
+        # Drop unreachable orphan commits left behind by an interrupted prior upload
+        run(["ostree", f"--repo={state_repo}", "prune", "--refs-only"], check=False)
         chk = subprocess.run(["ostree", f"--repo={state_repo}", "fsck"], capture_output=True, text=True)
         if chk.returncode == 0:
             print(f"Recovered clean OSTree state from snapshot {snap_uri}.", flush=True)
+            after_commits = {
+                p.relative_to(state_repo).as_posix()
+                for p in (state_repo / "objects").rglob("*.commit*")
+            }
+            for orphan in sorted(before_commits - after_commits):
+                print(f"Removing orphan commit from R2: {orphan}", flush=True)
+                subprocess.run(
+                    ["aws", "s3", "rm", f"{r2_uri.rstrip('/')}/{orphan}", "--endpoint-url", endpoint_url],
+                    env=env,
+                    check=False,
+                )
             verify_repo_integrity(state_repo, pub_keyring)
             return True
     return False
 
 
 def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
-    """Upload immutable objects/deltas FIRST (never refs), then refs/summaries, then summary* LAST."""
+    """Upload leaf/tree objects first, then commits, then refs/summaries, then summary* LAST."""
     env = s3_env()
-    # 1. Pure immutable content (objects/, deltas/) — NEVER refs/, summaries/, config, or summary*
+    # 1a. Pure immutable leaf/tree objects and deltas — NEVER commits, refs, or summary*
     run_with_retry(
         [
             "aws", "s3", "sync",
@@ -217,10 +234,27 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
             "--exclude", "summaries/*",
             "--exclude", "config",
             "--exclude", "tmp/*",
+            "--exclude", "objects/*/*.commit",
+            "--exclude", "objects/*/*.commitmeta",
             "--cache-control", "public, max-age=31536000, immutable",
         ],
         env=env,
     )
+    # 1b. Commit objects ONLY after 100% of leaf/tree objects are safely on R2
+    if (state_repo / "objects").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "objects"), f"{r2_uri.rstrip('/')}/objects",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--exclude", "*",
+                "--include", "*/*.commit",
+                "--include", "*/*.commitmeta",
+                "--cache-control", "public, max-age=31536000, immutable",
+            ],
+            env=env,
+        )
     # 2. Mutable refs (--delete removes any healed/pruned refs) & summaries & config AFTER all objects exist
     if (state_repo / "refs").exists():
         run_with_retry(
