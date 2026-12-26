@@ -25,7 +25,7 @@ jobs:
       has_any: ${{ steps.plan.outputs.has_any }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 2
 
@@ -62,7 +62,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build Flatpak into single-app OSTree repo
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
@@ -76,7 +76,7 @@ jobs:
         run: tar -cf "${{ matrix.app.artifact_name }}.tar" repo
 
       - name: Upload OSTree artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.app.artifact_name }}
           path: ${{ matrix.app.artifact_name }}.tar
@@ -116,17 +116,17 @@ jobs:
           df -h
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node for pre-build service
         if: matrix.app.pre_build_dir != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.app.pre_build_node }}
 
       - name: Run pre-build service
         if: matrix.app.pre_build_dir != ''
-        uses: JarvusInnovations/background-action@v1
+        uses: JarvusInnovations/background-action@v2
         with:
           working-directory: apps/${{ matrix.app.id }}/${{ matrix.app.pre_build_dir }}
           wait-on: ${{ matrix.app.pre_build_wait_on }}
@@ -135,7 +135,7 @@ jobs:
             npm run start
 
       - name: Build Flatpak into single-app OSTree repo
-        uses: flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           arch: ${{ matrix.app.arch }}
           branch: stable
@@ -143,7 +143,7 @@ jobs:
           cache: false
           restore-cache: false
           build-bundle: false
-          repository-path: /hostfs/mnt/repo
+          repo-dir: /hostfs/mnt/repo
           build-dir: /hostfs/mnt/flatpak_app
           state-dir: /hostfs/mnt/flatpak_state
 
@@ -151,7 +151,7 @@ jobs:
         run: tar -C /hostfs/mnt -cf "${{ matrix.app.artifact_name }}.tar" repo
 
       - name: Upload OSTree artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.app.artifact_name }}
           path: ${{ matrix.app.artifact_name }}.tar
@@ -170,10 +170,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download built OSTree artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: built-artifacts
           pattern: ostree-*
@@ -226,15 +226,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Sync catalog media and JSON
         run: python3 tools/sync-website.py
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: "yarn"
           cache-dependency-path: website/yarn.lock
 

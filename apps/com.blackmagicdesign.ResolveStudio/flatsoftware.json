@@ -12,9 +12,8 @@
     "pre_build_service": {
       "working_directory": "downloadserver",
       "wait_on": "http-get://localhost:5173/info",
-      "node_version": "24"
+      "node_version": "26"
     },
-    "builder_action": "flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17",
     "use_hostfs_mount": true,
     "checker_uses_local_server": true
   },
