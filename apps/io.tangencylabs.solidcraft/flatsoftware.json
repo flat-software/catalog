@@ -1,18 +1,24 @@
 {
   "id": "io.tangencylabs.solidcraft",
   "packaging": "hosted",
-  "arches": ["x86_64", "aarch64"],
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "io.tangencylabs.solidcraft.yml",
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
     "disclosures": [],
-    "tested": null
+    "tested": {
+      "date": "2026-12-26",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

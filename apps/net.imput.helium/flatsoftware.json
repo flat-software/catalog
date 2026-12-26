@@ -1,20 +1,26 @@
 {
   "id": "net.imput.helium",
   "packaging": "hosted",
-  "arches": ["x86_64", "aarch64"],
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "net.imput.helium.yml",
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
+    "sandbox": "strict",
     "disclosures": [
       "secret-service-keyring"
     ],
-    "tested": null
+    "tested": {
+      "date": "2026-12-26",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

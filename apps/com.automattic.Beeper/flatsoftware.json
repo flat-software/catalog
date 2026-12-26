@@ -1,21 +1,27 @@
 {
   "id": "com.automattic.Beeper",
   "packaging": "extra-data",
-  "arches": ["x86_64", "aarch64"],
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "com.automattic.Beeper.yml",
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "verified",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "secret-service-keyring",
       "proprietary-extra-data"
     ],
-    "tested": null
+    "tested": {
+      "date": "2026-12-26",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

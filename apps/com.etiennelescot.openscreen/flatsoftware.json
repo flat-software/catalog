@@ -1,0 +1,24 @@
+{
+  "id": "com.etiennelescot.openscreen",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.etiennelescot.openscreen.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/editor.png",
+      "screenshots/recording.png"
+    ]
+  }
+}

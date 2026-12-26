@@ -1,0 +1,30 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice
+GenericName=Office Suite
+Comment=Create and edit documents, spreadsheets, presentations, and drawings
+Exec=libreoffice %U
+Icon=org.libreoffice.LibreOffice
+Terminal=false
+Categories=Office;WordProcessor;Spreadsheet;Presentation;
+Keywords=office;writer;calc;impress;draw;document;spreadsheet;presentation;docx;xlsx;pptx;odt;ods;odp;pdf;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.graphics;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/msword;application/vnd.ms-excel;application/vnd.ms-powerpoint;application/rtf;text/csv;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=Writer;Calc;Impress;Draw;
+
+[Desktop Action Writer]
+Name=New Text Document (Writer)
+Exec=libreoffice --writer
+
+[Desktop Action Calc]
+Name=New Spreadsheet (Calc)
+Exec=libreoffice --calc
+
+[Desktop Action Impress]
+Name=New Presentation (Impress)
+Exec=libreoffice --impress
+
+[Desktop Action Draw]
+Name=New Drawing (Draw)
+Exec=libreoffice --draw

@@ -1,18 +1,24 @@
 {
   "id": "app.concat.editor",
   "packaging": "hosted",
-  "arches": ["x86_64", "aarch64"],
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "app.concat.editor.yml",
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "verified",
     "wayland": "native",
-    "sandbox": "strict",
+    "sandbox": "disclosed",
     "disclosures": [],
-    "tested": null
+    "tested": {
+      "date": "2026-12-26",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

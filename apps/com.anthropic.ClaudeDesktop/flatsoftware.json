@@ -1,0 +1,28 @@
+{
+  "id": "com.anthropic.ClaudeDesktop",
+  "packaging": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.anthropic.ClaudeDesktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/overview.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

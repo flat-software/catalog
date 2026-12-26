@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.etiennelescot.openscreen</id>
+  <launchable type="desktop-id">com.etiennelescot.openscreen.desktop</launchable>
+  <name>OpenScreen</name>
+  <summary>Open-source screen recorder and demo editor with smooth zoom and annotations</summary>
+  <summary xml:lang="de">Open-Source-Bildschirmrekorder und Demo-Editor mit weichem Zoom und Anmerkungen</summary>
+  <summary xml:lang="es">Grabador de pantalla y editor de demos de código abierto con zoom fluido y anotaciones</summary>
+  <summary xml:lang="fr">Enregistreur d'écran et éditeur de démos open source avec zoom fluide et annotations</summary>
+  <summary xml:lang="ja">滑らかなズームと注釈機能を備えたオープンソースの画面録画・デモ編集アプリ</summary>
+  <summary xml:lang="zh-Hans">支持平滑缩放与标注的开源录屏与演示视频编辑器</summary>
+  <developer id="com.etiennelescot">
+    <name>OpenScreen</name>
+  </developer>
+  <url type="homepage">https://openscreen.dev/</url>
+  <url type="bugtracker">https://github.com/getopenscreen/openscreen/issues</url>
+  <url type="vcs-browser">https://github.com/getopenscreen/openscreen</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>OpenScreen is a free, open-source screen recorder and video demo editor designed for creating crisp product walkthroughs, tutorials, and software demos without subscriptions or watermarks.</p>
+    <p>Capture your screen or windows, apply smooth animated zoom keyframes, add callouts, webcam overlays, and custom backgrounds, and export high-resolution MP4 or GIF videos locally.</p>
+    <p xml:lang="de">OpenScreen ist ein freier Open-Source-Bildschirmrekorder und Video-Demo-Editor für gestochen scharfe Produktdemos und Tutorials — ohne Abo und ohne Wasserzeichen.</p>
+    <p xml:lang="de">Zeichnen Sie Bildschirm oder Fenster auf, fügen Sie animierte Zoom-Keyframes, Hinweise, Webcam-Overlays und Hintergründe hinzu und exportieren Sie lokal als MP4 oder GIF.</p>
+    <p xml:lang="es">OpenScreen es un grabador de pantalla y editor de demostraciones gratuito y de código abierto para crear tutoriales y recorridos de producto nítidos sin suscripciones ni marcas de agua.</p>
+    <p xml:lang="es">Captura tu pantalla o ventanas, aplica fotogramas clave de zoom animados, añade anotaciones, superposición de cámara y fondos personalizados, y exporta localmente en MP4 o GIF.</p>
+    <p xml:lang="fr">OpenScreen est un enregistreur d'écran et éditeur de démos libre permettant de créer des tutoriels et présentations produit soignés, sans abonnement ni filigrane.</p>
+    <p xml:lang="fr">Capturez votre écran ou vos fenêtres, appliquez des zooms fluides par images clés, ajoutez annotations, incrustation webcam et arrière-plans, puis exportez localement en MP4 ou GIF.</p>
+    <p xml:lang="ja">OpenScreenは、サブスクリプションや透かしなしで洗練された製品デモやチュートリアルを作成できる、無料・オープンソースの画面録画＆動画デモエディターです。</p>
+    <p xml:lang="ja">画面やウィンドウを録画し、滑らかなアニメーションズーム、注釈、Webカメラオーバーレイ、カスタム背景を追加して、高解像度のMP4またはGIFをローカルで書き出せます。</p>
+    <p xml:lang="zh-Hans">OpenScreen 是一款免费开源的录屏与产品演示编辑器，无需订阅、无水印即可制作清晰精致的软件教程和产品演示视频。</p>
+    <p xml:lang="zh-Hans">支持录制屏幕或窗口，添加平滑的缩放关键帧、标注、摄像头画中画和自定义背景，并在本地导出高清 MP4 或 GIF。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.etiennelescot.openscreen/screenshots/editor.png</image>
+      <caption>OpenScreen timeline editor with zoom keyframes, background styling, and export controls</caption>
+      <caption xml:lang="de">OpenScreen-Zeitleisten-Editor mit Zoom-Keyframes, Hintergrund-Styling und Exportoptionen</caption>
+      <caption xml:lang="es">Editor de línea de tiempo de OpenScreen con zoom animado, fondos y controles de exportación</caption>
+      <caption xml:lang="fr">Éditeur chronologique OpenScreen avec zooms animés, arrière-plans et options d'exportation</caption>
+      <caption xml:lang="ja">ズームキーフレーム・背景設定・書き出し機能を備えたOpenScreenタイムラインエディター</caption>
+      <caption xml:lang="zh-Hans">支持缩放关键帧、背景样式与导出控制的 OpenScreen 时间轴编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.etiennelescot.openscreen/screenshots/recording.png</image>
+      <caption>OpenScreen desktop capture and recording workspace</caption>
+      <caption xml:lang="de">OpenScreen-Aufnahme- und Bildschirm-Erfassungsbereich</caption>
+      <caption xml:lang="es">Espacio de captura y grabación de escritorio de OpenScreen</caption>
+      <caption xml:lang="fr">Espace de capture et d'enregistrement d'écran OpenScreen</caption>
+      <caption xml:lang="ja">OpenScreenのデスクトップキャプチャおよび録画ワークスペース</caption>
+      <caption xml:lang="zh-Hans">OpenScreen 桌面捕获与录制工作区</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Recorder</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="2.5.0" date="2026-12-18">
+      <url>https://github.com/getopenscreen/openscreen/releases/tag/v2.5.0</url>
+      <description>
+        <p>OpenScreen 2.5.0 with enhanced timeline editing, background segmentation, and high-resolution video export.</p>
+      </description>
+    </release>
+  </releases>
+</component>

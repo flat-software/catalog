@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.localsend.localsend_app</id>
+  <launchable type="desktop-id">org.localsend.localsend_app.desktop</launchable>
+  <name>LocalSend</name>
+  <summary>Share files and messages with nearby devices over your local network</summary>
+  <summary xml:lang="de">Dateien und Nachrichten im lokalen Netzwerk mit Geräten in der Nähe teilen</summary>
+  <summary xml:lang="es">Comparte archivos y mensajes con dispositivos cercanos en tu red local</summary>
+  <summary xml:lang="fr">Partagez des fichiers et des messages avec les appareils proches sur votre réseau local</summary>
+  <summary xml:lang="ja">ローカルネットワーク経由で近くのデバイスとファイルやメッセージを共有</summary>
+  <summary xml:lang="zh-Hans">通过局域网与附近设备共享文件和消息</summary>
+  <developer id="org.localsend">
+    <name>LocalSend</name>
+  </developer>
+  <url type="homepage">https://localsend.org/</url>
+  <url type="bugtracker">https://github.com/localsend/localsend/issues</url>
+  <url type="vcs-browser">https://github.com/localsend/localsend</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>LocalSend is a free, open-source cross-platform tool for sharing files, folders, and text with nearby devices over your local Wi-Fi or Ethernet network without an internet connection or third-party servers.</p>
+    <p>Transfers use end-to-end TLS encryption with on-the-fly certificate generation and work seamlessly across Linux, macOS, Windows, Android, and iOS.</p>
+    <p xml:lang="de">LocalSend ist ein freies, plattformübergreifendes Open-Source-Werkzeug zum Teilen von Dateien, Ordnern und Texten mit Geräten in der Nähe über WLAN oder Ethernet — ganz ohne Internetverbindung oder fremde Server.</p>
+    <p xml:lang="de">Übertragungen werden per TLS Ende-zu-Ende verschlüsselt und funktionieren nahtlos zwischen Linux, macOS, Windows, Android und iOS.</p>
+    <p xml:lang="es">LocalSend es una herramienta libre y de código abierto para compartir archivos, carpetas y texto con dispositivos cercanos a través de tu red Wi-Fi o Ethernet local, sin conexión a internet ni servidores de terceros.</p>
+    <p xml:lang="es">Las transferencias utilizan cifrado TLS de extremo a extremo y funcionan sin problemas entre Linux, macOS, Windows, Android e iOS.</p>
+    <p xml:lang="fr">LocalSend est un outil libre et multiplateforme permettant de partager fichiers, dossiers et textes avec les appareils à proximité sur votre réseau Wi-Fi ou Ethernet local, sans connexion Internet ni serveur tiers.</p>
+    <p xml:lang="fr">Les transferts utilisent un chiffrement TLS de bout en bout et fonctionnent de manière fluide entre Linux, macOS, Windows, Android et iOS.</p>
+    <p xml:lang="ja">LocalSendは、インターネット接続や外部サーバーを使わずに、ローカルのWi-Fiまたは有線LAN経由で近くのデバイスとファイル・フォルダ・テキストを共有できるオープンソースのクロスプラットフォームツールです。</p>
+    <p xml:lang="ja">転送はTLSでエンドツーエンド暗号化され、Linux、macOS、Windows、Android、iOS間でシームレスに動作します。</p>
+    <p xml:lang="zh-Hans">LocalSend 是一款免费开源的跨平台工具，无需互联网连接或第三方服务器，即可通过本地 Wi-Fi 或以太网与附近设备共享文件、文件夹和文本。</p>
+    <p xml:lang="zh-Hans">所有传输均采用端到端 TLS 加密，并在 Linux、macOS、Windows、Android 与 iOS 之间无缝协作。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.localsend.localsend_app/screenshots/transfer.png</image>
+      <caption>LocalSend nearby device discovery and file transfer interface</caption>
+      <caption xml:lang="de">LocalSend-Oberfläche für Geräteerkennung und Dateiübertragung</caption>
+      <caption xml:lang="es">Interfaz de descubrimiento de dispositivos cercanos y transferencia de archivos de LocalSend</caption>
+      <caption xml:lang="fr">Interface LocalSend de découverte des appareils proches et de transfert de fichiers</caption>
+      <caption xml:lang="ja">LocalSendの近隣デバイス検出およびファイル転送インターフェース</caption>
+      <caption xml:lang="zh-Hans">LocalSend 附近设备发现与文件传输界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="1.19.1" date="2026-12-10">
+      <url>https://github.com/localsend/localsend/releases/tag/v1.19.1</url>
+      <description>
+        <p>LocalSend 1.19.1 with stability improvements and cross-platform local transfer fixes.</p>
+      </description>
+    </release>
+  </releases>
+</component>
