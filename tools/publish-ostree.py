@@ -72,24 +72,16 @@ def ref_content_fingerprint(repo_dir: Path, ref: str) -> tuple[str, ...] | None:
 
 
 def ref_has_all_gpg_sigs(repo_dir: Path, ref: str, gpg_keys: list[str], gpg_homedir: str | None) -> bool:
-    """Return True if the existing commit for ref has valid signatures from every active GPG key."""
-    env = os.environ.copy()
-    if gpg_homedir:
-        env["GNUPGHOME"] = gpg_homedir
+    """Return True if the existing commit for ref already carries at least len(gpg_keys) detached GPG signatures."""
     res = subprocess.run(
-        ["ostree", f"--repo={repo_dir}", "show", ref],
-        env=env,
+        ["ostree", f"--repo={repo_dir}", "show", "--print-detached-metadata-key=ostree.gpgsigs", ref],
         capture_output=True,
         text=True,
     )
     if res.returncode != 0:
         return False
-    out = res.stdout.upper()
-    for key in gpg_keys:
-        key_id = key.strip().upper()[-16:]
-        if not key_id or key_id not in out:
-            return False
-    return "GOOD SIGNATURE" in out
+    sig_count = res.stdout.count("[byte ")
+    return sig_count >= len(gpg_keys)
 
 
 def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None, delete_imported: bool = False) -> int:
