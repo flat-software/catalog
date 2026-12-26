@@ -1,0 +1,66 @@
+app-id: com.flectar.mail
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: flectar-mail
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=com.canonical.Unity
+  - --talk-name=org.a11y.Bus
+
+modules:
+  - name: flectar-mail
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf flectar-mail.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - install -Dm755 stage/usr/bin/flectar-mail /app/libexec/flectar-mail
+      - mkdir -p /app/lib/flectar-mail
+      - cp -a stage/usr/lib/flectar-mail/. /app/lib/flectar-mail/
+      - ln -sf flectar-mail/libpdfium.so /app/lib/libpdfium.so
+      - install -Dm755 flectar-mail.sh /app/bin/flectar-mail
+      - install -Dm644 com.flectar.mail.desktop /app/share/applications/com.flectar.mail.desktop
+      - install -Dm644 com.flectar.mail.metainfo.xml /app/share/metainfo/com.flectar.mail.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.flectar.mail.svg
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.flectar.mail.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: flectar-mail.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-linux-x64.deb
+        sha256: 61f654b17b7b4efbed23fdcd4e574f9f44318eb125fa4bb55f13f41246eaa9cc
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/flectar/mail/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^flectar-mail-[0-9].*-linux-x64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: flectar-mail.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-linux-arm64.deb
+        sha256: ca0648211b7cd0d82c6e50e8834995b16aa39a5139adc64f15ead0d37d891b22
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/flectar/mail/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^flectar-mail-[0-9].*-linux-arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: flectar-mail.sh
+      - type: file
+        path: com.flectar.mail.desktop
+      - type: file
+        path: com.flectar.mail.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

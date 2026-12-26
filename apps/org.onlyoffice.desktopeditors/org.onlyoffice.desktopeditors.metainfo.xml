@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.onlyoffice.desktopeditors</id>
+  <launchable type="desktop-id">org.onlyoffice.desktopeditors.desktop</launchable>
+  <name>ONLYOFFICE Desktop Editors</name>
+  <summary>Modern office suite for documents, spreadsheets, presentations, and PDFs</summary>
+  <summary xml:lang="de">Moderne Office-Suite für Dokumente, Tabellen, Präsentationen und PDFs</summary>
+  <summary xml:lang="es">Suite ofimática moderna para documentos, hojas de cálculo, presentaciones y PDF</summary>
+  <summary xml:lang="fr">Suite bureautique moderne pour documents, tableurs, présentations et PDF</summary>
+  <summary xml:lang="ja">文書・表計算・プレゼンテーション・PDF対応のモダンオフィススイート</summary>
+  <summary xml:lang="zh-Hans">集文档、表格、演示与 PDF 编辑于一体的现代开源办公套件</summary>
+  <developer id="org.onlyoffice">
+    <name>Ascensio System SIA</name>
+  </developer>
+  <url type="homepage">https://www.onlyoffice.com/desktop.aspx</url>
+  <url type="bugtracker">https://github.com/ONLYOFFICE/DesktopEditors/issues</url>
+  <url type="vcs-browser">https://github.com/ONLYOFFICE/DesktopEditors</url>
+  <project_license>AGPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>ONLYOFFICE Desktop Editors is an open-source office suite combining text documents, spreadsheets, presentations, fillable forms, and PDF editing in a single tabbed workspace.</p>
+    <p>Engineered for high fidelity with Microsoft Office formats (DOCX, XLSX, PPTX) as well as OpenDocument formats, packaged here on Freedesktop 26.08 with a tightened sandbox that avoids broad host filesystem access.</p>
+    <p xml:lang="de">ONLYOFFICE Desktop Editors ist eine quelloffene Office-Suite für Textdokumente, Tabellenkalkulationen, Präsentationen, ausfüllbare Formulare und PDF-Bearbeitung in einer übersichtlichen Tab-Oberfläche.</p>
+    <p xml:lang="de">Entwickelt für höchste Kompatibilität mit Microsoft-Office-Formaten (DOCX, XLSX, PPTX) sowie OpenDocument-Formaten, hier mit verschärfter Flatpak-Sandbox ohne pauschalen Host-Dateizugriff.</p>
+    <p xml:lang="es">ONLYOFFICE Desktop Editors es una suite ofimática de código abierto que reúne documentos de texto, hojas de cálculo, presentaciones, formularios rellenables y edición de PDF en una sola ventana con pestañas.</p>
+    <p xml:lang="es">Diseñada para ofrecer máxima fidelidad con formatos de Microsoft Office (DOCX, XLSX, PPTX) y OpenDocument, empaquetada aquí con un sandbox reforzado sin acceso amplio al sistema.</p>
+    <p xml:lang="fr">ONLYOFFICE Desktop Editors est une suite bureautique open source réunissant traitement de texte, tableur, présentations, formulaires remplissables et édition PDF dans une interface à onglets.</p>
+    <p xml:lang="fr">Conçue pour une fidélité maximale aux formats Microsoft Office (DOCX, XLSX, PPTX) et OpenDocument, packagée ici avec un bac à sable renforcé sans accès global au système de fichiers.</p>
+    <p xml:lang="ja">ONLYOFFICE Desktop Editorsは、文書作成、表計算、プレゼンテーション、入力フォーム、PDF編集を1つのタブ型ワークスペースに統合したオープンソースのオフィススイートです。</p>
+    <p xml:lang="ja">Microsoft Office形式（DOCX、XLSX、PPTX）およびOpenDocument形式との高い互換性を備え、ホスト全体へのアクセスを避けた厳格なサンドボックスでパッケージ化しています。</p>
+    <p xml:lang="zh-Hans">ONLYOFFICE Desktop Editors 是一款开源桌面办公套件，在单一多标签界面中融合文本文档、电子表格、演示文稿、可填写表单与 PDF 编辑功能。</p>
+    <p xml:lang="zh-Hans">对 Microsoft Office 格式（DOCX、XLSX、PPTX）与 OpenDocument 格式具备高度兼容性，并在此以收紧后的 Flatpak 沙箱权限打包，避免宽泛的宿主机文件访问。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.onlyoffice.desktopeditors/screenshots/desktop-editors.png</image>
+      <caption>ONLYOFFICE Desktop Editors tabbed office suite</caption>
+      <caption xml:lang="de">ONLYOFFICE Desktop Editors Office-Suite mit Tabs</caption>
+      <caption xml:lang="es">Suite ofimática con pestañas de ONLYOFFICE Desktop Editors</caption>
+      <caption xml:lang="fr">Interface à onglets d'ONLYOFFICE Desktop Editors</caption>
+      <caption xml:lang="ja">タブ型ワークスペースのONLYOFFICE Desktop Editors</caption>
+      <caption xml:lang="zh-Hans">ONLYOFFICE Desktop Editors 多标签办公套件界面</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.onlyoffice.desktopeditors/screenshots/document-editor.png</image>
+      <caption>Document editing and formatting tools in ONLYOFFICE</caption>
+      <caption xml:lang="de">Dokumentbearbeitung und Formatierungswerkzeuge in ONLYOFFICE</caption>
+      <caption xml:lang="es">Edición de documentos y herramientas de formato en ONLYOFFICE</caption>
+      <caption xml:lang="fr">Édition de documents et outils de mise en forme dans ONLYOFFICE</caption>
+      <caption xml:lang="ja">ONLYOFFICEでの文書編集および書式設定ツール</caption>
+      <caption xml:lang="zh-Hans">ONLYOFFICE 中的文档编辑与排版工具</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="10.0.5" date="2026-11-13">
+      <url>https://github.com/ONLYOFFICE/DesktopEditors/releases</url>
+      <description>
+        <p>ONLYOFFICE Desktop Editors 10.0.5 packaged with dual-arch Linux support and tightened Flatpak sandbox permissions.</p>
+      </description>
+    </release>
+  </releases>
+</component>

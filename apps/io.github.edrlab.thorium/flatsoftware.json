@@ -1,0 +1,33 @@
+{
+  "id": "io.github.edrlab.thorium",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.edrlab.thorium.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access"
+    ],
+    "tested": {
+      "version": "3.5.1",
+      "date": "2026-12-26",
+      "environment": "ci-pending"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/library.png",
+      "screenshots/reader.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

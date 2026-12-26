@@ -1,0 +1,32 @@
+{
+  "id": "email.hyperbox.Hyperbox",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "email.hyperbox.Hyperbox.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ],
+    "tested": {
+      "version": "0.1.80",
+      "date": "2026-12-26",
+      "environment": "ci-pending"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/inbox-dark.png",
+      "screenshots/inbox-light.png"
+    ]
+  }
+}

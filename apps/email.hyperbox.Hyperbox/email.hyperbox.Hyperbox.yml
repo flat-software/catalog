@@ -1,0 +1,66 @@
+app-id: email.hyperbox.Hyperbox
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: hyperbox
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+
+modules:
+  - name: hyperbox
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage /app/hyperbox
+      - tar -xzf hyperbox.tar.gz -C stage
+      - cp -a stage/opt/hyperbox/. /app/hyperbox/
+      - install -Dm755 hyperbox.sh /app/bin/hyperbox
+      - install -Dm644 email.hyperbox.Hyperbox.desktop /app/share/applications/email.hyperbox.Hyperbox.desktop
+      - install -Dm644 email.hyperbox.Hyperbox.metainfo.xml /app/share/metainfo/email.hyperbox.Hyperbox.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/email.hyperbox.Hyperbox.svg
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/email.hyperbox.Hyperbox.png"
+        done
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: hyperbox.tar.gz
+        only-arches:
+          - x86_64
+        url: https://github.com/daedlock/hyperbox/releases/download/v0.1.80/hyperbox-0.1.80-x86_64.tar.gz
+        sha256: cd491130f737517c78281151ff42495fa45a2ec0ee1c65bbc7d0b0e0e59e4535
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/daedlock/hyperbox/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^hyperbox-[0-9].*-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        dest-filename: hyperbox.tar.gz
+        only-arches:
+          - aarch64
+        url: https://github.com/daedlock/hyperbox/releases/download/v0.1.80/hyperbox-0.1.80-aarch64.tar.gz
+        sha256: 7a3402d9df31b529ca42210ae3801f5605fd10874612bf77b90ea9a6aebed047
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/daedlock/hyperbox/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^hyperbox-[0-9].*-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: hyperbox.sh
+      - type: file
+        path: email.hyperbox.Hyperbox.desktop
+      - type: file
+        path: email.hyperbox.Hyperbox.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

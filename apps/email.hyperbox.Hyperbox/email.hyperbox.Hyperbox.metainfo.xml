@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>email.hyperbox.Hyperbox</id>
+  <launchable type="desktop-id">email.hyperbox.Hyperbox.desktop</launchable>
+  <name>Hyperbox</name>
+  <summary>Hyper-fast open-source email and calendar client written in Rust</summary>
+  <summary xml:lang="de">Ultraschneller Open-Source-E-Mail- und Kalender-Client in Rust</summary>
+  <summary xml:lang="es">Cliente ultrarrápido de correo y calendario de código abierto en Rust</summary>
+  <summary xml:lang="fr">Client open source ultra-rapide de messagerie et calendrier écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製の超高速オープンソースメール＆カレンダークライアント</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 编写的超高速开源邮件与日历客户端</summary>
+  <developer id="email.hyperbox">
+    <name>Hyperbox Contributors</name>
+  </developer>
+  <url type="homepage">https://github.com/daedlock/hyperbox</url>
+  <url type="bugtracker">https://github.com/daedlock/hyperbox/issues</url>
+  <url type="vcs-browser">https://github.com/daedlock/hyperbox</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Hyperbox is a fast, local-first desktop email and calendar client written in Rust with keyboard-driven workflows, command palette navigation, and instant full-text search.</p>
+    <p>Unify multiple email accounts, view calendars side-by-side, triage threads with vim-style shortcuts, and stay productive offline without browser overhead.</p>
+    <p xml:lang="de">Hyperbox ist ein schneller, lokal arbeitender E-Mail- und Kalender-Client in Rust mit tastaturorientierten Workflows, Befehlspalette und sofortiger Volltextsuche.</p>
+    <p xml:lang="de">Vereinen Sie mehrere E-Mail-Konten, sehen Sie Kalender nebeneinander, bearbeiten Sie Konversationen mit Vim-Kürzeln und arbeiten Sie offline ohne Browser-Ballast.</p>
+    <p xml:lang="es">Hyperbox es un cliente de correo y calendario rápido y local-first escrito en Rust, con flujos centrados en el teclado, paleta de comandos y búsqueda instantánea.</p>
+    <p xml:lang="es">Unifica varias cuentas de correo, consulta calendarios en paralelo, organiza hilos con atajos estilo Vim y trabaja sin conexión sin la carga de un navegador.</p>
+    <p xml:lang="fr">Hyperbox est un client desktop rapide et local-first de messagerie et calendrier écrit en Rust, pensé pour le clavier avec palette de commandes et recherche instantanée.</p>
+    <p xml:lang="fr">Unifiez plusieurs comptes e-mail, consultez vos agendas côte à côte, triez vos fils avec des raccourcis style Vim et travaillez hors ligne sans lourdeur de navigateur.</p>
+    <p xml:lang="ja">Hyperboxは、キーボード中心のワークフロー、コマンドパレット、瞬時の全文検索を備えたRust製の高速ローカルファーストメール＆カレンダークライアントです。</p>
+    <p xml:lang="ja">複数のメールアカウントを統合し、カレンダーを並べて表示しながら、Vim風ショートカットでスレッドを素早く処理でき、オフラインでも軽快に動作します。</p>
+    <p xml:lang="zh-Hans">Hyperbox 是一款以本地优先与键盘效率为核心的 Rust 开源桌面邮件与日历客户端，配备命令面板与即时全文搜索。</p>
+    <p xml:lang="zh-Hans">支持多账户统一收件箱、并排日历视图与 Vim 风格快捷键，无需浏览器内核开销即可流畅离线办公。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/email.hyperbox.Hyperbox/screenshots/inbox-dark.png</image>
+      <caption>Hyperbox inbox and message view in dark mode</caption>
+      <caption xml:lang="de">Hyperbox Posteingang und Nachrichtenansicht im dunklen Design</caption>
+      <caption xml:lang="es">Bandeja de entrada y lectura de mensajes de Hyperbox en modo oscuro</caption>
+      <caption xml:lang="fr">Boîte de réception et lecture des messages Hyperbox en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのHyperbox受信トレイとメッセージ表示</caption>
+      <caption xml:lang="zh-Hans">深色模式下的 Hyperbox 收件箱与邮件阅读视图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/email.hyperbox.Hyperbox/screenshots/inbox-light.png</image>
+      <caption>Hyperbox inbox and message view in light mode</caption>
+      <caption xml:lang="de">Hyperbox Posteingang und Nachrichtenansicht im hellen Design</caption>
+      <caption xml:lang="es">Bandeja de entrada y lectura de mensajes de Hyperbox en modo claro</caption>
+      <caption xml:lang="fr">Boîte de réception et lecture des messages Hyperbox en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのHyperbox受信トレイとメッセージ表示</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的 Hyperbox 收件箱与邮件阅读视图</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.1.80" date="2026-12-25">
+      <url>https://github.com/daedlock/hyperbox/releases/tag/v0.1.80</url>
+      <description>
+        <p>Hyperbox v0.1.80 with dual-arch Linux releases, command palette refinements, and calendar improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

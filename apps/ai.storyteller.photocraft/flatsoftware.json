@@ -1,0 +1,33 @@
+{
+  "id": "ai.storyteller.photocraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.photocraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "pictures-folder-access"
+    ],
+    "tested": {
+      "version": "0.24.6",
+      "date": "2026-12-26",
+      "environment": "ci-pending"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/canvas-dark.jpg",
+      "screenshots/adjustments.jpg",
+      "screenshots/export-light.jpg"
+    ]
+  }
+}
