@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Determine which catalog apps to validate or build and emit GitHub Actions matrix JSON."""
+"""Determine which catalog apps to validate, build (per-arch), or check and emit GitHub Actions matrix JSON."""
 
 from __future__ import annotations
 
@@ -10,6 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
+
+RUNNER_FOR_ARCH = {
+    "x86_64": "ubuntu-latest",
+    "aarch64": "ubuntu-24.04-arm",
+}
 
 
 def load_all_apps() -> dict[str, dict]:
@@ -35,7 +40,7 @@ def git_changed_files(base: str, head: str) -> list[str]:
     return [line.strip() for line in res.stdout.splitlines() if line.strip()]
 
 
-def matrix_entry(app_id: str, meta: dict) -> dict:
+def base_entry(app_id: str, meta: dict) -> dict:
     build = meta.get("build") or {}
     pre = build.get("pre_build_service") or {}
     return {
@@ -43,6 +48,7 @@ def matrix_entry(app_id: str, meta: dict) -> dict:
         "id_lower": app_id.lower(),
         "manifest": build.get("manifest") or f"{app_id}.yml",
         "container": build.get("container") or "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+        "arches": meta.get("arches") or ["x86_64"],
         "extra_disk_space": bool(build.get("extra_disk_space", False)),
         "use_hostfs_mount": bool(build.get("use_hostfs_mount", False)),
         "builder_action": build.get("builder_action") or "flatpak/flatpak-github-actions/flatpak-builder@v6",
@@ -51,6 +57,20 @@ def matrix_entry(app_id: str, meta: dict) -> dict:
         "pre_build_node": str(pre.get("node_version") or "24"),
         "checker_uses_local_server": bool(build.get("checker_uses_local_server", False)),
     }
+
+
+def expand_arches(entries: list[dict]) -> list[dict]:
+    expanded: list[dict] = []
+    for e in entries:
+        for arch in e["arches"]:
+            if arch not in RUNNER_FOR_ARCH:
+                continue
+            item = dict(e)
+            item["arch"] = arch
+            item["runner"] = RUNNER_FOR_ARCH[arch]
+            item["artifact_name"] = f"ostree-{e['id']}-{arch}"
+            expanded.append(item)
+    return expanded
 
 
 def main() -> int:
@@ -85,9 +105,9 @@ def main() -> int:
                     touched.update(all_apps.keys())
             selected_ids = sorted(touched)
 
-    entries = [matrix_entry(aid, all_apps[aid]) for aid in selected_ids]
-    standard = [e for e in entries if not e["use_hostfs_mount"]]
-    custom = [e for e in entries if e["use_hostfs_mount"]]
+    entries = [base_entry(aid, all_apps[aid]) for aid in selected_ids]
+    standard = expand_arches([e for e in entries if not e["use_hostfs_mount"]])
+    custom = expand_arches([e for e in entries if e["use_hostfs_mount"]])
 
     out = {
         "all": entries,

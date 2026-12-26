@@ -1,4 +1,4 @@
-name: Build & Publish
+name: Build & Publish (OSTree)
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       app_id:
-        description: "Specific app ID to build (leave empty to build all standard apps)"
+        description: "Specific app ID to build (leave empty to build all)"
         required: false
         default: ""
 
@@ -29,7 +29,7 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Compute build matrix
+      - name: Compute per-arch build matrix
         id: plan
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -51,7 +51,7 @@ jobs:
   build-standard:
     needs: detect
     if: needs.detect.outputs.has_standard == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.app.runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -64,45 +64,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install regctl
-        run: |
-          curl -fsSL https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 -o /usr/bin/regctl
-          chmod 755 /usr/bin/regctl
-
-      - name: Build Flatpak
+      - name: Build Flatpak into single-app OSTree repo
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           branch: stable
           manifest-path: apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
           build-bundle: false
 
-      - name: Build OCI bundle
-        run: flatpak build-bundle ./repo ./image "${{ matrix.app.id }}" stable --oci
+      - name: Pack single-app OSTree repo
+        run: tar -cf "${{ matrix.app.artifact_name }}.tar" repo
 
-      - name: Login to registry
-        run: printf '%s' "$REGISTRY_PASSWORD" | regctl registry login artifacts.flat.software -u "$REGISTRY_USERNAME" --pass-stdin
-        env:
-          REGISTRY_USERNAME: ${{ vars.REGISTRY_USERNAME }}
-          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
-
-      - name: Push OCI tags
-        run: |
-          ID="${{ matrix.app.id }}"
-          ID_LOWER="${{ matrix.app.id_lower }}"
-          jq --arg ref "repo/$ID_LOWER:stable" '.manifests[0].annotations["org.opencontainers.image.ref.name"] = $ref' ./image/index.json > tmp.json
-          mv tmp.json ./image/index.json
-
-          version=$(xmllint --xpath 'string(//release[1]/@version)' "apps/$ID/$ID.metainfo.xml")
-          echo "Publishing $ID version $version"
-
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:latest"
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:stable"
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:$version"
+      - name: Upload OSTree artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app.artifact_name }}
+          path: ${{ matrix.app.artifact_name }}.tar
+          retention-days: 2
 
   build-custom:
     needs: detect
     if: needs.detect.outputs.has_custom == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.app.runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -135,11 +117,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install regctl
-        run: |
-          curl -fsSL https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64 -o /usr/bin/regctl
-          chmod 755 /usr/bin/regctl
-
       - name: Setup Node for pre-build service
         if: matrix.app.pre_build_dir != ''
         uses: actions/setup-node@v4
@@ -156,7 +133,7 @@ jobs:
             npm ci
             npm run start
 
-      - name: Build Flatpak
+      - name: Build Flatpak into single-app OSTree repo
         uses: flat-software/flatpak-github-actions/flatpak-builder@ec278db8426760cd515fa3bdca50f95fae690b17
         with:
           branch: stable
@@ -168,32 +145,82 @@ jobs:
           build-dir: /hostfs/mnt/flatpak_app
           state-dir: /hostfs/mnt/flatpak_state
 
-      - name: Build OCI bundle
-        run: flatpak build-bundle /hostfs/mnt/repo ./image "${{ matrix.app.id }}" stable --oci
+      - name: Pack single-app OSTree repo
+        run: tar -C /hostfs/mnt -cf "${{ matrix.app.artifact_name }}.tar" repo
 
-      - name: Login to registry
-        run: printf '%s' "$REGISTRY_PASSWORD" | regctl registry login artifacts.flat.software -u "$REGISTRY_USERNAME" --pass-stdin
-        env:
-          REGISTRY_USERNAME: ${{ vars.REGISTRY_USERNAME }}
-          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Upload OSTree artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app.artifact_name }}
+          path: ${{ matrix.app.artifact_name }}.tar
+          retention-days: 2
 
-      - name: Push OCI tags
-        run: |
-          ID="${{ matrix.app.id }}"
-          ID_LOWER="${{ matrix.app.id_lower }}"
-          jq --arg ref "repo/$ID_LOWER:stable" '.manifests[0].annotations["org.opencontainers.image.ref.name"] = $ref' ./image/index.json > tmp.json
-          mv tmp.json ./image/index.json
-
-          version=$(xmllint --xpath 'string(//release[1]/@version)' "apps/$ID/$ID.metainfo.xml")
-          echo "Publishing $ID version $version"
-
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:latest"
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:stable"
-          regctl image copy ocidir://image:stable "artifacts.flat.software/flatpaks/$ID_LOWER:$version"
-
-  deploy-website:
+  publish-ostree:
     needs: [detect, build-standard, build-custom]
     if: always() && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
+    concurrency:
+      group: publish-ostree
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built OSTree artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: built-artifacts
+          pattern: ostree-*
+
+      - name: Unpack built repos
+        run: |
+          mkdir -p unpacked
+          i=0
+          for tarfile in built-artifacts/*/*.tar; do
+            i=$((i + 1))
+            mkdir -p "unpacked/repo-$i"
+            tar -xf "$tarfile" -C "unpacked/repo-$i"
+          done
+          ls -la unpacked
+
+      - name: Publish signed OSTree repository to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+          OSTREE_GPG_PRIVATE_KEY: ${{ secrets.OSTREE_GPG_PRIVATE_KEY }}
+          OSTREE_GPG_KEY_ID: ${{ vars.OSTREE_GPG_KEY_ID }}
+        run: |
+          if [ -z "$OSTREE_GPG_PRIVATE_KEY" ] || [ -z "$R2_OSTREE_URI" ] || [ -z "$R2_ENDPOINT_URL" ] || [ -z "$AWS_ACCESS_KEY_ID" ]; then
+            echo "::warning::OSTree R2/GPG secrets are not configured yet; running local unsigned/test verification only."
+            python3 tools/publish-ostree.py --self-test
+            exit 0
+          fi
+
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+            unzip -q /tmp/awscliv2.zip -d /tmp
+            /tmp/aws/install
+          fi
+
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          printf '%s' "$OSTREE_GPG_PRIVATE_KEY" | base64 -d | gpg --batch --import
+
+          ARGS=(--state-dir /tmp/ostree-state --gpg-key "$OSTREE_GPG_KEY_ID" --gpg-homedir "$GNUPGHOME")
+          for d in unpacked/repo-*/repo; do
+            ARGS+=(--built-repo "$d")
+          done
+          python3 tools/publish-ostree.py "${ARGS[@]}"
+
+  deploy-website:
+    needs: [detect, publish-ostree]
+    if: needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -209,7 +236,7 @@ jobs:
           cache: "yarn"
           cache-dependency-path: website/yarn.lock
 
-      - name: Rebuild index and deploy website
+      - name: Rebuild catalog and deploy website
         working-directory: website
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -219,5 +246,5 @@ jobs:
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             yarn home:deploy
           else
-            echo "::warning::CF_API_TOKEN is not set on this repo; skipped Cloudflare deploy after rebuilding index."
+            echo "::warning::CF_API_TOKEN is not set on this repo; skipped Cloudflare deploy."
           fi

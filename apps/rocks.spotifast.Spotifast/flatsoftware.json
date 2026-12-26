@@ -1,7 +1,10 @@
 {
   "id": "rocks.spotifast.Spotifast",
-  "packaging": "hosted-oci",
-  "arches": ["x86_64", "aarch64"],
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "rocks.spotifast.Spotifast.yml",

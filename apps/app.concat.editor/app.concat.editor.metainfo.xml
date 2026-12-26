@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.concat.editor</id>
+  <launchable type="desktop-id">app.concat.editor.desktop</launchable>
+  <name>Concat</name>
+  <summary>Open-source GPU-accelerated video editor built in Rust</summary>
+  <summary xml:lang="de">GPU-beschleunigter Open-Source-Videoeditor in Rust</summary>
+  <summary xml:lang="es">Editor de vídeo de código abierto acelerado por GPU en Rust</summary>
+  <summary xml:lang="fr">Éditeur vidéo open source accéléré par GPU écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のGPUアクセラレーション対応オープンソース動画編集ソフト</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 开发的开源 GPU 加速视频剪辑软件</summary>
+  <developer id="app.concat">
+    <name>Concat Contributors</name>
+  </developer>
+  <url type="homepage">https://concatapp.com/</url>
+  <url type="bugtracker">https://github.com/jub0t/Concat/issues</url>
+  <url type="vcs-browser">https://github.com/jub0t/Concat</url>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Concat is a fast, open-source non-linear video editor written in Rust with GPU-accelerated playback, multi-track editing, transitions, keyframes, and stylized auto-captions.</p>
+    <p>Designed as a local-first CapCut alternative with optional on-device speech recognition, subtitle import, background removal, and up to 4K export without subscriptions or watermarks.</p>
+    <p xml:lang="de">Concat ist ein schneller, quelloffener Videoeditor in Rust mit GPU-beschleunigter Vorschau, Mehrspur-Timeline, Übergängen, Keyframes und automatischen Untertiteln.</p>
+    <p xml:lang="de">Entwickelt als lokale CapCut-Alternative mit SRT-Import, optionaler lokaler Spracherkennung und Export bis 4K ohne Wasserzeichen.</p>
+    <p xml:lang="es">Concat es un editor de vídeo no lineal rápido y de código abierto escrito en Rust con reproducción acelerada por GPU, edición multipista, transiciones y subtítulos automáticos.</p>
+    <p xml:lang="es">Diseñado como alternativa local a CapCut con importación SRT, reconocimiento de voz opcional en el dispositivo y exportación hasta 4K sin marcas de agua.</p>
+    <p xml:lang="fr">Concat est un éditeur vidéo non linéaire rapide et open source écrit en Rust offrant montage multipiste, transitions, images clés et sous-titres automatiques stylisés.</p>
+    <p xml:lang="fr">Conçu comme alternative locale à CapCut avec import SRT, reconnaissance vocale locale optionnelle et export jusqu'en 4K sans filigrane.</p>
+    <p xml:lang="ja">Concatは、GPU高速プレビュー、マルチトラック編集、トランジション、キーフレーム、自動字幕機能を備えたRust製オープンソース動画エディタです。</p>
+    <p xml:lang="ja">ローカル完結型のCapCut代替として設計され、SRT読み込み、オンデバイス音声認識、透かしなしの最大4K書き出しに対応します。</p>
+    <p xml:lang="zh-Hans">Concat 是一款使用 Rust 编写的高性能开源非线性视频编辑器，支持 GPU 加速预览、多轨道剪辑、转场、关键帧与风格化自动字幕。</p>
+    <p xml:lang="zh-Hans">定位于本地优先的开源剪映替代品，支持 SRT 字幕导入、可选本地语音识别与最高 4K 无水印导出。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/editor-dark.png</image>
+      <caption>Multi-track timeline and preview in dark mode</caption>
+      <caption xml:lang="de">Mehrspur-Timeline und Vorschau im dunklen Modus</caption>
+      <caption xml:lang="es">Línea de tiempo multipista y vista previa en modo oscuro</caption>
+      <caption xml:lang="fr">Timeline multipiste et aperçu en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのマルチトラック・タイムラインとプレビュー</caption>
+      <caption xml:lang="zh-Hans">深色模式下的多轨道时间线与预览画面</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/editor.png</image>
+      <caption>Light mode video editing workspace</caption>
+      <caption xml:lang="de">Videobearbeitungs-Oberfläche im hellen Design</caption>
+      <caption xml:lang="es">Espacio de edición de vídeo en modo claro</caption>
+      <caption xml:lang="fr">Espace de montage vidéo en thème clair</caption>
+      <caption xml:lang="ja">ライトテーマの動画編集ワークスペース</caption>
+      <caption xml:lang="zh-Hans">浅色主题视频剪辑工作区</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.2.14" date="2026-12-09">
+      <url>https://github.com/jub0t/Concat/releases/tag/v0.2.14</url>
+      <description>
+        <p>Improved stylized caption rendering, added SRT subtitle import straight onto the timeline, and improved export settings and reliability.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,61 @@
+app-id: io.tangencylabs.solidcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: solidcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-documents
+  - --filesystem=/run/spnav.sock
+
+modules:
+  - name: solidcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/solidcraft /app/libexec/solidcraft
+      - install -Dm755 bin/solidcraft-cli /app/bin/solidcraft-cli
+      - install -Dm755 solidcraft.sh /app/bin/solidcraft
+      - install -Dm644 share/mime/packages/io.tangencylabs.solidcraft.xml /app/share/mime/packages/io.tangencylabs.solidcraft.xml
+      - install -Dm644 io.tangencylabs.solidcraft.desktop /app/share/applications/io.tangencylabs.solidcraft.desktop
+      - install -Dm644 io.tangencylabs.solidcraft.metainfo.xml /app/share/metainfo/io.tangencylabs.solidcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.tangencylabs.solidcraft.svg
+      - |
+        for s in 16 24 32 48 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.solidcraft.png"
+        done
+      - mkdir -p /app/share/doc && cp -R share/doc/solidcraft /app/share/doc/ || true
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/tangency-labs/solidcraft/releases/download/v0.73.0/solidcraft-0.73.0-linux-x86_64.tar.gz
+        sha256: 8f477fa8fbd3a3c5d46bf9e7d654323d6bd535a19412034d70fe9ee032d7d131
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tangency-labs/solidcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^solidcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/tangency-labs/solidcraft/releases/download/v0.73.0/solidcraft-0.73.0-linux-aarch64.tar.gz
+        sha256: e34268b7e731bd10e258cd059e17b418446b11284ab8193d1e52914b12ac0647
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tangency-labs/solidcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^solidcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: solidcraft.sh
+      - type: file
+        path: io.tangencylabs.solidcraft.desktop
+      - type: file
+        path: io.tangencylabs.solidcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

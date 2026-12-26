@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.yaak.Yaak</id>
+  <launchable type="desktop-id">app.yaak.Yaak.desktop</launchable>
+  <name>Yaak</name>
+  <summary>Offline, Git-friendly desktop API client</summary>
+  <summary xml:lang="de">Offline-fähiger, Git-freundlicher Desktop-API-Client</summary>
+  <summary xml:lang="es">Cliente de escritorio para APIs offline y compatible con Git</summary>
+  <summary xml:lang="fr">Client API de bureau hors ligne et compatible Git</summary>
+  <summary xml:lang="ja">オフライン対応・Git親和性の高いデスクトップAPIクライアント</summary>
+  <summary xml:lang="zh-Hans">离线优先且对 Git 友好的桌面 API 客户端</summary>
+  <developer id="app.yaak">
+    <name>Mountain Loop</name>
+  </developer>
+  <url type="homepage">https://yaak.app/</url>
+  <url type="help">https://yaak.app/docs</url>
+  <url type="bugtracker">https://github.com/mountain-loop/yaak/issues</url>
+  <url type="vcs-browser">https://github.com/mountain-loop/yaak</url>
+  <project_license>MIT AND LicenseRef-proprietary=https://yaak.app/pricing</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Yaak is a fast, native desktop API client built with Rust and Tauri for organizing and executing REST, GraphQL, gRPC, WebSocket, and Server-Sent Events requests.</p>
+    <p>Work offline with encrypted secrets, environment variables, Git-friendly directory sync, response chaining, and plugins without mandatory cloud accounts.</p>
+    <p xml:lang="de">Yaak ist ein schneller, nativer Desktop-API-Client auf Basis von Rust und Tauri für REST, GraphQL, gRPC, WebSockets und Server-Sent Events.</p>
+    <p xml:lang="de">Arbeiten Sie offline mit verschlüsselten Geheimnissen, Umgebungsvariablen, Git-Verzeichnissynchronisierung und Plugins ganz ohne Cloud-Zwang.</p>
+    <p xml:lang="es">Yaak es un cliente de API de escritorio rápido y nativo construido con Rust y Tauri para REST, GraphQL, gRPC, WebSockets y Server-Sent Events.</p>
+    <p xml:lang="es">Trabaja sin conexión con secretos cifrados, variables de entorno, sincronización de directorios con Git y complementos sin cuentas obligatorias en la nube.</p>
+    <p xml:lang="fr">Yaak est un client API de bureau rapide conçu avec Rust et Tauri pour organiser et exécuter vos requêtes REST, GraphQL, gRPC, WebSocket et SSE.</p>
+    <p xml:lang="fr">Travaillez hors ligne avec chiffrement des secrets, variables d'environnement, synchronisation Git et extensions sans compte cloud obligatoire.</p>
+    <p xml:lang="ja">YaakはRustとTauriで構築された高速なネイティブAPIクライアントで、REST・GraphQL・gRPC・WebSocket・SSEリクエストに対応します。</p>
+    <p xml:lang="ja">暗号化されたシークレット管理、環境変数、Gitディレクトリ同期、プラグイン機能をクラウドアカウント不要のオフライン環境で利用できます。</p>
+    <p xml:lang="zh-Hans">Yaak 是基于 Rust 和 Tauri 打造的轻量级桌面 API 客户端，支持 REST、GraphQL、gRPC、WebSocket 与 Server-Sent Events 请求。</p>
+    <p xml:lang="zh-Hans">支持本地加密密钥、环境变量、Git 目录同步与插件扩展，无需强制登录云端账号即可离线使用。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://yaak.app/static/screenshot.png</image>
+      <caption>Organize and inspect REST, GraphQL, gRPC, and WebSocket requests</caption>
+      <caption xml:lang="de">REST-, GraphQL-, gRPC- und WebSocket-Anfragen übersichtlich verwalten</caption>
+      <caption xml:lang="es">Organiza e inspecciona peticiones REST, GraphQL, gRPC y WebSocket</caption>
+      <caption xml:lang="fr">Organisez et inspectez vos requêtes REST, GraphQL, gRPC et WebSocket</caption>
+      <caption xml:lang="ja">REST・GraphQL・gRPC・WebSocketリクエストの整理と検証</caption>
+      <caption xml:lang="zh-Hans">高效组织与调试 REST、GraphQL、gRPC 与 WebSocket 请求</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="2026.9.1" date="2026-11-01">
+      <url>https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1</url>
+      <description>
+        <p>Updated the bundled Node.js runtime and HTTP engine to patch a Brotli decoder vulnerability (CVE-2026-111497).</p>
+      </description>
+    </release>
+  </releases>
+</component>

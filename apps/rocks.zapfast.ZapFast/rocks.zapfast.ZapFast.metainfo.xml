@@ -4,6 +4,11 @@
   <launchable type="desktop-id">rocks.zapfast.ZapFast.desktop</launchable>
   <name>ZapFast</name>
   <summary>A native WhatsApp client</summary>
+  <summary xml:lang="de">Nativer WhatsApp-Client in Rust</summary>
+  <summary xml:lang="es">Cliente nativo de WhatsApp escrito en Rust</summary>
+  <summary xml:lang="fr">Client WhatsApp natif écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のネイティブWhatsAppクライアント</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 编写的原生 WhatsApp 客户端</summary>
   <developer id="me.paolino">
     <name>Carmine Paolino</name>
   </developer>
@@ -16,15 +21,35 @@
   <description>
     <p>A native WhatsApp companion for Linux, macOS and Windows, written in Rust without a browser engine. Link your phone to read and send messages.</p>
     <p>Browse chats, search your local archive, send attachments and voice messages, and use emoji, GIFs and stickers. Closing the window can keep the connection running in the system tray. ZapFast is an independent project, not affiliated with WhatsApp or Meta.</p>
+    <p xml:lang="de">Ein nativer Desktop-Client für WhatsApp in Rust ohne Browser-Engine. Verknüpfen Sie Ihr Smartphone, um Nachrichten sofort zu lesen und zu senden.</p>
+    <p xml:lang="de">Durchsuchen Sie Ihr lokal verschlüsseltes Archiv, senden Sie Anhänge und Sprachnachrichten und halten Sie die Verbindung im Systembereich aktiv. Unabhängiges Projekt, nicht mit WhatsApp oder Meta verbunden.</p>
+    <p xml:lang="es">Un cliente nativo de WhatsApp para escritorio escrito en Rust sin motor de navegador. Vincula tu teléfono para leer y enviar mensajes al instante.</p>
+    <p xml:lang="es">Explora chats, busca en tu archivo local cifrado, envía adjuntos y notas de voz, y mantén la conexión activa en la bandeja del sistema. Proyecto independiente no afiliado a WhatsApp ni Meta.</p>
+    <p xml:lang="fr">Un client WhatsApp de bureau natif écrit en Rust sans moteur de navigateur. Associez votre téléphone pour lire et envoyer vos messages instantanément.</p>
+    <p xml:lang="fr">Parcourez vos discussions, recherchez dans votre archive locale chiffrée, envoyez fichiers et messages vocaux, et gardez l'application dans la zone de notification. Projet indépendant non affilié à WhatsApp ou Meta.</p>
+    <p xml:lang="ja">ブラウザエンジンを使わずRustで書かれたネイティブWhatsAppデスクトップクライアントです。スマートフォンと連携して軽快にメッセージを送受信できます。</p>
+    <p xml:lang="ja">暗号化されたローカル履歴の検索、添付ファイル・音声メッセージ送信、システムトレイ常駐に対応しています。WhatsAppおよびMetaとは無関係の独立プロジェクトです。</p>
+    <p xml:lang="zh-Hans">无需浏览器内核、使用 Rust 编写的原生桌面 WhatsApp 客户端。关联手机即可高速收发消息。</p>
+    <p xml:lang="zh-Hans">支持加密本地消息检索、附件与语音消息发送、表情贴纸及系统托盘后台保活。本项目独立开发，与 WhatsApp 或 Meta 无关。</p>
   </description>
   <screenshots>
     <screenshot type="default">
       <image>https://raw.githubusercontent.com/crmne/zapfast/v0.22.2/docs/screenshot.png</image>
       <caption>A conversation with pictures, voice messages and replies</caption>
+      <caption xml:lang="de">Chat mit Bildern, Sprachnachrichten und Antworten</caption>
+      <caption xml:lang="es">Conversación con fotos, notas de voz y respuestas</caption>
+      <caption xml:lang="fr">Conversation avec images, messages vocaux et réponses</caption>
+      <caption xml:lang="ja">写真・音声メッセージ・返信を含むチャット画面</caption>
+      <caption xml:lang="zh-Hans">支持图片、语音消息与引用的聊天界面</caption>
     </screenshot>
     <screenshot>
       <image>https://raw.githubusercontent.com/crmne/zapfast/v0.22.2/docs/screenshot-light.png</image>
       <caption>Light theme</caption>
+      <caption xml:lang="de">Helles Design</caption>
+      <caption xml:lang="es">Tema claro</caption>
+      <caption xml:lang="fr">Thème clair</caption>
+      <caption xml:lang="ja">ライトテーマ</caption>
+      <caption xml:lang="zh-Hans">浅色主题</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1">

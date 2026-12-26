@@ -1,0 +1,24 @@
+{
+  "id": "app.yaak.Yaak",
+  "packaging": "extra-data",
+  "arches": ["x86_64", "aarch64"],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "app.yaak.Yaak.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": [
+      "proprietary-extra-data"
+    ],
+    "tested": null
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png"
+    ]
+  }
+}
