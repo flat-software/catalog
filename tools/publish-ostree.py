@@ -50,7 +50,7 @@ def list_refs(repo_dir: Path) -> list[str]:
 
 
 def ref_content_fingerprint(repo_dir: Path, ref: str) -> tuple[str, ...] | None:
-    """Return a deterministic fingerprint of a ref's full file tree + Flatpak commit metadata."""
+    """Return a deterministic fingerprint of a ref's full file tree + extra-data commit metadata."""
     ls = subprocess.run(
         ["ostree", f"--repo={repo_dir}", "ls", "-C", ref, "/"],
         capture_output=True,
@@ -62,24 +62,26 @@ def ref_content_fingerprint(repo_dir: Path, ref: str) -> tuple[str, ...] | None:
     if len(root_line) < 6:
         return None
     dirtree, dirmeta = root_line[-3], root_line[-2]
-    meta_vals: list[str] = [dirtree, dirmeta]
-    for key in ("xa.metadata", "xa.extra-data", "xa.appdata-version", "xa.appdata-license"):
-        m = subprocess.run(
-            ["ostree", f"--repo={repo_dir}", "show", f"--print-metadata-key={key}", ref],
-            capture_output=True,
-            text=True,
-        )
-        meta_vals.append(m.stdout.strip() if m.returncode == 0 else "")
-    return tuple(meta_vals)
+    m = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "show", "--print-metadata-key=xa.extra-data", ref],
+        capture_output=True,
+        text=True,
+    )
+    extra_data = m.stdout.strip() if m.returncode == 0 else ""
+    return (dirtree, dirmeta, extra_data)
 
 
 def ref_has_all_gpg_sigs(repo_dir: Path, ref: str, gpg_keys: list[str], gpg_homedir: str | None) -> bool:
     """Return True if the existing commit for ref has valid signatures from every active GPG key."""
-    cmd = ["ostree", f"--repo={repo_dir}", "show"]
+    env = os.environ.copy()
     if gpg_homedir:
-        cmd.append(f"--gpg-homedir={gpg_homedir}")
-    cmd.append(ref)
-    res = subprocess.run(cmd, capture_output=True, text=True)
+        env["GNUPGHOME"] = gpg_homedir
+    res = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "show", ref],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
     if res.returncode != 0:
         return False
     out = res.stdout.upper()
