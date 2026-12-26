@@ -108,6 +108,13 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             for pattern, reason in FORBIDDEN_FINISH_ARGS:
                 if pattern.search(token):
                     errors.append(f"{app_id}: forbidden finish-arg {token!r} ({reason})")
+        # Electron apps shipping app.asar must strip app-update.yml to disable electron-updater
+        combined_build_text = manifest_text
+        apply_extra_path = app_dir / "apply_extra.sh"
+        if apply_extra_path.is_file():
+            combined_build_text += "\n" + apply_extra_path.read_text(encoding="utf-8", errors="ignore")
+        if "app.asar" in combined_build_text and "app-update.yml" not in combined_build_text:
+            errors.append(f"{app_id}: Electron app referencing app.asar must remove resources/app-update.yml to disable auto-updater")
 
     # Parse metainfo XML
     if metainfo_path.is_file():

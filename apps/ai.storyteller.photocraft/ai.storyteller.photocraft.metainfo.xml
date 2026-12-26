@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.photocraft</id>
+  <launchable type="desktop-id">ai.storyteller.photocraft.desktop</launchable>
+  <name>PhotoCraft</name>
+  <summary>Open-source photo and layered PSD image editor written in Rust</summary>
+  <summary xml:lang="de">Quelloffener Foto- und Ebenen-Bildeditor für PSD-Dateien in Rust</summary>
+  <summary xml:lang="es">Editor de fotos e imágenes PSD con capas de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Éditeur photo et PSD multicouche open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース写真・レイヤーPSD画像エディタ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源照片与多层 PSD 图像编辑器</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://github.com/storytold/photocraft</url>
+  <url type="bugtracker">https://github.com/storytold/photocraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/photocraft</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>PhotoCraft is a fast, open-source photo and raster graphics editor written from scratch in pure Rust with non-destructive adjustment layers, masks, layer styles, typography, and vector shapes.</p>
+    <p>Open and edit PSD, PSB, Krita, OpenRaster, PNG, JPEG, WebP, AVIF, TIFF, and EXR files with GPU-accelerated canvas rendering and zero network permissions required.</p>
+    <p xml:lang="de">PhotoCraft ist ein schneller, quelloffener Foto- und Rastergrafik-Editor in reinem Rust mit nicht-destruktiven Einstellungsebenen, Masken, Ebenenstilen, Typografie und Vektorformen.</p>
+    <p xml:lang="de">Öffnen und bearbeiten Sie PSD-, PSB-, Krita-, OpenRaster-, PNG-, JPEG-, WebP-, AVIF-, TIFF- und EXR-Dateien mit GPU-beschleunigter Darstellung und komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">PhotoCraft es un editor rápido y de código abierto de fotografía y gráficos rasterizados escrito en Rust puro, con capas de ajuste no destructivas, máscaras, estilos de capa, tipografía y vectores.</p>
+    <p xml:lang="es">Abre y edita archivos PSD, PSB, Krita, OpenRaster, PNG, JPEG, WebP, AVIF, TIFF y EXR con lienzo acelerado por GPU y sin requerir permisos de red.</p>
+    <p xml:lang="fr">PhotoCraft est un éditeur photo et graphique raster rapide et open source écrit entièrement en Rust, avec calques de réglage non destructifs, masques, styles de calque, typographie et formes vectorielles.</p>
+    <p xml:lang="fr">Ouvrez et modifiez vos fichiers PSD, PSB, Krita, OpenRaster, PNG, JPEG, WebP, AVIF, TIFF et EXR avec un canevas accéléré par GPU et sans aucune permission réseau.</p>
+    <p xml:lang="ja">PhotoCraftは、非破壊調整レイヤー、マスク、レイヤースタイル、タイポグラフィ、ベクター図形を備えた純粋なRust製の高速オープンソース写真・画像エディタです。</p>
+    <p xml:lang="ja">PSD、PSB、Krita、OpenRaster、PNG、JPEG、WebP、AVIF、TIFF、EXRをGPUアクセラレーション付きキャンバスで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">PhotoCraft 是一款用纯 Rust 从零编写的高速开源照片与光栅图像编辑器，支持无损调整图层、蒙版、图层样式、文字排版与矢量图形。</p>
+    <p xml:lang="zh-Hans">支持打开与编辑 PSD、PSB、Krita、OpenRaster、PNG、JPEG、WebP、AVIF、TIFF 与 EXR 文件，配备 GPU 加速画布且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/ai.storyteller.photocraft/screenshots/canvas-dark.jpg</image>
+      <caption>PhotoCraft layered editing workspace with typography and effects</caption>
+      <caption xml:lang="de">Ebenen-Arbeitsbereich von PhotoCraft mit Typografie und Effekten</caption>
+      <caption xml:lang="es">Espacio de edición por capas en PhotoCraft con tipografía y efectos</caption>
+      <caption xml:lang="fr">Espace d'édition multicouche PhotoCraft avec typographie et effets</caption>
+      <caption xml:lang="ja">タイポグラフィとエフェクトを備えたPhotoCraftのレイヤー編集画面</caption>
+      <caption xml:lang="zh-Hans">PhotoCraft 多图层编辑工作区与排版效果</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/ai.storyteller.photocraft/screenshots/adjustments.jpg</image>
+      <caption>Non-destructive Levels, Vibrance, and live histogram adjustments</caption>
+      <caption xml:lang="de">Nicht-destruktive Tonwert- und Dynamik-Anpassungen mit Live-Histogramm</caption>
+      <caption xml:lang="es">Ajustes no destructivos de niveles y vibrancia con histograma en vivo</caption>
+      <caption xml:lang="fr">Réglages non destructifs des niveaux et de la vibrance avec histogramme en direct</caption>
+      <caption xml:lang="ja">リアルタイムヒストグラム付きの非破壊レベル・自然な彩度調整</caption>
+      <caption xml:lang="zh-Hans">带实时直方图的无损色阶与自然饱和度调整</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/ai.storyteller.photocraft/screenshots/export-light.jpg</image>
+      <caption>Light theme interface and export dialog</caption>
+      <caption xml:lang="de">Helles Design und Exportdialog</caption>
+      <caption xml:lang="es">Interfaz en tema claro y diálogo de exportación</caption>
+      <caption xml:lang="fr">Interface en thème clair et fenêtre d'exportation</caption>
+      <caption xml:lang="ja">ライトテーマのインターフェースとエクスポートダイアログ</caption>
+      <caption xml:lang="zh-Hans">浅色主题界面与导出对话框</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="0.24.6" date="2026-12-24">
+      <url>https://github.com/storytold/photocraft/releases/tag/v0.24.6</url>
+      <description>
+        <p>PhotoCraft v0.24.6 with dual-arch Linux releases, non-destructive filters, and PSD/PSB compatibility improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,77 @@
+app-id: co.hyprlab.Hylki
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: hylki
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.gnome.OnlineAccounts
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=com.canonical.Unity
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - ../../shared/modules/poppler.json
+  - name: hylki
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf hylki.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - install -Dm755 stage/usr/bin/hylki /app/libexec/hylki
+      - |
+        if [ -d stage/usr/share/locale ]; then
+          mkdir -p /app/share/locale
+          cp -a stage/usr/share/locale/. /app/share/locale/
+        fi
+        if [ -d stage/usr/share/hylki ]; then
+          mkdir -p /app/share/hylki
+          cp -a stage/usr/share/hylki/. /app/share/hylki/
+        fi
+      - install -Dm755 hylki.sh /app/bin/hylki
+      - install -Dm644 co.hyprlab.Hylki.desktop /app/share/applications/co.hyprlab.Hylki.desktop
+      - install -Dm644 co.hyprlab.Hylki.metainfo.xml /app/share/metainfo/co.hyprlab.Hylki.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/co.hyprlab.Hylki.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/co.hyprlab.Hylki.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/co.hyprlab.Hylki.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: hylki.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/hyprlab/hylki/releases/download/v2.3.0/hylki_2.3.0-1_amd64.deb
+        sha256: 7d22dc5ae265f63017d330bb979a62355e69686a91d9961eda6b30020a464d93
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/hyprlab/hylki/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^hylki_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: hylki.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/hyprlab/hylki/releases/download/v2.3.0/hylki_2.3.0-1_arm64.deb
+        sha256: 987e353373e03f8698cfd474ec378eb4566800add0d41b3b3f12e28299c7822c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/hyprlab/hylki/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^hylki_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: hylki.sh
+      - type: file
+        path: co.hyprlab.Hylki.desktop
+      - type: file
+        path: co.hyprlab.Hylki.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

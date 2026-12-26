@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>co.hyprlab.Hylki</id>
+  <launchable type="desktop-id">co.hyprlab.Hylki.desktop</launchable>
+  <name>Hylki</name>
+  <summary>A native Linux email client built with Rust, GTK4, and libadwaita</summary>
+  <summary xml:lang="de">Nativer Linux-E-Mail-Client mit Rust, GTK4 und libadwaita</summary>
+  <summary xml:lang="es">Cliente de correo nativo para Linux creado con Rust, GTK4 y libadwaita</summary>
+  <summary xml:lang="fr">Client de messagerie natif Linux conçu avec Rust, GTK4 et libadwaita</summary>
+  <summary xml:lang="ja">Rust・GTK4・libadwaitaで構築されたネイティブLinuxメールクライアント</summary>
+  <summary xml:lang="zh-Hans">采用 Rust、GTK4 与 libadwaita 打造的原生 Linux 邮件客户端</summary>
+  <developer id="co.hyprlab">
+    <name>Hyprlab</name>
+  </developer>
+  <url type="homepage">https://hylki.hyprlab.co/</url>
+  <url type="bugtracker">https://github.com/hyprlab/hylki/issues</url>
+  <url type="vcs-browser">https://github.com/hyprlab/hylki</url>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Hylki is a fast, zero-telemetry email and calendar client crafted natively for the Linux desktop with Rust, GTK4, and libadwaita.</p>
+    <p>Connect IMAP, POP3, JMAP, Gmail, iCloud, Microsoft 365, and Proton Bridge accounts with unified inboxes, full-mailbox search, rich-text and Markdown composition, and built-in PDF attachment previews.</p>
+    <p xml:lang="de">Hylki ist ein schneller, telemetriefreier E-Mail- und Kalender-Client, der mit Rust, GTK4 und libadwaita nativ für den Linux-Desktop entwickelt wurde.</p>
+    <p xml:lang="de">Verbinden Sie IMAP-, POP3-, JMAP-, Gmail-, iCloud-, Microsoft-365- und Proton-Bridge-Konten mit vereintem Posteingang, Volltextsuche, Rich-Text/Markdown-Editor und PDF-Vorschau.</p>
+    <p xml:lang="es">Hylki es un cliente de correo y calendario rápido y sin telemetría, diseñado de forma nativa para el escritorio Linux con Rust, GTK4 y libadwaita.</p>
+    <p xml:lang="es">Conecta cuentas IMAP, POP3, JMAP, Gmail, iCloud, Microsoft 365 y Proton Bridge con bandejas unificadas, búsqueda completa, redacción en texto enriquecido o Markdown y vista previa de PDF.</p>
+    <p xml:lang="fr">Hylki est un client e-mail et calendrier rapide et sans télémétrie, conçu nativement pour le bureau Linux avec Rust, GTK4 et libadwaita.</p>
+    <p xml:lang="fr">Connectez vos comptes IMAP, POP3, JMAP, Gmail, iCloud, Microsoft 365 et Proton Bridge avec boîtes unifiées, recherche intégrale, rédaction riche ou Markdown et aperçu PDF.</p>
+    <p xml:lang="ja">Hylkiは、Rust、GTK4、libadwaitaを用いてLinuxデスクトップ向けにネイティブ設計された高速でテレメトリなしのメール＆カレンダークライアントです。</p>
+    <p xml:lang="ja">IMAP、POP3、JMAP、Gmail、iCloud、Microsoft 365、Proton Bridgeに対応し、統合受信トレイ、全メール検索、リッチテキスト/Markdown作成、PDF添付プレビューを提供します。</p>
+    <p xml:lang="zh-Hans">Hylki 是一款使用 Rust、GTK4 与 libadwaita 为 Linux 桌面原生打造的高速无遥测邮件与日历客户端。</p>
+    <p xml:lang="zh-Hans">支持 IMAP、POP3、JMAP、Gmail、iCloud、Microsoft 365 与 Proton Bridge，提供统一收件箱、全邮箱检索、富文本/Markdown 撰写及内置 PDF 附件预览。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/co.hyprlab.Hylki/screenshots/inbox-light.png</image>
+      <caption>Hylki unified inbox and message reader in light mode</caption>
+      <caption xml:lang="de">Vereinter Posteingang und Nachrichtenansicht von Hylki im hellen Design</caption>
+      <caption xml:lang="es">Bandeja unificada y lector de mensajes de Hylki en modo claro</caption>
+      <caption xml:lang="fr">Boîte de réception unifiée et lecteur de messages Hylki en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのHylki統合受信トレイとメッセージリーダー</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的 Hylki 统一收件箱与邮件阅读器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/co.hyprlab.Hylki/screenshots/inbox-dark.png</image>
+      <caption>Hylki unified inbox and message reader in dark mode</caption>
+      <caption xml:lang="de">Vereinter Posteingang und Nachrichtenansicht von Hylki im dunklen Design</caption>
+      <caption xml:lang="es">Bandeja unificada y lector de mensajes de Hylki en modo oscuro</caption>
+      <caption xml:lang="fr">Boîte de réception unifiée et lecteur de messages Hylki en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのHylki統合受信トレイとメッセージリーダー</caption>
+      <caption xml:lang="zh-Hans">深色模式下的 Hylki 统一收件箱与邮件阅读器</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="2.3.0" date="2026-12-24">
+      <url>https://github.com/hyprlab/hylki/releases/tag/v2.3.0</url>
+      <description>
+        <p>Hylki v2.3.0 with improved Wayland rendering, attachment previews, and unified inbox enhancements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

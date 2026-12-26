@@ -1,0 +1,66 @@
+app-id: io.github.edrlab.thorium
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: thorium
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-documents
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: thorium
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf thorium.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - cp -a stage/opt/Thorium /app/thorium
+      - rm -f /app/thorium/resources/app-update.yml
+      - patch-electron-desktop-filename /app/thorium/resources/app.asar || true
+      - install -Dm755 thorium.sh /app/bin/thorium
+      - install -Dm644 io.github.edrlab.thorium.desktop /app/share/applications/io.github.edrlab.thorium.desktop
+      - install -Dm644 io.github.edrlab.thorium.metainfo.xml /app/share/metainfo/io.github.edrlab.thorium.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.edrlab.thorium.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.edrlab.thorium.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: thorium.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-amd64.deb
+        sha256: 72ab951d4963500b68c91a6496c662f30698dc27422a1b1af720b1cfbdfd327e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/edrlab/thorium-reader/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Thorium-[0-9].*-amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: thorium.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/edrlab/thorium-reader/releases/download/v3.5.1/Thorium-3.5.1-arm64.deb
+        sha256: a085339ee6da4ae80a2e8f2ff3ca1aa51b8b50abfd2f3d08f0bdfe72b22e08b1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/edrlab/thorium-reader/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Thorium-[0-9].*-arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: thorium.sh
+      - type: file
+        path: io.github.edrlab.thorium.desktop
+      - type: file
+        path: io.github.edrlab.thorium.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

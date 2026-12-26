@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.flectar.mail</id>
+  <launchable type="desktop-id">com.flectar.mail.desktop</launchable>
+  <name>Flectar Mail</name>
+  <summary>Fast native email, calendar, and contacts client written in Rust</summary>
+  <summary xml:lang="de">Schneller nativer E-Mail-, Kalender- und Kontakte-Client in Rust</summary>
+  <summary xml:lang="es">Cliente nativo rápido de correo, calendario y contactos escrito en Rust</summary>
+  <summary xml:lang="fr">Client natif rapide de messagerie, calendrier et contacts écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製の高速なネイティブメール・カレンダー・連絡先クライアント</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 编写的高速原生邮件、日历与联系人客户端</summary>
+  <developer id="com.flectar">
+    <name>Flectar</name>
+  </developer>
+  <url type="homepage">https://flectar.com/</url>
+  <url type="bugtracker">https://github.com/flectar/mail/issues</url>
+  <url type="vcs-browser">https://github.com/flectar/mail</url>
+  <project_license>AGPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Flectar Mail is a modern, open-source email, calendar, and contacts client built from the ground up in Rust and Slint for instant startup and low memory usage.</p>
+    <p>Manage multiple accounts across IMAP, JMAP, Gmail, Outlook, and Fastmail with local-first search, built-in PDF previews, keyboard shortcuts, and XDG portal integration.</p>
+    <p xml:lang="de">Flectar Mail ist ein moderner, quelloffener E-Mail-, Kalender- und Kontakte-Client, der von Grund auf in Rust und Slint für sofortigen Start und geringen Speicherbedarf entwickelt wurde.</p>
+    <p xml:lang="de">Verwalten Sie mehrere Konten über IMAP, JMAP, Gmail, Outlook und Fastmail mit lokaler Volltextsuche, integrierter PDF-Vorschau, Tastenkürzeln und XDG-Portal-Integration.</p>
+    <p xml:lang="es">Flectar Mail es un cliente moderno y de código abierto de correo, calendario y contactos desarrollado en Rust y Slint para ofrecer arranque instantáneo y bajo consumo de memoria.</p>
+    <p xml:lang="es">Gestiona múltiples cuentas IMAP, JMAP, Gmail, Outlook y Fastmail con búsqueda local, vista previa integrada de PDF, atajos de teclado e integración con portales XDG.</p>
+    <p xml:lang="fr">Flectar Mail est un client open source moderne de messagerie, calendrier et contacts conçu en Rust et Slint pour un démarrage instantané et une faible empreinte mémoire.</p>
+    <p xml:lang="fr">Gérez plusieurs comptes IMAP, JMAP, Gmail, Outlook et Fastmail avec recherche locale rapide, aperçu PDF intégré, raccourcis clavier et intégration des portails XDG.</p>
+    <p xml:lang="ja">Flectar Mailは、RustとSlintで一から構築されたモダンなオープンソースのメール・カレンダー・連絡先クライアントで、瞬時の起動と低いメモリ消費を実現します。</p>
+    <p xml:lang="ja">IMAP、JMAP、Gmail、Outlook、Fastmailの複数アカウントを統合管理し、高速なローカル検索、内蔵PDFプレビュー、キーボードショートカット、XDGポータル連携を備えています。</p>
+    <p xml:lang="zh-Hans">Flectar Mail 是一款使用 Rust 与 Slint 从零打造的现代开源邮件、日历与联系人客户端，具备瞬间启动与极低内存占用。</p>
+    <p xml:lang="zh-Hans">支持统一管理 IMAP、JMAP、Gmail、Outlook 与 Fastmail 多账户，内置本地全文搜索、PDF 预览、键盘快捷键与 XDG Portal 集成。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.flectar.mail/screenshots/inbox-light.png</image>
+      <caption>Flectar Mail desktop workspace in light mode</caption>
+      <caption xml:lang="de">Flectar Mail Desktop-Arbeitsbereich im hellen Design</caption>
+      <caption xml:lang="es">Espacio de trabajo de Flectar Mail en modo claro</caption>
+      <caption xml:lang="fr">Espace de travail Flectar Mail en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのFlectar Mailデスクトップ画面</caption>
+      <caption xml:lang="zh-Hans">浅色主题下的 Flectar Mail 桌面工作区</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.flectar.mail/screenshots/inbox-dark.png</image>
+      <caption>Flectar Mail desktop workspace in dark mode</caption>
+      <caption xml:lang="de">Flectar Mail Desktop-Arbeitsbereich im dunklen Design</caption>
+      <caption xml:lang="es">Espacio de trabajo de Flectar Mail en modo oscuro</caption>
+      <caption xml:lang="fr">Espace de travail Flectar Mail en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのFlectar Mailデスクトップ画面</caption>
+      <caption xml:lang="zh-Hans">深色主题下的 Flectar Mail 桌面工作区</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.1.0-beta.2" date="2026-12-24">
+      <url>https://github.com/flectar/mail/releases/tag/v0.1.0-beta.2</url>
+      <description>
+        <p>Flectar Mail v0.1.0-beta.2 release with dual-arch Linux builds, Secret portal integration, and built-in PDFium previews.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.edrlab.thorium</id>
+  <launchable type="desktop-id">io.github.edrlab.thorium.desktop</launchable>
+  <name>Thorium Reader</name>
+  <summary>Accessible desktop reader for EPUB, PDF, audiobooks, and comics</summary>
+  <summary xml:lang="de">Barrierefreier Desktop-Reader für EPUB, PDF, Hörbücher und Comics</summary>
+  <summary xml:lang="es">Lector de escritorio accesible para EPUB, PDF, audiolibros y cómics</summary>
+  <summary xml:lang="fr">Liseuse de bureau accessible pour EPUB, PDF, livres audio et bandes dessinées</summary>
+  <summary xml:lang="ja">EPUB・PDF・オーディオブック・コミック対応のアクセシブルな電子書籍リーダー</summary>
+  <summary xml:lang="zh-Hans">支持 EPUB、PDF、有声书与漫画的无障碍桌面阅读器</summary>
+  <developer id="org.edrlab">
+    <name>EDRLab</name>
+  </developer>
+  <url type="homepage">https://www.edrlab.org/software/thorium-reader/</url>
+  <url type="bugtracker">https://github.com/edrlab/thorium-reader/issues</url>
+  <url type="vcs-browser">https://github.com/edrlab/thorium-reader</url>
+  <project_license>BSD-3-Clause</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Thorium Reader is the open-source reference desktop reading application from EDRLab for EPUB 3, PDF, DAISY, audiobooks, visual narratives, and LCP-protected library ebooks.</p>
+    <p>Enjoy customizable typography, bookmarks, annotations, OPDS catalog browsing, and first-class screen reader and read-aloud accessibility with zero ads or tracking.</p>
+    <p xml:lang="de">Thorium Reader ist die quelloffene Referenz-Leseanwendung von EDRLab für EPUB 3, PDF, DAISY, Hörbücher, Comics und LCP-geschützte Bibliotheks-E-Books.</p>
+    <p xml:lang="de">Genießen Sie anpassbare Typografie, Lesezeichen, Notizen, OPDS-Kataloge sowie erstklassige Screenreader- und Vorlesefunktionen ganz ohne Werbung oder Tracking.</p>
+    <p xml:lang="es">Thorium Reader es la aplicación de lectura de referencia de código abierto de EDRLab para EPUB 3, PDF, DAISY, audiolibros, narrativa visual y libros electrónicos con protección LCP.</p>
+    <p xml:lang="es">Disfruta de tipografía personalizable, marcadores, anotaciones, catálogos OPDS y accesibilidad de primer nivel con lectores de pantalla y lectura en voz alta sin anuncios ni rastreo.</p>
+    <p xml:lang="fr">Thorium Reader est l'application de lecture de référence open source d'EDRLab pour EPUB 3, PDF, DAISY, livres audio, bandes dessinées et livres numériques protégés par LCP.</p>
+    <p xml:lang="fr">Profitez d'une typographie personnalisable, de signets, d'annotations, de catalogues OPDS et d'une accessibilité exemplaire (lecteurs d'écran et lecture à voix haute) sans publicité ni pistage.</p>
+    <p xml:lang="ja">Thorium Readerは、EPUB 3、PDF、DAISY、オーディオブック、コミック、LCP保護付き図書館電子書籍に対応するEDRLab公式のオープンソース電子書籍リーダーです。</p>
+    <p xml:lang="ja">広告やトラッキングなしで、カスタマイズ可能なタイポグラフィ、しおり、注釈、OPDSカタログ閲覧、優れたスクリーンリーダーおよび音声読み上げ機能を利用できます。</p>
+    <p xml:lang="zh-Hans">Thorium Reader 是 EDRLab 推出的开源参考级桌面电子书阅读器，完整支持 EPUB 3、PDF、DAISY、有声书、漫画与 LCP 保护的图书馆电子书。</p>
+    <p xml:lang="zh-Hans">提供可自定义排版、书签、批注、OPDS 书库浏览以及一流的屏幕阅读器与朗读无障碍体验，全程无广告、无追踪。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/io.github.edrlab.thorium/screenshots/library.png</image>
+      <caption>Thorium Reader bookshelf and OPDS library view</caption>
+      <caption xml:lang="de">Bücherregal und OPDS-Bibliotheksansicht in Thorium Reader</caption>
+      <caption xml:lang="es">Biblioteca y vista de catálogos OPDS en Thorium Reader</caption>
+      <caption xml:lang="fr">Bibliothèque et catalogues OPDS dans Thorium Reader</caption>
+      <caption xml:lang="ja">Thorium Readerの本棚とOPDSライブラリ表示</caption>
+      <caption xml:lang="zh-Hans">Thorium Reader 书架与 OPDS 图书馆视图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/io.github.edrlab.thorium/screenshots/reader.png</image>
+      <caption>Distraction-free EPUB reading view with customizable typography</caption>
+      <caption xml:lang="de">Ablenkungsfreie EPUB-Leseansicht mit anpassbarer Typografie</caption>
+      <caption xml:lang="es">Vista de lectura EPUB sin distracciones con tipografía personalizable</caption>
+      <caption xml:lang="fr">Vue de lecture EPUB épurée avec typographie personnalisable</caption>
+      <caption xml:lang="ja">タイポグラフィを調整できる集中型EPUBリーダー画面</caption>
+      <caption xml:lang="zh-Hans">可自定义排版的沉浸式 EPUB 阅读视图</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="3.5.1" date="2026-09-02">
+      <url>https://github.com/edrlab/thorium-reader/releases/tag/v3.5.1</url>
+      <description>
+        <p>Thorium Reader v3.5.1 with dual-arch Linux builds, EPUB 3 and PDF rendering enhancements, and accessibility updates.</p>
+      </description>
+    </release>
+  </releases>
+</component>

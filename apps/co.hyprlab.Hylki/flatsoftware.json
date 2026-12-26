@@ -1,0 +1,32 @@
+{
+  "id": "co.hyprlab.Hylki",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "co.hyprlab.Hylki.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ],
+    "tested": {
+      "version": "2.3.0",
+      "date": "2026-12-26",
+      "environment": "ci-pending"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/inbox-light.png",
+      "screenshots/inbox-dark.png"
+    ]
+  }
+}

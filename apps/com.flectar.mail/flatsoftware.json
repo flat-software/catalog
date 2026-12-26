@@ -1,0 +1,32 @@
+{
+  "id": "com.flectar.mail",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.flectar.mail.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ],
+    "tested": {
+      "version": "0.1.0-beta.2",
+      "date": "2026-12-26",
+      "environment": "ci-pending"
+    }
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/inbox-light.png",
+      "screenshots/inbox-dark.png"
+    ]
+  }
+}

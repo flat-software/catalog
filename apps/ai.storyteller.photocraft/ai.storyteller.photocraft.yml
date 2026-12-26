@@ -1,0 +1,65 @@
+app-id: ai.storyteller.photocraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: photocraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-pictures
+
+modules:
+  - name: photocraft
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf photocraft.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - install -Dm755 stage/usr/bin/photocraft /app/libexec/photocraft
+      - |
+        if [ -f stage/usr/bin/photocraft-cli ]; then
+          install -Dm755 stage/usr/bin/photocraft-cli /app/bin/photocraft-cli
+        fi
+      - install -Dm755 photocraft.sh /app/bin/photocraft
+      - install -Dm644 ai.storyteller.photocraft.desktop /app/share/applications/ai.storyteller.photocraft.desktop
+      - install -Dm644 ai.storyteller.photocraft.metainfo.xml /app/share/metainfo/ai.storyteller.photocraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.photocraft.png"
+        done
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: photocraft.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.deb
+        sha256: 56588294050866c4918ef84c8b50f19002ee9f34f5e8e85d787da04f6b72e1c2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/photocraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^photocraft-[0-9].*-linux-x86_64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: photocraft.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.deb
+        sha256: 4a870d51c53feead93eafb32f92f919fcea83ad28442661f7be0c4cf006f5369
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/photocraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^photocraft-[0-9].*-linux-aarch64\\.deb$")) | .browser_download_url
+      - type: file
+        path: photocraft.sh
+      - type: file
+        path: ai.storyteller.photocraft.desktop
+      - type: file
+        path: ai.storyteller.photocraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
