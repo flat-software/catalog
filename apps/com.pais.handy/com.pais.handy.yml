@@ -1,0 +1,69 @@
+app-id: com.pais.handy
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: handy
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-run/tray-icon:create
+
+modules:
+  - ../../shared/modules/intltool-0.51.json
+  - ../../shared/modules/libayatana-appindicator.json
+  - ../../shared/modules/gtk-layer-shell.json
+  - ../../shared/modules/openblas.json
+
+  - name: handy
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf handy.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - test -x stage/usr/bin/handy
+      - mkdir -p /app/handy
+      - cp -a stage/usr /app/handy/usr
+      - install -Dm755 handy.sh /app/bin/handy
+      - install -Dm644 com.pais.handy.desktop /app/share/applications/com.pais.handy.desktop
+      - install -Dm644 com.pais.handy.metainfo.xml /app/share/metainfo/com.pais.handy.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.pais.handy.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: handy.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_amd64.deb
+        sha256: 13e50de3a4dd43b91742659d332f3797bf365169444826bc7c0e7fc192c3550e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/cjpais/Handy/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Handy_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: handy.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_arm64.deb
+        sha256: acc32c72541e4f7647b08ff3558bf4710f23e101f34b48819f3adbc6e8eafb5d
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/cjpais/Handy/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Handy_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: handy.sh
+      - type: file
+        path: com.pais.handy.desktop
+      - type: file
+        path: com.pais.handy.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

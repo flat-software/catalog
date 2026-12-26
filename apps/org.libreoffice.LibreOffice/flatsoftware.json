@@ -1,0 +1,27 @@
+{
+  "id": "org.libreoffice.LibreOffice",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.libreoffice.LibreOffice.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/writer.png",
+      "screenshots/calc.png",
+      "screenshots/impress.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

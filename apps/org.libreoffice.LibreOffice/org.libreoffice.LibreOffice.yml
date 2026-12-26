@@ -1,0 +1,75 @@
+app-id: org.libreoffice.LibreOffice
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: libreoffice
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: libreoffice
+    buildsystem: simple
+    build-commands:
+      - mkdir -p unpack stage
+      - tar -xzf LibreOffice.tar.gz -C unpack
+      - |
+        for deb in unpack/*/DEBS/*.deb; do
+          base="$(basename "$deb")"
+          case "$base" in
+            *-onlineupdate*|*-kde-integration*|*-debian-menus*) continue ;;
+          esac
+          bsdtar -xOf "$deb" 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+        done
+      - |
+        lo_dir="$(find stage/opt -maxdepth 1 -mindepth 1 -type d -name 'libreoffice*' | head -n 1)"
+        test -x "$lo_dir/program/soffice"
+        mv "$lo_dir" /app/libreoffice
+      - install -Dm755 libreoffice.sh /app/bin/libreoffice
+      - install -Dm644 org.libreoffice.LibreOffice.desktop /app/share/applications/org.libreoffice.LibreOffice.desktop
+      - install -Dm644 org.libreoffice.LibreOffice.metainfo.xml /app/share/metainfo/org.libreoffice.LibreOffice.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.libreoffice.LibreOffice.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.libreoffice.LibreOffice.png
+      - rm -rf unpack stage
+    sources:
+      - type: file
+        dest-filename: LibreOffice.tar.gz
+        only-arches:
+          - x86_64
+        url: https://download.documentfoundation.org/libreoffice/stable/26.8.4/deb/x86_64/LibreOffice_26.8.4_Linux_x86-64_deb.tar.gz
+        sha256: 85f94dd96f82406b84270e3818666ef3a906a5963105fcf4c8e7724d3e6bff75
+        x-checker-data:
+          type: anitya
+          project-id: 1647
+          stable-only: true
+          url-template: https://download.documentfoundation.org/libreoffice/stable/$version/deb/x86_64/LibreOffice_${version}_Linux_x86-64_deb.tar.gz
+      - type: file
+        dest-filename: LibreOffice.tar.gz
+        only-arches:
+          - aarch64
+        url: https://download.documentfoundation.org/libreoffice/stable/26.8.4/deb/aarch64/LibreOffice_26.8.4_Linux_aarch64_deb.tar.gz
+        sha256: 8e9b795a09cd27ada8c588e2427485b6fa69d2bd672a733f0811e798b949bc86
+        x-checker-data:
+          type: anitya
+          project-id: 1647
+          stable-only: true
+          url-template: https://download.documentfoundation.org/libreoffice/stable/$version/deb/aarch64/LibreOffice_${version}_Linux_aarch64_deb.tar.gz
+      - type: file
+        path: libreoffice.sh
+      - type: file
+        path: org.libreoffice.LibreOffice.desktop
+      - type: file
+        path: org.libreoffice.LibreOffice.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

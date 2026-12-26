@@ -1,0 +1,61 @@
+app-id: com.openai.ChatGPT
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: chatgpt
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.secrets
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: chatgpt
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 chatgpt.sh /app/bin/chatgpt
+      - install -Dm644 com.openai.ChatGPT.desktop /app/share/applications/com.openai.ChatGPT.desktop
+      - install -Dm644 com.openai.ChatGPT.metainfo.xml /app/share/metainfo/com.openai.ChatGPT.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.openai.ChatGPT.png
+    sources:
+      - type: extra-data
+        filename: chatgpt.deb
+        only-arches:
+          - x86_64
+        url: https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_amd64.deb
+        sha256: cb236399f84e7c71f5507bf3c5f1bebed5e1d23e69c941ffd336899a00444201
+        size: 540885846
+      - type: extra-data
+        filename: chatgpt.deb
+        only-arches:
+          - aarch64
+        url: https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_arm64.deb
+        sha256: b5eeb77a556ae83bc573e1a1c756df1e4a126e8d1e34ab9777688a5e2eebec26
+        size: 526155894
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: chatgpt.sh
+      - type: file
+        path: com.openai.ChatGPT.desktop
+      - type: file
+        path: com.openai.ChatGPT.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

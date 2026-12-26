@@ -25,7 +25,6 @@ modules:
       - bsdtar -xOf thorium.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
       - cp -a stage/opt/Thorium /app/thorium
       - rm -f /app/thorium/resources/app-update.yml
-      - patch-electron-desktop-filename /app/thorium/resources/app.asar || true
       - install -Dm755 thorium.sh /app/bin/thorium
       - install -Dm644 io.github.edrlab.thorium.desktop /app/share/applications/io.github.edrlab.thorium.desktop
       - install -Dm644 io.github.edrlab.thorium.metainfo.xml /app/share/metainfo/io.github.edrlab.thorium.metainfo.xml

@@ -1,0 +1,61 @@
+app-id: com.anthropic.ClaudeDesktop
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: claude-desktop
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.secrets
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: claude-desktop
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 claude-desktop.sh /app/bin/claude-desktop
+      - install -Dm644 com.anthropic.ClaudeDesktop.desktop /app/share/applications/com.anthropic.ClaudeDesktop.desktop
+      - install -Dm644 com.anthropic.ClaudeDesktop.metainfo.xml /app/share/metainfo/com.anthropic.ClaudeDesktop.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.anthropic.ClaudeDesktop.png
+    sources:
+      - type: extra-data
+        filename: claude-desktop.deb
+        only-arches:
+          - x86_64
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb
+        sha256: b4182c37a38a98a48b48e0d578f4a5af97ec6994f9dc590a3487ee0ec4276a82
+        size: 191152460
+      - type: extra-data
+        filename: claude-desktop.deb
+        only-arches:
+          - aarch64
+        url: https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_arm64.deb
+        sha256: 720978eb8ae541f207949ca948515580f0745d8064301f3a6e770c92a2c444d9
+        size: 182859596
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: claude-desktop.sh
+      - type: file
+        path: com.anthropic.ClaudeDesktop.desktop
+      - type: file
+        path: com.anthropic.ClaudeDesktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

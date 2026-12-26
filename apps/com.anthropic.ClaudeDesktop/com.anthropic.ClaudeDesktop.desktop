@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Claude
+GenericName=AI Assistant
+Comment=Official Claude desktop app by Anthropic
+Exec=claude-desktop %U
+Icon=com.anthropic.ClaudeDesktop
+Terminal=false
+Categories=Utility;Development;
+Keywords=ai;chat;assistant;claude;anthropic;code;llm;
+MimeType=x-scheme-handler/claude;
+StartupNotify=true
+StartupWMClass=claude-desktop
+SingleMainWindow=true
+Actions=NewChat;
+
+[Desktop Action NewChat]
+Name=New Chat
+Exec=claude-desktop claude://claude.ai/new

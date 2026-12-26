@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.pais.handy</id>
+  <launchable type="desktop-id">com.pais.handy.desktop</launchable>
+  <name>Handy</name>
+  <summary>Offline speech-to-text and audio transcription powered by local AI models</summary>
+  <summary xml:lang="de">Offline-Spracherkennung und Audio-Transkription mit lokalen KI-Modellen</summary>
+  <summary xml:lang="es">Dictado y transcripción de audio sin conexión mediante modelos de IA locales</summary>
+  <summary xml:lang="fr">Dictée vocale et transcription audio hors ligne avec des modèles d'IA locaux</summary>
+  <summary xml:lang="ja">ローカルAIモデルで動作するオフライン音声入力・文字起こしアプリ</summary>
+  <summary xml:lang="zh-Hans">基于本地 AI 模型的离线语音输入与音频转录工具</summary>
+  <developer id="com.pais">
+    <name>CJ Pais</name>
+  </developer>
+  <url type="homepage">https://handy.computer/</url>
+  <url type="bugtracker">https://github.com/cjpais/Handy/issues</url>
+  <url type="vcs-browser">https://github.com/cjpais/Handy</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Handy is a free, open-source, offline speech-to-text application built with Rust and Tauri that runs Whisper and Parakeet models locally on your computer with Vulkan GPU or CPU acceleration.</p>
+    <p>Dictate directly into any app with a clean Wayland overlay or transcribe audio and video files privately with zero cloud dependencies.</p>
+    <p xml:lang="de">Handy ist eine freie Open-Source-Anwendung für Offline-Spracherkennung auf Basis von Rust und Tauri, die Whisper- und Parakeet-Modelle lokal mit Vulkan-GPU- oder CPU-Beschleunigung ausführt.</p>
+    <p xml:lang="de">Diktieren Sie mit einem schlichten Wayland-Overlay oder transkribieren Sie Audio- und Videodateien vollkommen privat ohne Cloud-Abhängigkeit.</p>
+    <p xml:lang="es">Handy es una aplicación libre y de código abierto para transcripción de voz sin conexión creada con Rust y Tauri, que ejecuta modelos Whisper y Parakeet localmente con aceleración GPU Vulkan o CPU.</p>
+    <p xml:lang="es">Dicta con una interfaz ligera sobre Wayland o transcribe archivos de audio y vídeo de forma privada sin depender de la nube.</p>
+    <p xml:lang="fr">Handy est une application libre et hors ligne de reconnaissance vocale conçue avec Rust et Tauri, exécutant localement les modèles Whisper et Parakeet avec accélération GPU Vulkan ou CPU.</p>
+    <p xml:lang="fr">Dictez grâce à un affichage flottant natif Wayland ou transcrivez vos fichiers audio et vidéo en toute confidentialité, sans aucun service cloud.</p>
+    <p xml:lang="ja">HandyはRustとTauriで構築されたオープンソースのオフライン音声認識アプリで、Vulkan GPUまたはCPUアクセラレーションを使ってWhisperやParakeetモデルをローカルで実行します。</p>
+    <p xml:lang="ja">クラウドに依存せず、クリーンなWaylandオーバーレイでの音声入力や音声・動画ファイルのプライベートな文字起こしが可能です。</p>
+    <p xml:lang="zh-Hans">Handy 是一款使用 Rust 与 Tauri 构建的免费开源离线语音转文字应用，可在本地通过 Vulkan GPU 或 CPU 加速运行 Whisper 与 Parakeet 模型。</p>
+    <p xml:lang="zh-Hans">借助简洁的 Wayland 悬浮层进行语音输入，或完全私密地转录音频和视频文件，无需依赖云端服务。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.pais.handy/screenshots/overview.png</image>
+      <caption>Handy offline speech-to-text and local transcription overview</caption>
+      <caption xml:lang="de">Handy-Übersicht für lokale Offline-Spracherkennung und Transkription</caption>
+      <caption xml:lang="es">Vista general de Handy para dictado y transcripción local sin conexión</caption>
+      <caption xml:lang="fr">Présentation de Handy pour la dictée vocale et la transcription locale hors ligne</caption>
+      <caption xml:lang="ja">Handyのオフライン音声入力・ローカル文字起こし概要</caption>
+      <caption xml:lang="zh-Hans">Handy 离线语音识别与本地转录功能概览</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="0.10.3" date="2026-12-20">
+      <url>https://github.com/cjpais/Handy/releases/tag/v0.10.3</url>
+      <description>
+        <p>Handy v0.10.3 with Vulkan and CPU local transcription backends and WebKitGTK 2.54 Wayland overlay support.</p>
+      </description>
+    </release>
+  </releases>
+</component>

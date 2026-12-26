@@ -1,0 +1,57 @@
+app-id: com.etiennelescot.openscreen
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: openscreen
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: openscreen
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf openscreen.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - cp -a stage/opt/Openscreen /app/openscreen
+      - rm -f /app/openscreen/resources/app-update.yml
+      - install -Dm755 openscreen.sh /app/bin/openscreen
+      - install -Dm644 com.etiennelescot.openscreen.desktop /app/share/applications/com.etiennelescot.openscreen.desktop
+      - install -Dm644 com.etiennelescot.openscreen.metainfo.xml /app/share/metainfo/com.etiennelescot.openscreen.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.etiennelescot.openscreen.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: openscreen.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/getopenscreen/openscreen/releases/download/v2.5.0/Openscreen-Linux-2.5.0.deb
+        sha256: 49bbf564131bb534ed18126849f0eba0ab823e68c07b595de59bf6d941a1954c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/getopenscreen/openscreen/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Openscreen-Linux-[0-9].*\\.deb$")) | .browser_download_url
+      - type: file
+        path: openscreen.sh
+      - type: file
+        path: com.etiennelescot.openscreen.desktop
+      - type: file
+        path: com.etiennelescot.openscreen.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

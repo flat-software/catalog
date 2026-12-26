@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.libreoffice.LibreOffice</id>
+  <launchable type="desktop-id">org.libreoffice.LibreOffice.desktop</launchable>
+  <name>LibreOffice</name>
+  <summary>Full-featured open-source office suite for documents, spreadsheets, and presentations</summary>
+  <summary xml:lang="de">Umfassende Open-Source-Office-Suite für Dokumente, Tabellenkalkulationen und Präsentationen</summary>
+  <summary xml:lang="es">Suite ofimática completa de código abierto para documentos, hojas de cálculo y presentaciones</summary>
+  <summary xml:lang="fr">Suite bureautique open source complète pour documents, tableurs et présentations</summary>
+  <summary xml:lang="ja">文書作成・表計算・プレゼンテーションに対応したオープンソースオフィススイート</summary>
+  <summary xml:lang="zh-Hans">支持文档、电子表格与演示文稿的全功能开源办公套件</summary>
+  <developer id="org.documentfoundation">
+    <name>The Document Foundation</name>
+  </developer>
+  <url type="homepage">https://www.libreoffice.org/</url>
+  <url type="bugtracker">https://bugs.documentfoundation.org/</url>
+  <url type="vcs-browser">https://git.libreoffice.org/core</url>
+  <project_license>MPL-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>LibreOffice is a powerful, open-source office productivity suite combining Writer for word processing, Calc for spreadsheets, Impress for presentations, Draw for vector diagrams, Math for formulas, and Base for databases.</p>
+    <p>Open, edit, and export OpenDocument (ODT, ODS, ODP), Microsoft Office (DOCX, XLSX, PPTX), and PDF files locally with native GTK3 Wayland support and a tightly scoped Flatpak sandbox.</p>
+    <p xml:lang="de">LibreOffice ist eine leistungsstarke Open-Source-Office-Suite mit Writer für Textverarbeitung, Calc für Tabellenkalkulationen, Impress für Präsentationen, Draw für Vektorgrafiken, Math für Formeln und Base für Datenbanken.</p>
+    <p xml:lang="de">Öffnen, bearbeiten und exportieren Sie OpenDocument- (ODT, ODS, ODP), Microsoft-Office- (DOCX, XLSX, PPTX) und PDF-Dateien lokal mit nativer GTK3-Wayland-Unterstützung.</p>
+    <p xml:lang="es">LibreOffice es una completa suite ofimática de código abierto que reúne Writer para textos, Calc para hojas de cálculo, Impress para presentaciones, Draw para diagramas vectoriales, Math para fórmulas y Base para bases de datos.</p>
+    <p xml:lang="es">Abre, edita y exporta archivos OpenDocument (ODT, ODS, ODP), Microsoft Office (DOCX, XLSX, PPTX) y PDF localmente con soporte nativo GTK3 en Wayland.</p>
+    <p xml:lang="fr">LibreOffice est une suite bureautique libre complète réunissant Writer pour le traitement de texte, Calc pour les tableurs, Impress pour les présentations, Draw pour les schémas vectoriels, Math pour les formules et Base pour les bases de données.</p>
+    <p xml:lang="fr">Ouvrez, modifiez et exportez localement vos fichiers OpenDocument (ODT, ODS, ODP), Microsoft Office (DOCX, XLSX, PPTX) et PDF avec prise en charge native GTK3 sous Wayland.</p>
+    <p xml:lang="ja">LibreOfficeは、文書作成のWriter、表計算のCalc、プレゼンテーションのImpress、図形描画のDraw、数式のMath、データベースのBaseを備えた高機能なオープンソースオフィススイートです。</p>
+    <p xml:lang="ja">OpenDocument（ODT/ODS/ODP）、Microsoft Office（DOCX/XLSX/PPTX）、PDFファイルをネイティブGTK3 Wayland対応の安全なサンドボックス内でローカル編集・書き出しできます。</p>
+    <p xml:lang="zh-Hans">LibreOffice 是一款功能强大的开源办公套件，包含文字处理 Writer、电子表格 Calc、演示文稿 Impress、矢量绘图 Draw、公式编辑 Math 与数据库 Base。</p>
+    <p xml:lang="zh-Hans">可在严格隔离的 Flatpak 沙盒中原生运行于 GTK3 Wayland，并在本地打开、编辑与导出 OpenDocument（ODT/ODS/ODP）、Microsoft Office（DOCX/XLSX/PPTX）及 PDF 文件。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.libreoffice.LibreOffice/screenshots/writer.png</image>
+      <caption>LibreOffice Writer word processor with formatted document layout</caption>
+      <caption xml:lang="de">LibreOffice Writer Textverarbeitung mit formatiertem Dokumentlayout</caption>
+      <caption xml:lang="es">Procesador de textos LibreOffice Writer con diseño de documento formateado</caption>
+      <caption xml:lang="fr">Traitement de texte LibreOffice Writer avec mise en page de document</caption>
+      <caption xml:lang="ja">整形された文書レイアウトを備えたLibreOffice Writerワードプロセッサ</caption>
+      <caption xml:lang="zh-Hans">LibreOffice Writer 文字处理器与排版视图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.libreoffice.LibreOffice/screenshots/calc.png</image>
+      <caption>LibreOffice Calc spreadsheet editor with charts and formulas</caption>
+      <caption xml:lang="de">LibreOffice Calc Tabellenkalkulation mit Diagrammen und Formeln</caption>
+      <caption xml:lang="es">Hoja de cálculo LibreOffice Calc con gráficos y fórmulas</caption>
+      <caption xml:lang="fr">Tableur LibreOffice Calc avec graphiques et formules</caption>
+      <caption xml:lang="ja">グラフと数式を扱うLibreOffice Calc表計算エディター</caption>
+      <caption xml:lang="zh-Hans">包含图表与公式的 LibreOffice Calc 电子表格编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.libreoffice.LibreOffice/screenshots/impress.png</image>
+      <caption>LibreOffice Impress presentation deck editor</caption>
+      <caption xml:lang="de">LibreOffice Impress Präsentationseditor</caption>
+      <caption xml:lang="es">Editor de presentaciones LibreOffice Impress</caption>
+      <caption xml:lang="fr">Éditeur de présentations LibreOffice Impress</caption>
+      <caption xml:lang="ja">LibreOffice Impressプレゼンテーション編集画面</caption>
+      <caption xml:lang="zh-Hans">LibreOffice Impress 演示文稿编辑器</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+    <category>Spreadsheet</category>
+    <category>Presentation</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="26.8.4" date="2026-12-17">
+      <url>https://wiki.documentfoundation.org/ReleaseNotes/26.8</url>
+      <description>
+        <p>LibreOffice 26.8.4 maintenance release with Writer, Calc, Impress, and OOXML interoperability fixes.</p>
+      </description>
+    </release>
+  </releases>
+</component>
