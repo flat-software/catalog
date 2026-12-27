@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.teymz.wealthfolio</id>
+  <launchable type="desktop-id">com.teymz.wealthfolio.desktop</launchable>
+  <name>Wealthfolio</name>
+  <summary>Local-first personal finance, investment portfolio, and net worth tracker</summary>
+  <summary xml:lang="de">Lokaler Tracker für persönliche Finanzen, Anlageportfolios und Nettovermögen</summary>
+  <summary xml:lang="es">Gestor local de finanzas personales, cartera de inversiones y patrimonio neto</summary>
+  <summary xml:lang="fr">Suivi local de finances personnelles, portefeuille d'investissement et patrimoine net</summary>
+  <summary xml:lang="ja">ローカル完結の個人資産・投資ポートフォリオ・純資産トラッカー</summary>
+  <summary xml:lang="zh-Hans">本地优先的个人财务、投资组合与净资产管理工具</summary>
+  <developer id="com.teymz">
+    <name>Aymane Fadil</name>
+  </developer>
+  <url type="homepage">https://wealthfolio.app/</url>
+  <url type="bugtracker">https://github.com/wealthfolio/wealthfolio/issues</url>
+  <url type="vcs-browser">https://github.com/wealthfolio/wealthfolio</url>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Wealthfolio is an open-source, privacy-first desktop application built with Rust and Tauri for tracking your investments, accounts, dividends, asset allocation, and net worth with all data kept locally on your device.</p>
+    <p>Import brokerage CSVs through the system file picker, monitor multi-currency holdings and performance benchmarks, and plan financial goals with zero mandatory cloud accounts.</p>
+    <p xml:lang="de">Wealthfolio ist eine quelloffene, datenschutzfreundliche Desktop-App auf Basis von Rust und Tauri zur Verwaltung von Anlagen, Konten, Dividenden und Nettovermögen — alle Daten bleiben lokal auf Ihrem Gerät.</p>
+    <p xml:lang="de">Importieren Sie CSV-Daten über den System-Dateidialog, verfolgen Sie Mehrwährungs-Portfolios und planen Sie Finanzziele ganz ohne Cloud-Zwang.</p>
+    <p xml:lang="es">Wealthfolio es una aplicación de escritorio libre creada con Rust y Tauri para controlar inversiones, cuentas, dividendos, asignación de activos y patrimonio neto con todos tus datos guardados localmente.</p>
+    <p xml:lang="es">Importa archivos CSV de tus brókeres mediante el selector del sistema, analiza carteras multidivisa y planifica metas financieras sin cuentas en la nube.</p>
+    <p xml:lang="fr">Wealthfolio est une application de bureau libre conçue avec Rust et Tauri pour suivre vos placements, comptes, dividendes et patrimoine net, toutes vos données restant stockées localement.</p>
+    <p xml:lang="fr">Importez vos fichiers CSV via le sélecteur système, suivez vos actifs multidevises et planifiez vos objectifs financiers sans compte cloud obligatoire.</p>
+    <p xml:lang="ja">WealthfolioはRustとTauriで構築されたプライバシー重視のオープンソースデスクトップアプリで、投資・口座・配当・資産配分・純資産をすべてローカルで管理できます。</p>
+    <p xml:lang="ja">CSVの取り込み、複数通貨の資産追跡、財務目標の計画をクラウドアカウント不要で行えます。</p>
+    <p xml:lang="zh-Hans">Wealthfolio 是一款采用 Rust 与 Tauri 打造的开源隐私优先桌面应用，可在本地跟踪您的投资组合、账户、股息、资产配置与净资产。</p>
+    <p xml:lang="zh-Hans">支持通过系统文件选择器导入券商 CSV，多币种跟踪持仓收益并制定财务目标，无需强制云端账户。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.teymz.wealthfolio/screenshots/dashboard.png</image>
+      <caption>Wealthfolio net worth and investment performance dashboard</caption>
+      <caption xml:lang="de">Wealthfolio-Dashboard für Nettovermögen und Portfolio-Entwicklung</caption>
+      <caption xml:lang="es">Panel de patrimonio neto y rendimiento de inversiones de Wealthfolio</caption>
+      <caption xml:lang="fr">Tableau de bord Wealthfolio du patrimoine net et des performances</caption>
+      <caption xml:lang="ja">Wealthfolioの純資産および投資パフォーマンスダッシュボード</caption>
+      <caption xml:lang="zh-Hans">Wealthfolio 净资产与投资收益仪表盘</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+    <category>Finance</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="3.14.1" date="2026-12-23">
+      <url>https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.1</url>
+      <description>
+        <p>Wealthfolio 3.14.1 with portfolio analytics enhancements, dual-arch Linux builds, and stability fixes.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Brave
+GenericName=Web Browser
+Comment=Fast, privacy-first web browser with built-in ad and tracker blocking
+Exec=brave %U
+Icon=com.brave.Browser
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;brave;privacy;adblock;chromium;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=brave-browser
+Actions=NewWindow;NewPrivateWindow;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=brave --new-window
+
+[Desktop Action NewPrivateWindow]
+Name=New Private Window
+Exec=brave --incognito

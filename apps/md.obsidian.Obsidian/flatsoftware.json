@@ -1,0 +1,27 @@
+{
+  "id": "md.obsidian.Obsidian",
+  "packaging": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "md.obsidian.Obsidian.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/workspace.png"
+    ]
+  }
+}

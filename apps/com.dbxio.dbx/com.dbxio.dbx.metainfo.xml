@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.dbxio.dbx</id>
+  <launchable type="desktop-id">com.dbxio.dbx.desktop</launchable>
+  <name>DBX</name>
+  <summary>Fast, modern desktop database client supporting PostgreSQL, MySQL, SQLite, DuckDB, Redis, and more</summary>
+  <summary xml:lang="de">Schneller, moderner Datenbank-Client für PostgreSQL, MySQL, SQLite, DuckDB, Redis und mehr</summary>
+  <summary xml:lang="es">Cliente de bases de datos rápido y moderno para PostgreSQL, MySQL, SQLite, DuckDB, Redis y más</summary>
+  <summary xml:lang="fr">Client de bases de données rapide et moderne pour PostgreSQL, MySQL, SQLite, DuckDB, Redis et plus</summary>
+  <summary xml:lang="ja">PostgreSQL・MySQL・SQLite・DuckDB・Redis等に対応する高速モダンデータベースクライアント</summary>
+  <summary xml:lang="zh-Hans">支持 PostgreSQL、MySQL、SQLite、DuckDB、Redis 等的高速现代数据库客户端</summary>
+  <developer id="com.dbxio">
+    <name>DBX Contributors</name>
+  </developer>
+  <url type="homepage">https://github.com/t8y2/dbx</url>
+  <url type="bugtracker">https://github.com/t8y2/dbx/issues</url>
+  <url type="vcs-browser">https://github.com/t8y2/dbx</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>DBX is a fast, open-source database management GUI built with Rust and Tauri that connects to over 100 SQL and NoSQL engines including PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, Redis, and MongoDB.</p>
+    <p>Browse schemas, edit rows inline, run multi-tab SQL queries with autocomplete, and export results cleanly inside a strict dual-arch Flatpak sandbox.</p>
+    <p xml:lang="de">DBX ist ein schneller Open-Source-Datenbank-Client auf Basis von Rust und Tauri für über 100 SQL- und NoSQL-Engines wie PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, Redis und MongoDB.</p>
+    <p xml:lang="de">Durchsuchen Sie Schemata, bearbeiten Sie Tabellen direkt und führen Sie SQL-Abfragen mit Autovervollständigung in einer strengen Dual-Arch-Flatpak-Sandbox aus.</p>
+    <p xml:lang="es">DBX es un cliente de gestión de bases de datos de código abierto creado con Rust y Tauri, compatible con más de 100 motores SQL y NoSQL como PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, Redis y MongoDB.</p>
+    <p xml:lang="es">Explora esquemas, edita filas directamente y ejecuta consultas SQL con autocompletado dentro de un entorno Flatpak estricto.</p>
+    <p xml:lang="fr">DBX est un client graphique open source conçu avec Rust et Tauri prenant en charge plus de 100 moteurs SQL et NoSQL dont PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, Redis et MongoDB.</p>
+    <p xml:lang="fr">Explorez vos schémas, modifiez les données directement et exécutez des requêtes SQL avec autocomplétion dans un bac à sable Flatpak strict.</p>
+    <p xml:lang="ja">DBXはRustとTauriで構築された高速なオープンソースデータベースGUIで、PostgreSQL、MySQL、SQLite、DuckDB、ClickHouse、Redis、MongoDBなど100種類以上のエンジンに対応します。</p>
+    <p xml:lang="ja">スキーマ閲覧、インライン編集、補完付きマルチタブSQLクエリ実行を安全なデュアルアーキテクチャFlatpakサンドボックス内で快適に行えます。</p>
+    <p xml:lang="zh-Hans">DBX 是一款采用 Rust 与 Tauri 构建的开源数据库图形客户端，支持 PostgreSQL、MySQL、SQLite、DuckDB、ClickHouse、Redis、MongoDB 等 100 多种 SQL 与 NoSQL 引擎。</p>
+    <p xml:lang="zh-Hans">在严格的双架构 Flatpak 沙盒中轻松浏览表结构、行内编辑数据、运行带自动补全的多标签 SQL 查询并导出结果。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/com.dbxio.dbx/screenshots/workspace.png</image>
+      <caption>DBX database workspace with schema browser and SQL query editor</caption>
+      <caption xml:lang="de">DBX-Arbeitsbereich mit Schema-Browser und SQL-Abfrageeditor</caption>
+      <caption xml:lang="es">Espacio de trabajo de DBX con navegador de esquemas y editor de consultas SQL</caption>
+      <caption xml:lang="fr">Espace de travail DBX avec explorateur de schémas et éditeur SQL</caption>
+      <caption xml:lang="ja">スキーマブラウザとSQLクエリエディターを備えたDBXワークスペース</caption>
+      <caption xml:lang="zh-Hans">包含模式浏览器与 SQL 查询编辑器的 DBX 工作区</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>Database</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="0.6.85" date="2026-12-24">
+      <url>https://github.com/t8y2/dbx/releases/tag/v0.6.85</url>
+      <description>
+        <p>DBX 0.6.85 with expanded database engine support, query editor improvements, and dual-arch Linux builds.</p>
+      </description>
+    </release>
+  </releases>
+</component>

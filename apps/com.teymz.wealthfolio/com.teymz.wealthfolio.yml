@@ -1,0 +1,64 @@
+app-id: com.teymz.wealthfolio
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: wealthfolio
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - name: wealthfolio
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf wealthfolio.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - |
+        bin="$(find stage/usr/bin -maxdepth 1 -type f -executable | head -n 1)"
+        test -x "$bin"
+        install -Dm755 "$bin" /app/libexec/wealthfolio
+      - install -Dm755 wealthfolio.sh /app/bin/wealthfolio
+      - install -Dm644 com.teymz.wealthfolio.desktop /app/share/applications/com.teymz.wealthfolio.desktop
+      - install -Dm644 com.teymz.wealthfolio.metainfo.xml /app/share/metainfo/com.teymz.wealthfolio.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.teymz.wealthfolio.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: wealthfolio.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_amd64.deb
+        sha256: 0e147c1f97032533fb19945d03b5e45760142cf3a7fd0ac9abd5c1ad5124ee06
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/wealthfolio/wealthfolio/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Wealthfolio_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: wealthfolio.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/wealthfolio/wealthfolio/releases/download/v3.14.1/Wealthfolio_3.14.1_arm64.deb
+        sha256: 30630ac6f0bcf18018ecd87c6bc13d0bf4e5dd827f35ef892c967d2388d0d120
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/wealthfolio/wealthfolio/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Wealthfolio_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: wealthfolio.sh
+      - type: file
+        path: com.teymz.wealthfolio.desktop
+      - type: file
+        path: com.teymz.wealthfolio.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

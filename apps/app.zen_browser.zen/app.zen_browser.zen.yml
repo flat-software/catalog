@@ -1,0 +1,69 @@
+app-id: app.zen_browser.zen
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: zen
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --filesystem=xdg-download
+  - --persist=.zen
+  - --talk-name=org.freedesktop.Notifications
+  - --env=MOZ_ENABLE_WAYLAND=1
+  - --env=MOZ_DBUS_REMOTE=1
+
+modules:
+  - name: zen-browser
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/zen
+      - tar --no-same-owner --strip-components=1 -xJf zen.tar.xz -C /app/zen
+      - test -x /app/zen/zen
+      - rm -f /app/zen/updater /app/zen/updater.ini /app/zen/update-settings.ini
+      - install -Dm644 policies.json /app/zen/distribution/policies.json
+      - install -Dm755 zen.sh /app/bin/zen
+      - install -Dm644 app.zen_browser.zen.desktop /app/share/applications/app.zen_browser.zen.desktop
+      - install -Dm644 app.zen_browser.zen.metainfo.xml /app/share/metainfo/app.zen_browser.zen.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/app.zen_browser.zen.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/app.zen_browser.zen.png
+    sources:
+      - type: file
+        dest-filename: zen.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/zen-browser/desktop/releases/download/1.28b/zen.linux-x86_64.tar.xz
+        sha256: 40c8bf8ca5027dec36fdaaacf455b773d1957685e8b5c620f2f5c3e15c596da4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/zen-browser/desktop/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "zen.linux-x86_64.tar.xz") | .browser_download_url
+      - type: file
+        dest-filename: zen.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/zen-browser/desktop/releases/download/1.28b/zen.linux-aarch64.tar.xz
+        sha256: 0282a73d9cc1d98a2caedfa7761d0925d90fa86607f414a04480a06fa124fb5c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/zen-browser/desktop/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "zen.linux-aarch64.tar.xz") | .browser_download_url
+      - type: file
+        path: policies.json
+      - type: file
+        path: zen.sh
+      - type: file
+        path: app.zen_browser.zen.desktop
+      - type: file
+        path: app.zen_browser.zen.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

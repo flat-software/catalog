@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.vencord.Vesktop</id>
+  <launchable type="desktop-id">dev.vencord.Vesktop.desktop</launchable>
+  <name>Vesktop</name>
+  <summary>Wayland-ready Discord desktop client with Vencord and PipeWire audio screen sharing</summary>
+  <summary xml:lang="de">Wayland-fähiger Discord-Desktop-Client mit Vencord und PipeWire-Bildschirmfreigabe mit Ton</summary>
+  <summary xml:lang="es">Cliente de escritorio de Discord para Wayland con Vencord y pantalla compartida con audio vía PipeWire</summary>
+  <summary xml:lang="fr">Client Discord natif Wayland avec Vencord et partage d'écran audio PipeWire</summary>
+  <summary xml:lang="ja">VencordとPipeWire音声付き画面共有を備えたWayland対応Discordクライアント</summary>
+  <summary xml:lang="zh-Hans">内置 Vencord 与 PipeWire 音频屏幕共享的 Wayland 原生 Discord 客户端</summary>
+  <developer id="dev.vencord">
+    <name>Vencord Contributors</name>
+  </developer>
+  <url type="homepage">https://vencord.dev/</url>
+  <url type="bugtracker">https://github.com/Vencord/Vesktop/issues</url>
+  <url type="vcs-browser">https://github.com/Vencord/Vesktop</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Vesktop is a free, open-source cross-platform Discord desktop app pre-bundled with Vencord and engineered for modern Linux desktops with native Wayland rendering and PipeWire screen sharing with audio.</p>
+    <p>Packaged with a tightened Flatpak sandbox, automatic Secret Portal encryption, and native x86_64 and ARM64 support.</p>
+    <p xml:lang="de">Vesktop ist eine freie Open-Source-Discord-Desktop-App mit integriertem Vencord, nativer Wayland-Unterstützung und PipeWire-Bildschirmfreigabe samt Audio.</p>
+    <p xml:lang="de">Verpackt in einer strengen Flatpak-Sandbox mit Secret-Portal-Verschlüsselung sowie nativer x86_64- und ARM64-Unterstützung.</p>
+    <p xml:lang="es">Vesktop es una aplicación de escritorio de Discord libre y de código abierto con Vencord integrado, diseñada para Linux moderno con Wayland nativo y pantalla compartida con audio mediante PipeWire.</p>
+    <p xml:lang="es">Empaquetada con un entorno Flatpak reforzado, cifrado mediante Secret Portal y soporte nativo para x86_64 y ARM64.</p>
+    <p xml:lang="fr">Vesktop est une application de bureau Discord libre intégrant Vencord, pensée pour les bureaux Linux modernes avec rendu Wayland natif et partage d'écran avec son via PipeWire.</p>
+    <p xml:lang="fr">Empaquetée dans un bac à sable Flatpak strict, avec chiffrement Secret Portal et prise en charge native x86_64 et ARM64.</p>
+    <p xml:lang="ja">Vesktopは、Vencordを標準搭載し、ネイティブWayland描画とPipeWireによる音声付き画面共有に対応したオープンソースのDiscordデスクトップクライアントです。</p>
+    <p xml:lang="ja">厳格なFlatpakサンドボックス、Secret Portal暗号化、x86_64およびARM64ネイティブ対応で提供されます。</p>
+    <p xml:lang="zh-Hans">Vesktop 是一款免费开源的 Discord 桌面应用，预置 Vencord，并为现代 Linux 桌面提供原生 Wayland 渲染和带音频的 PipeWire 屏幕共享。</p>
+    <p xml:lang="zh-Hans">采用收紧的 Flatpak 沙盒、Secret Portal 加密以及原生 x86_64 与 ARM64 支持。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/dev.vencord.Vesktop/screenshots/chat.png</image>
+      <caption>Vesktop chat interface with Vencord customizations</caption>
+      <caption xml:lang="de">Vesktop-Chat-Oberfläche mit Vencord-Anpassungen</caption>
+      <caption xml:lang="es">Interfaz de chat de Vesktop con personalizaciones de Vencord</caption>
+      <caption xml:lang="fr">Interface de discussion Vesktop avec personnalisations Vencord</caption>
+      <caption xml:lang="ja">Vencordカスタマイズを備えたVesktopチャット画面</caption>
+      <caption xml:lang="zh-Hans">带有 Vencord 自定义功能的 Vesktop 聊天界面</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/dev.vencord.Vesktop/screenshots/chat2.png</image>
+      <caption>Vesktop settings and PipeWire screen sharing controls</caption>
+      <caption xml:lang="de">Vesktop-Einstellungen und PipeWire-Bildschirmfreigabe</caption>
+      <caption xml:lang="es">Ajustes de Vesktop y controles de pantalla compartida PipeWire</caption>
+      <caption xml:lang="fr">Paramètres Vesktop et partage d'écran PipeWire</caption>
+      <caption xml:lang="ja">Vesktop設定およびPipeWire画面共有コントロール</caption>
+      <caption xml:lang="zh-Hans">Vesktop 设置与 PipeWire 屏幕共享控制</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+    <category>Chat</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="1.7.3" date="2026-12-21">
+      <url>https://github.com/Vencord/Vesktop/releases/tag/v1.7.3</url>
+      <description>
+        <p>Vesktop 1.7.3 with Electron updates, PipeWire screen-sharing fixes, and Wayland improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

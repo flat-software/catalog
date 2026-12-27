@@ -1,0 +1,70 @@
+app-id: md.obsidian.Obsidian
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: obsidian
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-documents
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: obsidian
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 obsidian.sh /app/bin/obsidian
+      - install -Dm644 md.obsidian.Obsidian.desktop /app/share/applications/md.obsidian.Obsidian.desktop
+      - install -Dm644 md.obsidian.Obsidian.metainfo.xml /app/share/metainfo/md.obsidian.Obsidian.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/md.obsidian.Obsidian.svg
+    sources:
+      - type: extra-data
+        filename: obsidian.tar.gz
+        only-arches:
+          - x86_64
+        url: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/obsidian-1.16.2.tar.gz
+        sha256: 22c9fb2747ce7c960e030087cc3d6fc2a1e4402a09fdb82ec131485a348527bd
+        size: 128459347
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/obsidianmd/obsidian-releases/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^obsidian-[0-9]+\\.[0-9]+\\.[0-9]+\\.tar\\.gz$")) | .browser_download_url
+      - type: extra-data
+        filename: obsidian.tar.gz
+        only-arches:
+          - aarch64
+        url: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/obsidian-1.16.2-arm64.tar.gz
+        sha256: d70c630c179119f6f8916e6bdd3ea419cadf2d910fe1d4f0626be74d32bae0b8
+        size: 129407610
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/obsidianmd/obsidian-releases/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^obsidian-[0-9]+\\.[0-9]+\\.[0-9]+-arm64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: obsidian.sh
+      - type: file
+        path: md.obsidian.Obsidian.desktop
+      - type: file
+        path: md.obsidian.Obsidian.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

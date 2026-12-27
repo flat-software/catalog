@@ -1,0 +1,26 @@
+{
+  "id": "dev.vencord.Vesktop",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "dev.vencord.Vesktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/chat.png",
+      "screenshots/chat2.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}
