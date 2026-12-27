@@ -182,12 +182,13 @@ jobs:
         run: |
           mkdir -p unpacked
           i=0
-          for tarfile in built-artifacts/*/*.tar; do
+          for tarfile in $(find built-artifacts -type f -name '*.tar' | sort); do
             i=$((i + 1))
             mkdir -p "unpacked/repo-$i"
             tar -xf "$tarfile" -C "unpacked/repo-$i"
             rm -f "$tarfile"
           done
+          test "$i" -gt 0
           ls -la unpacked
 
       - name: Publish signed OSTree repository to R2
