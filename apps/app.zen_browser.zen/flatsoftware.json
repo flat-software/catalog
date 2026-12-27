@@ -1,0 +1,24 @@
+{
+  "id": "app.zen_browser.zen",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "app.zen_browser.zen.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/workspace.png"
+    ]
+  }
+}

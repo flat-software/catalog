@@ -1,0 +1,67 @@
+app-id: com.dbxio.dbx
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: dbx
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-run/tray-icon:create
+  - --persist=.dbx
+  - --persist=.duckdb
+
+modules:
+  - ../../shared/modules/intltool-0.51.json
+  - ../../shared/modules/libayatana-appindicator.json
+
+  - name: dbx
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf dbx.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - test -x stage/usr/bin/dbx
+      - install -Dm755 stage/usr/bin/dbx /app/libexec/dbx
+      - install -Dm755 dbx.sh /app/bin/dbx
+      - install -Dm644 com.dbxio.dbx.desktop /app/share/applications/com.dbxio.dbx.desktop
+      - install -Dm644 com.dbxio.dbx.metainfo.xml /app/share/metainfo/com.dbxio.dbx.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.dbxio.dbx.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: dbx.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_amd64.deb
+        sha256: f615951b8925449a8bde092c7d101156fd084f6d8b1bdeab35a178b8df4ebe6e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/t8y2/dbx/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^DBX_[0-9]+\\.[0-9]+\\.[0-9]+_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: dbx.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/t8y2/dbx/releases/download/v0.6.85/DBX_0.6.85_arm64.deb
+        sha256: dd003506624e9c6c4199f71356f118e7d094085fb86d59db2e5f333e20c7639b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/t8y2/dbx/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^DBX_[0-9]+\\.[0-9]+\\.[0-9]+_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: dbx.sh
+      - type: file
+        path: com.dbxio.dbx.desktop
+      - type: file
+        path: com.dbxio.dbx.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

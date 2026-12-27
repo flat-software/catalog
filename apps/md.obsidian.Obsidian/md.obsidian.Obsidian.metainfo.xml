@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>md.obsidian.Obsidian</id>
+  <launchable type="desktop-id">md.obsidian.Obsidian.desktop</launchable>
+  <name>Obsidian</name>
+  <summary>Private, local-first Markdown knowledge base and note-taking workspace</summary>
+  <summary xml:lang="de">Private, lokale Markdown-Wissensdatenbank und Notiz-App</summary>
+  <summary xml:lang="es">Base de conocimiento privada y local en Markdown para tus notas</summary>
+  <summary xml:lang="fr">Base de connaissances privée et locale en Markdown pour vos notes</summary>
+  <summary xml:lang="ja">ローカル保存のプライベートなMarkdownナレッジベース＆ノートアプリ</summary>
+  <summary xml:lang="zh-Hans">私密且本地优先的 Markdown 知识库与笔记工作区</summary>
+  <developer id="md.obsidian">
+    <name>Obsidian</name>
+  </developer>
+  <url type="homepage">https://obsidian.md/</url>
+  <url type="help">https://help.obsidian.md/</url>
+  <project_license>LicenseRef-proprietary=https://obsidian.md/license</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Obsidian is a fast, flexible, local-first writing and knowledge management app built on plain Markdown files stored directly on your device.</p>
+    <p>Link notes with backlinks and an interactive knowledge graph, sketch ideas on infinite Canvas boards, and run inside a tightened Flatpak sandbox scoped to your Documents folder without blanket home directory access.</p>
+    <p xml:lang="de">Obsidian ist eine schnelle, flexible und lokal gespeicherte Schreib- und Wissensmanagement-App auf Basis einfacher Markdown-Dateien direkt auf Ihrem Gerät.</p>
+    <p xml:lang="de">Verknüpfen Sie Notizen mit Backlinks und interaktivem Wissensgraphen, skizzieren Sie auf Canvas-Boards und nutzen Sie eine schlanke Flatpak-Sandbox ohne pauschalen Home-Zugriff.</p>
+    <p xml:lang="es">Obsidian es una aplicación rápida, flexible y local para escribir y organizar conocimiento sobre archivos Markdown guardados directamente en tu equipo.</p>
+    <p xml:lang="es">Conecta ideas mediante enlaces bidireccionales, grafo de conocimiento y lienzos Canvas dentro de un entorno Flatpak estricto limitado a Documentos.</p>
+    <p xml:lang="fr">Obsidian est une application rapide, flexible et locale d'écriture et de gestion des connaissances basée sur de simples fichiers Markdown stockés sur votre appareil.</p>
+    <p xml:lang="fr">Reliez vos notes par liens retour et graphe interactif, organisez vos idées sur Canvas et profitez d'un bac à sable Flatpak strict limité à votre dossier Documents.</p>
+    <p xml:lang="ja">Obsidianは、デバイス上のプレーンなMarkdownファイルを基盤とした高速で柔軟なローカルファーストのメモ・ナレッジ管理アプリです。</p>
+    <p xml:lang="ja">バックリンクやインタラクティブなグラフ、Canvasボードで思考を整理しつつ、ホーム全体へのアクセスを排除した安全なFlatpakサンドボックスで動作します。</p>
+    <p xml:lang="zh-Hans">Obsidian 是一款快速、灵活、本地优先的写作与知识管理应用，基于直接保存在您设备上的纯 Markdown 文件构建。</p>
+    <p xml:lang="zh-Hans">通过双向链接、交互式关系图谱与无限 Canvas 白板组织思路，并在仅限文档目录的严格 Flatpak 沙盒中安全运行。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/md.obsidian.Obsidian/screenshots/workspace.png</image>
+      <caption>Obsidian workspace with linked Markdown notes, backlinks, and knowledge graph</caption>
+      <caption xml:lang="de">Obsidian-Arbeitsbereich mit verknüpften Markdown-Notizen, Backlinks und Wissensgraph</caption>
+      <caption xml:lang="es">Espacio de trabajo de Obsidian con notas Markdown enlazadas, referencias y grafo de conocimiento</caption>
+      <caption xml:lang="fr">Espace de travail Obsidian avec notes Markdown reliées, liens retour et graphe de connaissances</caption>
+      <caption xml:lang="ja">リンクされたMarkdownノート、バックリンク、ナレッジグラフを備えたObsidianワークスペース</caption>
+      <caption xml:lang="zh-Hans">包含关联 Markdown 笔记、反向链接与知识图谱的 Obsidian 工作区</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+    <category>Utility</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="1.16.2" date="2026-12-22">
+      <url>https://github.com/obsidianmd/obsidian-releases/releases/tag/v1.16.2</url>
+      <description>
+        <p>Obsidian 1.16.2 for x86_64 and aarch64 with editor refinements and performance improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,27 @@
+{
+  "id": "com.teymz.wealthfolio",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.teymz.wealthfolio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/dashboard.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

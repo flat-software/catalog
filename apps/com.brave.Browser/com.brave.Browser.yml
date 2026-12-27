@@ -1,0 +1,65 @@
+app-id: com.brave.Browser
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: brave
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --env=CHROME_VERSION_EXTRA=stable
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: brave
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/brave
+      - bsdtar --no-same-owner -xf brave.zip -C /app/brave
+      - test -x /app/brave/brave
+      - install -Dm755 brave.sh /app/bin/brave
+      - install -Dm644 com.brave.Browser.desktop /app/share/applications/com.brave.Browser.desktop
+      - install -Dm644 com.brave.Browser.metainfo.xml /app/share/metainfo/com.brave.Browser.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.brave.Browser.png
+    sources:
+      - type: file
+        dest-filename: brave.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-browser-1.101.68-linux-amd64.zip
+        sha256: 16025d66821f88489aea93993f71c5d8136b779d2cce02b4dad3e63694fc9947
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/brave/brave-browser/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^brave-browser-[0-9].*-linux-amd64\\.zip$")) | .browser_download_url
+      - type: file
+        dest-filename: brave.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-browser-1.101.68-linux-arm64.zip
+        sha256: 4fd8691ba8d40450ef851c8b98e3a90768e5426d89ec3c370c4376a0af7c1f64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/brave/brave-browser/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^brave-browser-[0-9].*-linux-arm64\\.zip$")) | .browser_download_url
+      - type: file
+        path: brave.sh
+      - type: file
+        path: com.brave.Browser.desktop
+      - type: file
+        path: com.brave.Browser.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
