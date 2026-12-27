@@ -1,0 +1,58 @@
+app-id: is.folo.Folo
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: folo
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-download
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: folo
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf folo.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - cp -a stage/usr/lib/folo /app/folo
+      - test -x /app/folo/Folo
+      - rm -f /app/folo/resources/app-update.yml
+      - install -Dm755 folo.sh /app/bin/folo
+      - install -Dm644 is.folo.Folo.desktop /app/share/applications/is.folo.Folo.desktop
+      - install -Dm644 is.folo.Folo.metainfo.xml /app/share/metainfo/is.folo.Folo.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/is.folo.Folo.svg
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: folo.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/RSSNext/Folo/releases/download/desktop/v1.19.0/Folo-1.19.0-linux-x64.deb
+        sha256: ea1f1ec58f25b97148638ee7af7c9b16ff85fab005da04be50cd08a2cad0ce34
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/RSSNext/Folo/releases/latest
+          version-query: .tag_name | ltrimstr("desktop/v")
+          url-query: .assets[] | select(.name | test("^Folo-[0-9].*-linux-x64\\.deb$")) | .browser_download_url
+      - type: file
+        path: folo.sh
+      - type: file
+        path: is.folo.Folo.desktop
+      - type: file
+        path: is.folo.Folo.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

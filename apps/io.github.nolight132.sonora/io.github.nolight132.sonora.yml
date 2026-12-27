@@ -1,0 +1,59 @@
+app-id: io.github.nolight132.sonora
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: sonora
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-music:ro
+  - --talk-name=org.freedesktop.Notifications
+  - --own-name=org.mpris.MediaPlayer2.sonora
+
+modules:
+  - name: sonora
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 sonora-bin /app/libexec/sonora
+      - install -Dm755 sonora.sh /app/bin/sonora
+      - install -Dm644 io.github.nolight132.sonora.desktop /app/share/applications/io.github.nolight132.sonora.desktop
+      - install -Dm644 io.github.nolight132.sonora.metainfo.xml /app/share/metainfo/io.github.nolight132.sonora.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.nolight132.sonora.svg
+    sources:
+      - type: file
+        dest-filename: sonora-bin
+        only-arches:
+          - x86_64
+        url: https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-x86_64-unknown-linux-gnu
+        sha256: adadecd5d00892daf7452b426f4187c2e9c7ec80829b5d8df80b4785e7fcedbf
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/sonorahq/sonora/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^sonora-v[0-9].*-x86_64-unknown-linux-gnu$")) | .browser_download_url
+      - type: file
+        dest-filename: sonora-bin
+        only-arches:
+          - aarch64
+        url: https://github.com/sonorahq/sonora/releases/download/v0.55.2/sonora-v0.55.2-aarch64-unknown-linux-gnu
+        sha256: 591a820c7da8a4e486e106628d1c8a5abe03af6d032b612fb19eda84f5bec1d4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/sonorahq/sonora/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^sonora-v[0-9].*-aarch64-unknown-linux-gnu$")) | .browser_download_url
+      - type: file
+        path: sonora.sh
+      - type: file
+        path: io.github.nolight132.sonora.desktop
+      - type: file
+        path: io.github.nolight132.sonora.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

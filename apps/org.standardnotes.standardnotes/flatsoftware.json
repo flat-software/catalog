@@ -1,0 +1,28 @@
+{
+  "id": "org.standardnotes.standardnotes",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.standardnotes.standardnotes.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/notes.png",
+      "screenshots/notes2.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

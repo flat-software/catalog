@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.openpencil.OpenPencil</id>
+  <launchable type="desktop-id">dev.openpencil.OpenPencil.desktop</launchable>
+  <name>OpenPencil</name>
+  <summary>Open-source vector UI design and collaborative prototyping editor</summary>
+  <summary xml:lang="de">Open-Source-Editor für Vektor-UI-Design und kollaboratives Prototyping</summary>
+  <summary xml:lang="es">Editor vectorial de diseño UI y prototipado colaborativo de código abierto</summary>
+  <summary xml:lang="fr">Éditeur open source de design d'interface vectoriel et de prototypage collaboratif</summary>
+  <summary xml:lang="ja">オープンソースのベクターUIデザイン＆共同プロトタイピングエディター</summary>
+  <summary xml:lang="zh-Hans">开源矢量界面设计与协作原型编辑器</summary>
+  <developer id="dev.openpencil">
+    <name>OpenPencil Contributors</name>
+  </developer>
+  <url type="homepage">https://openpencil.dev/</url>
+  <url type="bugtracker">https://github.com/open-pencil/open-pencil/issues</url>
+  <url type="vcs-browser">https://github.com/open-pencil/open-pencil</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>OpenPencil is a fast, open-source vector UI design editor built for interface design, auto-layout components, design tokens, and real-time peer-to-peer collaboration with full `.fig` file compatibility.</p>
+    <p>Work locally with optional AI design assistants, inspect styles, and export production assets inside a clean Wayland Flatpak sandbox.</p>
+    <p xml:lang="de">OpenPencil ist ein schneller Open-Source-Vektor-UI-Editor für Oberflächendesign, Auto-Layout-Komponenten, Design-Tokens und Peer-to-Peer-Zusammenarbeit mit .fig-Kompatibilität.</p>
+    <p xml:lang="de">Arbeiten Sie lokal mit optionalen KI-Assistenten und exportieren Sie Assets sauber in einer Wayland-Flatpak-Sandbox.</p>
+    <p xml:lang="es">OpenPencil es un editor vectorial de código abierto para diseño de interfaces, componentes con auto-layout, tokens de diseño y colaboración en tiempo real compatible con archivos .fig.</p>
+    <p xml:lang="es">Trabaja localmente con asistentes de IA opcionales y exporta recursos de producción en un entorno Flatpak limpio para Wayland.</p>
+    <p xml:lang="fr">OpenPencil est un éditeur vectoriel libre dédié au design d'interface, aux composants auto-layout, aux tokens de design et à la collaboration pair-à-pair compatible avec les fichiers .fig.</p>
+    <p xml:lang="fr">Travaillez localement avec des assistants IA optionnels et exportez vos ressources dans un bac à sable Flatpak Wayland.</p>
+    <p xml:lang="ja">OpenPencilは、インターフェース設計、オートレイアウトコンポーネント、デザイントークン、.fig互換のリアルタイム共同編集を備えた高速なオープンソースUIエディターです。</p>
+    <p xml:lang="ja">任意のAIアシスタント機能とともに、クリーンなWayland Flatpakサンドボックス内でローカル制作と書き出しが行えます。</p>
+    <p xml:lang="zh-Hans">OpenPencil 是一款高速开源矢量 UI 设计编辑器，支持界面设计、自动布局组件、设计令牌与实时点对点协作，并兼容 .fig 文件。</p>
+    <p xml:lang="zh-Hans">在纯净的 Wayland Flatpak 沙盒中本地创作、按需使用 AI 设计辅助并导出生产级设计资源。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/dev.openpencil.OpenPencil/screenshots/screen1.png</image>
+      <caption>OpenPencil vector UI canvas with layers, auto-layout, and inspector controls</caption>
+      <caption xml:lang="de">OpenPencil-Vektor-Canvas mit Ebenen, Auto-Layout und Inspektor</caption>
+      <caption xml:lang="es">Lienzo vectorial de OpenPencil con capas, auto-layout e inspector</caption>
+      <caption xml:lang="fr">Canevas vectoriel OpenPencil avec calques, auto-layout et inspecteur</caption>
+      <caption xml:lang="ja">レイヤー・オートレイアウト・インスペクターを備えたOpenPencilベクターキャンバス</caption>
+      <caption xml:lang="zh-Hans">包含图层、自动布局与属性检查器的 OpenPencil 矢量画布</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Graphics</category>
+    <category>VectorGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="0.19.0" date="2026-12-24">
+      <url>https://github.com/open-pencil/open-pencil/releases/tag/v0.19.0</url>
+      <description>
+        <p>OpenPencil 0.19.0 with improved Figma file compatibility, vector editing tools, and Wayland canvas refinements.</p>
+      </description>
+    </release>
+  </releases>
+</component>
