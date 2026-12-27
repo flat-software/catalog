@@ -60,12 +60,16 @@ jobs:
       - name: Run flatpak-external-data-checker (standard)
         if: ${{ !matrix.app.checker_uses_local_server }}
         uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: --edit-only apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
 
       - name: Run flatpak-external-data-checker (local server)
         if: matrix.app.checker_uses_local_server
         uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           entrypoint: /bin/sh
           args: >

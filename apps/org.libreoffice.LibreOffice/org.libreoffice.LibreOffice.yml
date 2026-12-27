@@ -49,9 +49,9 @@ modules:
         url: https://download.documentfoundation.org/libreoffice/stable/26.8.4/deb/x86_64/LibreOffice_26.8.4_Linux_x86-64_deb.tar.gz
         sha256: 85f94dd96f82406b84270e3818666ef3a906a5963105fcf4c8e7724d3e6bff75
         x-checker-data:
-          type: anitya
-          project-id: 1647
-          stable-only: true
+          type: html
+          url: https://download.documentfoundation.org/libreoffice/stable/
+          version-pattern: href="(\d+\.\d+\.\d+)/"
           url-template: https://download.documentfoundation.org/libreoffice/stable/$version/deb/x86_64/LibreOffice_${version}_Linux_x86-64_deb.tar.gz
       - type: file
         dest-filename: LibreOffice.tar.gz
@@ -60,9 +60,9 @@ modules:
         url: https://download.documentfoundation.org/libreoffice/stable/26.8.4/deb/aarch64/LibreOffice_26.8.4_Linux_aarch64_deb.tar.gz
         sha256: 8e9b795a09cd27ada8c588e2427485b6fa69d2bd672a733f0811e798b949bc86
         x-checker-data:
-          type: anitya
-          project-id: 1647
-          stable-only: true
+          type: html
+          url: https://download.documentfoundation.org/libreoffice/stable/
+          version-pattern: href="(\d+\.\d+\.\d+)/"
           url-template: https://download.documentfoundation.org/libreoffice/stable/$version/deb/aarch64/LibreOffice_${version}_Linux_aarch64_deb.tar.gz
       - type: file
         path: libreoffice.sh
