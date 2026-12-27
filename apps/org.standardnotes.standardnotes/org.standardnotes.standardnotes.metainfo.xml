@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.standardnotes.standardnotes</id>
+  <launchable type="desktop-id">org.standardnotes.standardnotes.desktop</launchable>
+  <name>Standard Notes</name>
+  <summary>End-to-end encrypted notes, lists, and personal documents</summary>
+  <summary xml:lang="de">Ende-zu-Ende-verschlüsselte Notizen, Listen und persönliche Dokumente</summary>
+  <summary xml:lang="es">Notas, listas y documentos personales con cifrado de extremo a extremo</summary>
+  <summary xml:lang="fr">Notes, listes et documents personnels chiffrés de bout en bout</summary>
+  <summary xml:lang="ja">エンドツーエンド暗号化対応のノート・リスト・個人ドキュメントアプリ</summary>
+  <summary xml:lang="zh-Hans">端到端加密的笔记、清单与个人文档应用</summary>
+  <developer id="org.standardnotes">
+    <name>Standard Notes</name>
+  </developer>
+  <url type="homepage">https://standardnotes.com/</url>
+  <url type="bugtracker">https://github.com/standardnotes/app/issues</url>
+  <url type="vcs-browser">https://github.com/standardnotes/app</url>
+  <project_license>AGPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Standard Notes is an open-source, audited, end-to-end encrypted note-taking app engineered for longevity, privacy, and seamless sync across all of your devices.</p>
+    <p>Write plain text, Markdown, checklists, spreadsheets, or encrypted files with local automatic backups and native x86_64 and ARM64 Wayland support.</p>
+    <p xml:lang="de">Standard Notes ist eine quelloffene, geprüfte und Ende-zu-Ende-verschlüsselte Notiz-App für Langlebigkeit, Datenschutz und reibungslose Synchronisierung auf allen Geräten.</p>
+    <p xml:lang="de">Verfassen Sie Klartext, Markdown, Checklisten oder Tabellen mit lokalen Backups sowie nativer x86_64- und ARM64-Wayland-Unterstützung.</p>
+    <p xml:lang="es">Standard Notes es una aplicación de notas de código abierto auditada con cifrado de extremo a extremo, diseñada para ofrecer durabilidad, privacidad y sincronización entre dispositivos.</p>
+    <p xml:lang="es">Escribe texto plano, Markdown, listas y hojas de cálculo con copias locales automáticas y soporte nativo Wayland para x86_64 y ARM64.</p>
+    <p xml:lang="fr">Standard Notes est une application de prise de notes libre, auditée et chiffrée de bout en bout, pensée pour la pérennité, la confidentialité et la synchronisation multi-appareils.</p>
+    <p xml:lang="fr">Rédigez en texte brut, Markdown, listes ou feuilles de calcul avec sauvegardes locales et prise en charge Wayland native sur x86_64 et ARM64.</p>
+    <p xml:lang="ja">Standard Notesは、長期保存とプライバシー、デバイス間の安全な同期を重視して設計された監査済みオープンソースの暗号化ノートアプリです。</p>
+    <p xml:lang="ja">プレーンテキスト、Markdown、チェックリスト、スプレッドシートをローカルバックアップ付きで扱え、x86_64およびARM64のネイティブWaylandに対応します。</p>
+    <p xml:lang="zh-Hans">Standard Notes 是一款经过审计的开源端到端加密笔记应用，专注于数据长久保存、隐私保护与多设备无缝同步。</p>
+    <p xml:lang="zh-Hans">支持纯文本、Markdown、清单、表格与自动本地备份，并提供原生 x86_64 与 ARM64 Wayland 支持。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.standardnotes.standardnotes/screenshots/notes.png</image>
+      <caption>Standard Notes encrypted workspace and editor</caption>
+      <caption xml:lang="de">Verschlüsselter Standard-Notes-Arbeitsbereich und Editor</caption>
+      <caption xml:lang="es">Espacio de trabajo y editor cifrado de Standard Notes</caption>
+      <caption xml:lang="fr">Espace de travail et éditeur chiffré Standard Notes</caption>
+      <caption xml:lang="ja">Standard Notesの暗号化ワークスペースとエディター</caption>
+      <caption xml:lang="zh-Hans">Standard Notes 加密工作区与编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flat-software/catalog/main/apps/org.standardnotes.standardnotes/screenshots/notes2.png</image>
+      <caption>Standard Notes tags, rich notes, and encrypted organization</caption>
+      <caption xml:lang="de">Standard Notes mit Tags, Notizen und verschlüsselter Organisation</caption>
+      <caption xml:lang="es">Etiquetas, notas enriquecidas y organización cifrada en Standard Notes</caption>
+      <caption xml:lang="fr">Étiquettes, notes riches et organisation chiffrée dans Standard Notes</caption>
+      <caption xml:lang="ja">Standard Notesのタグ管理と暗号化整理画面</caption>
+      <caption xml:lang="zh-Hans">Standard Notes 标签、富文本笔记与加密分类视图</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Office</category>
+    <category>Utility</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="3.203.0" date="2026-11-02">
+      <url>https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.203.0</url>
+      <description>
+        <p>Standard Notes 3.203.0 desktop release for x86_64 and aarch64 with sync and editor improvements.</p>
+      </description>
+    </release>
+  </releases>
+</component>

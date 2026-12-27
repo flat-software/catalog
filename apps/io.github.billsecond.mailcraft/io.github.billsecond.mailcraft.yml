@@ -1,0 +1,64 @@
+app-id: io.github.billsecond.mailcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: mailcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: mailcraft
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - tar --no-same-owner --strip-components=1 -xzf mailcraft.tar.gz -C stage
+      - install -Dm755 stage/bin/mailcraft /app/libexec/mailcraft
+      - |
+        if [ -x stage/bin/mailcraft-cli ]; then
+          install -Dm755 stage/bin/mailcraft-cli /app/bin/mailcraft-cli
+        fi
+      - install -Dm755 mailcraft.sh /app/bin/mailcraft
+      - install -Dm644 io.github.billsecond.mailcraft.desktop /app/share/applications/io.github.billsecond.mailcraft.desktop
+      - install -Dm644 io.github.billsecond.mailcraft.metainfo.xml /app/share/metainfo/io.github.billsecond.mailcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.billsecond.mailcraft.svg
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.billsecond.mailcraft.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: mailcraft.tar.gz
+        only-arches:
+          - x86_64
+        url: https://github.com/UCSLabs/mailcraft/releases/download/v0.19.0/mailcraft-0.19.0-linux-x86_64.tar.gz
+        sha256: 8f6bfa75e051297578236c586096dfd519d4f5f26c5ac35829190635119fce5e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/UCSLabs/mailcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^mailcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        dest-filename: mailcraft.tar.gz
+        only-arches:
+          - aarch64
+        url: https://github.com/UCSLabs/mailcraft/releases/download/v0.19.0/mailcraft-0.19.0-linux-aarch64.tar.gz
+        sha256: 936070b46e5078e203862186d089c5a16298d671d73209ed9a5debfd7f3def97
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/UCSLabs/mailcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^mailcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: mailcraft.sh
+      - type: file
+        path: io.github.billsecond.mailcraft.desktop
+      - type: file
+        path: io.github.billsecond.mailcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

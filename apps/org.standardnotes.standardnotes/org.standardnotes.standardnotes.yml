@@ -1,0 +1,70 @@
+app-id: org.standardnotes.standardnotes
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: standard-notes
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.secrets
+  - --persist=Standard Notes Backups
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: standard-notes
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf standard-notes.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - cp -a "stage/opt/Standard Notes" /app/standard-notes
+      - test -x /app/standard-notes/standard-notes
+      - rm -f /app/standard-notes/resources/app-update.yml
+      - install -Dm755 standard-notes.sh /app/bin/standard-notes
+      - install -Dm644 org.standardnotes.standardnotes.desktop /app/share/applications/org.standardnotes.standardnotes.desktop
+      - install -Dm644 org.standardnotes.standardnotes.metainfo.xml /app/share/metainfo/org.standardnotes.standardnotes.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: standard-notes.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-linux-amd64.deb
+        sha256: 1df9d72c8f414824f7cec1ca0a0adcd69ca3ae102459e94d0b82461f45ba5b19
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/standardnotes/app/releases/latest
+          version-query: .tag_name | split("@")[-1]
+          url-query: .assets[] | select(.name | test("^standard-notes-[0-9].*-linux-amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: standard-notes.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-linux-arm64.deb
+        sha256: b530123621789f9b39d3ca75234dc34851a3cc8e2b168bf41efe863bc01e0e70
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/standardnotes/app/releases/latest
+          version-query: .tag_name | split("@")[-1]
+          url-query: .assets[] | select(.name | test("^standard-notes-[0-9].*-linux-arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: standard-notes.sh
+      - type: file
+        path: org.standardnotes.standardnotes.desktop
+      - type: file
+        path: org.standardnotes.standardnotes.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
