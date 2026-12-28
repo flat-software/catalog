@@ -16,7 +16,11 @@ APPS_DIR = ROOT / "apps"
 PUBLIC_DIR = ROOT / "website" / "public"
 DATA_DIR = ROOT / "website" / "src" / "data"
 MEDIA_DIR = PUBLIC_DIR / "media"
+FLATPAKREFS_DIR = PUBLIC_DIR / "apps"
+REPO_MANIFEST_PATH = PUBLIC_DIR / "repo.flatpakrepo"
 SITE_ORIGIN = "https://flatport.org"
+REPO_URL = "https://dl.flatport.org/repo/"
+RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 TIER_INFO = {
@@ -288,10 +292,40 @@ def parse_metainfo(metainfo_path: Path) -> dict:
     }
 
 
+def read_repo_gpg_key() -> str:
+    raw = REPO_MANIFEST_PATH.read_text(encoding="utf-8")
+    for line in raw.splitlines():
+        if line.startswith("GPGKey="):
+            key = line[len("GPGKey=") :].strip()
+            if key:
+                return key
+    raise RuntimeError(f"Missing GPGKey= entry in {REPO_MANIFEST_PATH}")
+
+
+def build_flatpakref(title: str, app_id: str, gpg_key: str) -> str:
+    safe_title = " ".join((title or app_id).splitlines()).strip()
+    return "\n".join([
+        "[Flatpak Ref]",
+        f"Title={safe_title}",
+        f"Name={app_id}",
+        "Branch=stable",
+        f"Url={REPO_URL}",
+        "SuggestRemoteName=flatport",
+        f"GPGKey={gpg_key}",
+        f"RuntimeRepo={RUNTIME_REPO_URL}",
+        "IsRuntime=false",
+        "",
+    ])
+
+
 def main() -> int:
+    gpg_key = read_repo_gpg_key()
     if MEDIA_DIR.exists():
         shutil.rmtree(MEDIA_DIR)
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    if FLATPAKREFS_DIR.exists():
+        shutil.rmtree(FLATPAKREFS_DIR)
+    FLATPAKREFS_DIR.mkdir(parents=True, exist_ok=True)
 
     catalog_apps = []
     for app_dir in sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")):
@@ -355,6 +389,13 @@ def main() -> int:
             for code in (val.get("disclosures") or [])
         ]
 
+        flatpakref_path = f"/apps/{app_id}.flatpakref"
+        flatpakref_url = f"{SITE_ORIGIN}{flatpakref_path}"
+        (FLATPAKREFS_DIR / f"{app_id}.flatpakref").write_text(
+            build_flatpakref(info["name"], app_id, gpg_key),
+            encoding="utf-8",
+        )
+
         catalog_apps.append({
             "id": app_id,
             "name": info["name"],
@@ -376,6 +417,8 @@ def main() -> int:
             "validation": val,
             "icon": icon_url,
             "icon_path": icon_path,
+            "flatpakref_path": flatpakref_path,
+            "flatpakref_url": flatpakref_url,
             "screenshots": shots_out,
             "latest_release": info["releases"][0] if info["releases"] else None,
             "releases": info["releases"],
@@ -394,7 +437,10 @@ def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     data_file = DATA_DIR / "catalog.json"
     data_file.write_text(serialized, encoding="utf-8")
-    print(f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + {data_file.relative_to(ROOT)} + media/")
+    print(
+        f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + "
+        f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref"
+    )
     return 0
 
 

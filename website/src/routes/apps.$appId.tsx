@@ -13,6 +13,7 @@ import {
   Package,
   Scale,
   ShieldCheck,
+  Terminal,
   WifiOff,
   X,
 } from "lucide-react";
@@ -33,6 +34,7 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -199,21 +201,6 @@ const InstallSection = tiwi.div`
   border-t
   border-stone-100
   dark:border-zinc-800
-  space-y-2
-`;
-
-const InstallLabel = tiwi.div`
-  text-xs
-  font-medium
-  text-zinc-500
-  dark:text-zinc-400
-`;
-
-const InstallRow = tiwi.div`
-  grid
-  gap-3
-  lg:grid-cols-[minmax(0,1fr)_auto]
-  lg:items-center
 `;
 
 const InstallActions = tiwi.div`
@@ -471,10 +458,12 @@ function AppDetailPage() {
   const {locale, t} = useLocale();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
+  const [terminalModalOpen, setTerminalModalOpen] = useState(false);
 
   useEffect(() => {
     setShowOlderReleases(false);
     setLicenseModalOpen(false);
+    setTerminalModalOpen(false);
   }, [app.id]);
 
   const latestRelease = app.releases[0];
@@ -565,33 +554,32 @@ function AppDetailPage() {
         </HeaderTop>
 
         <InstallSection>
-          <InstallLabel>{t.app.installLabel}</InstallLabel>
-          <InstallRow>
-            <CopyCommand command={`flatpak install flatport ${app.id}`} />
-            <InstallActions>
-              <Button
-                variant="primary"
-                size="lg"
-                render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
-              >
-                <Download size={15} />
-                <span>{t.app.addRepoBtn}</span>
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                render={<Link to="/setup" />}
-              >
-                <span>{t.app.setupGuideBtn}</span>
-              </Button>
-            </InstallActions>
-          </InstallRow>
+          <InstallActions>
+            <Button
+              variant="primary"
+              size="lg"
+              className="gap-2"
+              render={<a href={app.flatpakref_path} download={`${app.id}.flatpakref`} />}
+            >
+              <Download size={15} />
+              <span>{t.app.installApp}</span>
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="gap-2"
+              onClick={() => setTerminalModalOpen(true)}
+            >
+              <Terminal size={15} />
+              <span>{t.app.installViaTerminal}</span>
+            </Button>
+          </InstallActions>
         </InstallSection>
       </HeaderCard>
 
       <MainLayout>
         <div className="space-y-6 min-w-0">
-          <ScreenshotGallery appName={app.name} screenshots={app.screenshots} />
+          <ScreenshotGallery key={app.id} appName={app.name} screenshots={app.screenshots} />
 
           <SectionCard>
             <SectionTitle>{t.app.about(app.name)}</SectionTitle>
@@ -875,6 +863,42 @@ function AppDetailPage() {
           </div>
         </section>
       ) : null}
+      <Dialog open={terminalModalOpen} onOpenChange={setTerminalModalOpen}>
+        <DialogHeader>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+            <DialogTitle>{t.app.terminalDialogTitle(app.name)}</DialogTitle>
+          </div>
+          <DialogClose
+            aria-label={t.app.close}
+            render={<Button variant="ghost" size="iconSm" shape="rounded" />}
+          >
+            <X size={18} />
+          </DialogClose>
+        </DialogHeader>
+        <DialogBody>
+          <div className="space-y-4">
+            <DialogDescription>{t.app.terminalDialogSubtitle}</DialogDescription>
+            <CopyCommand command={`flatpak install flatport ${app.id}`} />
+            <ModalCard className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-zinc-600 dark:text-zinc-300">
+                {t.app.terminalDialogRemoteNote}
+              </span>
+              <Link
+                to="/setup"
+                onClick={() => setTerminalModalOpen(false)}
+                className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+              >
+                {t.app.setupGuideBtn} →
+              </Link>
+            </ModalCard>
+          </div>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose>{t.app.close}</DialogClose>
+        </DialogFooter>
+      </Dialog>
+
       {licenseLabel ? (
         <Dialog
           open={licenseModalOpen}

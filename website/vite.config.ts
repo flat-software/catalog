@@ -38,6 +38,7 @@ export default defineConfig({
         failOnError: true,
         filter: ({path}) =>
           !path.endsWith(".flatpakrepo") &&
+          !path.endsWith(".flatpakref") &&
           !path.endsWith(".json") &&
           !path.endsWith(".svg"),
       },

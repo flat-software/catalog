@@ -40,7 +40,9 @@ interface Messages {
     titleLead: string;
     titleAccent: string;
     subtitle: string;
+    addRepoCta: string;
     howTiersWork: string;
+    terminalSetup: string;
     verifiedApps: string;
     searchPlaceholder: string;
     all: string;
@@ -60,6 +62,11 @@ interface Messages {
   app: {
     backToCatalog: string;
     by: string;
+    installApp: string;
+    installViaTerminal: string;
+    terminalDialogTitle: (name: string) => string;
+    terminalDialogSubtitle: string;
+    terminalDialogRemoteNote: string;
     installLabel: string;
     addRepoBtn: string;
     setupGuideBtn: string;
@@ -182,7 +189,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "hardware-verified.",
       subtitle:
         "Real Flatpak packages with tight sandboxes, native Wayland testing, ARM64 builds, and transparent Gold, Silver, and Compatible trust tiers.",
+      addRepoCta: "Add Flatport Repository",
       howTiersWork: "How tiers work",
+      terminalSetup: "Terminal setup",
       verifiedApps: "verified apps",
       searchPlaceholder: "Search apps, developers, or App IDs...",
       all: "All",
@@ -237,6 +246,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "Back to Catalog",
       by: "by",
+      installApp: "Install",
+      installViaTerminal: "Install via Terminal",
+      terminalDialogTitle: (name) => `Install ${name} via Terminal`,
+      terminalDialogSubtitle:
+        "Run this command in your terminal to install directly from the Flatport repository.",
+      terminalDialogRemoteNote: "Haven't added the Flatport repository yet?",
       installLabel: "Install with Flatpak (after adding the Flatport remote)",
       addRepoBtn: "Add Flatport Repo",
       setupGuideBtn: "Setup Guide",
@@ -390,7 +405,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "vérifiées sur matériel réel.",
       subtitle:
         "De vrais paquets Flatpak avec un bac à sable strict, testés nativement sur Wayland, compilés pour ARM64, et classés en niveaux Or, Argent et Compatible.",
+      addRepoCta: "Ajouter le dépôt Flatport",
       howTiersWork: "Comprendre les niveaux",
+      terminalSetup: "Installation en terminal",
       verifiedApps: "applications vérifiées",
       searchPlaceholder: "Rechercher une app, un développeur ou un identifiant...",
       all: "Tout",
@@ -433,6 +450,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "Retour au catalogue",
       by: "par",
+      installApp: "Installer",
+      installViaTerminal: "Installer par terminal",
+      terminalDialogTitle: (name) => `Installer ${name} via le terminal`,
+      terminalDialogSubtitle:
+        "Exécutez cette commande dans votre terminal pour installer l'application directement depuis Flatport.",
+      terminalDialogRemoteNote: "Vous n'avez pas encore ajouté le dépôt Flatport ?",
       installLabel: "Installer avec Flatpak (après avoir ajouté le dépôt Flatport)",
       addRepoBtn: "Ajouter Flatport",
       setupGuideBtn: "Guide d'installation",
@@ -587,7 +610,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "auf Hardware geprüft.",
       subtitle:
         "Echte Flatpak-Pakete mit strengen Sandboxes, nativem Wayland-Test, ARM64-Builds und transparenten Gold-, Silber- und Kompatibel-Stufen.",
+      addRepoCta: "Flatport-Quelle hinzufügen",
       howTiersWork: "So funktionieren Stufen",
+      terminalSetup: "Terminal-Einrichtung",
       verifiedApps: "geprüfte Apps",
       searchPlaceholder: "Apps, Entwickler oder App-IDs durchsuchen...",
       all: "Alle",
@@ -630,6 +655,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "Zurück zum Katalog",
       by: "von",
+      installApp: "Installieren",
+      installViaTerminal: "Über Terminal installieren",
+      terminalDialogTitle: (name) => `${name} über das Terminal installieren`,
+      terminalDialogSubtitle:
+        "Führe diesen Befehl im Terminal aus, um die App direkt aus dem Flatport-Repository zu installieren.",
+      terminalDialogRemoteNote: "Flatport-Quelle noch nicht hinzugefügt?",
       installLabel: "Mit Flatpak installieren (nach Hinzufügen der Flatport-Quelle)",
       addRepoBtn: "Flatport hinzufügen",
       setupGuideBtn: "Anleitung",
@@ -784,7 +815,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "verificadas en hardware.",
       subtitle:
         "Paquetes Flatpak reales con aislamiento estricto, pruebas nativas en Wayland, compilaciones ARM64 y niveles transparentes Oro, Plata y Compatible.",
+      addRepoCta: "Añadir repositorio Flatport",
       howTiersWork: "Cómo funcionan los niveles",
+      terminalSetup: "Instalación por terminal",
       verifiedApps: "apps verificadas",
       searchPlaceholder: "Buscar apps, desarrolladores o App ID...",
       all: "Todas",
@@ -827,6 +860,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "Volver al catálogo",
       by: "por",
+      installApp: "Instalar",
+      installViaTerminal: "Instalar por terminal",
+      terminalDialogTitle: (name) => `Instalar ${name} por terminal`,
+      terminalDialogSubtitle:
+        "Ejecuta este comando en tu terminal para instalarla directamente desde el repositorio Flatport.",
+      terminalDialogRemoteNote: "¿Todavía no has añadido el repositorio Flatport?",
       installLabel: "Instalar con Flatpak (tras añadir el repositorio Flatport)",
       addRepoBtn: "Añadir Flatport",
       setupGuideBtn: "Guía de instalación",
@@ -981,7 +1020,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "実機で検証済み。",
       subtitle:
         "厳格なサンドボックス、ネイティブWayland検証、ARM64ビルド、分かりやすいGold / Silver / Compatibleの信頼ティアを備えたFlatpakパッケージ。",
+      addRepoCta: "Flatportリポジトリを追加",
       howTiersWork: "ティアの詳細",
+      terminalSetup: "ターミナル設定",
       verifiedApps: "検証済みアプリ",
       searchPlaceholder: "アプリ名、開発元、App IDを検索...",
       all: "すべて",
@@ -1024,6 +1065,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "カタログへ戻る",
       by: "開発:",
+      installApp: "インストール",
+      installViaTerminal: "ターミナルでインストール",
+      terminalDialogTitle: (name) => `${name} をターミナルでインストール`,
+      terminalDialogSubtitle:
+        "ターミナルで以下のコマンドを実行すると、Flatportリポジトリから直接インストールできます。",
+      terminalDialogRemoteNote: "Flatportリポジトリをまだ追加していませんか？",
       installLabel: "Flatpakでインストール（Flatportリポジトリ追加後）",
       addRepoBtn: "Flatportを追加",
       setupGuideBtn: "導入ガイド",
@@ -1177,7 +1224,9 @@ const MESSAGES: Record<Locale, Messages> = {
       titleAccent: "真实硬件验证。",
       subtitle:
         "真正的 Flatpak 打包，采用严格沙盒、原生 Wayland 实测、ARM64 构建，以及透明的金牌、银牌与兼容认证等级。",
+      addRepoCta: "添加 Flatport 软件源",
       howTiersWork: "了解认证等级",
+      terminalSetup: "终端安装",
       verifiedApps: "款已验证应用",
       searchPlaceholder: "搜索应用名称、开发者或 App ID...",
       all: "全部",
@@ -1220,6 +1269,12 @@ const MESSAGES: Record<Locale, Messages> = {
     app: {
       backToCatalog: "返回应用目录",
       by: "开发者：",
+      installApp: "安装",
+      installViaTerminal: "通过终端安装",
+      terminalDialogTitle: (name) => `通过终端安装 ${name}`,
+      terminalDialogSubtitle:
+        "在终端中运行以下命令即可直接从 Flatport 软件源安装。",
+      terminalDialogRemoteNote: "尚未添加 Flatport 软件源？",
       installLabel: "通过 Flatpak 安装（添加 Flatport 软件源后）",
       addRepoBtn: "添加 Flatport 源",
       setupGuideBtn: "安装指南",

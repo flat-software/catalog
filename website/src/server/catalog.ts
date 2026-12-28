@@ -445,6 +445,36 @@ function parseMetainfo(filePath: string) {
   };
 }
 
+const RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+
+function readRepoGpgKey(publicDir: string): string {
+  const repoManifestPath = path.join(publicDir, "repo.flatpakrepo");
+  const raw = fs.readFileSync(repoManifestPath, "utf-8");
+  for (const line of raw.split(/\r?\n/)) {
+    if (line.startsWith("GPGKey=")) {
+      const key = line.slice("GPGKey=".length).trim();
+      if (key) return key;
+    }
+  }
+  throw new Error(`Missing GPGKey= entry in ${repoManifestPath}`);
+}
+
+function buildFlatpakRef(title: string, appId: string, gpgKey: string): string {
+  const safeTitle = (title || appId).replace(/[\r\n]+/g, " ").trim();
+  return [
+    "[Flatpak Ref]",
+    `Title=${safeTitle}`,
+    `Name=${appId}`,
+    "Branch=stable",
+    `Url=${REPO_URL}`,
+    "SuggestRemoteName=flatport",
+    `GPGKey=${gpgKey}`,
+    `RuntimeRepo=${RUNTIME_REPO_URL}`,
+    "IsRuntime=false",
+    "",
+  ].join("\n");
+}
+
 let cachedApps: CatalogApp[] | null = null;
 let cachedAt = 0;
 
@@ -457,10 +487,15 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const appsDir = resolveAppsDir();
   const publicDir = path.join(websiteRoot, "public");
   const mediaDir = path.join(publicDir, "media");
+  const flatpakRefsDir = path.join(publicDir, "apps");
+  let gpgKey = "";
 
   if (copyMedia) {
+    gpgKey = readRepoGpgKey(publicDir);
     fs.rmSync(mediaDir, {recursive: true, force: true});
     fs.mkdirSync(mediaDir, {recursive: true});
+    fs.rmSync(flatpakRefsDir, {recursive: true, force: true});
+    fs.mkdirSync(flatpakRefsDir, {recursive: true});
   }
 
   const dirs = fs
@@ -559,6 +594,16 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       ),
     };
 
+    const flatpakrefPath = `/apps/${meta.id}.flatpakref`;
+    const flatpakrefUrl = `${SITE_ORIGIN}${flatpakrefPath}`;
+    if (copyMedia) {
+      fs.writeFileSync(
+        path.join(flatpakRefsDir, `${meta.id}.flatpakref`),
+        buildFlatpakRef(info.name, meta.id, gpgKey),
+        "utf-8"
+      );
+    }
+
     apps.push({
       id: meta.id,
       name: info.name,
@@ -580,6 +625,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       validation,
       icon: iconUrl,
       icon_path: iconPath,
+      flatpakref_path: flatpakrefPath,
+      flatpakref_url: flatpakrefUrl,
       screenshots: shotsOut,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,

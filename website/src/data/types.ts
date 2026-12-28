@@ -62,6 +62,8 @@ export interface CatalogApp {
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
+  flatpakref_path: string;
+  flatpakref_url: string;
   screenshots: CatalogScreenshot[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
