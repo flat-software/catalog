@@ -2,9 +2,10 @@ import {createFileRoute, Link} from "@tanstack/react-router";
 import {ArrowRight, CheckCircle2, ShieldAlert} from "lucide-react";
 import tiwi from "tiwi";
 import {TierBadge} from "../components/TierBadge";
-import {getCatalogStats} from "../data/catalog";
+import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/tiers")({
+  loader: () => getCatalogIndex(),
   head: () => ({
     meta: [
       {title: "Validation Tiers — FlatPort"},
@@ -103,7 +104,7 @@ const GuaranteeBox = tiwi.section`
 `;
 
 function TiersPage() {
-  const stats = getCatalogStats();
+  const {stats} = Route.useLoaderData();
 
   return (
     <Page>

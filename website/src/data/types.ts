@@ -1,5 +1,3 @@
-import rawCatalog from "./catalog.json";
-
 export type TierBadgeId = "gold" | "silver" | "compatible" | "pending";
 
 export interface CatalogScreenshot {
@@ -55,15 +53,38 @@ export interface CatalogApp {
   releases: CatalogRelease[];
 }
 
-export interface CatalogData {
-  generated_at: string;
-  count: number;
-  repo_url: string;
-  repo_manifest_url: string;
-  apps: CatalogApp[];
+export interface CatalogAppSummary {
+  id: string;
+  name: string;
+  summary: string;
+  developer: string;
+  category: string;
+  arches: string[];
+  badge: TierBadgeId;
+  icon_path: string | null;
+  latest_version: string | null;
 }
 
-export const catalog = rawCatalog as CatalogData;
+export interface CatalogStats {
+  total: number;
+  gold: number;
+  silver: number;
+  compatible: number;
+  arm64: number;
+}
+
+export interface CatalogIndexPayload {
+  generated_at: string;
+  repo_url: string;
+  repo_manifest_url: string;
+  stats: CatalogStats;
+  categories: string[];
+  apps: CatalogAppSummary[];
+}
+
+export const SITE_ORIGIN = "https://flatport.org";
+export const REPO_URL = "https://dl.flatport.org/repo/";
+export const REPO_MANIFEST_URL = `${SITE_ORIGIN}/repo.flatpakrepo`;
 
 const CATEGORY_MAP: Record<string, string> = {
   AudioVideo: "Media & Audio",
@@ -91,42 +112,13 @@ const CATEGORY_MAP: Record<string, string> = {
   Literature: "Reading & Notes",
 };
 
-export function getPrimaryCategory(app: CatalogApp): string {
-  for (const cat of app.categories) {
+export function getPrimaryCategory(categories: string[]): string {
+  for (const cat of categories) {
     if (CATEGORY_MAP[cat]) {
       return CATEGORY_MAP[cat];
     }
   }
-  return app.categories[0] ?? "Desktop Apps";
-}
-
-export function getAllCategories(): string[] {
-  const counts = new Map<string, number>();
-  for (const app of catalog.apps) {
-    const label = getPrimaryCategory(app);
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([name]) => name);
-}
-
-export function getAppById(id: string): CatalogApp | undefined {
-  return catalog.apps.find((app) => app.id === id);
-}
-
-export function getCatalogStats() {
-  const gold = catalog.apps.filter((a) => a.validation.badge === "gold").length;
-  const silver = catalog.apps.filter((a) => a.validation.badge === "silver").length;
-  const compatible = catalog.apps.filter((a) => a.validation.badge === "compatible").length;
-  const arm64 = catalog.apps.filter((a) => a.arches.includes("aarch64")).length;
-  return {
-    total: catalog.apps.length,
-    gold,
-    silver,
-    compatible,
-    arm64,
-  };
+  return categories[0] ?? "Desktop Apps";
 }
 
 export const LANG_LABELS: Record<string, string> = {

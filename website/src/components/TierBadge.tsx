@@ -1,7 +1,7 @@
 import {Award, CheckCircle2, Layers} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import type {TierBadgeId} from "../data/catalog";
+import type {TierBadgeId} from "../data/types";
 
 interface TierBadgeProps {
   tier: TierBadgeId;
