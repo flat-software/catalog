@@ -1,0 +1,70 @@
+app-id: ai.storyteller.wordcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: wordcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-documents
+
+modules:
+  - name: wordcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/wordcraft /app/libexec/wordcraft
+      - |
+        if [ -f bin/wordcraft-cli ]; then
+          install -Dm755 bin/wordcraft-cli /app/bin/wordcraft-cli
+        fi
+      - |
+        if [ -d share/wordcraft ]; then
+          mkdir -p /app/share
+          cp -a share/wordcraft /app/share/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.wordcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.wordcraft.xml /app/share/mime/packages/ai.storyteller.wordcraft.xml
+        fi
+      - install -Dm755 wordcraft.sh /app/bin/wordcraft
+      - install -Dm644 ai.storyteller.wordcraft.desktop /app/share/applications/ai.storyteller.wordcraft.desktop
+      - install -Dm644 ai.storyteller.wordcraft.metainfo.xml /app/share/metainfo/ai.storyteller.wordcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/ai.storyteller.wordcraft.svg
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.wordcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-x86_64.tar.gz
+        sha256: 44e619c10939af38dc94b10a5092f3d427899b1dafad6119a5b82aea800d6293
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/wordcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^wordcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/wordcraft/releases/download/v0.22.0/wordcraft-0.22.0-linux-aarch64.tar.gz
+        sha256: dd4889b9b2feeea6515319d38c1a5137030a5fa758e5cd7c9fed003fed7353da
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/wordcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^wordcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: wordcraft.sh
+      - type: file
+        path: ai.storyteller.wordcraft.desktop
+      - type: file
+        path: ai.storyteller.wordcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

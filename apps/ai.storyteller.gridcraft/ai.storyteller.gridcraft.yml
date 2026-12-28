@@ -1,0 +1,71 @@
+app-id: ai.storyteller.gridcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: gridcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+
+modules:
+  - name: gridcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/gridcraft /app/libexec/gridcraft
+      - |
+        if [ -f bin/gridcraft-cli ]; then
+          install -Dm755 bin/gridcraft-cli /app/bin/gridcraft-cli
+        fi
+      - |
+        if [ -d share/gridcraft ]; then
+          mkdir -p /app/share
+          cp -a share/gridcraft /app/share/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.gridcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.gridcraft.xml /app/share/mime/packages/ai.storyteller.gridcraft.xml
+        fi
+      - install -Dm755 gridcraft.sh /app/bin/gridcraft
+      - install -Dm644 ai.storyteller.gridcraft.desktop /app/share/applications/ai.storyteller.gridcraft.desktop
+      - install -Dm644 ai.storyteller.gridcraft.metainfo.xml /app/share/metainfo/ai.storyteller.gridcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/ai.storyteller.gridcraft.svg
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.gridcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.tar.gz
+        sha256: c990bb81168d50382ac5194b09cb93db4cd37a21ccd517c190f5557f57233165
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/gridcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^gridcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-aarch64.tar.gz
+        sha256: 34afda8d11522185d13c54e2ca9d6d7d28d54be5c1e1894ab90fd928c36bcf53
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/gridcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^gridcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: gridcraft.sh
+      - type: file
+        path: ai.storyteller.gridcraft.desktop
+      - type: file
+        path: ai.storyteller.gridcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

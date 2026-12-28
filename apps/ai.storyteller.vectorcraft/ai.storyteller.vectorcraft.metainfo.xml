@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.vectorcraft</id>
+  <launchable type="desktop-id">ai.storyteller.vectorcraft.desktop</launchable>
+  <name>VectorCraft</name>
+  <summary>Open-source vector illustration, SVG, and PDF editor written in Rust</summary>
+  <summary xml:lang="de">Quelloffener Vektor-, SVG- und PDF-Grafikeditor in Rust</summary>
+  <summary xml:lang="es">Editor de ilustración vectorial, SVG y PDF de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Éditeur d'illustration vectorielle, SVG et PDF open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース・ベクターイラスト・SVG・PDFエディタ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源矢量插画、SVG 与 PDF 编辑器</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/vectorcraft</url>
+  <url type="bugtracker">https://github.com/storytold/vectorcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/vectorcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>VectorCraft is a fast, open-source vector illustration studio written from scratch in pure Rust featuring pen and Bézier tools, artboards, typography, live blends, gradients, and exact curve booleans.</p>
+    <p>Create and edit native .vectorcraft documents alongside SVG and PDF files with GPU-accelerated 60+ FPS canvas rendering, an included headless CLI, and zero network permissions required.</p>
+    <p xml:lang="de">VectorCraft ist ein schnelles, quelloffenes Vektor-Illustrationsstudio in reinem Rust mit Zeichenstift- und Bézier-Werkzeugen, Zeichenflächen, Typografie, Live-Angleichungen, Verläufen und exakten Booleschen Pfadoperationen.</p>
+    <p xml:lang="de">Erstellen und bearbeiten Sie native .vectorcraft-Dokumente sowie SVG- und PDF-Dateien auf einer GPU-beschleunigten 60+-FPS-Zeichenfläche mit integriertem CLI und komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">VectorCraft es un estudio rápido y de código abierto de ilustración vectorial escrito desde cero en Rust puro, con herramientas de pluma y Bézier, mesas de trabajo, tipografía, fusiones en vivo, degradados y booleanos de curvas exactos.</p>
+    <p xml:lang="es">Crea y edita documentos nativos .vectorcraft junto con archivos SVG y PDF en un lienzo acelerado por GPU a más de 60 FPS, con CLI integrada y sin permisos de red.</p>
+    <p xml:lang="fr">VectorCraft est un studio d'illustration vectorielle rapide et open source écrit entièrement en Rust, doté d'outils plume et Bézier, de plans de travail, de typographie, de dégradés de formes en direct et d'opérations booléennes exactes.</p>
+    <p xml:lang="fr">Créez et modifiez des documents natifs .vectorcraft ainsi que des fichiers SVG et PDF sur un canevas accéléré par GPU à plus de 60 FPS, avec CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">VectorCraftは、ペン・ベジェ曲線ツール、アートボード、タイポグラフィ、ライブブレンド、グラデーション、正確な曲線ブーリアン演算を備えた純粋なRust製の高速オープンソース・ベクターイラストツールです。</p>
+    <p xml:lang="ja">ネイティブの.vectorcraft形式やSVG、PDFファイルをGPUアクセラレーションによる60FPS以上のキャンバスと内蔵CLIで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">VectorCraft 是一款用纯 Rust 从零编写的高速开源矢量插画工作室，具备钢笔与贝塞尔路径工具、多画板、文字排版、实时混合、渐变与精确曲线布尔运算。</p>
+    <p xml:lang="zh-Hans">支持创建与编辑原生 .vectorcraft 文档以及 SVG 与 PDF 文件，拥有 60+ FPS GPU 加速画布与内置命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.vectorcraft/screenshots/neon-poster.png</image>
+      <caption>Vector poster illustration with live Outer Glow effect in the Appearance panel</caption>
+      <caption xml:lang="de">Vektor-Posterillustration mit Live-Effekt „Schein nach außen“ im Aussehen-Bedienfeld</caption>
+      <caption xml:lang="es">Ilustración vectorial de póster con efecto Resplandor exterior en vivo en el panel Apariencia</caption>
+      <caption xml:lang="fr">Illustration vectorielle d'affiche avec effet Lueur externe en direct dans le panneau Aspect</caption>
+      <caption xml:lang="ja">アピアランスパネルでライブ光彩（外側）エフェクトを適用したポスターイラスト編集画面</caption>
+      <caption xml:lang="zh-Hans">在外观面板中应用实时外发光效果的矢量海报插画</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.vectorcraft/screenshots/live-blends.png</image>
+      <caption>Multi-step live color blends with editable Bézier spines and Layers panel</caption>
+      <caption xml:lang="de">Mehrstufige Live-Farbangleichungen mit bearbeitbaren Bézier-Pfaden und Ebenen-Bedienfeld</caption>
+      <caption xml:lang="es">Fusiones de color en vivo de múltiples pasos con trazados Bézier editables y panel Capas</caption>
+      <caption xml:lang="fr">Dégradés de couleurs en direct multi-étapes avec courbes de Bézier modifiables et panneau Calques</caption>
+      <caption xml:lang="ja">編集可能なベジェ軸とレイヤーパネルによる多段階ライブカラーブレンド</caption>
+      <caption xml:lang="zh-Hans">带可编辑贝塞尔脊线与图层面板的多步实时色彩混合</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.vectorcraft/screenshots/pathfinder-bezier.png</image>
+      <caption>Exact Pathfinder curve booleans and direct anchor-point Bézier path editing</caption>
+      <caption xml:lang="de">Exakte Pathfinder-Boolesche Operationen und direkte Bézier-Ankerpunktbearbeitung</caption>
+      <caption xml:lang="es">Booleanos exactos de Buscatrazos y edición directa de nodos Bézier</caption>
+      <caption xml:lang="fr">Opérations booléennes Pathfinder exactes et édition directe des points d'ancrage Bézier</caption>
+      <caption xml:lang="ja">正確なパスファインダー曲線ブーリアン演算とアンカーポイントの直接編集</caption>
+      <caption xml:lang="zh-Hans">精确的路径查找器曲线布尔运算与锚点直接编辑</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f7c9bf</color>
+    <color type="primary" scheme_preference="dark">#c4432d</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>VectorGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>vectorcraft</binary>
+    <binary>vectorcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.27.0" date="2026-12-21">
+      <url>https://github.com/storytold/vectorcraft/releases/tag/v0.27.0</url>
+      <description>
+        <p>VectorCraft v0.27.0 expands Repeater and Create Font tools, adds timed saves, fixes Data Recovery folder safety, and reduces redraw overhead across typing, dragging, and panels.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bg</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>lo</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">pictures-folder-access</value>
+  </custom>
+</component>

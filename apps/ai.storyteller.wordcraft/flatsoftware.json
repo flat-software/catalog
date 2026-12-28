@@ -1,0 +1,28 @@
+{
+  "id": "ai.storyteller.wordcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.wordcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/editor-light.png",
+      "screenshots/editor-dark.png",
+      "screenshots/design-themes.png"
+    ]
+  }
+}
