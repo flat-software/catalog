@@ -10,7 +10,16 @@ on:
   workflow_dispatch:
     inputs:
       app_id:
-        description: "Specific app ID to build (leave empty to build all)"
+        description: "Specific app ID(s), comma-separated (leave empty to build all)"
+        required: false
+        default: ""
+      resign_all:
+        description: "Re-sign all existing OSTree refs with current GPG keys"
+        required: false
+        type: boolean
+        default: false
+      delete_refs:
+        description: "Comma-separated OSTree refs to delete (e.g. app/old.id/x86_64/stable)"
         required: false
         default: ""
 
@@ -220,6 +229,16 @@ jobs:
           printf '%s' "$OSTREE_GPG_PRIVATE_KEY" | base64 -d | gpg --batch --import
 
           ARGS=(--state-dir /tmp/ostree-state --gpg-homedir "$GNUPGHOME" --delete-imported)
+          if [ "${{ inputs.resign_all }}" = "true" ]; then
+            ARGS+=(--resign-all --clean)
+          fi
+          if [ -n "${{ inputs.delete_refs }}" ]; then
+            IFS=',' read -ra DEL_REFS <<< "${{ inputs.delete_refs }}"
+            for r in "${DEL_REFS[@]}"; do
+              r_trim="$(echo "$r" | xargs)"
+              [ -n "$r_trim" ] && ARGS+=(--delete-ref "$r_trim")
+            done
+          fi
           for d in unpacked/repo-*/repo; do
             ARGS+=(--built-repo "$d")
           done

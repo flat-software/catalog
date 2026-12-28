@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
 PUBLIC_DIR = ROOT / "website" / "packages" / "home" / "public"
 MEDIA_DIR = PUBLIC_DIR / "media"
-SITE_ORIGIN = "https://flat.software"
+SITE_ORIGIN = "https://flatport.org"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 

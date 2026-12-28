@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atomic OSTree repository publisher for flat (Cloudflare R2 + GPG signing).
+"""Atomic OSTree repository publisher for FlatPort (Cloudflare R2 + GPG signing).
 
 Invariants:
 - Pulls newly built single-app Flatpak repos into a central OSTree state directory.
@@ -384,8 +384,8 @@ def run_self_test() -> int:
         batch.write_text(
             "Key-Type: eddsa\n"
             "Key-Curve: ed25519\n"
-            "Name-Real: Flat Test Key\n"
-            "Name-Email: test@flat.software\n"
+            "Name-Real: FlatPort Test Key\n"
+            "Name-Email: test@flatport.org\n"
             "Expire-Date: 0\n"
             "%no-protection\n"
             "%commit\n",
@@ -435,12 +435,14 @@ def main() -> int:
     parser.add_argument("--built-repo", type=Path, action="append", default=[], help="Built single-app OSTree repo(s) to import")
     parser.add_argument("--gpg-key", action="append", default=[], help="GPG key fingerprint (repeatable for dual-key rotation; defaults to comma-separated OSTREE_GPG_KEY_ID)")
     parser.add_argument("--gpg-homedir", default=os.environ.get("GNUPGHOME"), help="GPG homedir")
-    parser.add_argument("--title", default="flat", help="Repository title")
+    parser.add_argument("--title", default="FlatPort", help="Repository title")
     parser.add_argument("--prune-depth", type=int, default=4, help="Number of historical commits to keep per ref")
     parser.add_argument("--r2-uri", default=os.environ.get("R2_OSTREE_URI", ""), help="s3://<bucket>/repo")
     parser.add_argument("--r2-endpoint", default=os.environ.get("R2_ENDPOINT_URL", ""), help="Cloudflare R2 S3 endpoint URL")
     parser.add_argument("--clean", action="store_true", help="Also prune deleted objects on R2 after cutover")
     parser.add_argument("--delete-imported", action="store_true", help="Delete each built-repo dir immediately after importing to conserve CI disk space")
+    parser.add_argument("--resign-all", action="store_true", help="Re-sign all existing app/runtime refs in the repo with the configured GPG keys")
+    parser.add_argument("--delete-ref", action="append", default=[], help="Delete specific OSTree ref(s) before updating metadata (repeatable)")
     args = parser.parse_args()
 
     if args.self_test:
@@ -462,23 +464,49 @@ def main() -> int:
     recovered = False
     if had_existing:
         # Pre-flight corruption check BEFORE mutating or uploading anything
+        # When --resign-all is used for key rotation, skip GPG verification on the old signatures pre-flight.
+        preflight_keyring = None if args.resign_all else pub_keyring
         try:
-            verify_repo_integrity(args.state_dir, pub_keyring)
+            verify_repo_integrity(args.state_dir, preflight_keyring)
             if args.r2_uri and args.r2_endpoint:
                 snapshot_metadata_on_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
         except subprocess.CalledProcessError:
-            if not (args.r2_uri and args.r2_endpoint and restore_latest_snapshot_refs(args.state_dir, args.r2_uri, args.r2_endpoint, pub_keyring)):
+            if not (args.r2_uri and args.r2_endpoint and restore_latest_snapshot_refs(args.state_dir, args.r2_uri, args.r2_endpoint, preflight_keyring)):
                 raise
             recovered = True
 
     init_repo(args.state_dir)
 
+    mutated = False
+    for del_ref in args.delete_ref:
+        del_ref = del_ref.strip()
+        if not del_ref:
+            continue
+        if del_ref in set(list_refs(args.state_dir)):
+            run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", del_ref])
+            mutated = True
+
     if args.built_repo:
         count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
         print(f"Imported {count} ref(s) into {args.state_dir}")
-        if count == 0 and not recovered and had_existing:
-            print("All built refs are unchanged; skipping metadata update and R2 upload.")
-            return 0
+        if count > 0:
+            mutated = True
+
+    if args.resign_all:
+        app_refs = [r for r in list_refs(args.state_dir) if r.startswith(("app/", "runtime/"))]
+        for ref in app_refs:
+            cmd = ["ostree", f"--repo={args.state_dir}", "gpg-sign"]
+            if args.gpg_homedir:
+                cmd.append(f"--gpg-homedir={args.gpg_homedir}")
+            cmd.append(ref)
+            cmd.extend(gpg_keys)
+            run(cmd)
+        print(f"Re-signed {len(app_refs)} existing ref(s) with {len(gpg_keys)} key(s).")
+        mutated = True
+
+    if not mutated and not recovered and had_existing:
+        print("All built refs are unchanged; skipping metadata update and R2 upload.")
+        return 0
 
     update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title, pub_keyring)
 

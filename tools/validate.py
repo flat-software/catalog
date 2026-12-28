@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate flat-software catalog apps, manifests, metadata, icons, and policies."""
+"""Validate FlatPort catalog apps, manifests, metadata, icons, and policies."""
 
 from __future__ import annotations
 
@@ -226,7 +226,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate flat-software catalog apps")
+    parser = argparse.ArgumentParser(description="Validate FlatPort catalog apps")
     parser.add_argument("--app", action="append", help="Specific app ID(s) to validate (default: all)")
     parser.add_argument("--no-system-tools", action="store_true", help="Skip desktop-file-validate and appstreamcli")
     args = parser.parse_args()
