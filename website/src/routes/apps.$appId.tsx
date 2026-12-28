@@ -4,6 +4,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Code2,
   Cpu,
   Download,
   ExternalLink,
@@ -24,6 +25,7 @@ import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
 import {CopyCommand} from "../components/CopyCommand";
+import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
@@ -46,6 +48,7 @@ import {
   formatLanguageDisplay,
   formatStarCount,
   getPrimaryCategory,
+  SITE_ORIGIN,
 } from "../data/types";
 import {LOCALE_LABELS, useLocale} from "../lib/i18n";
 import {getCatalogApp} from "../server/catalogFns";
@@ -369,6 +372,23 @@ const ExtLinkBtn = tiwi.a`
   transition-colors
 `;
 
+const ActionLinkBtn = tiwi(ButtonBase)`
+  justify-between
+  w-full
+  rounded-xl
+  border
+  border-stone-200
+  px-3.5
+  py-2.5
+  text-sm
+  font-medium
+  text-zinc-800
+  hover:bg-stone-50
+  dark:border-zinc-800
+  dark:text-zinc-200
+  dark:hover:bg-zinc-800/70
+`;
+
 const LicenseDetailBtn = tiwi(ButtonBase)`
   max-w-full
   gap-1.5
@@ -511,12 +531,14 @@ function AppDetailPage() {
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [terminalModalOpen, setTerminalModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
+  const [badgeModalOpen, setBadgeModalOpen] = useState(false);
 
   useEffect(() => {
     setShowOlderReleases(false);
     setLicenseModalOpen(false);
     setTerminalModalOpen(false);
     setLanguagesModalOpen(false);
+    setBadgeModalOpen(false);
   }, [app.id]);
 
   const latestRelease = app.releases[0];
@@ -861,7 +883,14 @@ function AppDetailPage() {
                 <DetailTerm>{t.app.runtime}</DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
-              {app.languages.length > 0 ? (
+              <EmbedBadgeModal
+        open={badgeModalOpen}
+        onOpenChange={setBadgeModalOpen}
+        targetUrl={`${SITE_ORIGIN}/apps/${app.slug.toLowerCase()}`}
+        targetName={app.name}
+      />
+
+      {app.languages.length > 0 ? (
                 <DetailRow>
                   <DetailTerm>{t.app.languages}</DetailTerm>
                   <DetailVal>
@@ -919,6 +948,14 @@ function AppDetailPage() {
                 <ExternalLink size={14} className="text-zinc-400" />
               </ExtLinkBtn>
               <ExtLinkBtn
+                href={`https://github.com/flatport/catalog/issues/new?title=${encodeURIComponent(`[${app.id}] `)}&labels=packaging`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>{t.app.reportPackagingIssue}</span>
+                <ExternalLink size={14} className="text-zinc-400" />
+              </ExtLinkBtn>
+              <ExtLinkBtn
                 href="https://github.com/flatport/catalog/actions/workflows/build.yml"
                 target="_blank"
                 rel="noreferrer"
@@ -926,6 +963,13 @@ function AppDetailPage() {
                 <span>{t.app.buildProvenanceCi}</span>
                 <ExternalLink size={14} className="text-zinc-400" />
               </ExtLinkBtn>
+              <ActionLinkBtn
+                type="button"
+                onClick={() => setBadgeModalOpen(true)}
+              >
+                <span>{t.badge.embedButton}</span>
+                <Code2 size={14} className="text-zinc-400" />
+              </ActionLinkBtn>
             </div>
           </SectionCard>
         </aside>
@@ -1008,6 +1052,13 @@ function AppDetailPage() {
           <DialogClose>{t.app.close}</DialogClose>
         </DialogFooter>
       </Dialog>
+
+      <EmbedBadgeModal
+        open={badgeModalOpen}
+        onOpenChange={setBadgeModalOpen}
+        targetUrl={`${SITE_ORIGIN}/apps/${app.slug.toLowerCase()}`}
+        targetName={app.name}
+      />
 
       {app.languages.length > 0 ? (
         <Dialog open={languagesModalOpen} onOpenChange={setLanguagesModalOpen}>

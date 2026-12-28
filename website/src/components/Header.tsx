@@ -1,7 +1,8 @@
 import {Link} from "@tanstack/react-router";
-import {Download, Globe, Moon, Sun} from "lucide-react";
-import type {FC} from "react";
+import {Download, Globe, Moon, Search, Sun} from "lucide-react";
+import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
+import type {CatalogAppSummary} from "../data/types";
 import {
   LOCALE_LABELS,
   type Locale,
@@ -9,8 +10,13 @@ import {
   useLocale,
 } from "../lib/i18n";
 import {useTheme} from "../lib/theme";
-import {Button} from "./ui/Button";
+import {SearchModal} from "./SearchModal";
+import {Button, ButtonBase} from "./ui/Button";
 import {Select, SelectItem} from "./ui/Select";
+
+interface HeaderProps {
+  readonly apps: CatalogAppSummary[];
+}
 
 const Bar = tiwi.header`
   sticky
@@ -84,72 +90,168 @@ const Actions = tiwi.div`
   gap-2
 `;
 
-export const Header: FC = () => {
+const SearchTrigger = tiwi(ButtonBase)`
+  h-9
+  gap-2
+  rounded-full
+  border
+  border-stone-200
+  bg-white
+  px-2.5
+  sm:px-3
+  text-xs
+  sm:text-sm
+  font-medium
+  text-zinc-500
+  hover:border-stone-300
+  hover:bg-stone-50
+  hover:text-zinc-800
+  dark:border-zinc-800
+  dark:bg-zinc-900
+  dark:text-zinc-400
+  dark:hover:border-zinc-700
+  dark:hover:bg-zinc-800
+  dark:hover:text-zinc-100
+`;
+
+const SearchKbd = tiwi.kbd`
+  hidden
+  sm:inline-flex
+  h-5
+  min-w-5
+  items-center
+  justify-center
+  rounded-md
+  border
+  border-stone-200
+  bg-stone-50
+  px-1
+  font-mono
+  text-[11px]
+  font-medium
+  text-zinc-400
+  dark:border-zinc-700
+  dark:bg-zinc-800
+  dark:text-zinc-400
+`;
+
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+    return true;
+  }
+  return target.isContentEditable || target.closest("[contenteditable]") !== null;
+}
+
+export const Header: FC<HeaderProps> = ({apps}) => {
   const {locale, setLocale, t} = useLocale();
   const {resolved, cycle} = useTheme();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen((prev) => !prev);
+        return;
+      }
+
+      if (
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isEditableElement(event.target) &&
+        !isEditableElement(document.activeElement)
+      ) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
-    <Bar>
-      <Inner>
-        <BrandLink to="/">
-          <img
-            src="/repo.svg"
-            alt="Flatport"
-            width={26}
-            height={26}
-            className="size-6.5 shrink-0"
-          />
-          <BrandWordmark>Flatport</BrandWordmark>
-        </BrandLink>
+    <>
+      <Bar>
+        <Inner>
+          <BrandLink to="/">
+            <img
+              src="/repo.svg"
+              alt="Flatport"
+              width={26}
+              height={26}
+              className="size-6.5 shrink-0"
+            />
+            <BrandWordmark>Flatport</BrandWordmark>
+          </BrandLink>
 
-        <Nav aria-label="Primary">
-          <NavLink to="/" activeOptions={{exact: true}}>
-            {t.nav.catalog}
-          </NavLink>
-          <NavLink to="/publishers">{t.nav.publishers}</NavLink>
-          <NavLink to="/tiers">{t.nav.tiers}</NavLink>
-          <NavLink to="/setup">{t.nav.setup}</NavLink>
-        </Nav>
+          <Nav aria-label="Primary">
+            <NavLink to="/" activeOptions={{exact: true}}>
+              {t.nav.catalog}
+            </NavLink>
+            <NavLink to="/publishers">{t.nav.publishers}</NavLink>
+            <NavLink to="/tiers">{t.nav.tiers}</NavLink>
+            <NavLink to="/setup">{t.nav.setup}</NavLink>
+          </Nav>
 
-        <Actions>
-          <Select<Locale>
-            value={locale}
-            onValueChange={setLocale}
-            label={t.nav.languageLabel}
-            selectedLabel={LOCALE_LABELS[locale]}
-            leadingIcon={
-              <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
-            }
-          >
-            {SUPPORTED_LOCALES.map((code) => (
-              <SelectItem key={code} value={code}>
-                {LOCALE_LABELS[code]}
-              </SelectItem>
-            ))}
-          </Select>
+          <Actions>
+            <SearchTrigger
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label={t.search.triggerLabel}
+              aria-keyshortcuts="/ Control+K Meta+K"
+              title={`${t.search.triggerLabel} (/)`}
+            >
+              <Search size={14} className="shrink-0" />
+              <span className="hidden sm:inline">{t.search.trigger}</span>
+              <SearchKbd>/</SearchKbd>
+            </SearchTrigger>
 
-          <Button
-            variant="outline"
-            size="icon"
-            shape="pill"
-            onClick={cycle}
-            aria-label={t.nav.themeLabel}
-            title={t.nav.themeLabel}
-          >
-            {resolved === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-          </Button>
+            <Select<Locale>
+              value={locale}
+              onValueChange={setLocale}
+              label={t.nav.languageLabel}
+              selectedLabel={LOCALE_LABELS[locale]}
+              leadingIcon={
+                <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+              }
+            >
+              {SUPPORTED_LOCALES.map((code) => (
+                <SelectItem key={code} value={code}>
+                  {LOCALE_LABELS[code]}
+                </SelectItem>
+              ))}
+            </Select>
 
-          <Button
-            variant="solid"
-            size="sm"
-            shape="pill"
-            render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
-          >
-            <Download size={14} />
-            <span className="hidden sm:inline">{t.nav.addRepo}</span>
-          </Button>
-        </Actions>
-      </Inner>
-    </Bar>
+            <Button
+              variant="outline"
+              size="icon"
+              shape="pill"
+              onClick={cycle}
+              aria-label={t.nav.themeLabel}
+              title={t.nav.themeLabel}
+            >
+              {resolved === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            </Button>
+
+            <Button
+              variant="solid"
+              size="sm"
+              shape="pill"
+              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+            >
+              <Download size={14} />
+              <span className="hidden sm:inline">{t.nav.addRepo}</span>
+            </Button>
+          </Actions>
+        </Inner>
+      </Bar>
+
+      <SearchModal open={searchOpen} onOpenChange={setSearchOpen} apps={apps} />
+    </>
   );
 };

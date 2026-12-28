@@ -9,9 +9,11 @@ import {Footer} from "../components/Footer";
 import {Header} from "../components/Header";
 import {LocaleProvider} from "../lib/i18n";
 import {THEME_INIT_SCRIPT, ThemeProvider} from "../lib/theme";
+import {getCatalogIndex} from "../server/catalogFns";
 import appCss from "../styles/app.css?url";
 
 export const Route = createRootRoute({
+  loader: () => getCatalogIndex(),
   head: () => ({
     meta: [
       {charSet: "utf-8"},
@@ -48,11 +50,13 @@ function RootDocument({children}: {children: ReactNode}) {
 }
 
 function RootLayout() {
+  const catalog = Route.useLoaderData();
+
   return (
     <ThemeProvider>
       <LocaleProvider>
         <div className="isolate flex min-h-screen flex-col bg-[#faf9f7] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-          <Header />
+          <Header apps={catalog?.apps ?? []} />
           <main className="flex-1">
             <Outlet />
           </main>
