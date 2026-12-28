@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-coral-50: #fff5f2;
   --color-coral-100: #ffe8e0;
+  --color-coral-400: #ff9478;
   --color-coral-500: #fd7c5c;
   --color-coral-600: #e45f4c;
   --color-coral-700: #c04938;
@@ -14,8 +17,15 @@
   html {
     background-color: #faf9f7;
     color: #18181b;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #09090b;
+    color: #f4f4f5;
+    color-scheme: dark;
   }
 
   body {

@@ -1,12 +1,15 @@
 import {Link} from "@tanstack/react-router";
 import type {FC} from "react";
 import tiwi from "tiwi";
+import {useLocale} from "../lib/i18n";
 
 const FooterShell = tiwi.footer`
   mt-20
   border-t
   border-stone-200
   bg-stone-100/60
+  dark:border-zinc-800/80
+  dark:bg-zinc-900/50
 `;
 
 const Inner = tiwi.div`
@@ -34,11 +37,13 @@ const BrandRow = tiwi.div`
   text-sm
   font-semibold
   text-zinc-900
+  dark:text-zinc-100
 `;
 
 const SubText = tiwi.p`
   text-xs
   text-zinc-500
+  dark:text-zinc-400
 `;
 
 const LinksRow = tiwi.div`
@@ -50,36 +55,39 @@ const LinksRow = tiwi.div`
   text-xs
   font-medium
   text-zinc-600
+  dark:text-zinc-400
 `;
 
 const FooterLink = tiwi(Link)`
   hover:text-zinc-950
+  dark:hover:text-zinc-100
   transition-colors
 `;
 
 const ExternalLink = tiwi.a`
   hover:text-zinc-950
+  dark:hover:text-zinc-100
   transition-colors
 `;
 
 export const Footer: FC = () => {
+  const {t} = useLocale();
+
   return (
     <FooterShell>
       <Inner>
         <BrandCol>
           <BrandRow>
             <img src="/repo.svg" alt="" width={18} height={18} className="size-4.5" />
-            <span>FlatPort</span>
+            <span>Flatport</span>
           </BrandRow>
-          <SubText>
-            Curated, patched, and hardware-verified Flatpak catalog · Dual-key GPG signed
-          </SubText>
+          <SubText>{t.footer.tagline}</SubText>
         </BrandCol>
 
         <LinksRow>
-          <FooterLink to="/">Catalog</FooterLink>
-          <FooterLink to="/tiers">Validation Tiers</FooterLink>
-          <FooterLink to="/setup">Install FlatPort</FooterLink>
+          <FooterLink to="/">{t.nav.catalog}</FooterLink>
+          <FooterLink to="/tiers">{t.nav.tiers}</FooterLink>
+          <FooterLink to="/setup">{t.nav.setup}</FooterLink>
           <ExternalLink href="/repo.flatpakrepo">repo.flatpakrepo</ExternalLink>
           <ExternalLink href="/catalog.json">catalog.json</ExternalLink>
           <ExternalLink

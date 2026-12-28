@@ -1,6 +1,6 @@
-# FlatPort Catalog
+# Flatport Catalog
 
-Curated, patched, and hardware-validated Flatpak packages and storefront for [FlatPort](https://flatport.org).
+Curated, patched, and hardware-validated Flatpak packages and storefront for [Flatport](https://flatport.org).
 
 ## Philosophy
 

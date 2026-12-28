@@ -57,6 +57,7 @@ export interface CatalogAppSummary {
   id: string;
   name: string;
   summary: string;
+  summaries: Record<string, string>;
   developer: string;
   category: string;
   arches: string[];

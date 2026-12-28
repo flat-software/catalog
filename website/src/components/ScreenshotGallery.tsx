@@ -2,11 +2,11 @@ import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
 import {type FC, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
+import {useLocale} from "../lib/i18n";
 
 interface ScreenshotGalleryProps {
   appName: string;
   screenshots: CatalogScreenshot[];
-  lang: string;
 }
 
 const Stage = tiwi.div`
@@ -17,6 +17,7 @@ const Stage = tiwi.div`
   border-stone-200
   bg-zinc-950
   shadow-sm
+  dark:border-zinc-800
 `;
 
 const StageFrame = tiwi.div`
@@ -93,6 +94,9 @@ const CaptionBar = tiwi.div`
   py-2.5
   text-xs
   text-zinc-600
+  dark:border-zinc-800
+  dark:bg-zinc-900
+  dark:text-zinc-300
 `;
 
 const ResolutionPill = tiwi.span`
@@ -104,6 +108,8 @@ const ResolutionPill = tiwi.span`
   font-mono
   text-[11px]
   text-zinc-500
+  dark:bg-zinc-800
+  dark:text-zinc-400
 `;
 
 const ThumbStrip = tiwi.div`
@@ -127,7 +133,7 @@ const ThumbButton = tiwi.button`
   cursor-pointer
   ${{
     active: `border-coral-600 ring-2 ring-coral-500/25`,
-    inactive: `border-stone-200 opacity-75 hover:opacity-100`,
+    inactive: `border-stone-200 dark:border-zinc-800 opacity-75 hover:opacity-100`,
   }}
 `;
 
@@ -162,8 +168,8 @@ const CloseBtn = tiwi.button`
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   appName,
   screenshots,
-  lang,
 }) => {
+  const {locale, t} = useLocale();
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -173,7 +179,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
   const current = screenshots[index] ?? screenshots[0];
   const caption =
-    current.captions[lang] ?? current.captions.en ?? `${appName} screenshot ${index + 1}`;
+    current.captions[locale] ?? current.captions.en ?? `${appName} screenshot ${index + 1}`;
   const hasMultiple = screenshots.length > 1;
 
   const prev = () => setIndex((i) => (i - 1 + screenshots.length) % screenshots.length);
@@ -191,10 +197,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           <ExpandButton
             type="button"
             onClick={() => setLightboxOpen(true)}
-            aria-label="View full resolution screenshot"
+            aria-label={t.app.zoom}
           >
             <Maximize2 size={13} />
-            <span>{current.retina ? "Retina" : "Zoom"}</span>
+            <span>{current.retina ? t.app.retina : t.app.zoom}</span>
           </ExpandButton>
           {hasMultiple ? (
             <>

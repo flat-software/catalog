@@ -1,6 +1,7 @@
 import {Check, Copy, Terminal} from "lucide-react";
 import {type FC, useState} from "react";
 import tiwi from "tiwi";
+import {useLocale} from "../lib/i18n";
 
 interface CopyCommandProps {
   command: string;
@@ -10,16 +11,16 @@ interface CopyCommandProps {
 
 const Container = tiwi.div`
   flex
+  h-11
   items-center
   gap-3
   rounded-xl
   px-3.5
-  py-2.5
   border
   ${{
     tone: {
-      dark: `bg-zinc-950 border-zinc-800 text-zinc-100`,
-      light: `bg-white border-stone-200 text-zinc-900 shadow-xs`,
+      dark: `bg-zinc-950 border-zinc-800 text-zinc-100 dark:bg-zinc-950 dark:border-zinc-700/90`,
+      light: `bg-white border-stone-200 text-zinc-900 shadow-xs dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100`,
     },
   }}
 `;
@@ -29,7 +30,7 @@ const PromptIcon = tiwi.span`
   ${{
     tone: {
       dark: `text-coral-500`,
-      light: `text-coral-600`,
+      light: `text-coral-600 dark:text-coral-400`,
     },
   }}
 `;
@@ -48,11 +49,11 @@ const CodeText = tiwi.code`
 const CopyButton = tiwi.button`
   shrink-0
   inline-flex
+  h-7
   items-center
   gap-1.5
   rounded-lg
   px-2.5
-  py-1.5
   text-xs
   font-medium
   cursor-pointer
@@ -60,7 +61,7 @@ const CopyButton = tiwi.button`
   ${{
     tone: {
       dark: `bg-zinc-800 hover:bg-zinc-700 text-zinc-100`,
-      light: `bg-stone-100 hover:bg-stone-200 text-zinc-800`,
+      light: `bg-stone-100 hover:bg-stone-200 text-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-100`,
     },
     copied: `bg-emerald-600! text-white! hover:bg-emerald-600!`,
   }}
@@ -71,6 +72,7 @@ export const CopyCommand: FC<CopyCommandProps> = ({
   label,
   tone = "dark",
 }) => {
+  const {t} = useLocale();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -83,27 +85,33 @@ export const CopyCommand: FC<CopyCommandProps> = ({
     }
   };
 
+  const box = (
+    <Container $tone={tone}>
+      <PromptIcon $tone={tone}>
+        <Terminal size={15} />
+      </PromptIcon>
+      <CodeText>{command}</CodeText>
+      <CopyButton
+        type="button"
+        onClick={handleCopy}
+        $tone={tone}
+        $copied={copied}
+        aria-label={t.copy.copy}
+      >
+        {copied ? <Check size={13} /> : <Copy size={13} />}
+        <span>{copied ? t.copy.copied : t.copy.copy}</span>
+      </CopyButton>
+    </Container>
+  );
+
+  if (!label) {
+    return box;
+  }
+
   return (
     <div className="space-y-1.5">
-      {label ? (
-        <div className="text-xs font-medium text-zinc-500">{label}</div>
-      ) : null}
-      <Container $tone={tone}>
-        <PromptIcon $tone={tone}>
-          <Terminal size={15} />
-        </PromptIcon>
-        <CodeText>{command}</CodeText>
-        <CopyButton
-          type="button"
-          onClick={handleCopy}
-          $tone={tone}
-          $copied={copied}
-          aria-label="Copy command"
-        >
-          {copied ? <Check size={13} /> : <Copy size={13} />}
-          <span>{copied ? "Copied" : "Copy"}</span>
-        </CopyButton>
-      </Container>
+      <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</div>
+      {box}
     </div>
   );
 };

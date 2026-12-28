@@ -7,6 +7,8 @@ import {
 import type {ReactNode} from "react";
 import {Footer} from "../components/Footer";
 import {Header} from "../components/Header";
+import {LocaleProvider} from "../lib/i18n";
+import {THEME_INIT_SCRIPT, ThemeProvider} from "../lib/theme";
 import appCss from "../styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -14,7 +16,7 @@ export const Route = createRootRoute({
     meta: [
       {charSet: "utf-8"},
       {name: "viewport", content: "width=device-width, initial-scale=1"},
-      {title: "FlatPort — Curated, Hardware-Verified Linux Apps"},
+      {title: "Flatport — Curated, Hardware-Verified Linux Apps"},
       {
         name: "description",
         content:
@@ -32,9 +34,10 @@ export const Route = createRootRoute({
 
 function RootDocument({children}: {children: ReactNode}) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{__html: THEME_INIT_SCRIPT}} />
       </head>
       <body>
         {children}
@@ -46,12 +49,16 @@ function RootDocument({children}: {children: ReactNode}) {
 
 function RootLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <LocaleProvider>
+        <div className="flex min-h-screen flex-col bg-[#faf9f7] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+          <Header />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
+      </LocaleProvider>
+    </ThemeProvider>
   );
 }

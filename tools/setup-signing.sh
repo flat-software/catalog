@@ -46,7 +46,7 @@ GPG_B64="$(gpg --homedir "$TMP_GNUPG" --export "$FPR" | base64 | tr -d '\n')"
 # 2. Write OSTree repo.flatpakrepo
 cat > "$ROOT/website/public/repo.flatpakrepo" <<EOF
 [Flatpak Repo]
-Title=FlatPort
+Title=Flatport
 Comment=Curated, patched, and hardware-validated Linux desktop apps
 Url=${REPO_URL}
 Homepage=${HOMEPAGE_URL}

@@ -5,6 +5,7 @@ import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {CopyCommand} from "../components/CopyCommand";
 import type {TierBadgeId} from "../data/types";
+import {useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/")({
@@ -31,6 +32,9 @@ const Hero = tiwi.section`
   p-6
   sm:p-10
   shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)]
+  dark:border-zinc-800/90
+  dark:bg-zinc-900/80
+  dark:shadow-none
 `;
 
 const HeroGlow = tiwi.div`
@@ -45,6 +49,9 @@ const HeroGlow = tiwi.div`
   via-amber-100/50
   to-transparent
   blur-3xl
+  dark:from-coral-600/20
+  dark:via-amber-500/10
+  dark:to-transparent
 `;
 
 const Eyebrow = tiwi.div`
@@ -60,6 +67,9 @@ const Eyebrow = tiwi.div`
   text-coral-700
   ring-1
   ring-coral-500/20
+  dark:bg-coral-500/15
+  dark:text-coral-400
+  dark:ring-coral-500/30
 `;
 
 const HeroTitle = tiwi.h1`
@@ -70,6 +80,7 @@ const HeroTitle = tiwi.h1`
   font-bold
   tracking-tight
   text-zinc-950
+  dark:text-zinc-50
   leading-[1.08]
 `;
 
@@ -80,13 +91,14 @@ const HeroSubtitle = tiwi.p`
   sm:text-lg
   leading-relaxed
   text-zinc-600
+  dark:text-zinc-300
 `;
 
 const SetupGrid = tiwi.div`
   mt-7
   grid
   gap-3
-  lg:grid-cols-[1fr_auto]
+  lg:grid-cols-[minmax(0,1fr)_auto]
   lg:items-center
 `;
 
@@ -99,22 +111,27 @@ const HeroActions = tiwi.div`
 
 const PrimaryCta = tiwi.a`
   inline-flex
+  h-11
   items-center
   justify-center
   gap-2
   rounded-xl
   bg-zinc-950
   px-4
-  py-2.5
   text-sm
   font-medium
   text-white
   hover:bg-zinc-800
+  dark:bg-zinc-100
+  dark:text-zinc-950
+  dark:hover:bg-white
   transition-colors
+  whitespace-nowrap
 `;
 
 const SecondaryLink = tiwi(Link)`
   inline-flex
+  h-11
   items-center
   justify-center
   gap-1.5
@@ -123,12 +140,16 @@ const SecondaryLink = tiwi(Link)`
   border-stone-200
   bg-stone-50
   px-4
-  py-2.5
   text-sm
   font-medium
   text-zinc-800
   hover:bg-stone-100
+  dark:border-zinc-700
+  dark:bg-zinc-800/80
+  dark:text-zinc-100
+  dark:hover:bg-zinc-800
   transition-colors
+  whitespace-nowrap
 `;
 
 const StatsRow = tiwi.div`
@@ -136,6 +157,7 @@ const StatsRow = tiwi.div`
   pt-6
   border-t
   border-stone-100
+  dark:border-zinc-800
   flex
   flex-wrap
   items-center
@@ -144,6 +166,7 @@ const StatsRow = tiwi.div`
   text-xs
   sm:text-sm
   text-zinc-600
+  dark:text-zinc-400
 `;
 
 const StatItem = tiwi.div`
@@ -155,6 +178,7 @@ const StatItem = tiwi.div`
 const StatValue = tiwi.span`
   font-semibold
   text-zinc-950
+  dark:text-zinc-100
 `;
 
 const ControlsSection = tiwi.section`
@@ -179,11 +203,11 @@ const SearchBox = tiwi.div`
 
 const SearchInput = tiwi.input`
   w-full
+  h-10
   rounded-xl
   border
   border-stone-200
   bg-white
-  py-2.5
   pl-10
   pr-9
   text-sm
@@ -194,6 +218,10 @@ const SearchInput = tiwi.input`
   focus:outline-none
   focus:ring-2
   focus:ring-coral-500/20
+  dark:border-zinc-800
+  dark:bg-zinc-900
+  dark:text-zinc-100
+  dark:placeholder:text-zinc-500
 `;
 
 const ClearSearch = tiwi.button`
@@ -205,6 +233,7 @@ const ClearSearch = tiwi.button`
   p-1
   text-zinc-400
   hover:text-zinc-700
+  dark:hover:text-zinc-200
   cursor-pointer
 `;
 
@@ -228,8 +257,8 @@ const FilterPill = tiwi.button`
   cursor-pointer
   transition-colors
   ${{
-    active: `bg-zinc-950 border-zinc-950 text-white`,
-    inactive: `bg-white border-stone-200 text-zinc-700 hover:border-stone-300 hover:bg-stone-50`,
+    active: `bg-zinc-950 border-zinc-950 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-950`,
+    inactive: `bg-white border-stone-200 text-zinc-700 hover:border-stone-300 hover:bg-stone-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800`,
   }}
 `;
 
@@ -249,6 +278,7 @@ const ResultsHeader = tiwi.div`
   text-xs
   font-medium
   text-zinc-500
+  dark:text-zinc-400
 `;
 
 const AppGrid = tiwi.section`
@@ -267,6 +297,8 @@ const EmptyState = tiwi.div`
   bg-white
   p-12
   text-center
+  dark:border-zinc-800
+  dark:bg-zinc-900/60
 `;
 
 const TIER_ORDER: Record<TierBadgeId, number> = {
@@ -278,6 +310,7 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
 
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
+  const {locale, t} = useLocale();
 
   const [query, setQuery] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
@@ -300,12 +333,16 @@ function HomePage() {
         if (!q) {
           return true;
         }
+        const locSummary = (app.summaries[locale] ?? app.summary).toLowerCase();
+        const locCategory = (t.categories[app.category] ?? app.category).toLowerCase();
         return (
           app.name.toLowerCase().includes(q) ||
           app.id.toLowerCase().includes(q) ||
           app.summary.toLowerCase().includes(q) ||
+          locSummary.includes(q) ||
           app.developer.toLowerCase().includes(q) ||
-          app.category.toLowerCase().includes(q)
+          app.category.toLowerCase().includes(q) ||
+          locCategory.includes(q)
         );
       })
       .sort((a, b) => {
@@ -313,7 +350,7 @@ function HomePage() {
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [apps, query, tierFilter, categoryFilter, armOnly]);
+  }, [apps, query, tierFilter, categoryFilter, armOnly, locale, t.categories]);
 
   const hasFilters =
     query.trim().length > 0 ||
@@ -328,18 +365,15 @@ function HomePage() {
         <div className="relative">
           <Eyebrow>
             <Sparkles size={13} />
-            <span>OSTree Flatpak Repository · Dual-Key GPG Signed</span>
+            <span>{t.home.eyebrow}</span>
           </Eyebrow>
 
           <HeroTitle>
-            Curated Linux desktop apps,{" "}
-            <span className="text-coral-600">hardware-verified.</span>
+            {t.home.titleLead}{" "}
+            <span className="text-coral-600 dark:text-coral-400">{t.home.titleAccent}</span>
           </HeroTitle>
 
-          <HeroSubtitle>
-            Real Flatpak packages with tight sandboxes, native Wayland testing,
-            ARM64 builds, and transparent Gold, Silver, and Compatible trust tiers.
-          </HeroSubtitle>
+          <HeroSubtitle>{t.home.subtitle}</HeroSubtitle>
 
           <SetupGrid>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
@@ -349,7 +383,7 @@ function HomePage() {
                 <span>.flatpakrepo</span>
               </PrimaryCta>
               <SecondaryLink to="/tiers">
-                <span>How tiers work</span>
+                <span>{t.home.howTiersWork}</span>
                 <ArrowRight size={14} />
               </SecondaryLink>
             </HeroActions>
@@ -357,27 +391,27 @@ function HomePage() {
 
           <StatsRow>
             <StatItem>
-              <ShieldCheck size={15} className="text-coral-600" />
+              <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
               <StatValue>{stats.total}</StatValue>
-              <span>verified apps</span>
+              <span>{t.home.verifiedApps}</span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-amber-400" />
               <StatValue>{stats.gold}</StatValue>
-              <span>Gold</span>
+              <span>{t.tiers.gold.label}</span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-zinc-400" />
               <StatValue>{stats.silver}</StatValue>
-              <span>Silver</span>
+              <span>{t.tiers.silver.label}</span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-sky-500" />
               <StatValue>{stats.compatible}</StatValue>
-              <span>Compatible</span>
+              <span>{t.tiers.compatible.label}</span>
             </StatItem>
             <StatItem>
-              <Cpu size={15} className="text-emerald-600" />
+              <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
               <StatValue>{stats.arm64}</StatValue>
               <span>ARM64 + x86_64</span>
             </StatItem>
@@ -390,14 +424,14 @@ function HomePage() {
           <SearchBox>
             <Search
               size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
             />
             <SearchInput
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search apps, developers, or App IDs..."
-              aria-label="Search apps"
+              placeholder={t.home.searchPlaceholder}
+              aria-label={t.home.searchPlaceholder}
             />
             {query ? (
               <ClearSearch
@@ -413,10 +447,10 @@ function HomePage() {
           <FilterGroup>
             {(
               [
-                ["all", `All (${stats.total})`],
-                ["gold", `Gold (${stats.gold})`],
-                ["silver", `Silver (${stats.silver})`],
-                ["compatible", `Compatible (${stats.compatible})`],
+                ["all", `${t.home.all} (${stats.total})`],
+                ["gold", `${t.tiers.gold.label} (${stats.gold})`],
+                ["silver", `${t.tiers.silver.label} (${stats.silver})`],
+                ["compatible", `${t.tiers.compatible.label} (${stats.compatible})`],
               ] as const
             ).map(([key, label]) => (
               <FilterPill
@@ -449,7 +483,7 @@ function HomePage() {
             $active={categoryFilter === "all"}
             $inactive={categoryFilter !== "all"}
           >
-            All Categories
+            {t.home.allCategories}
           </FilterPill>
           {categories.map((cat) => (
             <FilterPill
@@ -459,16 +493,14 @@ function HomePage() {
               $active={categoryFilter === cat}
               $inactive={categoryFilter !== cat}
             >
-              {cat}
+              {t.categories[cat] ?? cat}
             </FilterPill>
           ))}
         </CategoryBar>
       </ControlsSection>
 
       <ResultsHeader>
-        <span>
-          Showing {filteredApps.length} of {stats.total} apps
-        </span>
+        <span>{t.home.showing(filteredApps.length, stats.total)}</span>
         {hasFilters ? (
           <button
             type="button"
@@ -478,9 +510,9 @@ function HomePage() {
               setCategoryFilter("all");
               setArmOnly(false);
             }}
-            className="text-coral-600 hover:text-coral-700 cursor-pointer"
+            className="text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 cursor-pointer"
           >
-            Reset filters
+            {t.home.resetFilters}
           </button>
         ) : null}
       </ResultsHeader>
@@ -493,10 +525,8 @@ function HomePage() {
         </AppGrid>
       ) : (
         <EmptyState>
-          <p className="text-sm font-medium text-zinc-900">No apps match those filters.</p>
-          <p className="mt-1 text-xs text-zinc-500">
-            Try clearing your search or switching tiers.
-          </p>
+          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t.home.emptyTitle}</p>
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{t.home.emptySubtitle}</p>
         </EmptyState>
       )}
     </Page>
