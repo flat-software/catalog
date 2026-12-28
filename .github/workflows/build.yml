@@ -268,7 +268,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           yarn install --immutable
-          yarn home:db:build
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
             yarn home:deploy
           else
