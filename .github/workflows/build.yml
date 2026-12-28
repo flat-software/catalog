@@ -259,9 +259,6 @@ jobs:
           cache: "yarn"
           cache-dependency-path: website/yarn.lock
 
-      - name: Enable Corepack
-        run: corepack enable
-
       - name: Build static site and deploy to Cloudflare
         working-directory: website
         env:
