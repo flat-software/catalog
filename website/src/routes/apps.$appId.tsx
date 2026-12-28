@@ -10,6 +10,7 @@ import {
   Monitor,
   Package,
   ShieldCheck,
+  WifiOff,
 } from "lucide-react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
@@ -135,6 +136,25 @@ const MetaChip = tiwi.span`
   text-zinc-700
   dark:bg-zinc-800
   dark:text-zinc-300
+`;
+
+const OfflineChip = tiwi.span`
+  inline-flex
+  items-center
+  gap-1
+  rounded-full
+  bg-emerald-50
+  px-2.5
+  py-0.5
+  text-xs
+  font-medium
+  text-emerald-800
+  ring-1
+  ring-inset
+  ring-emerald-600/20
+  dark:bg-emerald-500/15
+  dark:text-emerald-300
+  dark:ring-emerald-400/30
 `;
 
 const InstallSection = tiwi.div`
@@ -371,6 +391,12 @@ function AppDetailPage() {
               <AppSummary>{activeSummary}</AppSummary>
               <BadgesRow>
                 <MetaChip>{localizedCategory}</MetaChip>
+                {!app.network_access ? (
+                  <OfflineChip>
+                    <WifiOff size={12} />
+                    <span>{t.app.worksOffline}</span>
+                  </OfflineChip>
+                ) : null}
                 {app.arches.map((arch) => (
                   <MetaChip key={arch}>
                     <Cpu size={12} />
@@ -485,13 +511,20 @@ function AppDetailPage() {
                 </span>
               </TrustItem>
 
+              {!app.network_access ? (
+                <TrustItem>
+                  <TrustIcon $tone="good">
+                    <WifiOff size={16} />
+                  </TrustIcon>
+                  <span>{t.app.worksOfflineTrust}</span>
+                </TrustItem>
+              ) : null}
+
               <TrustItem>
                 <TrustIcon $tone="good">
                   <Package size={16} />
                 </TrustIcon>
-                <span>
-                  {app.packaging === "extra-data" ? t.app.extraDataNote : t.app.hostedNote}
-                </span>
+                <span>{t.app.provenanceTrust[app.provenance]}</span>
               </TrustItem>
             </ul>
 
@@ -539,6 +572,18 @@ function AppDetailPage() {
                 </DetailVal>
               </DetailRow>
               <DetailRow>
+                <DetailTerm>{t.app.provenance}</DetailTerm>
+                <DetailVal title={t.app.provenanceTrust[app.provenance]}>
+                  {t.app.provenanceLabel[app.provenance]}
+                </DetailVal>
+              </DetailRow>
+              <DetailRow>
+                <DetailTerm>{t.app.autoUpdaters}</DetailTerm>
+                <DetailVal title={t.app.autoUpdatersValue}>
+                  {t.app.autoUpdatersValue}
+                </DetailVal>
+              </DetailRow>
+              <DetailRow>
                 <DetailTerm>{t.app.architectures}</DetailTerm>
                 <DetailVal>
                   {app.arches.map((a) => (a === "aarch64" ? "ARM64" : a)).join(", ")}
@@ -575,6 +620,14 @@ function AppDetailPage() {
                 rel="noreferrer"
               >
                 <span>{t.app.viewManifest}</span>
+                <ExternalLink size={14} className="text-zinc-400" />
+              </ExtLinkBtn>
+              <ExtLinkBtn
+                href="https://github.com/flatport/catalog/actions/workflows/build.yml"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>{t.app.buildProvenanceCi}</span>
                 <ExternalLink size={14} className="text-zinc-400" />
               </ExtLinkBtn>
             </div>

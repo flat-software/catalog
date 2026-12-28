@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Validate all catalog apps
         run: python3 tools/validate.py
@@ -31,6 +33,19 @@ jobs:
 
       - name: Self-test OSTree GPG publisher
         run: python3 tools/publish-ostree.py --self-test
+
+      - name: Self-test Flatpak security auditor
+        run: python3 tools/audit-flatpak.py --self-test
+
+      - name: Audit manifests, runtimes, and permission creep
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/audit-flatpak.py --manifest-check \
+              --base "${{ github.event.pull_request.base.sha }}" \
+              --head "${{ github.sha }}"
+          else
+            python3 tools/audit-flatpak.py --manifest-check
+          fi
 
   validate-website:
     runs-on: ubuntu-latest

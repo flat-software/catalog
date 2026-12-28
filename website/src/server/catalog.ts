@@ -2,6 +2,7 @@ import {XMLParser} from "fast-xml-parser";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  type AppProvenance,
   type CatalogApp,
   type CatalogAppSummary,
   type CatalogIndexPayload,
@@ -54,6 +55,78 @@ const DISCLOSURE_LABELS: Record<string, string> = {
   "proprietary-extra-data":
     "Downloads the official vendor binary at install time and verifies its checksum",
 };
+
+const VALID_PROVENANCE = new Set<AppProvenance>(["source", "repackaged", "extra-data"]);
+
+function resolveProvenance(
+  rawProvenance: string | undefined,
+  packaging: "hosted" | "hosted-oci" | "extra-data"
+): AppProvenance {
+  if (rawProvenance && VALID_PROVENANCE.has(rawProvenance as AppProvenance)) {
+    return rawProvenance as AppProvenance;
+  }
+  return packaging === "extra-data" ? "extra-data" : "repackaged";
+}
+
+function stripYamlScalar(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  const quote = trimmed[0];
+  if (quote === '"' || quote === "'") {
+    const endIdx = trimmed.indexOf(quote, 1);
+    return endIdx > 0 ? trimmed.slice(1, endIdx).trim() : trimmed.slice(1).trim();
+  }
+  const hashIdx = trimmed.indexOf("#");
+  return (hashIdx >= 0 ? trimmed.slice(0, hashIdx) : trimmed).trim();
+}
+
+function manifestHasNetworkAccess(manifestPath: string): boolean {
+  if (!fs.existsSync(manifestPath)) return true;
+  const raw = fs.readFileSync(manifestPath, "utf-8");
+  if (manifestPath.toLowerCase().endsWith(".json")) {
+    try {
+      const parsed = JSON.parse(raw) as {"finish-args"?: unknown};
+      if (Array.isArray(parsed["finish-args"])) {
+        return parsed["finish-args"].some((arg) => arg === "--share=network");
+      }
+      return false;
+    } catch {
+      return true;
+    }
+  }
+
+  const lines = raw.split(/\r?\n/);
+  let inFinishArgs = false;
+  for (const line of lines) {
+    if (!inFinishArgs) {
+      const match = /^finish-args\s*:(.*)$/.exec(line);
+      if (match) {
+        const rest = match[1].trim();
+        if (rest && !rest.startsWith("#") && rest.startsWith("[")) {
+          const closeIdx = rest.indexOf("]");
+          const inner = closeIdx >= 0 ? rest.slice(1, closeIdx) : rest.slice(1);
+          return inner
+            .split(",")
+            .map((item) => stripYamlScalar(item))
+            .includes("--share=network");
+        }
+        inFinishArgs = true;
+      }
+      continue;
+    }
+
+    const stripped = line.trim();
+    if (!stripped || stripped.startsWith("#")) continue;
+    if (!/^\s/.test(line) && !line.startsWith("-")) {
+      break;
+    }
+    const itemMatch = /^-\s+(.*)$/.exec(stripped);
+    if (itemMatch && stripYamlScalar(itemMatch[1]) === "--share=network") {
+      return true;
+    }
+  }
+  return false;
+}
 
 function resolveWebsiteRoot(): string {
   const cwd = process.cwd();
@@ -342,8 +415,10 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8")) as {
       id: string;
       packaging: "hosted" | "hosted-oci" | "extra-data";
+      provenance?: string;
       arches: string[];
       runtime: string;
+      build?: {manifest?: string};
       validation: {
         badge: TierBadgeId;
         wayland: "native" | "xwayland-required";
@@ -353,6 +428,10 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       };
       store?: {screenshots?: string[]};
     };
+
+    const manifestName = meta.build?.manifest ?? `${appId}.yml`;
+    const networkAccess = manifestHasNetworkAccess(path.join(appDir, manifestName));
+    const provenance = resolveProvenance(meta.provenance, meta.packaging);
 
     const info = parseMetainfo(metainfoPath);
     const appMediaDir = path.join(mediaDir, appId);
@@ -424,6 +503,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       categories: info.categories,
       urls: info.urls,
       packaging: meta.packaging,
+      provenance,
+      network_access: networkAccess,
       arches: meta.arches,
       runtime: meta.runtime,
       validation,
@@ -486,6 +567,8 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       category,
       arches: app.arches,
       badge: app.validation.badge,
+      provenance: app.provenance,
+      network_access: app.network_access,
       icon_path: app.icon_path,
       latest_version: app.latest_release?.version ?? null,
     };
@@ -528,6 +611,8 @@ export function findCatalogApp(appId: string): {
         category: getPrimaryCategory(other.categories),
         arches: other.arches,
         badge: other.validation.badge,
+        provenance: other.provenance,
+        network_access: other.network_access,
         icon_path: other.icon_path,
         latest_version: other.latest_release?.version ?? null,
       };
@@ -584,6 +669,8 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       category: getPrimaryCategory(app.categories),
       arches: app.arches,
       badge: app.validation.badge,
+      provenance: app.provenance,
+      network_access: app.network_access,
       icon_path: app.icon_path,
       latest_version: app.latest_release?.version ?? null,
     }))

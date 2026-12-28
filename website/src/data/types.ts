@@ -1,5 +1,7 @@
 export type TierBadgeId = "gold" | "silver" | "compatible" | "pending";
 
+export type AppProvenance = "source" | "repackaged" | "extra-data";
+
 export interface CatalogScreenshot {
   path: string;
   url: string;
@@ -43,6 +45,8 @@ export interface CatalogApp {
   categories: string[];
   urls: Record<string, string>;
   packaging: "hosted" | "hosted-oci" | "extra-data";
+  provenance: AppProvenance;
+  network_access: boolean;
   arches: string[];
   runtime: string;
   validation: CatalogValidation;
@@ -63,6 +67,8 @@ export interface CatalogAppSummary {
   category: string;
   arches: string[];
   badge: TierBadgeId;
+  provenance: AppProvenance;
+  network_access: boolean;
   icon_path: string | null;
   latest_version: string | null;
 }
