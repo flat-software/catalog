@@ -343,13 +343,51 @@ jobs:
           python3 tools/publish-ostree.py "${ARGS[@]}"
 
           R2_OSTREE_URI_CLEAN="${R2_OSTREE_URI%/}"
-          PROVENANCE_URI="${R2_OSTREE_URI_CLEAN%/repo}/provenance"
-          if [ -d provenance-artifacts ] && [ -n "$(find provenance-artifacts -type f -name '*.json' 2>/dev/null)" ]; then
-            AWS_DEFAULT_REGION=auto aws s3 sync provenance-artifacts/ "$PROVENANCE_URI/" \
-              --endpoint-url "$R2_ENDPOINT_URL" \
-              --no-progress \
-              --cache-control "public, max-age=300" \
-              --content-type "application/json"
+          PROVENANCE_COMMITS_URI="${R2_OSTREE_URI_CLEAN%/repo}/provenance/commits"
+          if [ -d provenance-artifacts ]; then
+            mkdir -p provenance-by-commit
+            python3 - <<'PY'
+          import json
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          state_repo = Path("/tmp/ostree-state")
+          src_root = Path("provenance-artifacts")
+          dst_root = Path("provenance-by-commit")
+
+          for audit_src in sorted(src_root.glob("*/*/audit.json")):
+              arch = audit_src.parent.name
+              app_id = audit_src.parent.parent.name
+              ref = f"app/{app_id}/{arch}/stable"
+              rev = subprocess.run(
+                  ["ostree", f"--repo={state_repo}", "rev-parse", ref],
+                  capture_output=True,
+                  text=True,
+              )
+              if rev.returncode != 0 or not rev.stdout.strip():
+                  print(f"::warning::Could not resolve published OSTree commit for {ref}; skipping provenance upload.")
+                  continue
+              commit = rev.stdout.strip()
+              out_dir = dst_root / commit
+              out_dir.mkdir(parents=True, exist_ok=True)
+
+              report = json.loads(audit_src.read_text(encoding="utf-8"))
+              report["ostree_commit"] = commit
+              (out_dir / "audit.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+              sbom_src = audit_src.parent / "sbom.cdx.json"
+              if sbom_src.is_file():
+                  shutil.copy2(sbom_src, out_dir / "sbom.cdx.json")
+              print(f"Staged commit-addressed provenance: {app_id}/{arch} -> {commit}")
+          PY
+            if [ -n "$(find provenance-by-commit -type f -name '*.json' 2>/dev/null)" ]; then
+              AWS_DEFAULT_REGION=auto aws s3 sync provenance-by-commit/ "$PROVENANCE_COMMITS_URI/" \
+                --endpoint-url "$R2_ENDPOINT_URL" \
+                --no-progress \
+                --cache-control "public, max-age=31536000, immutable" \
+                --content-type "application/json"
+            fi
           fi
 
   deploy-website:

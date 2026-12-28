@@ -42,13 +42,15 @@ jobs:
       - name: Scan published SBOMs for CISA KEV and check EOL engines
         id: scan
         env:
-          PROVENANCE_BASE_URL: https://dl.flatport.org/provenance
+          REPO_BASE_URL: https://dl.flatport.org/repo
+          PROVENANCE_COMMITS_URL: https://dl.flatport.org/provenance/commits
           MANIFEST_AUDIT_RC: ${{ steps.manifest-audit.outputs.exit_code }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python3 - <<'PY'
           import json
           import os
+          import re
           import subprocess
           import tempfile
           import urllib.error
@@ -56,7 +58,8 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
 
-          base_url = os.environ["PROVENANCE_BASE_URL"].rstrip("/")
+          repo_base_url = os.environ["REPO_BASE_URL"].rstrip("/")
+          provenance_commits_url = os.environ["PROVENANCE_COMMITS_URL"].rstrip("/")
           manifest_rc = int(os.environ.get("MANIFEST_AUDIT_RC", "0"))
           run_url = os.environ.get("GITHUB_RUN_URL", "")
           manifest_log = Path("/tmp/manifest-audit.log").read_text(encoding="utf-8", errors="ignore") if Path("/tmp/manifest-audit.log").is_file() else ""
@@ -87,6 +90,7 @@ jobs:
               for arch in meta.get("arches") or ["x86_64"]:
                   targets.append((app_id, arch))
 
+          commits_resolved = 0
           sboms_scanned = 0
           audits_scanned = 0
           skipped_404 = 0
@@ -101,8 +105,23 @@ jobs:
           with tempfile.TemporaryDirectory(prefix="flatport-sec-") as tmpdir:
               tmp = Path(tmpdir)
               for app_id, arch in targets:
-                  audit_url = f"{base_url}/{app_id}/{arch}/audit.json"
-                  sbom_url = f"{base_url}/{app_id}/{arch}/sbom.cdx.json"
+                  ref_url = f"{repo_base_url}/refs/heads/app/{app_id}/{arch}/stable"
+                  ref_bytes, ref_status = fetch_bytes(ref_url)
+                  if ref_bytes is None:
+                      if ref_status == 404:
+                          skipped_404 += 1
+                      else:
+                          fetch_errors.append(f"{ref_url}: {ref_status}")
+                      continue
+
+                  commit = ref_bytes.decode("utf-8", errors="ignore").strip()
+                  if not re.fullmatch(r"[0-9a-f]{64}", commit):
+                      fetch_errors.append(f"{ref_url}: unexpected commit ref value {commit!r}")
+                      continue
+                  commits_resolved += 1
+
+                  audit_url = f"{provenance_commits_url}/{commit}/audit.json"
+                  sbom_url = f"{provenance_commits_url}/{commit}/sbom.cdx.json"
 
                   audit_bytes, audit_status = fetch_bytes(audit_url)
                   if audit_bytes is not None:
@@ -113,12 +132,13 @@ jobs:
                               electron_eol_hits.append({
                                   "app_id": app_id,
                                   "arch": arch,
+                                  "commit": commit[:12],
                                   "electron_version": audit.get("electron_version") or "unknown",
                                   "runtime": audit.get("runtime") or "unknown",
                                   "checked_at": audit.get("checked_at") or "unknown",
                               })
                           if audit.get("runtime_eol") is True:
-                              msg = f"{app_id} ({arch}): published build uses EOL runtime {audit.get('runtime') or 'unknown'}"
+                              msg = f"{app_id} ({arch}, commit `{commit[:12]}`): published build uses EOL runtime {audit.get('runtime') or 'unknown'}"
                               if msg not in runtime_eol_hits:
                                   runtime_eol_hits.append(msg)
                       except Exception as exc:
@@ -135,7 +155,7 @@ jobs:
                       continue
 
                   sboms_scanned += 1
-                  sbom_file = tmp / f"{app_id}-{arch}.cdx.json"
+                  sbom_file = tmp / f"{app_id}-{arch}-{commit[:12]}.cdx.json"
                   sbom_file.write_bytes(sbom_bytes)
 
                   res = subprocess.run(
@@ -195,6 +215,7 @@ jobs:
               f"- **Timestamp:** {now}",
               f"- **Workflow Run:** {run_url}",
               f"- **Catalog targets:** {len(targets)} app/arch pairs",
+              f"- **Published OSTree commits resolved:** {commits_resolved}",
               f"- **Published audits scanned:** {audits_scanned}",
               f"- **Published SBOMs scanned:** {sboms_scanned}",
               f"- **Not yet published (404 skipped):** {skipped_404}",
@@ -222,12 +243,12 @@ jobs:
               lines.extend([
                   "### End-of-Life Bundled Electron Engines",
                   "",
-                  "| App | Arch | Bundled Electron | Runtime | Audited At |",
-                  "| --- | --- | --- | --- | --- |",
+                  "| App | Arch | Commit | Bundled Electron | Runtime | Audited At |",
+                  "| --- | --- | --- | --- | --- | --- |",
               ])
               for e in sorted(electron_eol_hits, key=lambda x: (x["app_id"], x["arch"])):
                   lines.append(
-                      f"| `{e['app_id']}` | `{e['arch']}` | `{e['electron_version']}` "
+                      f"| `{e['app_id']}` | `{e['arch']}` | `{e['commit']}` | `{e['electron_version']}` "
                       f"| `{e['runtime']}` | {e['checked_at']} |"
                   )
               lines.append("")
