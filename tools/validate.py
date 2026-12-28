@@ -59,6 +59,27 @@ FORBIDDEN_FINISH_ARGS = [
 ]
 
 
+def validate_screenshot_environment(raw_env: str) -> str | None:
+    """Validate AppStream 1.0 <screenshot environment=...> offline.
+
+    Returns an error reason string if invalid, else None.
+    """
+    env = raw_env.strip()
+    if not env:
+        return "empty environment attribute"
+    parts = [p.strip().lower() for p in env.split(":")]
+    if any(not p for p in parts):
+        return "malformed environment attribute (empty segment)"
+    if parts[0] in ("light", "dark"):
+        return "bare 'light'/'dark' without a desktop prefix (use 'gnome' for light or 'gnome:dark' for dark)"
+    if "light" in parts[1:]:
+        return (
+            f"AppStream 1.0 forbids ':light' style suffix "
+            f"(use {parts[0]!r} for light/default or '{parts[0]}:dark' for dark)"
+        )
+    return None
+
+
 def image_dimensions(path: Path) -> tuple[int, int] | None:
     data = path.read_bytes()
     if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
@@ -181,6 +202,12 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             screenshots = root.findall("./screenshots/screenshot")
             if not screenshots:
                 errors.append(f"{app_id}: metainfo must define at least one screenshot")
+            for shot in screenshots:
+                if "environment" in shot.attrib:
+                    raw_env = shot.attrib.get("environment") or ""
+                    env_err = validate_screenshot_environment(raw_env)
+                    if env_err:
+                        errors.append(f"{app_id}: invalid screenshot environment {raw_env!r} ({env_err})")
             categories = [c.text.strip() for c in root.findall("./categories/category") if c.text and c.text.strip()]
             if not categories:
                 errors.append(f"{app_id}: metainfo must define at least one <categories><category>")

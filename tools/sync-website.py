@@ -59,6 +59,17 @@ DISCLOSURE_LABELS = {
 
 
 VALID_PROVENANCE = {"source", "repackaged", "extra-data"}
+LIGHT_DEFAULT_ENVS = frozenset({
+    "gnome",
+    "plasma",
+    "kde",
+    "elementary",
+    "xfce",
+    "mate",
+    "lxde",
+    "windows",
+    "macos",
+})
 PROPRIETARY_LICENSE_RE = re.compile(r"LicenseRef-proprietary(?:=(https?://\S+))?", re.IGNORECASE)
 LOCAL_LICENSE_URL_RE = re.compile(
     r"^https://raw\.githubusercontent\.com/flatport/catalog/main/apps/([^/]+)/(.+)$"
@@ -301,7 +312,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         env = (shot.attrib.get("environment") or "").strip().lower()
         if env.endswith(":dark"):
             theme: str | None = "dark"
-        elif env.endswith(":light"):
+        elif env in LIGHT_DEFAULT_ENVS or env.endswith(":light"):
             theme = "light"
         else:
             theme = None

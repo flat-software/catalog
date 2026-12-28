@@ -15,12 +15,15 @@ from __future__ import annotations
 
 import argparse
 import configparser
+import io
 import json
+import os
 import re
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import BinaryIO
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
@@ -219,6 +222,158 @@ def check_permissions_against_policy(
     return errors
 
 
+ELECTRON_DIR_MARKERS = frozenset({
+    "electron",
+    "LICENSE.electron.txt",
+    "LICENSES.chromium.html",
+    "chrome_100_percent.pak",
+    "resources.pak",
+    "v8_context_snapshot.bin",
+    "snapshot_blob.bin",
+    "libffmpeg.so",
+    "icudtl.dat",
+})
+
+ELECTRON_BINARY_SKIP_NAMES = frozenset({
+    "chrome-sandbox",
+    "chrome_sandbox",
+    "chrome_crashpad_handler",
+    "nacl_helper",
+    "nacl_helper_bootstrap",
+    "xdg-open",
+})
+
+ELECTRON_NON_BINARY_SUFFIXES = frozenset({
+    ".so", ".pak", ".dat", ".bin", ".asar", ".html", ".htm", ".txt", ".md",
+    ".json", ".yml", ".yaml", ".xml", ".png", ".jpg", ".jpeg", ".webp", ".svg",
+    ".ico", ".js", ".mjs", ".cjs", ".css", ".map", ".sh", ".desktop", ".node",
+    ".wasm", ".ttf", ".otf", ".woff", ".woff2", ".gz", ".zip", ".tar", ".xz",
+    ".deb", ".rpm",
+})
+
+ELECTRON_VERSION_FILE_RE = re.compile(r"^\s*v?(\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?)\s*$")
+ELECTRON_BINARY_UA_RE = re.compile(
+    rb"Chrome/(?:\d+\.\d+\.\d+\.\d+|%s)\s+Electron/(\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?)"
+)
+ELECTRON_BINARY_FALLBACK_RE = re.compile(
+    rb"(?:^|[\x00\s\"'/])Electron/(\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?)(?:[\x00\s\"',;)]|$)"
+)
+
+MAX_BINARY_SCAN_BYTES = 256 * 1024 * 1024
+BINARY_SCAN_CHUNK_BYTES = 4 * 1024 * 1024
+BINARY_SCAN_OVERLAP_BYTES = 256
+MAX_BINARY_CANDIDATES = 4
+MIN_NON_NAMED_ELECTRON_BINARY_BYTES = 20 * 1024 * 1024
+
+
+def parse_ostree_ls_line(line: str) -> tuple[str, int, str] | None:
+    """Parse one line of `ostree ls -R` into (mode, size, path), skipping symlinks."""
+    parts = line.split(None, 4)
+    if len(parts) < 5:
+        return None
+    mode, _uid, _gid, size_str, path = parts
+    if mode.startswith("l"):
+        return None
+    try:
+        size = int(size_str)
+    except ValueError:
+        size = 0
+    return mode, size, path
+
+
+def _mode_is_executable(mode: str) -> bool:
+    if not mode.startswith("-"):
+        return False
+    try:
+        return bool(int(mode[1:], 8) & 0o111)
+    except ValueError:
+        return False
+
+
+def find_electron_dirs(entries: list[tuple[str, int, str]]) -> set[str]:
+    """Return directories under /files that look like Electron runtime directories."""
+    electron_dirs: set[str] = set()
+    for _mode, _size, path in entries:
+        parent, base = os.path.split(path)
+        if base in ELECTRON_DIR_MARKERS:
+            electron_dirs.add(parent)
+        if path.endswith(("/resources/app.asar", "/resources/default_app.asar", "/resources/app")):
+            electron_dirs.add(os.path.dirname(parent))
+    return electron_dirs
+
+
+def select_electron_binary_candidates(
+    entries: list[tuple[str, int, str]],
+    electron_dirs: set[str],
+) -> list[str]:
+    """Select ranked ELF binary candidates inside detected Electron directories."""
+    ranked: list[tuple[int, int, str]] = []
+    for mode, size, path in entries:
+        if not mode.startswith("-"):
+            continue
+        parent, base = os.path.split(path)
+        if parent not in electron_dirs:
+            continue
+        base_lower = base.lower()
+        if base_lower in ELECTRON_BINARY_SKIP_NAMES or base_lower.startswith("zypak-"):
+            continue
+        if (base_lower.startswith("lib") or ".so." in base_lower) and not base_lower.startswith("libelectron"):
+            continue
+        if Path(base_lower).suffix in ELECTRON_NON_BINARY_SUFFIXES and not base_lower.startswith("libelectron"):
+            continue
+        if base_lower == "electron" or size >= MIN_NON_NAMED_ELECTRON_BINARY_BYTES or _mode_is_executable(mode):
+            priority = 0 if base_lower == "electron" else 1
+            ranked.append((priority, -size, path))
+
+    ranked.sort()
+    return [path for _, _, path in ranked[:MAX_BINARY_CANDIDATES]]
+
+
+def extract_electron_version_from_stream(
+    stream: BinaryIO,
+    *,
+    max_bytes: int = MAX_BINARY_SCAN_BYTES,
+    chunk_size: int = BINARY_SCAN_CHUNK_BYTES,
+    require_elf: bool = True,
+) -> str | None:
+    """Stream-scan an ELF binary with a bounded read for embedded Electron version strings."""
+    total_read = 0
+    tail = b""
+    fallback_ver: str | None = None
+    first_chunk = True
+
+    while total_read < max_bytes:
+        to_read = min(chunk_size, max_bytes - total_read)
+        chunk = stream.read(to_read)
+        if not chunk:
+            break
+        if first_chunk:
+            first_chunk = False
+            if require_elf and not chunk.startswith(b"\x7fELF"):
+                return None
+        total_read += len(chunk)
+        buf = tail + chunk
+
+        ua_match = ELECTRON_BINARY_UA_RE.search(buf)
+        if ua_match:
+            return ua_match.group(1).decode("ascii", errors="ignore")
+
+        if fallback_ver is None:
+            fb_match = ELECTRON_BINARY_FALLBACK_RE.search(buf)
+            if fb_match:
+                candidate = fb_match.group(1).decode("ascii", errors="ignore")
+                try:
+                    major = int(candidate.split(".", 1)[0])
+                except ValueError:
+                    major = 0
+                if 1 <= major <= 200:
+                    fallback_ver = candidate
+
+        tail = buf[-BINARY_SCAN_OVERLAP_BYTES:]
+
+    return fallback_ver
+
+
 def detect_electron_version_from_ostree(repo_dir: Path, commit_ref: str) -> str | None:
     """Inspect files inside a built OSTree commit to detect a bundled Electron version."""
     res = subprocess.run(
@@ -229,27 +384,34 @@ def detect_electron_version_from_ostree(repo_dir: Path, commit_ref: str) -> str 
     if res.returncode != 0:
         return None
 
-    paths: list[str] = []
+    entries: list[tuple[str, int, str]] = []
     for line in res.stdout.splitlines():
-        parts = line.split()
-        if parts:
-            paths.append(parts[-1])
+        parsed = parse_ostree_ls_line(line)
+        if parsed is not None:
+            entries.append(parsed)
+
+    electron_dirs = find_electron_dirs(entries)
 
     # 1. Explicit Electron `version` file next to `resources/app.asar` or `electron`
-    for p in paths:
-        if p.endswith("/version") or p == "/files/version":
+    for mode, _size, p in entries:
+        if not mode.startswith("-"):
+            continue
+        parent, base = os.path.split(p)
+        if base == "version" and (parent in electron_dirs or p in ("/files/version", "/files/electron/version")):
             cat = subprocess.run(
                 ["ostree", f"--repo={repo_dir}", "cat", commit_ref, p],
                 capture_output=True,
                 text=True,
             )
             if cat.returncode == 0:
-                m = re.search(r"v?(\d+\.\d+\.\d+)", cat.stdout.strip())
+                m = ELECTRON_VERSION_FILE_RE.match(cat.stdout[:256])
                 if m:
                     return m.group(1)
 
-    # 2. Check package.json files inside /files for an explicit electron version
-    for p in paths:
+    # 2. Check package.json files inside an electron directory for an explicit electron version
+    for mode, _size, p in entries:
+        if not mode.startswith("-"):
+            continue
         if p.endswith("/electron/package.json"):
             cat = subprocess.run(
                 ["ostree", f"--repo={repo_dir}", "cat", commit_ref, p],
@@ -259,11 +421,36 @@ def detect_electron_version_from_ostree(repo_dir: Path, commit_ref: str) -> str 
             if cat.returncode == 0:
                 try:
                     pkg = json.loads(cat.stdout)
+                    pkg_name = str(pkg.get("name") or "").strip().lower()
+                    if pkg_name and pkg_name != "electron":
+                        continue
                     v = str(pkg.get("version") or "").strip()
                     if re.match(r"^\d+\.\d+\.\d+", v):
                         return v
                 except json.JSONDecodeError:
                     pass
+
+    # 3. Bounded streaming ELF binary scan for compiled-in Chrome/... Electron/<ver> strings
+    for candidate in select_electron_binary_candidates(entries, electron_dirs):
+        proc = subprocess.Popen(
+            ["ostree", f"--repo={repo_dir}", "cat", commit_ref, candidate],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        )
+        try:
+            assert proc.stdout is not None
+            ver = extract_electron_version_from_stream(proc.stdout)
+        finally:
+            if proc.stdout is not None:
+                proc.stdout.close()
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+        if ver:
+            return ver
 
     return None
 
@@ -514,6 +701,50 @@ org.freedesktop.Flatpak=talk
     assert check_permissions_against_policy("org.example.Test", keyring_only, fake_app_meta)
     disclosed_meta = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["secret-service-keyring"]}}
     assert not check_permissions_against_policy("org.example.Test", keyring_only, disclosed_meta)
+
+    # 4. OSTree listing parsing & Electron candidate selection (e.g., org.flatport.Select layout)
+    sample_ls_lines = [
+        "d00755 0 0 0 /files/select",
+        "d00755 0 0 0 /files/select/resources",
+        "-00644 0 0 12345678 /files/select/resources/app.asar",
+        "-00644 0 0 890123 /files/select/LICENSES.chromium.html",
+        "-00644 0 0 3145728 /files/select/libffmpeg.so",
+        "-04755 0 0 51200 /files/select/chrome-sandbox",
+        "-00755 0 0 1048576 /files/select/chrome_crashpad_handler",
+        "-00755 0 0 185000000 /files/select/select",
+        "-00755 0 0 420 /files/select/select.sh",
+        "l00777 0 0 0 /files/bin/org.flatport.Select -> ../select/select",
+    ]
+    parsed_entries = [e for line in sample_ls_lines if (e := parse_ostree_ls_line(line)) is not None]
+    assert all("/files/bin/org.flatport.Select" not in p for _, _, p in parsed_entries)
+    e_dirs = find_electron_dirs(parsed_entries)
+    assert "/files/select" in e_dirs
+    candidates = select_electron_binary_candidates(parsed_entries, e_dirs)
+    assert candidates == ["/files/select/select"], f"unexpected candidates: {candidates}"
+
+    # 5. Bounded streaming ELF Electron version extraction
+    elf_ua = b"\x7fELF" + (b"\x00" * 64) + b"Mozilla/5.0 Chrome/134.0.6998.179 Electron/35.2.1 Safari/537.36\x00"
+    assert extract_electron_version_from_stream(io.BytesIO(elf_ua)) == "35.2.1"
+
+    elf_fmt_ua = b"\x7fELF" + (b"\x00" * 64) + b"%s/%s Chrome/%s Electron/38.1.0-beta.2\x00"
+    assert extract_electron_version_from_stream(io.BytesIO(elf_fmt_ua)) == "38.1.0-beta.2"
+
+    # Match split across a tiny chunk boundary
+    elf_split = b"\x7fELF" + (b"A" * 500) + b"\x00Electron/39.4.0\x00" + (b"B" * 500)
+    assert extract_electron_version_from_stream(io.BytesIO(elf_split), chunk_size=128) == "39.4.0"
+
+    # Non-ELF file skipped when require_elf=True
+    script_bytes = b"#!/bin/sh\necho Chrome/134.0.0.0 Electron/35.0.0\n"
+    assert extract_electron_version_from_stream(io.BytesIO(script_bytes), require_elf=True) is None
+
+    # Pure Chromium ELF binary (no Electron token) returns None
+    chromium_only = b"\x7fELF" + (b"\x00" * 64) + b"Chrome/136.0.7103.48 Safari/537.36\x00"
+    assert extract_electron_version_from_stream(io.BytesIO(chromium_only)) is None
+
+    # Bounded read stops at max_bytes
+    far_token = b"\x7fELF" + (b"\x00" * 2048) + b"Chrome/138.0.0.0 Electron/37.0.0\x00"
+    assert extract_electron_version_from_stream(io.BytesIO(far_token), max_bytes=1024, chunk_size=256) is None
+    assert extract_electron_version_from_stream(io.BytesIO(far_token), max_bytes=4096, chunk_size=256) == "37.0.0"
 
     print("audit-flatpak.py self-test passed.")
     return 0

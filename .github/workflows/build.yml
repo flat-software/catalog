@@ -390,6 +390,37 @@ jobs:
             fi
           fi
 
+      - name: Clean up legacy non-commit-addressed provenance in R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+        run: |
+          if [ -z "$R2_OSTREE_URI" ] || [ -z "$R2_ENDPOINT_URL" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "Skipping legacy provenance cleanup: R2 credentials are not configured."
+            exit 0
+          fi
+          if ! command -v aws >/dev/null 2>&1; then
+            echo "Skipping legacy provenance cleanup: aws CLI is not installed."
+            exit 0
+          fi
+
+          R2_OSTREE_URI_CLEAN="${R2_OSTREE_URI%/}"
+          PROVENANCE_ROOT_URI="${R2_OSTREE_URI_CLEAN%/repo}/provenance"
+          if [[ "$PROVENANCE_ROOT_URI" != s3://*/provenance ]]; then
+            echo "::error::Refusing to clean unexpected provenance URI: $PROVENANCE_ROOT_URI"
+            exit 1
+          fi
+
+          # Remove any legacy non-commit-addressed provenance objects (provenance/<app-id>/<arch>/*)
+          # while strictly preserving commit-addressed provenance under provenance/commits/*.
+          AWS_DEFAULT_REGION=auto aws s3 rm "$PROVENANCE_ROOT_URI/" \
+            --recursive \
+            --exclude "commits" \
+            --exclude "commits/*" \
+            --endpoint-url "$R2_ENDPOINT_URL"
+
   deploy-website:
     needs: [detect, publish-ostree]
     if: always() && needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
