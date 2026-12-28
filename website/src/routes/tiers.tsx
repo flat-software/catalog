@@ -1,5 +1,13 @@
 import {createFileRoute, Link} from "@tanstack/react-router";
-import {ArrowRight, CheckCircle2, ShieldAlert} from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  KeyRound,
+  Lock,
+  MonitorCheck,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
 import tiwi from "tiwi";
 import {TierBadge} from "../components/TierBadge";
 import {useLocale} from "../lib/i18n";
@@ -99,18 +107,141 @@ const BulletList = tiwi.ul`
   dark:text-zinc-300
 `;
 
-const GuaranteeBox = tiwi.section`
+const BaselineCard = tiwi.section`
   mt-10
-  rounded-2xl
+  rounded-3xl
   border
-  border-stone-200
-  bg-zinc-950
+  border-stone-200/90
+  bg-white
   p-6
   sm:p-8
-  text-zinc-100
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  shadow-2xs
+  dark:border-zinc-800/90
+  dark:bg-zinc-900/80
 `;
+
+const BaselineEyebrow = tiwi.div`
+  inline-flex
+  items-center
+  gap-1.5
+  rounded-full
+  bg-coral-50
+  px-3
+  py-1
+  text-xs
+  font-semibold
+  text-coral-700
+  ring-1
+  ring-coral-500/20
+  dark:bg-coral-500/15
+  dark:text-coral-400
+  dark:ring-coral-500/30
+`;
+
+const BaselineTitle = tiwi.h2`
+  mt-3.5
+  text-xl
+  sm:text-2xl
+  font-semibold
+  tracking-tight
+  text-zinc-950
+  dark:text-zinc-50
+`;
+
+const BaselineSubtitle = tiwi.p`
+  mt-1.5
+  max-w-2xl
+  text-sm
+  leading-relaxed
+  text-zinc-600
+  dark:text-zinc-400
+`;
+
+const SafetyGrid = tiwi.div`
+  mt-6
+  grid
+  gap-3.5
+  sm:grid-cols-2
+`;
+
+const SafetyTile = tiwi.div`
+  rounded-2xl
+  border
+  border-stone-200/80
+  bg-stone-50/70
+  p-4
+  dark:border-zinc-800
+  dark:bg-zinc-950/50
+`;
+
+const SafetyTileHeader = tiwi.div`
+  flex
+  items-center
+  gap-2.5
+`;
+
+const SafetyIconBox = tiwi.span`
+  inline-flex
+  size-8
+  shrink-0
+  items-center
+  justify-center
+  rounded-xl
+  bg-white
+  text-coral-600
+  ring-1
+  ring-stone-200/90
+  shadow-2xs
+  dark:bg-zinc-900
+  dark:text-coral-400
+  dark:ring-zinc-800
+`;
+
+const SafetyTileTitle = tiwi.h3`
+  text-sm
+  font-semibold
+  text-zinc-950
+  dark:text-zinc-100
+`;
+
+const SafetyTileDesc = tiwi.p`
+  mt-2
+  text-xs
+  leading-relaxed
+  text-zinc-600
+  dark:text-zinc-400
+`;
+
+const BaselineFooter = tiwi.div`
+  mt-6
+  pt-5
+  border-t
+  border-stone-100
+  dark:border-zinc-800
+  flex
+  items-center
+  justify-end
+`;
+
+const BrowseLink = tiwi(Link)`
+  inline-flex
+  h-10
+  items-center
+  gap-1.5
+  rounded-xl
+  bg-zinc-950
+  px-4
+  text-sm
+  font-medium
+  text-white
+  hover:bg-zinc-800
+  dark:bg-zinc-100
+  dark:text-zinc-950
+  dark:hover:bg-white
+  transition-colors
+`;
+
+const SAFETY_ICONS = [Lock, KeyRound, RefreshCw, MonitorCheck] as const;
 
 function TiersPage() {
   const {stats} = Route.useLoaderData();
@@ -182,29 +313,38 @@ function TiersPage() {
         </TierCard>
       </TierGrid>
 
-      <GuaranteeBox>
-        <div className="flex items-center gap-2 text-coral-500 text-xs font-semibold uppercase tracking-wider">
-          <ShieldAlert size={15} />
+      <BaselineCard>
+        <BaselineEyebrow>
+          <ShieldCheck size={13} />
           <span>{t.tiersPage.baselineEyebrow}</span>
-        </div>
-        <h2 className="mt-2 text-xl font-semibold text-white">
-          {t.tiersPage.baselineHeading}
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 text-sm text-zinc-300">
-          {t.tiersPage.baselineBullets.map((line) => (
-            <li key={line}>• {line}</li>
-          ))}
-        </ul>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-medium text-zinc-950 hover:bg-stone-100 transition-colors"
-          >
+        </BaselineEyebrow>
+        <BaselineTitle>{t.tiersPage.baselineHeading}</BaselineTitle>
+        <BaselineSubtitle>{t.tiersPage.baselineSubtitle}</BaselineSubtitle>
+
+        <SafetyGrid>
+          {t.tiersPage.baselineItems.map((item, idx) => {
+            const Icon = SAFETY_ICONS[idx] ?? ShieldCheck;
+            return (
+              <SafetyTile key={item.title}>
+                <SafetyTileHeader>
+                  <SafetyIconBox>
+                    <Icon size={16} />
+                  </SafetyIconBox>
+                  <SafetyTileTitle>{item.title}</SafetyTileTitle>
+                </SafetyTileHeader>
+                <SafetyTileDesc>{item.desc}</SafetyTileDesc>
+              </SafetyTile>
+            );
+          })}
+        </SafetyGrid>
+
+        <BaselineFooter>
+          <BrowseLink to="/">
             <span>{t.tiersPage.browseAll(stats.total)}</span>
             <ArrowRight size={14} />
-          </Link>
-        </div>
-      </GuaranteeBox>
+          </BrowseLink>
+        </BaselineFooter>
+      </BaselineCard>
     </Page>
   );
 }

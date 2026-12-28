@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import tiwi from "tiwi";
+import {AppCard} from "../components/AppCard";
 import {CopyCommand} from "../components/CopyCommand";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
@@ -21,22 +22,22 @@ import {getCatalogApp} from "../server/catalogFns";
 
 export const Route = createFileRoute("/apps/$appId")({
   loader: async ({params}) => {
-    const app = await getCatalogApp({data: params.appId});
-    if (!app) {
+    const result = await getCatalogApp({data: params.appId});
+    if (!result) {
       throw notFound();
     }
-    return app;
+    return result;
   },
   head: ({loaderData}) => ({
     meta: [
       {
         title: loaderData
-          ? `${loaderData.name} — Flatport`
+          ? `${loaderData.app.name} — Flatport`
           : "App Not Found — Flatport",
       },
       {
         name: "description",
-        content: loaderData?.summary ?? "Flatport verified Flatpak app",
+        content: loaderData?.app.summary ?? "Flatport verified Flatpak app",
       },
     ],
   }),
@@ -331,7 +332,7 @@ const ExtLinkBtn = tiwi.a`
 `;
 
 function AppDetailPage() {
-  const app = Route.useLoaderData();
+  const {app, publisherSlug, siblingApps} = Route.useLoaderData();
   const {locale, t} = useLocale();
 
   const activeSummary = app.summaries[locale] ?? app.summary;
@@ -378,9 +379,13 @@ function AppDetailPage() {
               </div>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                 {t.app.by}{" "}
-                <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                <Link
+                  to="/publishers/$slug"
+                  params={{slug: publisherSlug}}
+                  className="font-medium text-zinc-800 hover:text-coral-600 underline decoration-stone-300 underline-offset-3 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-coral-400 transition-colors"
+                >
                   {app.developer || app.id}
-                </span>
+                </Link>
                 {app.latest_release?.version ? (
                   <>
                     {" · "}
@@ -601,6 +606,28 @@ function AppDetailPage() {
           </SectionCard>
         </aside>
       </MainLayout>
+
+      {siblingApps.length > 0 ? (
+        <section className="mt-12">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {t.app.moreBy(app.developer || app.id)}
+            </h2>
+            <Link
+              to="/publishers/$slug"
+              params={{slug: publisherSlug}}
+              className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
+            >
+              {t.app.viewAllBy}
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {siblingApps.map((other) => (
+              <AppCard key={other.id} app={other} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </Page>
   );
 }

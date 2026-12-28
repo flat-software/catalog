@@ -25,6 +25,7 @@ export const LOCALE_SHORT: Record<Locale, string> = {
 interface Messages {
   nav: {
     catalog: string;
+    publishers: string;
     tiers: string;
     setup: string;
     addRepo: string;
@@ -87,6 +88,16 @@ interface Messages {
     viewManifest: string;
     retina: string;
     zoom: string;
+    moreBy: (name: string) => string;
+    viewAllBy: string;
+  };
+  publishersPage: {
+    title: string;
+    lead: string;
+    appCount: (count: number) => string;
+    backToPublishers: string;
+    appsBy: (name: string) => string;
+    website: string;
   };
   tiersPage: {
     title: string;
@@ -103,7 +114,13 @@ interface Messages {
     compatBullets: [string, string];
     baselineEyebrow: string;
     baselineHeading: string;
-    baselineBullets: [string, string, string, string];
+    baselineSubtitle: string;
+    baselineItems: [
+      {title: string; desc: string},
+      {title: string; desc: string},
+      {title: string; desc: string},
+      {title: string; desc: string},
+    ];
     browseAll: (count: number) => string;
   };
   setupPage: {
@@ -134,6 +151,7 @@ const MESSAGES: Record<Locale, Messages> = {
   en: {
     nav: {
       catalog: "Catalog",
+      publishers: "Publishers",
       tiers: "Validation Tiers",
       setup: "Install Flatport",
       addRepo: "Add Repository",
@@ -232,6 +250,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "View Manifest on GitHub",
       retina: "Retina",
       zoom: "Zoom",
+      moreBy: (name) => `More by ${name}`,
+      viewAllBy: "View publisher page →",
+    },
+    publishersPage: {
+      title: "Publishers",
+      lead: "Browse the independent developers, open-source teams, and companies behind the apps in Flatport.",
+      appCount: (count) => (count === 1 ? "1 app" : `${count} apps`),
+      backToPublishers: "All Publishers",
+      appsBy: (name) => `Apps by ${name}`,
+      website: "Publisher Website",
     },
     tiersPage: {
       title: "Validation Tiers",
@@ -257,13 +285,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "Packaged and verified to install and launch cleanly through Flatpak.",
         "Minor quirks like fractional HiDPI scaling or clipboard sharing may differ from native apps.",
       ],
-      baselineEyebrow: "Baseline Safety Guarantee (All Tiers)",
-      baselineHeading: "Even before a tier is assigned, every Flatport app passes strict automated rules.",
-      baselineBullets: [
-        "No host command escapes (flatpak-spawn --host)",
-        "No broad --filesystem=host or --filesystem=home grants",
-        "No first-launch stub installers—real installs & checksum verification",
-        "Dual-key RSA-4096 GPG signatures on every OSTree commit and summary",
+      baselineEyebrow: "Included with every app",
+      baselineHeading: "Built-in safety standards across all tiers",
+      baselineSubtitle: "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and packaging checks.",
+      baselineItems: [
+        {
+          title: "Sandboxed by default",
+          desc: "Apps stay isolated in their container and can never run commands on your host or silently browse your home folder.",
+        },
+        {
+          title: "Cryptographically signed",
+          desc: "Every release and update is signed with dual keys and checksum-verified—never unverified first-launch installers.",
+        },
+        {
+          title: "One clean update stream",
+          desc: "Built-in auto-updaters are disabled so every app stays up to date cleanly and predictably through Flatpak.",
+        },
+        {
+          title: "Verified on real hardware",
+          desc: "Badges are backed by recorded launch verification on real Linux desktops—never self-declared by upstream.",
+        },
       ],
       browseAll: (count) => `Browse all ${count} apps`,
     },
@@ -294,6 +335,7 @@ const MESSAGES: Record<Locale, Messages> = {
   fr: {
     nav: {
       catalog: "Catalogue",
+      publishers: "Éditeurs",
       tiers: "Niveaux de validation",
       setup: "Installer Flatport",
       addRepo: "Ajouter le dépôt",
@@ -380,6 +422,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Voir le manifeste sur GitHub",
       retina: "Retina",
       zoom: "Agrandir",
+      moreBy: (name) => `Autres apps de ${name}`,
+      viewAllBy: "Voir la page éditeur →",
+    },
+    publishersPage: {
+      title: "Éditeurs",
+      lead: "Découvrez les développeurs indépendants, équipes open source et éditeurs présents sur Flatport.",
+      appCount: (count) => (count === 1 ? "1 application" : `${count} applications`),
+      backToPublishers: "Tous les éditeurs",
+      appsBy: (name) => `Applications par ${name}`,
+      website: "Site de l'éditeur",
     },
     tiersPage: {
       title: "Niveaux de validation",
@@ -405,13 +457,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "Empaquetée et vérifiée pour s'installer et se lancer proprement avec Flatpak.",
         "Certains détails comme la mise à l'échelle fractionnaire peuvent légèrement différer.",
       ],
-      baselineEyebrow: "Garantie de sécurité de base (tous niveaux)",
-      baselineHeading: "Avant même d'obtenir un niveau, chaque application Flatport passe des règles strictes.",
-      baselineBullets: [
-        "Aucune exécution hors bac à sable (flatpak-spawn --host interdit)",
-        "Aucun accès large --filesystem=host ou --filesystem=home",
-        "Aucun installeur factice au premier lancement : vrais paquets et contrôle d'empreinte",
-        "Double signature GPG RSA-4096 sur chaque commit et résumé OSTree",
+      baselineEyebrow: "Inclus avec chaque application",
+      baselineHeading: "Des garanties de sécurité communes à tous les niveaux",
+      baselineSubtitle: "Avant d'obtenir un badge Or, Argent ou Compatible, chaque paquet passe nos contrôles automatisés.",
+      baselineItems: [
+        {
+          title: "Isolée par défaut",
+          desc: "Chaque application reste dans son bac à sable et ne peut ni exécuter de commandes hôtes ni parcourir votre dossier personnel.",
+        },
+        {
+          title: "Signée cryptographiquement",
+          desc: "Chaque version et mise à jour est signée par double clé et vérifiée par empreinte, sans installeur factice.",
+        },
+        {
+          title: "Mises à jour unifiées",
+          desc: "Les mises à jour internes sont désactivées afin que tout se mette à jour proprement via Flatpak.",
+        },
+        {
+          title: "Vérifiée sur matériel réel",
+          desc: "Chaque badge repose sur un test réel sur bureau Linux et jamais sur une simple déclaration.",
+        },
       ],
       browseAll: (count) => `Parcourir les ${count} applications`,
     },
@@ -442,6 +507,7 @@ const MESSAGES: Record<Locale, Messages> = {
   de: {
     nav: {
       catalog: "Katalog",
+      publishers: "Anbieter",
       tiers: "Prüfstufen",
       setup: "Flatport einrichten",
       addRepo: "Quelle hinzufügen",
@@ -528,6 +594,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Manifest auf GitHub ansehen",
       retina: "Retina",
       zoom: "Vergrößern",
+      moreBy: (name) => `Mehr von ${name}`,
+      viewAllBy: "Anbieterseite ansehen →",
+    },
+    publishersPage: {
+      title: "Anbieter",
+      lead: "Entdecke die Entwickler, Open-Source-Teams und Unternehmen hinter den Apps auf Flatport.",
+      appCount: (count) => (count === 1 ? "1 App" : `${count} Apps`),
+      backToPublishers: "Alle Anbieter",
+      appsBy: (name) => `Apps von ${name}`,
+      website: "Anbieter-Website",
     },
     tiersPage: {
       title: "Prüfstufen",
@@ -553,13 +629,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "Saubere Installation und Start über Flatpak verifiziert.",
         "Kleinere Unterschiede bei fraktionaler Skalierung oder Zwischenablage sind möglich.",
       ],
-      baselineEyebrow: "Basis-Sicherheitsgarantie (Alle Stufen)",
-      baselineHeading: "Schon vor der Stufenvergabe erfüllt jede Flatport-App strenge automatische Regeln.",
-      baselineBullets: [
-        "Keine Host-Ausbrüche (flatpak-spawn --host verboten)",
-        "Kein breiter Zugriff via --filesystem=host oder --filesystem=home",
-        "Keine Stub-Installer beim Erststart – echte Pakete & Prüfsummen",
-        "Dual-Key RSA-4096 GPG-Signaturen für jeden OSTree-Commit",
+      baselineEyebrow: "Standard bei jeder App",
+      baselineHeading: "Eingebaute Sicherheitsstandards auf allen Stufen",
+      baselineSubtitle: "Bevor eine App Gold, Silber oder Kompatibel erhält, besteht sie unsere automatisierten Sicherheitsprüfungen.",
+      baselineItems: [
+        {
+          title: "Standardmäßig isoliert",
+          desc: "Apps bleiben in ihrer Sandbox und können weder Host-Befehle ausführen noch heimlich dein Home-Verzeichnis durchsuchen.",
+        },
+        {
+          title: "Kryptografisch signiert",
+          desc: "Jede Version und jedes Update wird doppelt signiert und per Prüfsumme verifiziert – keine ungeprüften Stub-Installer.",
+        },
+        {
+          title: "Ein sauberer Update-Kanal",
+          desc: "Eingebaute Auto-Updater sind deaktiviert, damit alle Apps sauber und planbar über Flatpak aktualisiert werden.",
+        },
+        {
+          title: "Auf echter Hardware geprüft",
+          desc: "Jede Stufe basiert auf dokumentierten Tests auf echten Linux-Desktops.",
+        },
       ],
       browseAll: (count) => `Alle ${count} Apps ansehen`,
     },
@@ -590,6 +679,7 @@ const MESSAGES: Record<Locale, Messages> = {
   es: {
     nav: {
       catalog: "Catálogo",
+      publishers: "Editores",
       tiers: "Niveles",
       setup: "Instalar Flatport",
       addRepo: "Añadir repositorio",
@@ -676,6 +766,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Ver manifiesto en GitHub",
       retina: "Retina",
       zoom: "Ampliar",
+      moreBy: (name) => `Más de ${name}`,
+      viewAllBy: "Ver página del editor →",
+    },
+    publishersPage: {
+      title: "Editores",
+      lead: "Explora los desarrolladores independientes, equipos de código abierto y empresas presentes en Flatport.",
+      appCount: (count) => (count === 1 ? "1 app" : `${count} apps`),
+      backToPublishers: "Todos los editores",
+      appsBy: (name) => `Apps de ${name}`,
+      website: "Sitio del editor",
     },
     tiersPage: {
       title: "Niveles de validación",
@@ -701,13 +801,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "Empaquetada y verificada para instalar y abrir sin problemas vía Flatpak.",
         "Pequeños detalles como el escalado fraccionario pueden variar respecto a apps nativas.",
       ],
-      baselineEyebrow: "Garantía base de seguridad (Todos los niveles)",
-      baselineHeading: "Antes de recibir cualquier nivel, toda app de Flatport cumple reglas automáticas estrictas.",
-      baselineBullets: [
-        "Sin escapes al anfitrión (flatpak-spawn --host prohibido)",
-        "Sin permisos amplios --filesystem=host ni --filesystem=home",
-        "Sin instaladores falsos en el primer inicio: instalación real y verificación de hash",
-        "Doble firma GPG RSA-4096 en cada commit y resumen OSTree",
+      baselineEyebrow: "Incluido en cada aplicación",
+      baselineHeading: "Estándares de seguridad en todos los niveles",
+      baselineSubtitle: "Antes de recibir una insignia Oro, Plata o Compatible, cada app supera nuestras comprobaciones automatizadas.",
+      baselineItems: [
+        {
+          title: "Aislada por defecto",
+          desc: "Las apps permanecen dentro de su contenedor y no pueden ejecutar comandos en el sistema ni leer tu carpeta personal.",
+        },
+        {
+          title: "Firmada criptográficamente",
+          desc: "Cada versión y actualización lleva doble firma y verificación de suma, sin instaladores opacos.",
+        },
+        {
+          title: "Un solo flujo de actualizaciones",
+          desc: "Los actualizadores internos se desactivan para que todo se actualice de forma limpia con Flatpak.",
+        },
+        {
+          title: "Probada en hardware real",
+          desc: "Cada insignia se respalda con verificación documentada en escritorios Linux reales.",
+        },
       ],
       browseAll: (count) => `Explorar las ${count} apps`,
     },
@@ -738,6 +851,7 @@ const MESSAGES: Record<Locale, Messages> = {
   ja: {
     nav: {
       catalog: "カタログ",
+      publishers: "パブリッシャー",
       tiers: "検証ティア",
       setup: "セットアップ",
       addRepo: "リポジトリ追加",
@@ -824,6 +938,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "GitHubでマニフェストを見る",
       retina: "Retina",
       zoom: "拡大",
+      moreBy: (name) => `${name} のその他のアプリ`,
+      viewAllBy: "パブリッシャーページを見る →",
+    },
+    publishersPage: {
+      title: "パブリッシャー",
+      lead: "Flatportでアプリを公開している独立開発者、オープンソースチーム、企業の一覧です。",
+      appCount: (count) => `${count}本のアプリ`,
+      backToPublishers: "すべてのパブリッシャー",
+      appsBy: (name) => `${name} のアプリ`,
+      website: "公式サイト",
     },
     tiersPage: {
       title: "検証ティア",
@@ -849,13 +973,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "Flatpakでのクリーンな導入と起動を確認済み。",
         "小数倍率スケーリング等でネイティブアプリと一部挙動が異なる場合があります。",
       ],
-      baselineEyebrow: "全ティア共通の安全保証",
-      baselineHeading: "ティア付与の前に、すべてのFlatportアプリは厳格な自動検査を通過しています。",
-      baselineBullets: [
-        "ホストコマンド脱出禁止（flatpak-spawn --host禁止）",
-        "広範な --filesystem=host / --filesystem=home 禁止",
-        "初回起動スタブ禁止・インストール時の完全検証",
-        "全OSTreeコミットとサマリへのデュアルRSA-4096 GPG署名",
+      baselineEyebrow: "全アプリ共通の基準",
+      baselineHeading: "すべてのティアに組み込まれた安全基準",
+      baselineSubtitle: "Gold・Silver・Compatibleのいずれを付与する前にも、すべてのアプリが自動検査を通過しています。",
+      baselineItems: [
+        {
+          title: "標準でサンドボックス隔離",
+          desc: "アプリはコンテナ内に隔離され、ホスト側コマンドの実行やホームフォルダ全体の閲覧はできません。",
+        },
+        {
+          title: "暗号署名による完全検証",
+          desc: "すべてのリリースと更新はデュアル鍵で署名・ハッシュ検証され、未検証のスタブ導入は行いません。",
+        },
+        {
+          title: "統一された安全な更新",
+          desc: "内蔵アップデータを無効化し、Flatpakで一貫して安全に最新状態を維持します。",
+        },
+        {
+          title: "Linux実機での検証記録",
+          desc: "すべてのティアは実機デスクトップでの検証記録に基づいて付与されます。",
+        },
       ],
       browseAll: (count) => `全 ${count} 本のアプリを見る`,
     },
@@ -886,6 +1023,7 @@ const MESSAGES: Record<Locale, Messages> = {
   "zh-Hans": {
     nav: {
       catalog: "应用目录",
+      publishers: "发布者",
       tiers: "认证等级",
       setup: "安装 Flatport",
       addRepo: "添加软件源",
@@ -972,6 +1110,16 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "在 GitHub 查看清单",
       retina: "高清",
       zoom: "查看大图",
+      moreBy: (name) => `${name} 的更多应用`,
+      viewAllBy: "查看发布者主页 →",
+    },
+    publishersPage: {
+      title: "发布者",
+      lead: "浏览 Flatport 上所有应用背后的独立开发者、开源团队与软件厂商。",
+      appCount: (count) => `${count} 款应用`,
+      backToPublishers: "所有发布者",
+      appsBy: (name) => `${name} 发布的应用`,
+      website: "发布者官网",
     },
     tiersPage: {
       title: "认证等级",
@@ -997,13 +1145,26 @@ const MESSAGES: Record<Locale, Messages> = {
         "已验证可通过 Flatpak 正常安装与启动。",
         "分数缩放或剪贴板行为可能与原生应用略有差异。",
       ],
-      baselineEyebrow: "基础安全保障（所有等级）",
-      baselineHeading: "在获得任何等级前，所有 Flatport 应用均须通过严格自动化检查。",
-      baselineBullets: [
-        "禁止逃逸执行宿主机命令（禁止 flatpak-spawn --host）",
-        "禁止宽泛的 --filesystem=host 与 --filesystem=home",
-        "拒绝首次启动占位安装器——真正的安装与哈希校验",
-        "每个 OSTree 提交与索引均附带双 RSA-4096 GPG 签名",
+      baselineEyebrow: "每款应用标配",
+      baselineHeading: "覆盖所有等级的基础安全标准",
+      baselineSubtitle: "在获得金牌、银牌或兼容徽章前，每款应用都必须通过我们的自动化安全与打包检查。",
+      baselineItems: [
+        {
+          title: "默认沙盒隔离",
+          desc: "应用严格运行在容器内，无法执行宿主机命令，也无法静默浏览你的主目录。",
+        },
+        {
+          title: "加密签名校验",
+          desc: "每次发布与更新均采用双密钥签名并校验哈希，拒绝未经验证的占位安装器。",
+        },
+        {
+          title: "统一干净的更新",
+          desc: "禁用各应用内置更新器，所有软件均通过 Flatpak 统一安全更新。",
+        },
+        {
+          title: "真实硬件验证",
+          desc: "每个认证徽章均基于真实 Linux 桌面上的启动与运行记录。",
+        },
       ],
       browseAll: (count) => `浏览全部 ${count} 款应用`,
     },
