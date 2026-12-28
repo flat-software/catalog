@@ -254,7 +254,16 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         })
 
     captions_by_index: list[dict[str, str]] = []
+    themes_by_index: list[str | None] = []
     for shot in root.findall("./screenshots/screenshot"):
+        env = (shot.attrib.get("environment") or "").strip().lower()
+        if env.endswith(":dark"):
+            theme: str | None = "dark"
+        elif env.endswith(":light"):
+            theme = "light"
+        else:
+            theme = None
+        themes_by_index.append(theme)
         caps: dict[str, str] = {}
         for cap in shot.findall("caption"):
             lang = cap.attrib.get(XML_LANG, "en")
@@ -275,6 +284,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         "categories": categories,
         "releases": releases,
         "captions": captions_by_index,
+        "themes": themes_by_index,
     }
 
 
@@ -323,6 +333,7 @@ def main() -> int:
             dims = image_dimensions(src)
             w, h = dims if dims else (None, None)
             caps = info["captions"][idx] if idx < len(info["captions"]) else {}
+            theme = info["themes"][idx] if idx < len(info["themes"]) else None
             shot_path = f"/media/{app_id}/screenshots/{src.name}"
             shots_out.append({
                 "path": shot_path,
@@ -330,6 +341,7 @@ def main() -> int:
                 "width": w,
                 "height": h,
                 "retina": bool(w and w >= 2000),
+                "theme": theme,
                 "captions": caps,
             })
 

@@ -319,6 +319,7 @@ function parseMetainfo(filePath: string) {
   const categories: string[] = [];
   const releases: CatalogRelease[] = [];
   const captionsByIndex: Array<Record<string, string>> = [];
+  const themesByIndex: Array<"light" | "dark" | null> = [];
   let license = "";
   let developer = "";
 
@@ -378,6 +379,13 @@ function parseMetainfo(filePath: string) {
     } else if (tag === "screenshots") {
       for (const sk of kids) {
         if (nodeTag(sk) !== "screenshot") continue;
+        const env = (nodeAttrs(sk)["@_environment"] ?? "").trim().toLowerCase();
+        const theme: "light" | "dark" | null = env.endsWith(":dark")
+          ? "dark"
+          : env.endsWith(":light")
+            ? "light"
+            : null;
+        themesByIndex.push(theme);
         const caps: Record<string, string> = {};
         for (const sChild of nodeChildren(sk, "screenshot")) {
           if (nodeTag(sChild) === "caption") {
@@ -433,6 +441,7 @@ function parseMetainfo(filePath: string) {
     categories,
     releases,
     captions: captionsByIndex,
+    themes: themesByIndex,
   };
 }
 
@@ -530,6 +539,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         width: w,
         height: h,
         retina: Boolean(w && w >= 2000),
+        theme: info.themes[i] ?? null,
         captions: info.captions[i] ?? {},
       });
     }

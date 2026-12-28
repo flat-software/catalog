@@ -15,17 +15,33 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
 1. **Show the real app in action:** Capture populated, realistic sample content (a real project, playlist, document, or API request) rather than an empty sign-in wall whenever possible.
 2. **Privacy & cleanliness:** Never show personal emails, real chats, API keys, desktop notifications, debug overlays, or unrelated background windows.
 3. **HiDPI scaling:** Capture at **2× scale** (`scale=2`) on a native Wayland session so text, icons, and vector elements stay razor-sharp on Retina displays.
-4. **Window framing:** Capture either a clean full-bleed viewport or a single well-proportioned window (`1280×800` or `1280×720` logical pixels at 2× = `2560×1600` / `2560×1440` physical pixels).
-5. **Coverage (2–4 screenshots per app):**
-   - `screenshot1`: Primary hero view (default/dark or flagship workspace).
+4. **Window framing:** Prefer **full-screen, edge-to-edge app UI captures** (like `com.dbxio.dbx`'s dark and light shots) with no wallpaper or decorative backdrop—let the application interface fill the entire frame (`1280×800` or `1280×720` logical pixels at 2× = `2560×1600` / `2560×1440` physical pixels). Reserve floating-window framing with a backdrop only for small fixed-size utility windows that cannot meaningfully fill a full-bleed viewport.
+5. **Coverage & light/dark variants (2–4 screenshots per app):**
+   - `screenshot1`: Primary hero view (default workspace).
    - `screenshot2`: Secondary workflow or alternate theme (light/dark counterpart).
    - `screenshot3–4` (optional): Key differentiating views (e.g., timeline, node editor, settings, compact mini-player).
+   - When an app ships both light and dark screenshots, tag each `<screenshot>` element in `<app-id>.metainfo.xml` with standard AppStream `environment="gnome:light"` or `environment="gnome:dark"` (keeping `type="default"` on the first screenshot). Both FlatPort's website and AppStream-compliant software centers use this attribute to default to the screenshot matching the user's active theme while keeping all screenshots browsable.
 6. **Descriptive captions:** Every screenshot must have a concise, user-facing English caption in `<app-id>.metainfo.xml` plus matching translations in `translations/<lang>.json`.
 
 ## 3. Repository Storage & Metadata
 
 - Place files in `apps/<app-id>/screenshots/screenshot1.{png,jpg,webp}` (sequentially numbered).
 - List them in `apps/<app-id>/flatsoftware.json` under `store.screenshots`.
+- For apps with explicit light & dark screenshot pairs, annotate `<screenshot>` tags in `<app-id>.metainfo.xml` using standard AppStream `environment` qualifiers (`environment="gnome:dark"` / `environment="gnome:light"`):
+
+  ```xml
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.example.App/screenshots/01-dark.png</image>
+      <caption>Main workspace in dark mode</caption>
+    </screenshot>
+    <screenshot environment="gnome:light">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.example.App/screenshots/02-light.png</image>
+      <caption>Main workspace in light mode</caption>
+    </screenshot>
+  </screenshots>
+  ```
+
 - If an app includes an intentionally small widget screenshot (e.g., a floating mini-player), add its relative path to `store.compact_screenshots`.
 - Run `python3 tools/resize-screenshots.py` and `python3 tools/validate.py` to enforce both the `1600px` minimum and `2560×1800` maximum before building `website/`.
 
@@ -35,3 +51,4 @@ To keep store pages visually uniform across mixed upstream aspect ratios without
 
 - Render carousel cards inside a **uniform `16:10` stage** (or fixed-height gallery row) using **`object-fit: contain`** on a subtle neutral or app-`<branding>` tinted backdrop with crisp rounded corners.
 - Serve responsive `@1x` / `@2x` thumbnails for gallery strips and open the full-resolution Retina asset on click/lightbox.
+- When screenshots carry AppStream `:light` / `:dark` `environment` metadata, default the gallery to the first screenshot matching the user's active theme (and update on theme toggle) while keeping every screenshot accessible in the thumbnail strip and prev/next navigation.
