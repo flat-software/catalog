@@ -59,11 +59,40 @@ export interface CatalogAppSummary {
   summary: string;
   summaries: Record<string, string>;
   developer: string;
+  publisher_slug: string;
   category: string;
   arches: string[];
   badge: TierBadgeId;
   icon_path: string | null;
   latest_version: string | null;
+}
+
+export interface PublisherSummary {
+  slug: string;
+  name: string;
+  appCount: number;
+  goldCount: number;
+  silverCount: number;
+  compatibleCount: number;
+  arm64Count: number;
+  icons: string[];
+  categories: string[];
+}
+
+export interface PublisherDetail extends PublisherSummary {
+  apps: CatalogAppSummary[];
+  website: string | null;
+}
+
+export function slugifyPublisher(name: string): string {
+  return (
+    name
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "publisher"
+  );
 }
 
 export interface CatalogStats {

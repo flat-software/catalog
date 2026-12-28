@@ -86,6 +86,7 @@ export const Footer: FC = () => {
 
         <LinksRow>
           <FooterLink to="/">{t.nav.catalog}</FooterLink>
+          <FooterLink to="/publishers">{t.nav.publishers}</FooterLink>
           <FooterLink to="/tiers">{t.nav.tiers}</FooterLink>
           <FooterLink to="/setup">{t.nav.setup}</FooterLink>
           <ExternalLink href="/repo.flatpakrepo">repo.flatpakrepo</ExternalLink>

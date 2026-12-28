@@ -10,9 +10,12 @@ import {
   type CatalogStats,
   type CatalogValidation,
   getPrimaryCategory,
+  type PublisherDetail,
+  type PublisherSummary,
   REPO_MANIFEST_URL,
   REPO_URL,
   SITE_ORIGIN,
+  slugifyPublisher,
   type TierBadgeId,
 } from "../data/types.ts";
 
@@ -471,13 +474,15 @@ export function buildCatalogIndex(): CatalogIndexPayload {
   const catCounts = new Map<string, number>();
   const summaries: CatalogAppSummary[] = apps.map((app) => {
     const category = getPrimaryCategory(app.categories);
+    const devName = app.developer || app.id;
     catCounts.set(category, (catCounts.get(category) ?? 0) + 1);
     return {
       id: app.id,
       name: app.name,
       summary: app.summary,
       summaries: app.summaries,
-      developer: app.developer,
+      developer: devName,
+      publisher_slug: slugifyPublisher(devName),
       category,
       arches: app.arches,
       badge: app.validation.badge,
@@ -500,6 +505,117 @@ export function buildCatalogIndex(): CatalogIndexPayload {
   };
 }
 
-export function findCatalogApp(appId: string): CatalogApp | null {
-  return loadAllCatalogApps(false).find((a) => a.id === appId) ?? null;
+export function findCatalogApp(appId: string): {
+  app: CatalogApp;
+  publisherSlug: string;
+  siblingApps: CatalogAppSummary[];
+} | null {
+  const all = loadAllCatalogApps(false);
+  const app = all.find((a) => a.id === appId);
+  if (!app) return null;
+  const pubSlug = slugifyPublisher(app.developer || app.id);
+  const siblingApps: CatalogAppSummary[] = all
+    .filter((other) => other.id !== app.id && slugifyPublisher(other.developer || other.id) === pubSlug)
+    .map((other) => {
+      const devName = other.developer || other.id;
+      return {
+        id: other.id,
+        name: other.name,
+        summary: other.summary,
+        summaries: other.summaries,
+        developer: devName,
+        publisher_slug: pubSlug,
+        category: getPrimaryCategory(other.categories),
+        arches: other.arches,
+        badge: other.validation.badge,
+        icon_path: other.icon_path,
+        latest_version: other.latest_release?.version ?? null,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return {app, publisherSlug: pubSlug, siblingApps};
+}
+
+export function buildPublishersList(): PublisherSummary[] {
+  const all = loadAllCatalogApps(false);
+  const groups = new Map<string, CatalogApp[]>();
+  for (const app of all) {
+    const devName = app.developer || app.id;
+    const slug = slugifyPublisher(devName);
+    const list = groups.get(slug) ?? [];
+    list.push(app);
+    groups.set(slug, list);
+  }
+
+  const summaries: PublisherSummary[] = [];
+  for (const [slug, group] of groups.entries()) {
+    const name = group[0].developer || group[0].id;
+    const cats = [...new Set(group.map((a) => getPrimaryCategory(a.categories)))];
+    summaries.push({
+      slug,
+      name,
+      appCount: group.length,
+      goldCount: group.filter((a) => a.validation.badge === "gold").length,
+      silverCount: group.filter((a) => a.validation.badge === "silver").length,
+      compatibleCount: group.filter((a) => a.validation.badge === "compatible").length,
+      arm64Count: group.filter((a) => a.arches.includes("aarch64")).length,
+      icons: group.map((a) => a.icon_path).filter((p): p is string => Boolean(p)).slice(0, 4),
+      categories: cats,
+    });
+  }
+
+  return summaries.sort((a, b) => b.appCount - a.appCount || a.name.localeCompare(b.name));
+}
+
+export function findCatalogPublisher(slug: string): PublisherDetail | null {
+  const all = loadAllCatalogApps(false);
+  const group = all.filter((a) => slugifyPublisher(a.developer || a.id) === slug);
+  if (group.length === 0) return null;
+
+  const name = group[0].developer || group[0].id;
+  const apps: CatalogAppSummary[] = group
+    .map((app) => ({
+      id: app.id,
+      name: app.name,
+      summary: app.summary,
+      summaries: app.summaries,
+      developer: app.developer || app.id,
+      publisher_slug: slug,
+      category: getPrimaryCategory(app.categories),
+      arches: app.arches,
+      badge: app.validation.badge,
+      icon_path: app.icon_path,
+      latest_version: app.latest_release?.version ?? null,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  // Only show a shared publisher website when there's a single app or all share the same homepage host
+  const homepages = group.map((a) => a.urls.homepage).filter((u): u is string => Boolean(u));
+  let website: string | null = null;
+  if (homepages.length === 1) {
+    website = homepages[0];
+  } else if (homepages.length > 1) {
+    try {
+      const hosts = new Set(homepages.map((u) => new URL(u).hostname));
+      if (hosts.size === 1) {
+        website = new URL(homepages[0]).origin;
+      }
+    } catch {
+      website = null;
+    }
+  }
+
+  return {
+    slug,
+    name,
+    appCount: group.length,
+    goldCount: group.filter((a) => a.validation.badge === "gold").length,
+    silverCount: group.filter((a) => a.validation.badge === "silver").length,
+    compatibleCount: group.filter((a) => a.validation.badge === "compatible").length,
+    arm64Count: group.filter((a) => a.arches.includes("aarch64")).length,
+    icons: group.map((a) => a.icon_path).filter((p): p is string => Boolean(p)).slice(0, 4),
+    categories: [...new Set(apps.map((a) => a.category))],
+    apps,
+    website,
+  };
 }

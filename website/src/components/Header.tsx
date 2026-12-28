@@ -178,6 +178,7 @@ export const Header: FC = () => {
           <NavLink to="/" activeOptions={{exact: true}}>
             {t.nav.catalog}
           </NavLink>
+          <NavLink to="/publishers">{t.nav.publishers}</NavLink>
           <NavLink to="/tiers">{t.nav.tiers}</NavLink>
           <NavLink to="/setup">{t.nav.setup}</NavLink>
         </Nav>
