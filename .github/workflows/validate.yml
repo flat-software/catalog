@@ -35,9 +35,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Sync catalog media and JSON
-        run: python3 tools/sync-website.py
-
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -45,8 +42,9 @@ jobs:
           cache: "yarn"
           cache-dependency-path: website/yarn.lock
 
-      - name: Typecheck website
+      - name: Build and typecheck static website
         working-directory: website
         run: |
           yarn install --immutable
           yarn build
+          yarn typecheck
