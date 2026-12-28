@@ -116,6 +116,8 @@ const PrimaryCta = tiwi.a`
   justify-center
   gap-2
   rounded-xl
+  border
+  border-transparent
   bg-zinc-950
   px-4
   text-sm
