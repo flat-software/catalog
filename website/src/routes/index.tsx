@@ -94,12 +94,10 @@ const HeroSubtitle = tiwi.p`
   dark:text-zinc-300
 `;
 
-const SetupGrid = tiwi.div`
+const SetupStack = tiwi.div`
   mt-7
-  grid
-  gap-3
-  lg:grid-cols-[minmax(0,1fr)_auto]
-  lg:items-center
+  max-w-3xl
+  space-y-3
 `;
 
 const HeroActions = tiwi.div`
@@ -111,29 +109,26 @@ const HeroActions = tiwi.div`
 
 const PrimaryCta = tiwi.a`
   inline-flex
-  h-11
+  h-10
   items-center
   justify-center
   gap-2
   rounded-xl
   border
   border-transparent
-  bg-zinc-950
+  bg-coral-600
   px-4
   text-sm
   font-medium
   text-white
-  hover:bg-zinc-800
-  dark:bg-zinc-100
-  dark:text-zinc-950
-  dark:hover:bg-white
+  hover:bg-coral-700
   transition-colors
   whitespace-nowrap
 `;
 
 const SecondaryLink = tiwi(Link)`
   inline-flex
-  h-11
+  h-10
   items-center
   justify-center
   gap-1.5
@@ -377,7 +372,7 @@ function HomePage() {
 
           <HeroSubtitle>{t.home.subtitle}</HeroSubtitle>
 
-          <SetupGrid>
+          <SetupStack>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
             <HeroActions>
               <PrimaryCta href="/repo.flatpakrepo" download="flatport.flatpakrepo">
@@ -389,7 +384,7 @@ function HomePage() {
                 <ArrowRight size={14} />
               </SecondaryLink>
             </HeroActions>
-          </SetupGrid>
+          </SetupStack>
 
           <StatsRow>
             <StatItem>
