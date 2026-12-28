@@ -17,6 +17,38 @@ MEDIA_DIR = PUBLIC_DIR / "media"
 SITE_ORIGIN = "https://flatport.org"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
+TIER_INFO = {
+    "gold": {
+        "label": "Gold",
+        "summary": "Works seamlessly out of the box with our tightest privacy sandbox.",
+    },
+    "silver": {
+        "label": "Silver",
+        "summary": "Works great natively, with specific reviewed system permissions.",
+    },
+    "compatible": {
+        "label": "Compatible",
+        "summary": "Tested and works reliably using compatibility mode.",
+    },
+    "pending": {
+        "label": "Pending",
+        "summary": "Newly packaged; awaiting hands-on verification.",
+    },
+}
+
+DISCLOSURE_LABELS = {
+    "secret-service-keyring": "Saves login credentials in your system keychain",
+    "documents-folder-access": "Can access your Documents folder",
+    "pictures-folder-access": "Can access your Pictures folder",
+    "videos-folder-access": "Can access your Videos folder",
+    "music-folder-access": "Can access your Music folder",
+    "media-folders-access": "Can access your media folders (Documents, Pictures, Videos, Music)",
+    "direct-camera-v4l2": "Direct webcam access (until upstream supports the Camera portal)",
+    "usb-license-dongle": "USB device access for hardware license dongles",
+    "xwayland-required": "Runs via compatibility mode (upstream does not yet support native Wayland)",
+    "proprietary-extra-data": "Downloads the official vendor binary at install time and verifies its checksum",
+}
+
 
 def image_dimensions(path: Path) -> tuple[int, int] | None:
     data = path.read_bytes()
@@ -179,6 +211,16 @@ def main() -> int:
                 "captions": caps,
             })
 
+        val = dict(meta["validation"])
+        tier_key = val.get("badge", "pending")
+        tier_meta = TIER_INFO.get(tier_key, TIER_INFO["pending"])
+        val["tier_label"] = tier_meta["label"]
+        val["tier_summary"] = tier_meta["summary"]
+        val["disclosure_notes"] = [
+            DISCLOSURE_LABELS.get(code, code.replace("-", " ").capitalize())
+            for code in (val.get("disclosures") or [])
+        ]
+
         catalog_apps.append({
             "id": app_id,
             "name": info["name"],
@@ -194,7 +236,7 @@ def main() -> int:
             "packaging": meta["packaging"],
             "arches": meta["arches"],
             "runtime": meta["runtime"],
-            "validation": meta["validation"],
+            "validation": val,
             "icon": icon_url,
             "screenshots": shots_out,
             "latest_release": info["releases"][0] if info["releases"] else None,
