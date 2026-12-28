@@ -26,19 +26,18 @@ const Stage = tiwi.div`
 const StageFrame = tiwi.div`
   group
   relative
-  flex
   aspect-[16/10]
   w-full
-  items-center
-  justify-center
+  overflow-hidden
   bg-gradient-to-b
   from-zinc-900
   to-zinc-950
 `;
 
 const StageImage = tiwi.img`
-  max-h-full
-  max-w-full
+  absolute
+  inset-0
+  size-full
   object-contain
   cursor-zoom-in
 `;
@@ -47,6 +46,7 @@ const NavArrow = tiwi(ButtonBase)`
   absolute
   top-1/2
   -translate-y-1/2
+  z-10
   size-9
   rounded-full
   bg-black/55
@@ -71,6 +71,7 @@ const ExpandButton = tiwi(ButtonBase)`
   absolute
   top-3
   right-3
+  z-10
   gap-1.5
   rounded-full
   bg-black/55

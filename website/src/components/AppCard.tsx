@@ -1,7 +1,8 @@
 import {Link} from "@tanstack/react-router";
+import {Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import type {CatalogAppSummary} from "../data/types";
+import {type CatalogAppSummary, formatStarCount} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
@@ -116,6 +117,24 @@ const Tag = tiwi.span`
   }}
 `;
 
+const RightMeta = tiwi.div`
+  flex
+  shrink-0
+  items-center
+  gap-2
+`;
+
+const StarBadge = tiwi.span`
+  inline-flex
+  items-center
+  gap-1
+  font-mono
+  text-[11px]
+  font-medium
+  text-zinc-600
+  dark:text-zinc-300
+`;
+
 const Version = tiwi.span`
   shrink-0
   font-mono
@@ -131,7 +150,7 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
   const localizedCategory = t.categories[app.category] ?? app.category;
 
   return (
-    <Link to="/apps/$appId" params={{appId: app.id}} className="block h-full">
+    <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full">
       <Card>
         <div>
           <TopRow>
@@ -153,9 +172,17 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
             <Tag>{localizedCategory}</Tag>
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
           </MetaTags>
-          {app.latest_version ? (
-            <Version>v{app.latest_version}</Version>
-          ) : null}
+          <RightMeta>
+            {app.github_stars !== null ? (
+              <StarBadge title={`${app.github_stars.toLocaleString()} GitHub stars`}>
+                <Star size={11} className="fill-amber-400 text-amber-500 dark:text-amber-400" />
+                <span>{formatStarCount(app.github_stars)}</span>
+              </StarBadge>
+            ) : null}
+            {app.latest_version ? (
+              <Version>v{app.latest_version}</Version>
+            ) : null}
+          </RightMeta>
         </FooterRow>
       </Card>
     </Link>

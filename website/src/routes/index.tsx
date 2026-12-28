@@ -1,11 +1,23 @@
 import {createFileRoute, Link} from "@tanstack/react-router";
-import {ArrowRight, Cpu, Download, Search, ShieldCheck, Sparkles, Terminal, X} from "lucide-react";
-import {useMemo, useState} from "react";
+import {
+  ArrowRight,
+  ArrowUpDown,
+  Cpu,
+  Download,
+  Languages,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  X,
+} from "lucide-react";
+import {useEffect, useMemo, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {Button, ButtonBase} from "../components/ui/Button";
-import type {TierBadgeId} from "../data/types";
-import {useLocale} from "../lib/i18n";
+import {Select, SelectItem} from "../components/ui/Select";
+import {appSupportsLocale, type TierBadgeId} from "../data/types";
+import {LOCALE_LABELS, useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/")({
@@ -226,12 +238,20 @@ const ResultsHeader = tiwi.div`
   mt-6
   mb-4
   flex
+  flex-wrap
   items-center
   justify-between
+  gap-3
   text-xs
   font-medium
   text-zinc-500
   dark:text-zinc-400
+`;
+
+const ResultsActions = tiwi.div`
+  flex
+  items-center
+  gap-3
 `;
 
 const AppGrid = tiwi.section`
@@ -261,6 +281,8 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
+type SortOption = "featured" | "stars" | "az";
+
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
   const {locale, t} = useLocale();
@@ -269,6 +291,20 @@ function HomePage() {
   const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [armOnly, setArmOnly] = useState(false);
+  const [localeOnly, setLocaleOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("featured");
+
+  useEffect(() => {
+    if (locale === "en") {
+      setLocaleOnly(false);
+    }
+  }, [locale]);
+
+  const sortLabels: Record<SortOption, string> = {
+    featured: t.home.sortFeatured,
+    stars: t.home.sortMostStarred,
+    az: t.home.sortAZ,
+  };
 
   const filteredApps = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -281,6 +317,9 @@ function HomePage() {
           return false;
         }
         if (armOnly && !app.arches.includes("aarch64")) {
+          return false;
+        }
+        if (localeOnly && locale !== "en" && !appSupportsLocale(app.languages, locale)) {
           return false;
         }
         if (!q) {
@@ -299,17 +338,25 @@ function HomePage() {
         );
       })
       .sort((a, b) => {
+        if (sortBy === "stars") {
+          const starDiff = (b.github_stars ?? -1) - (a.github_stars ?? -1);
+          if (starDiff !== 0) return starDiff;
+        }
+        if (sortBy === "az") {
+          return a.name.localeCompare(b.name);
+        }
         const tierDiff = TIER_ORDER[a.badge] - TIER_ORDER[b.badge];
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [apps, query, tierFilter, categoryFilter, armOnly, locale, t.categories]);
+  }, [apps, query, tierFilter, categoryFilter, armOnly, localeOnly, sortBy, locale, t.categories]);
 
   const hasFilters =
     query.trim().length > 0 ||
     tierFilter !== "all" ||
     categoryFilter !== "all" ||
-    armOnly;
+    armOnly ||
+    localeOnly;
 
   return (
     <Page>
@@ -440,6 +487,18 @@ function HomePage() {
               <Cpu size={13} />
               <span>ARM64</span>
             </FilterPill>
+
+            {locale !== "en" ? (
+              <FilterPill
+                onClick={() => setLocaleOnly((v) => !v)}
+                $active={localeOnly}
+                $inactive={!localeOnly}
+                aria-pressed={localeOnly}
+              >
+                <Languages size={13} />
+                <span>{t.home.supportsLocaleFilter(LOCALE_LABELS[locale])}</span>
+              </FilterPill>
+            ) : null}
           </FilterGroup>
         </SearchRow>
 
@@ -467,19 +526,37 @@ function HomePage() {
       </ControlsSection>
 
       <ResultsHeader>
-        <span>{t.home.showing(filteredApps.length, stats.total)}</span>
-        {hasFilters ? (
-          <ResetFiltersBtn
-            onClick={() => {
-              setQuery("");
-              setTierFilter("all");
-              setCategoryFilter("all");
-              setArmOnly(false);
-            }}
+        <div className="flex items-center gap-3">
+          <span>{t.home.showing(filteredApps.length, stats.total)}</span>
+          {hasFilters ? (
+            <ResetFiltersBtn
+              onClick={() => {
+                setQuery("");
+                setTierFilter("all");
+                setCategoryFilter("all");
+                setArmOnly(false);
+                setLocaleOnly(false);
+              }}
+            >
+              {t.home.resetFilters}
+            </ResetFiltersBtn>
+          ) : null}
+        </div>
+        <ResultsActions>
+          <Select<SortOption>
+            value={sortBy}
+            onValueChange={setSortBy}
+            label={t.home.sortLabel}
+            selectedLabel={sortLabels[sortBy]}
+            leadingIcon={
+              <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+            }
           >
-            {t.home.resetFilters}
-          </ResetFiltersBtn>
-        ) : null}
+            <SelectItem value="featured">{t.home.sortFeatured}</SelectItem>
+            <SelectItem value="stars">{t.home.sortMostStarred}</SelectItem>
+            <SelectItem value="az">{t.home.sortAZ}</SelectItem>
+          </Select>
+        </ResultsActions>
       </ResultsHeader>
 
       {filteredApps.length > 0 ? (

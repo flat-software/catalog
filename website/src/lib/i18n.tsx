@@ -47,6 +47,11 @@ interface Messages {
     searchPlaceholder: string;
     all: string;
     allCategories: string;
+    supportsLocaleFilter: (langName: string) => string;
+    sortLabel: string;
+    sortFeatured: string;
+    sortMostStarred: string;
+    sortAZ: string;
     showing: (shown: number, total: number) => string;
     resetFilters: string;
     emptyTitle: string;
@@ -96,6 +101,13 @@ interface Messages {
     autoUpdatersValue: string;
     architectures: string;
     runtime: string;
+    languages: string;
+    languageCount: (count: number) => string;
+    englishOnly: string;
+    viewLanguages: string;
+    supportsCurrentLanguage: (langName: string) => string;
+    languagesModalTitle: (name: string) => string;
+    languagesModalSubtitle: (count: number) => string;
     license: string;
     proprietary: string;
     viewLicense: string;
@@ -196,6 +208,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "Search apps, developers, or App IDs...",
       all: "All",
       allCategories: "All Categories",
+      supportsLocaleFilter: (langName) => `Supports ${langName}`,
+      sortLabel: "Sort apps",
+      sortFeatured: "Featured",
+      sortMostStarred: "Most Starred",
+      sortAZ: "A–Z",
       showing: (shown, total) => `Showing ${shown} of ${total} apps`,
       resetFilters: "Reset filters",
       emptyTitle: "No apps match those filters.",
@@ -289,6 +306,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "Disabled · updates via Flatpak",
       architectures: "Architectures",
       runtime: "Runtime",
+      languages: "Languages",
+      languageCount: (count) => (count === 1 ? "1 language" : `${count} languages`),
+      englishOnly: "English only",
+      viewLanguages: "View supported languages",
+      supportsCurrentLanguage: (langName) => `Supports ${langName}`,
+      languagesModalTitle: (name) => `${name} Languages`,
+      languagesModalSubtitle: (count) =>
+        `Verified UI translations included in this package (${count}).`,
       license: "License",
       proprietary: "Proprietary",
       viewLicense: "View license",
@@ -412,6 +437,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "Rechercher une app, un développeur ou un identifiant...",
       all: "Tout",
       allCategories: "Toutes les catégories",
+      supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
+      sortLabel: "Trier les applications",
+      sortFeatured: "En vedette",
+      sortMostStarred: "Les plus étoilées",
+      sortAZ: "A–Z",
       showing: (shown, total) => `${shown} sur ${total} applications`,
       resetFilters: "Réinitialiser les filtres",
       emptyTitle: "Aucune application ne correspond à ces filtres.",
@@ -494,6 +524,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "Désactivées · via Flatpak",
       architectures: "Architectures",
       runtime: "Environnement",
+      languages: "Langues",
+      languageCount: (count) => (count === 1 ? "1 langue" : `${count} langues`),
+      englishOnly: "Anglais uniquement",
+      viewLanguages: "Voir les langues prises en charge",
+      supportsCurrentLanguage: (langName) => `Disponible en ${langName}`,
+      languagesModalTitle: (name) => `Langues de ${name}`,
+      languagesModalSubtitle: (count) =>
+        `Traductions d'interface vérifiées incluses dans ce paquet (${count}).`,
       license: "Licence",
       proprietary: "Propriétaire",
       viewLicense: "Voir la licence",
@@ -617,6 +655,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "Apps, Entwickler oder App-IDs durchsuchen...",
       all: "Alle",
       allCategories: "Alle Kategorien",
+      supportsLocaleFilter: (langName) => `Auf ${langName}`,
+      sortLabel: "Apps sortieren",
+      sortFeatured: "Empfohlen",
+      sortMostStarred: "Meiste Sterne",
+      sortAZ: "A–Z",
       showing: (shown, total) => `${shown} von ${total} Apps`,
       resetFilters: "Filter zurücksetzen",
       emptyTitle: "Keine Apps entsprechen diesen Filtern.",
@@ -699,6 +742,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "Deaktiviert · Updates via Flatpak",
       architectures: "Architekturen",
       runtime: "Laufzeitumgebung",
+      languages: "Sprachen",
+      languageCount: (count) => (count === 1 ? "1 Sprache" : `${count} Sprachen`),
+      englishOnly: "Nur Englisch",
+      viewLanguages: "Unterstützte Sprachen anzeigen",
+      supportsCurrentLanguage: (langName) => `Auf ${langName} verfügbar`,
+      languagesModalTitle: (name) => `Sprachen von ${name}`,
+      languagesModalSubtitle: (count) =>
+        `Geprüfte Oberflächen-Übersetzungen in diesem Paket (${count}).`,
       license: "Lizenz",
       proprietary: "Proprietär",
       viewLicense: "Lizenz anzeigen",
@@ -822,6 +873,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "Buscar apps, desarrolladores o App ID...",
       all: "Todas",
       allCategories: "Todas las categorías",
+      supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
+      sortLabel: "Ordenar apps",
+      sortFeatured: "Destacadas",
+      sortMostStarred: "Más estrellas",
+      sortAZ: "A–Z",
       showing: (shown, total) => `Mostrando ${shown} de ${total} apps`,
       resetFilters: "Restablecer filtros",
       emptyTitle: "Ninguna app coincide con esos filtros.",
@@ -904,6 +960,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "Desactivados · vía Flatpak",
       architectures: "Arquitecturas",
       runtime: "Entorno",
+      languages: "Idiomas",
+      languageCount: (count) => (count === 1 ? "1 idioma" : `${count} idiomas`),
+      englishOnly: "Solo inglés",
+      viewLanguages: "Ver idiomas compatibles",
+      supportsCurrentLanguage: (langName) => `Disponible en ${langName}`,
+      languagesModalTitle: (name) => `Idiomas de ${name}`,
+      languagesModalSubtitle: (count) =>
+        `Traducciones de interfaz verificadas incluidas en este paquete (${count}).`,
       license: "Licencia",
       proprietary: "Propietaria",
       viewLicense: "Ver licencia",
@@ -1027,6 +1091,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "アプリ名、開発元、App IDを検索...",
       all: "すべて",
       allCategories: "すべてのカテゴリ",
+      supportsLocaleFilter: (langName) => `${langName}対応`,
+      sortLabel: "並び替え",
+      sortFeatured: "おすすめ順",
+      sortMostStarred: "スター数順",
+      sortAZ: "名前順 (A–Z)",
       showing: (shown, total) => `${total}件中 ${shown}件を表示`,
       resetFilters: "フィルタをリセット",
       emptyTitle: "条件に一致するアプリがありません。",
@@ -1108,6 +1177,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "無効 · Flatpak経由で更新",
       architectures: "対応アーキテクチャ",
       runtime: "ランタイム",
+      languages: "対応言語",
+      languageCount: (count) => `${count} 言語`,
+      englishOnly: "英語のみ",
+      viewLanguages: "対応言語一覧を見る",
+      supportsCurrentLanguage: (langName) => `${langName}対応`,
+      languagesModalTitle: (name) => `${name} の対応言語`,
+      languagesModalSubtitle: (count) =>
+        `このパッケージに含まれる検証済みUI翻訳（${count}言語）。`,
       license: "ライセンス",
       proprietary: "プロプライエタリ",
       viewLicense: "ライセンスを表示",
@@ -1231,6 +1308,11 @@ const MESSAGES: Record<Locale, Messages> = {
       searchPlaceholder: "搜索应用名称、开发者或 App ID...",
       all: "全部",
       allCategories: "全部分类",
+      supportsLocaleFilter: (langName) => `支持${langName}`,
+      sortLabel: "排序方式",
+      sortFeatured: "精选推荐",
+      sortMostStarred: "最多星标",
+      sortAZ: "名称 (A–Z)",
       showing: (shown, total) => `显示 ${shown} / ${total} 款应用`,
       resetFilters: "重置筛选",
       emptyTitle: "没有符合条件的应用。",
@@ -1312,6 +1394,14 @@ const MESSAGES: Record<Locale, Messages> = {
       autoUpdatersValue: "已禁用 · 通过 Flatpak 更新",
       architectures: "支持架构",
       runtime: "运行环境",
+      languages: "支持语言",
+      languageCount: (count) => `${count} 种语言`,
+      englishOnly: "仅英文",
+      viewLanguages: "查看支持的语言",
+      supportsCurrentLanguage: (langName) => `支持${langName}`,
+      languagesModalTitle: (name) => `${name} 支持的语言`,
+      languagesModalSubtitle: (count) =>
+        `此软件包内置的已验证界面翻译（共 ${count} 种语言）。`,
       license: "开源协议",
       proprietary: "专有软件",
       viewLicense: "查看许可证",

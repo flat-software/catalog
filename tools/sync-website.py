@@ -10,6 +10,7 @@ import struct
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
@@ -18,6 +19,7 @@ DATA_DIR = ROOT / "website" / "src" / "data"
 MEDIA_DIR = PUBLIC_DIR / "media"
 FLATPAKREFS_DIR = PUBLIC_DIR / "apps"
 REPO_MANIFEST_PATH = PUBLIC_DIR / "repo.flatpakrepo"
+GITHUB_STARS_PATH = PUBLIC_DIR / "github-stars.json"
 SITE_ORIGIN = "https://flatport.org"
 REPO_URL = "https://dl.flatport.org/repo/"
 RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo"
@@ -207,6 +209,34 @@ def pick_best_icon(app_dir: Path) -> Path | None:
     return max(pngs, key=png_size)
 
 
+def normalize_appstream_language(raw: str) -> str:
+    cleaned = raw.strip().replace("_", "-")
+    if not cleaned:
+        return ""
+    lower = cleaned.lower()
+    if lower in ("zh-cn", "zh-sg", "zh-hans"):
+        return "zh-Hans"
+    if lower in ("zh-tw", "zh-hk", "zh-mo", "zh-hant"):
+        return "zh-Hant"
+    if lower == "en-us":
+        return "en"
+    parts = cleaned.split("-")
+    if len(parts) == 2 and len(parts[1]) == 2:
+        return f"{parts[0].lower()}-{parts[1].upper()}"
+    return cleaned
+
+
+def read_github_stars() -> dict[str, dict]:
+    if not GITHUB_STARS_PATH.is_file():
+        return {}
+    try:
+        parsed = json.loads(GITHUB_STARS_PATH.read_text(encoding="utf-8"))
+        repos = parsed.get("repos")
+        return repos if isinstance(repos, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def parse_metainfo(metainfo_path: Path) -> dict:
     tree = ET.parse(metainfo_path)
     root = tree.getroot()
@@ -238,6 +268,14 @@ def parse_metainfo(metainfo_path: Path) -> dict:
 
     urls = {u.attrib.get("type", "homepage"): (u.text or "").strip() for u in root.findall("url") if u.text}
     categories = [c.text.strip() for c in root.findall("./categories/category") if c.text]
+    languages: list[str] = []
+    seen_langs: set[str] = set()
+    for lang_el in root.findall("./languages/lang"):
+        if lang_el.text:
+            norm = normalize_appstream_language(lang_el.text)
+            if norm and norm not in seen_langs:
+                seen_langs.add(norm)
+                languages.append(norm)
 
     releases = []
     for rel in root.findall("./releases/release")[:10]:
@@ -286,6 +324,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         "developer": (root.findtext("./developer/name") or root.findtext("developer_name") or "").strip(),
         "urls": urls,
         "categories": categories,
+        "languages": languages,
         "releases": releases,
         "captions": captions_by_index,
         "themes": themes_by_index,
@@ -318,8 +357,100 @@ def build_flatpakref(title: str, app_id: str, gpg_key: str) -> str:
     ])
 
 
+def release_iso_date(date_str: str | None, fallback_iso: str) -> str:
+    if not date_str:
+        return fallback_iso
+    trimmed = date_str.strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", trimmed):
+        return f"{trimmed}T00:00:00Z"
+    return fallback_iso
+
+
+def build_atom_feed(apps: list[dict], generated_at: str) -> str:
+    ordered = sorted(
+        apps,
+        key=lambda a: (
+            (a.get("latest_release") or {}).get("date") or "",
+            a.get("name") or "",
+        ),
+        reverse=True,
+    )
+    entries = []
+    for app in ordered:
+        page_url = f"{SITE_ORIGIN}/apps/{app['slug']}"
+        latest = app.get("latest_release") or {}
+        updated = release_iso_date(latest.get("date"), generated_at)
+        version_suffix = f" v{latest['version']}" if latest.get("version") else ""
+        title = f"{app['name']}{version_suffix}"
+        summary = app.get("summary") or f"{app['name']} on Flatport"
+        entry_lines = [
+            "  <entry>",
+            f"    <id>{xml_escape(page_url)}</id>",
+            f"    <title>{xml_escape(title)}</title>",
+            f'    <link href="{xml_escape(page_url)}" rel="alternate" type="text/html"/>',
+            f"    <updated>{xml_escape(updated)}</updated>",
+        ]
+        if app.get("developer"):
+            entry_lines.append(f"    <author><name>{xml_escape(app['developer'])}</name></author>")
+        entry_lines.append(f"    <summary>{xml_escape(summary)}</summary>")
+        entry_lines.append("  </entry>")
+        entries.append("\n".join(entry_lines))
+
+    return "\n".join([
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        "  <title>Flatport Catalog</title>",
+        "  <subtitle>Curated, patched, and hardware-verified Flatpak desktop apps</subtitle>",
+        f"  <id>{SITE_ORIGIN}/feed.xml</id>",
+        f'  <link href="{SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml"/>',
+        f'  <link href="{SITE_ORIGIN}/" rel="alternate" type="text/html"/>',
+        f"  <updated>{xml_escape(generated_at)}</updated>",
+        *entries,
+        "</feed>",
+        "",
+    ])
+
+
+def build_llms_txt(apps: list[dict]) -> str:
+    gold = sum(1 for a in apps if a["validation"].get("badge") == "gold")
+    silver = sum(1 for a in apps if a["validation"].get("badge") == "silver")
+    compatible = sum(1 for a in apps if a["validation"].get("badge") == "compatible")
+    ordered = sorted(apps, key=lambda a: (a.get("name") or "").lower())
+    lines = [
+        "# Flatport",
+        "",
+        "> Curated, patched, and hardware-verified Flatpak desktop apps for Linux.",
+        "",
+        "## Repository",
+        f"- Website: {SITE_ORIGIN}/",
+        f"- OSTree Remote URL: {REPO_URL}",
+        f"- Repo Manifest (.flatpakrepo): {SITE_ORIGIN}/repo.flatpakrepo",
+        f"- Catalog JSON: {SITE_ORIGIN}/catalog.json",
+        f"- Atom Feed: {SITE_ORIGIN}/feed.xml",
+        f"- Setup Command: flatpak remote-add --if-not-exists flatport {SITE_ORIGIN}/repo.flatpakrepo",
+        "",
+        "## Validation Tiers",
+        f"- Gold ({gold}): Native Wayland, strict privacy sandbox, no extra host permissions.",
+        f"- Silver ({silver}): Native Wayland with specific audited system permissions.",
+        f"- Compatible ({compatible}): Verified via X11 compatibility mode (XWayland) or specialized hardware access.",
+        "",
+        f"## Apps ({len(apps)})",
+    ]
+    for app in ordered:
+        latest = app.get("latest_release") or {}
+        version = f" v{latest['version']}" if latest.get("version") else ""
+        tier = app["validation"].get("tier_label", "Pending")
+        lines.append(
+            f"- [{app['name']}{version}]({SITE_ORIGIN}/apps/{app['slug']}) (`{app['id']}`, {tier}): "
+            f"{app['summary']} — Install ref: {app['flatpakref_url']}"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def main() -> int:
     gpg_key = read_repo_gpg_key()
+    github_stars_map = read_github_stars()
     if MEDIA_DIR.exists():
         shutil.rmtree(MEDIA_DIR)
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
@@ -389,15 +520,21 @@ def main() -> int:
             for code in (val.get("disclosures") or [])
         ]
 
-        flatpakref_path = f"/apps/{app_id}.flatpakref"
+        slug = app_id.lower()
+        flatpakref_path = f"/apps/{slug}.flatpakref"
         flatpakref_url = f"{SITE_ORIGIN}{flatpakref_path}"
-        (FLATPAKREFS_DIR / f"{app_id}.flatpakref").write_text(
+        (FLATPAKREFS_DIR / f"{slug}.flatpakref").write_text(
             build_flatpakref(info["name"], app_id, gpg_key),
             encoding="utf-8",
         )
 
+        star_entry = github_stars_map.get(app_id) or {}
+        github_stars = star_entry.get("stars") if isinstance(star_entry.get("stars"), int) else None
+        github_repo = star_entry.get("repo") if isinstance(star_entry.get("repo"), str) else None
+
         catalog_apps.append({
             "id": app_id,
+            "slug": slug,
             "name": info["name"],
             "names": info["names"],
             "summary": info["summary"],
@@ -414,6 +551,9 @@ def main() -> int:
             "network_access": network_access,
             "arches": meta["arches"],
             "runtime": meta["runtime"],
+            "languages": info["languages"],
+            "github_stars": github_stars,
+            "github_repo": github_repo,
             "validation": val,
             "icon": icon_url,
             "icon_path": icon_path,
@@ -424,8 +564,9 @@ def main() -> int:
             "releases": info["releases"],
         })
 
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     catalog_payload = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": generated_at,
         "count": len(catalog_apps),
         "repo_url": "https://dl.flatport.org/repo/",
         "repo_manifest_url": f"{SITE_ORIGIN}/repo.flatpakrepo",
@@ -434,12 +575,14 @@ def main() -> int:
     serialized = json.dumps(catalog_payload, indent=2, ensure_ascii=False) + "\n"
     out_file = PUBLIC_DIR / "catalog.json"
     out_file.write_text(serialized, encoding="utf-8")
+    (PUBLIC_DIR / "feed.xml").write_text(build_atom_feed(catalog_apps, generated_at), encoding="utf-8")
+    (PUBLIC_DIR / "llms.txt").write_text(build_llms_txt(catalog_apps), encoding="utf-8")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     data_file = DATA_DIR / "catalog.json"
     data_file.write_text(serialized, encoding="utf-8")
     print(
         f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + "
-        f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref"
+        f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref + feed.xml + llms.txt"
     )
     return 0
 
