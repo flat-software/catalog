@@ -13,11 +13,18 @@ Curated, patched, and hardware-validated Flatpak packages and storefront for [Fl
 
 ```text
 ├── apps/<app-id>/          # Manifest, metainfo.xml, .desktop, icons/, screenshots/, translations/, flatsoftware.json
+├── docs/                   # Contributor playbook, icon spec, and screenshot guidelines
 ├── shared/                 # Shared Flatpak modules and launch helpers
-├── tools/                  # Catalog validator, i18n compiler, website sync, CI matrix helpers
+├── tools/                  # Catalog validator, security auditor, i18n compiler, website sync, CI helpers
 ├── website/                # flatport.org Cloudflare Worker & catalog storefront
-└── .github/workflows/      # Validate, Build & Publish, Deploy Website, Check for updates
+└── .github/workflows/      # Validate, Build & Publish, Deploy Website, Security Monitor, Check for updates
 ```
+
+## Documentation & Contributing Apps
+
+- **[App Contributor & Maintainer Playbook](docs/CONTRIBUTING-APPS.md)** — End-to-end checklist for adding new apps, updating existing releases (routine vs. major), running the local validation chain, and understanding what CI enforces automatically.
+- **[Icon Specification & Visual Guidelines](docs/icons.md)** — Standardized two-zone `72..952` bleed tile and `96..928` superellipse safe zone geometry for SVGs and PNGs.
+- **[Screenshot Capture & Store Guidelines](docs/screenshots.md)** — Full-bleed 2× HiDPI capture rules, `1600px`–`2560×1800` resolution bounds, and AppStream light/dark theme tagging.
 
 ## Local Commands
 

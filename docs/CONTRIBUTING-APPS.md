@@ -1,0 +1,266 @@
+# Contributing & Maintaining Apps in Flatport
+
+This playbook is the end-to-end reference for adding new Flatpak applications to the Flatport catalog and keeping existing packages secure, accurately documented, and storefront-ready.
+
+---
+
+## 1. Adding a New App — End-to-End Checklist
+
+Every app lives under `apps/<app-id>/` using standard reverse-DNS naming (e.g., `apps/com.example.App/`) and contains:
+
+```text
+apps/<app-id>/
+├── <app-id>.yml                 # Flatpak builder manifest (or path set in flatsoftware.json build.manifest)
+├── <app-id>.metainfo.xml        # AppStream metadata (English base + compiled xml:lang entries + FlatPort::* custom keys)
+├── <app-id>.desktop             # Desktop entry
+├── flatsoftware.json            # Catalog manifest: packaging, arches, runtime, validation tier, disclosures, screenshots
+├── icons/                       # Standardized two-zone SVG (1024x1024) or PNGs (<=512x512)
+├── screenshots/                 # Local HiDPI screenshots (>=1600px wide, <=2560x1800)
+└── translations/                # Storefront translations: de.json, es.json, fr.json, ja.json, zh-Hans.json
+```
+
+### Step 1: Eligibility & Packaging Policy
+
+- **Packaging model (`hosted` vs. `extra-data`):**
+  - Prefer `"packaging": "hosted"` (or `"hosted-oci"`) whenever upstream licensing allows redistributing compiled or repackaged binaries in our OSTree repository.
+  - Use `"packaging": "extra-data"` **only** when proprietary licensing forbids redistribution. Install-time `extra-data` downloads the official vendor binary during `flatpak install` and verifies its exact `size` and `sha256` checksum.
+  - Set `"provenance"` in `flatsoftware.json` if overriding the default (`"source"`, `"repackaged"`, or `"extra-data"`).
+- **Dual-arch priority (`x86_64` + `aarch64`):**
+  - Always package **both `x86_64` and `aarch64`** whenever upstream publishes Linux artifacts for both architectures or can be built cleanly from source for both (`"arches": ["x86_64", "aarch64"]`).
+  - Ship `"arches": ["x86_64"]` only when upstream genuinely provides no Linux ARM64 build and source compilation is infeasible.
+- **No first-launch stub installers:**
+  - The Flatpak must ship a complete, working application at install time (hosted or `extra-data`). Never ship a thin launcher that downloads the application binary on first run.
+- **Hard sandbox rules (enforced statically and on compiled OSTree `/metadata`):**
+  - **Forbidden permissions:**
+    - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` / host command execution)
+    - `--filesystem=host` (including `:ro`, `:rw`, `:create`)
+    - `--filesystem=home` (including `:ro`, `:rw`, `:create`)
+    - `--own-name=org.mpris.MediaPlayer2.*` (wildcard MPRIS; declare a single bus name)
+    - `--own-name=org.kde.*` (wildcard KDE bus ownership)
+    - `--socket=session-bus` and `--socket=system-bus` (unrestricted D-Bus access)
+  - **Native Wayland first:** Prefer `--socket=wayland` paired with `--socket=fallback-x11`. Never grant unconditional `--socket=x11` on an app marked `validation.wayland: "native"`.
+- **Supported (non-EOL) runtimes only:**
+  - Use an actively supported runtime branch enforced by `tools/audit-flatpak.py` (prefer the latest branch):
+    - `org.freedesktop.Platform`: `25.08`, **`26.08`**
+    - `org.gnome.Platform`: `49`, `50`, **`51`**
+    - `org.kde.Platform`: `6.8`, `6.9`, **`6.10`**
+  - Keep `runtime` in `flatsoftware.json` synchronized with `runtime` / `runtime-version` in the Flatpak manifest.
+- **Disable upstream auto-updaters:**
+  - All updates must flow through Flatpak/OSTree.
+  - Any Electron app referencing `app.asar` **must** delete `resources/app-update.yml` during build or `apply_extra.sh` (enforced both statically by `tools/validate.py` and on built `/files` trees by `tools/audit-flatpak.py`).
+  - For non-Electron apps, disable built-in self-updaters via build flags, config defaults, or launcher flags.
+
+---
+
+### Step 2: Upstream Verification
+
+Never reference unpinned floating URLs. Every downloaded archive, binary, or `extra-data` payload must pin an immutable release URL and its exact `sha256` checksum (plus `size` for `extra-data`).
+
+Whenever upstream publishes detached cryptographic signatures alongside release archives, verify the downloaded artifact with `tools/verify-upstream-sig.py` before pinning its hash in the manifest (the script prints the verified `sha256=<hex>` on success):
+
+```bash
+# OpenPGP / GPG detached signature
+python3 tools/verify-upstream-sig.py gpg \
+  --artifact <downloaded-archive> \
+  --sig <downloaded-archive.asc> \
+  --keyring <upstream-pubring.gpg> \
+  --fingerprint <EXPECTED_FINGERPRINT>
+
+# Minisign signature (--pubkey accepts a key string or path to a .pub file)
+python3 tools/verify-upstream-sig.py minisign \
+  --artifact <downloaded-archive> \
+  --sig <downloaded-archive.minisig> \
+  --pubkey <PUBKEY_OR_FILE>
+
+# Sigstore Cosign bundle (--oidc-issuer defaults to GitHub Actions)
+python3 tools/verify-upstream-sig.py cosign \
+  --artifact <downloaded-archive> \
+  --bundle <downloaded-archive.sigstore.json> \
+  --identity-regexp '<EXPECTED_CERT_IDENTITY_REGEX>' \
+  --oidc-issuer https://token.actions.githubusercontent.com
+```
+
+---
+
+### Step 3: AppStream Metadata & Rich Storefront Data
+
+Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and Linux software centers display rich, accurate store pages:
+
+- **Identity & core copy:** Matching `<id>` and `<launchable type="desktop-id">`, `<name>`, concise `<summary>`, multi-paragraph `<description>`, `<metadata_license>CC0-1.0</metadata_license>`, `<content_rating type="oars-1.1">`, and `<requires>`.
+- **Developer:** Use the AppStream 1.0 `<developer id="..."><name>...</name></developer>` block.
+- **Verified URLs & GitHub stars:**
+  - Verify every `<url>` (`homepage`, `bugtracker`, `help`, `vcs-browser`) returns a live, official destination (never leave legacy domains or broken links).
+  - For open-source apps hosted on GitHub, always include `<url type="vcs-browser">https://github.com/<owner>/<repo></url>`. `tools/fetch-github-stars.py` discovers repositories in priority order `vcs-browser` → `bugtracker` → `homepage` to populate live GitHub star counts on the storefront.
+- **Categories:** Include at least one standard FreeDesktop `<categories><category>...</category></categories>` entry.
+- **Verified UI `<languages>`:**
+  - Declare `<languages><lang>...</lang></languages>` **strictly matching the UI translations actually shipped inside the packaged application** (inspect installed `.mo`, Qt `.qm`, or bundled locale JSON/YAML files rather than guessing).
+  - `tools/sync-website.py` normalizes common codes (`zh_CN` → `zh-Hans`, `zh_TW` → `zh-Hant`, `en_US` → `en`).
+- **Clean `<project_license>`:**
+  - Use a valid SPDX expression (e.g., `MIT`, `Apache-2.0`, `GPL-3.0-or-later`).
+  - For proprietary apps, use `LicenseRef-proprietary=https://<official-eula-url>` (or point to a bundled license text file in the app directory at `https://raw.githubusercontent.com/flatport/catalog/main/apps/<app-id>/<license.txt>`, which `tools/sync-website.py` renders inline).
+- **Real `<releases>` notes:**
+  - Include `<release version="..." date="YYYY-MM-DD">` entries with factual upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items, plus optional `<url>` to the upstream release). Never use empty or placeholder notes.
+- **6-locale storefront localization (`translations/*.json`):**
+  - Keep the English base copy directly in `<app-id>.metainfo.xml` and provide 5 translation JSON files under `apps/<app-id>/translations/`:
+    - `de.json`, `es.json`, `fr.json`, `ja.json`, `zh-Hans.json` (6 total storefront locales with English).
+  - Each JSON file has the structure:
+    ```json
+    {
+      "summary": "Localized one-line summary",
+      "description": [
+        "Localized first paragraph.",
+        "Localized second paragraph."
+      ],
+      "captions": [
+        "Localized caption for screenshot 1",
+        "Localized caption for screenshot 2"
+      ]
+    }
+    ```
+  - Compile translations into `xml:lang` elements in `<app-id>.metainfo.xml`:
+    ```bash
+    python3 tools/compile-i18n.py --app <app-id>
+    ```
+
+---
+
+### Step 4: Icons
+
+Follow the full specification in **[docs/icons.md](icons.md)**. Key requirements:
+
+- **Two-zone geometry:** Use a `1024×1024` master SVG (`viewBox="0 0 1024 1024"`) with a shipped outer bleed tile at **`72..952`** (`880×880`, **`r = 140`**) and artwork optically framed inside the **`96..928`** superellipse safe zone (`36..476` / `r = 70` on `512×512` PNG).
+- **100% solid bleed & clean exterior:** Every pixel inside `96..928` must be **100% opaque** (`alpha = 255`) so squircle-cropped surfaces never show corner slivers or fringe; every pixel outside `72..952` must be fully transparent (`alpha = 0`).
+- **Zero baked outer drop shadows:** Never bake outer shadows or ambient glows. On white or very light tiles, add the subtle outer-boundary inner hairline (`stroke="#000000" stroke-opacity="0.08"`, `3.5px` inner width on `1024`).
+- **Formats:** Prefer pure vector `icons/icon.svg`. When shipping raster icons, cap PNGs at **`≤ 512×512`** (maximum accepted by `flatpak-builder` for hicolor; CI requires an SVG or a square PNG `≥ 256×256`), keep all installed sizes synchronized from the same master, and leave `*symbolic*` monochrome icons un-tiled.
+
+---
+
+### Step 5: Screenshots
+
+Follow the full specification in **[docs/screenshots.md](screenshots.md)**. Key requirements:
+
+- **Full-screen, edge-to-edge UI captures:** Capture the real application populated with clean sample data (no personal emails, secrets, or empty sign-in walls) filling the viewport edge-to-edge at 2× HiDPI (`2560×1600` 16:10 or `2560×1440` 16:9 preferred).
+- **Zero decorative clutter:** Never include fake hardware/laptop bezels, desktop wallpapers, OS top bars/docks/menu bars, or promotional marketing overlays.
+- **Hard CI resolution bounds:**
+  - **Minimum:** `≥ 1600px` wide (unless explicitly listed in `store.compact_screenshots` in `flatsoftware.json` for small fixed-size widgets).
+  - **Maximum:** `≤ 2560×1800`. Always normalize oversized 3K/4K captures with Lanczos downscaling:
+    ```bash
+    python3 tools/resize-screenshots.py --app <app-id>
+    ```
+- **Light & dark pairs:** Ship 2–4 screenshots listed in `flatsoftware.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream `environment="gnome:dark"` and `environment="gnome:light"` (keeping `type="default"` on the first screenshot).
+- **Mandatory visual inspection:** Open and visually inspect every final screenshot image after capture and resizing to verify sharp 2× typography, clean framing, accurate captions, and zero visual defects before opening a PR.
+
+---
+
+### Step 6: Sandbox Disclosures, Hardware QA & Tier Assignment
+
+1. **Disclose every audited sensitive permission in `flatsoftware.json`:**
+   When `validation.sandbox` is `"disclosed"`, `validation.disclosures` must be non-empty and declare every sensitive permission present in `finish-args` / compiled `/metadata`. Recognized disclosure codes enforced by `tools/audit-flatpak.py` and rendered on the storefront by `tools/sync-website.py`:
+
+   | Disclosure Code | Triggering Permission / Condition |
+   | --- | --- |
+   | `secret-service-keyring` | `--talk-name=org.freedesktop.secrets` |
+   | `documents-folder-access` | `--filesystem=xdg-documents` (`:ro` / `:rw` / `:create`) |
+   | `pictures-folder-access` | `--filesystem=xdg-pictures` (`:ro` / `:rw` / `:create`) |
+   | `videos-folder-access` | `--filesystem=xdg-videos` (`:ro` / `:rw` / `:create`) |
+   | `music-folder-access` | `--filesystem=xdg-music` (`:ro` / `:rw` / `:create`) |
+   | `media-folders-access` | Access across multiple media XDG folders (Documents, Pictures, Videos, Music) |
+   | `direct-camera-v4l2` | `--device=all` for direct webcam V4L2 access |
+   | `usb-license-dongle` | `--device=all` for USB hardware license dongles |
+   | `xwayland-required` | `--socket=x11` when upstream does not support native Wayland |
+   | `proprietary-extra-data` | Install-time vendor binary download with checksum verification |
+
+2. **Perform hands-on hardware QA:**
+   Install and run the built Flatpak on real Linux desktop hardware in a native Wayland session (testing both `x86_64` and `aarch64` where applicable). Verify:
+   - Clean startup without updater prompts, crash dialogs, or missing-icon placeholders.
+   - Native Wayland rendering, HiDPI scaling, keyboard/IME input, and clipboard.
+   - File open/save dialogs via XDG Desktop Portals, plus audio/media/GPU acceleration as applicable.
+   - No unexpected sandbox permission errors in app logs.
+
+   Record the test result in `flatsoftware.json` under `validation.tested` (`version`, `arch`, `date`, and `environment`: `"wayland-hardware-verified"` or `"wayland-nvidia"`).
+
+3. **Assign the validation tier (`validation.badge`):**
+   - **`gold`** — `wayland: "native"` + `sandbox: "strict"` (empty `disclosures`), hardware-verified on a native Wayland session, CI green.
+   - **`silver`** — `wayland: "native"` + `sandbox: "disclosed"` (all sensitive permissions explicitly audited and listed in `disclosures`), hardware-verified on a native Wayland session, CI green.
+   - **`compatible`** — Tested and verified working reliably using compatibility mode (`wayland: "xwayland-required"`) or specialized hardware access.
+   - **`pending`** — Temporary pre-QA state only while passing static CI prior to hands-on hardware verification.
+
+4. **Sync signed `FlatPort::*` AppStream custom keys:**
+   Run `tools/sync-metainfo-custom.py` so `FlatPort::tier`, `FlatPort::wayland`, `FlatPort::sandbox`, `FlatPort::disclosures`, and `FlatPort::tested-*` in `<app-id>.metainfo.xml` match `flatsoftware.json` exactly (CI rejects any drift or manual spoofing):
+   ```bash
+   python3 tools/sync-metainfo-custom.py --app <app-id>
+   ```
+
+---
+
+### Step 7: Pre-PR Local Validation Chain
+
+Run the full validation chain from the repository root before opening a pull request:
+
+```bash
+python3 tools/resize-screenshots.py --check && \
+python3 tools/compile-i18n.py --check && \
+python3 tools/sync-metainfo-custom.py --check && \
+python3 tools/validate.py && \
+python3 tools/audit-flatpak.py --self-test && \
+python3 tools/audit-flatpak.py --manifest-check && \
+python3 tools/sync-website.py && \
+(cd website && yarn typecheck && yarn build)
+```
+
+> [!NOTE]
+> `tools/validate.py` automatically runs `desktop-file-validate` and `appstreamcli validate --no-net` when those binaries are installed (as in the CI container). On non-Linux development machines without them, `python3 tools/validate.py --no-system-tools` runs all schema, policy, icon, screenshot, and script checks locally.
+
+---
+
+## 2. Updating an App (Routine vs. Major New Version)
+
+Nightly automation (`.github/workflows/check-updates.yml`) opens `update/<app-id>` PRs via `flatpak-external-data-checker` when new upstream releases appear, or maintainers can bump versions manually. Match the scope of review to the size of the release:
+
+| Check | Routine / Patch & Minor Bump | Major New Version / UI Redesign |
+| --- | --- | --- |
+| Upstream signature & SHA-256 pinning | Required | Required |
+| Permission-creep diff check | Required | Required |
+| Runtime & bundled Electron EOL check | Required | Required |
+| `<releases>` changelog entry | Required | Required |
+| Re-verify `<languages>` against shipped locales | Spot-check if upstream added locales | Required |
+| Refresh screenshots & captions (`+ translations/*.json`) | Only if UI changed noticeably | Required on UI redesigns |
+| Refresh icon (`docs/icons.md` two-zone spec) | Only if upstream rebranded | Required if upstream rebranded |
+| Hands-on hardware QA & `validation.tested` update | Required for functional/runtime/permission changes | Required |
+
+### Update Checklist
+
+1. **Verify upstream signatures & pin new hashes:**
+   - Whenever upstream provides GPG, Minisign, or Cosign signatures, verify the new release archive(s) for every supported architecture (`x86_64`, `aarch64`) with `tools/verify-upstream-sig.py` and update the pinned URLs, `sha256` digests (and `size` for `extra-data`).
+2. **Run the permission-creep diff check:**
+   Compare your branch against `origin/main` to catch any newly introduced `finish-args`:
+   ```bash
+   python3 tools/audit-flatpak.py --manifest-check --base origin/main --head HEAD
+   ```
+   - Any newly added forbidden permission fails immediately.
+   - Any newly added sensitive permission fails unless explicitly audited and added to `validation.disclosures` in `flatsoftware.json` (and synced via `tools/sync-metainfo-custom.py`).
+   - Adding `--share=network` to a previously offline app prints a warning and requires explicit maintainer review.
+3. **Check runtime and bundled Electron EOL status:**
+   - Confirm `flatsoftware.json` `runtime` and the manifest's runtime branch are still within the supported set in `tools/audit-flatpak.py` (`org.freedesktop.Platform` `25.08`/`26.08`, `org.gnome.Platform` `49`/`50`/`51`, `org.kde.Platform` `6.8`/`6.9`/`6.10`).
+   - For Electron apps, confirm the bundled Electron major version meets or exceeds the supported floor (`>= 37`, checked automatically against compiled OSTree builds in CI) and verify that `resources/app-update.yml` is still removed if upstream altered its packaging layout.
+4. **Update `<releases>` in `<app-id>.metainfo.xml`:**
+   - Prepend a new `<release version="..." date="YYYY-MM-DD">` block at the top of `<releases>` with concise, accurate upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items).
+   - For proprietary upstream installers without GitHub releases—such as DaVinci Resolve Studio (`com.blackmagicdesign.ResolveStudio`)—source the changelog directly from the vendor's official support release notes / installer README, keeping structured section headings (`<p><em>Cut Page</em></p>`, `<p><em>Color Page</em></p>`, etc.) with `<ul><li>` bullets for major releases and a focused bullet list for point releases.
+5. **Refresh storefront assets, languages, and hardware QA on major versions:**
+   - If a major release introduces a redesigned UI, capture fresh 2× HiDPI screenshots (light and dark if supported), run `python3 tools/resize-screenshots.py --app <app-id>`, visually inspect every image, update English captions and `translations/*.json`, and run `python3 tools/compile-i18n.py --app <app-id>`.
+   - If upstream changed its brand icon, regenerate the standardized `72..952` / `96..928` icon per [docs/icons.md](icons.md).
+   - Inspect the updated package's shipped locale resources and sync `<languages><lang>` in `<app-id>.metainfo.xml`.
+   - Re-test on real Linux desktop hardware, update `validation.tested` (`version`, `arch`, `date`, `environment`) in `flatsoftware.json`, run `python3 tools/sync-metainfo-custom.py`, and finish with the full [Pre-PR Local Validation Chain](#step-7-pre-pr-local-validation-chain).
+
+---
+
+## 3. What CI Enforces Automatically
+
+Every pull request and `main` commit passes through four automated GitHub Actions workflows (plus nightly `check-updates.yml` PRs):
+
+| Workflow | File | Triggers | Automated Enforcement & Outputs |
+| --- | --- | --- | --- |
+| **Validate** | `.github/workflows/validate.yml` | Every PR, push to `main`, manual dispatch | Runs inside the `freedesktop-26.08` Flatpak container: `tools/validate.py` (including `desktop-file-validate` and `appstreamcli validate --no-net`), `tools/compile-i18n.py --check`, `tools/sync-metainfo-custom.py --check`, `tools/sync-website.py`, `tools/publish-ostree.py --self-test`, `tools/audit-flatpak.py --self-test`, and `tools/audit-flatpak.py --manifest-check` (with `--base`/`--head` permission-creep diffing on PRs). Separately runs `yarn install --immutable`, `yarn build`, and `yarn typecheck` in `website/`. |
+| **Build & Publish (OSTree)** | `.github/workflows/build.yml` | Push to `main` touching `apps/**` or `shared/**`, manual dispatch | Computes per-arch (`x86_64`, `aarch64`) build matrix via `tools/changed-apps.py`, builds each app with `flatpak-builder`, and runs: (1) compiled `/metadata` and `/files` audit via `tools/audit-flatpak.py --ostree-repo` (verifying non-EOL runtime, sandbox policy & disclosures, stripped `app-update.yml`, and bundled Electron EOL floor), (2) Anchore **Syft** CycloneDX SBOM generation (`sbom.cdx.json`) over `/files`, and (3) **SLSA build provenance attestation** (`actions/attest-build-provenance@v2`). Merges & GPG-signs commits into the R2 OSTree repo via `tools/publish-ostree.py`, publishes immutable commit-addressed provenance (`audit.json` + `sbom.cdx.json`) to R2 under `provenance/commits/<ostree-commit>/`, and deploys the updated website. |
+| **Deploy Website** | `.github/workflows/deploy-website.yml` | Push to `main` (`website/**`, app metadata/media), **daily at `07:00 UTC`**, manual dispatch | Refreshes live GitHub star counts via `tools/fetch-github-stars.py --out website/public/github-stars.json`, regenerates `catalog.json`, static per-app `.flatpakref` files (`/apps/<slug>.flatpakref`), Atom feed (`/feed.xml`), and `/llms.txt` during the website build, runs `yarn typecheck`, and deploys `dist/client` to Cloudflare. |
+| **Security Monitor (KEV & EOL)** | `.github/workflows/security-monitor.yml` | **Nightly at `06:00 UTC`**, manual dispatch | Audits catalog manifests for runtime EOL drift, resolves live published OSTree commit hashes from `dl.flatport.org/repo/refs/heads/app/<app-id>/<arch>/stable`, fetches commit-addressed `audit.json` and `sbom.cdx.json` from `dl.flatport.org/provenance/commits/<commit>/`, and scans every SBOM with Anchore **Grype** for **CISA KEV** (actively exploited vulnerabilities) while checking for EOL Electron engines and EOL Flatpak runtimes. Automatically opens or updates a GitHub issue labeled `security-advisory` whenever findings appear. |
