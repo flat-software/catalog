@@ -190,6 +190,8 @@ const PrimaryActionBtn = tiwi.a`
   justify-center
   gap-1.5
   rounded-xl
+  border
+  border-transparent
   bg-coral-600
   px-4
   text-sm

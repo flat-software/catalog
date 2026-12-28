@@ -43,7 +43,10 @@ const CodeText = tiwi.code`
   font-mono
   text-xs
   sm:text-[13px]
+  leading-none
   select-all
+  [scrollbar-width:none]
+  [&::-webkit-scrollbar]:hidden
 `;
 
 const CopyButton = tiwi.button`
