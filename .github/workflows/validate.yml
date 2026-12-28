@@ -23,6 +23,9 @@ jobs:
       - name: Verify i18n compilation is in sync
         run: python3 tools/compile-i18n.py --check
 
+      - name: Verify FlatPort::* AppStream custom keys are in sync
+        run: python3 tools/sync-metainfo-custom.py --check
+
       - name: Test website catalog sync
         run: python3 tools/sync-website.py
 
