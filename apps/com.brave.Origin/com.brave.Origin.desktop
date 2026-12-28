@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Brave Origin
+GenericName=Web Browser
+Comment=Minimalist, privacy-first web browser with Brave Shields and no extra bloat
+Exec=brave-origin %U
+Icon=com.brave.Origin
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;brave;origin;privacy;adblock;chromium;minimal;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=brave-origin
+Actions=NewWindow;NewPrivateWindow;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=brave-origin --new-window
+
+[Desktop Action NewPrivateWindow]
+Name=New Private Window
+Exec=brave-origin --incognito

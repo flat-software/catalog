@@ -1,0 +1,25 @@
+{
+  "id": "com.brave.Origin",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.brave.Origin.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png"
+    ]
+  }
+}

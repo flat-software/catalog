@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.brave.Origin</id>
+  <launchable type="desktop-id">com.brave.Origin.desktop</launchable>
+  <name>Brave Origin</name>
+  <summary>Minimalist, privacy-first web browser with Brave Shields and no extra bloat</summary>
+  <summary xml:lang="de">Minimalistischer, datenschutzorientierter Webbrowser mit Brave Shields ohne Ballast</summary>
+  <summary xml:lang="es">Navegador web minimalista y privado con Brave Shields y sin funciones superfluas</summary>
+  <summary xml:lang="fr">Navigateur web minimaliste axé sur la vie privée avec Brave Shields, sans superflu</summary>
+  <summary xml:lang="ja">Brave Shields搭載・余分な機能を省いたミニマルなプライバシー重視ブラウザ</summary>
+  <summary xml:lang="zh-Hans">内置 Brave Shields 且无冗余功能的极简隐私优先浏览器</summary>
+  <developer id="com.brave">
+    <name>Brave Software</name>
+  </developer>
+  <url type="homepage">https://brave.com/origin/</url>
+  <url type="bugtracker">https://github.com/brave/brave-browser/issues</url>
+  <url type="vcs-browser">https://github.com/brave/brave-browser</url>
+  <project_license>MPL-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Brave Origin is a streamlined, minimalist edition of Brave focused purely on fast, private web browsing. It ships Brave Shields ad, tracker, and fingerprinting protection out of the box while stripping away crypto wallet, rewards, VPN, news, and AI clutter.</p>
+    <p>Available free as a standalone Linux browser for both x86_64 and ARM64 with native Wayland rendering, per-app Secret Portal encryption, and a strictly scoped Flatpak sandbox without host-etc or home-directory access.</p>
+    <p xml:lang="de">Brave Origin ist eine schlanke, minimalistische Edition von Brave für schnelles und privates Surfen. Brave Shields blockiert Werbung, Tracker und Fingerprinting ab dem ersten Start — ganz ohne Krypto-Wallet, Rewards, VPN, News oder KI-Funktionen.</p>
+    <p xml:lang="de">Kostenlos als eigenständiger Linux-Browser für x86_64 und ARM64 mit nativem Wayland-Rendering, Secret-Portal-Verschlüsselung und einer strengen Flatpak-Sandbox.</p>
+    <p xml:lang="es">Brave Origin es una edición minimalista de Brave centrada exclusivamente en una navegación rápida y privada. Incluye Brave Shields para bloquear anuncios, rastreadores y huellas digitales sin billetera cripto, recompensas, VPN, noticias ni IA.</p>
+    <p xml:lang="es">Disponible gratis como navegador Linux independiente para x86_64 y ARM64 con Wayland nativo, cifrado mediante Secret Portal y un entorno Flatpak estrictamente aislado.</p>
+    <p xml:lang="fr">Brave Origin est une édition épurée de Brave entièrement dédiée à une navigation rapide et respectueuse de la vie privée. Brave Shields bloque d'emblée publicités, traqueurs et empreintes numériques, sans portefeuille crypto, récompenses, VPN, actualités ni IA.</p>
+    <p xml:lang="fr">Disponible gratuitement en application Linux autonome pour x86_64 et ARM64 avec rendu Wayland natif, chiffrement Secret Portal et bac à sable Flatpak strictement isolé.</p>
+    <p xml:lang="ja">Brave Originは高速でプライベートなWebブラウジングに特化したミニマル版Braveです。暗号資産ウォレット、Rewards、VPN、ニュース、AI機能を省き、Brave Shieldsによる強力な広告・トラッカー・フィンガープリント対策を標準搭載しています。</p>
+    <p xml:lang="ja">x86_64とARM64の両方でネイティブWayland描画、Secret Portal暗号化、厳格なFlatpakサンドボックスを備えた無料Linuxスタンドアロン版です。</p>
+    <p xml:lang="zh-Hans">Brave Origin 是 Brave 推出的精简极简版本，专注于高速且注重隐私的网页浏览。默认内置 Brave Shields 广告、跟踪器与指纹拦截保护，并移除加密钱包、奖励、VPN、新闻与 AI 等多余功能。</p>
+    <p xml:lang="zh-Hans">免费提供独立的 Linux 版本，支持 x86_64 与 ARM64 原生 Wayland 渲染、Secret Portal 加密以及严格隔离的 Flatpak 沙盒。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.brave.Origin/screenshots/screenshot1.png</image>
+      <caption>Minimalist Brave Origin new tab with built-in Shields privacy stats</caption>
+      <caption xml:lang="de">Minimalistische Brave-Origin-Startseite mit integrierten Shields-Datenschutzstatistiken</caption>
+      <caption xml:lang="es">Nueva pestaña minimalista de Brave Origin con estadísticas de privacidad de Shields</caption>
+      <caption xml:lang="fr">Nouvel onglet minimaliste de Brave Origin avec statistiques de protection Shields</caption>
+      <caption xml:lang="ja">Shieldsのプライバシー保護統計を表示するミニマルなBrave Originの新しいタブ</caption>
+      <caption xml:lang="zh-Hans">内置 Shields 隐私拦截统计的极简 Brave Origin 新标签页</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.brave.Origin/screenshots/screenshot2.png</image>
+      <caption>Clean private browsing and Brave Search in light mode without toolbar clutter</caption>
+      <caption xml:lang="de">Privates Surfen und Brave Search im hellen Design ohne überladene Symbolleiste</caption>
+      <caption xml:lang="es">Navegación privada y Brave Search en modo claro sin desorden en la barra de herramientas</caption>
+      <caption xml:lang="fr">Navigation privée et Brave Search en mode clair avec barre d'outils épurée</caption>
+      <caption xml:lang="ja">余計なツールバー要素を排したライトモードでのプライベートなBrave Search検索</caption>
+      <caption xml:lang="zh-Hans">浅色模式下简洁无冗余工具栏的隐私浏览与 Brave Search</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="1.101.68" date="2026-12-22">
+      <url>https://github.com/brave/brave-browser/releases/tag/v1.101.68</url>
+      <description>
+        <ul>
+          <li>Updated to Chromium 159.0.8154.113 with upstream security fixes</li>
+          <li>Hardened element picker to reject JavaScript rules and fixed Speedreader origin handling</li>
+          <li>Dual-arch Linux standalone builds for x86_64 and ARM64</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>am</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>km</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>lo</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mk</lang>
+    <lang>ml</lang>
+    <lang>mn</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>my</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>sw</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

@@ -1,0 +1,150 @@
+app-id: com.heidisql.HeidiSQL
+runtime: org.kde.Platform
+runtime-version: "6.10"
+sdk: org.kde.Sdk
+command: heidisql
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --env=MARIADB_PLUGIN_DIR=/app/lib/mariadb/plugin
+
+modules:
+  - name: mariadb-connector-c
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DINSTALL_LIBDIR=lib
+      - -DINSTALL_PLUGINDIR=lib/mariadb/plugin
+      - -DINSTALL_BINDIR=bin
+      - -DINSTALL_INCLUDEDIR=include
+      - -DWITH_UNIT_TESTS=OFF
+      - -DWITH_SSL=OPENSSL
+      - -DWITH_EXTERNAL_ZLIB=ON
+      - -DWITH_CURL=OFF
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /bin/mariadb_config
+    sources:
+      - type: archive
+        url: https://archive.mariadb.org/connector-c-3.4.9/mariadb-connector-c-3.4.9-src.tar.gz
+        sha256: a84bba97e59b6a322637a189964d4fd72bd8d92f2d22a9f8d6a5f0657c821e97
+
+  - name: libpq
+    buildsystem: simple
+    build-commands:
+      - ./configure --prefix=/app --without-readline --without-icu --without-zlib --without-zstd --without-lz4 --with-openssl
+      - make -C src/interfaces/libpq -j${FLATPAK_BUILDER_N_JOBS:-1}
+      - make -C src/interfaces/libpq install
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2
+        sha256: 555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f
+
+  - name: freetds
+    buildsystem: autotools
+    config-opts:
+      - --disable-static
+      - --disable-odbc
+      - --with-openssl
+    cleanup:
+      - /include
+      - /lib/*.la
+      - /share/doc
+      - /share/man
+      - /bin
+    sources:
+      - type: archive
+        url: https://www.freetds.org/files/stable/freetds-1.5.9.tar.gz
+        sha256: 955738fde3c3aad226a40be94702fbb21f16ab79fccc8b7ebeb954c4b3d0f8d4
+
+  - name: sshpass
+    buildsystem: autotools
+    cleanup:
+      - /share/man
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/sshpass/sshpass/1.10/sshpass-1.10.tar.gz
+        sha256: ad1106c203cbb56185ca3bad8c6ccafca3b4064696194da879f81c8d7bdfeeda
+
+  - name: libqt6pas
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf libqt6pas.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - install -d /app/lib
+      - find stage/usr -name 'libQt6Pas.so.6*' -exec cp -a {} /app/lib/ \;
+      - test -e /app/lib/libQt6Pas.so.6
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: libqt6pas.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/davidbannon/libqt6pas/releases/download/v6.2.10/libqt6pas6_6.2.10-1_amd64.deb
+        sha256: d56329b52898c2bfe4522d6a59ebf305e44ee8a2935bbe7bcd43d825e88293a3
+      - type: file
+        dest-filename: libqt6pas.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/davidbannon/libqt6pas/releases/download/v6.2.10/libqt6pas6_6.2.10-1_arm64.deb
+        sha256: 1a04d084152e2690bd3ff3bb6609245e9daa087ae712ff3edb2289074272e988
+
+  - name: heidisql
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/heidisql
+      - tar --no-same-owner -xzf heidisql.tgz -C /app/heidisql
+      - test -x /app/heidisql/heidisql
+      - test -d /app/heidisql/locale
+      - test -e /app/lib/libQt6Pas.so.6
+      - test -e /app/lib/libmariadb.so.3
+      - test -e /app/lib/libpq.so.5
+      - test -e /app/lib/libsybdb.so.5
+      - test -x /app/bin/sshpass
+      - test -d /app/lib/mariadb/plugin
+      - install -Dm755 heidisql.sh /app/bin/heidisql
+      - install -Dm644 com.heidisql.HeidiSQL.desktop /app/share/applications/com.heidisql.HeidiSQL.desktop
+      - install -Dm644 com.heidisql.HeidiSQL.metainfo.xml /app/share/metainfo/com.heidisql.HeidiSQL.metainfo.xml
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.heidisql.HeidiSQL.png
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.heidisql.HeidiSQL.png
+    sources:
+      - type: file
+        dest-filename: heidisql.tgz
+        only-arches:
+          - x86_64
+        url: https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.23/build-qt6-v12.23.tgz
+        sha256: 010f16b3297983d95b533900f4e720295a2162ad1dc3ed7b81f6d5f7a4fff369
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^build-qt6-v[0-9].*\\.tgz$")) | .browser_download_url
+      - type: file
+        dest-filename: heidisql.tgz
+        only-arches:
+          - aarch64
+        url: https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.23/build-qt6-arm64-v12.23.tgz
+        sha256: cab79a842e796451a556b4d9134e11059e303537be2c2969134def0c56e15d25
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HeidiSQL/HeidiSQL/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^build-qt6-arm64-v[0-9].*\\.tgz$")) | .browser_download_url
+      - type: file
+        path: heidisql.sh
+      - type: file
+        path: com.heidisql.HeidiSQL.desktop
+      - type: file
+        path: com.heidisql.HeidiSQL.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

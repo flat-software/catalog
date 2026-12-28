@@ -1,0 +1,27 @@
+{
+  "id": "com.heidisql.HeidiSQL",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "com.heidisql.HeidiSQL.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

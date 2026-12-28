@@ -1,0 +1,85 @@
+app-id: com.metrolist.desktop
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: metrolist
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --own-name=org.mpris.MediaPlayer2.metrolist
+  - --talk-name=com.canonical.Unity
+  - --talk-name=com.canonical.Unity.LauncherEntry
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-2-1
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: metrolist
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        OFFSET="$(python3 -c '
+        import struct
+        with open("metrolist.AppImage", "rb") as f:
+            hdr = f.read(64)
+        e_shoff = struct.unpack_from("<Q", hdr, 40)[0]
+        e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
+        print(e_shoff + e_shentsize * e_shnum)
+        ')"
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d /app/metrolist metrolist.AppImage
+        rm -f /app/bin/unsquashfs
+        chmod -R u+w,a+rX /app/metrolist
+        test -x /app/metrolist/AppRun
+        name="$(sed -n 's|^exec "\$APPDIR/bin/\([^"/]*\)".*|\1|p' /app/metrolist/AppRun | head -n 1)"
+        test -n "$name"
+        test -x "/app/metrolist/bin/$name"
+      - install -Dm755 metrolist.sh /app/bin/metrolist
+      - install -Dm644 com.metrolist.desktop.desktop /app/share/applications/com.metrolist.desktop.desktop
+      - install -Dm644 com.metrolist.desktop.metainfo.xml /app/share/metainfo/com.metrolist.desktop.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.metrolist.desktop.svg
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.metrolist.desktop.png
+    sources:
+      - type: file
+        dest-filename: metrolist.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.1/metrolist-desktop-linux-x64-14.2.1.AppImage
+        sha256: b21604c61501ddb3c32a7f6060f596a6f97008ce99a2438bbf43f7803ad914ef
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/MetrolistGroup/Metrolist/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^metrolist-desktop-linux-x64-[0-9].*\\.AppImage$")) | .browser_download_url
+      - type: file
+        dest-filename: metrolist.AppImage
+        only-arches:
+          - aarch64
+        url: https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.1/metrolist-desktop-linux-arm64-14.2.1.AppImage
+        sha256: a7b3474affa9ef5ba5409e8d809a142cca2667bd027ca501da68f9edb496dc91
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/MetrolistGroup/Metrolist/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^metrolist-desktop-linux-arm64-[0-9].*\\.AppImage$")) | .browser_download_url
+      - type: file
+        path: metrolist.sh
+      - type: file
+        path: com.metrolist.desktop.desktop
+      - type: file
+        path: com.metrolist.desktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
