@@ -19,8 +19,8 @@ const Container = tiwi.div`
   border
   ${{
     tone: {
-      dark: `bg-zinc-950 border-zinc-800 text-zinc-100 dark:bg-zinc-950 dark:border-zinc-700/90`,
-      light: `bg-white border-stone-200 text-zinc-900 shadow-xs dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100`,
+      dark: `bg-zinc-950 border-zinc-800 text-zinc-100 dark:bg-zinc-950/90 dark:border-zinc-700`,
+      light: `bg-white border-stone-200 text-zinc-900 shadow-xs dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100`,
     },
   }}
 `;
