@@ -153,9 +153,11 @@ const InstallLabel = tiwi.div`
   dark:text-zinc-400
 `;
 
-const InstallStack = tiwi.div`
-  max-w-3xl
-  space-y-3
+const InstallRow = tiwi.div`
+  grid
+  gap-3
+  lg:grid-cols-[minmax(0,1fr)_auto]
+  lg:items-center
 `;
 
 const InstallActions = tiwi.div`
@@ -167,32 +169,35 @@ const InstallActions = tiwi.div`
 
 const PrimaryActionBtn = tiwi.a`
   inline-flex
-  h-10
+  h-11
   items-center
   justify-center
   gap-1.5
   rounded-xl
   border
-  border-transparent
+  border-coral-700/70
   bg-coral-600
   px-4
   text-sm
   font-medium
   text-white
   hover:bg-coral-700
+  dark:border-coral-400/50
+  dark:bg-coral-600
+  dark:hover:bg-coral-500
   transition-colors
   whitespace-nowrap
 `;
 
 const SecondaryActionLink = tiwi(Link)`
   inline-flex
-  h-10
+  h-11
   items-center
   justify-center
   gap-1.5
   rounded-xl
   border
-  border-stone-200
+  border-stone-300/90
   bg-stone-50
   px-4
   text-sm
@@ -380,7 +385,7 @@ function AppDetailPage() {
 
         <InstallSection>
           <InstallLabel>{t.app.installLabel}</InstallLabel>
-          <InstallStack>
+          <InstallRow>
             <CopyCommand command={`flatpak install flatport ${app.id}`} />
             <InstallActions>
               <PrimaryActionBtn href="/repo.flatpakrepo" download="flatport.flatpakrepo">
@@ -391,7 +396,7 @@ function AppDetailPage() {
                 <span>{t.app.setupGuideBtn}</span>
               </SecondaryActionLink>
             </InstallActions>
-          </InstallStack>
+          </InstallRow>
         </InstallSection>
       </HeaderCard>
 
