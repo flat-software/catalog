@@ -2,6 +2,7 @@ import {Link} from "@tanstack/react-router";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import type {CatalogAppSummary} from "../data/types";
+import {useLocale} from "../lib/i18n";
 import {TierBadge} from "./TierBadge";
 
 interface AppCardProps {
@@ -23,6 +24,11 @@ const Card = tiwi.article`
   hover:border-stone-300
   hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)]
   hover:-translate-y-0.5
+  dark:border-zinc-800/90
+  dark:bg-zinc-900/90
+  dark:hover:border-zinc-700
+  dark:hover:bg-zinc-900
+  dark:hover:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.6)]
   transition-all
   duration-150
 `;
@@ -48,6 +54,8 @@ const IconWrap = tiwi.div`
   bg-stone-100/80
   ring-1
   ring-stone-200/80
+  dark:bg-zinc-800/80
+  dark:ring-zinc-700/70
   flex
   items-center
   justify-center
@@ -66,6 +74,8 @@ const AppTitle = tiwi.h3`
   tracking-tight
   text-zinc-950
   group-hover:text-coral-700
+  dark:text-zinc-50
+  dark:group-hover:text-coral-400
   transition-colors
 `;
 
@@ -73,6 +83,7 @@ const Developer = tiwi.p`
   truncate
   text-xs
   text-zinc-500
+  dark:text-zinc-400
 `;
 
 const Summary = tiwi.p`
@@ -81,6 +92,7 @@ const Summary = tiwi.p`
   text-sm
   leading-relaxed
   text-zinc-600
+  dark:text-zinc-300
 `;
 
 const FooterRow = tiwi.div`
@@ -88,6 +100,7 @@ const FooterRow = tiwi.div`
   pt-3.5
   border-t
   border-stone-100
+  dark:border-zinc-800
   flex
   items-center
   justify-between
@@ -111,8 +124,10 @@ const Tag = tiwi.span`
   text-[11px]
   font-medium
   text-zinc-600
+  dark:bg-zinc-800
+  dark:text-zinc-300
   ${{
-    accent: `bg-emerald-50 text-emerald-800`,
+    accent: `bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300`,
   }}
 `;
 
@@ -121,10 +136,14 @@ const Version = tiwi.span`
   font-mono
   text-[11px]
   text-zinc-400
+  dark:text-zinc-500
 `;
 
 export const AppCard: FC<AppCardProps> = ({app}) => {
+  const {locale, t} = useLocale();
   const hasArm64 = app.arches.includes("aarch64");
+  const localizedSummary = app.summaries[locale] ?? app.summary;
+  const localizedCategory = t.categories[app.category] ?? app.category;
 
   return (
     <Link to="/apps/$appId" params={{appId: app.id}} className="block h-full">
@@ -156,12 +175,12 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
             <TierBadge tier={app.badge} size="sm" />
           </TopRow>
 
-          <Summary>{app.summary}</Summary>
+          <Summary>{localizedSummary}</Summary>
         </div>
 
         <FooterRow>
           <MetaTags>
-            <Tag>{app.category}</Tag>
+            <Tag>{localizedCategory}</Tag>
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
           </MetaTags>
           {app.latest_version ? (

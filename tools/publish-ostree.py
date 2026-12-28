@@ -435,7 +435,7 @@ def main() -> int:
     parser.add_argument("--built-repo", type=Path, action="append", default=[], help="Built single-app OSTree repo(s) to import")
     parser.add_argument("--gpg-key", action="append", default=[], help="GPG key fingerprint (repeatable for dual-key rotation; defaults to comma-separated OSTREE_GPG_KEY_ID)")
     parser.add_argument("--gpg-homedir", default=os.environ.get("GNUPGHOME"), help="GPG homedir")
-    parser.add_argument("--title", default="FlatPort", help="Repository title")
+    parser.add_argument("--title", default="Flatport", help="Repository title")
     parser.add_argument("--prune-depth", type=int, default=4, help="Number of historical commits to keep per ref")
     parser.add_argument("--r2-uri", default=os.environ.get("R2_OSTREE_URI", ""), help="s3://<bucket>/repo")
     parser.add_argument("--r2-endpoint", default=os.environ.get("R2_ENDPOINT_URL", ""), help="Cloudflare R2 S3 endpoint URL")

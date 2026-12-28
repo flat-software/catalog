@@ -476,6 +476,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       id: app.id,
       name: app.name,
       summary: app.summary,
+      summaries: app.summaries,
       developer: app.developer,
       category,
       arches: app.arches,
