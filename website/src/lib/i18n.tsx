@@ -124,6 +124,8 @@ interface Messages {
     zoom: string;
     moreBy: (name: string) => string;
     viewAllBy: string;
+    similarApps: string;
+    browseCatalog: string;
   };
   publishersPage: {
     title: string;
@@ -331,6 +333,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "Zoom",
       moreBy: (name) => `More by ${name}`,
       viewAllBy: "View publisher page →",
+      similarApps: "Similar apps",
+      browseCatalog: "Browse full catalog →",
     },
     publishersPage: {
       title: "Publishers",
@@ -549,6 +553,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "Agrandir",
       moreBy: (name) => `Autres apps de ${name}`,
       viewAllBy: "Voir la page éditeur →",
+      similarApps: "Applications similaires",
+      browseCatalog: "Parcourir tout le catalogue →",
     },
     publishersPage: {
       title: "Éditeurs",
@@ -767,6 +773,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "Vergrößern",
       moreBy: (name) => `Mehr von ${name}`,
       viewAllBy: "Anbieterseite ansehen →",
+      similarApps: "Ähnliche Apps",
+      browseCatalog: "Gesamten Katalog ansehen →",
     },
     publishersPage: {
       title: "Anbieter",
@@ -985,6 +993,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "Ampliar",
       moreBy: (name) => `Más de ${name}`,
       viewAllBy: "Ver página del editor →",
+      similarApps: "Aplicaciones similares",
+      browseCatalog: "Explorar todo el catálogo →",
     },
     publishersPage: {
       title: "Editores",
@@ -1202,6 +1212,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "拡大",
       moreBy: (name) => `${name} のその他のアプリ`,
       viewAllBy: "パブリッシャーページを見る →",
+      similarApps: "類似アプリ",
+      browseCatalog: "すべてのカタログを見る →",
     },
     publishersPage: {
       title: "パブリッシャー",
@@ -1419,6 +1431,8 @@ const MESSAGES: Record<Locale, Messages> = {
       zoom: "查看大图",
       moreBy: (name) => `${name} 的更多应用`,
       viewAllBy: "查看发布者主页 →",
+      similarApps: "类似应用",
+      browseCatalog: "浏览完整目录 →",
     },
     publishersPage: {
       title: "发布者",

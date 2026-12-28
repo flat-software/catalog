@@ -505,7 +505,7 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
 };
 
 function AppDetailPage() {
-  const {app, publisherSlug, siblingApps} = Route.useLoaderData();
+  const {app, publisherSlug, siblingApps, similarApps} = Route.useLoaderData();
   const {locale, t} = useLocale();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
@@ -947,6 +947,27 @@ function AppDetailPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {siblingApps.map((other) => (
+              <AppCard key={other.id} app={other} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {similarApps.length > 0 ? (
+        <section className="mt-12">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {t.app.similarApps}
+            </h2>
+            <Link
+              to="/"
+              className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
+            >
+              {t.app.browseCatalog}
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {similarApps.map((other) => (
               <AppCard key={other.id} app={other} />
             ))}
           </div>

@@ -883,10 +883,52 @@ export function buildCatalogIndex(): CatalogIndexPayload {
   };
 }
 
+const BROAD_APPSTREAM_CATEGORIES = new Set([
+  "Network",
+  "Office",
+  "AudioVideo",
+  "Graphics",
+  "Development",
+  "Utility",
+  "System",
+  "Education",
+]);
+
+const TIER_RANK: Record<TierBadgeId, number> = {
+  gold: 3,
+  silver: 2,
+  compatible: 1,
+  pending: 0,
+};
+
+function toAppSummary(app: CatalogApp): CatalogAppSummary {
+  const devName = app.developer || app.id;
+  return {
+    id: app.id,
+    slug: app.slug,
+    name: app.name,
+    summary: app.summary,
+    summaries: app.summaries,
+    developer: devName,
+    publisher_slug: slugifyPublisher(devName),
+    category: getPrimaryCategory(app.categories),
+    arches: app.arches,
+    languages: app.languages,
+    github_stars: app.github_stars,
+    github_repo: app.github_repo,
+    badge: app.validation.badge,
+    provenance: app.provenance,
+    network_access: app.network_access,
+    icon_path: app.icon_path,
+    latest_version: app.latest_release?.version ?? null,
+  };
+}
+
 export function findCatalogApp(appId: string): {
   app: CatalogApp;
   publisherSlug: string;
   siblingApps: CatalogAppSummary[];
+  similarApps: CatalogAppSummary[];
 } | null {
   const all = loadAllCatalogApps(false);
   const needle = appId.toLowerCase();
@@ -895,30 +937,38 @@ export function findCatalogApp(appId: string): {
   const pubSlug = slugifyPublisher(app.developer || app.id);
   const siblingApps: CatalogAppSummary[] = all
     .filter((other) => other.id !== app.id && slugifyPublisher(other.developer || other.id) === pubSlug)
-    .map((other) => {
-      const devName = other.developer || other.id;
-      return {
-        id: other.id,
-        slug: other.slug,
-        name: other.name,
-        summary: other.summary,
-        summaries: other.summaries,
-        developer: devName,
-        publisher_slug: pubSlug,
-        category: getPrimaryCategory(other.categories),
-        arches: other.arches,
-        languages: other.languages,
-        github_stars: other.github_stars,
-        github_repo: other.github_repo,
-        badge: other.validation.badge,
-        provenance: other.provenance,
-        network_access: other.network_access,
-        icon_path: other.icon_path,
-        latest_version: other.latest_release?.version ?? null,
-      };
-    })
+    .map(toAppSummary)
     .sort((a, b) => a.name.localeCompare(b.name));
-  return {app, publisherSlug: pubSlug, siblingApps};
+
+  const siblingIds = new Set(siblingApps.map((s) => s.id));
+  const appCategories = new Set(app.categories);
+  const appPrimaryCategory = getPrimaryCategory(app.categories);
+
+  const similarApps: CatalogAppSummary[] = all
+    .filter((other) => other.id !== app.id && !siblingIds.has(other.id))
+    .map((other) => {
+      let categoryScore = 0;
+      for (const cat of other.categories) {
+        if (appCategories.has(cat)) {
+          categoryScore += BROAD_APPSTREAM_CATEGORIES.has(cat) ? 1 : 3;
+        }
+      }
+      const primaryMatch = getPrimaryCategory(other.categories) === appPrimaryCategory ? 1 : 0;
+      return {other, categoryScore, primaryMatch};
+    })
+    .sort((a, b) => {
+      if (b.categoryScore !== a.categoryScore) return b.categoryScore - a.categoryScore;
+      if (b.primaryMatch !== a.primaryMatch) return b.primaryMatch - a.primaryMatch;
+      const tierDiff = TIER_RANK[b.other.validation.badge] - TIER_RANK[a.other.validation.badge];
+      if (tierDiff !== 0) return tierDiff;
+      const starDiff = (b.other.github_stars ?? -1) - (a.other.github_stars ?? -1);
+      if (starDiff !== 0) return starDiff;
+      return a.other.name.localeCompare(b.other.name);
+    })
+    .slice(0, 3)
+    .map(({other}) => toAppSummary(other));
+
+  return {app, publisherSlug: pubSlug, siblingApps, similarApps};
 }
 
 export function buildPublishersList(): PublisherSummary[] {
