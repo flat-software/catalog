@@ -147,7 +147,7 @@ Follow the full specification in **[docs/screenshots.md](screenshots.md)**. Key 
     ```bash
     python3 tools/resize-screenshots.py --app <app-id>
     ```
-- **Light & dark pairs:** Ship 2–4 screenshots listed in `flatsoftware.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream `environment="gnome:dark"` and `environment="gnome:light"` (keeping `type="default"` on the first screenshot).
+- **Light & dark pairs:** Ship 2–4 screenshots listed in `flatsoftware.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream 1.0 `environment="gnome"` (light/default) and `environment="gnome:dark"` (dark), keeping `type="default"` on the first screenshot. **Never use `environment="gnome:light"`** — `appstreamcli validate` rejects `:light` (`W: screenshot-invalid-env-style gnome:light`).
 - **Mandatory visual inspection:** Open and visually inspect every final screenshot image after capture and resizing to verify sharp 2× typography, clean framing, accurate captions, and zero visual defects before opening a PR.
 
 ---

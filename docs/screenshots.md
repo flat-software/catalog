@@ -20,14 +20,14 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
    - `screenshot1`: Primary hero view (default workspace).
    - `screenshot2`: Secondary workflow or alternate theme (light/dark counterpart).
    - `screenshot3–4` (optional): Key differentiating views (e.g., timeline, node editor, settings, compact mini-player).
-   - When an app ships both light and dark screenshots, tag each `<screenshot>` element in `<app-id>.metainfo.xml` with standard AppStream `environment="gnome:light"` or `environment="gnome:dark"` (keeping `type="default"` on the first screenshot). Both FlatPort's website and AppStream-compliant software centers use this attribute to default to the screenshot matching the user's active theme while keeping all screenshots browsable.
+   - When an app ships both light and dark screenshots, tag each `<screenshot>` element in `<app-id>.metainfo.xml` with standard AppStream `environment="gnome"` (light/default) or `environment="gnome:dark"` (dark), keeping `type="default"` on the first screenshot. **Never use `environment="gnome:light"`** — AppStream 1.0 treats the bare desktop identifier (`gnome`) as the light/default style and `appstreamcli validate` rejects `gnome:light` (`W: screenshot-invalid-env-style gnome:light`). Both FlatPort's website and AppStream-compliant software centers use this attribute to default to the screenshot matching the user's active theme while keeping all screenshots browsable.
 6. **Descriptive captions:** Every screenshot must have a concise, user-facing English caption in `<app-id>.metainfo.xml` plus matching translations in `translations/<lang>.json`.
 
 ## 3. Repository Storage & Metadata
 
 - Place files in `apps/<app-id>/screenshots/screenshot1.{png,jpg,webp}` (sequentially numbered).
 - List them in `apps/<app-id>/flatsoftware.json` under `store.screenshots`.
-- For apps with explicit light & dark screenshot pairs, annotate `<screenshot>` tags in `<app-id>.metainfo.xml` using standard AppStream `environment` qualifiers (`environment="gnome:dark"` / `environment="gnome:light"`):
+- For apps with explicit light & dark screenshot pairs, annotate `<screenshot>` tags in `<app-id>.metainfo.xml` using standard AppStream 1.0 `environment` qualifiers (`environment="gnome:dark"` for dark mode and `environment="gnome"` for light/default mode — never `environment="gnome:light"`):
 
   ```xml
   <screenshots>
@@ -35,7 +35,7 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.example.App/screenshots/01-dark.png</image>
       <caption>Main workspace in dark mode</caption>
     </screenshot>
-    <screenshot environment="gnome:light">
+    <screenshot environment="gnome">
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.example.App/screenshots/02-light.png</image>
       <caption>Main workspace in light mode</caption>
     </screenshot>
@@ -51,4 +51,4 @@ To keep store pages visually uniform across mixed upstream aspect ratios without
 
 - Render carousel cards inside a **uniform `16:10` stage** (or fixed-height gallery row) using **`object-fit: contain`** on a subtle neutral or app-`<branding>` tinted backdrop with crisp rounded corners.
 - Serve responsive `@1x` / `@2x` thumbnails for gallery strips and open the full-resolution Retina asset on click/lightbox.
-- When screenshots carry AppStream `:light` / `:dark` `environment` metadata, default the gallery to the first screenshot matching the user's active theme (and update on theme toggle) while keeping every screenshot accessible in the thumbnail strip and prev/next navigation.
+- When screenshots carry AppStream light/dark `environment` metadata (`environment="gnome"` for light, `environment="gnome:dark"` for dark), default the gallery to the first screenshot matching the user's active theme (and update on theme toggle) while keeping every screenshot accessible in the thumbnail strip and prev/next navigation.

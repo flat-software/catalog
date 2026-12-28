@@ -58,6 +58,17 @@ const DISCLOSURE_LABELS: Record<string, string> = {
 };
 
 const VALID_PROVENANCE = new Set<AppProvenance>(["source", "repackaged", "extra-data"]);
+const LIGHT_DEFAULT_ENVS = new Set([
+  "gnome",
+  "plasma",
+  "kde",
+  "elementary",
+  "xfce",
+  "mate",
+  "lxde",
+  "windows",
+  "macos",
+]);
 const PROPRIETARY_LICENSE_RE = /LicenseRef-proprietary(?:=(https?:\/\/\S+))?/gi;
 const LOCAL_LICENSE_URL_RE =
   /^https:\/\/raw\.githubusercontent\.com\/flatport\/catalog\/main\/apps\/([^/]+)\/(.+)$/;
@@ -395,7 +406,7 @@ function parseMetainfo(filePath: string) {
         const env = (nodeAttrs(sk)["@_environment"] ?? "").trim().toLowerCase();
         const theme: "light" | "dark" | null = env.endsWith(":dark")
           ? "dark"
-          : env.endsWith(":light")
+          : LIGHT_DEFAULT_ENVS.has(env) || env.endsWith(":light")
             ? "light"
             : null;
         themesByIndex.push(theme);
