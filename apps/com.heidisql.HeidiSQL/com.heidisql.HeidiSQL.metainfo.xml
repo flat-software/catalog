@@ -70,8 +70,10 @@
     <control>keyboard</control>
     <control>pointing</control>
     <display_length compare="ge">760</display_length>
-    <internet>recommend</internet>
   </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
   <releases>
     <release version="12.23" date="2026-12-05">
       <url>https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.23</url>

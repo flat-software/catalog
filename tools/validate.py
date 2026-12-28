@@ -208,6 +208,14 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                     env_err = validate_screenshot_environment(raw_env)
                     if env_err:
                         errors.append(f"{app_id}: invalid screenshot environment {raw_env!r} ({env_err})")
+            for rel_parent in ("requires", "recommends", "supports"):
+                for inet in root.findall(f"./{rel_parent}/internet"):
+                    val = (inet.text or "").strip()
+                    if val not in ("always", "offline-only", "first-run"):
+                        errors.append(
+                            f"{app_id}: invalid <{rel_parent}><internet>{val}</internet> "
+                            f"(must be always, offline-only, or first-run)"
+                        )
             categories = [c.text.strip() for c in root.findall("./categories/category") if c.text and c.text.strip()]
             if not categories:
                 errors.append(f"{app_id}: metainfo must define at least one <categories><category>")
