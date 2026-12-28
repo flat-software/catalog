@@ -1,5 +1,14 @@
-<svg fill="none" height="100%" width="100%" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-	<radialGradient id="logo-bottom-left" cx="0" cy="0" gradientTransform="matrix(-59 -225 150 -39 161.4 470)" gradientUnits="userSpaceOnUse" r="1">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip"><rect x="72" y="72" width="880" height="880" rx="140" ry="140"/></clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#26223B"/>
+      <stop offset="1" stop-color="#171426"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <svg x="203.00" y="203.00" width="618.00" height="618.00" viewBox="0 0 512 512" fill="none" overflow="visible"><radialGradient id="logo-bottom-left" cx="0" cy="0" gradientTransform="matrix(-59 -225 150 -39 161.4 470)" gradientUnits="userSpaceOnUse" r="1">
 		<stop offset="0" stop-color="#fff" stop-opacity=".4"/>
 		<stop offset="1" stop-opacity=".1"/>
 	</radialGradient>
@@ -47,5 +56,7 @@
 			<path d="M200.6 315.1c9.8 46-1.2 104.2-33.6 160.9 27.1-56.2 40.2-110.1 29.3-160z" fill="url(#logo-bottom-edge)"/>
 			<path d="M312.5 311c53.1 19.9 73.6 63.6 88.9 100-19-38.1-45.2-80.3-90.8-96-34.8-11.8-64.1-10.4-114.3 1l-1.1-5c53.2-12.1 81-13.5 117.3 0z" fill="url(#logo-middle-edge)"/>
 		</g>
-	</g>
+	</g></svg>
+
+  </g>
 </svg>

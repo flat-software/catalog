@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip"><rect x="72" y="72" width="880" height="880" rx="140" ry="140"/></clipPath>
+    <linearGradient id="fp-bg" x1="112" y1="96" x2="912" y2="928" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5A40"/>
+      <stop offset="0.48" stop-color="#F2355B"/>
+      <stop offset="1" stop-color="#DE1A76"/>
+    </linearGradient>
+    <linearGradient id="fp-play" x1="390" y1="330" x2="660" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#FFDCE8" stop-opacity="0.86"/>
+    </linearGradient>
+    <filter id="fp-play-sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#7A0935" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <g filter="url(#fp-play-sh)">
+      <path d="M402 365.5C402 346.8 422.4 335.2 438.5 344.7L676.8 491.2C692.1 500.6 692.1 523.4 676.8 532.8L438.5 679.3C422.4 688.8 402 677.2 402 658.5Z" fill="url(#fp-play)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+
+  </g>
+</svg>

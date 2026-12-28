@@ -42,7 +42,6 @@ export const AppIcon: FC<AppIconProps> = ({
 }) => {
   const uid = useId().replace(/:/g, "");
   const clipId = `fp-sq-${uid}`;
-  const bgId = `fp-bg-${uid}`;
 
   return (
     <Frame $size={size} className={className}>
@@ -56,45 +55,44 @@ export const AppIcon: FC<AppIconProps> = ({
           <clipPath id={clipId}>
             <path d={SQUIRCLE_CLIP_PATH} />
           </clipPath>
-          <linearGradient id={bgId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#f3f4f6" />
-          </linearGradient>
         </defs>
 
         <g clipPath={`url(#${clipId})`}>
-          {/* Crisp light backdrop for icons with transparent areas */}
-          <rect x="0" y="0" width="100" height="100" fill={`url(#${bgId})`} />
           {src ? (
+            /* Standardized catalog icons place their 81.25% tile at 96..928 on 1024.
+               Mapping 96..928 -> 0..100 aligns the tile edge-to-edge at optical size. */
             <image
               href={src}
-              x="0"
-              y="0"
-              width="100"
-              height="100"
+              x="-11.5385"
+              y="-11.5385"
+              width="123.0769"
+              height="123.0769"
               preserveAspectRatio="xMidYMid meet"
             />
           ) : (
-            <text
-              x="50"
-              y="54"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fill="#71717a"
-              fontSize="44"
-              fontWeight="700"
-              fontFamily="Inter, -apple-system, sans-serif"
-            >
-              {name.slice(0, 1).toUpperCase()}
-            </text>
+            <>
+              <rect x="0" y="0" width="100" height="100" className="fill-stone-100 dark:fill-zinc-800" />
+              <text
+                x="50"
+                y="54"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill="#71717a"
+                fontSize="44"
+                fontWeight="700"
+                fontFamily="Inter, -apple-system, sans-serif"
+              >
+                {name.slice(0, 1).toUpperCase()}
+              </text>
+            </>
           )}
         </g>
 
-        {/* Continuous-corner border hairline */}
+        {/* Subtle adaptive 1px hairline matching the continuous-corner silhouette */}
         <path
           d={SQUIRCLE_BORDER_PATH}
           fill="none"
-          className="stroke-black/12 dark:stroke-white/18"
+          className="stroke-black/10 dark:stroke-white/16"
           strokeWidth={1}
           vectorEffect="non-scaling-stroke"
         />
