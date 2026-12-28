@@ -86,25 +86,31 @@ const StepHeading = tiwi.h2`
   dark:text-zinc-50
 `;
 
-const CommandStack = tiwi.div`
-  space-y-3
+const CommandRow = tiwi.div`
+  grid
+  gap-3
+  sm:grid-cols-[minmax(0,1fr)_auto]
+  sm:items-center
 `;
 
 const DownloadBtn = tiwi.a`
   inline-flex
-  h-10
+  h-11
   items-center
   justify-center
   gap-2
   rounded-xl
   border
-  border-transparent
+  border-coral-700/70
   bg-coral-600
   px-4
   text-sm
   font-medium
   text-white
   hover:bg-coral-700
+  dark:border-coral-400/50
+  dark:bg-coral-600
+  dark:hover:bg-coral-500
   transition-colors
   whitespace-nowrap
 `;
@@ -156,15 +162,13 @@ function SetupPage() {
           <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {t.setupPage.step1CmdLabel}
           </div>
-          <CommandStack>
+          <CommandRow>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
-            <div>
-              <DownloadBtn href="/repo.flatpakrepo" download="flatport.flatpakrepo">
-                <Download size={15} />
-                <span>{t.setupPage.downloadManifest}</span>
-              </DownloadBtn>
-            </div>
-          </CommandStack>
+            <DownloadBtn href="/repo.flatpakrepo" download="flatport.flatpakrepo">
+              <Download size={15} />
+              <span>{t.setupPage.downloadManifest}</span>
+            </DownloadBtn>
+          </CommandRow>
         </div>
       </Card>
 
