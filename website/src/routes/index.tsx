@@ -4,15 +4,11 @@ import {useMemo, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {CopyCommand} from "../components/CopyCommand";
-import {
-  catalog,
-  getAllCategories,
-  getCatalogStats,
-  getPrimaryCategory,
-  type TierBadgeId,
-} from "../data/catalog";
+import type {TierBadgeId} from "../data/types";
+import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/")({
+  loader: () => getCatalogIndex(),
   component: HomePage,
 });
 
@@ -281,8 +277,7 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
 };
 
 function HomePage() {
-  const stats = useMemo(() => getCatalogStats(), []);
-  const categories = useMemo(() => getAllCategories(), []);
+  const {apps, stats, categories} = Route.useLoaderData();
 
   const [query, setQuery] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
@@ -291,12 +286,12 @@ function HomePage() {
 
   const filteredApps = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [...catalog.apps]
+    return [...apps]
       .filter((app) => {
-        if (tierFilter !== "all" && app.validation.badge !== tierFilter) {
+        if (tierFilter !== "all" && app.badge !== tierFilter) {
           return false;
         }
-        if (categoryFilter !== "all" && getPrimaryCategory(app) !== categoryFilter) {
+        if (categoryFilter !== "all" && app.category !== categoryFilter) {
           return false;
         }
         if (armOnly && !app.arches.includes("aarch64")) {
@@ -310,15 +305,15 @@ function HomePage() {
           app.id.toLowerCase().includes(q) ||
           app.summary.toLowerCase().includes(q) ||
           app.developer.toLowerCase().includes(q) ||
-          getPrimaryCategory(app).toLowerCase().includes(q)
+          app.category.toLowerCase().includes(q)
         );
       })
       .sort((a, b) => {
-        const tierDiff = TIER_ORDER[a.validation.badge] - TIER_ORDER[b.validation.badge];
+        const tierDiff = TIER_ORDER[a.badge] - TIER_ORDER[b.badge];
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [query, tierFilter, categoryFilter, armOnly]);
+  }, [apps, query, tierFilter, categoryFilter, armOnly]);
 
   const hasFilters =
     query.trim().length > 0 ||

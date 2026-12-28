@@ -1,7 +1,7 @@
 import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
 import {type FC, useState} from "react";
 import tiwi from "tiwi";
-import type {CatalogScreenshot} from "../data/catalog";
+import type {CatalogScreenshot} from "../data/types";
 
 interface ScreenshotGalleryProps {
   appName: string;

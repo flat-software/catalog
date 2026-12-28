@@ -2,9 +2,10 @@ import {createFileRoute} from "@tanstack/react-router";
 import {Download, KeyRound, Server} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
-import {catalog} from "../data/catalog";
+import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/setup")({
+  loader: () => getCatalogIndex(),
   head: () => ({
     meta: [
       {title: "Install FlatPort — Setup Guide"},
@@ -91,12 +92,14 @@ const KeyBox = tiwi.div`
 `;
 
 function SetupPage() {
+  const {stats, repo_url, repo_manifest_url} = Route.useLoaderData();
+
   return (
     <Page>
       <Title>Install FlatPort</Title>
       <Lead>
         FlatPort is a standard signed Flatpak OSTree repository. Add it once to
-        install and update all {catalog.count} verified apps alongside Flathub.
+        install and update all {stats.total} verified apps alongside Flathub.
       </Lead>
 
       <Card>
@@ -174,11 +177,11 @@ function SetupPage() {
         <KeyBox>
           <div>
             <span className="text-zinc-400">OSTree Remote: </span>
-            <span>{catalog.repo_url}</span>
+            <span>{repo_url}</span>
           </div>
           <div>
             <span className="text-zinc-400">Repo Manifest: </span>
-            <span>{catalog.repo_manifest_url}</span>
+            <span>{repo_manifest_url}</span>
           </div>
           <div>
             <span className="text-zinc-400">Catalog JSON:  </span>

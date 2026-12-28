@@ -1,14 +1,30 @@
-import {cloudflare} from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import {defineConfig} from "vite";
+import {defineConfig, type Plugin} from "vite";
+import {syncCatalogAssets} from "./src/server/catalog.ts";
+
+function flatportCatalogPlugin(): Plugin {
+  let synced = false;
+  const runSync = () => {
+    if (synced) return;
+    synced = true;
+    syncCatalogAssets();
+  };
+  return {
+    name: "flatport-catalog-assets",
+    buildStart() {
+      runSync();
+    },
+    configureServer() {
+      runSync();
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
-    cloudflare({
-      viteEnvironment: {name: "ssr"},
-    }),
+    flatportCatalogPlugin(),
     tanstackStart({
       prerender: {
         enabled: true,
@@ -21,6 +37,10 @@ export default defineConfig({
           !path.endsWith(".flatpakrepo") &&
           !path.endsWith(".json") &&
           !path.endsWith(".svg"),
+      },
+      sitemap: {
+        enabled: true,
+        host: "https://flatport.org",
       },
     }),
     tailwindcss(),

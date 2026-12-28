@@ -1,7 +1,6 @@
 import {Link} from "@tanstack/react-router";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import {catalog} from "../data/catalog";
 
 const FooterShell = tiwi.footer`
   mt-20
@@ -73,7 +72,7 @@ export const Footer: FC = () => {
             <span>FlatPort</span>
           </BrandRow>
           <SubText>
-            Curated, patched, and hardware-verified Flatpak catalog · {catalog.count} apps · Dual-key GPG signed
+            Curated, patched, and hardware-verified Flatpak catalog · Dual-key GPG signed
           </SubText>
         </BrandCol>
 

@@ -1,11 +1,11 @@
 import {Link} from "@tanstack/react-router";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import {type CatalogApp, getPrimaryCategory} from "../data/catalog";
+import type {CatalogAppSummary} from "../data/types";
 import {TierBadge} from "./TierBadge";
 
 interface AppCardProps {
-  app: CatalogApp;
+  app: CatalogAppSummary;
 }
 
 const Card = tiwi.article`
@@ -124,7 +124,6 @@ const Version = tiwi.span`
 `;
 
 export const AppCard: FC<AppCardProps> = ({app}) => {
-  const category = getPrimaryCategory(app);
   const hasArm64 = app.arches.includes("aarch64");
 
   return (
@@ -154,7 +153,7 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
                 <Developer>{app.developer || app.id}</Developer>
               </TitleBlock>
             </Identity>
-            <TierBadge tier={app.validation.badge} size="sm" />
+            <TierBadge tier={app.badge} size="sm" />
           </TopRow>
 
           <Summary>{app.summary}</Summary>
@@ -162,11 +161,11 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
 
         <FooterRow>
           <MetaTags>
-            <Tag>{category}</Tag>
+            <Tag>{app.category}</Tag>
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
           </MetaTags>
-          {app.latest_release?.version ? (
-            <Version>v{app.latest_release.version}</Version>
+          {app.latest_version ? (
+            <Version>v{app.latest_version}</Version>
           ) : null}
         </FooterRow>
       </Card>

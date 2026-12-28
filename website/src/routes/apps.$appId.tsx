@@ -17,11 +17,12 @@ import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
-import {getAppById, getPrimaryCategory, LANG_LABELS} from "../data/catalog";
+import {getPrimaryCategory, LANG_LABELS} from "../data/types";
+import {getCatalogApp} from "../server/catalogFns";
 
 export const Route = createFileRoute("/apps/$appId")({
-  loader: ({params}) => {
-    const app = getAppById(params.appId);
+  loader: async ({params}) => {
+    const app = await getCatalogApp({data: params.appId});
     if (!app) {
       throw notFound();
     }
@@ -270,7 +271,7 @@ function AppDetailPage() {
 
   const activeSummary = app.summaries[lang] ?? app.summary;
   const activeDescription = app.descriptions[lang] ?? app.description;
-  const category = getPrimaryCategory(app);
+  const category = getPrimaryCategory(app.categories);
 
   return (
     <Page>
