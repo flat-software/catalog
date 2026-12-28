@@ -11,10 +11,12 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "gold",
+    "badge": "silver",
     "wayland": "native",
-    "sandbox": "strict",
-    "disclosures": [],
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access"
+    ],
     "tested": {
       "version": "26.8.4",
       "arch": [
@@ -29,7 +31,6 @@
       "screenshots/writer.png",
       "screenshots/calc.png",
       "screenshots/impress.png"
-    ],
-    "screenshot_upgrade_pending": true
+    ]
   }
 }
