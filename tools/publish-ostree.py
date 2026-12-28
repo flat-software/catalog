@@ -486,12 +486,6 @@ def main() -> int:
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", del_ref])
             mutated = True
 
-    if args.built_repo:
-        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
-        print(f"Imported {count} ref(s) into {args.state_dir}")
-        if count > 0:
-            mutated = True
-
     if args.resign_all:
         app_refs = [r for r in list_refs(args.state_dir) if r.startswith(("app/", "runtime/"))]
         for ref in app_refs:
@@ -503,6 +497,12 @@ def main() -> int:
             run(cmd)
         print(f"Re-signed {len(app_refs)} existing ref(s) with {len(gpg_keys)} key(s).")
         mutated = True
+
+    if args.built_repo:
+        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
+        print(f"Imported {count} ref(s) into {args.state_dir}")
+        if count > 0:
+            mutated = True
 
     if not mutated and not recovered and had_existing:
         print("All built refs are unchanged; skipping metadata update and R2 upload.")
