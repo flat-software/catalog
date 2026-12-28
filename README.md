@@ -32,11 +32,11 @@ python3 tools/compile-i18n.py
 python3 tools/sync-website.py
 ```
 
-## Validation Badges
+## Validation Tiers
 
-| Badge | Requirements |
-| --- | --- |
-| `gold` | Native Wayland verified, strict sandbox (no broad disclosures), hosted OCI or clean install-time `extra-data`, automated CI green |
-| `verified` | Native Wayland verified, explicit sandbox disclosures documented (e.g., Secret Service keyring or direct camera device), automated CI green |
-| `xwayland-only` | Upstream currently requires XWayland (no native Wayland backend yet); explicitly tagged |
-| `pending` | Packaged and passing static CI; awaiting hardware verification |
+| Tier | Label | Meaning |
+| --- | --- | --- |
+| `gold` | **Gold** | Works seamlessly out of the box with our tightest privacy sandbox (native Wayland hardware-verified, strict sandbox, CI green). |
+| `silver` | **Silver** | Works great natively with specific reviewed permissions clearly disclosed in plain English (e.g., system keychain, Documents/Media folder, or direct webcam). |
+| `compatible` | **Compatible** | Tested and works reliably using compatibility mode (upstream currently requires XWayland or special hardware access). |
+| `pending` | **Pending** | Internal pre-QA state: packaged and passing static CI, awaiting hands-on verification. |

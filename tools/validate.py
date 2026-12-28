@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
 
 VALID_PACKAGING = {"hosted", "hosted-oci", "extra-data"}
-VALID_BADGES = {"gold", "verified", "xwayland-only", "pending"}
+VALID_BADGES = {"gold", "silver", "compatible", "pending"}
 VALID_WAYLAND = {"native", "xwayland-required"}
 VALID_SANDBOX = {"strict", "disclosed"}
 
@@ -87,6 +87,10 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         errors.append(f"{app_id}: invalid validation.sandbox {val.get('sandbox')!r}")
     if val.get("badge") == "gold" and (val.get("wayland") != "native" or val.get("sandbox") != "strict"):
         errors.append(f"{app_id}: gold badge requires wayland=native and sandbox=strict")
+    if val.get("badge") == "silver" and val.get("wayland") != "native":
+        errors.append(f"{app_id}: silver badge requires wayland=native")
+    if val.get("sandbox") == "disclosed" and not (val.get("disclosures") or []):
+        errors.append(f"{app_id}: sandbox=disclosed must list at least one entry in validation.disclosures")
 
     manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
     manifest_path = app_dir / manifest_name
