@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.metrolist.desktop</id>
+  <launchable type="desktop-id">com.metrolist.desktop.desktop</launchable>
+  <name>Metrolist</name>
+  <summary>Material Design YouTube Music desktop client</summary>
+  <summary xml:lang="de">YouTube-Music-Desktop-Client im Material-Design</summary>
+  <summary xml:lang="es">Cliente de escritorio para YouTube Music con Material Design</summary>
+  <summary xml:lang="fr">Client de bureau YouTube Music en Material Design</summary>
+  <summary xml:lang="ja">マテリアルデザインのYouTube Musicデスクトップクライアント</summary>
+  <summary xml:lang="zh-Hans">采用 Material Design 的 YouTube Music 桌面客户端</summary>
+  <developer id="com.metrolist">
+    <name>Metrolist</name>
+  </developer>
+  <url type="homepage">https://metrolist.cc</url>
+  <url type="bugtracker">https://github.com/MetrolistGroup/Metrolist/issues</url>
+  <url type="vcs-browser">https://github.com/MetrolistGroup/Metrolist</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Metrolist is an open-source YouTube Music desktop client with a Material Design interface built with Kotlin and Compose Multiplatform. Browse, search, and play tracks, albums, playlists, and podcasts with or without signing in.</p>
+    <p>Includes synced lyrics, an audio equalizer, Mix beat-matched playlist transitions, native PipeWire audio output, MPRIS media controls, and a full-screen Now Playing view in a dual-arch Wayland Flatpak sandbox.</p>
+    <p xml:lang="de">Metrolist ist ein quelloffener YouTube-Music-Desktop-Client mit Material-Design-Oberfläche auf Basis von Kotlin und Compose Multiplatform. Durchsuchen und spielen Sie Titel, Alben, Playlists und Podcasts mit oder ohne Anmeldung ab.</p>
+    <p xml:lang="de">Enthält synchronisierte Songtexte, Equalizer, Mix-Übergänge, native PipeWire-Audioausgabe, MPRIS-Mediensteuerung und eine Vollbild-Wiedergabeansicht in einer Dual-Arch-Wayland-Flatpak-Sandbox.</p>
+    <p xml:lang="es">Metrolist es un cliente de escritorio de código abierto para YouTube Music con interfaz Material Design, desarrollado con Kotlin y Compose Multiplatform. Explora, busca y reproduce canciones, álbumes, listas y pódcasts con o sin iniciar sesión.</p>
+    <p xml:lang="es">Incluye letras sincronizadas, ecualizador, transiciones Mix, salida de audio PipeWire nativa, controles multimedia MPRIS y reproductor a pantalla completa en un entorno Flatpak Wayland para x86_64 y ARM64.</p>
+    <p xml:lang="fr">Metrolist est un client de bureau libre pour YouTube Music doté d'une interface Material Design développée avec Kotlin et Compose Multiplatform. Parcourez, recherchez et écoutez titres, albums, playlists et podcasts avec ou sans connexion.</p>
+    <p xml:lang="fr">Inclut paroles synchronisées, égaliseur audio, transitions Mix, sortie audio PipeWire native, contrôles multimédias MPRIS et lecteur plein écran dans un bac à sable Flatpak Wayland dual-arch.</p>
+    <p xml:lang="ja">MetrolistはKotlinとCompose Multiplatformで構築されたマテリアルデザインUIのオープンソースYouTube Musicデスクトップクライアントです。ログインの有無を問わず楽曲・アルバム・プレイリスト・ポッドキャストを検索・再生できます。</p>
+    <p xml:lang="ja">同期歌詞、イコライザー、ビートマッチのMix再生、ネイティブPipeWire出力、MPRISメディアコントロール、フルスクリーン再生画面をデュアルアーキテクチャのWayland Flatpakサンドボックスで提供します。</p>
+    <p xml:lang="zh-Hans">Metrolist 是一款基于 Kotlin 与 Compose Multiplatform 构建的开源 YouTube Music 桌面客户端，采用 Material Design 界面，无需登录或登录账号均可浏览、搜索并播放歌曲、专辑、歌单与播客。</p>
+    <p xml:lang="zh-Hans">内置同步歌词、音频均衡器、Mix 节拍混音过渡、原生 PipeWire 音频输出、MPRIS 媒体控制与全屏播放视图，运行于支持 x86_64 与 ARM64 的 Wayland Flatpak 沙盒中。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.metrolist.desktop/screenshots/screenshot1.jpg</image>
+      <caption>Home view with mood filters, music recommendations, and playback bar</caption>
+      <caption xml:lang="de">Startansicht mit Stimmungsfiltern, Musikempfehlungen und Wiedergabeleiste</caption>
+      <caption xml:lang="es">Pantalla de inicio con filtros de estado de ánimo, recomendaciones y barra de reproducción</caption>
+      <caption xml:lang="fr">Accueil avec filtres d'ambiance, recommandations musicales et barre de lecture</caption>
+      <caption xml:lang="ja">ムードフィルター、おすすめ楽曲、再生バーを備えたホーム画面</caption>
+      <caption xml:lang="zh-Hans">带有心情筛选、音乐推荐与底部播放栏的主页视图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.metrolist.desktop/screenshots/screenshot2.jpg</image>
+      <caption>Music library with playlists, offline downloads, and favorite artists</caption>
+      <caption xml:lang="de">Musikbibliothek mit Playlists, Offline-Downloads und Lieblingskünstlern</caption>
+      <caption xml:lang="es">Biblioteca musical con listas de reproducción, descargas sin conexión y artistas favoritos</caption>
+      <caption xml:lang="fr">Bibliothèque musicale regroupant playlists, téléchargements hors ligne et artistes</caption>
+      <caption xml:lang="ja">プレイリスト、オフライン保存、お気に入りアーティストを管理するライブラリ画面</caption>
+      <caption xml:lang="zh-Hans">包含歌单、离线下载与喜爱艺术家的音乐库视图</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.metrolist.desktop/screenshots/screenshot3.jpg</image>
+      <caption>Full-screen Now Playing view with album artwork and playback controls</caption>
+      <caption xml:lang="de">Vollbild-Wiedergabeansicht mit Albumcover und Mediensteuerung</caption>
+      <caption xml:lang="es">Vista de reproducción a pantalla completa con carátula y controles</caption>
+      <caption xml:lang="fr">Lecteur plein écran avec pochette d'album et commandes de lecture</caption>
+      <caption xml:lang="ja">大きなジャケット画像と再生コントロールを備えたフルスクリーン再生画面</caption>
+      <caption xml:lang="zh-Hans">展示大图封面与播放控制的全屏正在播放界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="14.2.1" date="2026-12-26">
+      <url>https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.1</url>
+      <description>
+        <ul>
+          <li>Added Mix (beta) with a transition editor and live preview on Linux</li>
+          <li>Faster track startup for signed-out listeners and free accounts</li>
+          <li>Lower CPU, GPU, and memory usage with smoother desktop performance</li>
+          <li>New desktop full-screen player with larger controls and screen wake lock during playback</li>
+          <li>Added Spotify and Apple Music link support from search and podcast saving without an account</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14.2.0" date="2026-12-18">
+      <url>https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0</url>
+    </release>
+    <release version="14.1.0" date="2026-12-03">
+      <url>https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0</url>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>ckb</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>jv</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>ml</lang>
+    <lang>ms</lang>
+    <lang>nb</lang>
+    <lang>ne</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">secret-service-keyring,music-folder-access</value>
+  </custom>
+</component>

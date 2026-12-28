@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.aedev.flow.desktop</id>
+  <launchable type="desktop-id">io.github.aedev.flow.desktop.desktop</launchable>
+  <name>Flow</name>
+  <summary>Privacy-first video and music streaming client with local recommendations</summary>
+  <summary xml:lang="de">Datenschutzorientierter Video- und Musik-Streaming-Client mit lokalen Empfehlungen</summary>
+  <summary xml:lang="es">Cliente privado de vídeo y música en streaming con recomendaciones locales</summary>
+  <summary xml:lang="fr">Client vidéo et musique axé sur la vie privée avec recommandations locales</summary>
+  <summary xml:lang="ja">ローカルおすすめエンジン搭載のプライバシー重視動画・音楽クライアント</summary>
+  <summary xml:lang="zh-Hans">内置本地推荐引擎的隐私优先视频与音乐流媒体客户端</summary>
+  <developer id="io.github.aedev">
+    <name>A-EDev</name>
+  </developer>
+  <url type="homepage">https://flow-tube.org/</url>
+  <url type="bugtracker">https://github.com/Flow-Tube/Flow-Desktop/issues</url>
+  <url type="vcs-browser">https://github.com/Flow-Tube/Flow-Desktop</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Flow is an independent, privacy-first video and music desktop client built with Tauri and WebKitGTK. Watch videos up to 4K/8K with chapters, subtitles, and picture-in-picture, or switch into Music mode with synced lyrics — with no account, no ads, and no telemetry.</p>
+    <p>Subscriptions, playlists, history, and the FlowNeuro recommendation engine run entirely locally inside a strict dual-arch Wayland Flatpak sandbox with zero host filesystem grants and desktop file-chooser portals for imports and backups.</p>
+    <p xml:lang="de">Flow ist ein unabhängiger, datenschutzorientierter Video- und Musik-Desktop-Client auf Basis von Tauri und WebKitGTK. Sehen Sie Videos bis zu 4K/8K mit Kapiteln, Untertiteln und Bild-in-Bild oder wechseln Sie in den Musikmodus mit synchronisierten Songtexten — ohne Konto, Werbung oder Telemetrie.</p>
+    <p xml:lang="de">Abonnements, Playlists, Verlauf und die Empfehlungs-Engine FlowNeuro laufen vollständig lokal in einer strengen Dual-Arch-Wayland-Flatpak-Sandbox ohne Host-Dateisystemfreigaben.</p>
+    <p xml:lang="es">Flow es un cliente de escritorio independiente y privado para vídeo y música desarrollado con Tauri y WebKitGTK. Reproduce vídeos hasta 4K/8K con capítulos, subtítulos e imagen en imagen, o cambia al modo Música con letras sincronizadas, sin cuenta, anuncios ni telemetría.</p>
+    <p xml:lang="es">Suscripciones, listas, historial y el motor de recomendaciones FlowNeuro funcionan de forma totalmente local dentro de un entorno Flatpak Wayland estricto para x86_64 y ARM64 sin permisos del sistema de archivos.</p>
+    <p xml:lang="fr">Flow est un client de bureau indépendant pour la vidéo et la musique basé sur Tauri et WebKitGTK. Regardez des vidéos jusqu'en 4K/8K avec chapitres, sous-titres et image dans l'image, ou passez en mode Musique avec paroles synchronisées — sans compte, publicité ni télémétrie.</p>
+    <p xml:lang="fr">Abonnements, playlists, historique et le moteur de recommandations FlowNeuro fonctionnent entièrement en local dans un bac à sable Flatpak Wayland strict sans accès au système de fichiers hôte.</p>
+    <p xml:lang="ja">FlowはTauriとWebKitGTKで構築された独立系のプライバシー重視動画・音楽デスクトップクライアントです。アカウント・広告・テレメトリなしで、チャプター・字幕・ピクチャインピクチャ対応の4K/8K動画再生や同期歌詞付き音楽モードを利用できます。</p>
+    <p xml:lang="ja">登録チャンネル、プレイリスト、履歴、そしてFlowNeuroおすすめエンジンはすべてローカルで動作し、ホストファイルシステム権限なしの厳格なデュアルアーキテクチャWayland Flatpakサンドボックス内で完結します。</p>
+    <p xml:lang="zh-Hans">Flow 是一款基于 Tauri 与 WebKitGTK 构建的独立隐私优先桌面视频与音乐客户端。无需账号、无广告、无遥测，即可观看支持章节、字幕与画中画的 4K/8K 视频，或切换至带同步歌词的音乐模式。</p>
+    <p xml:lang="zh-Hans">订阅、播放列表、历史记录以及 FlowNeuro 推荐引擎均完全在本地运行，封装在零宿主机文件系统权限的严格双架构 Wayland Flatpak 沙盒中。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.aedev.flow.desktop/screenshots/screenshot1.webp</image>
+      <caption>Home feed with locally computed recommendations and Continue Watching</caption>
+      <caption xml:lang="de">Start-Feed mit lokal berechneten Empfehlungen und Weiter-ansehen-Leiste</caption>
+      <caption xml:lang="es">Portada con recomendaciones calculadas localmente y sección Seguir viendo</caption>
+      <caption xml:lang="fr">Fil d'accueil avec recommandations locales et section Reprendre la lecture</caption>
+      <caption xml:lang="ja">ローカル計算のおすすめ動画と続きから視聴を表示するホームフィード</caption>
+      <caption xml:lang="zh-Hans">展示本地计算推荐与继续观看列表的主页动态</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.aedev.flow.desktop/screenshots/screenshot2.webp</image>
+      <caption>Music mode with mood filters, Quick Picks, and On Repeat</caption>
+      <caption xml:lang="de">Musikmodus mit Stimmungsfiltern, Quick Picks und On Repeat</caption>
+      <caption xml:lang="es">Modo Música con filtros de estado de ánimo, Quick Picks y On Repeat</caption>
+      <caption xml:lang="fr">Mode Musique avec filtres d'ambiance, Quick Picks et On Repeat</caption>
+      <caption xml:lang="ja">ムードフィルター、Quick Picks、On Repeatを備えた音楽モード</caption>
+      <caption xml:lang="zh-Hans">带有心情筛选、Quick Picks 与 On Repeat 的音乐模式</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.aedev.flow.desktop/screenshots/screenshot3.webp</image>
+      <caption>FlowNeuro Control Center showing the on-device recommendation model</caption>
+      <caption xml:lang="de">FlowNeuro Control Center für das lokale Empfehlungsmodell</caption>
+      <caption xml:lang="es">Centro de control FlowNeuro que muestra el modelo local de recomendaciones</caption>
+      <caption xml:lang="fr">Centre de contrôle FlowNeuro présentant le modèle de recommandation local</caption>
+      <caption xml:lang="ja">オンデバイスおすすめモデルを管理するFlowNeuroコントロールセンター</caption>
+      <caption xml:lang="zh-Hans">展示本地推荐模型的 FlowNeuro 控制中心</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Audio</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.1.0-beta4" date="2026-11-16">
+      <url>https://github.com/Flow-Tube/Flow-Desktop/releases/tag/v0.1.0-beta4</url>
+      <description>
+        <ul>
+          <li>Added multi-user Profiles (up to five local profiles with independent libraries and recommendations)</li>
+          <li>Rebuilt Music player with synced Cadence lyrics, romanization, crossfade, and pill mini player</li>
+          <li>Added 1440p/4K/8K playback with automatic codec fallback and live stream support</li>
+          <li>Added local media folders, Flow Recap, Android sync compatibility, and 33 interface languages</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-beta3" date="2026-10-28">
+      <url>https://github.com/Flow-Tube/Flow-Desktop/releases/tag/v0.1.0-beta3</url>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fa</lang>
+    <lang>fr</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kab</lang>
+    <lang>ko</lang>
+    <lang>lo</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>ta</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

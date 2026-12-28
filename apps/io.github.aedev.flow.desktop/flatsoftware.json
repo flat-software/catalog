@@ -1,0 +1,26 @@
+{
+  "id": "io.github.aedev.flow.desktop",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.aedev.flow.desktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.webp",
+      "screenshots/screenshot2.webp",
+      "screenshots/screenshot3.webp"
+    ]
+  }
+}

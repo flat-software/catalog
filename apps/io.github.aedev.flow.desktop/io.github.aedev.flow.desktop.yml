@@ -1,0 +1,70 @@
+app-id: io.github.aedev.flow.desktop
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: flow
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: flow
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        mkdir -p stage /app/flow
+        bsdtar -xOf flow.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+        desktop="$(find stage/usr/share/applications -name '*.desktop' | head -n 1)"
+        test -n "$desktop"
+        binary="$(sed -n 's/^Exec=//p' "$desktop" | head -n 1 | sed 's/ %[A-Za-z]*$//; s:.*/::')"
+        test -n "$binary"
+        test -x "stage/usr/bin/$binary"
+        test -n "$(find stage/usr/lib -mindepth 1 -maxdepth 1 -type d)"
+        cp -a stage/usr /app/flow/usr
+        ln -sf "$binary" /app/flow/usr/bin/io.github.aedev.flow.desktop
+        rm -rf stage
+      - install -Dm755 flow.sh /app/bin/flow
+      - install -Dm644 io.github.aedev.flow.desktop.desktop /app/share/applications/io.github.aedev.flow.desktop.desktop
+      - install -Dm644 io.github.aedev.flow.desktop.metainfo.xml /app/share/metainfo/io.github.aedev.flow.desktop.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.aedev.flow.desktop.svg
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.aedev.flow.desktop.png
+    sources:
+      - type: file
+        dest-filename: flow.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/Flow-Tube/Flow-Desktop/releases/download/v0.1.0-beta4/Flow_0.1.0-beta4_linux_amd64.deb
+        sha256: 8e939c2c247f48b24b94df106cafc8f0cdb91cd78bfa53636fbafcb0bb46f261
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Flow-Tube/Flow-Desktop/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Flow_[0-9].*_linux_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: flow.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/Flow-Tube/Flow-Desktop/releases/download/v0.1.0-beta4/Flow_0.1.0-beta4_linux_arm64.deb
+        sha256: 3763eb4b599a2a4bd25a69d1873c90ce6901cfdf5150d0aca60f64a5476afc7f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Flow-Tube/Flow-Desktop/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Flow_[0-9].*_linux_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: flow.sh
+      - type: file
+        path: io.github.aedev.flow.desktop.desktop
+      - type: file
+        path: io.github.aedev.flow.desktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
