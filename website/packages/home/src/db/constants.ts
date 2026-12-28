@@ -1,5 +1,5 @@
 export const Constants = {
-  domain: "artifacts.flat.software",
+  domain: "dl.flatport.org",
   repositoryPrefix: "flatpaks/",
   labelPrefix: "label:",
   existsSuffix: ":exists",

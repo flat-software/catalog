@@ -1,6 +1,6 @@
-# flat.software Catalog
+# FlatPort Catalog
 
-Curated, patched, and hardware-validated Flatpak packages and storefront for [flat.software](https://flat.software).
+Curated, patched, and hardware-validated Flatpak packages and storefront for [FlatPort](https://flatport.org).
 
 ## Philosophy
 
@@ -15,7 +15,7 @@ Curated, patched, and hardware-validated Flatpak packages and storefront for [fl
 ├── apps/<app-id>/          # Manifest, metainfo.xml, .desktop, icons/, screenshots/, translations/, flatsoftware.json
 ├── shared/                 # Shared Flatpak modules and launch helpers
 ├── tools/                  # Catalog validator, i18n compiler, website sync, CI matrix helpers
-├── website/                # flat.software Cloudflare Worker & OCI index builder
+├── website/                # flatport.org Cloudflare Worker & catalog storefront
 └── .github/workflows/      # Validate, Build & Publish, Deploy Website, Check for updates
 ```
 

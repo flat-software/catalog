@@ -1,10 +1,10 @@
-app-id: software.flat.Select
+app-id: org.flatport.Select
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: "26.08"
-command: software.flat.Select
+command: org.flatport.Select
 separate-locales: false
 
 finish-args:
@@ -85,10 +85,10 @@ modules:
         path: select.sh
 
       - type: file
-        path: software.flat.Select.desktop
+        path: org.flatport.Select.desktop
 
       - type: file
-        path: software.flat.Select.metainfo.xml
+        path: org.flatport.Select.metainfo.xml
 
       - type: file
         path: icons/16.png

@@ -82,6 +82,6 @@ indexRoutes.get("/dynamic", handleRegistryRequest);
 const app = new Hono();
 
 app.route("/index", indexRoutes);
-app.get("/", c => c.text("Welcome to the FlatSoftware repository!"));
+app.get("/", c => c.text("Welcome to the FlatPort repository!"));
 
 export default app;

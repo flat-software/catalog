@@ -4,11 +4,11 @@
 # key as a GitHub Actions secret without printing private key material.
 set -euo pipefail
 
-KEY_NAME="${1:-flat Repository Signing Key}"
-KEY_EMAIL="${2:-sign@flat.software}"
-REPO_URL="${3:-https://dl.flat.software/repo/}"
-HOMEPAGE_URL="${4:-https://flat.software/}"
-GH_REPO="${GH_REPO:-flat-software/catalog}"
+KEY_NAME="${1:-FlatPort Repository Signing Key}"
+KEY_EMAIL="${2:-sign@flatport.org}"
+REPO_URL="${3:-https://dl.flatport.org/repo/}"
+HOMEPAGE_URL="${4:-https://flatport.org/}"
+GH_REPO="${GH_REPO:-flatport/catalog}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -46,7 +46,7 @@ GPG_B64="$(gpg --homedir "$TMP_GNUPG" --export "$FPR" | base64 | tr -d '\n')"
 # 2. Write OSTree repo.flatpakrepo
 cat > "$ROOT/website/packages/home/public/repo.flatpakrepo" <<EOF
 [Flatpak Repo]
-Title=flat
+Title=FlatPort
 Comment=Curated, patched, and hardware-validated Linux desktop apps
 Url=${REPO_URL}
 Homepage=${HOMEPAGE_URL}
