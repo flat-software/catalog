@@ -1,0 +1,71 @@
+app-id: ai.storyteller.pdfcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: pdfcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.a11y.Bus
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+
+modules:
+  - name: pdfcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/pdfcraft /app/libexec/pdfcraft
+      - |
+        if [ -f bin/pdfcraft-cli ]; then
+          install -Dm755 bin/pdfcraft-cli /app/bin/pdfcraft-cli
+        fi
+      - |
+        if [ -d share/pdfcraft ]; then
+          mkdir -p /app/share
+          cp -a share/pdfcraft /app/share/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.pdfcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.pdfcraft.xml /app/share/mime/packages/ai.storyteller.pdfcraft.xml
+        fi
+      - install -Dm755 pdfcraft.sh /app/bin/pdfcraft
+      - install -Dm644 ai.storyteller.pdfcraft.desktop /app/share/applications/ai.storyteller.pdfcraft.desktop
+      - install -Dm644 ai.storyteller.pdfcraft.metainfo.xml /app/share/metainfo/ai.storyteller.pdfcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.pdfcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.tar.gz
+        sha256: 82285d45bd9ca450ac4531328d45bb25f1a6063ce9a8ef3e80ca76578ea4857e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/pdfcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^pdfcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-aarch64.tar.gz
+        sha256: 77a7de0e073891b60b47f114aca292762fcd98e78b4cdb4eb06fa742284ef5f3
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/pdfcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^pdfcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: pdfcraft.sh
+      - type: file
+        path: ai.storyteller.pdfcraft.desktop
+      - type: file
+        path: ai.storyteller.pdfcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.wordcraft</id>
+  <launchable type="desktop-id">ai.storyteller.wordcraft.desktop</launchable>
+  <name>WordCraft</name>
+  <summary>Open-source DOCX-native word processor written in Rust</summary>
+  <summary xml:lang="de">Quelloffene, DOCX-native Textverarbeitung in Rust</summary>
+  <summary xml:lang="es">Procesador de textos DOCX nativo de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Traitement de texte natif DOCX open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソースDOCXネイティブ・ワードプロセッサ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源原生 DOCX 文字处理软件</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/wordcraft</url>
+  <url type="bugtracker">https://github.com/storytold/wordcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/wordcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>WordCraft is a fast, open-source word processor written from scratch in pure Rust with a familiar ribbon interface, live style gallery, tables, track changes, references, and mail merge.</p>
+    <p>Open and edit DOCX, ODT, RTF, HTML, and Markdown documents, export crisp PDFs, and automate conversions with wordcraft-cli—entirely offline with zero network permissions required.</p>
+    <p xml:lang="de">WordCraft ist eine schnelle, quelloffene Textverarbeitung in reinem Rust mit vertrauter Multifunktionsleiste, Live-Formatvorlagen, Tabellen, Änderungsverfolgung, Verweisen und Serienbriefen.</p>
+    <p xml:lang="de">Öffnen und bearbeiten Sie DOCX-, ODT-, RTF-, HTML- und Markdown-Dokumente, exportieren Sie gestochen scharfe PDFs und automatisieren Sie Konvertierungen mit wordcraft-cli – vollständig offline ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">WordCraft es un procesador de textos rápido y de código abierto escrito desde cero en Rust puro, con cinta de opciones familiar, galería de estilos en vivo, tablas, control de cambios, referencias y combinación de correspondencia.</p>
+    <p xml:lang="es">Abre y edita documentos DOCX, ODT, RTF, HTML y Markdown, exporta PDF nítidos y automatiza conversiones con wordcraft-cli, completamente sin conexión y sin permisos de red.</p>
+    <p xml:lang="fr">WordCraft est un traitement de texte rapide et open source écrit entièrement en Rust, doté d'un ruban familier, d'une galerie de styles en direct, de tableaux, du suivi des modifications, des références et du publipostage.</p>
+    <p xml:lang="fr">Ouvrez et modifiez des documents DOCX, ODT, RTF, HTML et Markdown, exportez des PDF nets et automatisez vos conversions avec wordcraft-cli, entièrement hors ligne et sans permission réseau.</p>
+    <p xml:lang="ja">WordCraftは、親しみやすいリボンUI、ライブスタイルギャラリー、表、変更履歴、参考資料、差し込み印刷を備えた純粋なRust製の高速オープンソース文書作成ソフトです。</p>
+    <p xml:lang="ja">DOCX、ODT、RTF、HTML、Markdown文書の編集や高精細なPDF出力、wordcraft-cliによる自動変換に対応し、ネットワーク権限なしで完全オフライン動作します。</p>
+    <p xml:lang="zh-Hans">WordCraft 是一款用纯 Rust 从零编写的高速开源文字处理软件，提供熟悉的功能区界面、实时样式库、表格、修订跟踪、目录引用与邮件合并功能。</p>
+    <p xml:lang="zh-Hans">支持打开与编辑 DOCX、ODT、RTF、HTML 和 Markdown 文档，导出高清 PDF 并通过 wordcraft-cli 自动化转换，全程离线运行且无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:light" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.wordcraft/screenshots/editor-light.png</image>
+      <caption>Document editor in light mode with Home ribbon, live styles, and Navigation pane</caption>
+      <caption xml:lang="de">Dokumenteneditor im hellen Design mit Start-Menüband, Formatvorlagen und Navigationsbereich</caption>
+      <caption xml:lang="es">Editor de documentos en modo claro con cinta Inicio, estilos en vivo y panel de navegación</caption>
+      <caption xml:lang="fr">Éditeur de documents en mode clair avec ruban Accueil, styles en direct et volet de navigation</caption>
+      <caption xml:lang="ja">ホームリボン、ライブスタイル、ナビゲーションペインを備えたライトモードの文書編集画面</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的文档编辑界面，包含开始功能区、实时样式与导航窗格</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.wordcraft/screenshots/editor-dark.png</image>
+      <caption>Dark mode interface with Insert ribbon and formatting marks</caption>
+      <caption xml:lang="de">Dunkles Design mit Einfügen-Menüband und eingeblendeten Formatierungszeichen</caption>
+      <caption xml:lang="es">Interfaz en modo oscuro con la cinta Insertar y marcas de formato visibles</caption>
+      <caption xml:lang="fr">Interface en mode sombre avec le ruban Insertion et les marques de mise en forme</caption>
+      <caption xml:lang="ja">挿入リボンと編集記号を表示したダークモードのインターフェース</caption>
+      <caption xml:lang="zh-Hans">深色模式界面，展示插入功能区与格式标记</caption>
+    </screenshot>
+    <screenshot environment="gnome:light">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.wordcraft/screenshots/design-themes.png</image>
+      <caption>Design tab with document themes, typography presets, and page watermarks</caption>
+      <caption xml:lang="de">Entwurf-Registerkarte mit Dokumentdesigns, Typografie-Vorlagen und Seitenwasserzeichen</caption>
+      <caption xml:lang="es">Pestaña Diseño con temas de documento, estilos tipográficos y marcas de agua</caption>
+      <caption xml:lang="fr">Onglet Création avec thèmes de document, jeux typographiques et filigranes de page</caption>
+      <caption xml:lang="ja">ドキュメントテーマ、書体プリセット、透かしを設定できるデザインタブ</caption>
+      <caption xml:lang="zh-Hans">设计选项卡，提供文档主题、排版预设与页面水印设置</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#b9c7f5</color>
+    <color type="primary" scheme_preference="dark">#2b47b5</color>
+  </branding>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>wordcraft</binary>
+    <binary>wordcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.22.0" date="2026-12-23">
+      <url>https://github.com/storytold/wordcraft/releases/tag/v0.22.0</url>
+      <description>
+        <p>WordCraft v0.22.0 adds opening and saving embedded document files, improves Compare, mail merge, table layout, and right-to-left text handling, and ships dual-arch Linux releases.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fa</lang>
+    <lang>fr</lang>
+    <lang>gl</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>lv</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>or</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sr@latin</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access</value>
+  </custom>
+</component>

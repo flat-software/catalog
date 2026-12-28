@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.gridcraft</id>
+  <launchable type="desktop-id">ai.storyteller.gridcraft.desktop</launchable>
+  <name>GridCraft</name>
+  <summary>Open-source XLSX-native spreadsheet application written in Rust</summary>
+  <summary xml:lang="de">Quelloffene, XLSX-native Tabellenkalkulation in Rust</summary>
+  <summary xml:lang="es">Hoja de cálculo XLSX nativa de código abierto escrita en Rust</summary>
+  <summary xml:lang="fr">Tableur natif XLSX open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソースXLSXネイティブ表計算ソフト</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源原生 XLSX 电子表格软件</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/gridcraft</url>
+  <url type="bugtracker">https://github.com/storytold/gridcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/gridcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>GridCraft is a fast, open-source spreadsheet application written from scratch in pure Rust with hundreds of worksheet functions, conditional formatting, sparklines, pivot tables, and live charts.</p>
+    <p>Open and edit XLSX, XLSM, XLSB, ODS, CSV, and TSV workbooks with a responsive GPU-accelerated grid, an included headless CLI evaluator, and zero network permissions required.</p>
+    <p xml:lang="de">GridCraft ist eine schnelle, quelloffene Tabellenkalkulation in reinem Rust mit Hunderten von Tabellenfunktionen, bedingter Formatierung, Sparklines, Pivot-Tabellen und Live-Diagrammen.</p>
+    <p xml:lang="de">Öffnen und bearbeiten Sie XLSX-, XLSM-, XLSB-, ODS-, CSV- und TSV-Arbeitsmappen in einem GPU-beschleunigten Raster mit integriertem CLI-Auswerter und komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">GridCraft es una aplicación de hojas de cálculo rápida y de código abierto escrita desde cero en Rust puro, con cientos de funciones, formato condicional, minigráficos, tablas dinámicas y gráficos en vivo.</p>
+    <p xml:lang="es">Abre y edita libros XLSX, XLSM, XLSB, ODS, CSV y TSV con una cuadrícula acelerada por GPU, evaluador CLI integrado y sin requerir permisos de red.</p>
+    <p xml:lang="fr">GridCraft est un tableur rapide et open source écrit entièrement en Rust, doté de centaines de fonctions de feuille de calcul, de la mise en forme conditionnelle, de graphiques sparkline, de tableaux croisés dynamiques et de graphiques en direct.</p>
+    <p xml:lang="fr">Ouvrez et modifiez vos classeurs XLSX, XLSM, XLSB, ODS, CSV et TSV sur une grille accélérée par GPU avec un évaluateur CLI inclus et sans aucune permission réseau.</p>
+    <p xml:lang="ja">GridCraftは、数百種類のワークシート関数、条件付き書式、スパークライン、ピボットテーブル、リアルタイムグラフを備えた純粋なRust製の高速オープンソース表計算ソフトです。</p>
+    <p xml:lang="ja">XLSX、XLSM、XLSB、ODS、CSV、TSVワークブックをGPUアクセラレーション付きグリッドと内蔵CLI評価ツールで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">GridCraft 是一款用纯 Rust 从零编写的高速开源电子表格应用，内置数百个工作表函数，支持条件格式、迷你图、数据透视表与实时图表。</p>
+    <p xml:lang="zh-Hans">支持打开与编辑 XLSX、XLSM、XLSB、ODS、CSV 与 TSV 工作簿，拥有 GPU 加速网格与内置命令行求值工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:light" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.gridcraft/screenshots/dashboard-light.png</image>
+      <caption>Quarterly sales dashboard in light mode with conditional formatting, sparklines, and charts</caption>
+      <caption xml:lang="de">Quartalsumsatz-Dashboard im hellen Design mit bedingter Formatierung, Sparklines und Diagrammen</caption>
+      <caption xml:lang="es">Panel de ventas trimestrales en modo claro con formato condicional, minigráficos y gráficos</caption>
+      <caption xml:lang="fr">Tableau de bord des ventes trimestrielles en mode clair avec mise en forme conditionnelle, sparklines et graphiques</caption>
+      <caption xml:lang="ja">条件付き書式・スパークライン・グラフを備えたライトモードの四半期売上ダッシュボード</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的季度销售仪表板，展示条件格式、迷你图与数据图表</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.gridcraft/screenshots/dashboard-dark.png</image>
+      <caption>Dark mode interface with Insert ribbon and live workbook charts</caption>
+      <caption xml:lang="de">Dunkles Design mit Einfügen-Menüband und interaktiven Arbeitsmappen-Diagrammen</caption>
+      <caption xml:lang="es">Interfaz en modo oscuro con la cinta Insertar y gráficos en vivo del libro</caption>
+      <caption xml:lang="fr">Interface en mode sombre avec le ruban Insertion et les graphiques dynamiques du classeur</caption>
+      <caption xml:lang="ja">挿入リボンとライブチャートを表示するダークモードのインターフェース</caption>
+      <caption xml:lang="zh-Hans">深色模式界面，包含插入功能区与实时工作簿图表</caption>
+    </screenshot>
+    <screenshot environment="gnome:light">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.gridcraft/screenshots/pivot-table.png</image>
+      <caption>Interactive PivotTable analysis with field configuration sidebar</caption>
+      <caption xml:lang="de">Interaktive PivotTable-Analyse mit Seitenleiste zur Feldkonfiguration</caption>
+      <caption xml:lang="es">Análisis interactivo de tablas dinámicas con el panel lateral de configuración de campos</caption>
+      <caption xml:lang="fr">Analyse interactive par tableau croisé dynamique avec le panneau latéral de configuration des champs</caption>
+      <caption xml:lang="ja">フィールド設定サイドバーを備えた対話型ピボットテーブル分析画面</caption>
+      <caption xml:lang="zh-Hans">带字段配置侧边栏的交互式数据透视表分析视图</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#a7e3bf</color>
+    <color type="primary" scheme_preference="dark">#147a40</color>
+  </branding>
+  <categories>
+    <category>Office</category>
+    <category>Spreadsheet</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>gridcraft</binary>
+    <binary>gridcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.20.0" date="2026-11-29">
+      <url>https://github.com/storytold/gridcraft/releases/tag/v0.20.0</url>
+      <description>
+        <p>GridCraft v0.20.0 improves charts, pivot refresh, filtering, CSV import, and spreadsheet formula/table compatibility, with dual-arch Linux builds.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>bn</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>gu</lang>
+    <lang>hi</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>nl</lang>
+    <lang>or</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sr</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access</value>
+  </custom>
+</component>

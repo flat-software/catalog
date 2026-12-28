@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.pdfcraft</id>
+  <launchable type="desktop-id">ai.storyteller.pdfcraft.desktop</launchable>
+  <name>PdfCraft</name>
+  <summary>Open-source PDF reader, annotator, and editor written in Rust</summary>
+  <summary xml:lang="de">Quelloffener PDF-Reader, Kommentator und Editor in Rust</summary>
+  <summary xml:lang="es">Lector, anotador y editor de PDF de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Lecteur, annotateur et éditeur PDF open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソースPDFリーダー・注釈・編集ツール</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 PDF 阅读、批注与编辑工具</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/pdfcraft</url>
+  <url type="bugtracker">https://github.com/storytold/pdfcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/pdfcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>PdfCraft is a fast, open-source PDF workbench written from scratch in pure Rust for reading, commenting, filling forms, signing, and organizing pages locally on your desktop.</p>
+    <p>Combine, split, reorder, redact, OCR, and password-protect PDF documents with GPU-accelerated rendering, an included headless CLI, and zero network permissions required.</p>
+    <p xml:lang="de">PdfCraft ist eine schnelle, quelloffene PDF-Werkbank in reinem Rust zum Lesen, Kommentieren, Ausfüllen von Formularen, Signieren und Organisieren von Seiten lokal auf Ihrem Desktop.</p>
+    <p xml:lang="de">Führen Sie PDF-Dokumente zusammen, teilen, sortieren, schwärzen, erkennen (OCR) und schützen Sie sie mit Passwörtern – mit GPU-beschleunigter Darstellung, integriertem CLI und komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">PdfCraft es una mesa de trabajo PDF rápida y de código abierto escrita desde cero en Rust puro para leer, comentar, rellenar formularios, firmar y organizar páginas de forma local.</p>
+    <p xml:lang="es">Combina, divide, reordena, censura, aplica OCR y protege documentos PDF con renderizado acelerado por GPU, CLI integrada y sin requerir permisos de red.</p>
+    <p xml:lang="fr">PdfCraft est un atelier PDF rapide et open source écrit entièrement en Rust pour lire, commenter, remplir des formulaires, signer et organiser des pages localement sur votre bureau.</p>
+    <p xml:lang="fr">Fusionnez, divisez, réorganisez, biffez, appliquez l'OCR et protégez vos PDF par mot de passe grâce au rendu accéléré par GPU, à la CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">PdfCraftは、純粋なRustでゼロから書かれた高速なオープンソースPDFワークベンチです。閲覧、コメント、フォーム入力、署名、ページ整理をすべてローカルで完結できます。</p>
+    <p xml:lang="ja">結合、分割、並び替え、墨消し、OCR、パスワード保護をGPUアクセラレーション描画と内蔵CLIで実行でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">PdfCraft 是一款用纯 Rust 从零编写的高速开源 PDF 工作台，支持在本地完成阅读、批注、填写表单、电子签名与页面整理。</p>
+    <p xml:lang="zh-Hans">支持合并、拆分、重排、密文涂黑、OCR 识别与加密保护，具备 GPU 加速渲染与内置命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:light" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.pdfcraft/screenshots/viewer-light.png</image>
+      <caption>PDF workspace in light mode with All tools sidebar and threaded comments</caption>
+      <caption xml:lang="de">PDF-Arbeitsbereich im hellen Design mit Werkzeugleiste und Kommentar-Threads</caption>
+      <caption xml:lang="es">Espacio de trabajo PDF en modo claro con barra de herramientas y comentarios en hilos</caption>
+      <caption xml:lang="fr">Espace de travail PDF en thème clair avec la barre d'outils et les fils de commentaires</caption>
+      <caption xml:lang="ja">ツール一覧とスレッド形式のコメントを備えたライトモードのPDF編集画面</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的 PDF 工作区，包含工具侧边栏与多级评论面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.pdfcraft/screenshots/viewer-dark.png</image>
+      <caption>Dark mode viewing a document with code blocks, figures, and annotations</caption>
+      <caption xml:lang="de">Dunkles Design mit Codeblöcken, Abbildungen und Anmerkungen</caption>
+      <caption xml:lang="es">Modo oscuro mostrando un documento con bloques de código, gráficos y anotaciones</caption>
+      <caption xml:lang="fr">Mode sombre affichant un document avec blocs de code, figures et annotations</caption>
+      <caption xml:lang="ja">コードブロックや画像、注釈を表示するダークモード画面</caption>
+      <caption xml:lang="zh-Hans">深色模式下浏览包含代码块、插图与批注的文档</caption>
+    </screenshot>
+    <screenshot environment="gnome:light">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.pdfcraft/screenshots/organize-pages.png</image>
+      <caption>Organize pages grid for rotating, reordering, extracting, and splitting documents</caption>
+      <caption xml:lang="de">Seiten-Übersicht zum Drehen, Umsortieren, Extrahieren und Teilen von Dokumenten</caption>
+      <caption xml:lang="es">Vista de organización de páginas para rotar, reordenar, extraer y dividir documentos</caption>
+      <caption xml:lang="fr">Grille d'organisation des pages pour faire pivoter, réordonner, extraire et diviser les documents</caption>
+      <caption xml:lang="ja">ページの回転・並び替え・抽出・分割を行うページ整理グリッド</caption>
+      <caption xml:lang="zh-Hans">用于旋转、重排、提取与拆分文档的页面整理视图</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f3cfd6</color>
+    <color type="primary" scheme_preference="dark">#8a011e</color>
+  </branding>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+    <category>Graphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>pdfcraft</binary>
+    <binary>pdfcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.23.2" date="2026-12-02">
+      <url>https://github.com/storytold/pdfcraft/releases/tag/v0.23.2</url>
+      <description>
+        <p>PdfCraft v0.23.2 restores Greek and Cyrillic text editing, preserves form and OCR edits reliably, adds F11 full-screen editing workspace, and includes dual-arch Linux releases.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>ckb</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>dv</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>ko</lang>
+    <lang>lo</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access</value>
+  </custom>
+</component>
