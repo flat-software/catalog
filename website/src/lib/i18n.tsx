@@ -50,6 +50,7 @@ interface Messages {
     supportsLocaleFilter: (langName: string) => string;
     sortLabel: string;
     sortFeatured: string;
+    sortMostInstalled: string;
     sortMostStarred: string;
     sortAZ: string;
     showing: (shown: number, total: number) => string;
@@ -146,6 +147,8 @@ interface Messages {
     viewManifest: string;
     reportPackagingIssue: string;
     buildProvenanceCi: string;
+    installs30dChip: (formatted: string) => string;
+    installsLast30Days: (count: number) => string;
     retina: string;
     zoom: string;
     moreBy: (name: string) => string;
@@ -239,6 +242,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Supports ${langName}`,
       sortLabel: "Sort apps",
       sortFeatured: "Featured",
+      sortMostInstalled: "Most installed",
       sortMostStarred: "Most Starred",
       sortAZ: "A–Z",
       showing: (shown, total) => `Showing ${shown} of ${total} apps`,
@@ -382,6 +386,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "View Manifest on GitHub",
       reportPackagingIssue: "Report packaging issue",
       buildProvenanceCi: "Build provenance & CI runs",
+      installs30dChip: (formatted) => `${formatted} installs / 30d`,
+      installsLast30Days: (count) => `${count.toLocaleString()} installs in the last 30 days`,
       retina: "Retina",
       zoom: "Zoom",
       moreBy: (name) => `More by ${name}`,
@@ -497,6 +503,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
       sortLabel: "Trier les applications",
       sortFeatured: "En vedette",
+      sortMostInstalled: "Les plus installées",
       sortMostStarred: "Les plus étoilées",
       sortAZ: "A–Z",
       showing: (shown, total) => `${shown} sur ${total} applications`,
@@ -629,6 +636,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Voir le manifeste sur GitHub",
       reportPackagingIssue: "Signaler un problème d'empaquetage",
       buildProvenanceCi: "Provenance et builds CI",
+      installs30dChip: (formatted) => `${formatted} installations / 30 j`,
+      installsLast30Days: (count) => `${count.toLocaleString()} installations sur les 30 derniers jours`,
       retina: "Retina",
       zoom: "Agrandir",
       moreBy: (name) => `Autres apps de ${name}`,
@@ -744,6 +753,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Auf ${langName}`,
       sortLabel: "Apps sortieren",
       sortFeatured: "Empfohlen",
+      sortMostInstalled: "Am häufigsten installiert",
       sortMostStarred: "Meiste Sterne",
       sortAZ: "A–Z",
       showing: (shown, total) => `${shown} von ${total} Apps`,
@@ -876,6 +886,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Manifest auf GitHub ansehen",
       reportPackagingIssue: "Paketierungsproblem melden",
       buildProvenanceCi: "Build-Herkunft & CI-Läufe",
+      installs30dChip: (formatted) => `${formatted} Installationen / 30 T.`,
+      installsLast30Days: (count) => `${count.toLocaleString()} Installationen in den letzten 30 Tagen`,
       retina: "Retina",
       zoom: "Vergrößern",
       moreBy: (name) => `Mehr von ${name}`,
@@ -991,6 +1003,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
       sortLabel: "Ordenar apps",
       sortFeatured: "Destacadas",
+      sortMostInstalled: "Más instaladas",
       sortMostStarred: "Más estrellas",
       sortAZ: "A–Z",
       showing: (shown, total) => `Mostrando ${shown} de ${total} apps`,
@@ -1123,6 +1136,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "Ver manifiesto en GitHub",
       reportPackagingIssue: "Reportar problema de empaquetado",
       buildProvenanceCi: "Procedencia y compilaciones CI",
+      installs30dChip: (formatted) => `${formatted} instalaciones / 30 d`,
+      installsLast30Days: (count) => `${count.toLocaleString()} instalaciones en los últimos 30 días`,
       retina: "Retina",
       zoom: "Ampliar",
       moreBy: (name) => `Más de ${name}`,
@@ -1238,6 +1253,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `${langName}対応`,
       sortLabel: "並び替え",
       sortFeatured: "おすすめ順",
+      sortMostInstalled: "インストール数順",
       sortMostStarred: "スター数順",
       sortAZ: "名前順 (A–Z)",
       showing: (shown, total) => `${total}件中 ${shown}件を表示`,
@@ -1369,6 +1385,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "GitHubでマニフェストを見る",
       reportPackagingIssue: "パッケージの問題を報告",
       buildProvenanceCi: "ビルド来歴とCI実行履歴",
+      installs30dChip: (formatted) => `${formatted} インストール / 30日`,
+      installsLast30Days: (count) => `過去30日間に ${count.toLocaleString()} 件インストール`,
       retina: "Retina",
       zoom: "拡大",
       moreBy: (name) => `${name} のその他のアプリ`,
@@ -1484,6 +1502,7 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `支持${langName}`,
       sortLabel: "排序方式",
       sortFeatured: "精选推荐",
+      sortMostInstalled: "最多安装",
       sortMostStarred: "最多星标",
       sortAZ: "名称 (A–Z)",
       showing: (shown, total) => `显示 ${shown} / ${total} 款应用`,
@@ -1615,6 +1634,8 @@ const MESSAGES: Record<Locale, Messages> = {
       viewManifest: "在 GitHub 查看清单",
       reportPackagingIssue: "报告打包问题",
       buildProvenanceCi: "构建来源与 CI 记录",
+      installs30dChip: (formatted) => `${formatted} 次安装 / 30天`,
+      installsLast30Days: (count) => `近 30 天安装 ${count.toLocaleString()} 次`,
       retina: "高清",
       zoom: "查看大图",
       moreBy: (name) => `${name} 的更多应用`,

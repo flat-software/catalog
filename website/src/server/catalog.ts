@@ -509,6 +509,28 @@ function readGithubStars(publicDir: string): Record<string, GithubStarEntry> {
   }
 }
 
+interface InstallStatsEntry {
+  installs_30d?: number;
+  updates_30d?: number;
+  installs_total?: number;
+  updates_total?: number;
+}
+
+function readInstallStats(publicDir: string): Record<string, InstallStatsEntry> {
+  const statsPath = path.join(publicDir, "install-stats.json");
+  if (!fs.existsSync(statsPath)) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statsPath, "utf-8")) as {
+      apps?: Record<string, InstallStatsEntry>;
+    };
+    return parsed.apps ?? {};
+  } catch {
+    return {};
+  }
+}
+
 function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -653,6 +675,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const mediaDir = path.join(publicDir, "media");
   const flatpakRefsDir = path.join(publicDir, "apps");
   const githubStarsMap = readGithubStars(publicDir);
+  const installStatsMap = readInstallStats(publicDir);
   let gpgKey = "";
 
   if (copyMedia) {
@@ -773,6 +796,12 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const starEntry = githubStarsMap[meta.id];
     const githubStars = typeof starEntry?.stars === "number" ? starEntry.stars : null;
     const githubRepo = typeof starEntry?.repo === "string" ? starEntry.repo : null;
+    const installEntry = installStatsMap[meta.id];
+    const rawInstalls30d = installEntry?.installs_30d;
+    const installs30d =
+      typeof rawInstalls30d === "number" && Number.isFinite(rawInstalls30d) && rawInstalls30d > 0
+        ? Math.floor(rawInstalls30d)
+        : null;
 
     apps.push({
       id: meta.id,
@@ -796,6 +825,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       languages: info.languages,
       github_stars: githubStars,
       github_repo: githubRepo,
+      installs_30d: installs30d,
       validation,
       icon: iconUrl,
       icon_path: iconPath,
@@ -872,6 +902,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       languages: app.languages,
       github_stars: app.github_stars,
       github_repo: app.github_repo,
+      installs_30d: app.installs_30d ?? null,
       badge: app.validation.badge,
       provenance: app.provenance,
       network_access: app.network_access,
@@ -1033,6 +1064,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       languages: app.languages,
       github_stars: app.github_stars,
       github_repo: app.github_repo,
+      installs_30d: app.installs_30d ?? null,
       badge: app.validation.badge,
       provenance: app.provenance,
       network_access: app.network_access,

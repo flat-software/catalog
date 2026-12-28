@@ -45,6 +45,7 @@ import {
 } from "../components/ui/Dialog";
 import {
   appSupportsLocale,
+  formatInstallCount,
   formatLanguageDisplay,
   formatStarCount,
   getPrimaryCategory,
@@ -619,6 +620,14 @@ function AppDetailPage() {
                     <span>{arch === "aarch64" ? "ARM64" : arch}</span>
                   </MetaChip>
                 ))}
+                {app.installs_30d != null && app.installs_30d > 0 ? (
+                  <MetaChip title={t.app.installsLast30Days(app.installs_30d)}>
+                    <Download size={12} />
+                    <span className="font-mono">
+                      {t.app.installs30dChip(formatInstallCount(app.installs_30d))}
+                    </span>
+                  </MetaChip>
+                ) : null}
                 {app.github_stars !== null && app.github_repo ? (
                   <StarChipLink
                     href={`https://github.com/${app.github_repo}`}

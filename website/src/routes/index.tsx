@@ -281,7 +281,7 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
-type SortOption = "featured" | "stars" | "az";
+type SortOption = "featured" | "installed" | "stars" | "az";
 
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
@@ -294,6 +294,13 @@ function HomePage() {
   const [localeOnly, setLocaleOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
+  const hasInstallStats = useMemo(
+    () => apps.some((app) => (app.installs_30d ?? 0) > 0),
+    [apps],
+  );
+  const effectiveSortBy: SortOption =
+    sortBy === "installed" && !hasInstallStats ? "featured" : sortBy;
+
   useEffect(() => {
     if (locale === "en") {
       setLocaleOnly(false);
@@ -302,6 +309,7 @@ function HomePage() {
 
   const sortLabels: Record<SortOption, string> = {
     featured: t.home.sortFeatured,
+    installed: t.home.sortMostInstalled,
     stars: t.home.sortMostStarred,
     az: t.home.sortAZ,
   };
@@ -338,18 +346,22 @@ function HomePage() {
         );
       })
       .sort((a, b) => {
-        if (sortBy === "stars") {
+        if (effectiveSortBy === "installed") {
+          const installDiff = (b.installs_30d ?? -1) - (a.installs_30d ?? -1);
+          if (installDiff !== 0) return installDiff;
+        }
+        if (effectiveSortBy === "stars") {
           const starDiff = (b.github_stars ?? -1) - (a.github_stars ?? -1);
           if (starDiff !== 0) return starDiff;
         }
-        if (sortBy === "az") {
+        if (effectiveSortBy === "az") {
           return a.name.localeCompare(b.name);
         }
         const tierDiff = TIER_ORDER[a.badge] - TIER_ORDER[b.badge];
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [apps, query, tierFilter, categoryFilter, armOnly, localeOnly, sortBy, locale, t.categories]);
+  }, [apps, query, tierFilter, categoryFilter, armOnly, localeOnly, effectiveSortBy, locale, t.categories]);
 
   const hasFilters =
     query.trim().length > 0 ||
@@ -544,15 +556,18 @@ function HomePage() {
         </div>
         <ResultsActions>
           <Select<SortOption>
-            value={sortBy}
+            value={effectiveSortBy}
             onValueChange={setSortBy}
             label={t.home.sortLabel}
-            selectedLabel={sortLabels[sortBy]}
+            selectedLabel={sortLabels[effectiveSortBy]}
             leadingIcon={
               <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
             }
           >
             <SelectItem value="featured">{t.home.sortFeatured}</SelectItem>
+            {hasInstallStats ? (
+              <SelectItem value="installed">{t.home.sortMostInstalled}</SelectItem>
+            ) : null}
             <SelectItem value="stars">{t.home.sortMostStarred}</SelectItem>
             <SelectItem value="az">{t.home.sortAZ}</SelectItem>
           </Select>

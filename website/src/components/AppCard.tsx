@@ -1,8 +1,8 @@
 import {Link} from "@tanstack/react-router";
-import {Star} from "lucide-react";
+import {Download, Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import {type CatalogAppSummary, formatStarCount} from "../data/types";
+import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
@@ -173,6 +173,12 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
           </MetaTags>
           <RightMeta>
+            {app.installs_30d != null && app.installs_30d > 0 ? (
+              <StarBadge title={t.app.installsLast30Days(app.installs_30d)}>
+                <Download size={11} className="text-zinc-400 dark:text-zinc-500" />
+                <span>{formatInstallCount(app.installs_30d)}</span>
+              </StarBadge>
+            ) : null}
             {app.github_stars !== null ? (
               <StarBadge title={`${app.github_stars.toLocaleString()} GitHub stars`}>
                 <Star size={11} className="fill-amber-400 text-amber-500 dark:text-amber-400" />

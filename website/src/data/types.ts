@@ -63,6 +63,7 @@ export interface CatalogApp {
   languages: string[];
   github_stars: number | null;
   github_repo: string | null;
+  installs_30d?: number | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
@@ -86,6 +87,7 @@ export interface CatalogAppSummary {
   languages: string[];
   github_stars: number | null;
   github_repo: string | null;
+  installs_30d?: number | null;
   badge: TierBadgeId;
   provenance: AppProvenance;
   network_access: boolean;
@@ -194,6 +196,19 @@ export function formatStarCount(stars: number): string {
     return `${(stars / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
   }
   return String(stars);
+}
+
+export function formatInstallCount(count: number): string {
+  if (count >= 1_000_000) {
+    return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  }
+  if (count >= 100_000) {
+    return `${(count / 1_000).toFixed(1)}k`;
+  }
+  if (count >= 1_000) {
+    return `${(count / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
+  }
+  return String(count);
 }
 
 export function appSupportsLocale(languages: string[], locale: string): boolean {
