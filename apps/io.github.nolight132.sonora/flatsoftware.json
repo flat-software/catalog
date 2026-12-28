@@ -11,10 +11,12 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "gold",
+    "badge": "silver",
     "wayland": "native",
-    "sandbox": "strict",
-    "disclosures": [],
+    "sandbox": "disclosed",
+    "disclosures": [
+      "music-folder-access"
+    ],
     "tested": {
       "version": "0.55.2",
       "arch": [

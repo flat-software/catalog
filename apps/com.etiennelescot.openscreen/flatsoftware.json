@@ -10,10 +10,12 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "gold",
+    "badge": "silver",
     "wayland": "native",
-    "sandbox": "strict",
-    "disclosures": [],
+    "sandbox": "disclosed",
+    "disclosures": [
+      "videos-folder-access"
+    ],
     "tested": {
       "version": "2.5.0",
       "arch": [
