@@ -170,6 +170,12 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             screenshots = root.findall("./screenshots/screenshot")
             if not screenshots:
                 errors.append(f"{app_id}: metainfo must define at least one screenshot")
+            categories = [c.text.strip() for c in root.findall("./categories/category") if c.text and c.text.strip()]
+            if not categories:
+                errors.append(f"{app_id}: metainfo must define at least one <categories><category>")
+            mi_raw = metainfo_path.read_text(encoding="utf-8", errors="ignore")
+            if "flat-software" in mi_raw or "flat.software" in mi_raw:
+                errors.append(f"{app_id}: metainfo still references legacy flat-software/flat.software domain")
             # Enforce FlatPort::* <custom> keys strictly match flatsoftware.json (prevent spoofing/drift)
             actual_fp_custom: dict[str, str] = {}
             for el in root.findall("./custom/value"):

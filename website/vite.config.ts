@@ -23,6 +23,9 @@ function flatportCatalogPlugin(): Plugin {
 }
 
 export default defineConfig({
+  server: {
+    allowedHosts: [".trycloudflare.com"],
+  },
   plugins: [
     flatportCatalogPlugin(),
     tanstackStart({
