@@ -17,6 +17,14 @@ export interface CatalogRelease {
   notes: string[];
 }
 
+export interface CatalogLicenseInfo {
+  raw: string;
+  label: string;
+  isProprietary: boolean;
+  url: string | null;
+  text: string | null;
+}
+
 export interface CatalogValidation {
   badge: TierBadgeId;
   wayland: "native" | "xwayland-required";
@@ -42,6 +50,7 @@ export interface CatalogApp {
   descriptions: Record<string, string[]>;
   developer: string;
   license: string;
+  license_info: CatalogLicenseInfo;
   categories: string[];
   urls: Record<string, string>;
   packaging: "hosted" | "hosted-oci" | "extra-data";

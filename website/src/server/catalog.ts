@@ -6,6 +6,7 @@ import {
   type CatalogApp,
   type CatalogAppSummary,
   type CatalogIndexPayload,
+  type CatalogLicenseInfo,
   type CatalogRelease,
   type CatalogScreenshot,
   type CatalogStats,
@@ -57,6 +58,63 @@ const DISCLOSURE_LABELS: Record<string, string> = {
 };
 
 const VALID_PROVENANCE = new Set<AppProvenance>(["source", "repackaged", "extra-data"]);
+const PROPRIETARY_LICENSE_RE = /LicenseRef-proprietary(?:=(https?:\/\/\S+))?/gi;
+const LOCAL_LICENSE_URL_RE =
+  /^https:\/\/raw\.githubusercontent\.com\/flatport\/catalog\/main\/apps\/([^/]+)\/(.+)$/;
+
+function parseLicenseInfo(rawLicense: string, appId: string, appDir: string): CatalogLicenseInfo {
+  const raw = rawLicense.trim();
+  if (!raw) {
+    return {
+      raw: "",
+      label: "",
+      isProprietary: false,
+      url: null,
+      text: null,
+    };
+  }
+
+  let extractedUrl: string | null = null;
+  let isProprietary = false;
+
+  let label = raw.replace(PROPRIETARY_LICENSE_RE, (_match, url?: string) => {
+    isProprietary = true;
+    if (!extractedUrl && url) {
+      extractedUrl = url;
+    }
+    return "Proprietary";
+  });
+
+  label = label.replace(/\s+AND\s+/g, " + ").replace(/\s+/g, " ").trim();
+
+  let url: string | null = extractedUrl;
+  let text: string | null = null;
+
+  if (url) {
+    const localMatch = LOCAL_LICENSE_URL_RE.exec(url);
+    if (localMatch && localMatch[1] === appId) {
+      const relFile = localMatch[2];
+      const resolvedAppDir = path.resolve(appDir) + path.sep;
+      const candidate = path.resolve(appDir, relFile);
+      if (
+        candidate.startsWith(resolvedAppDir) &&
+        fs.existsSync(candidate) &&
+        fs.statSync(candidate).isFile()
+      ) {
+        text = fs.readFileSync(candidate, "utf-8").trim();
+        url = null;
+      }
+    }
+  }
+
+  return {
+    raw,
+    label,
+    isProprietary,
+    url,
+    text,
+  };
+}
 
 function resolveProvenance(
   rawProvenance: string | undefined,
@@ -434,6 +492,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const provenance = resolveProvenance(meta.provenance, meta.packaging);
 
     const info = parseMetainfo(metainfoPath);
+    const licenseInfo = parseLicenseInfo(info.license, meta.id, appDir);
     const appMediaDir = path.join(mediaDir, appId);
 
     let iconPath: string | null = null;
@@ -500,6 +559,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       descriptions: info.descriptions,
       developer: info.developer,
       license: info.license,
+      license_info: licenseInfo,
       categories: info.categories,
       urls: info.urls,
       packaging: meta.packaging,

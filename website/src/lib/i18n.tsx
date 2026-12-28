@@ -65,6 +65,8 @@ interface Messages {
     setupGuideBtn: string;
     about: (name: string) => string;
     releaseNotes: string;
+    showOlderReleases: (n: number) => string;
+    hideOlderReleases: string;
     trustTitle: string;
     hardwareTested: string;
     nativeWayland: string;
@@ -88,6 +90,13 @@ interface Messages {
     architectures: string;
     runtime: string;
     license: string;
+    proprietary: string;
+    viewLicense: string;
+    licenseModalTitle: (name: string) => string;
+    proprietaryNotice: string;
+    openVendorTerms: string;
+    spdxReference: string;
+    close: string;
     projectWebsite: string;
     reportIssue: string;
     viewManifest: string;
@@ -233,6 +242,8 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "Setup Guide",
       about: (name) => `About ${name}`,
       releaseNotes: "Release Notes",
+      showOlderReleases: (n) => (n === 1 ? "Show 1 older release" : `Show ${n} older releases`),
+      hideOlderReleases: "Hide older releases",
       trustTitle: "Trust & Verification",
       hardwareTested: "Hardware-tested by Flatport",
       nativeWayland: "Native desktop display support (Wayland)",
@@ -264,6 +275,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "Architectures",
       runtime: "Runtime",
       license: "License",
+      proprietary: "Proprietary",
+      viewLicense: "View license",
+      licenseModalTitle: (name) => `${name} License`,
+      proprietaryNotice:
+        "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution.",
+      openVendorTerms: "Read official vendor license & terms",
+      spdxReference: "View full SPDX license text",
+      close: "Close",
       projectWebsite: "Project Website",
       reportIssue: "Report an Issue",
       viewManifest: "View Manifest on GitHub",
@@ -419,6 +438,9 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "Guide d'installation",
       about: (name) => `À propos de ${name}`,
       releaseNotes: "Notes de version",
+      showOlderReleases: (n) =>
+        n === 1 ? "Afficher 1 version précédente" : `Afficher ${n} versions précédentes`,
+      hideOlderReleases: "Masquer les versions précédentes",
       trustTitle: "Confiance et vérification",
       hardwareTested: "Testée sur matériel réel par Flatport",
       nativeWayland: "Affichage natif du bureau (Wayland)",
@@ -450,6 +472,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "Architectures",
       runtime: "Environnement",
       license: "Licence",
+      proprietary: "Propriétaire",
+      viewLicense: "Voir la licence",
+      licenseModalTitle: (name) => `Licence de ${name}`,
+      proprietaryNotice:
+        "Cette application est un logiciel propriétaire distribué selon les conditions et le contrat de licence officiels de son éditeur. Le code source n'est pas sous licence libre.",
+      openVendorTerms: "Lire les conditions officielles de l'éditeur",
+      spdxReference: "Voir le texte complet de la licence SPDX",
+      close: "Fermer",
       projectWebsite: "Site du projet",
       reportIssue: "Signaler un problème",
       viewManifest: "Voir le manifeste sur GitHub",
@@ -605,6 +635,9 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "Anleitung",
       about: (name) => `Über ${name}`,
       releaseNotes: "Versionshinweise",
+      showOlderReleases: (n) =>
+        n === 1 ? "1 ältere Version anzeigen" : `${n} ältere Versionen anzeigen`,
+      hideOlderReleases: "Ältere Versionen ausblenden",
       trustTitle: "Vertrauen & Prüfung",
       hardwareTested: "Auf Hardware geprüft von Flatport",
       nativeWayland: "Native Desktop-Anzeige (Wayland)",
@@ -636,6 +669,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "Architekturen",
       runtime: "Laufzeitumgebung",
       license: "Lizenz",
+      proprietary: "Proprietär",
+      viewLicense: "Lizenz anzeigen",
+      licenseModalTitle: (name) => `Lizenz für ${name}`,
+      proprietaryNotice:
+        "Diese Anwendung ist proprietäre Software und unterliegt den offiziellen Lizenz- und Nutzungsbedingungen des Herstellers. Der Quellcode steht nicht unter einer freien Lizenz.",
+      openVendorTerms: "Offizielle Lizenzbedingungen öffnen",
+      spdxReference: "Vollständigen SPDX-Lizenztext ansehen",
+      close: "Schließen",
       projectWebsite: "Projekt-Website",
       reportIssue: "Problem melden",
       viewManifest: "Manifest auf GitHub ansehen",
@@ -791,6 +832,9 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "Guía de instalación",
       about: (name) => `Acerca de ${name}`,
       releaseNotes: "Notas de la versión",
+      showOlderReleases: (n) =>
+        n === 1 ? "Mostrar 1 versión anterior" : `Mostrar ${n} versiones anteriores`,
+      hideOlderReleases: "Ocultar versiones anteriores",
       trustTitle: "Confianza y verificación",
       hardwareTested: "Probada en hardware real por Flatport",
       nativeWayland: "Soporte nativo de escritorio (Wayland)",
@@ -822,6 +866,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "Arquitecturas",
       runtime: "Entorno",
       license: "Licencia",
+      proprietary: "Propietaria",
+      viewLicense: "Ver licencia",
+      licenseModalTitle: (name) => `Licencia de ${name}`,
+      proprietaryNotice:
+        "Esta aplicación es software propietario distribuido bajo los términos y el acuerdo de licencia oficiales del fabricante. El código fuente no tiene licencia abierta para modificación o redistribución.",
+      openVendorTerms: "Leer los términos y licencia oficiales",
+      spdxReference: "Ver texto completo de la licencia SPDX",
+      close: "Cerrar",
       projectWebsite: "Sitio del proyecto",
       reportIssue: "Reportar un problema",
       viewManifest: "Ver manifiesto en GitHub",
@@ -977,6 +1029,8 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "導入ガイド",
       about: (name) => `${name} について`,
       releaseNotes: "リリースノート",
+      showOlderReleases: (n) => `過去のリリース ${n} 件を表示`,
+      hideOlderReleases: "過去のリリースを非表示",
       trustTitle: "信頼性と検証",
       hardwareTested: "Flatportで実機テスト済み",
       nativeWayland: "ネイティブWayland表示に対応",
@@ -1008,6 +1062,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "対応アーキテクチャ",
       runtime: "ランタイム",
       license: "ライセンス",
+      proprietary: "プロプライエタリ",
+      viewLicense: "ライセンスを表示",
+      licenseModalTitle: (name) => `${name} ライセンス`,
+      proprietaryNotice:
+        "このアプリは開発元の公式ライセンスおよび利用規約に基づいて提供されるプロプライエタリソフトウェアです。ソースコードはオープンソースとして公開されていません。",
+      openVendorTerms: "公式ライセンス・利用規約を開く",
+      spdxReference: "SPDX公式ライセンス全文を見る",
+      close: "閉じる",
       projectWebsite: "公式サイト",
       reportIssue: "問題を報告",
       viewManifest: "GitHubでマニフェストを見る",
@@ -1163,6 +1225,8 @@ const MESSAGES: Record<Locale, Messages> = {
       setupGuideBtn: "安装指南",
       about: (name) => `关于 ${name}`,
       releaseNotes: "更新日志",
+      showOlderReleases: (n) => `显示 ${n} 个历史版本`,
+      hideOlderReleases: "收起历史版本",
       trustTitle: "信任与验证",
       hardwareTested: "已通过 Flatport 真机测试",
       nativeWayland: "原生桌面显示支持（Wayland）",
@@ -1194,6 +1258,14 @@ const MESSAGES: Record<Locale, Messages> = {
       architectures: "支持架构",
       runtime: "运行环境",
       license: "开源协议",
+      proprietary: "专有软件",
+      viewLicense: "查看许可证",
+      licenseModalTitle: (name) => `${name} 许可证`,
+      proprietaryNotice:
+        "此应用为专有软件，遵循开发商的官方许可协议与服务条款分发，源代码未以开源协议开放修改或再分发。",
+      openVendorTerms: "查看官方许可协议与条款",
+      spdxReference: "查看完整 SPDX 许可证文本",
+      close: "关闭",
       projectWebsite: "项目官网",
       reportIssue: "反馈问题",
       viewManifest: "在 GitHub 查看清单",
