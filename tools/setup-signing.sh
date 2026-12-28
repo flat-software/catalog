@@ -44,7 +44,7 @@ gpg --homedir "$TMP_GNUPG" --armor --export "$FPR" > "$ROOT/keys/signing-public.
 GPG_B64="$(gpg --homedir "$TMP_GNUPG" --export "$FPR" | base64 | tr -d '\n')"
 
 # 2. Write OSTree repo.flatpakrepo
-cat > "$ROOT/website/packages/home/public/repo.flatpakrepo" <<EOF
+cat > "$ROOT/website/public/repo.flatpakrepo" <<EOF
 [Flatpak Repo]
 Title=FlatPort
 Comment=Curated, patched, and hardware-validated Linux desktop apps
@@ -67,5 +67,5 @@ if [ -n "${BACKUP_DIR:-}" ]; then
   echo "Backed up private key to $BACKUP_DIR/flat-ostree-${FPR}.private.asc (move to password manager and shred local copy)."
 fi
 
-echo "Done! Public key written to keys/signing-public.asc and website/packages/home/public/repo.flatpakrepo."
+echo "Done! Public key written to keys/signing-public.asc and website/public/repo.flatpakrepo."
 echo "GitHub Actions secret OSTREE_GPG_PRIVATE_KEY and variable OSTREE_GPG_KEY_ID configured on $GH_REPO."

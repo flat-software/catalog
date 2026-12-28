@@ -28,7 +28,7 @@ python3 tools/validate.py
 # Compile translations/*.json into AppStream xml:lang entries in metainfo.xml
 python3 tools/compile-i18n.py
 
-# Sync icons, screenshots, and catalog.json into website/packages/home/public/
+# Sync icons, screenshots, and catalog.json into website/public/
 python3 tools/sync-website.py
 ```
 
