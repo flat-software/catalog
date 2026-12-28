@@ -1,5 +1,5 @@
 import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
-import {type FC, useState} from "react";
+import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
 import {useLocale} from "../lib/i18n";
@@ -23,6 +23,7 @@ const Stage = tiwi.div`
 `;
 
 const StageFrame = tiwi.div`
+  group
   relative
   flex
   aspect-[16/10]
@@ -51,6 +52,12 @@ const NavArrow = tiwi(ButtonBase)`
   text-white
   backdrop-blur-sm
   hover:bg-black/80
+  opacity-0
+  group-hover:opacity-100
+  group-focus-within:opacity-100
+  focus-visible:opacity-100
+  transition-[opacity,background-color]
+  duration-150
   ${{
     side: {
       left: `left-3`,
@@ -73,6 +80,12 @@ const ExpandButton = tiwi(ButtonBase)`
   text-white
   backdrop-blur-sm
   hover:bg-black/80
+  opacity-0
+  group-hover:opacity-100
+  group-focus-within:opacity-100
+  focus-visible:opacity-100
+  transition-[opacity,background-color]
+  duration-150
 `;
 
 const CaptionBar = tiwi.div`
@@ -134,11 +147,57 @@ const LightboxCloseBtn = tiwi(ButtonBase)`
   absolute
   top-5
   right-5
+  z-10
   size-10
   rounded-full
-  bg-white/15
-  text-white
+  bg-white/10
+  text-white/80
+  backdrop-blur-sm
   hover:bg-white/25
+  hover:text-white
+`;
+
+const LightboxNavArrow = tiwi(ButtonBase)`
+  pointer-events-auto
+  absolute
+  top-1/2
+  -translate-y-1/2
+  z-10
+  size-11
+  rounded-full
+  bg-white/10
+  text-white/80
+  backdrop-blur-sm
+  hover:bg-white/25
+  hover:text-white
+  ${{
+    side: {
+      left: `left-4 sm:left-6`,
+      right: `right-4 sm:right-6`,
+    },
+  }}
+`;
+
+const LightboxCaption = tiwi.div`
+  pointer-events-auto
+  absolute
+  bottom-5
+  left-1/2
+  -translate-x-1/2
+  z-10
+  flex
+  max-w-[min(90vw,42rem)]
+  items-center
+  gap-3
+  rounded-full
+  bg-black/65
+  px-4
+  py-2
+  text-xs
+  text-white/90
+  ring-1
+  ring-white/15
+  backdrop-blur-md
 `;
 
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
@@ -149,6 +208,29 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  const hasMultiple = screenshots.length > 1;
+
+  useEffect(() => {
+    if (!lightboxOpen || !hasMultiple) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setIndex((i) => (i - 1 + screenshots.length) % screenshots.length);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setIndex((i) => (i + 1) % screenshots.length);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxOpen, hasMultiple, screenshots.length]);
+
   if (screenshots.length === 0) {
     return null;
   }
@@ -156,7 +238,6 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const current = screenshots[index] ?? screenshots[0];
   const caption =
     current.captions[locale] ?? current.captions.en ?? `${appName} screenshot ${index + 1}`;
-  const hasMultiple = screenshots.length > 1;
 
   const prev = () => setIndex((i) => (i - 1 + screenshots.length) % screenshots.length);
   const next = () => setIndex((i) => (i + 1) % screenshots.length);
@@ -231,11 +312,46 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         >
           <X size={20} />
         </DialogClose>
+
+        {hasMultiple ? (
+          <>
+            <LightboxNavArrow
+              $side="left"
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous screenshot"
+            >
+              <ChevronLeft size={22} />
+            </LightboxNavArrow>
+            <LightboxNavArrow
+              $side="right"
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next screenshot"
+            >
+              <ChevronRight size={22} />
+            </LightboxNavArrow>
+          </>
+        ) : null}
+
         <img
           src={current.path}
           alt={caption}
-          className="pointer-events-auto max-h-[90vh] max-w-[94vw] rounded-xl object-contain shadow-2xl"
+          className="pointer-events-auto max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl object-contain shadow-2xl"
         />
+
+        <LightboxCaption onClick={(e) => e.stopPropagation()}>
+          <span className="truncate">{caption}</span>
+          {hasMultiple ? (
+            <span className="shrink-0 font-mono text-[11px] text-white/65">
+              {index + 1} / {screenshots.length}
+            </span>
+          ) : null}
+        </LightboxCaption>
       </BareDialog>
     </div>
   );
