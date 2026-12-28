@@ -303,9 +303,10 @@ function parseMetainfo(filePath: string) {
 }
 
 let cachedApps: CatalogApp[] | null = null;
+let cachedAt = 0;
 
 export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
-  if (cachedApps && !copyMedia) {
+  if (cachedApps && !copyMedia && Date.now() - cachedAt < 5_000) {
     return cachedApps;
   }
 
@@ -432,6 +433,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   }
 
   cachedApps = apps;
+  cachedAt = Date.now();
 
   if (copyMedia) {
     const publicPayload = {
