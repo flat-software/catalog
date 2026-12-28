@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync catalog app metadata, icons, and screenshots into website/packages/home/public/."""
+"""Sync catalog app metadata, icons, and screenshots into website/public/ and website/src/data/."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS_DIR = ROOT / "apps"
-PUBLIC_DIR = ROOT / "website" / "packages" / "home" / "public"
+PUBLIC_DIR = ROOT / "website" / "public"
+DATA_DIR = ROOT / "website" / "src" / "data"
 MEDIA_DIR = PUBLIC_DIR / "media"
 SITE_ORIGIN = "https://flatport.org"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -184,11 +185,13 @@ def main() -> int:
         info = parse_metainfo(metainfo_path)
 
         icon_url = None
+        icon_path = None
         best_icon = pick_best_icon(app_dir)
         if best_icon:
             dest_icon = app_media / f"icon{best_icon.suffix.lower()}"
             shutil.copy2(best_icon, dest_icon)
-            icon_url = f"{SITE_ORIGIN}/media/{app_id}/{dest_icon.name}"
+            icon_path = f"/media/{app_id}/{dest_icon.name}"
+            icon_url = f"{SITE_ORIGIN}{icon_path}"
 
         shots_out = []
         store_shots = (meta.get("store") or {}).get("screenshots") or []
@@ -203,8 +206,10 @@ def main() -> int:
             dims = image_dimensions(src)
             w, h = dims if dims else (None, None)
             caps = info["captions"][idx] if idx < len(info["captions"]) else {}
+            shot_path = f"/media/{app_id}/screenshots/{src.name}"
             shots_out.append({
-                "url": f"{SITE_ORIGIN}/media/{app_id}/screenshots/{src.name}",
+                "path": shot_path,
+                "url": f"{SITE_ORIGIN}{shot_path}",
                 "width": w,
                 "height": h,
                 "retina": bool(w and w >= 2000),
@@ -238,6 +243,7 @@ def main() -> int:
             "runtime": meta["runtime"],
             "validation": val,
             "icon": icon_url,
+            "icon_path": icon_path,
             "screenshots": shots_out,
             "latest_release": info["releases"][0] if info["releases"] else None,
             "releases": info["releases"],
@@ -246,11 +252,17 @@ def main() -> int:
     catalog_payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(catalog_apps),
+        "repo_url": "https://dl.flatport.org/repo/",
+        "repo_manifest_url": f"{SITE_ORIGIN}/repo.flatpakrepo",
         "apps": catalog_apps,
     }
+    serialized = json.dumps(catalog_payload, indent=2, ensure_ascii=False) + "\n"
     out_file = PUBLIC_DIR / "catalog.json"
-    out_file.write_text(json.dumps(catalog_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + media/")
+    out_file.write_text(serialized, encoding="utf-8")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data_file = DATA_DIR / "catalog.json"
+    data_file.write_text(serialized, encoding="utf-8")
+    print(f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + {data_file.relative_to(ROOT)} + media/")
     return 0
 
 
