@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import struct
 import xml.etree.ElementTree as ET
@@ -49,6 +50,62 @@ DISCLOSURE_LABELS = {
     "xwayland-required": "Runs via compatibility mode (upstream does not yet support native Wayland)",
     "proprietary-extra-data": "Downloads the official vendor binary at install time and verifies its checksum",
 }
+
+
+VALID_PROVENANCE = {"source", "repackaged", "extra-data"}
+
+
+def resolve_provenance(raw_provenance: object, packaging: str) -> str:
+    if isinstance(raw_provenance, str) and raw_provenance in VALID_PROVENANCE:
+        return raw_provenance
+    return "extra-data" if packaging == "extra-data" else "repackaged"
+
+
+def _strip_yaml_scalar(raw: str) -> str:
+    trimmed = raw.strip()
+    if not trimmed:
+        return ""
+    if trimmed[0] in ('"', "'"):
+        quote = trimmed[0]
+        end_idx = trimmed.find(quote, 1)
+        return trimmed[1:end_idx].strip() if end_idx > 0 else trimmed[1:].strip()
+    return trimmed.split("#", 1)[0].strip()
+
+
+def manifest_has_network_access(manifest_path: Path) -> bool:
+    if not manifest_path.is_file():
+        return True
+    raw = manifest_path.read_text(encoding="utf-8")
+    if manifest_path.suffix.lower() == ".json":
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return True
+        finish_args = parsed.get("finish-args")
+        return isinstance(finish_args, list) and "--share=network" in finish_args
+
+    in_finish_args = False
+    for line in raw.splitlines():
+        if not in_finish_args:
+            match = re.match(r"^finish-args\s*:(.*)$", line)
+            if match:
+                rest = match.group(1).strip()
+                if rest and not rest.startswith("#") and rest.startswith("["):
+                    close_idx = rest.find("]")
+                    inner = rest[1:close_idx] if close_idx >= 0 else rest[1:]
+                    return any(_strip_yaml_scalar(item) == "--share=network" for item in inner.split(","))
+                in_finish_args = True
+            continue
+
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line[0].isspace() and not line.startswith("-"):
+            break
+        item_match = re.match(r"^-\s+(.*)$", stripped)
+        if item_match and _strip_yaml_scalar(item_match.group(1)) == "--share=network":
+            return True
+    return False
 
 
 def image_dimensions(path: Path) -> tuple[int, int] | None:
@@ -179,6 +236,9 @@ def main() -> int:
 
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         app_id = meta["id"]
+        manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
+        network_access = manifest_has_network_access(app_dir / manifest_name)
+        provenance = resolve_provenance(meta.get("provenance"), meta["packaging"])
         app_media = MEDIA_DIR / app_id
         app_media.mkdir(parents=True, exist_ok=True)
 
@@ -239,6 +299,8 @@ def main() -> int:
             "categories": info["categories"],
             "urls": info["urls"],
             "packaging": meta["packaging"],
+            "provenance": provenance,
+            "network_access": network_access,
             "arches": meta["arches"],
             "runtime": meta["runtime"],
             "validation": val,

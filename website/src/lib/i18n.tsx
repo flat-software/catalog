@@ -1,5 +1,5 @@
 import {createContext, type FC, type ReactNode, useContext, useEffect, useState} from "react";
-import type {TierBadgeId} from "../data/types";
+import type {AppProvenance, TierBadgeId} from "../data/types";
 
 export const SUPPORTED_LOCALES = ["en", "fr", "de", "es", "ja", "zh-Hans"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -71,8 +71,9 @@ interface Messages {
     x11Compat: string;
     strictSandbox: string;
     disclosedSandbox: string;
-    extraDataNote: string;
-    hostedNote: string;
+    worksOffline: string;
+    worksOfflineTrust: string;
+    provenanceTrust: Record<AppProvenance, string>;
     reviewedPermissions: string;
     learnTiers: string;
     packageDetails: string;
@@ -80,12 +81,17 @@ interface Messages {
     packaging: string;
     packagingVendor: string;
     packagingHosted: string;
+    provenance: string;
+    provenanceLabel: Record<AppProvenance, string>;
+    autoUpdaters: string;
+    autoUpdatersValue: string;
     architectures: string;
     runtime: string;
     license: string;
     projectWebsite: string;
     reportIssue: string;
     viewManifest: string;
+    buildProvenanceCi: string;
     retina: string;
     zoom: string;
     moreBy: (name: string) => string;
@@ -233,8 +239,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "Runs via X11 compatibility mode",
       strictSandbox: "Tightest privacy sandbox (no extra host permissions)",
       disclosedSandbox: "Reviewed sandbox with specific permissions below",
-      extraDataNote: "Official vendor installer verified by SHA-256 at install time",
-      hostedNote: "Full binaries hosted and GPG-signed by Flatport",
+      worksOffline: "Works offline",
+      worksOfflineTrust: "Works offline — no internet access granted in sandbox",
+      provenanceTrust: {
+        source: "Built from public source code in transparent CI",
+        repackaged: "Official upstream release repackaged & signed by Flatport",
+        "extra-data": "Downloads official vendor binary at install time with SHA-256 verification",
+      },
       reviewedPermissions: "Reviewed Permissions & Notes",
       learnTiers: "Learn how Gold, Silver & Compatible tiers work →",
       packageDetails: "Package Details",
@@ -242,12 +253,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "Packaging",
       packagingVendor: "Verified Vendor Download",
       packagingHosted: "Flatport Hosted",
+      provenance: "Provenance",
+      provenanceLabel: {
+        source: "Built from source",
+        repackaged: "Repackaged upstream",
+        "extra-data": "Vendor binary (SHA-256)",
+      },
+      autoUpdaters: "Auto-updaters",
+      autoUpdatersValue: "Disabled · updates via Flatpak",
       architectures: "Architectures",
       runtime: "Runtime",
       license: "License",
       projectWebsite: "Project Website",
       reportIssue: "Report an Issue",
       viewManifest: "View Manifest on GitHub",
+      buildProvenanceCi: "Build provenance & CI runs",
       retina: "Retina",
       zoom: "Zoom",
       moreBy: (name) => `More by ${name}`,
@@ -405,8 +425,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "Exécutée via le mode de compatibilité X11",
       strictSandbox: "Bac à sable strict (aucune permission hôte supplémentaire)",
       disclosedSandbox: "Bac à sable vérifié avec les permissions ci-dessous",
-      extraDataNote: "Installeur officiel vérifié par SHA-256 à l'installation",
-      hostedNote: "Binaires complets hébergés et signés GPG par Flatport",
+      worksOffline: "Fonctionne hors ligne",
+      worksOfflineTrust: "Fonctionne hors ligne — aucun accès réseau accordé au bac à sable",
+      provenanceTrust: {
+        source: "Compilée depuis le code source public via CI transparente",
+        repackaged: "Version officielle amont réempaquetée et signée par Flatport",
+        "extra-data": "Télécharge le binaire officiel de l'éditeur à l'installation avec vérification SHA-256",
+      },
       reviewedPermissions: "Permissions et remarques vérifiées",
       learnTiers: "Comment fonctionnent les niveaux Or, Argent et Compatible →",
       packageDetails: "Détails du paquet",
@@ -414,12 +439,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "Distribution",
       packagingVendor: "Téléchargement éditeur vérifié",
       packagingHosted: "Hébergé par Flatport",
+      provenance: "Provenance",
+      provenanceLabel: {
+        source: "Compilée des sources",
+        repackaged: "Amont réempaqueté",
+        "extra-data": "Binaire éditeur (SHA-256)",
+      },
+      autoUpdaters: "Mises à jour auto",
+      autoUpdatersValue: "Désactivées · via Flatpak",
       architectures: "Architectures",
       runtime: "Environnement",
       license: "Licence",
       projectWebsite: "Site du projet",
       reportIssue: "Signaler un problème",
       viewManifest: "Voir le manifeste sur GitHub",
+      buildProvenanceCi: "Provenance et builds CI",
       retina: "Retina",
       zoom: "Agrandir",
       moreBy: (name) => `Autres apps de ${name}`,
@@ -577,8 +611,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "Läuft im X11-Kompatibilitätsmodus",
       strictSandbox: "Strengste Datenschutz-Sandbox (keine zusätzlichen Host-Rechte)",
       disclosedSandbox: "Geprüfte Sandbox mit den unten genannten Berechtigungen",
-      extraDataNote: "Offizielles Herstellerpaket bei Installation per SHA-256 geprüft",
-      hostedNote: "Vollständige Binärdateien von Flatport gehostet und GPG-signiert",
+      worksOffline: "Offline nutzbar",
+      worksOfflineTrust: "Funktioniert offline — kein Internetzugriff in der Sandbox",
+      provenanceTrust: {
+        source: "Aus öffentlichem Quellcode in transparenter CI gebaut",
+        repackaged: "Offizielles Upstream-Release von Flatport neu paketiert & signiert",
+        "extra-data": "Lädt bei der Installation das offizielle Herstellerpaket mit SHA-256-Prüfung",
+      },
       reviewedPermissions: "Geprüfte Berechtigungen & Hinweise",
       learnTiers: "Wie Gold, Silber & Kompatibel funktionieren →",
       packageDetails: "Paketdetails",
@@ -586,12 +625,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "Paketierung",
       packagingVendor: "Geprüfter Hersteller-Download",
       packagingHosted: "Flatport-gehostet",
+      provenance: "Herkunft",
+      provenanceLabel: {
+        source: "Aus Quellcode gebaut",
+        repackaged: "Upstream neu paketiert",
+        "extra-data": "Herstellerpaket (SHA-256)",
+      },
+      autoUpdaters: "Auto-Updater",
+      autoUpdatersValue: "Deaktiviert · Updates via Flatpak",
       architectures: "Architekturen",
       runtime: "Laufzeitumgebung",
       license: "Lizenz",
       projectWebsite: "Projekt-Website",
       reportIssue: "Problem melden",
       viewManifest: "Manifest auf GitHub ansehen",
+      buildProvenanceCi: "Build-Herkunft & CI-Läufe",
       retina: "Retina",
       zoom: "Vergrößern",
       moreBy: (name) => `Mehr von ${name}`,
@@ -749,8 +797,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "Se ejecuta en modo de compatibilidad X11",
       strictSandbox: "Aislamiento estricto (sin permisos extra en el sistema)",
       disclosedSandbox: "Aislamiento revisado con los permisos indicados abajo",
-      extraDataNote: "Instalador oficial verificado por SHA-256 al instalar",
-      hostedNote: "Binarios completos alojados y firmados con GPG por Flatport",
+      worksOffline: "Funciona sin conexión",
+      worksOfflineTrust: "Funciona sin conexión — sin acceso a internet en el aislamiento",
+      provenanceTrust: {
+        source: "Compilada desde código fuente público en CI transparente",
+        repackaged: "Lanzamiento oficial reempaquetado y firmado por Flatport",
+        "extra-data": "Descarga el binario oficial del fabricante al instalar con verificación SHA-256",
+      },
       reviewedPermissions: "Permisos y notas revisadas",
       learnTiers: "Cómo funcionan Oro, Plata y Compatible →",
       packageDetails: "Detalles del paquete",
@@ -758,12 +811,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "Empaquetado",
       packagingVendor: "Descarga oficial verificada",
       packagingHosted: "Alojado por Flatport",
+      provenance: "Procedencia",
+      provenanceLabel: {
+        source: "Compilada de fuentes",
+        repackaged: "Oficial reempaquetada",
+        "extra-data": "Binario oficial (SHA-256)",
+      },
+      autoUpdaters: "Autoactualizadores",
+      autoUpdatersValue: "Desactivados · vía Flatpak",
       architectures: "Arquitecturas",
       runtime: "Entorno",
       license: "Licencia",
       projectWebsite: "Sitio del proyecto",
       reportIssue: "Reportar un problema",
       viewManifest: "Ver manifiesto en GitHub",
+      buildProvenanceCi: "Procedencia y compilaciones CI",
       retina: "Retina",
       zoom: "Ampliar",
       moreBy: (name) => `Más de ${name}`,
@@ -921,8 +983,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "X11互換モードで動作",
       strictSandbox: "最厳格サンドボックス（追加ホスト権限なし）",
       disclosedSandbox: "以下の審査済み権限のみを許可",
-      extraDataNote: "公式インストーラをインストール時にSHA-256検証",
-      hostedNote: "Flatportが全バイナリをホスト・GPG署名",
+      worksOffline: "オフライン動作",
+      worksOfflineTrust: "オフライン動作 — サンドボックスにネットワーク権限なし",
+      provenanceTrust: {
+        source: "公開ソースコードから透明なCIでビルド",
+        repackaged: "公式アップストリーム版をFlatportが再パッケージ・署名",
+        "extra-data": "インストール時に公式バイナリを取得しSHA-256検証",
+      },
       reviewedPermissions: "審査済みの権限と補足",
       learnTiers: "Gold / Silver / Compatible ティアの詳細 →",
       packageDetails: "パッケージ詳細",
@@ -930,12 +997,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "配布方式",
       packagingVendor: "公式バイナリ検証取得",
       packagingHosted: "Flatportホスト",
+      provenance: "ビルド元",
+      provenanceLabel: {
+        source: "ソースからビルド",
+        repackaged: "公式版の再パッケージ",
+        "extra-data": "公式バイナリ (SHA-256)",
+      },
+      autoUpdaters: "内蔵アップデータ",
+      autoUpdatersValue: "無効 · Flatpak経由で更新",
       architectures: "対応アーキテクチャ",
       runtime: "ランタイム",
       license: "ライセンス",
       projectWebsite: "公式サイト",
       reportIssue: "問題を報告",
       viewManifest: "GitHubでマニフェストを見る",
+      buildProvenanceCi: "ビルド来歴とCI実行履歴",
       retina: "Retina",
       zoom: "拡大",
       moreBy: (name) => `${name} のその他のアプリ`,
@@ -1093,8 +1169,13 @@ const MESSAGES: Record<Locale, Messages> = {
       x11Compat: "通过 X11 兼容模式运行",
       strictSandbox: "最严格隐私沙盒（无额外宿主机权限）",
       disclosedSandbox: "已审核沙盒，仅含下方列明权限",
-      extraDataNote: "安装时校验官方发行包 SHA-256",
-      hostedNote: "完整二进制文件由 Flatport 托管并 GPG 签名",
+      worksOffline: "支持离线",
+      worksOfflineTrust: "支持离线 — 沙盒未授予任何网络访问权限",
+      provenanceTrust: {
+        source: "在透明 CI 中由公开源代码构建",
+        repackaged: "官方上游发行版由 Flatport 重新打包并签名",
+        "extra-data": "安装时下载官方发行包并进行 SHA-256 校验",
+      },
       reviewedPermissions: "已审核权限与说明",
       learnTiers: "了解金牌、银牌与兼容等级如何划分 →",
       packageDetails: "软件包信息",
@@ -1102,12 +1183,21 @@ const MESSAGES: Record<Locale, Messages> = {
       packaging: "分发方式",
       packagingVendor: "官方校验下载",
       packagingHosted: "Flatport 托管",
+      provenance: "构建来源",
+      provenanceLabel: {
+        source: "源码构建",
+        repackaged: "上游重打包",
+        "extra-data": "官方发行包 (SHA-256)",
+      },
+      autoUpdaters: "内置更新器",
+      autoUpdatersValue: "已禁用 · 通过 Flatpak 更新",
       architectures: "支持架构",
       runtime: "运行环境",
       license: "开源协议",
       projectWebsite: "项目官网",
       reportIssue: "反馈问题",
       viewManifest: "在 GitHub 查看清单",
+      buildProvenanceCi: "构建来源与 CI 记录",
       retina: "高清",
       zoom: "查看大图",
       moreBy: (name) => `${name} 的更多应用`,
