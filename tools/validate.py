@@ -20,6 +20,33 @@ VALID_PACKAGING = {"hosted", "hosted-oci", "extra-data"}
 VALID_BADGES = {"gold", "silver", "compatible", "pending"}
 VALID_WAYLAND = {"native", "xwayland-required"}
 VALID_SANDBOX = {"strict", "disclosed"}
+HARDWARE_VERIFIED_ENVS = {"wayland-hardware-verified", "wayland-nvidia"}
+
+
+def expected_flatport_custom(meta: dict) -> dict[str, str]:
+    val = meta.get("validation") or {}
+    out: dict[str, str] = {}
+    for src_key, dst_key in (("badge", "FlatPort::tier"), ("wayland", "FlatPort::wayland"), ("sandbox", "FlatPort::sandbox")):
+        if val.get(src_key):
+            out[dst_key] = str(val[src_key])
+    disclosures = [str(d).strip() for d in (val.get("disclosures") or []) if str(d).strip()]
+    if disclosures:
+        out["FlatPort::disclosures"] = ",".join(disclosures)
+    tested = val.get("tested") or {}
+    if val.get("badge") != "pending" and str(tested.get("environment") or "") in HARDWARE_VERIFIED_ENVS:
+        t_ver = str(tested.get("version") or "").strip()
+        t_arches = tested.get("arch") or []
+        if isinstance(t_arches, str):
+            t_arches = [t_arches]
+        t_arches = [str(a).strip() for a in t_arches if str(a).strip()]
+        t_date = str(tested.get("date") or "").strip()
+        if t_ver:
+            out["FlatPort::tested-version"] = t_ver
+        if t_arches:
+            out["FlatPort::tested-arch"] = ",".join(t_arches)
+        if t_date:
+            out["FlatPort::tested-date"] = t_date
+    return out
 
 FORBIDDEN_FINISH_ARGS = [
     (re.compile(r"--talk-name=org\.freedesktop\.Flatpak\b"), "host command execution (flatpak-spawn) is not allowed"),
@@ -143,6 +170,20 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             screenshots = root.findall("./screenshots/screenshot")
             if not screenshots:
                 errors.append(f"{app_id}: metainfo must define at least one screenshot")
+            # Enforce FlatPort::* <custom> keys strictly match flatsoftware.json (prevent spoofing/drift)
+            actual_fp_custom: dict[str, str] = {}
+            for el in root.findall("./custom/value"):
+                k = el.get("key") or ""
+                if k.startswith("FlatPort::"):
+                    if k in actual_fp_custom:
+                        errors.append(f"{app_id}: duplicate AppStream <custom> key {k!r}")
+                    actual_fp_custom[k] = (el.text or "").strip()
+            expected_fp_custom = expected_flatport_custom(meta)
+            if actual_fp_custom != expected_fp_custom:
+                errors.append(
+                    f"{app_id}: metainfo <custom> FlatPort::* keys out of sync with flatsoftware.json "
+                    f"(run python3 tools/sync-metainfo-custom.py)"
+                )
         except ET.ParseError as e:
             errors.append(f"{app_id}: invalid XML in {metainfo_path.name}: {e}")
 
