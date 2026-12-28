@@ -1,32 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <clipPath id="fp-tile-clip"><rect x="72" y="72" width="880" height="880" rx="140" ry="140"/></clipPath>
-    <linearGradient id="fp-sel-bottom" x1="72" y1="952" x2="952" y2="952" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#724B93"/>
-      <stop offset="0.08" stop-color="#5D4689"/>
-      <stop offset="0.92" stop-color="#1B3C63"/>
-      <stop offset="1" stop-color="#1B4374"/>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-sel-bg" x1="120" y1="100" x2="910" y2="920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C25ED1"/>
+      <stop offset="0.48" stop-color="#766BF0"/>
+      <stop offset="1" stop-color="#2E80EA"/>
     </linearGradient>
-    <linearGradient id="fp-sel-face" x1="952" y1="660" x2="88" y2="240" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3584E4"/>
-      <stop offset="1" stop-color="#C061CB"/>
+    <radialGradient id="fp-sel-glow" cx="310" cy="240" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fp-sel-obj" x1="274" y1="274" x2="650" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#DFE6F2" stop-opacity="0.90"/>
     </linearGradient>
-    <filter id="fp-sel-shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0B162C" flood-opacity="0.32"/>
+    <filter id="fp-sel-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#141838" flood-opacity="0.26"/>
+    </filter>
+    <filter id="fp-sel-cursor-sh" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0D122B" flood-opacity="0.38"/>
     </filter>
   </defs>
   <g clip-path="url(#fp-tile-clip)">
-    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-sel-face)"/>
-    <g transform="translate(96 96) scale(4.160000) translate(-28 -28)">
-      <rect x="0" y="202" width="256" height="54" fill="url(#fp-sel-bottom)" opacity="0.55"/>
-      <rect x="-73" y="-61" width="208" height="196" rx="85" fill="#D9D9D9" stroke="#00BD58" stroke-width="10"/>
-      <rect x="-21" y="-25" width="156" height="160" fill="none" stroke="#00BD58" stroke-width="10"/>
-      <path d="M123 123H145V145H123V123Z" fill="white" stroke="#00BD58" stroke-width="10"/>
-    </g>
-    <g transform="translate(537 537) scale(3.660800) translate(-134 -134)" filter="url(#fp-sel-shadow)">
-      <path d="M167.803 227.507L131.466 136.666C130.16 133.401 133.401 130.16 136.666 131.466L227.507 167.803C231.201 169.28 230.707 174.659 226.806 175.439L186.615 183.477C185.031 183.794 183.794 185.031 183.477 186.615L175.439 226.806C174.659 230.707 169.28 231.201 167.803 227.507Z" fill="#0B0F17"/>
-      <path d="M178.574 185.634L171.196 222.526L136.975 136.975L222.526 171.196L185.634 178.574C182.071 179.287 179.287 182.072 178.574 185.634Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+    <!-- Luminous purple-to-blue bleed tile (72..952, r=140) -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-sel-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-sel-glow)"/>
+
+    <!-- Selected vector object + crisp emerald selection marquee with 4 corner handles -->
+    <g filter="url(#fp-sel-soft)">
+      <rect x="274" y="274" width="376" height="376" rx="110" ry="110" fill="url(#fp-sel-obj)"/>
+      <rect x="274" y="274" width="376" height="376" fill="none" stroke="#00D96C" stroke-width="22" stroke-linejoin="miter"/>
+      <!-- 4 corner resize handles -->
+      <rect x="246" y="246" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#00D96C" stroke-width="18"/>
+      <rect x="622" y="246" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#00D96C" stroke-width="18"/>
+      <rect x="246" y="622" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#00D96C" stroke-width="18"/>
+      <rect x="622" y="622" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#00D96C" stroke-width="18"/>
     </g>
 
+    <!-- Sharp vector selection cursor pointing cleanly at bottom-right handle -->
+    <g filter="url(#fp-sel-cursor-sh)">
+      <path d="M649 658C645 648 655 638 665 642L817 703C827.4 707.2 825.9 722.2 815 724.4L739.6 739.5C735.1 740.4 731.6 743.9 730.7 748.4L715.6 823.8C713.4 834.7 698.4 836.2 694.2 825.8L649 658Z" fill="#0F1219" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
   </g>
 </svg>
