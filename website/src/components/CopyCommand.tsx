@@ -2,6 +2,7 @@ import {Check, Copy, Terminal} from "lucide-react";
 import {type FC, useState} from "react";
 import tiwi from "tiwi";
 import {useLocale} from "../lib/i18n";
+import {ButtonBase} from "./ui/Button";
 
 interface CopyCommandProps {
   command: string;
@@ -50,18 +51,14 @@ const CodeText = tiwi.code`
   [&::-webkit-scrollbar]:hidden
 `;
 
-const CopyButton = tiwi.button`
+const CopyButton = tiwi(ButtonBase)`
   shrink-0
-  inline-flex
   h-8
-  items-center
   gap-1.5
   rounded-lg
   px-2.5
   text-xs
   font-medium
-  cursor-pointer
-  transition-colors
   ${{
     tone: {
       dark: `bg-zinc-800 hover:bg-zinc-700 text-zinc-100`,

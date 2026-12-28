@@ -2,6 +2,7 @@ import {createFileRoute} from "@tanstack/react-router";
 import {Download, KeyRound, Server} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
+import {Button} from "../components/ui/Button";
 import {useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
@@ -93,28 +94,6 @@ const CommandRow = tiwi.div`
   sm:items-center
 `;
 
-const DownloadBtn = tiwi.a`
-  inline-flex
-  h-11
-  items-center
-  justify-center
-  gap-2
-  rounded-xl
-  border
-  border-coral-700/70
-  bg-coral-600
-  px-4
-  text-sm
-  font-medium
-  text-white
-  hover:bg-coral-700
-  dark:border-coral-400/50
-  dark:bg-coral-600
-  dark:hover:bg-coral-500
-  transition-colors
-  whitespace-nowrap
-`;
-
 const KeyBox = tiwi.div`
   mt-3
   rounded-xl
@@ -164,10 +143,15 @@ function SetupPage() {
           </div>
           <CommandRow>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
-            <DownloadBtn href="/repo.flatpakrepo" download="flatport.flatpakrepo">
+            <Button
+              variant="primary"
+              size="lg"
+              className="gap-2"
+              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+            >
               <Download size={15} />
               <span>{t.setupPage.downloadManifest}</span>
-            </DownloadBtn>
+            </Button>
           </CommandRow>
         </div>
       </Card>

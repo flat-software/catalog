@@ -51,7 +51,7 @@ function RootLayout() {
   return (
     <ThemeProvider>
       <LocaleProvider>
-        <div className="flex min-h-screen flex-col bg-[#faf9f7] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+        <div className="isolate flex min-h-screen flex-col bg-[#faf9f7] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
           <Header />
           <main className="flex-1">
             <Outlet />

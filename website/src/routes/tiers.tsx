@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import tiwi from "tiwi";
 import {TierBadge} from "../components/TierBadge";
+import {Button} from "../components/ui/Button";
 import {useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
@@ -223,24 +224,6 @@ const BaselineFooter = tiwi.div`
   justify-end
 `;
 
-const BrowseLink = tiwi(Link)`
-  inline-flex
-  h-10
-  items-center
-  gap-1.5
-  rounded-xl
-  bg-zinc-950
-  px-4
-  text-sm
-  font-medium
-  text-white
-  hover:bg-zinc-800
-  dark:bg-zinc-100
-  dark:text-zinc-950
-  dark:hover:bg-white
-  transition-colors
-`;
-
 const SAFETY_ICONS = [Lock, KeyRound, RefreshCw, MonitorCheck] as const;
 
 function TiersPage() {
@@ -339,10 +322,10 @@ function TiersPage() {
         </SafetyGrid>
 
         <BaselineFooter>
-          <BrowseLink to="/">
+          <Button variant="solid" size="md" render={<Link to="/" />}>
             <span>{t.tiersPage.browseAll(stats.total)}</span>
             <ArrowRight size={14} />
-          </BrowseLink>
+          </Button>
         </BaselineFooter>
       </BaselineCard>
     </Page>

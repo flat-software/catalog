@@ -9,6 +9,8 @@ import {
   useLocale,
 } from "../lib/i18n";
 import {useTheme} from "../lib/theme";
+import {Button} from "./ui/Button";
+import {Select, SelectItem} from "./ui/Select";
 
 const Bar = tiwi.header`
   sticky
@@ -82,80 +84,6 @@ const Actions = tiwi.div`
   gap-2
 `;
 
-const LocaleWrap = tiwi.label`
-  relative
-  inline-flex
-  h-9
-  items-center
-  gap-1.5
-  rounded-full
-  border
-  border-stone-200
-  bg-white
-  px-2.5
-  text-xs
-  font-medium
-  text-zinc-700
-  hover:border-stone-300
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-200
-  dark:hover:border-zinc-700
-  transition-colors
-`;
-
-const LocaleSelect = tiwi.select`
-  appearance-none
-  bg-transparent
-  pr-1
-  text-xs
-  font-medium
-  text-inherit
-  focus:outline-none
-  cursor-pointer
-`;
-
-const IconButton = tiwi.button`
-  inline-flex
-  size-9
-  items-center
-  justify-center
-  rounded-full
-  border
-  border-stone-200
-  bg-white
-  text-zinc-700
-  hover:border-stone-300
-  hover:bg-stone-50
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-200
-  dark:hover:border-zinc-700
-  dark:hover:bg-zinc-800
-  transition-colors
-  cursor-pointer
-`;
-
-const RepoDownloadButton = tiwi.a`
-  inline-flex
-  h-9
-  items-center
-  gap-1.5
-  rounded-full
-  bg-zinc-950
-  px-3.5
-  text-xs
-  sm:text-sm
-  font-medium
-  text-white
-  shadow-xs
-  hover:bg-zinc-800
-  dark:bg-zinc-100
-  dark:text-zinc-950
-  dark:hover:bg-white
-  transition-colors
-`;
-
 export const Header: FC = () => {
   const {locale, setLocale, t} = useLocale();
   const {resolved, cycle} = useTheme();
@@ -184,34 +112,42 @@ export const Header: FC = () => {
         </Nav>
 
         <Actions>
-          <LocaleWrap>
-            <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
-            <LocaleSelect
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              aria-label={t.nav.languageLabel}
-            >
-              {SUPPORTED_LOCALES.map((code) => (
-                <option key={code} value={code} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
-                  {LOCALE_LABELS[code]}
-                </option>
-              ))}
-            </LocaleSelect>
-          </LocaleWrap>
+          <Select<Locale>
+            value={locale}
+            onValueChange={setLocale}
+            label={t.nav.languageLabel}
+            selectedLabel={LOCALE_LABELS[locale]}
+            leadingIcon={
+              <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+            }
+          >
+            {SUPPORTED_LOCALES.map((code) => (
+              <SelectItem key={code} value={code}>
+                {LOCALE_LABELS[code]}
+              </SelectItem>
+            ))}
+          </Select>
 
-          <IconButton
-            type="button"
+          <Button
+            variant="outline"
+            size="icon"
+            shape="pill"
             onClick={cycle}
             aria-label={t.nav.themeLabel}
             title={t.nav.themeLabel}
           >
             {resolved === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-          </IconButton>
+          </Button>
 
-          <RepoDownloadButton href="/repo.flatpakrepo" download="flatport.flatpakrepo">
+          <Button
+            variant="solid"
+            size="sm"
+            shape="pill"
+            render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+          >
             <Download size={14} />
             <span className="hidden sm:inline">{t.nav.addRepo}</span>
-          </RepoDownloadButton>
+          </Button>
         </Actions>
       </Inner>
     </Bar>
