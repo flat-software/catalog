@@ -1,9 +1,12 @@
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
-import {ArrowLeft, Cpu, ExternalLink, ShieldCheck} from "lucide-react";
+import {ArrowLeft, Code2, Cpu, ExternalLink, ShieldCheck} from "lucide-react";
+import {useEffect, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
+import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {Button} from "../components/ui/Button";
+import {SITE_ORIGIN} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {getCatalogPublisher} from "../server/catalogFns";
 
@@ -143,10 +146,23 @@ const AppGrid = tiwi.section`
   lg:grid-cols-3
 `;
 
+const HeroActions = tiwi.div`
+  flex
+  flex-wrap
+  items-center
+  gap-2
+  shrink-0
+`;
+
 function PublisherDetailPage() {
   const pub = Route.useLoaderData();
   const {t} = useLocale();
+  const [badgeModalOpen, setBadgeModalOpen] = useState(false);
   const isMulti = pub.icons.length > 1;
+
+  useEffect(() => {
+    setBadgeModalOpen(false);
+  }, [pub.slug]);
 
   return (
     <Page>
@@ -202,16 +218,26 @@ function PublisherDetailPage() {
             </div>
           </Identity>
 
-          {pub.website ? (
+          <HeroActions>
+            {pub.website ? (
+              <Button
+                variant="secondary"
+                size="md"
+                render={<a href={pub.website} target="_blank" rel="noreferrer" />}
+              >
+                <span>{t.publishersPage.website}</span>
+                <ExternalLink size={14} className="text-zinc-400" />
+              </Button>
+            ) : null}
             <Button
-              variant="secondary"
+              variant="outline"
               size="md"
-              render={<a href={pub.website} target="_blank" rel="noreferrer" />}
+              onClick={() => setBadgeModalOpen(true)}
             >
-              <span>{t.publishersPage.website}</span>
-              <ExternalLink size={14} className="text-zinc-400" />
+              <Code2 size={14} className="text-zinc-400" />
+              <span>{t.badge.embedButton}</span>
             </Button>
-          ) : null}
+          </HeroActions>
         </HeroRow>
       </HeroCard>
 
@@ -221,6 +247,13 @@ function PublisherDetailPage() {
           <AppCard key={app.id} app={app} />
         ))}
       </AppGrid>
+
+      <EmbedBadgeModal
+        open={badgeModalOpen}
+        onOpenChange={setBadgeModalOpen}
+        targetUrl={`${SITE_ORIGIN}/publishers/${pub.slug}`}
+        targetName={pub.name}
+      />
     </Page>
   );
 }

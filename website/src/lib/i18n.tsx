@@ -64,6 +64,31 @@ interface Messages {
     copy: string;
     copied: string;
   };
+  search: {
+    trigger: string;
+    triggerLabel: string;
+    placeholder: string;
+    appsHeading: string;
+    featuredAppsHeading: string;
+    publishersHeading: string;
+    emptyTitle: string;
+    emptySubtitle: string;
+    navigateHint: string;
+    openHint: string;
+    closeHint: string;
+    clearSearch: string;
+    resultsCount: (count: number) => string;
+  };
+  badge: {
+    embedButton: string;
+    dialogTitle: string;
+    dialogSubtitle: (name: string) => string;
+    previewLabel: string;
+    lightSurface: string;
+    darkSurface: string;
+    markdownLabel: string;
+    htmlLabel: string;
+  };
   app: {
     backToCatalog: string;
     by: string;
@@ -119,6 +144,7 @@ interface Messages {
     projectWebsite: string;
     reportIssue: string;
     viewManifest: string;
+    reportPackagingIssue: string;
     buildProvenanceCi: string;
     retina: string;
     zoom: string;
@@ -262,6 +288,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "Downloads the official vendor binary at install time and verifies its checksum",
     },
     copy: {copy: "Copy", copied: "Copied"},
+    search: {
+      trigger: "Search…",
+      triggerLabel: "Search apps and publishers",
+      placeholder: "Search apps, publishers, categories, or App IDs…",
+      appsHeading: "Apps",
+      featuredAppsHeading: "Featured Apps",
+      publishersHeading: "Publishers",
+      emptyTitle: "No matching apps or publishers",
+      emptySubtitle: "Try another name, category, or App ID.",
+      navigateHint: "Navigate",
+      openHint: "Open",
+      closeHint: "Close",
+      clearSearch: "Clear search",
+      resultsCount: (count) => (count === 1 ? "1 result" : `${count} results`),
+    },
+    badge: {
+      embedButton: "Embed badge",
+      dialogTitle: "Get it on Flatport Badge",
+      dialogSubtitle: (name) =>
+        `Add an official Flatport badge to ${name}'s README or website.`,
+      previewLabel: "Preview",
+      lightSurface: "Light background",
+      darkSurface: "Dark background",
+      markdownLabel: "Markdown (GitHub README)",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "Back to Catalog",
       by: "by",
@@ -328,6 +380,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "Project Website",
       reportIssue: "Report an Issue",
       viewManifest: "View Manifest on GitHub",
+      reportPackagingIssue: "Report packaging issue",
       buildProvenanceCi: "Build provenance & CI runs",
       retina: "Retina",
       zoom: "Zoom",
@@ -481,6 +534,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "Télécharge le binaire officiel de l'éditeur à l'installation avec vérification SHA-256",
     },
     copy: {copy: "Copier", copied: "Copié"},
+    search: {
+      trigger: "Rechercher…",
+      triggerLabel: "Rechercher des applications et éditeurs",
+      placeholder: "Rechercher apps, éditeurs, catégories ou App ID…",
+      appsHeading: "Applications",
+      featuredAppsHeading: "Applications en vedette",
+      publishersHeading: "Éditeurs",
+      emptyTitle: "Aucune application ni aucun éditeur trouvé",
+      emptySubtitle: "Essayez un autre nom, une catégorie ou un App ID.",
+      navigateHint: "Naviguer",
+      openHint: "Ouvrir",
+      closeHint: "Fermer",
+      clearSearch: "Effacer la recherche",
+      resultsCount: (count) => (count === 1 ? "1 résultat" : `${count} résultats`),
+    },
+    badge: {
+      embedButton: "Intégrer le badge",
+      dialogTitle: "Badge « Get it on Flatport »",
+      dialogSubtitle: (name) =>
+        `Ajoutez un badge officiel Flatport au README ou au site de ${name}.`,
+      previewLabel: "Aperçu",
+      lightSurface: "Fond clair",
+      darkSurface: "Fond sombre",
+      markdownLabel: "Markdown (README GitHub)",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "Retour au catalogue",
       by: "par",
@@ -548,6 +627,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "Site du projet",
       reportIssue: "Signaler un problème",
       viewManifest: "Voir le manifeste sur GitHub",
+      reportPackagingIssue: "Signaler un problème d'empaquetage",
       buildProvenanceCi: "Provenance et builds CI",
       retina: "Retina",
       zoom: "Agrandir",
@@ -701,6 +781,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "Lädt bei der Installation die offizielle Herstellerdatei mit SHA-256-Prüfung",
     },
     copy: {copy: "Kopieren", copied: "Kopiert"},
+    search: {
+      trigger: "Suchen…",
+      triggerLabel: "Apps und Anbieter durchsuchen",
+      placeholder: "Apps, Anbieter, Kategorien oder App-IDs suchen…",
+      appsHeading: "Apps",
+      featuredAppsHeading: "Empfohlene Apps",
+      publishersHeading: "Anbieter",
+      emptyTitle: "Keine passenden Apps oder Anbieter",
+      emptySubtitle: "Versuche einen anderen Namen, eine Kategorie oder App-ID.",
+      navigateHint: "Navigieren",
+      openHint: "Öffnen",
+      closeHint: "Schließen",
+      clearSearch: "Suche leeren",
+      resultsCount: (count) => (count === 1 ? "1 Ergebnis" : `${count} Ergebnisse`),
+    },
+    badge: {
+      embedButton: "Badge einbetten",
+      dialogTitle: "„Get it on Flatport“-Badge",
+      dialogSubtitle: (name) =>
+        `Füge ein offizielles Flatport-Badge zur README oder Website von ${name} hinzu.`,
+      previewLabel: "Vorschau",
+      lightSurface: "Heller Hintergrund",
+      darkSurface: "Dunkler Hintergrund",
+      markdownLabel: "Markdown (GitHub-README)",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "Zurück zum Katalog",
       by: "von",
@@ -768,6 +874,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "Projekt-Website",
       reportIssue: "Problem melden",
       viewManifest: "Manifest auf GitHub ansehen",
+      reportPackagingIssue: "Paketierungsproblem melden",
       buildProvenanceCi: "Build-Herkunft & CI-Läufe",
       retina: "Retina",
       zoom: "Vergrößern",
@@ -921,6 +1028,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "Descarga el binario oficial del fabricante al instalar con verificación SHA-256",
     },
     copy: {copy: "Copiar", copied: "Copiado"},
+    search: {
+      trigger: "Buscar…",
+      triggerLabel: "Buscar aplicaciones y editores",
+      placeholder: "Buscar apps, editores, categorías o App ID…",
+      appsHeading: "Aplicaciones",
+      featuredAppsHeading: "Aplicaciones destacadas",
+      publishersHeading: "Editores",
+      emptyTitle: "No se encontraron apps ni editores",
+      emptySubtitle: "Prueba con otro nombre, categoría o App ID.",
+      navigateHint: "Navegar",
+      openHint: "Abrir",
+      closeHint: "Cerrar",
+      clearSearch: "Limpiar búsqueda",
+      resultsCount: (count) => (count === 1 ? "1 resultado" : `${count} resultados`),
+    },
+    badge: {
+      embedButton: "Insertar insignia",
+      dialogTitle: "Insignia «Get it on Flatport»",
+      dialogSubtitle: (name) =>
+        `Añade una insignia oficial de Flatport al README o sitio web de ${name}.`,
+      previewLabel: "Vista previa",
+      lightSurface: "Fondo claro",
+      darkSurface: "Fondo oscuro",
+      markdownLabel: "Markdown (README de GitHub)",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "Volver al catálogo",
       by: "por",
@@ -988,6 +1121,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "Sitio del proyecto",
       reportIssue: "Reportar un problema",
       viewManifest: "Ver manifiesto en GitHub",
+      reportPackagingIssue: "Reportar problema de empaquetado",
       buildProvenanceCi: "Procedencia y compilaciones CI",
       retina: "Retina",
       zoom: "Ampliar",
@@ -1141,6 +1275,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "インストール時に公式バイナリを取得しSHA-256を検証します",
     },
     copy: {copy: "コピー", copied: "コピー済み"},
+    search: {
+      trigger: "検索…",
+      triggerLabel: "アプリとパブリッシャーを検索",
+      placeholder: "アプリ名、パブリッシャー、カテゴリ、App IDを検索…",
+      appsHeading: "アプリ",
+      featuredAppsHeading: "おすすめアプリ",
+      publishersHeading: "パブリッシャー",
+      emptyTitle: "一致するアプリやパブリッシャーがありません",
+      emptySubtitle: "別の名前・カテゴリ・App IDでお試しください。",
+      navigateHint: "移動",
+      openHint: "開く",
+      closeHint: "閉じる",
+      clearSearch: "検索をクリア",
+      resultsCount: (count) => `${count}件の結果`,
+    },
+    badge: {
+      embedButton: "バッジを埋め込む",
+      dialogTitle: "Get it on Flatport バッジ",
+      dialogSubtitle: (name) =>
+        `${name} の README や公式サイトに公式 Flatport バッジを追加できます。`,
+      previewLabel: "プレビュー",
+      lightSurface: "ライト背景",
+      darkSurface: "ダーク背景",
+      markdownLabel: "Markdown（GitHub README）",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "カタログへ戻る",
       by: "開発:",
@@ -1207,6 +1367,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "公式サイト",
       reportIssue: "問題を報告",
       viewManifest: "GitHubでマニフェストを見る",
+      reportPackagingIssue: "パッケージの問題を報告",
       buildProvenanceCi: "ビルド来歴とCI実行履歴",
       retina: "Retina",
       zoom: "拡大",
@@ -1360,6 +1521,32 @@ const MESSAGES: Record<Locale, Messages> = {
       "proprietary-extra-data": "安装时下载官方发行包并校验 SHA-256 哈希",
     },
     copy: {copy: "复制", copied: "已复制"},
+    search: {
+      trigger: "搜索…",
+      triggerLabel: "搜索应用与发布者",
+      placeholder: "搜索应用、发布者、分类或 App ID…",
+      appsHeading: "应用",
+      featuredAppsHeading: "精选应用",
+      publishersHeading: "发布者",
+      emptyTitle: "未找到匹配的应用或发布者",
+      emptySubtitle: "请尝试其他名称、分类或 App ID。",
+      navigateHint: "选择",
+      openHint: "打开",
+      closeHint: "关闭",
+      clearSearch: "清除搜索",
+      resultsCount: (count) => `共 ${count} 条结果`,
+    },
+    badge: {
+      embedButton: "嵌入徽章",
+      dialogTitle: "Get it on Flatport 徽章",
+      dialogSubtitle: (name) =>
+        `将官方 Flatport 徽章添加到 ${name} 的 README 或官方网站。`,
+      previewLabel: "预览",
+      lightSurface: "浅色背景",
+      darkSurface: "深色背景",
+      markdownLabel: "Markdown（GitHub README）",
+      htmlLabel: "HTML",
+    },
     app: {
       backToCatalog: "返回应用目录",
       by: "开发者：",
@@ -1426,6 +1613,7 @@ const MESSAGES: Record<Locale, Messages> = {
       projectWebsite: "项目官网",
       reportIssue: "反馈问题",
       viewManifest: "在 GitHub 查看清单",
+      reportPackagingIssue: "报告打包问题",
       buildProvenanceCi: "构建来源与 CI 记录",
       retina: "高清",
       zoom: "查看大图",
