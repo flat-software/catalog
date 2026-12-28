@@ -3,6 +3,7 @@ import type {FC} from "react";
 import tiwi from "tiwi";
 import type {CatalogAppSummary} from "../data/types";
 import {useLocale} from "../lib/i18n";
+import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
 
 interface AppCardProps {
@@ -45,22 +46,6 @@ const Identity = tiwi.div`
   items-center
   gap-3.5
   min-w-0
-`;
-
-const IconWrap = tiwi.div`
-  size-13
-  shrink-0
-  rounded-xl
-  bg-stone-100/80
-  ring-1
-  ring-stone-200/80
-  dark:bg-zinc-800/80
-  dark:ring-zinc-700/70
-  flex
-  items-center
-  justify-center
-  overflow-hidden
-  p-1.5
 `;
 
 const TitleBlock = tiwi.div`
@@ -151,22 +136,7 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
         <div>
           <TopRow>
             <Identity>
-              <IconWrap>
-                {app.icon_path ? (
-                  <img
-                    src={app.icon_path}
-                    alt=""
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                    className="size-full object-contain"
-                  />
-                ) : (
-                  <span className="text-lg font-bold text-zinc-400">
-                    {app.name.slice(0, 1)}
-                  </span>
-                )}
-              </IconWrap>
+              <AppIcon src={app.icon_path} name={app.name} size="md" />
               <TitleBlock>
                 <AppTitle>{app.name}</AppTitle>
                 <Developer>{app.developer || app.id}</Developer>

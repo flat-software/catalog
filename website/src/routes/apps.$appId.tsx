@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
+import {AppIcon} from "../components/AppIcon";
 import {CopyCommand} from "../components/CopyCommand";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
@@ -93,23 +94,6 @@ const AppIdentity = tiwi.div`
   items-start
   gap-5
   min-w-0
-`;
-
-const BigIcon = tiwi.div`
-  size-20
-  sm:size-24
-  shrink-0
-  rounded-2xl
-  bg-stone-100/80
-  ring-1
-  ring-stone-200
-  dark:bg-zinc-800/80
-  dark:ring-zinc-700
-  p-2.5
-  flex
-  items-center
-  justify-center
-  overflow-hidden
 `;
 
 const AppName = tiwi.h1`
@@ -359,21 +343,7 @@ function AppDetailPage() {
       <HeaderCard>
         <HeaderTop>
           <AppIdentity>
-            <BigIcon>
-              {app.icon_path ? (
-                <img
-                  src={app.icon_path}
-                  alt={app.name}
-                  width={80}
-                  height={80}
-                  className="size-full object-contain"
-                />
-              ) : (
-                <span className="text-3xl font-bold text-zinc-400">
-                  {app.name.slice(0, 1)}
-                </span>
-              )}
-            </BigIcon>
+            <AppIcon src={app.icon_path} name={app.name} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-3">
                 <AppName>{app.name}</AppName>

@@ -1,6 +1,7 @@
 import {createFileRoute, Link} from "@tanstack/react-router";
 import {Cpu} from "lucide-react";
 import tiwi from "tiwi";
+import {AppIcon} from "../components/AppIcon";
 import {useLocale} from "../lib/i18n";
 import {getCatalogPublishers} from "../server/catalogFns";
 
@@ -92,25 +93,7 @@ const Top = tiwi.div`
 const AvatarStack = tiwi.div`
   flex
   items-center
-  -space-x-2
-`;
-
-const MiniIcon = tiwi.div`
-  size-10
-  rounded-xl
-  bg-stone-100
-  ring-2
-  ring-white
-  border
-  border-stone-200/80
-  dark:bg-zinc-800
-  dark:ring-zinc-900
-  dark:border-zinc-700/80
-  p-1.5
-  flex
-  items-center
-  justify-center
-  overflow-hidden
+  -space-x-2.5
 `;
 
 const CountBadge = tiwi.span`
@@ -176,17 +159,14 @@ function PublishersPage() {
               <div>
                 <Top>
                   <AvatarStack>
-                    {pub.icons.map((icon) => (
-                      <MiniIcon key={icon}>
-                        <img
-                          src={icon}
-                          alt=""
-                          width={32}
-                          height={32}
-                          loading="lazy"
-                          className="size-full object-contain"
-                        />
-                      </MiniIcon>
+                    {pub.icons.map((icon, idx) => (
+                      <AppIcon
+                        key={icon}
+                        src={icon}
+                        name={pub.name}
+                        size="sm"
+                        className={idx > 0 ? "relative" : undefined}
+                      />
                     ))}
                   </AvatarStack>
                   <CountBadge $multi={pub.appCount > 1} $single={pub.appCount === 1}>

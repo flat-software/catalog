@@ -21,6 +21,8 @@ VALID_BADGES = {"gold", "silver", "compatible", "pending"}
 VALID_WAYLAND = {"native", "xwayland-required"}
 VALID_SANDBOX = {"strict", "disclosed"}
 HARDWARE_VERIFIED_ENVS = {"wayland-hardware-verified", "wayland-nvidia"}
+MAX_SCREENSHOT_WIDTH = 2560
+MAX_SCREENSHOT_HEIGHT = 1800
 
 
 def expected_flatport_custom(meta: dict) -> dict[str, str]:
@@ -77,6 +79,15 @@ def image_dimensions(path: Path) -> tuple[int, int] | None:
         if chunk == b"VP8X" and len(data) >= 30:
             w = 1 + int.from_bytes(data[24:27], "little")
             h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h)
+        if chunk == b"VP8 " and len(data) >= 30:
+            w = struct.unpack("<H", data[26:28])[0] & 0x3FFF
+            h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
+            return (w, h)
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = struct.unpack("<I", data[21:25])[0]
+            w = (bits & 0x3FFF) + 1
+            h = ((bits >> 14) & 0x3FFF) + 1
             return (w, h)
     return None
 
@@ -212,6 +223,11 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         w, h = dims
         if w < 1600 and rel_shot not in compact_exempt and not legacy_lowres:
             errors.append(f"{app_id}: screenshot {rel_shot} is low-res ({w}x{h}); must be >= 1600px wide (Retina 2K+ preferred)")
+        if w > MAX_SCREENSHOT_WIDTH or h > MAX_SCREENSHOT_HEIGHT:
+            errors.append(
+                f"{app_id}: screenshot {rel_shot} exceeds max size ({w}x{h} > {MAX_SCREENSHOT_WIDTH}x{MAX_SCREENSHOT_HEIGHT}); "
+                f"run `python3 tools/resize-screenshots.py --app {app_id}`"
+            )
         if h > 0 and rel_shot not in compact_exempt:
             ratio = w / h
             if ratio < 1.25 or ratio > 2.40:

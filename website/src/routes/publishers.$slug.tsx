@@ -2,6 +2,7 @@ import {createFileRoute, Link, notFound} from "@tanstack/react-router";
 import {ArrowLeft, Cpu, ExternalLink, ShieldCheck} from "lucide-react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
+import {AppIcon} from "../components/AppIcon";
 import {useLocale} from "../lib/i18n";
 import {getCatalogPublisher} from "../server/catalogFns";
 
@@ -178,16 +179,15 @@ function PublisherDetailPage() {
       <HeroCard>
         <HeroRow>
           <Identity>
-            <MosaicWrap $multi={isMulti} $single={!isMulti}>
-              {pub.icons.slice(0, 4).map((icon) => (
-                <img
-                  key={icon}
-                  src={icon}
-                  alt=""
-                  className="size-full object-contain"
-                />
-              ))}
-            </MosaicWrap>
+            {isMulti ? (
+              <MosaicWrap $multi $single={false}>
+                {pub.icons.slice(0, 4).map((icon) => (
+                  <AppIcon key={icon} src={icon} name={pub.name} size="sm" className="size-full!" />
+                ))}
+              </MosaicWrap>
+            ) : (
+              <AppIcon src={pub.icons[0]} name={pub.name} size="lg" />
+            )}
             <div className="min-w-0">
               <PubTitle>{pub.name}</PubTitle>
               <StatsBar>

@@ -6,6 +6,7 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
 
 - **Target (Retina / 2× HiDPI):** **`2560×1600` (16:10)** or **`2560×1440` (16:9)** lossless PNG (or crisp high-quality JPEG/WebP for photographic/video UIs).
 - **Hard CI minimum:** **`≥ 1600px` wide** for standard desktop windows (`tools/validate.py` fails CI on low-res screenshots unless explicitly flagged `compact_screenshots` for small floating widgets like mini-players).
+- **Hard CI maximum:** **`≤ 2560×1800`** (`tools/validate.py` fails CI on oversized 3K/4K captures). Always run `python3 tools/resize-screenshots.py` after adding screenshots to Lanczos-downscale anything larger while preserving aspect ratio.
 - **Aspect ratio:** Prefer **16:10** (`1.60`) or **16:9** (`1.78`). Standard desktop screenshots outside `4:3` (`1.33`) to `21:9` (`2.35`) trigger a validation warning unless exempted as a compact widget.
 - **Never stretch or crop UI chrome:** Preserve the natural window aspect ratio—the store UI handles consistent gallery framing without cutting off toolbars or menus.
 
@@ -26,7 +27,7 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
 - Place files in `apps/<app-id>/screenshots/screenshot1.{png,jpg,webp}` (sequentially numbered).
 - List them in `apps/<app-id>/flatsoftware.json` under `store.screenshots`.
 - If an app includes an intentionally small widget screenshot (e.g., a floating mini-player), add its relative path to `store.compact_screenshots`.
-- Run `python3 tools/validate.py` and `python3 tools/sync-website.py` to verify pixel dimensions and populate `width`, `height`, and `retina` (`width >= 2000`) in `catalog.json`.
+- Run `python3 tools/resize-screenshots.py` and `python3 tools/validate.py` to enforce both the `1600px` minimum and `2560×1800` maximum before building `website/`.
 
 ## 4. Store UI Rendering Contract
 
