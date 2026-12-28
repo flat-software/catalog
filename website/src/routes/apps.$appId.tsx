@@ -8,11 +8,13 @@ import {
   Download,
   ExternalLink,
   Info,
+  Languages,
   Lock,
   Monitor,
   Package,
   Scale,
   ShieldCheck,
+  Star,
   Terminal,
   WifiOff,
   X,
@@ -39,8 +41,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../components/ui/Dialog";
-import {getPrimaryCategory} from "../data/types";
-import {useLocale} from "../lib/i18n";
+import {
+  appSupportsLocale,
+  formatLanguageDisplay,
+  formatStarCount,
+  getPrimaryCategory,
+} from "../data/types";
+import {LOCALE_LABELS, useLocale} from "../lib/i18n";
 import {getCatalogApp} from "../server/catalogFns";
 
 export const Route = createFileRoute("/apps/$appId")({
@@ -193,6 +200,50 @@ const OfflineChip = tiwi.span`
   dark:bg-emerald-500/15
   dark:text-emerald-300
   dark:ring-emerald-400/30
+`;
+
+const StarChipLink = tiwi.a`
+  inline-flex
+  items-center
+  gap-1
+  rounded-full
+  bg-amber-50
+  px-2.5
+  py-0.5
+  text-xs
+  font-medium
+  text-amber-900
+  ring-1
+  ring-inset
+  ring-amber-600/20
+  hover:bg-amber-100/80
+  dark:bg-amber-500/15
+  dark:text-amber-200
+  dark:ring-amber-400/30
+  dark:hover:bg-amber-500/25
+  transition-colors
+`;
+
+const LanguageGrid = tiwi.div`
+  grid
+  grid-cols-1
+  gap-2
+  sm:grid-cols-2
+`;
+
+const LanguageTile = tiwi.div`
+  flex
+  items-center
+  justify-between
+  gap-3
+  rounded-xl
+  border
+  px-3.5
+  py-2.5
+  ${{
+    active: `border-emerald-500/40 bg-emerald-50/70 dark:border-emerald-400/35 dark:bg-emerald-500/10`,
+    inactive: `border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-900`,
+  }}
 `;
 
 const InstallSection = tiwi.div`
@@ -459,11 +510,13 @@ function AppDetailPage() {
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [terminalModalOpen, setTerminalModalOpen] = useState(false);
+  const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
 
   useEffect(() => {
     setShowOlderReleases(false);
     setLicenseModalOpen(false);
     setTerminalModalOpen(false);
+    setLanguagesModalOpen(false);
   }, [app.id]);
 
   const latestRelease = app.releases[0];
@@ -526,6 +579,12 @@ function AppDetailPage() {
               <AppSummary>{activeSummary}</AppSummary>
               <BadgesRow>
                 <MetaChip>{localizedCategory}</MetaChip>
+                {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
+                  <OfflineChip>
+                    <Languages size={12} />
+                    <span>{t.app.supportsCurrentLanguage(LOCALE_LABELS[locale])}</span>
+                  </OfflineChip>
+                ) : null}
                 {!app.network_access ? (
                   <OfflineChip>
                     <WifiOff size={12} />
@@ -538,6 +597,17 @@ function AppDetailPage() {
                     <span>{arch === "aarch64" ? "ARM64" : arch}</span>
                   </MetaChip>
                 ))}
+                {app.github_stars !== null && app.github_repo ? (
+                  <StarChipLink
+                    href={`https://github.com/${app.github_repo}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`${app.github_repo} · ${app.github_stars.toLocaleString()} GitHub stars`}
+                  >
+                    <Star size={12} className="fill-amber-400 text-amber-500 dark:text-amber-400" />
+                    <span className="font-mono">{formatStarCount(app.github_stars)}</span>
+                  </StarChipLink>
+                ) : null}
                 {licenseLabel ? (
                   <LicenseChipBtn
                     type="button"
@@ -559,7 +629,7 @@ function AppDetailPage() {
               variant="primary"
               size="lg"
               className="gap-2"
-              render={<a href={app.flatpakref_path} download={`${app.id}.flatpakref`} />}
+              render={<a href={app.flatpakref_path} download={`${app.slug}.flatpakref`} />}
             >
               <Download size={15} />
               <span>{t.app.installApp}</span>
@@ -791,6 +861,25 @@ function AppDetailPage() {
                 <DetailTerm>{t.app.runtime}</DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
+              {app.languages.length > 0 ? (
+                <DetailRow>
+                  <DetailTerm>{t.app.languages}</DetailTerm>
+                  <DetailVal>
+                    <LicenseDetailBtn
+                      type="button"
+                      onClick={() => setLanguagesModalOpen(true)}
+                      title={t.app.viewLanguages}
+                    >
+                      <Languages size={13} className="shrink-0" />
+                      <span className="truncate">
+                        {app.languages.length === 1 && app.languages[0] === "en"
+                          ? t.app.englishOnly
+                          : t.app.languageCount(app.languages.length)}
+                      </span>
+                    </LicenseDetailBtn>
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
               {licenseLabel ? (
                 <DetailRow>
                   <DetailTerm>{t.app.license}</DetailTerm>
@@ -898,6 +987,62 @@ function AppDetailPage() {
           <DialogClose>{t.app.close}</DialogClose>
         </DialogFooter>
       </Dialog>
+
+      {app.languages.length > 0 ? (
+        <Dialog open={languagesModalOpen} onOpenChange={setLanguagesModalOpen}>
+          <DialogHeader>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Languages size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <DialogTitle>{t.app.languagesModalTitle(app.name)}</DialogTitle>
+            </div>
+            <DialogClose
+              aria-label={t.app.close}
+              render={<Button variant="ghost" size="iconSm" shape="rounded" />}
+            >
+              <X size={18} />
+            </DialogClose>
+          </DialogHeader>
+          <DialogBody>
+            <div className="space-y-4">
+              <DialogDescription>
+                {t.app.languagesModalSubtitle(app.languages.length)}
+              </DialogDescription>
+              <LanguageGrid>
+                {app.languages.map((code) => {
+                  const {localized, native} = formatLanguageDisplay(code, locale);
+                  const isCurrentLocale = appSupportsLocale([code], locale);
+                  const showNative =
+                    native.toLowerCase() !== localized.toLowerCase() && native !== code;
+                  return (
+                    <LanguageTile
+                      key={code}
+                      $active={isCurrentLocale}
+                      $inactive={!isCurrentLocale}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium text-zinc-950 dark:text-zinc-50">
+                          {localized}
+                        </div>
+                        {showNative ? (
+                          <div className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                            {native}
+                          </div>
+                        ) : null}
+                      </div>
+                      <span className="shrink-0 rounded-md bg-stone-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                        {code}
+                      </span>
+                    </LanguageTile>
+                  );
+                })}
+              </LanguageGrid>
+            </div>
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose>{t.app.close}</DialogClose>
+          </DialogFooter>
+        </Dialog>
+      ) : null}
 
       {licenseLabel ? (
         <Dialog

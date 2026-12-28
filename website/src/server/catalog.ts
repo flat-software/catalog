@@ -317,6 +317,8 @@ function parseMetainfo(filePath: string) {
   const descriptions: Record<string, string[]> = {};
   const urls: Record<string, string> = {};
   const categories: string[] = [];
+  const languages: string[] = [];
+  const seenLangs = new Set<string>();
   const releases: CatalogRelease[] = [];
   const captionsByIndex: Array<Record<string, string>> = [];
   const themesByIndex: Array<"light" | "dark" | null> = [];
@@ -355,6 +357,17 @@ function parseMetainfo(filePath: string) {
         if (nodeTag(ck) === "category") {
           const txt = nodeText(nodeChildren(ck, "category"));
           if (txt) categories.push(txt);
+        }
+      }
+    } else if (tag === "languages") {
+      for (const lk of kids) {
+        if (nodeTag(lk) === "lang") {
+          const rawLang = nodeText(nodeChildren(lk, "lang"));
+          const normalized = normalizeAppStreamLanguage(rawLang);
+          if (normalized && !seenLangs.has(normalized)) {
+            seenLangs.add(normalized);
+            languages.push(normalized);
+          }
         }
       }
     } else if (tag === "description") {
@@ -439,6 +452,7 @@ function parseMetainfo(filePath: string) {
     developer,
     urls,
     categories,
+    languages,
     releases,
     captions: captionsByIndex,
     themes: themesByIndex,
@@ -446,6 +460,145 @@ function parseMetainfo(filePath: string) {
 }
 
 const RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+
+function normalizeAppStreamLanguage(raw: string): string {
+  const cleaned = raw.trim().replace(/_/g, "-");
+  if (!cleaned) return "";
+  const lower = cleaned.toLowerCase();
+  if (lower === "zh-cn" || lower === "zh-sg" || lower === "zh-hans") return "zh-Hans";
+  if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower === "zh-hant") {
+    return "zh-Hant";
+  }
+  if (lower === "en-us") return "en";
+  const parts = cleaned.split("-");
+  if (parts.length === 2 && parts[1].length === 2) {
+    return `${parts[0].toLowerCase()}-${parts[1].toUpperCase()}`;
+  }
+  return cleaned;
+}
+
+interface GithubStarEntry {
+  repo: string;
+  url: string;
+  stars: number;
+}
+
+function readGithubStars(publicDir: string): Record<string, GithubStarEntry> {
+  const starsPath = path.join(publicDir, "github-stars.json");
+  if (!fs.existsSync(starsPath)) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(starsPath, "utf-8")) as {
+      repos?: Record<string, GithubStarEntry>;
+    };
+    return parsed.repos ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+function releaseIsoDate(dateStr: string | undefined, fallbackIso: string): string {
+  if (!dateStr) return fallbackIso;
+  const trimmed = dateStr.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return `${trimmed}T00:00:00Z`;
+  }
+  const parsed = Date.parse(trimmed);
+  if (!Number.isNaN(parsed)) {
+    return new Date(parsed).toISOString().replace(/\.\d{3}Z$/, "Z");
+  }
+  return fallbackIso;
+}
+
+function buildAtomFeed(apps: CatalogApp[], generatedAt: string): string {
+  const sorted = [...apps].sort((a, b) => {
+    const da = a.latest_release?.date ?? "";
+    const db = b.latest_release?.date ?? "";
+    if (da !== db) return db.localeCompare(da);
+    return a.name.localeCompare(b.name);
+  });
+
+  const entries = sorted.map((app) => {
+    const pageUrl = `${SITE_ORIGIN}/apps/${app.slug}`;
+    const updated = releaseIsoDate(app.latest_release?.date, generatedAt);
+    const versionSuffix = app.latest_release?.version ? ` v${app.latest_release.version}` : "";
+    const title = `${app.name}${versionSuffix}`;
+    const summary = app.summary || `${app.name} on Flatport`;
+    return [
+      "  <entry>",
+      `    <id>${escapeXml(pageUrl)}</id>`,
+      `    <title>${escapeXml(title)}</title>`,
+      `    <link href="${escapeXml(pageUrl)}" rel="alternate" type="text/html"/>`,
+      `    <updated>${escapeXml(updated)}</updated>`,
+      app.developer
+        ? `    <author><name>${escapeXml(app.developer)}</name></author>`
+        : null,
+      `    <summary>${escapeXml(summary)}</summary>`,
+      "  </entry>",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  });
+
+  return [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    "  <title>Flatport Catalog</title>",
+    "  <subtitle>Curated, patched, and hardware-verified Flatpak desktop apps</subtitle>",
+    `  <id>${SITE_ORIGIN}/feed.xml</id>`,
+    `  <link href="${SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml"/>`,
+    `  <link href="${SITE_ORIGIN}/" rel="alternate" type="text/html"/>`,
+    `  <updated>${escapeXml(generatedAt)}</updated>`,
+    ...entries,
+    "</feed>",
+    "",
+  ].join("\n");
+}
+
+function buildLlmsTxt(apps: CatalogApp[]): string {
+  const gold = apps.filter((a) => a.validation.badge === "gold").length;
+  const silver = apps.filter((a) => a.validation.badge === "silver").length;
+  const compatible = apps.filter((a) => a.validation.badge === "compatible").length;
+  const sorted = [...apps].sort((a, b) => a.name.localeCompare(b.name));
+
+  const lines: string[] = [
+    "# Flatport",
+    "",
+    "> Curated, patched, and hardware-verified Flatpak desktop apps for Linux.",
+    "",
+    "## Repository",
+    `- Website: ${SITE_ORIGIN}/`,
+    `- OSTree Remote URL: ${REPO_URL}`,
+    `- Repo Manifest (.flatpakrepo): ${REPO_MANIFEST_URL}`,
+    `- Catalog JSON: ${SITE_ORIGIN}/catalog.json`,
+    `- Atom Feed: ${SITE_ORIGIN}/feed.xml`,
+    `- Setup Command: flatpak remote-add --if-not-exists flatport ${REPO_MANIFEST_URL}`,
+    "",
+    "## Validation Tiers",
+    `- Gold (${gold}): Native Wayland, strict privacy sandbox, no extra host permissions.`,
+    `- Silver (${silver}): Native Wayland with specific audited system permissions.`,
+    `- Compatible (${compatible}): Verified via X11 compatibility mode (XWayland) or specialized hardware access.`,
+    "",
+    `## Apps (${apps.length})`,
+    ...sorted.map((app) => {
+      const version = app.latest_release?.version ? ` v${app.latest_release.version}` : "";
+      const tier = app.validation.tier_label;
+      return `- [${app.name}${version}](${SITE_ORIGIN}/apps/${app.slug}) (\`${app.id}\`, ${tier}): ${app.summary} — Install ref: ${app.flatpakref_url}`;
+    }),
+    "",
+  ];
+  return lines.join("\n");
+}
 
 function readRepoGpgKey(publicDir: string): string {
   const repoManifestPath = path.join(publicDir, "repo.flatpakrepo");
@@ -488,6 +641,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const publicDir = path.join(websiteRoot, "public");
   const mediaDir = path.join(publicDir, "media");
   const flatpakRefsDir = path.join(publicDir, "apps");
+  const githubStarsMap = readGithubStars(publicDir);
   let gpgKey = "";
 
   if (copyMedia) {
@@ -594,18 +748,24 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       ),
     };
 
-    const flatpakrefPath = `/apps/${meta.id}.flatpakref`;
+    const slug = meta.id.toLowerCase();
+    const flatpakrefPath = `/apps/${slug}.flatpakref`;
     const flatpakrefUrl = `${SITE_ORIGIN}${flatpakrefPath}`;
     if (copyMedia) {
       fs.writeFileSync(
-        path.join(flatpakRefsDir, `${meta.id}.flatpakref`),
+        path.join(flatpakRefsDir, `${slug}.flatpakref`),
         buildFlatpakRef(info.name, meta.id, gpgKey),
         "utf-8"
       );
     }
 
+    const starEntry = githubStarsMap[meta.id];
+    const githubStars = typeof starEntry?.stars === "number" ? starEntry.stars : null;
+    const githubRepo = typeof starEntry?.repo === "string" ? starEntry.repo : null;
+
     apps.push({
       id: meta.id,
+      slug,
       name: info.name,
       names: info.names,
       summary: info.summary,
@@ -622,6 +782,9 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       network_access: networkAccess,
       arches: meta.arches,
       runtime: meta.runtime,
+      languages: info.languages,
+      github_stars: githubStars,
+      github_repo: githubRepo,
       validation,
       icon: iconUrl,
       icon_path: iconPath,
@@ -637,8 +800,9 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   cachedAt = Date.now();
 
   if (copyMedia) {
+    const generatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
     const publicPayload = {
-      generated_at: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+      generated_at: generatedAt,
       count: apps.length,
       repo_url: REPO_URL,
       repo_manifest_url: REPO_MANIFEST_URL,
@@ -647,6 +811,16 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     fs.writeFileSync(
       path.join(publicDir, "catalog.json"),
       JSON.stringify(publicPayload, null, 2) + "\n",
+      "utf-8"
+    );
+    fs.writeFileSync(
+      path.join(publicDir, "feed.xml"),
+      buildAtomFeed(apps, generatedAt),
+      "utf-8"
+    );
+    fs.writeFileSync(
+      path.join(publicDir, "llms.txt"),
+      buildLlmsTxt(apps),
       "utf-8"
     );
   }
@@ -676,6 +850,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
     catCounts.set(category, (catCounts.get(category) ?? 0) + 1);
     return {
       id: app.id,
+      slug: app.slug,
       name: app.name,
       summary: app.summary,
       summaries: app.summaries,
@@ -683,6 +858,9 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       publisher_slug: slugifyPublisher(devName),
       category,
       arches: app.arches,
+      languages: app.languages,
+      github_stars: app.github_stars,
+      github_repo: app.github_repo,
       badge: app.validation.badge,
       provenance: app.provenance,
       network_access: app.network_access,
@@ -711,7 +889,8 @@ export function findCatalogApp(appId: string): {
   siblingApps: CatalogAppSummary[];
 } | null {
   const all = loadAllCatalogApps(false);
-  const app = all.find((a) => a.id === appId);
+  const needle = appId.toLowerCase();
+  const app = all.find((a) => a.id.toLowerCase() === needle);
   if (!app) return null;
   const pubSlug = slugifyPublisher(app.developer || app.id);
   const siblingApps: CatalogAppSummary[] = all
@@ -720,6 +899,7 @@ export function findCatalogApp(appId: string): {
       const devName = other.developer || other.id;
       return {
         id: other.id,
+        slug: other.slug,
         name: other.name,
         summary: other.summary,
         summaries: other.summaries,
@@ -727,6 +907,9 @@ export function findCatalogApp(appId: string): {
         publisher_slug: pubSlug,
         category: getPrimaryCategory(other.categories),
         arches: other.arches,
+        languages: other.languages,
+        github_stars: other.github_stars,
+        github_repo: other.github_repo,
         badge: other.validation.badge,
         provenance: other.provenance,
         network_access: other.network_access,
@@ -778,6 +961,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
   const apps: CatalogAppSummary[] = group
     .map((app) => ({
       id: app.id,
+      slug: app.slug,
       name: app.name,
       summary: app.summary,
       summaries: app.summaries,
@@ -785,6 +969,9 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       publisher_slug: slug,
       category: getPrimaryCategory(app.categories),
       arches: app.arches,
+      languages: app.languages,
+      github_stars: app.github_stars,
+      github_repo: app.github_repo,
       badge: app.validation.badge,
       provenance: app.provenance,
       network_access: app.network_access,

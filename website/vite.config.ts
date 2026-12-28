@@ -40,7 +40,9 @@ export default defineConfig({
           !path.endsWith(".flatpakrepo") &&
           !path.endsWith(".flatpakref") &&
           !path.endsWith(".json") &&
-          !path.endsWith(".svg"),
+          !path.endsWith(".svg") &&
+          !path.endsWith(".xml") &&
+          !path.endsWith(".txt"),
       },
       sitemap: {
         enabled: true,

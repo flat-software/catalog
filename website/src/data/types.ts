@@ -43,6 +43,7 @@ export interface CatalogValidation {
 
 export interface CatalogApp {
   id: string;
+  slug: string;
   name: string;
   names: Record<string, string>;
   summary: string;
@@ -59,6 +60,9 @@ export interface CatalogApp {
   network_access: boolean;
   arches: string[];
   runtime: string;
+  languages: string[];
+  github_stars: number | null;
+  github_repo: string | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
@@ -71,6 +75,7 @@ export interface CatalogApp {
 
 export interface CatalogAppSummary {
   id: string;
+  slug: string;
   name: string;
   summary: string;
   summaries: Record<string, string>;
@@ -78,6 +83,9 @@ export interface CatalogAppSummary {
   publisher_slug: string;
   category: string;
   arches: string[];
+  languages: string[];
+  github_stars: number | null;
+  github_repo: string | null;
   badge: TierBadgeId;
   provenance: AppProvenance;
   network_access: boolean;
@@ -177,3 +185,43 @@ export const LANG_LABELS: Record<string, string> = {
   ja: "日本語",
   "zh-Hans": "中文",
 };
+
+export function formatStarCount(stars: number): string {
+  if (stars >= 100_000) {
+    return `${(stars / 1_000).toFixed(1)}k`;
+  }
+  if (stars >= 1_000) {
+    return `${(stars / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
+  }
+  return String(stars);
+}
+
+export function appSupportsLocale(languages: string[], locale: string): boolean {
+  if (languages.length === 0) return false;
+  if (languages.includes(locale)) return true;
+  if (locale === "zh-Hans") {
+    return languages.includes("zh");
+  }
+  return languages.some((code) => code.startsWith(`${locale}-`));
+}
+
+export function formatLanguageDisplay(
+  code: string,
+  displayLocale: string
+): {localized: string; native: string} {
+  let localized = code;
+  let native = code;
+  try {
+    const locNames = new Intl.DisplayNames([displayLocale], {type: "language"});
+    localized = locNames.of(code) ?? code;
+  } catch {
+    localized = code;
+  }
+  try {
+    const natNames = new Intl.DisplayNames([code], {type: "language"});
+    native = natNames.of(code) ?? localized;
+  } catch {
+    native = localized;
+  }
+  return {localized, native};
+}
