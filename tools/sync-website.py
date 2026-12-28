@@ -53,6 +53,62 @@ DISCLOSURE_LABELS = {
 
 
 VALID_PROVENANCE = {"source", "repackaged", "extra-data"}
+PROPRIETARY_LICENSE_RE = re.compile(r"LicenseRef-proprietary(?:=(https?://\S+))?", re.IGNORECASE)
+LOCAL_LICENSE_URL_RE = re.compile(
+    r"^https://raw\.githubusercontent\.com/flatport/catalog/main/apps/([^/]+)/(.+)$"
+)
+
+
+def parse_license_info(raw_license: str, app_id: str, app_dir: Path) -> dict:
+    raw = raw_license.strip()
+    if not raw:
+        return {
+            "raw": "",
+            "label": "",
+            "isProprietary": False,
+            "url": None,
+            "text": None,
+        }
+
+    extracted_url: str | None = None
+    is_proprietary = False
+
+    def _replace(match: re.Match[str]) -> str:
+        nonlocal extracted_url, is_proprietary
+        is_proprietary = True
+        if extracted_url is None and match.group(1):
+            extracted_url = match.group(1)
+        return "Proprietary"
+
+    label = PROPRIETARY_LICENSE_RE.sub(_replace, raw)
+    label = re.sub(r"\s+AND\s+", " + ", label)
+    label = " ".join(label.split())
+
+    url: str | None = extracted_url
+    text: str | None = None
+
+    if url:
+        local_match = LOCAL_LICENSE_URL_RE.match(url)
+        if local_match and local_match.group(1) == app_id:
+            rel_file = local_match.group(2)
+            resolved_app_dir = app_dir.resolve()
+            candidate = (app_dir / rel_file).resolve()
+            try:
+                candidate.relative_to(resolved_app_dir)
+                in_dir = True
+            except ValueError:
+                in_dir = False
+            if in_dir and candidate.is_file():
+                text = candidate.read_text(encoding="utf-8").strip()
+                url = None
+
+    return {
+        "raw": raw,
+        "label": label,
+        "isProprietary": is_proprietary,
+        "url": url,
+        "text": text,
+    }
 
 
 def resolve_provenance(raw_provenance: object, packaging: str) -> str:
@@ -243,6 +299,7 @@ def main() -> int:
         app_media.mkdir(parents=True, exist_ok=True)
 
         info = parse_metainfo(metainfo_path)
+        license_info = parse_license_info(info["license"], app_id, app_dir)
 
         icon_url = None
         icon_path = None
@@ -296,6 +353,7 @@ def main() -> int:
             "descriptions": info["descriptions"],
             "developer": info["developer"],
             "license": info["license"],
+            "license_info": license_info,
             "categories": info["categories"],
             "urls": info["urls"],
             "packaging": meta["packaging"],

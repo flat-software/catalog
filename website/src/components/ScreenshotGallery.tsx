@@ -200,7 +200,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
             aria-label={t.app.zoom}
           >
             <Maximize2 size={13} />
-            <span>{current.retina ? t.app.retina : t.app.zoom}</span>
+            <span>{t.app.zoom}</span>
           </ExpandButton>
           {hasMultiple ? (
             <>
