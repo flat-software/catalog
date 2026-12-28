@@ -3,6 +3,8 @@ import {type FC, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
 import {useLocale} from "../lib/i18n";
+import {ButtonBase} from "./ui/Button";
+import {BareDialog, DialogClose} from "./ui/Dialog";
 
 interface ScreenshotGalleryProps {
   appName: string;
@@ -39,21 +41,16 @@ const StageImage = tiwi.img`
   cursor-zoom-in
 `;
 
-const NavArrow = tiwi.button`
+const NavArrow = tiwi(ButtonBase)`
   absolute
   top-1/2
   -translate-y-1/2
-  inline-flex
   size-9
-  items-center
-  justify-center
   rounded-full
   bg-black/55
   text-white
   backdrop-blur-sm
   hover:bg-black/80
-  transition-colors
-  cursor-pointer
   ${{
     side: {
       left: `left-3`,
@@ -62,12 +59,10 @@ const NavArrow = tiwi.button`
   }}
 `;
 
-const ExpandButton = tiwi.button`
+const ExpandButton = tiwi(ButtonBase)`
   absolute
   top-3
   right-3
-  inline-flex
-  items-center
   gap-1.5
   rounded-full
   bg-black/55
@@ -78,8 +73,6 @@ const ExpandButton = tiwi.button`
   text-white
   backdrop-blur-sm
   hover:bg-black/80
-  transition-colors
-  cursor-pointer
 `;
 
 const CaptionBar = tiwi.div`
@@ -120,7 +113,7 @@ const ThumbStrip = tiwi.div`
   pb-1
 `;
 
-const ThumbButton = tiwi.button`
+const ThumbButton = tiwi(ButtonBase)`
   relative
   h-16
   w-26
@@ -130,39 +123,22 @@ const ThumbButton = tiwi.button`
   border-2
   bg-zinc-900
   transition-all
-  cursor-pointer
   ${{
     active: `border-coral-600 ring-2 ring-coral-500/25`,
     inactive: `border-stone-200 dark:border-zinc-800 opacity-75 hover:opacity-100`,
   }}
 `;
 
-const Lightbox = tiwi.div`
-  fixed
-  inset-0
-  z-50
-  flex
-  items-center
-  justify-center
-  bg-black/90
-  p-4
-  sm:p-8
-  backdrop-blur-sm
-`;
-
-const CloseBtn = tiwi.button`
+const LightboxCloseBtn = tiwi(ButtonBase)`
+  pointer-events-auto
   absolute
   top-5
   right-5
-  inline-flex
   size-10
-  items-center
-  justify-center
   rounded-full
   bg-white/15
   text-white
   hover:bg-white/25
-  cursor-pointer
 `;
 
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
@@ -195,7 +171,6 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
             onClick={() => setLightboxOpen(true)}
           />
           <ExpandButton
-            type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label={t.app.zoom}
           >
@@ -204,10 +179,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           </ExpandButton>
           {hasMultiple ? (
             <>
-              <NavArrow type="button" $side="left" onClick={prev} aria-label="Previous screenshot">
+              <NavArrow $side="left" onClick={prev} aria-label="Previous screenshot">
                 <ChevronLeft size={18} />
               </NavArrow>
-              <NavArrow type="button" $side="right" onClick={next} aria-label="Next screenshot">
+              <NavArrow $side="right" onClick={next} aria-label="Next screenshot">
                 <ChevronRight size={18} />
               </NavArrow>
             </>
@@ -228,11 +203,11 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           {screenshots.map((shot, i) => (
             <ThumbButton
               key={shot.path}
-              type="button"
               onClick={() => setIndex(i)}
               $active={i === index}
               $inactive={i !== index}
               aria-label={`Screenshot ${i + 1}`}
+              aria-pressed={i === index}
             >
               <img
                 src={shot.path}
@@ -245,23 +220,23 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         </ThumbStrip>
       ) : null}
 
-      {lightboxOpen ? (
-        <Lightbox onClick={() => setLightboxOpen(false)}>
-          <CloseBtn
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            aria-label="Close fullscreen preview"
-          >
-            <X size={20} />
-          </CloseBtn>
-          <img
-            src={current.path}
-            alt={caption}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-[94vw] rounded-xl object-contain shadow-2xl"
-          />
-        </Lightbox>
-      ) : null}
+      <BareDialog
+        open={lightboxOpen}
+        onOpenChange={setLightboxOpen}
+        ariaLabel={caption}
+      >
+        <DialogClose
+          aria-label="Close fullscreen preview"
+          render={<LightboxCloseBtn />}
+        >
+          <X size={20} />
+        </DialogClose>
+        <img
+          src={current.path}
+          alt={caption}
+          className="pointer-events-auto max-h-[90vh] max-w-[94vw] rounded-xl object-contain shadow-2xl"
+        />
+      </BareDialog>
     </div>
   );
 };

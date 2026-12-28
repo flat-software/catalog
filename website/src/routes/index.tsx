@@ -4,6 +4,7 @@ import {useMemo, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {CopyCommand} from "../components/CopyCommand";
+import {Button, ButtonBase} from "../components/ui/Button";
 import type {TierBadgeId} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
@@ -109,51 +110,6 @@ const HeroActions = tiwi.div`
   gap-2.5
 `;
 
-const PrimaryCta = tiwi.a`
-  inline-flex
-  h-11
-  items-center
-  justify-center
-  gap-2
-  rounded-xl
-  border
-  border-coral-700/70
-  bg-coral-600
-  px-4
-  text-sm
-  font-medium
-  text-white
-  hover:bg-coral-700
-  dark:border-coral-400/50
-  dark:bg-coral-600
-  dark:hover:bg-coral-500
-  transition-colors
-  whitespace-nowrap
-`;
-
-const SecondaryLink = tiwi(Link)`
-  inline-flex
-  h-11
-  items-center
-  justify-center
-  gap-1.5
-  rounded-xl
-  border
-  border-stone-300/90
-  bg-stone-50
-  px-4
-  text-sm
-  font-medium
-  text-zinc-800
-  hover:bg-stone-100
-  dark:border-zinc-700
-  dark:bg-zinc-800/80
-  dark:text-zinc-100
-  dark:hover:bg-zinc-800
-  transition-colors
-  whitespace-nowrap
-`;
-
 const StatsRow = tiwi.div`
   mt-7
   pt-6
@@ -226,7 +182,7 @@ const SearchInput = tiwi.input`
   dark:placeholder:text-zinc-500
 `;
 
-const ClearSearch = tiwi.button`
+const ClearSearch = tiwi(ButtonBase)`
   absolute
   right-2.5
   top-1/2
@@ -236,7 +192,6 @@ const ClearSearch = tiwi.button`
   text-zinc-400
   hover:text-zinc-700
   dark:hover:text-zinc-200
-  cursor-pointer
 `;
 
 const FilterGroup = tiwi.div`
@@ -246,9 +201,7 @@ const FilterGroup = tiwi.div`
   gap-2
 `;
 
-const FilterPill = tiwi.button`
-  inline-flex
-  items-center
+const FilterPill = tiwi(ButtonBase)`
   gap-1.5
   rounded-full
   px-3.5
@@ -256,12 +209,18 @@ const FilterPill = tiwi.button`
   text-xs
   font-medium
   border
-  cursor-pointer
-  transition-colors
   ${{
     active: `bg-zinc-950 border-zinc-950 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-950`,
     inactive: `bg-white border-stone-200 text-zinc-700 hover:border-stone-300 hover:bg-stone-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800`,
   }}
+`;
+
+const ResetFiltersBtn = tiwi(ButtonBase)`
+  rounded-sm
+  text-coral-600
+  hover:text-coral-700
+  dark:text-coral-400
+  dark:hover:text-coral-300
 `;
 
 const CategoryBar = tiwi.div`
@@ -380,14 +339,23 @@ function HomePage() {
           <SetupGrid>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
             <HeroActions>
-              <PrimaryCta href="/repo.flatpakrepo" download="flatport.flatpakrepo">
+              <Button
+                variant="primary"
+                size="lg"
+                className="gap-2"
+                render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+              >
                 <Download size={15} />
                 <span>.flatpakrepo</span>
-              </PrimaryCta>
-              <SecondaryLink to="/tiers">
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                render={<Link to="/tiers" />}
+              >
                 <span>{t.home.howTiersWork}</span>
                 <ArrowRight size={14} />
-              </SecondaryLink>
+              </Button>
             </HeroActions>
           </SetupGrid>
 
@@ -437,7 +405,6 @@ function HomePage() {
             />
             {query ? (
               <ClearSearch
-                type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
               >
@@ -457,20 +424,20 @@ function HomePage() {
             ).map(([key, label]) => (
               <FilterPill
                 key={key}
-                type="button"
                 onClick={() => setTierFilter(key)}
                 $active={tierFilter === key}
                 $inactive={tierFilter !== key}
+                aria-pressed={tierFilter === key}
               >
                 {label}
               </FilterPill>
             ))}
 
             <FilterPill
-              type="button"
               onClick={() => setArmOnly((v) => !v)}
               $active={armOnly}
               $inactive={!armOnly}
+              aria-pressed={armOnly}
             >
               <Cpu size={13} />
               <span>ARM64</span>
@@ -480,20 +447,20 @@ function HomePage() {
 
         <CategoryBar>
           <FilterPill
-            type="button"
             onClick={() => setCategoryFilter("all")}
             $active={categoryFilter === "all"}
             $inactive={categoryFilter !== "all"}
+            aria-pressed={categoryFilter === "all"}
           >
             {t.home.allCategories}
           </FilterPill>
           {categories.map((cat) => (
             <FilterPill
               key={cat}
-              type="button"
               onClick={() => setCategoryFilter(cat)}
               $active={categoryFilter === cat}
               $inactive={categoryFilter !== cat}
+              aria-pressed={categoryFilter === cat}
             >
               {t.categories[cat] ?? cat}
             </FilterPill>
@@ -504,18 +471,16 @@ function HomePage() {
       <ResultsHeader>
         <span>{t.home.showing(filteredApps.length, stats.total)}</span>
         {hasFilters ? (
-          <button
-            type="button"
+          <ResetFiltersBtn
             onClick={() => {
               setQuery("");
               setTierFilter("all");
               setCategoryFilter("all");
               setArmOnly(false);
             }}
-            className="text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 cursor-pointer"
           >
             {t.home.resetFilters}
-          </button>
+          </ResetFiltersBtn>
         ) : null}
       </ResultsHeader>
 

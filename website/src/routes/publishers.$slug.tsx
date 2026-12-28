@@ -3,6 +3,7 @@ import {ArrowLeft, Cpu, ExternalLink, ShieldCheck} from "lucide-react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
+import {Button} from "../components/ui/Button";
 import {useLocale} from "../lib/i18n";
 import {getCatalogPublisher} from "../server/catalogFns";
 
@@ -124,28 +125,6 @@ const StatsBar = tiwi.div`
   dark:text-zinc-400
 `;
 
-const WebsiteBtn = tiwi.a`
-  inline-flex
-  h-10
-  shrink-0
-  items-center
-  gap-1.5
-  rounded-xl
-  border
-  border-stone-200
-  bg-stone-50
-  px-4
-  text-sm
-  font-medium
-  text-zinc-800
-  hover:bg-stone-100
-  dark:border-zinc-700
-  dark:bg-zinc-800/80
-  dark:text-zinc-100
-  dark:hover:bg-zinc-800
-  transition-colors
-`;
-
 const SectionHeading = tiwi.h2`
   mt-10
   mb-4
@@ -224,10 +203,14 @@ function PublisherDetailPage() {
           </Identity>
 
           {pub.website ? (
-            <WebsiteBtn href={pub.website} target="_blank" rel="noreferrer">
+            <Button
+              variant="secondary"
+              size="md"
+              render={<a href={pub.website} target="_blank" rel="noreferrer" />}
+            >
               <span>{t.publishersPage.website}</span>
               <ExternalLink size={14} className="text-zinc-400" />
-            </WebsiteBtn>
+            </Button>
           ) : null}
         </HeroRow>
       </HeroCard>
