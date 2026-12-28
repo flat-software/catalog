@@ -1,5 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="102.5 95 1730 1730">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
+    <clipPath id="fp-tile-clip"><rect x="72" y="72" width="880" height="880" rx="140" ry="140"/></clipPath>
+    <linearGradient id="fp-bg" x1="952" y1="72" x2="72" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4FD8FF"/>
+      <stop offset="0.45" stop-color="#0F68F0"/>
+      <stop offset="1" stop-color="#0634C4"/>
+    </linearGradient>
+    <radialGradient id="fp-tglow" cx="732" cy="116" r="704" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <rect x="72" y="72" width="880" height="880" fill="url(#fp-tglow)"/>
+    <svg x="96.00" y="96.00" width="832.00" height="832.00" viewBox="102.5 95 1730 1730" overflow="visible"><defs>
     <linearGradient id="tile" x1="1" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4fd8ff"/><stop offset="0.45" stop-color="#0f68f0"/><stop offset="1" stop-color="#0634c4"/>
     </linearGradient>
@@ -27,17 +42,17 @@
     <clipPath id="panel"><rect x="675" y="525" width="990" height="820" rx="52"/></clipPath>
     <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="28" stdDeviation="34" flood-color="#03237e" flood-opacity="0.5"/></filter>
   </defs>
-  <rect x="105" y="95" width="1725" height="1730" rx="360" fill="url(#tile)"/>
-  <rect x="105" y="95" width="1725" height="1730" rx="360" fill="url(#tglow)"/>
-  <!-- back sheet -->
+  
+  
+  
   <path d="M291.6 546.0 Q278 452 372.0 438.2 L1406.0 285.8 Q1500 272 1515.4 365.7 L1674.6 1336.3 Q1690 1430 1596.4 1446.2 L543.6 1628.8 Q450 1645 436.4 1551.0 Z" fill="url(#back)" filter="url(#sh)"/>
   <path d="M291.6 546.0 Q278 452 372.0 438.2 L1406.0 285.8 Q1500 272 1515.4 365.7 L1674.6 1336.3 Q1690 1430 1596.4 1446.2 L543.6 1628.8 Q450 1645 436.4 1551.0 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="5"/>
-  <!-- middle sheet and the page under it -->
+  
   <path d="M606.9 453.4 Q625 355 722.6 377.0 L1437.4 538.0 Q1535 560 1556.4 657.7 L1683.6 1237.3 Q1705 1335 1606.7 1353.5 L498.3 1561.5 Q400 1580 418.1 1481.6 Z" fill="#6f9cf1" filter="url(#sh)"/>
   <path d="M596.8 403.3 Q615 305 712.3 328.0 L1427.7 497.0 Q1525 520 1547.0 617.6 L1673.0 1177.4 Q1695 1275 1596.7 1293.5 L488.3 1501.5 Q390 1520 408.2 1421.7 Z" fill="url(#mid)"/>
   <path d="M596.8 403.3 Q615 305 712.3 328.0 L1427.7 497.0 Q1525 520 1547.0 617.6 L1673.0 1177.4 Q1695 1275 1596.7 1293.5 L488.3 1501.5 Q390 1520 408.2 1421.7 Z" fill="url(#gloss)"/>
   <path d="M596.8 403.3 Q615 305 712.3 328.0 L1427.7 497.0 Q1525 520 1547.0 617.6 L1673.0 1177.4 Q1695 1275 1596.7 1293.5 L488.3 1501.5 Q390 1520 408.2 1421.7 Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5"/>
-  <!-- the calendar page with the envelope on it -->
+  
   <g filter="url(#sh)">
     <rect x="675" y="525" width="990" height="820" rx="52" fill="#1c69e2"/>
     <g clip-path="url(#panel)" stroke="#c9f0ff" stroke-width="9" stroke-linejoin="round">
@@ -53,5 +68,7 @@
     <circle cx="1430" cy="572" r="68" fill="#1c69e2"/>
     <rect x="872" y="446" width="70" height="156" rx="35" fill="url(#peg)" stroke="#1c69e2" stroke-width="4"/>
     <rect x="1395" y="446" width="70" height="156" rx="35" fill="url(#peg)" stroke="#1c69e2" stroke-width="4"/>
+  </g></svg>
+
   </g>
 </svg>
