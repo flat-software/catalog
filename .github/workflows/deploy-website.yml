@@ -33,6 +33,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/fetch-github-stars.py --out website/public/github-stars.json
 
+      - name: Fetch live install stats
+        run: python3 tools/fetch-install-stats.py --out website/public/install-stats.json
+
       - name: Build static site and deploy to Cloudflare
         working-directory: website
         env:

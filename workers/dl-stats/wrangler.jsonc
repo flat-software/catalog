@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flatport-dl-stats",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  "routes": [
+    {
+      "pattern": "dl.flatport.org",
+      "custom_domain": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2_CATALOG",
+      "bucket_name": "catalog"
+    }
+  ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "FLATPORT_STATS",
+      "dataset": "flatport_downloads"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 * * * *"]
+  }
+}

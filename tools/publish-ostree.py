@@ -13,12 +13,20 @@ Invariants:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+COMMIT_MAP_FILENAME = "flatport-commit-map.json"
+COMMIT_MAP_MAX_PER_APP_ARCH = 20
+COMMIT_MAP_MAX_TOTAL = 10_000
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def run(cmd: list[str], env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess:
@@ -140,9 +148,150 @@ def verify_repo_integrity(state_repo: Path, pub_keyring: Path | None) -> None:
                     raise RuntimeError(f"ostree summary --view failed on {state_repo}: {res.stderr}")
 
 
+def read_current_app_head_commits(repo_dir: Path) -> list[tuple[str, str, str, str]]:
+    """Read current refs/heads/app/<app_id>/<arch>/<branch> head commits."""
+    app_refs_dir = repo_dir / "refs" / "heads" / "app"
+    if not app_refs_dir.is_dir():
+        return []
+    heads: list[tuple[str, str, str, str]] = []
+    for ref_file in sorted(app_refs_dir.rglob("*")):
+        if not ref_file.is_file():
+            continue
+        rel_parts = ref_file.relative_to(app_refs_dir).parts
+        if len(rel_parts) != 3:
+            continue
+        app_id, arch, branch = rel_parts
+        try:
+            commit = ref_file.read_text(encoding="utf-8").strip().lower()
+        except OSError:
+            continue
+        if not HEX64_RE.match(commit):
+            continue
+        heads.append((app_id, arch, branch, commit))
+    heads.sort()
+    return heads
+
+
+def load_existing_commit_map(map_path: Path) -> dict[str, dict[str, str]]:
+    """Load and validate any existing flatport-commit-map.json preserving entry order."""
+    if not map_path.is_file():
+        return {}
+    try:
+        raw = json.loads(map_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"WARN: ignoring unreadable {map_path}: {exc}", file=sys.stderr)
+        return {}
+    commits_raw = raw.get("commits") if isinstance(raw, dict) else None
+    if not isinstance(commits_raw, dict):
+        return {}
+    out: dict[str, dict[str, str]] = {}
+    for commit, meta in commits_raw.items():
+        if not isinstance(commit, str) or not isinstance(meta, dict):
+            continue
+        commit_norm = commit.strip().lower()
+        if not HEX64_RE.match(commit_norm):
+            continue
+        app_id = meta.get("app_id")
+        arch = meta.get("arch")
+        branch = meta.get("branch")
+        if (
+            isinstance(app_id, str) and app_id
+            and isinstance(arch, str) and arch
+            and isinstance(branch, str) and branch
+        ):
+            out[commit_norm] = {"app_id": app_id, "arch": arch, "branch": branch}
+    return out
+
+
+def build_commit_map(
+    repo_dir: Path,
+    generated_at: str | None = None,
+    max_per_app_arch: int = COMMIT_MAP_MAX_PER_APP_ARCH,
+    max_total: int = COMMIT_MAP_MAX_TOTAL,
+) -> dict[str, object]:
+    """Build a bounded, deterministic commit-to-app map merged with existing history."""
+    current_heads = read_current_app_head_commits(repo_dir)
+    existing = load_existing_commit_map(repo_dir / COMMIT_MAP_FILENAME)
+
+    seen_commits: set[str] = set()
+    head_buckets: dict[tuple[str, str], list[tuple[str, dict[str, str]]]] = {}
+    hist_buckets: dict[tuple[str, str], list[tuple[str, dict[str, str]]]] = {}
+
+    for app_id, arch, branch, commit in current_heads:
+        if commit in seen_commits:
+            continue
+        seen_commits.add(commit)
+        head_buckets.setdefault((app_id, arch), []).append(
+            (commit, {"app_id": app_id, "arch": arch, "branch": branch})
+        )
+
+    for commit, meta in existing.items():
+        if commit in seen_commits:
+            continue
+        bucket_key = (meta["app_id"], meta["arch"])
+        head_count = len(head_buckets.get(bucket_key, []))
+        hist_list = hist_buckets.setdefault(bucket_key, [])
+        if head_count + len(hist_list) >= max_per_app_arch:
+            continue
+        seen_commits.add(commit)
+        hist_list.append((commit, meta))
+
+    all_keys = sorted(set(head_buckets.keys()) | set(hist_buckets.keys()))
+    kept: dict[tuple[str, str], list[tuple[str, dict[str, str]]]] = {k: [] for k in all_keys}
+    total = 0
+
+    # Pass 1: always retain all current head commits first
+    for k in all_keys:
+        for item in head_buckets.get(k, []):
+            if total >= max_total:
+                break
+            kept[k].append(item)
+            total += 1
+        if total >= max_total:
+            break
+
+    # Pass 2: retain historical commits round-robin by recency depth up to max_total
+    if total < max_total:
+        max_hist_len = max((len(v) for v in hist_buckets.values()), default=0)
+        for depth in range(max_hist_len):
+            for k in all_keys:
+                hist_list = hist_buckets.get(k, [])
+                if depth < len(hist_list):
+                    kept[k].append(hist_list[depth])
+                    total += 1
+                    if total >= max_total:
+                        break
+            if total >= max_total:
+                break
+
+    commits_out: dict[str, dict[str, str]] = {}
+    for k in all_keys:
+        for commit, meta in kept[k]:
+            commits_out[commit] = meta
+
+    ts = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {
+        "generated_at": ts,
+        "commits": commits_out,
+    }
+
+
+def write_commit_map(repo_dir: Path, generated_at: str | None = None) -> Path:
+    """Write <repo_dir>/flatport-commit-map.json atomically."""
+    payload = build_commit_map(repo_dir, generated_at=generated_at)
+    serialized = json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n"
+    out_path = repo_dir / COMMIT_MAP_FILENAME
+    tmp_path = repo_dir / f".{COMMIT_MAP_FILENAME}.tmp"
+    tmp_path.write_text(serialized, encoding="utf-8")
+    os.replace(tmp_path, out_path)
+    commits_map = payload["commits"]
+    count = len(commits_map) if isinstance(commits_map, dict) else 0
+    print(f"Wrote {COMMIT_MAP_FILENAME} ({count} commit entries) -> {out_path}", flush=True)
+    return out_path
+
+
 def snapshot_metadata_on_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
     """Save a tiny timestamped backup of summary + refs under ../snapshots/<ts>/ before cutover."""
-    from datetime import datetime, timezone
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     base = r2_uri.rstrip("/").rsplit("/", 1)[0]
     snap_uri = f"{base}/snapshots/{ts}"
@@ -171,6 +320,7 @@ def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str
     cmd.append(str(state_repo))
     run(cmd)
     verify_repo_integrity(state_repo, pub_keyring)
+    write_commit_map(state_repo)
 
 
 def s3_env() -> dict[str, str]:
@@ -276,6 +426,8 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
             "--exclude", "refs/*",
             "--exclude", "summaries/*",
             "--exclude", "config",
+            "--exclude", COMMIT_MAP_FILENAME,
+            "--exclude", f".{COMMIT_MAP_FILENAME}.tmp",
             "--exclude", "tmp/*",
             "--exclude", "objects/*/*.commit",
             "--exclude", "objects/*/*.commitmeta",
@@ -341,6 +493,19 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
                 str(state_repo / "config"), f"{r2_uri.rstrip('/')}/config",
                 "--endpoint-url", endpoint_url,
                 "--no-progress",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+    commit_map_path = state_repo / COMMIT_MAP_FILENAME
+    if commit_map_path.is_file():
+        run_with_retry(
+            [
+                "aws", "s3", "cp",
+                str(commit_map_path), f"{r2_uri.rstrip('/')}/{COMMIT_MAP_FILENAME}",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--content-type", "application/json",
                 "--cache-control", "public, max-age=300",
             ],
             env=env,
@@ -418,6 +583,14 @@ def run_self_test() -> int:
         update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
+        cmap_path = repo / COMMIT_MAP_FILENAME
+        assert cmap_path.is_file(), f"expected {COMMIT_MAP_FILENAME} to be generated"
+        cmap = json.loads(cmap_path.read_text(encoding="utf-8"))
+        assert cmap["commits"][rev_before] == {
+            "app_id": "org.example.Test",
+            "arch": "x86_64",
+            "branch": "stable",
+        }
         # Simulate S3/R2 sync dropping empty skeleton dirs (e.g. refs/remotes)
         for empty_dir in ("refs/remotes", "refs/mirrors", "extensions", "state", "tmp"):
             p = repo / empty_dir
@@ -505,6 +678,21 @@ def main() -> int:
             mutated = True
 
     if not mutated and not recovered and had_existing:
+        commit_map_path = args.state_dir / COMMIT_MAP_FILENAME
+        if not commit_map_path.is_file():
+            write_commit_map(args.state_dir)
+            if args.r2_uri and args.r2_endpoint:
+                run_with_retry(
+                    [
+                        "aws", "s3", "cp",
+                        str(commit_map_path), f"{args.r2_uri.rstrip('/')}/{COMMIT_MAP_FILENAME}",
+                        "--endpoint-url", args.r2_endpoint,
+                        "--no-progress",
+                        "--content-type", "application/json",
+                        "--cache-control", "public, max-age=300",
+                    ],
+                    env=s3_env(),
+                )
         print("All built refs are unchanged; skipping metadata update and R2 upload.")
         return 0
 
