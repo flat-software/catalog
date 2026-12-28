@@ -1,5 +1,5 @@
 import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
-import {type FC, useEffect, useState} from "react";
+import {type FC, useEffect, useMemo, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
 import {useLocale} from "../lib/i18n";
@@ -201,12 +201,20 @@ const LightboxCaption = tiwi.div`
   backdrop-blur-md
 `;
 
-function findPreferredIndex(
+function orderScreenshotsByTheme(
   screenshots: CatalogScreenshot[],
   theme: "light" | "dark"
-): number {
-  const match = screenshots.findIndex((shot) => shot.theme === theme);
-  return match >= 0 ? match : 0;
+): CatalogScreenshot[] {
+  const matched: CatalogScreenshot[] = [];
+  const rest: CatalogScreenshot[] = [];
+  for (const shot of screenshots) {
+    if (shot.theme === theme) {
+      matched.push(shot);
+    } else {
+      rest.push(shot);
+    }
+  }
+  return matched.length > 0 ? [...matched, ...rest] : screenshots;
 }
 
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
@@ -215,14 +223,18 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 }) => {
   const {locale, t} = useLocale();
   const {resolved} = useTheme();
-  const [index, setIndex] = useState(() => findPreferredIndex(screenshots, resolved));
+  const orderedScreenshots = useMemo(
+    () => orderScreenshotsByTheme(screenshots, resolved),
+    [screenshots, resolved]
+  );
+  const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const hasMultiple = screenshots.length > 1;
+  const hasMultiple = orderedScreenshots.length > 1;
 
   useEffect(() => {
-    setIndex(findPreferredIndex(screenshots, resolved));
-  }, [appName, resolved, screenshots]);
+    setIndex(0);
+  }, [resolved, screenshots]);
 
   useEffect(() => {
     if (!lightboxOpen || !hasMultiple) {
@@ -232,10 +244,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setIndex((i) => (i - 1 + screenshots.length) % screenshots.length);
+        setIndex((i) => (i - 1 + orderedScreenshots.length) % orderedScreenshots.length);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        setIndex((i) => (i + 1) % screenshots.length);
+        setIndex((i) => (i + 1) % orderedScreenshots.length);
       }
     };
 
@@ -243,18 +255,19 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxOpen, hasMultiple, screenshots.length]);
+  }, [lightboxOpen, hasMultiple, orderedScreenshots.length]);
 
-  if (screenshots.length === 0) {
+  if (orderedScreenshots.length === 0) {
     return null;
   }
 
-  const current = screenshots[index] ?? screenshots[0];
+  const current = orderedScreenshots[index] ?? orderedScreenshots[0];
   const caption =
     current.captions[locale] ?? current.captions.en ?? `${appName} screenshot ${index + 1}`;
 
-  const prev = () => setIndex((i) => (i - 1 + screenshots.length) % screenshots.length);
-  const next = () => setIndex((i) => (i + 1) % screenshots.length);
+  const prev = () =>
+    setIndex((i) => (i - 1 + orderedScreenshots.length) % orderedScreenshots.length);
+  const next = () => setIndex((i) => (i + 1) % orderedScreenshots.length);
 
   return (
     <div>
@@ -295,7 +308,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
       {hasMultiple ? (
         <ThumbStrip>
-          {screenshots.map((shot, i) => (
+          {orderedScreenshots.map((shot, i) => (
             <ThumbButton
               key={shot.path}
               onClick={() => setIndex(i)}
@@ -362,7 +375,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           <span className="truncate">{caption}</span>
           {hasMultiple ? (
             <span className="shrink-0 font-mono text-[11px] text-white/65">
-              {index + 1} / {screenshots.length}
+              {index + 1} / {orderedScreenshots.length}
             </span>
           ) : null}
         </LightboxCaption>

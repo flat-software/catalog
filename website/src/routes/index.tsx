@@ -1,9 +1,8 @@
 import {createFileRoute, Link} from "@tanstack/react-router";
-import {ArrowRight, Cpu, Download, Search, ShieldCheck, Sparkles, X} from "lucide-react";
+import {ArrowRight, Cpu, Download, Search, ShieldCheck, Sparkles, Terminal, X} from "lucide-react";
 import {useMemo, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
-import {CopyCommand} from "../components/CopyCommand";
 import {Button, ButtonBase} from "../components/ui/Button";
 import type {TierBadgeId} from "../data/types";
 import {useLocale} from "../lib/i18n";
@@ -95,15 +94,8 @@ const HeroSubtitle = tiwi.p`
   dark:text-zinc-300
 `;
 
-const SetupGrid = tiwi.div`
-  mt-7
-  grid
-  gap-3
-  lg:grid-cols-[minmax(0,1fr)_auto]
-  lg:items-center
-`;
-
 const HeroActions = tiwi.div`
+  mt-7
   flex
   flex-wrap
   items-center
@@ -336,28 +328,34 @@ function HomePage() {
 
           <HeroSubtitle>{t.home.subtitle}</HeroSubtitle>
 
-          <SetupGrid>
-            <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
-            <HeroActions>
-              <Button
-                variant="primary"
-                size="lg"
-                className="gap-2"
-                render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
-              >
-                <Download size={15} />
-                <span>.flatpakrepo</span>
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                render={<Link to="/tiers" />}
-              >
-                <span>{t.home.howTiersWork}</span>
-                <ArrowRight size={14} />
-              </Button>
-            </HeroActions>
-          </SetupGrid>
+          <HeroActions>
+            <Button
+              variant="primary"
+              size="lg"
+              className="gap-2"
+              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+            >
+              <Download size={15} />
+              <span>{t.home.addRepoCta}</span>
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              render={<Link to="/tiers" />}
+            >
+              <span>{t.home.howTiersWork}</span>
+              <ArrowRight size={14} />
+            </Button>
+            <Button
+              variant="ghost"
+              size="lg"
+              className="gap-2"
+              render={<Link to="/setup" />}
+            >
+              <Terminal size={15} />
+              <span>{t.home.terminalSetup}</span>
+            </Button>
+          </HeroActions>
 
           <StatsRow>
             <StatItem>
