@@ -8,6 +8,7 @@ export interface CatalogScreenshot {
   width: number | null;
   height: number | null;
   retina: boolean;
+  theme?: "light" | "dark" | null;
   captions: Record<string, string>;
 }
 

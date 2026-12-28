@@ -3,6 +3,7 @@ import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
 import {useLocale} from "../lib/i18n";
+import {useTheme} from "../lib/theme";
 import {ButtonBase} from "./ui/Button";
 import {BareDialog, DialogClose} from "./ui/Dialog";
 
@@ -200,15 +201,28 @@ const LightboxCaption = tiwi.div`
   backdrop-blur-md
 `;
 
+function findPreferredIndex(
+  screenshots: CatalogScreenshot[],
+  theme: "light" | "dark"
+): number {
+  const match = screenshots.findIndex((shot) => shot.theme === theme);
+  return match >= 0 ? match : 0;
+}
+
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   appName,
   screenshots,
 }) => {
   const {locale, t} = useLocale();
-  const [index, setIndex] = useState(0);
+  const {resolved} = useTheme();
+  const [index, setIndex] = useState(() => findPreferredIndex(screenshots, resolved));
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const hasMultiple = screenshots.length > 1;
+
+  useEffect(() => {
+    setIndex(findPreferredIndex(screenshots, resolved));
+  }, [appName, resolved, screenshots]);
 
   useEffect(() => {
     if (!lightboxOpen || !hasMultiple) {
