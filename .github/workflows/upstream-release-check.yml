@@ -1,0 +1,191 @@
+name: Upstream release check
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Catalog Flatpak app ID (e.g. dev.ardia.Ardia)"
+        required: true
+        type: string
+      tag:
+        description: "Optional upstream release tag that triggered this check (e.g. v1.2.3)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: upstream-release-check-${{ inputs.app_id }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validate app ID and resolve build metadata
+        id: resolve
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [[ ! "$APP_ID" =~ ^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$ ]]; then
+            echo "::error::Invalid app_id format: $APP_ID"
+            exit 1
+          fi
+          if [ ! -f "apps/$APP_ID/flatsoftware.json" ]; then
+            echo "::error::App '$APP_ID' does not exist in apps/"
+            exit 1
+          fi
+
+          PLAN=$(python3 tools/changed-apps.py --app "$APP_ID" --mode check)
+          APP_JSON=$(echo "$PLAN" | jq -c '.all[0]')
+          if [ "$APP_JSON" = "null" ] || [ -z "$APP_JSON" ]; then
+            echo "::error::Failed to resolve metadata for $APP_ID"
+            exit 1
+          fi
+
+          MANIFEST=$(echo "$APP_JSON" | jq -r '.manifest')
+          CHECKER_LOCAL=$(echo "$APP_JSON" | jq -r '.checker_uses_local_server')
+          PRE_BUILD_DIR=$(echo "$APP_JSON" | jq -r '.pre_build_dir')
+          PRE_BUILD_WAIT=$(echo "$APP_JSON" | jq -r '.pre_build_wait_on')
+          PRE_BUILD_NODE=$(echo "$APP_JSON" | jq -r '.pre_build_node')
+
+          HAS_CHECKER="false"
+          if grep -q "x-checker-data:" "apps/$APP_ID/$MANIFEST"; then
+            HAS_CHECKER="true"
+          fi
+
+          {
+            echo "app_id=$APP_ID"
+            echo "manifest=$MANIFEST"
+            echo "has_checker=$HAS_CHECKER"
+            echo "checker_uses_local_server=$CHECKER_LOCAL"
+            echo "pre_build_dir=$PRE_BUILD_DIR"
+            echo "pre_build_wait_on=$PRE_BUILD_WAIT"
+            echo "pre_build_node=$PRE_BUILD_NODE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node for local update server
+        if: steps.resolve.outputs.has_checker == 'true' && steps.resolve.outputs.checker_uses_local_server == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.resolve.outputs.pre_build_node }}
+
+      - name: Run local update server
+        if: steps.resolve.outputs.has_checker == 'true' && steps.resolve.outputs.checker_uses_local_server == 'true'
+        uses: JarvusInnovations/background-action@v2
+        with:
+          working-directory: apps/${{ steps.resolve.outputs.app_id }}/${{ steps.resolve.outputs.pre_build_dir }}
+          wait-on: ${{ steps.resolve.outputs.pre_build_wait_on }}
+          run: |
+            npm ci
+            npm run start
+
+      - name: Run flatpak-external-data-checker (standard)
+        if: steps.resolve.outputs.has_checker == 'true' && steps.resolve.outputs.checker_uses_local_server != 'true'
+        uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: --edit-only apps/${{ steps.resolve.outputs.app_id }}/${{ steps.resolve.outputs.manifest }}
+
+      - name: Run flatpak-external-data-checker (local server)
+        if: steps.resolve.outputs.has_checker == 'true' && steps.resolve.outputs.checker_uses_local_server == 'true'
+        uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          entrypoint: /bin/sh
+          args: >
+            -c "
+              echo '172.17.0.1 localhost' > /etc/hosts &&
+              exec /app/flatpak-external-data-checker --edit-only apps/${{ steps.resolve.outputs.app_id }}/${{ steps.resolve.outputs.manifest }}
+            "
+
+      - name: Inspect manifest changes
+        id: diff
+        env:
+          APP_ID: ${{ steps.resolve.outputs.app_id }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$(git status --porcelain "apps/$APP_ID")" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update release PR
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update/${{ steps.resolve.outputs.app_id }}
+          delete-branch: true
+          commit-message: "Update ${{ steps.resolve.outputs.app_id }}"
+          title: "Update ${{ steps.resolve.outputs.app_id }}"
+          body: |
+            Automated upstream release update triggered for `${{ steps.resolve.outputs.app_id }}`${{ inputs.tag != '' && format(' (tag `{0}`)', inputs.tag) || '' }}.
+
+            - Manifest sources were refreshed via `flatpak-external-data-checker`.
+            - Please verify upstream release notes in `${{ steps.resolve.outputs.app_id }}.metainfo.xml`, run permission-creep checks, and merge once CI is green.
+
+      - name: Open or update manual bump issue when checker found no diff
+        if: steps.diff.outputs.changed != 'true' && inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_ID: ${{ steps.resolve.outputs.app_id }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          MANIFEST: ${{ steps.resolve.outputs.manifest }}
+          HAS_CHECKER: ${{ steps.resolve.outputs.has_checker }}
+        run: |
+          TITLE="Upstream release: $APP_ID ($RELEASE_TAG)"
+          SEARCH_PREFIX="Upstream release: $APP_ID"
+          EXISTING=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --search "\"$SEARCH_PREFIX\" in:title" \
+            --json number,title \
+            --jq ".[] | select(.title | startswith(\"$SEARCH_PREFIX\")) | .number" \
+            | head -n 1)
+
+          BODY=$(cat <<EOF
+          An upstream release notification was verified for \`$APP_ID\` with tag \`$RELEASE_TAG\`, but \`flatpak-external-data-checker\` did not produce an automatic manifest update.
+
+          - **App directory:** \`apps/$APP_ID/\`
+          - **Manifest:** \`apps/$APP_ID/$MANIFEST\`
+          - **Has \`x-checker-data\`:** \`$HAS_CHECKER\`
+          - **Reported tag:** \`$RELEASE_TAG\`
+
+          Please check whether upstream changed asset filenames, requires a manual checksum update, or is still uploading release artifacts.
+          EOF
+          )
+
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+            echo "Updated existing issue #$EXISTING" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh label create "upstream-release" --repo "$GITHUB_REPOSITORY" --color "0E8A16" --description "Verified upstream release awaiting packaging update" --force || true
+            ISSUE_URL=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --label "upstream-release" --body "$BODY")
+            echo "Opened issue: $ISSUE_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Write workflow summary
+        env:
+          APP_ID: ${{ steps.resolve.outputs.app_id }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          CHANGED: ${{ steps.diff.outputs.changed }}
+          HAS_CHECKER: ${{ steps.resolve.outputs.has_checker }}
+        run: |
+          {
+            echo "### Upstream Release Check"
+            echo "- **App ID:** \`$APP_ID\`"
+            echo "- **Tag:** \`${RELEASE_TAG:-<unspecified>}\`"
+            echo "- **\`x-checker-data\` present:** \`$HAS_CHECKER\`"
+            echo "- **Manifest updated:** \`$CHANGED\`"
+          } >> "$GITHUB_STEP_SUMMARY"

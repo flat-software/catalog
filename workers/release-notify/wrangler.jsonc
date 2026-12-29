@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flatport-release-notify",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-28",
+  "routes": [
+    {
+      "pattern": "notify.flatport.org",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "CATALOG_URL": "https://flatport.org/catalog.json",
+    "DISPATCH_REPO": "flatport/catalog",
+    "DISPATCH_WORKFLOW": "upstream-release-check.yml",
+    "DISPATCH_REF": "main"
+  }
+  // Optional KV namespace for cross-isolate dedupe & cooldown persistence:
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "RELEASE_NOTIFY_KV",
+  //     "id": "<your-kv-namespace-id>"
+  //   }
+  // ]
+}
