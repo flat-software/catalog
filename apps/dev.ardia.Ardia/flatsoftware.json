@@ -11,13 +11,21 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "secret-service-keyring",
       "direct-camera-v4l2"
-    ]
+    ],
+    "tested": {
+      "version": "0.2.53",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Hosted updates for both Intel and ARM64 with native Wayland support, seamless default-browser integration, sandbox-safe KeePassXC bridging, and system authentication support—all inside a tighter sandbox that never reads other browser profiles.",
