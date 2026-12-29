@@ -18,6 +18,11 @@ on:
         required: false
         type: boolean
         default: false
+      refresh_metadata:
+        description: "Rebuild & sanitize OSTree AppStream/summary metadata on R2 without building any apps"
+        required: false
+        type: boolean
+        default: false
       delete_refs:
         description: "Comma-separated OSTree refs to delete (e.g. app/old.id/x86_64/stable)"
         required: false
@@ -44,7 +49,9 @@ jobs:
       - name: Compute per-arch build matrix
         id: plan
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.refresh_metadata }}" = "true" ] && [ -z "${{ inputs.app_id }}" ]; then
+            PLAN='{"standard":[],"custom":[],"has_standard":false,"has_custom":false,"has_any":true}'
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.app_id }}" ]; then
               PLAN=$(python3 tools/changed-apps.py --app "${{ inputs.app_id }}")
             else
@@ -281,18 +288,39 @@ jobs:
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
       options: --privileged
+      volumes:
+        - /:/hostfs
 
     steps:
+      - name: Maximize publish disk space
+        run: |
+          df -h / /hostfs/mnt || df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h / /hostfs/mnt || df -h
+
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Download built OSTree artifacts
+        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
         uses: actions/download-artifact@v8
         with:
           path: built-artifacts
           pattern: ostree-*
 
       - name: Download provenance artifacts
+        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
         uses: actions/download-artifact@v8
         with:
           path: provenance-artifacts
@@ -300,6 +328,7 @@ jobs:
           merge-multiple: true
 
       - name: Unpack built repos
+        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
         run: |
           mkdir -p unpacked
           i=0
@@ -311,6 +340,7 @@ jobs:
           done
           test "$i" -gt 0
           ls -la unpacked
+          df -h / /hostfs/mnt || df -h
 
       - name: Publish signed OSTree repository to R2
         env:
@@ -331,6 +361,7 @@ jobs:
             curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
             unzip -q /tmp/awscliv2.zip -d /tmp
             /tmp/aws/install
+            rm -rf /tmp/awscliv2.zip /tmp/aws
           fi
 
           aws configure set default.s3.max_concurrent_requests 64
@@ -340,9 +371,18 @@ jobs:
           chmod 700 "$GNUPGHOME"
           printf '%s' "$OSTREE_GPG_PRIVATE_KEY" | base64 -d | gpg --batch --import
 
-          ARGS=(--state-dir /tmp/ostree-state --gpg-homedir "$GNUPGHOME" --delete-imported)
+          STATE_DIR="/tmp/ostree-state"
+          if [ -d /hostfs/mnt ] && [ -w /hostfs/mnt ]; then
+            STATE_DIR="/hostfs/mnt/ostree-state"
+          fi
+          rm -rf "$STATE_DIR"
+
+          ARGS=(--state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --clean)
           if [ "${{ inputs.resign_all }}" = "true" ]; then
-            ARGS+=(--resign-all --clean)
+            ARGS+=(--resign-all)
+          fi
+          if [ "${{ inputs.refresh_metadata }}" = "true" ]; then
+            ARGS+=(--refresh-metadata)
           fi
           if [ -n "${{ inputs.delete_refs }}" ]; then
             IFS=',' read -ra DEL_REFS <<< "${{ inputs.delete_refs }}"
@@ -352,21 +392,23 @@ jobs:
             done
           fi
           for d in unpacked/repo-*/repo; do
-            ARGS+=(--built-repo "$d")
+            [ -d "$d" ] && ARGS+=(--built-repo "$d")
           done
           python3 tools/publish-ostree.py "${ARGS[@]}"
+          df -h / /hostfs/mnt || df -h
 
           R2_OSTREE_URI_CLEAN="${R2_OSTREE_URI%/}"
           PROVENANCE_COMMITS_URI="${R2_OSTREE_URI_CLEAN%/repo}/provenance/commits"
           if [ -d provenance-artifacts ]; then
             mkdir -p provenance-by-commit
-            python3 - <<'PY'
+            STATE_DIR="$STATE_DIR" python3 - <<'PY'
           import json
+          import os
           import shutil
           import subprocess
           from pathlib import Path
 
-          state_repo = Path("/tmp/ostree-state")
+          state_repo = Path(os.environ["STATE_DIR"])
           src_root = Path("provenance-artifacts")
           dst_root = Path("provenance-by-commit")
 

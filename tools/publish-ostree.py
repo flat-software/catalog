@@ -101,7 +101,11 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
         if not (src / "config").is_file():
             print(f"Skipping non-repo path: {src}", file=sys.stderr)
             continue
-        refs = [r for r in list_refs(src) if r.startswith(("app/", "runtime/"))]
+        refs = [
+            r for r in list_refs(src)
+            if r.startswith(("app/", "runtime/"))
+            and not (r.startswith("runtime/") and ".Debug/" in r)
+        ]
         if not refs:
             print(f"No app/runtime refs in {src}", file=sys.stderr)
             continue
@@ -659,16 +663,23 @@ def upload_atomic_to_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> Non
 
 
 def clean_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
-    """Deferred cleanup: remove objects no longer referenced by state_repo."""
-    run(
-        [
-            "aws", "s3", "sync",
-            str(state_repo), r2_uri,
-            "--endpoint-url", endpoint_url,
-            "--delete",
-        ],
-        env=s3_env(),
-    )
+    """Deferred cleanup: remove unreferenced immutable objects and static deltas on R2 after cutover."""
+    env = s3_env()
+    base = r2_uri.rstrip("/")
+    for sub in ("objects", "deltas"):
+        local_sub = state_repo / sub
+        if local_sub.is_dir():
+            run_with_retry(
+                [
+                    "aws", "s3", "sync",
+                    str(local_sub), f"{base}/{sub}",
+                    "--endpoint-url", endpoint_url,
+                    "--no-progress",
+                    "--delete",
+                    "--cache-control", "public, max-age=31536000, immutable",
+                ],
+                env=env,
+            )
 
 
 def run_self_test() -> int:
@@ -793,6 +804,8 @@ def main() -> int:
     parser.add_argument("--clean", action="store_true", help="Also prune deleted objects on R2 after cutover")
     parser.add_argument("--delete-imported", action="store_true", help="Delete each built-repo dir immediately after importing to conserve CI disk space")
     parser.add_argument("--resign-all", action="store_true", help="Re-sign all existing app/runtime refs in the repo with the configured GPG keys")
+    parser.add_argument("--refresh-metadata", action="store_true", help="Force AppStream sanitization, static deltas, pruning, and summary re-signing even when no new refs were imported")
+    parser.add_argument("--prune-debug", action="store_true", help="Delete any runtime/*.Debug/* refs from the OSTree repo to save storage and publish bandwidth")
     parser.add_argument("--delete-ref", action="append", default=[], help="Delete specific OSTree ref(s) before updating metadata (repeatable)")
     args = parser.parse_args()
 
@@ -837,6 +850,14 @@ def main() -> int:
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", del_ref])
             mutated = True
 
+    if args.prune_debug:
+        debug_refs = [r for r in list_refs(args.state_dir) if r.startswith("runtime/") and ".Debug/" in r]
+        for dbg in debug_refs:
+            run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", dbg])
+            mutated = True
+        if debug_refs:
+            print(f"Pruned {len(debug_refs)} .Debug ref(s) from {args.state_dir}.", flush=True)
+
     if args.resign_all:
         app_refs = [r for r in list_refs(args.state_dir) if r.startswith(("app/", "runtime/"))]
         for ref in app_refs:
@@ -854,6 +875,9 @@ def main() -> int:
         print(f"Imported {count} ref(s) into {args.state_dir}")
         if count > 0:
             mutated = True
+
+    if args.refresh_metadata:
+        mutated = True
 
     if not mutated and not recovered and had_existing:
         commit_map_path = args.state_dir / COMMIT_MAP_FILENAME
