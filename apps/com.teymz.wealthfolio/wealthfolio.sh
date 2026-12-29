@@ -20,4 +20,4 @@ if [ -n "${LANG:-}" ] && ! is_c_locale "$LANG"; then
   fi
 fi
 
-exec /app/libexec/wealthfolio "$@"
+exec /app/bin/secret-portal-bridge-exec /app/libexec/wealthfolio "$@"

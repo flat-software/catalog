@@ -28,6 +28,10 @@ if [ "${MINECRAFT_LAUNCHER_GPU:-0}" != "1" ]; then
   LAUNCHER_FLAGS+=(--disable-gpu)
 fi
 
+if [ -r /app/lib/libsecret-portal-shim.so ]; then
+  export LD_PRELOAD="/app/lib/libsecret-portal-shim.so${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
 exec /app/extra/minecraft-launcher/minecraft-launcher \
   "${LAUNCHER_FLAGS[@]}" \
   --workDir "$MC_DIR" \

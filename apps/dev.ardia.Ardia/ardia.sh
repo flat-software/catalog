@@ -27,4 +27,6 @@ EOF
   fi
 done
 
-exec /app/lib/ardia/ardia-launch "$@"
+exec /app/lib/ardia/ardia-launch \
+  --enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption \
+  "$@"

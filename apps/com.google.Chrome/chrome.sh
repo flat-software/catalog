@@ -18,6 +18,6 @@ touch "$widevine_path"
 
 exec zypak-wrapper /app/extra/chrome \
   --ozone-platform-hint=auto \
-  --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer,WebRtcPipeWireCamera,DbusSecretPortal \
+  --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer,WebRtcPipeWireCamera,DbusSecretPortal,SecretPortalKeyProviderUseForEncryption \
   --no-default-browser-check \
   "$@"

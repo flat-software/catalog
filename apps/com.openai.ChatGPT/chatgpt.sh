@@ -9,4 +9,8 @@ unset ELECTRON_RUN_AS_NODE
 export TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"
 mkdir -p "$TMPDIR"
 
-exec zypak-wrapper "$APP_BIN" --ozone-platform-hint=auto --enable-wayland-ime "$@"
+exec zypak-wrapper "$APP_BIN" \
+  --ozone-platform-hint=auto \
+  --enable-wayland-ime \
+  --enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption \
+  "$@"

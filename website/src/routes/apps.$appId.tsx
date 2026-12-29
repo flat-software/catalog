@@ -1540,7 +1540,7 @@ function AppDetailContent({
                   {app.validation.sandbox === "strict" ? (
                     <Trans>Strongest privacy protection—only accesses files you choose to open</Trans>
                   ) : (
-                    <Trans>Privacy protected, with the reviewed permissions listed below</Trans>
+                    <Trans>Isolated sandbox, plus direct access to the specific items listed below</Trans>
                   )}
                 </span>
               </TrustItem>
@@ -1590,7 +1590,11 @@ function AppDetailContent({
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                   <Info size={13} className="text-zinc-500 dark:text-zinc-400" />
                   <span>
-                    <Trans>Reviewed Permissions &amp; Notes</Trans>
+                    {localizedDisclosures.every((item) => item.code === "proprietary-extra-data") ? (
+                      <Trans>Install Notes</Trans>
+                    ) : (
+                      <Trans>Reviewed Permissions &amp; Notes</Trans>
+                    )}
                   </span>
                 </div>
                 <ul className="mt-3 divide-y divide-stone-200/70 dark:divide-zinc-800/90">

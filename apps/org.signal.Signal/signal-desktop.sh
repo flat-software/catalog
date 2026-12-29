@@ -8,22 +8,17 @@ unset ELECTRON_RUN_AS_NODE
 export TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"
 mkdir -p "$TMPDIR"
 
-# Default to an encrypted desktop keyring backend instead of plaintext storage.
+# Use the sandboxed XDG Secret Portal (org.freedesktop.portal.Secret) via
+# SecretPortalKeyProvider while keeping SIGNAL_PASSWORD_STORE non-basic so
+# Signal's storage check recognizes encrypted storage on every desktop.
 if [ -z "${SIGNAL_PASSWORD_STORE:-}" ]; then
-  case "${XDG_CURRENT_DESKTOP:-}" in
-    *KDE*|*kde*)
-      SIGNAL_PASSWORD_STORE="kwallet6"
-      ;;
-    *)
-      SIGNAL_PASSWORD_STORE="gnome-libsecret"
-      ;;
-  esac
+  SIGNAL_PASSWORD_STORE="gnome-libsecret"
 fi
 
 EXTRA_ARGS=(
   "--password-store=${SIGNAL_PASSWORD_STORE}"
   "--ozone-platform-hint=auto"
-  "--enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer,WebRtcPipeWireCamera"
+  "--enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer,WebRtcPipeWireCamera,DbusSecretPortal,SecretPortalKeyProviderUseForEncryption"
 )
 
 if [ "${SIGNAL_DISABLE_GPU:-}" = "1" ]; then
