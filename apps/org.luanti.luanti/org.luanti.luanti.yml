@@ -1,0 +1,108 @@
+app-id: org.luanti.luanti
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: luanti
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --device=input
+  - --share=ipc
+  - --share=network
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/aclocal
+  - /share/gtk-doc
+  - /share/man
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: luajit
+    no-autogen: true
+    make-args:
+      - BUILDMODE=dynamic
+      - PREFIX=/app
+    make-install-args:
+      - PREFIX=/app
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: git
+        url: https://github.com/openresty/luajit2.git
+        tag: v2.1-20261117
+        commit: 2769af8852a4b32687dfdfc55040c4cb4e6a8417
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.-]+)$
+          stable-only: false
+
+  - name: libzip
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DBUILD_DOC=OFF
+      - -DBUILD_EXAMPLES=OFF
+      - -DBUILD_OSSFUZZ=OFF
+      - -DBUILD_REGRESS=OFF
+      - -DBUILD_TOOLS=OFF
+      - -DCMAKE_BUILD_TYPE=Release
+    sources:
+      - type: git
+        url: https://github.com/nih-at/libzip
+        tag: v1.12.1
+        commit: 8e037534ccd62f444abbe4ce265443ee74bbfeb3
+        x-checker-data:
+          type: git
+          tag-pattern: v([\d.]+)$
+
+  - name: luanti
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DENABLE_CURSES=0
+      - -DENABLE_GETTEXT=1
+    cleanup:
+      - /share/luanti/games/devtest
+      - /share/minetest/games/devtest
+    post-install:
+      - mv /app/bin/luanti /app/bin/luanti.bin
+      - install -Dm755 luanti.sh /app/bin/luanti
+      - rm -f /app/share/applications/org.luanti.luanti.desktop
+      - rm -f /app/share/metainfo/org.luanti.luanti.metainfo.xml
+      - rm -f /app/share/icons/hicolor/*/apps/luanti.*
+      - install -Dm644 org.luanti.luanti.desktop /app/share/applications/org.luanti.luanti.desktop
+      - install -Dm644 org.luanti.luanti.metainfo.xml /app/share/metainfo/org.luanti.luanti.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/org.luanti.luanti.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/org.luanti.luanti.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/org.luanti.luanti.svg
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+    sources:
+      - type: git
+        url: https://github.com/luanti-org/luanti.git
+        tag: 5.18.1
+        commit: d4692a50d06084b2ad422a8c6b050693563225af
+        x-checker-data:
+          type: git
+          tag-pattern: ([\d.]+)$
+          is-important: true
+      - type: file
+        path: luanti.sh
+      - type: file
+        path: org.luanti.luanti.desktop
+      - type: file
+        path: org.luanti.luanti.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: app-data.json

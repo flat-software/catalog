@@ -1,0 +1,98 @@
+app-id: sh.ppy.osu
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: start-osu
+separate-locales: false
+
+build-options:
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --device=input
+  - --socket=pulseaudio
+  - --system-talk-name=org.freedesktop.UPower
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: libevdev
+    buildsystem: meson
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    config-opts:
+      - -Ddocumentation=disabled
+      - -Dtests=disabled
+    sources:
+      - type: archive
+        url: https://www.freedesktop.org/software/libevdev/libevdev-1.14.0.tar.xz
+        sha256: 5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332
+        x-checker-data:
+          type: html
+          url: https://www.freedesktop.org/software/libevdev/
+          pattern: (libevdev-(\d+\.\d+\.\d+)\.tar\.xz)
+
+  - name: osu-lazer
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        OFFSET="$(python3 -c '
+        import struct
+        with open("osu.AppImage", "rb") as f:
+            hdr = f.read(64)
+        e_shoff = struct.unpack_from("<Q", hdr, 40)[0]
+        e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
+        print(e_shoff + e_shentsize * e_shnum)
+        ')"
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d squashfs-root osu.AppImage
+        rm -f /app/bin/unsquashfs
+        chmod -R u+w,a+rX squashfs-root
+        install -d -m 755 /app/bin
+        cp -a squashfs-root/usr/bin/. /app/bin/
+        test -x "/app/bin/osu!"
+        rm -rf squashfs-root
+      - ln -sf /usr/lib/x86_64-linux-gnu/libasound.so.2 /app/bin/libasound.so
+      - install -Dm644 ld.so.conf /app/etc/ld.so.conf
+      - install -Dm755 start-osu.sh /app/bin/start-osu
+      - install -Dm644 x-osu.xml /app/share/mime/packages/sh.ppy.osu.xml
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+      - install -Dm644 sh.ppy.osu.desktop /app/share/applications/sh.ppy.osu.desktop
+      - install -Dm644 sh.ppy.osu.metainfo.xml /app/share/metainfo/sh.ppy.osu.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/sh.ppy.osu.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/sh.ppy.osu.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/sh.ppy.osu.png
+    sources:
+      - type: file
+        dest-filename: osu.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/ppy/osu/releases/download/2026.1223.1-lazer/osu.AppImage
+        sha256: b839857532eece00f74c80863b87fc927bb818312c6e0c89d975de0f83e8993d
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ppy/osu/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name=="osu.AppImage") | .browser_download_url
+          is-main-source: true
+      - type: file
+        path: start-osu.sh
+      - type: file
+        path: ld.so.conf
+      - type: file
+        path: x-osu.xml
+      - type: file
+        path: app-data.json
+      - type: file
+        path: sh.ppy.osu.desktop
+      - type: file
+        path: sh.ppy.osu.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

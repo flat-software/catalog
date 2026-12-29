@@ -1,0 +1,36 @@
+{
+  "id": "sh.ppy.osu",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "sh.ppy.osu.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to play right after install with crisp display scaling, drawing tablet and controller support, and automatic updates alongside your other apps while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "fr": "Prêt à jouer dès l'installation avec un affichage net, la prise en charge des tablettes graphiques et manettes, et des mises à jour automatiques avec vos autres applications tout en gardant vos dossiers personnels privés.",
+      "de": "Sofort spielbereit nach der Installation mit scharfer Darstellung, Unterstützung für Grafiktabletts und Controller sowie automatischen Updates zusammen mit deinen anderen Apps bei geschützten persönlichen Ordnern.",
+      "es": "Listo para jugar nada más instalarlo, con escalado nítido en pantalla, compatibilidad con tabletas gráficas y mandos, y actualizaciones automáticas junto con tus demás aplicaciones manteniendo privadas tus carpetas personales.",
+      "ja": "インストール後すぐにプレイでき、高精細ディスプレイ表示やペンタブレット・コントローラーに対応。個人フォルダを保護しながら、他のアプリとまとめて自動更新されます。",
+      "zh-Hans": "安装即可畅玩，支持高分辨率清晰缩放、数位板与手柄输入，并在保护个人文件夹隐私的同时与其他应用一起自动更新。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg"
+    ]
+  }
+}

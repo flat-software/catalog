@@ -1,0 +1,43 @@
+{
+  "id": "com.gaijinent.WarThunder",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.gaijinent.WarThunder.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "gpu-hardware-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official native Linux launcher during install, verifies its digital fingerprint, and runs with hardware GPU and controller support while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation den offiziellen nativen Linux-Launcher herunter, prüft seinen digitalen Fingerabdruck und bietet Hardware-Grafikbeschleunigung sowie Controller-Unterstützung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el lanzador nativo oficial de Linux al instalar, verifica su huella digital y ofrece aceleración gráfica por hardware y compatibilidad con mandos manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge le lanceur natif officiel pour Linux à l'installation, vérifie son empreinte numérique et prend en charge l'accélération graphique matérielle et les manettes tout en gardant vos dossiers personnels privés.",
+      "ja": "インストール時に公式の Linux ネイティブランチャーを取得して署名を検証し、個人フォルダを保護しながらハードウェア GPU アクセラレーションとコントローラーに対応します。",
+      "zh-Hans": "安装时自动获取官方原生 Linux 启动器并校验数字指纹，提供硬件 GPU 加速与手柄支持，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}

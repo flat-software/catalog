@@ -1,0 +1,60 @@
+app-id: com.arenanet.GuildWars2
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: guild-wars-2
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: guild-wars-2
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 gw2-launcher.sh /app/bin/guild-wars-2
+      - install -Dm644 com.arenanet.GuildWars2.desktop /app/share/applications/com.arenanet.GuildWars2.desktop
+      - install -Dm644 com.arenanet.GuildWars2.metainfo.xml /app/share/metainfo/com.arenanet.GuildWars2.metainfo.xml
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.arenanet.GuildWars2.svg
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.arenanet.GuildWars2.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.arenanet.GuildWars2.png
+    sources:
+      - type: extra-data
+        filename: Gw2Setup-64.exe
+        only-arches:
+          - x86_64
+        url: https://s3.amazonaws.com/gw2cdn/client/branches/Gw2Setup-64.exe
+        sha256: 6ff33600c3bb29041d78b4050e0ba8e1d58520236d79a8e382373f9e80746539
+        size: 29340840
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: gw2-launcher.sh
+      - type: file
+        path: com.arenanet.GuildWars2.desktop
+      - type: file
+        path: com.arenanet.GuildWars2.metainfo.xml
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

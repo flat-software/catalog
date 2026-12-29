@@ -1,0 +1,104 @@
+app-id: com.mojang.Minecraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: minecraft-launcher
+separate-locales: false
+tags:
+  - proprietary
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --persist=.minecraft
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=LC_ALL=C
+  - --unset-env=SSL_CERT_FILE
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/doc
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: flite
+    config-opts:
+      - --enable-shared
+    no-parallel-make: true
+    sources:
+      - type: git
+        url: https://github.com/festvox/flite.git
+        tag: v2.2
+        commit: e9e2e37c329dbe98bfeb27a1828ef9a71fa84f88
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+
+  - name: xrandr
+    sources:
+      - type: archive
+        url: https://www.x.org/archive/individual/app/xrandr-1.5.4.tar.gz
+        sha256: b022276f1f2e6e206803027a5f569e6eb51e69d2d8886bfb5a7bc0612ddca4ee
+
+  - name: minecraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 minecraft-wrapper.sh /app/bin/minecraft-launcher
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+    sources:
+      - type: extra-data
+        filename: Minecraft.deb
+        only-arches:
+          - x86_64
+        url: https://launcher.mojang.com/download/Minecraft.deb
+        sha256: de839e5221b215b2c9d39ec9d9dcac9b143ed43e994e1160a31f7f81c91be9ee
+        size: 825844
+        x-checker-data:
+          type: rotating-url
+          url: https://launcher.mojang.com/download/Minecraft.deb
+          is-main-source: true
+
+      - type: file
+        path: apply_extra.sh
+
+      - type: file
+        path: minecraft-wrapper.sh
+
+      - type: file
+        path: com.mojang.Minecraft.desktop
+
+      - type: file
+        path: com.mojang.Minecraft.metainfo.xml
+
+      - type: file
+        path: app-data.json
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png

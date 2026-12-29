@@ -1,0 +1,175 @@
+app-id: com.play0ad.zeroad
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.llvm23
+command: 0ad
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+  - --env=SDL_VIDEODRIVER=wayland,x11
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: boost
+    buildsystem: simple
+    build-commands:
+      - ./bootstrap.sh --prefix=/app --with-libraries=headers
+      - ./b2 -j $FLATPAK_BUILDER_N_JOBS install
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2
+        sha256: f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb
+        x-checker-data:
+          type: anitya
+          project-id: 6845
+          stable-only: true
+          url-template: https://archives.boost.io/release/$version/source/boost_${major}_${minor}_${patch}.tar.bz2
+
+  - name: gloox
+    sources:
+      - type: archive
+        url: https://releases.wildfiregames.com/libs/gloox-1.0.28.tar.bz2
+        sha256: 591bd12c249ede0b50a1ef6b99ac0de8ef9c1ba4fd2e186f97a740215cc5966c
+        x-checker-data:
+          type: anitya
+          project-id: 7318
+          url-template: https://releases.wildfiregames.com/libs/gloox-$version.tar.bz2
+
+  - name: enet
+    sources:
+      - type: archive
+        url: https://github.com/lsalzman/enet/archive/v1.3.18.tar.gz
+        sha256: 28603c895f9ed24a846478180ee72c7376b39b4bb1287b73877e5eae7d96b0dd
+        x-checker-data:
+          type: anitya
+          project-id: 696
+          url-template: https://github.com/lsalzman/enet/archive/v$version.tar.gz
+      - type: script
+        dest-filename: autogen.sh
+        commands:
+          - autoreconf -ifv
+
+  - name: miniupnpc
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: http://miniupnp.free.fr/files/miniupnpc-2.3.5.tar.gz
+        sha256: b9a1e57233216c5f62572de6d628e73e910f50cdb71e9c0eb89b169ce154d256
+        x-checker-data:
+          type: anitya
+          project-id: 1986
+          url-template: http://miniupnp.free.fr/files/miniupnpc-$version.tar.gz
+
+  - name: libsodium
+    sources:
+      - type: git
+        url: https://github.com/jedisct1/libsodium.git
+        tag: 1.0.22-RELEASE
+        commit: 77e1ce5d6dee871c49ef211222ba18ef0c486bda
+        x-checker-data:
+          type: git
+          tag-pattern: ([\d.]+)-RELEASE
+
+  - name: wxWidgets
+    sources:
+      - type: archive
+        url: https://github.com/wxWidgets/wxWidgets/releases/download/v3.4.0/wxWidgets-3.4.0.tar.bz2
+        sha256: e23668b201f7be4379db70006e307414657a1739300c3720f5915947533031f9
+        x-checker-data:
+          type: anitya
+          project-id: 5150
+          url-template: https://github.com/wxWidgets/wxWidgets/releases/download/v$version/wxWidgets-$version.tar.bz2
+
+  - name: cbindgen
+    buildsystem: simple
+    build-commands:
+      - cargo --offline fetch --manifest-path Cargo.toml --verbose
+      - cargo --offline build --release --verbose
+      - install -Dm755 target/release/cbindgen -t /app/bin
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/cbindgen/cargo
+    cleanup:
+      - '*'
+    sources:
+      - type: git
+        url: https://github.com/mozilla/cbindgen.git
+        tag: v0.29.4
+        commit: b826cb8911488fe8a209d2b693492c0c673e8cca
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      - cbindgen-sources.json
+
+  - name: 0ad
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm23/bin
+      env:
+        TAR_OPTIONS: --no-same-owner
+    build-commands:
+      - rustc --version
+      - python3 --version
+      - libraries/build-source-libs.sh -j$FLATPAK_BUILDER_N_JOBS
+      - build/workspaces/update-workspaces.sh --without-tests -j$FLATPAK_BUILDER_N_JOBS
+        --bindir=/app/bin --libdir=/app/lib --datadir=/app/share/games/0ad/
+      - make -C build/workspaces/gcc config=release -j$FLATPAK_BUILDER_N_JOBS
+    post-install:
+      - mkdir -p /app/share/games/0ad
+      - mv binaries/system/lib* /app/lib/
+      - install -Dm755 binaries/system/pyrogenesis /app/bin/pyrogenesis
+      - install -Dm755 0ad.sh /app/bin/0ad
+      - mv binaries/data/* /app/share/games/0ad/
+      - install -Dm644 com.play0ad.zeroad.desktop /app/share/applications/com.play0ad.zeroad.desktop
+      - install -Dm644 com.play0ad.zeroad.metainfo.xml /app/share/metainfo/com.play0ad.zeroad.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.play0ad.zeroad.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.play0ad.zeroad.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.play0ad.zeroad.svg
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+    sources:
+      - type: archive
+        url: https://releases.wildfiregames.com/0ad-0.28.0-unix-build.tar.xz
+        sha256: 27e217755ef76a922fe58dbf593d96e54b6ed2375d23f548c35619aa6bd5a42a
+        x-checker-data:
+          type: anitya
+          project-id: 5830
+          url-template: https://releases.wildfiregames.com/0ad-$version-unix-build.tar.xz
+      - type: archive
+        url: https://releases.wildfiregames.com/0ad-0.28.0-unix-data.tar.xz
+        sha256: e844b30ae2102c47e0a4fff2f0e0ef05ba0cebb1890aa72276fa12457c39526f
+        x-checker-data:
+          type: anitya
+          project-id: 5830
+          url-template: https://releases.wildfiregames.com/0ad-$version-unix-data.tar.xz
+      - type: patch
+        paths:
+          - patches/0002-Disable-SpiderMonkey-s-debug-build.patch
+          - patches/0004-fix-rust-detection.patch
+      - type: file
+        path: 0ad.sh
+      - type: file
+        path: com.play0ad.zeroad.desktop
+      - type: file
+        path: com.play0ad.zeroad.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: app-data.json

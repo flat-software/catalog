@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="luanti-bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#223D54"/>
+      <stop offset="55%" stop-color="#172A3C"/>
+      <stop offset="100%" stop-color="#0F1C2A"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed deep voxel-sky slate background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" fill="url(#luanti-bg)"/>
+
+    <!-- Subtle isometric horizon glow -->
+    <circle cx="512" cy="496" r="340" fill="#3B82B8" opacity="0.16"/>
+
+    <!-- 2. Official Luanti isometric voxel world emblem (from upstream luanti.svg, zero filters, scaled cleanly inside 96..928) -->
+    <g transform="translate(160, 168) scale(14.6667)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Base dirt/earth cube -->
+      <path d="M 3.464,22 L 3.464,34 L 24.5,46.145 L 45.5,33.731 L 45.5,22.269 L 24.249,10 L 3.464,22 Z"
+            fill="#E9B96E" stroke="#573A0D" stroke-width="1"/>
+      <!-- Dark stone cavern left face -->
+      <path d="M 8.5,30.907 L 6.5,29.753 L 6.5,35.753 L 17.321,42 L 17.321,40 L 15.588,39 L 15.588,37 L 13.5,35.794 L 13.5,31.794 L 8.5,28.907 L 8.5,30.907 Z"
+            fill="#2E3436" stroke="#2E3436" stroke-width="1"/>
+      <!-- Grey cave step highlight -->
+      <path d="M 6.928,36 L 10.392,34 L 13.856,36 L 15.5,36.949 L 15.5,38.949 L 17.5,40.104 L 17.5,42.104 L 6.928,36 Z"
+            fill="#555753" stroke="#2E3436" stroke-width="1"/>
+      <!-- Golden sand beach terrace -->
+      <path d="M 25.981,19 L 31.5,22.187 L 31.5,24.187 L 38.094,28 L 41.563,26 L 45.5,23.731 L 45.5,26.269 L 45.5,22.269 L 32.909,15 L 25.981,19 Z"
+            fill="#FCE94F" stroke="#625802" stroke-width="1"/>
+      <!-- Earth ledge step -->
+      <path d="M 24.840,18.341 L 33.5,13.341 L 33.5,15.341 L 24.840,20.341 L 24.840,18.341 Z"
+            fill="#E9B96E" stroke="#573A0D" stroke-width="1"/>
+      <!-- Lush green voxel grass top -->
+      <path d="M 25.981,9 L 3.464,22 L 17.5,30.104 L 31.5,22.187 L 24.840,18.341 L 33.5,13.341 L 25.981,9 Z"
+            fill="#73D216" stroke="#325B09" stroke-width="1"/>
+      <!-- Clear blue voxel river -->
+      <path d="M 17.5,32.104 L 17.5,34.104 L 19.053,35 L 19.053,37 L 24.5,40.145 L 36.5,33.073 L 36.5,30.927 L 38.5,29.772 L 38.5,28.228 L 31.5,24.187 L 17.5,32.104 Z"
+            fill="#729FCF" stroke="#19314B" stroke-width="1"/>
+      <!-- Stone cliff right face -->
+      <path d="M 45.5,26.731 L 41.5,29.040 L 41.5,30.040 L 39.5,31.195 L 39.5,33.195 L 37.5,34.349 L 37.5,38.349 L 45.5,33.731 L 45.5,26.731 Z"
+            fill="#888A85" stroke="#2E3436" stroke-width="1"/>
+      <!-- Main voxel oak tree (flat crisp shadow, zero filter) -->
+      <path d="M 13.856,20 L 20.785,24 L 13.856,28 L 6.928,24 Z" fill="#1F2426" opacity="0.24"/>
+      <path d="M 12.124,23 L 13.856,24 L 15.588,23 L 15.588,17 L 13.856,16 L 12.124,17 Z"
+            fill="#C17D11" stroke="#8F5902" stroke-width="1"/>
+      <path d="M 6.5,15.753 L 13.856,20 L 20.5,16.164 L 20.5,7.836 L 13.856,4 L 6.5,8.247 Z"
+            fill="#4E9A06" stroke="#316004" stroke-width="1"/>
+      <!-- Tall voxel cactus on right ridge (flat crisp shadow, zero filter) -->
+      <path d="M 38.105,20 L 43.301,23 L 38.105,26 L 32.909,23 Z" fill="#1F2426" opacity="0.24"/>
+      <path d="M 36.5,23.073 L 38.105,24 L 39.5,23.195 L 39.5,14.805 L 38.105,14 L 36.5,15.073 Z"
+            fill="#4E9A06" stroke="#316004" stroke-width="1"/>
+      <!-- Red ore accent in cavern -->
+      <line x1="12.124" y1="33" x2="11.258" y2="32.5" stroke="#EF2929" stroke-width="0.7"/>
+    </g>
+  </g>
+</svg>

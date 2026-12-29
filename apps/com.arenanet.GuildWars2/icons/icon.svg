@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="gw2-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F3F6"/>
+    </linearGradient>
+    <linearGradient id="gw2-crimson" x1="280" y1="200" x2="740" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DF1B22"/>
+      <stop offset="55%" stop-color="#C01118"/>
+      <stop offset="100%" stop-color="#87080D"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#gw2-bg)"/>
+    <!-- Painterly crimson dragon-arc '2' emblem inspired by GW2 -->
+    <!-- Upper sweeping dragon crest & arch -->
+    <path d="M292 356 C306 242 406 184 530 186 C658 188 746 266 744 378 C742 470 676 534 574 606 L446 694 L724 694 L764 786 L264 786 L264 714 C378 614 504 536 574 470 C618 428 634 398 632 362 C628 308 584 274 516 274 C446 274 402 310 384 372 Z" fill="url(#gw2-crimson)"/>
+    <!-- Stylized dragon wing flare accents -->
+    <path d="M236 322 C282 266 340 232 408 214 C362 252 332 288 312 334 Z" fill="#A50C12"/>
+    <path d="M724 694 L806 664 L764 786 Z" fill="#8C090E"/>
+    <!-- Inner negative-space dragon eye & slash cut -->
+    <path d="M518 304 C558 304 584 326 588 358 C562 346 534 342 496 346 C502 322 508 310 518 304 Z" fill="#FFFFFF"/>
+    <path d="M352 722 L530 598 L546 616 L396 722 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+    <!-- Outer-boundary inner hairline for light tile -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140"
+          fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="7"/>
+  </g>
+</svg>

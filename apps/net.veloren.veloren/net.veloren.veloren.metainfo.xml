@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.veloren.veloren</id>
+  <launchable type="desktop-id">net.veloren.veloren.desktop</launchable>
+  <name>Veloren</name>
+  <summary>Open-world voxel action RPG set in a vast fantasy realm</summary>
+  <summary xml:lang="de">Open-World-Voxel-Action-RPG in einer riesigen Fantasywelt</summary>
+  <summary xml:lang="es">RPG de acción en mundo abierto de vóxeles ambientado en un vasto reino de fantasía</summary>
+  <summary xml:lang="fr">RPG d'action en monde ouvert tout en voxels dans un vaste univers fantastique</summary>
+  <summary xml:lang="ja">広大なファンタジー世界を冒険するオープンワールド・ボクセルアクションRPG</summary>
+  <summary xml:lang="zh-Hans">在宏大奇幻世界中自由探索的开源体素动作角色扮演游戏</summary>
+  <developer id="net.veloren">
+    <name>The Veloren Community</name>
+  </developer>
+  <url type="homepage">https://veloren.net</url>
+  <url type="bugtracker">https://gitlab.com/veloren/veloren/-/work_items</url>
+  <url type="help">https://book.veloren.net/</url>
+  <url type="vcs-browser">https://gitlab.com/veloren/veloren</url>
+  <url type="donation">https://veloren.net/donate</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Veloren is a free, open-source voxel action RPG inspired by Cube World, The Legend of Zelda: Breath of the Wild, Dwarf Fortress, and Minecraft. Explore a sprawling procedurally generated fantasy world filled with living towns, deep dungeons, mountain ranges, airship routes, and dynamic weather.</p>
+    <p>Create your own adventurer, craft weapons and armor from materials you gather, glide off towering cliffs, tame companions, and battle mythical bosses either solo in offline singleplayer worlds or together with friends on multiplayer servers.</p>
+    <p xml:lang="de">Veloren ist ein kostenloses Open-Source-Voxel-Action-RPG, inspiriert von Cube World, The Legend of Zelda: Breath of the Wild, Dwarf Fortress und Minecraft. Erkunde eine riesige, prozedural erzeugte Fantasywelt voller lebendiger Städte, tiefer Dungeons, Gebirgszüge, Luftschiffrouten und dynamischem Wetter.</p>
+    <p xml:lang="de">Erstelle deinen eigenen Abenteurer, schmiede Waffen und Rüstungen aus gesammelten Rohstoffen, gleite von hohen Klippen, zähme Begleiter und stelle dich mythischen Bossen — allein in Offline-Einzelspielerwelten oder gemeinsam mit Freunden auf Mehrspieler-Servern.</p>
+    <p xml:lang="es">Veloren es un RPG de acción en vóxeles gratuito y de código abierto inspirado en Cube World, The Legend of Zelda: Breath of the Wild, Dwarf Fortress y Minecraft. Explora un enorme mundo de fantasía generado procedimentalmente con pueblos vivos, mazmorras profundas, cordilleras, rutas de dirigibles y clima dinámico.</p>
+    <p xml:lang="es">Crea tu propio aventurero, forja armas y armaduras con los materiales que recolectes, planea desde acantilados vertiginosos, doma compañeros y enfréntate a jefes míticos en mundos individuales sin conexión o junto a tus amigos en servidores multijugador.</p>
+    <p xml:lang="fr">Veloren est un RPG d'action en voxels gratuit et open source inspiré de Cube World, The Legend of Zelda: Breath of the Wild, Dwarf Fortress et Minecraft. Explorez un immense monde fantastique généré de manière procédurale, peuplé de villes animées, de donjons, de montagnes, de lignes de dirigeables et d'une météo dynamique.</p>
+    <p xml:lang="fr">Créez votre aventurier, fabriquez armes et armures à partir des ressources récoltées, planez depuis les falaises, apprivoisez des compagnons et affrontez des boss légendaires en solo hors ligne ou avec vos amis sur des serveurs multijoueurs.</p>
+    <p xml:lang="ja">Velorenは、Cube World、ゼルダの伝説 ブレス オブ ザ ワイルド、Dwarf Fortress、Minecraftにインスパイアされた無料のオープンソース・ボクセルアクションRPGです。活気ある町、深いダンジョン、山脈、飛行船の航路、変化する天候が広がる自動生成の世界を自由に冒険できます。</p>
+    <p xml:lang="ja">自分だけの冒険者を作成し、集めた素材で武器や防具をクラフト。崖からグライダーで滑空し、仲間を飼いならし、オフラインのシングルプレイでもオンラインのマルチプレイサーバーでも強大なボスに挑めます。</p>
+    <p xml:lang="zh-Hans">Veloren 是一款免费开源的体素动作角色扮演游戏，灵感源自 Cube World、塞尔达传说：旷野之息、矮人要塞与我的世界。你可以自由探索由程序生成的辽阔奇幻大陆，穿梭于生机勃勃的城镇、幽深地牢、连绵雪山、飞艇航线与动态天气之中。</p>
+    <p xml:lang="zh-Hans">创建专属冒险者，采集材料锻造武器与护甲，从悬崖展开滑翔翼俯冲，驯服旅途伙伴，既可在离线单人世界中独自冒险，也能在多人服务器上与好友并肩挑战神话首领。</p>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>RolePlaying</category>
+    <category>AdventureGame</category>
+  </categories>
+  <keywords>
+    <keyword>voxel</keyword>
+    <keyword>rpg</keyword>
+    <keyword>multiplayer</keyword>
+    <keyword>sandbox</keyword>
+    <keyword>adventure</keyword>
+  </keywords>
+  <branding>
+    <color type="primary" scheme_preference="light">#DCF1F7</color>
+    <color type="primary" scheme_preference="dark">#174960</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot1.jpg</image>
+      <caption>Adventurers exploring moss-covered stone ruins around a glowing voxel crystal</caption>
+      <caption xml:lang="de">Abenteurer erkunden moosbewachsene Steinruinen rund um einen leuchtenden Voxelkristall</caption>
+      <caption xml:lang="es">Aventureros explorando ruinas de piedra cubiertas de musgo junto a un cristal brillante</caption>
+      <caption xml:lang="fr">Des aventuriers explorent des ruines couvertes de mousse autour d'un cristal lumineux</caption>
+      <caption xml:lang="ja">輝くボクセルクリスタルを囲む苔むした石の遺跡を探索する冒険者たち</caption>
+      <caption xml:lang="zh-Hans">冒险者们在发光体素水晶周围探索布满青苔的古代石造遗迹</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot2.png</image>
+      <caption>Battling the towering Mindflayer boss outside a pine forest settlement</caption>
+      <caption xml:lang="de">Kampf gegen den gewaltigen Mindflayer-Boss vor einer Siedlung im Kiefernwald</caption>
+      <caption xml:lang="es">Combate contra el imponente jefe Mindflayer a las afueras de un asentamiento en el bosque de pinos</caption>
+      <caption xml:lang="fr">Affrontement contre le boss Mindflayer aux abords d'un village dans une forêt de pins</caption>
+      <caption xml:lang="ja">松林の集落のそばで巨大なボス・マインドフレイヤーに挑む戦闘シーン</caption>
+      <caption xml:lang="zh-Hans">在松林村落外与高大的夺心魔首领展开激战</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot3.jpg</image>
+      <caption>Archers stalking deer across a snowy woodland valley at sunset</caption>
+      <caption xml:lang="de">Bogenschützen auf Hirschjagd in einem verschneiten Waldtal bei Sonnenuntergang</caption>
+      <caption xml:lang="es">Arqueros cazando ciervos en un valle boscoso nevado al atardecer</caption>
+      <caption xml:lang="fr">Des archers chassent le cerf dans une vallée boisée enneigée au coucher du soleil</caption>
+      <caption xml:lang="ja">夕暮れの雪深い森の谷間で鹿を狙う弓使いたち</caption>
+      <caption xml:lang="zh-Hans">夕阳下的雪地林谷中，弓箭手们正在潜伏狩猎麋鹿</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot4.jpg</image>
+      <caption>Wooden airship cruising through a snow-dusted mountain valley at dusk</caption>
+      <caption xml:lang="de">Hölzernes Luftschiff auf Kurs durch ein schneebedecktes Gebirgstal in der Abenddämmerung</caption>
+      <caption xml:lang="es">Dirigible de madera surcando un valle montañoso cubierto de nieve al atardecer</caption>
+      <caption xml:lang="fr">Dirigeable en bois naviguant au-dessus d'une vallée montagneuse enneigée au crépuscule</caption>
+      <caption xml:lang="ja">夕暮れの雪化粧した山間の谷を航行する木造飛行船</caption>
+      <caption xml:lang="zh-Hans">黄昏时分，一艘木制飞艇正悠然航行在白雪点缀的山谷上空</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot5.jpg</image>
+      <caption>Adventurer overlooking autumn forests and snowy peaks with compass minimap and skill bar</caption>
+      <caption xml:lang="de">Abenteurer mit Blick über Herbstwälder und Schneegipfel samt Kompass-Minikarte und Aktionsleiste</caption>
+      <caption xml:lang="es">Aventurero contemplando bosques otoñales y cumbres nevadas con minimapa y barra de habilidades</caption>
+      <caption xml:lang="fr">Aventurier contemplant des forêts d'automne et des sommets enneigés avec minicarte et barre d'action</caption>
+      <caption xml:lang="ja">紅葉の森と雪山を見渡す冒険者と、ミニマップやスキルバーを備えたプレイ画面</caption>
+      <caption xml:lang="zh-Hans">冒险者伫立高处俯瞰秋林与雪峰，界面显示指南针小地图与技能快捷栏</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot6.jpg</image>
+      <caption>Hang gliding by lantern light at night above the misty canopy of Somberbark Forest</caption>
+      <caption xml:lang="de">Nächtlicher Gleitflug im Laternenschein über den Wipfeln des Somberbark-Waldes</caption>
+      <caption xml:lang="es">Planeo nocturno a la luz de una linterna sobre las copas del bosque Somberbark</caption>
+      <caption xml:lang="fr">Vol en deltaplane nocturne à la lueur d'une lanterne au-dessus de la forêt Somberbark</caption>
+      <caption xml:lang="ja">ランタンの灯りを頼りに夜のソンバーバークの森の上空を滑空するシーン</caption>
+      <caption xml:lang="zh-Hans">夜幕下提灯乘滑翔翼掠过幽暗树皮森林的林海夜空</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot7.jpg</image>
+      <caption>Desert oasis town ringed by towering baobab trees and golden savannah dunes</caption>
+      <caption xml:lang="de">Wüstenoasenstadt umgeben von riesigen Baobab-Bäumen und goldenen Savannendünen</caption>
+      <caption xml:lang="es">Ciudad oasis en el desierto rodeada de enormes baobabs y dunas doradas de la sabana</caption>
+      <caption xml:lang="fr">Ville oasis du désert entourée de grands baobabs et de dunes dorées de la savane</caption>
+      <caption xml:lang="ja">巨大なバオバブの木々と黄金色の砂丘に囲まれた砂漠のオアシス都市</caption>
+      <caption xml:lang="zh-Hans">耸立着猴面包树与金色沙丘的热带草原沙漠绿洲城镇</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/net.veloren.veloren/screenshots/screenshot8.jpg</image>
+      <caption>Winged voxel dragon soaring through a lush jungle canyon at twilight</caption>
+      <caption xml:lang="de">Geflügelter Voxel-Drache im Gleitflug durch eine dichte Dschungelschlucht in der Dämmerung</caption>
+      <caption xml:lang="es">Dragón alado de vóxeles surcando un exuberante cañón selvático al anochecer</caption>
+      <caption xml:lang="fr">Dragon ailé en voxels planant dans un canyon de jungle luxuriante au crépuscule</caption>
+      <caption xml:lang="ja">薄暮のジャングル渓谷を羽ばたいて舞う翼あるボクセルドラゴン</caption>
+      <caption xml:lang="zh-Hans">暮色笼罩的丛林峡谷中，一只展翼的体素巨龙凌空翱翔</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="violence-cartoon">mild</content_attribute>
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+  </content_rating>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>gamepad</control>
+    <internet>offline-only</internet>
+  </supports>
+  <recommends>
+    <memory>4096</memory>
+  </recommends>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.18.0" date="2026-01-23">
+      <url type="details">https://gitlab.com/veloren/veloren/-/releases/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Added two-way NPC conversations, short-term NPC hiring, town directions, and paired airships traveling between sites.</li>
+          <li>Added wall-jumping, helmets for all metal armor lineages, four new musical instruments, and new Buccaneer enemies at Pirate Hideouts.</li>
+          <li>Improved gamepad control display in settings, window state persistence between sessions, and added new dungeon and town soundtrack tracks.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2024-12-27">
+      <url type="details">https://gitlab.com/veloren/veloren/-/releases/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Introduced new dungeons, combat skill updates, expanded world generation sites, and major performance improvements.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>ar</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>es_419</lang>
+    <lang>eu</lang>
+    <lang>fr</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <provides>
+    <binary>veloren-voxygen</binary>
+    <binary>veloren-server-cli</binary>
+  </provides>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

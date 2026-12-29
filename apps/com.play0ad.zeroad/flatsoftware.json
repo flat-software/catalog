@@ -1,0 +1,41 @@
+{
+  "id": "com.play0ad.zeroad",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.play0ad.zeroad.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware graphics acceleration and smooth scaling on modern displays. Keeps your personal folders private and receives automatic updates.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit Hardware-Grafikbeschleunigung und gestochen scharfer Darstellung auf modernen Displays. Hält deine persönlichen Ordner privat und erhält automatische Updates.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con aceleración gráfica por hardware y escalado nítido en pantallas modernas. Mantiene privadas tus carpetas personales y recibe actualizaciones automáticas.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec accélération graphique matérielle et affichage net sur les écrans modernes. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ハードウェアグラフィックス加速とモダンなディスプレイでのくっきりした表示に対応します。個人フォルダを保護しながら自動更新されます。",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持硬件图形加速与现代显示器上的清晰缩放。保护你的个人文件夹隐私并自动接收更新。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.png",
+      "screenshots/screenshot5.png",
+      "screenshots/screenshot6.png",
+      "screenshots/screenshot7.png"
+    ]
+  }
+}

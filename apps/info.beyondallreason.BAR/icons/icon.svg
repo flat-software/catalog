@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="bar-bg" x1="160" y1="72" x2="864" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2C42"/>
+      <stop offset="48%" stop-color="#0E1929"/>
+      <stop offset="100%" stop-color="#070C14"/>
+    </linearGradient>
+    <linearGradient id="bar-glow" x1="512" y1="72" x2="512" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CA8E8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1CA8E8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar-accent" x1="220" y1="680" x2="804" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="bar-metal" x1="1574" y1="62" x2="1574" y2="1334" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#EFF4F9"/>
+      <stop offset="100%" stop-color="#BAC7D6"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bar-bg)"/>
+    <!-- Subtle armored industrial facets -->
+    <polygon points="72,72 952,72 952,380 512,512 72,380" fill="url(#bar-glow)"/>
+    <polygon points="72,690 512,560 952,690 952,952 72,952" fill="#04080E" fill-opacity="0.45"/>
+    <!-- Subtle mecha visor accent bar above emblem -->
+    <polygon points="382,256 642,256 606,294 418,294" fill="#FACC15" fill-opacity="0.92"/>
+    <!-- Official Beyond All Reason "BAR" letterform paths centered inside 96..928 safe zone -->
+    <g transform="translate(512, 514) scale(0.228) translate(-1574.8, -698.2)">
+      <path d="M895.159 681.046C969.757 697.89 1028.71 735.19 1072.03 792.943C1116.55 849.493 1138.81 914.466 1138.81 987.861C1138.81 1096.15 1013.59 1334.38 1013.59 1334.38C1013.59 1334.38 847.633 1334.38 712.874 1334.38H83V62H693.022C822.967 62 924.637 90.8768 998.032 148.63C1072.63 206.384 1109.93 287.6 1109.93 392.278C1109.93 466.876 1090.08 529.443 1050.37 579.977C1011.87 629.308 960.132 662.998 895.159 681.046ZM436.74 567.343H615.415C704.452 567.343 748.97 530.646 748.97 457.251C748.97 381.449 704.452 343.548 615.415 343.548H436.74V567.343ZM642.487 1049.22C731.524 1049.22 776.042 1011.93 776.042 937.327C776.042 898.825 764.01 869.346 739.946 848.892C717.086 828.437 683.998 818.21 640.682 818.21H436.74V1049.22H642.487Z" fill="url(#bar-metal)"/>
+      <path d="M1774.52 1126.83H1323.32L1254.74 1334.38H882.951L1346.78 62H1754.67L2216.7 1334.38H1843.1L1774.52 1126.83ZM1686.09 856.111L1548.92 444.617L1413.56 856.111H1686.09Z" fill="url(#bar-metal)"/>
+      <path d="M2671.5 1334.38L2418.82 865.135H2380.92V1334.38H2323.2L1876.59 62H2584.87C2687.14 62 2773.77 80.048 2844.76 116.144C2915.74 151.037 2969.29 199.766 3005.38 262.333C3041.48 323.696 3059.53 392.88 3059.53 469.884C3059.53 556.515 3035.46 632.918 2987.33 699.094C2940.41 764.066 2871.23 810.389 2779.78 838.063L3066.75 1334.38H2671.5ZM2380.92 623.292H2555.99C2604.12 623.292 2640.21 611.862 2664.28 589.001C2688.34 566.14 2700.37 533.052 2700.37 489.737C2700.37 448.828 2687.74 416.944 2662.47 394.083C2638.41 370.019 2602.91 357.987 2555.99 357.987H2380.92V623.292Z" fill="url(#bar-metal)"/>
+    </g>
+    <!-- Tactical energy underline -->
+    <rect x="208" y="718" width="608" height="22" rx="11" fill="url(#bar-accent)"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="gi-bg" x1="200" y1="72" x2="824" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19326A"/>
+      <stop offset="50%" stop-color="#2858A8"/>
+      <stop offset="100%" stop-color="#4AA0DF"/>
+    </linearGradient>
+    <linearGradient id="gi-gold" x1="512" y1="200" x2="512" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="45%" stop-color="#F7D68A"/>
+      <stop offset="100%" stop-color="#D5A14B"/>
+    </linearGradient>
+    <linearGradient id="gi-star" x1="512" y1="210" x2="512" y2="814" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#EEF7FF"/>
+      <stop offset="100%" stop-color="#C9E5FF"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#gi-bg)"/>
+    <!-- Celestial astrolabe rings -->
+    <circle cx="512" cy="512" r="292" fill="none" stroke="url(#gi-gold)" stroke-width="14" stroke-opacity="0.85"/>
+    <circle cx="512" cy="512" r="236" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.32"/>
+    <!-- Subtle diagonal secondary rays -->
+    <path d="M512 372 L652 372 L652 512 L652 652 L512 652 L372 652 L372 512 L372 372 Z" fill="none"/>
+    <polygon points="354,354 512,456 670,354 568,512 670,670 512,568 354,670 456,512" fill="url(#gi-gold)" fill-opacity="0.9"/>
+    <!-- Primary four-pointed Teyvat Primogem star -->
+    <path d="M512 192 C532 374 650 492 832 512 C650 532 532 650 512 832 C492 650 374 532 192 512 C374 492 492 374 512 192 Z" fill="url(#gi-star)"/>
+    <!-- Inner golden star core -->
+    <path d="M512 360 C524 448 576 500 664 512 C576 524 524 576 512 664 C500 576 448 524 360 512 C448 500 500 448 512 360 Z" fill="url(#gi-gold)"/>
+    <circle cx="512" cy="512" r="34" fill="#FFFFFF"/>
+    <!-- Four cardinal constellation diamonds -->
+    <polygon points="512,150 526,170 512,190 498,170" fill="#FFF7DC"/>
+    <polygon points="512,834 526,854 512,874 498,854" fill="#FFF7DC"/>
+    <polygon points="150,512 170,526 190,512 170,498" fill="#FFF7DC"/>
+    <polygon points="834,512 854,526 874,512 854,498" fill="#FFF7DC"/>
+  </g>
+</svg>

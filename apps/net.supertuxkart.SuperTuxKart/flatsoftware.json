@@ -1,0 +1,39 @@
+{
+  "id": "net.supertuxkart.SuperTuxKart",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "net.supertuxkart.SuperTuxKart.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth display scaling, gamepad support, and hardware graphics acceleration. Keeps your personal folders private and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit flüssiger Skalierung, Gamepad-Unterstützung und Hardware-Grafikbeschleunigung. Schützt persönliche Ordner und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido, mandos y aceleración gráfica por hardware. Protege tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage fluide, la prise en charge des manettes et l'accélération graphique. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、滑らかな表示スケーリング、ゲームパッド、ハードウェアグラフィックス加速に対応します。個人フォルダを守りつつ自動で最新状態を保ちます。",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持清晰缩放、手柄操控与硬件图形加速。保护个人文件夹隐私并自动保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.png"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "ge-proton",
+  "buildsystem": "simple",
+  "build-options": {
+    "strip": false,
+    "no-debuginfo": true
+  },
+  "build-commands": [
+    "mkdir -p /app/proton",
+    "cp -a ge-proton-src/. /app/proton/",
+    "install -Dm755 flatport-proton-run /app/bin/flatport-proton-run"
+  ],
+  "sources": [
+    {
+      "type": "archive",
+      "only-arches": [
+        "x86_64"
+      ],
+      "dest": "ge-proton-src",
+      "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-20/GE-Proton11-20-x86_64.tar.gz",
+      "sha256": "7a5212a5ef8329daebd726afa45db6281f8e9d7d7b1f9da17db3020f8c22bff1",
+      "x-checker-data": {
+        "type": "json",
+        "url": "https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest",
+        "version-query": ".tag_name",
+        "url-query": ".assets[] | select(.name | endswith(\"-x86_64.tar.gz\")) | .browser_download_url"
+      }
+    },
+    {
+      "type": "script",
+      "dest-filename": "flatport-proton-run",
+      "commands": [
+        "set -euo pipefail",
+        "export TMPDIR=\"${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}\"",
+        "mkdir -p \"$TMPDIR\"",
+        "export PYTHONDONTWRITEBYTECODE=1",
+        "export STEAM_COMPAT_CLIENT_INSTALL_PATH=\"/app/proton\"",
+        "export PROTON_USE_WOW64=\"${PROTON_USE_WOW64:-1}\"",
+        "export STEAM_COMPAT_APP_ID=\"${STEAM_COMPAT_APP_ID:-0}\"",
+        "export SteamAppId=\"${SteamAppId:-$STEAM_COMPAT_APP_ID}\"",
+        "export SteamGameId=\"${SteamGameId:-$SteamAppId}\"",
+        "if [ \"${FLATPORT_PROTON_EPHEMERAL_PREFIX:-0}\" = \"1\" ]; then",
+        "  export STEAM_COMPAT_DATA_PATH=\"$TMPDIR/proton-pfx\"",
+        "  rm -rf \"$STEAM_COMPAT_DATA_PATH\"",
+        "  mkdir -p \"$STEAM_COMPAT_DATA_PATH/pfx/drive_c/users/steamuser\"",
+        "  if [ -n \"${FLATPORT_PROTON_PERSIST_LINKS:-}\" ]; then",
+        "    IFS=';' read -ra LINKS <<< \"$FLATPORT_PROTON_PERSIST_LINKS\"",
+        "    for entry in \"${LINKS[@]}\"; do",
+        "      rel=\"${entry%%=*}\"",
+        "      dst=\"${entry#*=}\"",
+        "      mkdir -p \"$dst\" \"$(dirname \"$STEAM_COMPAT_DATA_PATH/pfx/drive_c/$rel\")\"",
+        "      ln -sfn \"$dst\" \"$STEAM_COMPAT_DATA_PATH/pfx/drive_c/$rel\"",
+        "    done",
+        "  fi",
+        "else",
+        "  export STEAM_COMPAT_DATA_PATH=\"${STEAM_COMPAT_DATA_PATH:-$XDG_DATA_HOME/prefix}\"",
+        "  mkdir -p \"$STEAM_COMPAT_DATA_PATH\"",
+        "fi",
+        "exec python3 /app/proton/proton waitforexitandrun \"$@\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.luanti.luanti</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LGPL-2.1-or-later AND CC-BY-SA-3.0</project_license>
+  <name>Luanti</name>
+  <summary>Open-source voxel sandbox and multiplayer game platform</summary>
+  <summary xml:lang="de">Offene Voxel-Sandbox- und Mehrspieler-Spieleplattform</summary>
+  <summary xml:lang="es">Plataforma libre de juegos multijugador y mundos vóxel</summary>
+  <summary xml:lang="fr">Plateforme libre de jeux multijoueurs et de mondes en voxels</summary>
+  <summary xml:lang="ja">オープンソースのボクセルサンドボックス・マルチプレイゲーム基盤</summary>
+  <summary xml:lang="zh-Hans">开源体素沙盒与多人游戏平台</summary>
+  <developer id="org.luanti">
+    <name>Luanti Team</name>
+  </developer>
+  <provides>
+    <id>net.minetest.minetest</id>
+    <binary>luanti</binary>
+  </provides>
+  <replaces>
+    <id>net.minetest.minetest</id>
+  </replaces>
+  <description>
+    <p>Luanti (formerly Minetest) is an open-source voxel game creation platform where you can explore, mine, craft, and build across vast three-dimensional worlds. Browse and install complete community-made games, texture packs, and mods right from the built-in content library.</p>
+    <p>Jump into survival adventures, peaceful creative building, or custom puzzle worlds solo or on player-hosted multiplayer servers. Lightweight performance and an approachable Lua scripting API make it just as welcoming for players as for modders and world creators.</p>
+    <p xml:lang="de">Luanti (früher Minetest) ist eine offene Voxel-Spieleplattform, in der du riesige dreidimensionale Welten erkundest, Rohstoffe abbaust, Gegenstände herstellst und frei baust. Entdecke und installiere komplette Community-Spiele, Texturpakete und Mods direkt über die integrierte Inhaltsbibliothek.</p>
+    <p xml:lang="de">Stürze dich allein oder auf von Spielern gehosteten Mehrspieler-Servern in Überlebensabenteuer, entspanntes kreatives Bauen oder knifflige Rätselwelten. Dank ressourcenschonender Leistung und einer zugänglichen Lua-Skriptschnittstelle fühlen sich Spieler wie Mod-Entwickler gleichermaßen wohl.</p>
+    <p xml:lang="es">Luanti (antes Minetest) es una plataforma libre de creación de juegos basados en vóxeles donde puedes explorar, minar, fabricar y construir en enormes mundos tridimensionales. Explora e instala juegos completos, paquetes de texturas y mods creados por la comunidad directamente desde la biblioteca integrada.</p>
+    <p xml:lang="es">Sumérgete en aventuras de supervivencia, construcción creativa o mundos de rompecabezas en solitario o en servidores multijugador creados por jugadores. Su rendimiento ligero y su accesible API en Lua la hacen igual de cómoda para jugar que para crear mods y mundos.</p>
+    <p xml:lang="fr">Luanti (anciennement Minetest) est une plateforme libre de création de jeux en voxels qui vous permet d'explorer, miner, fabriquer et bâtir dans de vastes mondes en trois dimensions. Parcourez et installez des jeux complets, packs de textures et mods créés par la communauté directement depuis la bibliothèque intégrée.</p>
+    <p xml:lang="fr">Lancez-vous dans la survie, la construction créative ou des mondes d'énigmes, en solo ou sur des serveurs multijoueurs hébergés par la communauté. Sa légèreté et son API Lua accessible en font un terrain idéal aussi bien pour les joueurs que pour les créateurs de mods.</p>
+    <p xml:lang="ja">Luanti（旧 Minetest）は、広大な 3D ワールドを探検し、採掘・クラフト・建築を楽しめるオープンソースのボクセルゲームプラットフォームです。内蔵のコンテンツライブラリから、コミュニティ制作の完全なゲームやテクスチャパック、MOD を手軽に探して導入できます。</p>
+    <p xml:lang="ja">サバイバル冒険、のびのびとしたクリエイティブ建築、パズルワールドなどをソロでもプレイヤー運営のマルチプレイサーバーでも遊べます。軽快な動作と扱いやすい Lua スクリプト API により、プレイヤーにもクリエイターにも親しみやすい環境です。</p>
+    <p xml:lang="zh-Hans">Luanti（原名 Minetest）是一款开源的体素游戏创作与游玩平台，让你在广袤的三维世界中自由探索、采矿、合成与建造。直接通过内置内容库即可浏览并安装社区打造的完整游戏、材质包与模组。</p>
+    <p xml:lang="zh-Hans">无论是单人体验生存冒险、悠闲的创意建造和解谜地图，还是加入玩家托管的多人服务器并肩畅玩，都能轻松开启。轻巧流畅的性能与易上手的 Lua 脚本接口，让普通玩家与模组创作者都能乐在其中。</p>
+  </description>
+  <launchable type="desktop-id">org.luanti.luanti.desktop</launchable>
+  <branding>
+    <color type="primary" scheme_preference="light">#6bc920</color>
+    <color type="primary" scheme_preference="dark">#1c3347</color>
+  </branding>
+  <categories>
+    <category>Game</category>
+    <category>Simulation</category>
+  </categories>
+  <keywords>
+    <keyword>voxel</keyword>
+    <keyword>sandbox</keyword>
+    <keyword>blocks</keyword>
+    <keyword>crafting</keyword>
+    <keyword>multiplayer</keyword>
+    <keyword>minetest</keyword>
+  </keywords>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot1.jpg</image>
+      <caption>Sunlit voxel birch and oak woodland with dynamic shadows</caption>
+      <caption xml:lang="de">Sonnendurchfluteter Voxel-Birken- und Eichenwald mit dynamischen Schatten</caption>
+      <caption xml:lang="es">Bosque vóxel soleado de abedules y robles con sombras dinámicas</caption>
+      <caption xml:lang="fr">Forêt en voxels de bouleaux et de chênes baignée de soleil avec ombres dynamiques</caption>
+      <caption xml:lang="ja">ダイナミックな影が落ちる日差し豊かなシラカバとオークのボクセル森林</caption>
+      <caption xml:lang="zh-Hans">阳光洒落、光影分明的白桦与橡木体素森林</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot2.png</image>
+      <caption>Colorful autumn voxel canyon overlooking a river valley</caption>
+      <caption xml:lang="de">Farbenfrohe herbstliche Voxel-Schlucht mit Blick auf ein Flusstal</caption>
+      <caption xml:lang="es">Colorido cañón vóxel otoñal con vistas a un valle fluvial</caption>
+      <caption xml:lang="fr">Canyon automnal coloré en voxels surplombant une vallée fluviale</caption>
+      <caption xml:lang="ja">川の渓谷を見下ろす色鮮やかな秋のボクセル峡谷</caption>
+      <caption xml:lang="zh-Hans">俯瞰河谷的绚丽秋色体素峡谷</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot3.png</image>
+      <caption>Harbor town glowing with lanterns beneath a starry night sky</caption>
+      <caption xml:lang="de">Laternenbeleuchtete Hafenstadt unter einem klaren Sternenhimmel</caption>
+      <caption xml:lang="es">Ciudad portuaria iluminada con faroles bajo un cielo estrellado</caption>
+      <caption xml:lang="fr">Ville portuaire éclairée aux lanternes sous un ciel étoilé</caption>
+      <caption xml:lang="ja">満天の星空の下、ランタンの明かりが灯る港町</caption>
+      <caption xml:lang="zh-Hans">繁星夜空下灯火通明的海港小镇</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot4.png</image>
+      <caption>Vine-draped stone cliffs rising above a misty coastal channel</caption>
+      <caption xml:lang="de">Von Ranken bewachsene Steinklippen über einem nebligen Küstenkanal</caption>
+      <caption xml:lang="es">Acantilados de piedra cubiertos de enredaderas sobre un canal costero brumoso</caption>
+      <caption xml:lang="fr">Falaises de pierre drapées de lianes au-dessus d'un chenal côtier brumeux</caption>
+      <caption xml:lang="ja">霧がかる沿岸水路の上にそびえ立つツタに覆われた岩壁</caption>
+      <caption xml:lang="zh-Hans">矗立在薄雾沿海航道上方、垂满藤蔓的岩石峭壁</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot5.png</image>
+      <caption>Peaceful woodland clearing with voxel sheep and apple trees</caption>
+      <caption xml:lang="de">Friedliche Waldlichtung mit Voxel-Schafen und Apfelbäumen</caption>
+      <caption xml:lang="es">Tranquilo claro del bosque con ovejas vóxel y manzanos</caption>
+      <caption xml:lang="fr">Clairière paisible animée de moutons en voxels et de pommiers</caption>
+      <caption xml:lang="ja">ボクセルの羊とリンゴの木がある穏やかな森の空き地</caption>
+      <caption xml:lang="zh-Hans">有体素绵羊与苹果树相伴的宁静林间空地</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot6.jpg</image>
+      <caption>Ancient stone ruin lit by glowing crystals beneath a starry night sky</caption>
+      <caption xml:lang="de">Antike Steinruine im Schein leuchtender Kristalle unter dem Sternenhimmel</caption>
+      <caption xml:lang="es">Antigua ruina de piedra iluminada por cristales brillantes bajo un cielo estrellado</caption>
+      <caption xml:lang="fr">Ancienne ruine de pierre illuminée par des cristaux sous un ciel étoilé</caption>
+      <caption xml:lang="ja">満天の星空の下、光る結晶に照らされた古代の石造遺跡</caption>
+      <caption xml:lang="zh-Hans">繁星夜空下被微光水晶照亮的古老石质遗迹</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.luanti.luanti/screenshots/screenshot7.jpg</image>
+      <caption>Stylized conifer forest in a community-built voxel world</caption>
+      <caption xml:lang="de">Stilisierter Nadelwald in einer von der Community geschaffenen Voxel-Welt</caption>
+      <caption xml:lang="es">Bosque estilizado de coníferas en un mundo vóxel creado por la comunidad</caption>
+      <caption xml:lang="fr">Forêt de conifères stylisée dans un monde en voxels créé par la communauté</caption>
+      <caption xml:lang="ja">コミュニティ制作のボクセル世界に広がるスタイライズされた針葉樹林</caption>
+      <caption xml:lang="zh-Hans">社区打造的体素世界中的风格化针叶林</caption>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://www.luanti.org/</url>
+  <url type="bugtracker">https://github.com/luanti-org/luanti/issues</url>
+  <url type="help">https://docs.luanti.org/</url>
+  <url type="donation">https://www.luanti.org/get-involved/#donate</url>
+  <url type="vcs-browser">https://github.com/luanti-org/luanti</url>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>gamepad</control>
+    <internet>offline-only</internet>
+  </supports>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>br</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>cy</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>ga</lang>
+    <lang>gd</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>jv</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mi</lang>
+    <lang>mn</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>my</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>oc</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>sw</lang>
+    <lang>ta</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-cartoon">mild</content_attribute>
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="money-purchasing">none</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="5.18.1" date="2026-12-01">
+      <url type="details">https://github.com/luanti-org/luanti/releases/tag/5.18.1</url>
+      <description>
+        <p>Luanti 5.18.1 is a security and stability maintenance release.</p>
+        <ul>
+          <li>Resolved client security vulnerabilities and updated build dependencies.</li>
+          <li>Fixed a client hang triggered by invalid particles and corrected 2D sprite sheet synchronization.</li>
+          <li>Fixed a crash caused by invalid rooted plantlike node registrations.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.18.0" date="2026-10-29">
+      <url type="details">https://github.com/luanti-org/luanti/releases/tag/5.18.0</url>
+      <description>
+        <p>Luanti 5.18.0 delivered client performance improvements, simultaneous multi-texture-pack loading, automatic view culler selection, and improved hotbar scrolling for high-resolution mice.</p>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

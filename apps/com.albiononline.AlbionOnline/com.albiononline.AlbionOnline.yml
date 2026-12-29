@@ -1,0 +1,72 @@
+app-id: com.albiononline.AlbionOnline
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: albion-online
+separate-locales: false
+tags:
+  - proprietary
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=all
+  - --persist=.albiononline
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - name: krb5
+    subdir: src
+    config-opts:
+      - --disable-static
+      - --disable-rpath
+    sources:
+      - type: archive
+        url: https://kerberos.org/dist/krb5/1.22/krb5-1.22.3.tar.gz
+        sha256: fe90af8441ad9fa9b064b8e53077cefb782a96f8a68276b031dc54af1789ff0b
+
+  - name: albion-online
+    buildsystem: simple
+    build-commands:
+      - gcc -W -Wall -O2 splitelf.c -o splitelf
+      - install -Dm755 splitelf /app/bin/splitelf
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 albion-online.sh /app/bin/albion-online
+      - install -Dm644 com.albiononline.AlbionOnline.desktop /app/share/applications/com.albiononline.AlbionOnline.desktop
+      - install -Dm644 com.albiononline.AlbionOnline.metainfo.xml /app/share/metainfo/com.albiononline.AlbionOnline.metainfo.xml
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.albiononline.AlbionOnline.svg
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.albiononline.AlbionOnline.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.albiononline.AlbionOnline.png
+    sources:
+      - type: extra-data
+        filename: albion-online-setup
+        only-arches:
+          - x86_64
+        url: https://live.albiononline.com/autoupdate/launcher-linux-setup-1.0.34.624
+        sha256: b73897f2667e5c20ed592e636f990284fd0a649e30d95542b7d5e4348b1d1227
+        size: 163732000
+        x-checker-data:
+          type: html
+          url: https://live.albiononline.com/autoupdate/manifest.xml
+          pattern: (launcher-linux-setup-([0-9.]+))
+          is-main-source: true
+      - type: file
+        path: splitelf.c
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: albion-online.sh
+      - type: file
+        path: com.albiononline.AlbionOnline.desktop
+      - type: file
+        path: com.albiononline.AlbionOnline.metainfo.xml
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

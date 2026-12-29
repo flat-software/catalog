@@ -1,0 +1,58 @@
+app-id: com.gaijinent.WarThunder
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: warthunder
+separate-locales: false
+tags:
+  - proprietary
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=all
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --env=INTEL_DEBUG=norbc
+
+modules:
+  - name: warthunder
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 warthunder-launcher.sh /app/bin/warthunder
+      - install -Dm644 com.gaijinent.WarThunder.desktop /app/share/applications/com.gaijinent.WarThunder.desktop
+      - install -Dm644 com.gaijinent.WarThunder.metainfo.xml /app/share/metainfo/com.gaijinent.WarThunder.metainfo.xml
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.gaijinent.WarThunder.svg
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.gaijinent.WarThunder.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.gaijinent.WarThunder.png
+    sources:
+      - type: extra-data
+        filename: wt.tar.gz
+        only-arches:
+          - x86_64
+        url: https://aws-yup-distr-04.gaijinent.com/wt_launcher_linux_1.0.3.50.tar.gz
+        sha256: 42fc39bf44543da5dc4ff62ad830e45d106b68073ed6efbb32c462868976fe12
+        size: 22578631
+        x-checker-data:
+          type: rotating-url
+          url: https://yupmaster.gaijinent.com/launcher/current.php?id=WarThunderLauncherLinux
+          pattern: https://[^/]+/wt_launcher_linux_([0-9.]+)\.tar\.gz
+          is-main-source: true
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: warthunder-launcher.sh
+      - type: file
+        path: com.gaijinent.WarThunder.desktop
+      - type: file
+        path: com.gaijinent.WarThunder.metainfo.xml
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

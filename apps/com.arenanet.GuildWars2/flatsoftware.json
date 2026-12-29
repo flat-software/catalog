@@ -1,0 +1,42 @@
+{
+  "id": "com.arenanet.GuildWars2",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.arenanet.GuildWars2.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install with built-in hardware GPU acceleration and a clean game environment. Verifies the official ArenaNet client during setup and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar mit integrierter Hardware-Grafikbeschleunigung und sauberer Spielumgebung. Prüft den offiziellen ArenaNet-Client bei der Einrichtung und schützt deine persönlichen Ordner.",
+      "es": "Lista para iniciar nada más instalarla con aceleración gráfica por hardware integrada y un entorno limpio. Verifica el cliente oficial de ArenaNet durante la instalación y mantiene privadas tus carpetas personales.",
+      "fr": "Prêt à démarrer dès l'installation avec accélération graphique matérielle intégrée et un environnement propre. Vérifie le client officiel ArenaNet lors de l'installation tout en gardant vos dossiers personnels privés.",
+      "ja": "ハードウェア GPU アクセラレーションと整った実行環境を標準で備え、インストール後すぐに起動できます。セットアップ時に ArenaNet 公式クライアントを検証し、個人フォルダも保護します。",
+      "zh-Hans": "内置硬件 GPU 加速与独立纯净的运行环境，安装即可直接启动。安装时自动校验 ArenaNet 官方客户端，并保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}
