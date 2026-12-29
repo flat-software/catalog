@@ -59,8 +59,8 @@ msgstr "{languagesCount, plural, one {# Sprache} other {# Sprachen}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "{tierCount} Apps mit Stufe {tier}"
 
-#: src/routes/index.tsx:399
-#: src/routes/index.tsx:788
+#: src/routes/index.tsx:401
+#: src/routes/index.tsx:792
 msgid "A–Z"
 msgstr "A–Z"
 
@@ -76,7 +76,7 @@ msgstr "Binde das offizielle Flatport-Badge in die README oder Website von {targ
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Füge Flatport einmal hinzu, um alle {totalCount} geprüften Apps über dein Software-Center oder das Terminal zu installieren und automatisch aktuell zu halten — direkt neben Flathub."
 
-#: src/routes/index.tsx:513
+#: src/routes/index.tsx:515
 msgid "Add Flatport Repository"
 msgstr "Flatport-Quelle hinzufügen"
 
@@ -90,7 +90,7 @@ msgstr "Quelle hinzufügen"
 msgid "Add the Flatport repository"
 msgstr "Flatport-Quelle hinzufügen"
 
-#: src/routes/index.tsx:600
+#: src/routes/index.tsx:604
 msgid "All"
 msgstr "Alle"
 
@@ -98,7 +98,7 @@ msgstr "Alle"
 msgid "All automated checks passed"
 msgstr "Alle automatischen Prüfungen bestanden"
 
-#: src/routes/index.tsx:650
+#: src/routes/index.tsx:654
 msgid "All Categories"
 msgstr "Alle Kategorien"
 
@@ -217,7 +217,7 @@ msgid "Catalog JSON:"
 msgstr "Katalog-JSON:"
 
 #: src/components/SearchModal.tsx:595
-#: src/routes/index.tsx:590
+#: src/routes/index.tsx:594
 msgid "Clear search"
 msgstr "Suche leeren"
 
@@ -313,7 +313,7 @@ msgstr "Erkennt deinen USB-Lizenzschlüssel zum Freischalten von Pro-Funktionen.
 #: src/routes/apps.$appId.tsx:791
 #: src/routes/apps.$appId.tsx:792
 #: src/routes/apps.$appId.tsx:797
-#: src/routes/index.tsx:712
+#: src/routes/index.tsx:716
 msgid "Developer Approved"
 msgstr "Vom Entwickler bestätigt"
 
@@ -395,8 +395,8 @@ msgstr "Jedes Stufenabzeichen basiert auf echten Praxistests auf Linux-Computern
 msgid "Example: install Helium Browser"
 msgstr "Beispiel: Helium Browser installieren"
 
-#: src/routes/index.tsx:395
-#: src/routes/index.tsx:774
+#: src/routes/index.tsx:397
+#: src/routes/index.tsx:778
 msgid "Featured"
 msgstr "Empfohlen"
 
@@ -442,7 +442,7 @@ msgstr "Von Flatport auf echter Hardware getestet"
 msgid "Hide older releases"
 msgstr "Ältere Versionen ausblenden"
 
-#: src/routes/index.tsx:522
+#: src/routes/index.tsx:524
 msgid "How tiers work"
 msgstr "Stufen im Überblick"
 
@@ -512,10 +512,6 @@ msgstr "Mit {appName} landen diese {includedCount} Apps direkt in deinem Starter
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "Mit {appName} landet diese App direkt in deinem Starter."
 
-#: src/routes/index.tsx:566
-msgid "Intel & ARM"
-msgstr "Intel & ARM"
-
 #: src/lib/i18n.tsx:57
 msgid "Internet & Mail"
 msgstr "Internet & Mail"
@@ -532,7 +528,7 @@ msgstr "Sprache"
 msgid "Languages"
 msgstr "Sprachen"
 
-#: src/routes/index.tsx:675
+#: src/routes/index.tsx:679
 msgid "Latest verified releases across Flatport"
 msgstr "Frisch geprüfte Releases auf Flatport"
 
@@ -589,13 +585,13 @@ msgstr "Mehr von {developerName}"
 msgid "More install options"
 msgstr "Weitere Installationsoptionen"
 
-#: src/routes/index.tsx:397
-#: src/routes/index.tsx:781
+#: src/routes/index.tsx:399
+#: src/routes/index.tsx:785
 msgid "Most installed"
 msgstr "Meistinstalliert"
 
-#: src/routes/index.tsx:398
-#: src/routes/index.tsx:785
+#: src/routes/index.tsx:400
+#: src/routes/index.tsx:789
 msgid "Most Starred"
 msgstr "Meiste Sterne"
 
@@ -611,7 +607,7 @@ msgstr "Navigieren"
 msgid "Newly packaged; awaiting hands-on verification."
 msgstr "Paketiert; der Praxistest auf Hardware steht noch aus."
 
-#: src/routes/index.tsx:803
+#: src/routes/index.tsx:807
 msgid "No apps match those filters."
 msgstr "Keine passenden Apps gefunden."
 
@@ -626,6 +622,10 @@ msgstr "Offizielle Entwicklerversion, von Flatport gepackt und signiert"
 #: src/routes/apps.$appId.tsx:1562
 msgid "Official license & terms"
 msgstr "Offizielle Lizenzbedingungen"
+
+#: src/routes/index.tsx:569
+msgid "on ARM"
+msgstr "auf ARM"
 
 #: src/components/SearchModal.tsx:763
 msgid "Open"
@@ -707,17 +707,17 @@ msgstr "Anbieter"
 msgid "Reading & Notes"
 msgstr "Lesen & Notizen"
 
-#: src/routes/index.tsx:499
+#: src/routes/index.tsx:501
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "Sofort installierbar, automatisch aktuell und mit klarem Datenschutz — für Intel-, AMD- und ARM-Computer."
 
-#: src/routes/index.tsx:396
-#: src/routes/index.tsx:777
+#: src/routes/index.tsx:398
+#: src/routes/index.tsx:781
 msgid "Recently updated"
 msgstr "Zuletzt aktualisiert"
 
-#: src/routes/index.tsx:667
-#: src/routes/index.tsx:672
+#: src/routes/index.tsx:671
+#: src/routes/index.tsx:676
 msgid "Recently Updated"
 msgstr "Zuletzt aktualisiert"
 
@@ -741,7 +741,7 @@ msgstr "Problem melden"
 msgid "Report packaging issue"
 msgstr "Paketierungsproblem melden"
 
-#: src/routes/index.tsx:759
+#: src/routes/index.tsx:763
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
@@ -788,7 +788,7 @@ msgstr "SBOM (CycloneDX)"
 msgid "Search apps and publishers"
 msgstr "Apps und Anbieter durchsuchen"
 
-#: src/routes/index.tsx:481
+#: src/routes/index.tsx:483
 msgid "Search apps, developers, or App IDs..."
 msgstr "Apps, Entwickler oder App-ID suchen…"
 
@@ -810,7 +810,7 @@ msgstr "Einrichten"
 msgid "Setup Guide"
 msgstr "Anleitung"
 
-#: src/routes/index.tsx:745
+#: src/routes/index.tsx:749
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{shownCount} von {totalCount} Apps"
 
@@ -838,11 +838,11 @@ msgstr "Ähnliche Apps"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "Kleinere Details wie die Skalierung auf hochauflösenden Bildschirmen oder die Zwischenablage können sich leicht anders verhalten."
 
-#: src/routes/index.tsx:767
+#: src/routes/index.tsx:771
 msgid "Sort apps"
 msgstr "Apps sortieren"
 
-#: src/routes/index.tsx:681
+#: src/routes/index.tsx:685
 msgid "Sort by recent"
 msgstr "Nach Datum sortieren"
 
@@ -868,7 +868,7 @@ msgid "Supported"
 msgstr "Aktuell"
 
 #: src/routes/apps.$appId.tsx:838
-#: src/routes/index.tsx:636
+#: src/routes/index.tsx:640
 msgid "Supports {currentLangName}"
 msgstr "Auf {currentLangName}"
 
@@ -888,7 +888,7 @@ msgstr "Terminal-Befehl"
 msgid "Terminal install instructions…"
 msgstr "Terminal-Anleitung…"
 
-#: src/routes/index.tsx:534
+#: src/routes/index.tsx:536
 msgid "Terminal setup"
 msgstr "Per Terminal einrichten"
 
@@ -927,7 +927,7 @@ msgstr "Design wechseln"
 msgid "Trust & Verification"
 msgstr "Vertrauen & Sicherheit"
 
-#: src/routes/index.tsx:492
+#: src/routes/index.tsx:494
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "Verlässliche Linux-Desktop-Apps, <0>auf echter Hardware getestet.</0>"
 
@@ -939,7 +939,7 @@ msgstr "Verlässliche Linux-Desktop-Apps, auf echter Hardware getestet"
 msgid "Try another name, category, or App ID."
 msgstr "Probier einen anderen Namen, eine Kategorie oder eine App-ID."
 
-#: src/routes/index.tsx:806
+#: src/routes/index.tsx:810
 msgid "Try clearing your search or switching tiers."
 msgstr "Suche zurücksetzen oder eine andere Stufe wählen."
 
@@ -975,7 +975,7 @@ msgstr "Geprüft am {verifiedDate}"
 msgid "Verified & signed"
 msgstr "Geprüft & signiert"
 
-#: src/routes/index.tsx:544
+#: src/routes/index.tsx:546
 msgid "verified apps"
 msgstr "geprüfte Apps"
 
