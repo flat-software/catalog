@@ -103,24 +103,31 @@ const FooterRow = tiwi.div`
   border-stone-100
   dark:border-zinc-800
   flex
-  items-center
-  justify-between
+  flex-col
   gap-2
+  sm:flex-row
+  sm:items-center
+  sm:justify-between
+  sm:gap-2
   text-xs
   text-zinc-500
 `;
 
 const MetaTags = tiwi.div`
   flex
+  min-w-0
   items-center
-  gap-1.5
+  gap-1
   flex-wrap
+  sm:flex-nowrap
 `;
 
 const Tag = tiwi.span`
+  shrink-0
+  whitespace-nowrap
   rounded-md
   bg-stone-100
-  px-2
+  px-1.5
   py-0.5
   text-[11px]
   font-medium
@@ -128,17 +135,20 @@ const Tag = tiwi.span`
   dark:bg-zinc-800
   dark:text-zinc-300
   ${{
+    truncate: `shrink min-w-0 truncate`,
     accent: `bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300`,
   }}
 `;
 
 const BundleTag = tiwi.span`
   inline-flex
+  shrink-0
+  whitespace-nowrap
   items-center
   gap-1
   rounded-md
   bg-indigo-50
-  px-2
+  px-1.5
   py-0.5
   text-[11px]
   font-medium
@@ -150,6 +160,7 @@ const BundleTag = tiwi.span`
 const PricingTag = tiwi.span`
   inline-flex
   h-[20px]
+  shrink-0
   items-center
   justify-center
   rounded-md
@@ -167,7 +178,7 @@ const RightMeta = tiwi.div`
   flex
   shrink-0
   items-center
-  gap-2
+  gap-1.5
 `;
 
 const StarBadge = tiwi.span`
@@ -183,7 +194,7 @@ const StarBadge = tiwi.span`
 
 const Version = tiwi.span`
   shrink-0
-  max-w-[7.5rem]
+  max-w-[5.5rem]
   truncate
   font-mono
   text-[11px]
@@ -235,7 +246,9 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
 
         <FooterRow>
           <MetaTags>
-            <Tag>{localizedCategory}</Tag>
+            <Tag $truncate title={localizedCategory}>
+              {localizedCategory}
+            </Tag>
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
             {app.included_apps_count > 0 ? (
               <BundleTag>
