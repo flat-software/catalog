@@ -56,11 +56,9 @@ interface InstallSplitButtonProps {
 type CopiedKind = "install" | "run" | "id" | null;
 
 const Wrapper = tiwi.div`
+  relative
   inline-flex
-  flex-col
-  items-start
-  md:items-end
-  gap-2
+  shrink-0
 `;
 
 const SplitGroup = tiwi.div`
@@ -117,23 +115,29 @@ const ChevronIcon = tiwi(ChevronDown)`
   [[data-popup-open]_&]:rotate-180
 `;
 
-const FeedbackPill = tiwi.span`
+const FeedbackTooltip = tiwi.span`
+  pointer-events-none
+  absolute
+  top-full
+  left-0
+  md:left-auto
+  md:right-0
+  z-30
+  mt-2
   inline-flex
   items-center
   gap-1.5
-  rounded-full
-  bg-emerald-50
-  px-3
-  py-1
+  whitespace-nowrap
+  rounded-lg
+  bg-zinc-900
+  px-2.5
+  py-1.5
   text-xs
   font-medium
-  text-emerald-800
-  ring-1
-  ring-inset
-  ring-emerald-600/20
-  dark:bg-emerald-500/15
-  dark:text-emerald-300
-  dark:ring-emerald-400/30
+  text-white
+  shadow-md
+  dark:bg-zinc-100
+  dark:text-zinc-950
 `;
 
 const ToggleRow = tiwi.div`
@@ -315,10 +319,10 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
         </SplitGroup>
 
         {feedbackText ? (
-          <FeedbackPill role="status" aria-live="polite">
+          <FeedbackTooltip role="status" aria-live="polite">
             <Check size={13} />
             <span>{feedbackText}</span>
-          </FeedbackPill>
+          </FeedbackTooltip>
         ) : null}
       </Wrapper>
 
