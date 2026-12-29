@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="sky-bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#1E6CE5"/>
+      <stop offset="60%" stop-color="#1547A8"/>
+      <stop offset="100%" stop-color="#0E2D6E"/>
+    </linearGradient>
+    <linearGradient id="kart-red" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#F2352D"/>
+      <stop offset="55%" stop-color="#D11919"/>
+      <stop offset="100%" stop-color="#960D12"/>
+    </linearGradient>
+    <linearGradient id="kart-nose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5247"/>
+      <stop offset="100%" stop-color="#C81617"/>
+    </linearGradient>
+    <linearGradient id="tire-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A515E"/>
+      <stop offset="50%" stop-color="#272C35"/>
+      <stop offset="100%" stop-color="#14171D"/>
+    </linearGradient>
+    <linearGradient id="tux-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#353B45"/>
+      <stop offset="50%" stop-color="#1B1F27"/>
+      <stop offset="100%" stop-color="#0D1015"/>
+    </linearGradient>
+    <linearGradient id="beak-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#F09800"/>
+    </linearGradient>
+    <linearGradient id="exhaust-pipe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8E1F5"/>
+      <stop offset="100%" stop-color="#6B98BD"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed vibrant racing-cobalt background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" fill="url(#sky-bg)"/>
+
+    <!-- Subtle curved racing speed track swooshes inside the tile -->
+    <path d="M72,690 Q512,560 952,650 L952,952 L72,952 Z" fill="#0A1F4D" opacity="0.55"/>
+    <path d="M72,742 Q512,625 952,705 L952,742 Q512,662 72,778 Z" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M120,250 Q512,175 904,240" fill="none" stroke="#6BB0FF" stroke-width="18" stroke-linecap="round" opacity="0.18"/>
+
+    <!-- Ground contact shadow under kart -->
+    <ellipse cx="520" cy="768" rx="280" ry="44" fill="#071433" opacity="0.52"/>
+
+    <!-- Rear wing spoiler (red with white racing stripes) -->
+    <polygon points="344,344 378,344 410,486 374,486" fill="#8B96A8"/>
+    <rect x="218" y="330" width="388" height="32" rx="14" ry="14" fill="#D81B1B"/>
+    <rect x="278" y="330" width="36" height="32" fill="#F2F4F8"/>
+    <rect x="506" y="330" width="36" height="32" fill="#F2F4F8"/>
+
+    <!-- Curved chrome-blue exhaust pipe -->
+    <path d="M372,492 C310,492 288,430 330,412 C356,400 374,424 398,444" fill="none" stroke="url(#exhaust-pipe)" stroke-width="38" stroke-linecap="round"/>
+
+    <!-- Rear left tire -->
+    <rect x="184" y="514" width="112" height="162" rx="36" ry="36" fill="url(#tire-grad)"/>
+    <ellipse cx="204" cy="595" rx="16" ry="46" fill="#5D6675"/>
+
+    <!-- Front right tire (far side) -->
+    <rect x="698" y="576" width="116" height="136" rx="36" ry="36" fill="url(#tire-grad)"/>
+
+    <!-- Main red kart chassis -->
+    <path d="M242,542 C242,508 272,486 314,486 L628,486 C684,486 734,536 774,598 L818,672 C832,696 818,728 788,732 L464,768 C422,772 380,754 352,724 L250,618 C244,610 242,596 242,542 Z" fill="url(#kart-red)"/>
+
+    <!-- Kart cockpit recess -->
+    <ellipse cx="478" cy="542" rx="126" ry="62" fill="#2B0E11"/>
+
+    <!-- Tux sitting in cockpit -->
+    <!-- Tux feet -->
+    <ellipse cx="446" cy="574" rx="44" ry="20" fill="url(#beak-gold)"/>
+    <ellipse cx="548" cy="576" rx="44" ry="20" fill="url(#beak-gold)"/>
+    <!-- Tux torso & head -->
+    <path d="M396,554 C382,480 404,404 424,352 C436,278 446,204 494,204 C544,204 558,274 568,348 C596,404 612,484 584,554 C562,576 420,576 396,554 Z" fill="url(#tux-body)"/>
+    <!-- Tux white belly -->
+    <path d="M432,546 C422,478 444,394 494,356 C546,394 566,478 548,546 C524,562 456,562 432,546 Z" fill="#F5F7FA"/>
+    <!-- Tux eyes -->
+    <ellipse cx="472" cy="276" rx="17" ry="26" fill="#FFFFFF"/>
+    <ellipse cx="514" cy="276" rx="18" ry="27" fill="#FFFFFF"/>
+    <ellipse cx="476" cy="278" rx="8" ry="14" fill="#12151C"/>
+    <ellipse cx="514" cy="278" rx="8" ry="14" fill="#12151C"/>
+    <circle cx="479" cy="272" r="3.5" fill="#FFFFFF"/>
+    <circle cx="517" cy="272" r="3.5" fill="#FFFFFF"/>
+    <!-- Tux golden beak -->
+    <path d="M456,312 C476,294 522,294 544,312 C552,318 544,334 528,340 C504,350 472,344 456,330 C448,324 448,318 456,312 Z" fill="url(#beak-gold)"/>
+    <!-- Tux flippers gripping wheel -->
+    <path d="M400,418 C394,458 430,480 484,478" fill="none" stroke="#181C24" stroke-width="34" stroke-linecap="round"/>
+    <path d="M582,424 C592,462 566,482 528,478" fill="none" stroke="#181C24" stroke-width="32" stroke-linecap="round"/>
+
+    <!-- Steering column & wheel -->
+    <line x1="518" y1="454" x2="594" y2="592" stroke="#7E8796" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="518" cy="454" r="56" fill="none" stroke="#232832" stroke-width="20"/>
+    <line x1="518" y1="406" x2="518" y2="502" stroke="#232832" stroke-width="12"/>
+    <line x1="470" y1="454" x2="566" y2="454" stroke="#232832" stroke-width="12"/>
+    <circle cx="518" cy="454" r="14" fill="#3B4250"/>
+
+    <!-- Kart front nose cowl (layered above steering column) -->
+    <path d="M430,624 L768,588 C796,586 822,606 832,636 L844,678 C852,706 834,732 804,736 L470,774 C442,776 418,754 416,724 L412,658 C410,638 418,626 430,624 Z" fill="url(#kart-nose)"/>
+    <!-- White front bumper trim & racing stripes -->
+    <path d="M454,738 L826,696 L836,722 C838,732 828,742 814,744 L474,782 C458,784 446,774 448,758 Z" fill="#E6EBF2"/>
+    <polygon points="484,618 524,614 556,746 516,750" fill="#F5F7FA"/>
+    <polygon points="758,588 790,586 822,704 792,708" fill="#F5F7FA"/>
+    <!-- Headlights -->
+    <circle cx="508" cy="744" r="22" fill="#CBD4E0" stroke="#7A8494" stroke-width="6"/>
+    <circle cx="810" cy="708" r="20" fill="#CBD4E0" stroke="#7A8494" stroke-width="6"/>
+
+    <!-- Front left hero tire (foreground) -->
+    <rect x="290" y="616" width="136" height="176" rx="44" ry="44" fill="url(#tire-grad)"/>
+    <ellipse cx="322" cy="704" rx="22" ry="54" fill="#5D6675"/>
+    <ellipse cx="322" cy="704" rx="10" ry="26" fill="#2A303B"/>
+  </g>
+</svg>

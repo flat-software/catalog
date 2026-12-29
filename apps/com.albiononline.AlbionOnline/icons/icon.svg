@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="ao-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A1F1A"/>
+      <stop offset="55%" stop-color="#6F1310"/>
+      <stop offset="100%" stop-color="#450A08"/>
+    </linearGradient>
+    <linearGradient id="ao-gold" x1="512" y1="190" x2="512" y2="835" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE49C"/>
+      <stop offset="48%" stop-color="#E4B44C"/>
+      <stop offset="100%" stop-color="#A8741E"/>
+    </linearGradient>
+    <linearGradient id="ao-shield-fill" x1="512" y1="220" x2="512" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#310907"/>
+      <stop offset="100%" stop-color="#1C0504"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#ao-bg)"/>
+    <!-- Outer forged gold heraldic shield -->
+    <path d="M512 186 L770 256 L770 502 C770 676 648 776 512 838 C376 776 254 676 254 502 L254 256 Z" fill="url(#ao-gold)"/>
+    <!-- Inner dark crimson-obsidian shield field -->
+    <path d="M512 222 L736 283 L736 498 C736 650 630 738 512 796 C394 738 288 650 288 498 L288 283 Z" fill="url(#ao-shield-fill)"/>
+    <!-- Subtle inner heraldic border -->
+    <path d="M512 246 L712 301 L712 496 C712 632 618 712 512 764 C406 712 312 632 312 496 L312 301 Z" fill="none" stroke="#9E6E24" stroke-width="8" stroke-opacity="0.65"/>
+    <!-- Iconic gothic Albion 'A' crest with sword-blade vertical accent -->
+    <path d="M512 288 L674 660 L602 660 L566 572 L458 572 L422 660 L350 660 Z M512 404 L478 506 L546 506 Z" fill="url(#ao-gold)"/>
+    <!-- Horizontal guard bar -->
+    <rect x="424" y="532" width="176" height="24" rx="6" fill="url(#ao-gold)"/>
+    <!-- Top pommel diamond -->
+    <polygon points="512,250 534,274 512,298 490,274" fill="#FFF0BC"/>
+  </g>
+</svg>

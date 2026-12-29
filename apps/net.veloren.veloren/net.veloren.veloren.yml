@@ -1,0 +1,73 @@
+app-id: net.veloren.veloren
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: veloren
+separate-locales: false
+
+build-options:
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --device=input
+  - --socket=pulseaudio
+
+modules:
+  - name: veloren
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 veloren-voxygen /app/bin/veloren-voxygen
+      - install -Dm755 veloren-server-cli /app/bin/veloren-server-cli
+      - mkdir -p /app/share/veloren
+      - cp -a assets /app/share/veloren/assets
+      - install -Dm644 LICENSE /app/share/licenses/net.veloren.veloren/LICENSE
+      - install -Dm755 veloren.sh /app/bin/veloren
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+      - install -Dm644 net.veloren.veloren.desktop /app/share/applications/net.veloren.veloren.desktop
+      - install -Dm644 net.veloren.veloren.metainfo.xml /app/share/metainfo/net.veloren.veloren.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/net.veloren.veloren.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/net.veloren.veloren.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/net.veloren.veloren.png
+    sources:
+      - type: archive
+        archive-type: zip
+        strip-components: 0
+        only-arches:
+          - x86_64
+        url: https://gitlab.com/veloren/veloren/-/jobs/12844032182/artifacts/download
+        sha256: 79f57cc77fb39b05d89b4245221befdc7888e4a980da99294a96b7313851aeb0
+        x-checker-data:
+          type: json
+          url: https://gitlab.com/api/v4/projects/veloren%2Fveloren/releases
+          version-query: '.[0].tag_name | ltrimstr("v")'
+          url-query: '.[0].assets.links[] | select(.name=="Linux (x86_64)") | .url'
+          is-main-source: true
+      - type: archive
+        archive-type: zip
+        strip-components: 0
+        only-arches:
+          - aarch64
+        url: https://gitlab.com/veloren/veloren/-/jobs/12844032199/artifacts/download
+        sha256: b96109cfbab432234dbdd036b0755f23eba02b8abbd9b82b3a1299bf49cbba91
+        x-checker-data:
+          type: json
+          url: https://gitlab.com/api/v4/projects/veloren%2Fveloren/releases
+          version-query: '.[0].tag_name | ltrimstr("v")'
+          url-query: '.[0].assets.links[] | select(.name=="Linux (aarch64)") | .url'
+          is-main-source: true
+      - type: file
+        path: veloren.sh
+      - type: file
+        path: app-data.json
+      - type: file
+        path: net.veloren.veloren.desktop
+      - type: file
+        path: net.veloren.veloren.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

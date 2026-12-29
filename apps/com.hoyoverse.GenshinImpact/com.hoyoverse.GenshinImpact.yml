@@ -1,0 +1,60 @@
+app-id: com.hoyoverse.GenshinImpact
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: genshin-impact
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=all
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: genshin-impact
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 genshin-launcher.sh /app/bin/genshin-impact
+      - install -Dm644 com.hoyoverse.GenshinImpact.desktop /app/share/applications/com.hoyoverse.GenshinImpact.desktop
+      - install -Dm644 com.hoyoverse.GenshinImpact.metainfo.xml /app/share/metainfo/com.hoyoverse.GenshinImpact.metainfo.xml
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.hoyoverse.GenshinImpact.svg
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.hoyoverse.GenshinImpact.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.hoyoverse.GenshinImpact.png
+    sources:
+      - type: extra-data
+        filename: HoYoPlaySetup.exe
+        only-arches:
+          - x86_64
+        url: https://download-porter.hoyoverse.com/download-porter/2026/11/27/VYTpXlbWo8_1.20.1.392_1_0_hyp_hoyoverse_prod_202611031554_CDEphjwx.exe
+        sha256: 03b3ab79cab39ca5ae9754ef46cf23fbd06f05ed78fa760b1b50a5cf06bd551c
+        size: 204838832
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: genshin-launcher.sh
+      - type: file
+        path: com.hoyoverse.GenshinImpact.desktop
+      - type: file
+        path: com.hoyoverse.GenshinImpact.metainfo.xml
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

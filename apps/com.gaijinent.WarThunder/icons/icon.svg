@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="wt-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282E36"/>
+      <stop offset="55%" stop-color="#191D23"/>
+      <stop offset="100%" stop-color="#111418"/>
+    </linearGradient>
+    <linearGradient id="wt-red" x1="512" y1="220" x2="512" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E53935"/>
+      <stop offset="100%" stop-color="#9E1414"/>
+    </linearGradient>
+    <linearGradient id="wt-steel" x1="512" y1="230" x2="512" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F6F8"/>
+      <stop offset="50%" stop-color="#D0D7DF"/>
+      <stop offset="100%" stop-color="#9AA5B1"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#wt-bg)"/>
+    <!-- Subtle tactical crimson emblem ring -->
+    <circle cx="512" cy="512" r="296" fill="none" stroke="url(#wt-red)" stroke-width="26"/>
+    <circle cx="512" cy="512" r="264" fill="#14181E"/>
+    <!-- Bold crimson roundel backdrop -->
+    <circle cx="512" cy="512" r="236" fill="url(#wt-red)"/>
+    <!-- Aviation wings & fighter silhouette crest -->
+    <path d="M188 454 L452 454 L512 246 L572 454 L836 454 L792 508 L596 508 L560 546 L632 546 L598 590 L548 590 L548 672 L630 718 L630 760 L512 728 L394 760 L394 718 L476 672 L476 590 L426 590 L392 546 L464 546 L428 508 L232 508 Z" fill="url(#wt-steel)"/>
+    <!-- Inner dark detail chevrons on fuselage -->
+    <path d="M512 318 L534 454 L490 454 Z" fill="#1D2229"/>
+    <polygon points="512,516 534,562 512,548 490,562" fill="#B71C1C"/>
+  </g>
+</svg>

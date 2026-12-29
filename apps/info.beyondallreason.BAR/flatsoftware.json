@@ -1,0 +1,37 @@
+{
+  "id": "info.beyondallreason.BAR",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "info.beyondallreason.BAR.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Keeps the game engine, downloaded maps, and replays neatly isolated from your personal folders, runs with hardware graphics acceleration and crisp scaling, and updates cleanly alongside your other apps.",
+    "why_flatport_i18n": {
+      "fr": "Isole proprement le moteur du jeu, les cartes téléchargées et les replays de vos dossiers personnels, profite de l'accélération graphique avec un affichage net et se met à jour avec vos autres applications.",
+      "de": "Hält Spiel-Engine, heruntergeladene Karten und Replays sauber von deinen persönlichen Ordnern getrennt, nutzt Grafikbeschleunigung mit scharfer Darstellung und aktualisiert sich nahtlos mit deinen anderen Apps.",
+      "es": "Mantiene el motor del juego, los mapas descargados y las repeticiones aislados de tus carpetas personales, aprovecha la aceleración gráfica con escalado nítido y se actualiza junto con tus demás aplicaciones.",
+      "ja": "ゲームエンジンやダウンロード済みマップ、リプレイを個人フォルダから分離して管理でき、ハードウェア描画と高精細表示に対応し、他のアプリと一緒に自動更新されます。",
+      "zh-Hans": "将游戏引擎、已下载地图与录像干净地隔离在个人文件夹之外，支持硬件图形加速与清晰缩放，并与其他应用一起自动更新。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg"
+    ]
+  }
+}

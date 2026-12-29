@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <radialGradient id="obsidian-bg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#352B1E"/>
+      <stop offset="55%" stop-color="#201912"/>
+      <stop offset="100%" stop-color="#130F0B"/>
+    </radialGradient>
+    <linearGradient id="gold-outer" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#E8CF84"/>
+      <stop offset="28%" stop-color="#B99645"/>
+      <stop offset="55%" stop-color="#7E642A"/>
+      <stop offset="80%" stop-color="#C8A856"/>
+      <stop offset="100%" stop-color="#5B461B"/>
+    </linearGradient>
+    <linearGradient id="gold-face" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#F6E2A2"/>
+      <stop offset="35%" stop-color="#C6A452"/>
+      <stop offset="70%" stop-color="#8C7032"/>
+      <stop offset="100%" stop-color="#6A5222"/>
+    </linearGradient>
+    <linearGradient id="gold-bevel" x1="0.85" y1="0.85" x2="0.15" y2="0.15">
+      <stop offset="0%" stop-color="#F2DA92"/>
+      <stop offset="50%" stop-color="#84682C"/>
+      <stop offset="100%" stop-color="#3F3011"/>
+    </linearGradient>
+    <linearGradient id="bar-v" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F1D992"/>
+      <stop offset="45%" stop-color="#A8863B"/>
+      <stop offset="100%" stop-color="#523E18"/>
+    </linearGradient>
+    <linearGradient id="bar-h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1D992"/>
+      <stop offset="45%" stop-color="#A8863B"/>
+      <stop offset="100%" stop-color="#523E18"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed dark imperial obsidian-bronze tile across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" fill="url(#obsidian-bg)"/>
+
+    <!-- Subtle decorative ancient border ring inside safe zone -->
+    <circle cx="512" cy="512" r="362" fill="none" stroke="#B99645" stroke-width="3" opacity="0.18"/>
+
+    <!-- 2. Iconic 0 A.D. Gilded Bronze Sun-Cross Shield Emblem (~62% canvas = 636px diameter) -->
+    <!-- Soft dark recessed halo behind wheel -->
+    <circle cx="512" cy="522" r="322" fill="#090705" opacity="0.55"/>
+
+    <!-- Outer bronze ring with dark rim and bright beveled ridge -->
+    <circle cx="512" cy="512" r="316" fill="none" stroke="#3D2E12" stroke-width="64"/>
+    <circle cx="512" cy="512" r="316" fill="none" stroke="url(#gold-outer)" stroke-width="56"/>
+    <circle cx="512" cy="512" r="316" fill="none" stroke="url(#gold-face)" stroke-width="34"/>
+    <circle cx="512" cy="512" r="286" fill="none" stroke="url(#gold-bevel)" stroke-width="10"/>
+
+    <!-- Vertical cross bar (with crisp chamfer edges) -->
+    <rect x="482" y="218" width="60" height="588" fill="#3B2C11"/>
+    <rect x="488" y="218" width="48" height="588" fill="url(#bar-v)"/>
+    <rect x="500" y="218" width="12" height="588" fill="#E8CF84" opacity="0.45"/>
+
+    <!-- Horizontal cross bar (with crisp chamfer edges) -->
+    <rect x="218" y="482" width="588" height="60" fill="#3B2C11"/>
+    <rect x="218" y="488" width="588" height="48" fill="url(#bar-h)"/>
+    <rect x="218" y="500" width="588" height="12" fill="#E8CF84" opacity="0.45"/>
+
+    <!-- Clean center bronze hub join -->
+    <rect x="486" y="486" width="52" height="52" fill="url(#gold-face)"/>
+    <polygon points="486,486 538,486 512,512" fill="#F6E2A2" opacity="0.55"/>
+    <polygon points="486,538 538,538 512,512" fill="#4B3815" opacity="0.55"/>
+
+    <!-- Crisp metallic specular highlight arc on outer upper-left rim -->
+    <path d="M266,356 A294,294 0 0,1 668,256" fill="none" stroke="#FFF1C2" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>

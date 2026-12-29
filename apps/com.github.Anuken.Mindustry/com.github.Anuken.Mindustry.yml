@@ -1,0 +1,61 @@
+app-id: com.github.Anuken.Mindustry
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk21
+command: mindustry
+
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --env=PATH=/usr/bin:/app/bin:/app/jre/bin
+  - --env=JAVA_HOME=/app/jre
+
+build-options:
+  env:
+    JAVA_HOME: /usr/lib/sdk/openjdk21/
+
+modules:
+  - name: openjdk
+    buildsystem: simple
+    build-commands:
+      - /usr/lib/sdk/openjdk21/install.sh
+
+  - name: mindustry
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 Mindustry.jar /app/bin/Mindustry.jar
+      - install -Dm755 mindustry.sh /app/bin/mindustry
+      - install -Dm644 com.github.Anuken.Mindustry.desktop /app/share/applications/com.github.Anuken.Mindustry.desktop
+      - install -Dm644 com.github.Anuken.Mindustry.metainfo.xml /app/share/metainfo/com.github.Anuken.Mindustry.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.github.Anuken.Mindustry.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.github.Anuken.Mindustry.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.github.Anuken.Mindustry.svg
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+    sources:
+      - type: file
+        url: https://github.com/Anuken/Mindustry/releases/download/v160.9/Mindustry.jar
+        sha256: 6ba1e7d9464d212eba7b1aa1808a1812b9924c0be766faa4a54a2f1511fb31a1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Anuken/Mindustry/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name=="Mindustry.jar") | .browser_download_url
+      - type: file
+        path: mindustry.sh
+      - type: file
+        path: com.github.Anuken.Mindustry.desktop
+      - type: file
+        path: com.github.Anuken.Mindustry.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: app-data.json

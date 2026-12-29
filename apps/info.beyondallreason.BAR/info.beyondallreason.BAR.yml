@@ -1,0 +1,89 @@
+app-id: info.beyondallreason.BAR
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: beyond-all-reason
+separate-locales: false
+
+build-options:
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: beyond-all-reason
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        OFFSET="$(python3 -c '
+        import struct
+        with open("bar.AppImage", "rb") as f:
+            hdr = f.read(64)
+        e_shoff = struct.unpack_from("<Q", hdr, 40)[0]
+        e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
+        print(e_shoff + e_shentsize * e_shnum)
+        ')"
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d /app/bar bar.AppImage
+        rm -f /app/bin/unsquashfs
+        rm -f /app/bar/resources/app-update.yml
+        chmod -R u+w,a+rX /app/bar
+        LAUNCHER="$(find /app/bar -maxdepth 1 -type f -executable ! -name 'AppRun' ! -name '*.so*' ! -name 'chrome-sandbox' ! -name 'chrome_crashpad_handler' | head -n 1)"
+        test -x "$LAUNCHER"
+        basename "$LAUNCHER" > /app/bar/.launcher-name
+        if [ -f /app/bar/resources/app.asar ] && command -v patch-electron-desktop-filename >/dev/null 2>&1; then
+          patch-electron-desktop-filename /app/bar/resources/app.asar || true
+        fi
+      # Copy addr2line so the Recoil engine can symbolize crash stacktraces
+      - |
+        set -euo pipefail
+        mkdir -p /app/bin /app/lib
+        if [ -x /usr/bin/addr2line ]; then
+          cp /usr/bin/addr2line /app/bin/
+          cp -a /usr/lib/x86_64-linux-gnu/libbfd*.so* /app/lib/ 2>/dev/null || true
+          cp -a /usr/lib/x86_64-linux-gnu/libsframe*.so* /app/lib/ 2>/dev/null || true
+        fi
+      - install -Dm755 beyond-all-reason.sh /app/bin/beyond-all-reason
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+      - install -Dm644 info.beyondallreason.BAR.desktop /app/share/applications/info.beyondallreason.BAR.desktop
+      - install -Dm644 info.beyondallreason.BAR.metainfo.xml /app/share/metainfo/info.beyondallreason.BAR.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/info.beyondallreason.BAR.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/info.beyondallreason.BAR.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/info.beyondallreason.BAR.png
+    sources:
+      - type: file
+        dest-filename: bar.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v1.2988.0/Beyond-All-Reason-1.2988.0.AppImage
+        sha256: 6495b905dc71ab2accd932533b4481a78057b7720bca2efb119c7bdd7f21a891
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/beyond-all-reason/BYAR-Chobby/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^Beyond-All-Reason-[0-9].*\\.AppImage$")) | .browser_download_url
+          is-main-source: true
+      - type: file
+        path: beyond-all-reason.sh
+      - type: file
+        path: app-data.json
+      - type: file
+        path: info.beyondallreason.BAR.desktop
+      - type: file
+        path: info.beyondallreason.BAR.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="bg-plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8B3C0"/>
+      <stop offset="100%" stop-color="#8B96A5"/>
+    </linearGradient>
+    <linearGradient id="bg-shadow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#606778"/>
+      <stop offset="100%" stop-color="#767E90"/>
+    </linearGradient>
+    <linearGradient id="prong-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD478"/>
+      <stop offset="100%" stop-color="#E5A256"/>
+    </linearGradient>
+    <linearGradient id="prong-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E49F55"/>
+      <stop offset="100%" stop-color="#C96F4B"/>
+    </linearGradient>
+    <linearGradient id="hub-right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CFAF98"/>
+      <stop offset="100%" stop-color="#BC967D"/>
+    </linearGradient>
+    <linearGradient id="hub-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9B705D"/>
+      <stop offset="100%" stop-color="#815A4A"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed industrial steel plate across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" fill="url(#bg-plate)"/>
+    <!-- Diagonal shadow corner matching official Mindustry icon -->
+    <polygon points="72,72 952,952 72,952" fill="url(#bg-shadow)" opacity="0.52"/>
+
+    <!-- Inner steel armor frame -->
+    <rect x="148" y="148" width="728" height="728" rx="76" ry="76" fill="#929AA9"/>
+    <rect x="176" y="176" width="672" height="672" rx="56" ry="56" fill="#B5BDC8"/>
+    <polygon points="176,176 848,848 176,848" fill="#8C95A6" opacity="0.45"/>
+
+    <!-- Corner dark industrial bolts -->
+    <circle cx="288" cy="288" r="42" fill="#636A7B"/>
+    <circle cx="736" cy="288" r="42" fill="#636A7B"/>
+    <circle cx="288" cy="736" r="42" fill="#596070"/>
+    <circle cx="736" cy="736" r="42" fill="#5E6576"/>
+
+    <!-- Diagonal structural ribs -->
+    <g fill="#7F8798">
+      <polygon points="354,318 440,404 404,440 318,354"/>
+      <polygon points="670,318 706,354 620,440 584,404"/>
+      <polygon points="318,670 404,584 440,620 354,706"/>
+      <polygon points="620,584 706,670 670,706 584,620"/>
+    </g>
+
+    <!-- 4 cardinal amber/copper intake prongs (N, E, S, W) -->
+    <!-- Top prong -->
+    <path d="M368,72 L656,72 L656,198 L570,296 L454,296 L368,198 Z" fill="url(#prong-light)"/>
+    <path d="M454,132 L570,132 L592,162 L542,226 L482,226 L432,162 Z" fill="#8D96A6"/>
+    <!-- Right prong -->
+    <path d="M952,368 L952,656 L826,656 L728,570 L728,454 L826,368 Z" fill="url(#prong-light)"/>
+    <path d="M892,454 L892,570 L862,592 L798,542 L798,482 L862,432 Z" fill="#8D96A6"/>
+    <!-- Bottom prong -->
+    <path d="M368,952 L656,952 L656,826 L570,728 L454,728 L368,826 Z" fill="url(#prong-warm)"/>
+    <path d="M454,892 L570,892 L592,862 L542,798 L482,798 L432,862 Z" fill="#6E7586"/>
+    <!-- Left prong -->
+    <path d="M72,368 L72,656 L198,656 L296,570 L296,454 L198,368 Z" fill="url(#prong-warm)"/>
+    <path d="M132,454 L132,570 L162,592 L226,542 L226,482 L162,432 Z" fill="#6E7586"/>
+
+    <!-- Turret shadow base -->
+    <polygon points="418,320 606,320 716,430 716,620 606,728 418,728 308,620 308,430" fill="#434857" opacity="0.34"/>
+
+    <!-- Center Mindustry Duo Turret Core -->
+    <!-- Recessed golden barrel channel -->
+    <rect x="444" y="330" width="136" height="170" fill="#B5924C"/>
+    <rect x="456" y="390" width="112" height="58" fill="#8F733A"/>
+    <rect x="470" y="426" width="84" height="54" fill="#6B562B"/>
+
+    <!-- Left turret wing (dark copper) -->
+    <polygon points="424,312 464,312 464,446 512,494 512,704 420,704 318,604 318,418" fill="url(#hub-left)"/>
+    <!-- Right turret wing (warm light bronze) -->
+    <polygon points="560,312 600,312 706,418 706,604 604,704 512,704 512,494 560,446" fill="url(#hub-right)"/>
+
+    <!-- Inner angled armor bevel stripes -->
+    <polygon points="348,554 464,438 512,486 396,602" fill="#D5B69F"/>
+    <polygon points="676,554 560,438 512,486 628,602" fill="#8B6251"/>
+
+    <!-- Front chevron shield (silver-white split) -->
+    <polygon points="512,596 420,504 374,550 420,704 512,704" fill="#BDC6D0"/>
+    <polygon points="512,596 604,504 650,550 604,704 512,704" fill="#EDF0F3"/>
+    <!-- Center ridge accent -->
+    <polygon points="512,474 446,540 512,606" fill="#926A58"/>
+    <polygon points="512,474 578,540 512,606" fill="#B9947D"/>
+  </g>
+</svg>

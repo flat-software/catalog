@@ -1,0 +1,43 @@
+{
+  "id": "com.hoyoverse.GenshinImpact",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.hoyoverse.GenshinImpact.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "gpu-hardware-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official HoYoPlay launcher during install, verifies its digital fingerprint, and runs unmodified with hardware GPU and gamepad support while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation den offiziellen HoYoPlay-Launcher herunter, prüft seinen digitalen Fingerabdruck und läuft unverändert mit Hardware-Grafikbeschleunigung und Gamepad-Unterstützung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el lanzador oficial HoYoPlay al instalar, verifica su huella digital y se ejecuta sin modificaciones con aceleración gráfica por hardware y soporte para mandos manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge le lanceur officiel HoYoPlay lors de l'installation, vérifie son empreinte numérique et s'exécute sans modification avec accélération graphique matérielle et manettes tout en gardant vos dossiers personnels privés.",
+      "ja": "インストール時に公式 HoYoPlay ランチャーを取得して署名を検証し、改変なしでハードウェア GPU アクセラレーションとゲームパッドに対応しながら個人フォルダを保護します。",
+      "zh-Hans": "安装时自动获取官方 HoYoPlay 启动器并校验数字指纹，无需任何修改即可提供硬件 GPU 加速与手柄支持，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}

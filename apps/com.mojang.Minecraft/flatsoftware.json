@@ -1,0 +1,42 @@
+{
+  "id": "com.mojang.Minecraft",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.mojang.Minecraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads Mojang's official launcher during install and verifies its digital fingerprint. Keeps your worlds and mods neatly contained away from your personal folders, with smooth display scaling and hardware graphics acceleration.",
+    "why_flatport_i18n": {
+      "de": "Lädt den offiziellen Mojang-Launcher bei der Installation herunter und prüft seinen digitalen Fingerabdruck. Hält deine Welten und Mods sauber getrennt von persönlichen Ordnern — mit scharfer Darstellung und GPU-Beschleunigung.",
+      "es": "Descarga el lanzador oficial de Mojang durante la instalación y verifica su huella digital. Mantiene tus mundos y mods aislados de tus carpetas personales, con escalado nítido y aceleración gráfica por hardware.",
+      "fr": "Télécharge le lanceur officiel de Mojang à l'installation et vérifie son empreinte numérique. Garde vos mondes et mods isolés de vos dossiers personnels, avec un affichage net et l'accélération graphique matérielle.",
+      "ja": "インストール時にMojang公式ランチャーを取得してデジタル指紋を検証します。ワールドやMODを個人フォルダから安全に分離し、高精細ディスプレイでの滑らかな表示とGPUアクセラレーションに対応します。",
+      "zh-Hans": "在安装时下载 Mojang 官方启动器并校验其数字指纹。将你的游戏世界与模组与个人文件夹隔离保存，同时提供清晰流畅的显示缩放与硬件图形加速。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}

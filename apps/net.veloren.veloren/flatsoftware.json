@@ -1,0 +1,39 @@
+{
+  "id": "net.veloren.veloren",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "net.veloren.veloren.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to play right after install with no separate launcher download. Works on Intel, AMD, and ARM computers with crisp display scaling, controller support, and automatic updates while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "fr": "Prêt à jouer dès l'installation, sans lanceur séparé à télécharger. Fonctionne sur ordinateurs Intel, AMD et ARM avec un affichage net, la prise en charge des manettes et des mises à jour automatiques tout en protégeant vos dossiers personnels.",
+      "de": "Sofort nach der Installation spielbereit ohne separaten Launcher-Download. Läuft auf Intel-, AMD- und ARM-Computern mit scharfer Darstellung, Controller-Unterstützung und automatischen Updates bei geschützten persönlichen Ordnern.",
+      "es": "Listo para jugar nada más instalarlo, sin descargar ningún lanzador aparte. Funciona en equipos Intel, AMD y ARM con escalado nítido, soporte para mandos y actualizaciones automáticas manteniendo privadas tus carpetas personales.",
+      "ja": "別のランチャーをダウンロードする必要なく、インストール後すぐにプレイできます。Intel・AMD・ARMパソコンに対応し、高精細表示やコントローラー操作、個人フォルダを保護した自動更新を備えています。",
+      "zh-Hans": "安装即可畅玩，无需额外下载启动器。支持 Intel、AMD 与 ARM 电脑，提供清晰高分屏缩放、手柄支持与自动更新，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}

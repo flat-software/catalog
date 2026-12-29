@@ -1,0 +1,43 @@
+{
+  "id": "com.albiononline.AlbionOnline",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.albiononline.AlbionOnline.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "gpu-hardware-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official native Linux client during install and checks its digital fingerprint. Runs with hardware GPU and controller support while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation den offiziellen nativen Linux-Client herunter und prüft seinen digitalen Fingerabdruck. Läuft mit Hardware-Grafikbeschleunigung und Controller-Unterstützung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el cliente nativo oficial de Linux durante la instalación y verifica su huella digital. Funciona con aceleración gráfica por hardware y soporte para mandos manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge le client natif officiel pour Linux lors de l'installation et vérifie son empreinte numérique. Profitez de l'accélération graphique matérielle et des manettes tout en gardant vos dossiers personnels privés.",
+      "ja": "インストール時に公式の Linux ネイティブクライアントを取得し、デジタル指紋を検証します。個人フォルダを保護しながら、ハードウェア GPU アクセラレーションとコントローラーに対応します。",
+      "zh-Hans": "安装时自动获取官方原生 Linux 客户端并校验数字指纹，提供硬件 GPU 加速与手柄支持，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg",
+      "screenshots/screenshot8.jpg"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "com.github.Anuken.Mindustry",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.github.Anuken.Mindustry.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to play with its bundled Java runtime and hardware graphics acceleration. Stays up to date automatically alongside your other apps while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Sofort spielbereit mit integriertem Java und Hardware-Grafikbeschleunigung. Bleibt automatisch mit deinen anderen Apps aktuell und hält deine persönlichen Ordner privat.",
+      "es": "Listo para jugar con Java integrado y aceleración gráfica por hardware. Se mantiene actualizado automáticamente junto con tus demás aplicaciones y protege tus carpetas personales.",
+      "fr": "Prêt à jouer avec Java intégré et l'accélération graphique matérielle. Reste à jour automatiquement avec vos autres applications tout en gardant vos dossiers personnels privés.",
+      "ja": "Java 実行環境とハードウェアグラフィックス加速を同梱し、インストール後すぐにプレイできます。他のアプリと一緒に自動更新され、個人フォルダのプライバシーも守ります。",
+      "zh-Hans": "内置 Java 运行环境并支持硬件图形加速，安装即可畅玩。与其他应用一起自动更新，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg",
+      "screenshots/screenshot7.jpg"
+    ]
+  }
+}

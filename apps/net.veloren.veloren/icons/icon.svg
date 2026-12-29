@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="vel-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#358AA8"/>
+      <stop offset="52%" stop-color="#266D8A"/>
+      <stop offset="100%" stop-color="#174960"/>
+    </linearGradient>
+    <linearGradient id="vel-v-fill" x1="512" y1="248" x2="512" y2="764" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BEFFF"/>
+      <stop offset="48%" stop-color="#4CC9F5"/>
+      <stop offset="100%" stop-color="#2792C4"/>
+    </linearGradient>
+    <!-- Exact stepped-voxel V silhouette reused for shadow + dark outline -->
+    <polygon id="vel-v-outline" points="
+      200,208 424,208 424,304 384,304 384,368 420,368 420,464 456,464 456,560 492,560 492,624
+      532,624 532,560 568,560 568,464 604,464 604,368 640,368 640,304 600,304 600,208
+      824,208 824,304 780,304 780,384 740,384 740,480 700,480 700,576 660,576 660,672 620,672 620,760 572,760 572,816
+      452,816 452,760 404,760 404,672 364,672 364,576 324,576 324,480 284,480 284,384 244,384 244,304 200,304"/>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Full-bleed ocean teal voxel background -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#vel-bg)"/>
+    <!-- Subtle horizontal voxel shading bands -->
+    <rect x="72" y="72" width="880" height="96" fill="#63CBEB" fill-opacity="0.14"/>
+    <rect x="72" y="832" width="880" height="120" fill="#0B222E" fill-opacity="0.26"/>
+    <!-- Crisp stepped shadow behind V (no filter) -->
+    <use href="#vel-v-outline" transform="translate(18, 22)" fill="#0B202C" fill-opacity="0.42"/>
+    <!-- Dark slate voxel outline -->
+    <use href="#vel-v-outline" fill="#0F2A38"/>
+    <!-- Crisp snow-white voxel bevel rim -->
+    <polygon fill="#FFFFFF" points="
+      224,232 400,232 400,280 360,280 360,392 396,392 396,488 432,488 432,584 468,584 468,648
+      556,648 556,584 592,584 592,488 628,488 628,392 664,392 664,280 624,280 624,232
+      800,232 800,280 756,280 756,360 716,360 716,456 676,456 676,552 636,552 636,648 596,648 596,736 548,736 548,792
+      476,792 476,736 428,736 428,648 388,648 388,552 348,552 348,456 308,456 308,360 268,360 268,280 224,280"/>
+    <!-- Glowing ice-cyan voxel core -->
+    <polygon fill="url(#vel-v-fill)" points="
+      268,268 356,268 356,392 392,392 392,488 428,488 428,584 464,584 464,672
+      560,672 560,584 596,584 596,488 632,488 632,392 668,392 668,268
+      756,268 756,340 716,340 716,436 676,436 676,532 636,532 636,628 596,628 596,712 548,712 548,760
+      476,760 476,712 428,712 428,628 388,628 388,532 348,532 348,436 308,436 308,340 268,340"/>
+    <!-- Bright inner specular pixel highlight blocks -->
+    <rect x="268" y="268" width="88" height="36" fill="#D5F8FF" fill-opacity="0.72"/>
+    <rect x="668" y="268" width="88" height="36" fill="#D5F8FF" fill-opacity="0.72"/>
+    <rect x="476" y="712" width="72" height="24" fill="#186D96" fill-opacity="0.45"/>
+  </g>
+</svg>

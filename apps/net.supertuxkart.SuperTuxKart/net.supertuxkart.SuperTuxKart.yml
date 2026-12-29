@@ -1,0 +1,68 @@
+app-id: net.supertuxkart.SuperTuxKart
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: supertuxkart
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+  - --device=input
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - '*.a'
+
+modules:
+  - name: libopenglrecorder
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_INSTALL_LIBDIR:PATH=/app/lib
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: git
+        url: https://github.com/Benau/libopenglrecorder.git
+        tag: v0.1.0
+        commit: 15b1958a073b89cdd01b2532152c6be5f0b93c13
+
+  - name: supertuxkart
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DUSE_WIIUSE=0
+    post-install:
+      - mv /app/bin/supertuxkart /app/bin/supertuxkart.bin
+      - install -Dm755 supertuxkart.sh /app/bin/supertuxkart
+      - rm -f /app/share/applications/supertuxkart.desktop
+      - rm -f /app/share/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
+      - rm -f /app/share/icons/hicolor/*/apps/supertuxkart.png
+      - install -Dm644 net.supertuxkart.SuperTuxKart.desktop /app/share/applications/net.supertuxkart.SuperTuxKart.desktop
+      - install -Dm644 net.supertuxkart.SuperTuxKart.metainfo.xml /app/share/metainfo/net.supertuxkart.SuperTuxKart.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/net.supertuxkart.SuperTuxKart.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/net.supertuxkart.SuperTuxKart.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/net.supertuxkart.SuperTuxKart.svg
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+    sources:
+      - type: archive
+        url: https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5-src.tar.gz
+        sha256: 33cf8841e4ff4082d80b9248014295bbbea61d14683e86dff100e3ab8f7b27cb
+      - type: patch
+        path: disable-largest-icon.patch
+      - type: file
+        path: supertuxkart.sh
+      - type: file
+        path: net.supertuxkart.SuperTuxKart.desktop
+      - type: file
+        path: net.supertuxkart.SuperTuxKart.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: icons/icon.svg
+      - type: file
+        path: app-data.json
