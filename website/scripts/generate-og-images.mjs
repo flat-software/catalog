@@ -69,6 +69,19 @@ const CATEGORY_MAP = {
   System: "Utilities",
   Education: "Reading & Notes",
   Literature: "Reading & Notes",
+  Game: "Games",
+  ActionGame: "Games",
+  AdventureGame: "Games",
+  ArcadeGame: "Games",
+  BoardGame: "Games",
+  CardGame: "Games",
+  Emulator: "Games",
+  KidsGame: "Games",
+  LogicGame: "Games",
+  RolePlaying: "Games",
+  Simulation: "Games",
+  SportsGame: "Games",
+  StrategyGame: "Games",
 };
 
 const TIER_STYLES = {

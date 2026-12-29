@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:220
+#: src/components/AppCard.tsx:223
 #: src/components/SearchModal.tsx:733
 #: src/routes/publishers.$slug.tsx:281
 #: src/routes/publishers.index.tsx:182
@@ -22,36 +22,36 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {共 # 条结果}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1034
+#: src/routes/apps.$appId.tsx:1037
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {查看 # 个历史版本}}"
 
-#: src/routes/apps.$appId.tsx:1400
+#: src/routes/apps.$appId.tsx:1403
 msgid "{appName} Languages"
 msgstr "{appName} 支持的语言"
 
-#: src/routes/apps.$appId.tsx:1465
+#: src/routes/apps.$appId.tsx:1468
 msgid "{appName} License"
 msgstr "{appName} 许可证"
 
-#: src/routes/apps.$appId.tsx:764
+#: src/routes/apps.$appId.tsx:765
 msgid "{downloadSizeFormatted} download"
 msgstr "下载大小 {downloadSizeFormatted}"
 
-#: src/routes/apps.$appId.tsx:826
+#: src/routes/apps.$appId.tsx:829
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, other {包含 # 款应用}}"
 
-#: src/routes/apps.$appId.tsx:860
+#: src/routes/apps.$appId.tsx:863
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} 次安装 / 30天"
 
-#: src/components/AppCard.tsx:227
-#: src/routes/apps.$appId.tsx:857
+#: src/components/AppCard.tsx:230
+#: src/routes/apps.$appId.tsx:860
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "近 30 天安装 {installsFormatted} 次"
 
-#: src/routes/apps.$appId.tsx:1247
+#: src/routes/apps.$appId.tsx:1250
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 种语言}}"
 
@@ -59,12 +59,12 @@ msgstr "{languagesCount, plural, other {# 种语言}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "当前 {tierCount} 款{tier}应用"
 
-#: src/routes/index.tsx:401
-#: src/routes/index.tsx:792
+#: src/routes/index.tsx:402
+#: src/routes/index.tsx:795
 msgid "A–Z"
 msgstr "名称 (A–Z)"
 
-#: src/routes/apps.$appId.tsx:956
+#: src/routes/apps.$appId.tsx:959
 msgid "About {appName}"
 msgstr "关于 {appName}"
 
@@ -76,7 +76,7 @@ msgstr "将官方 Flatport 徽章添加到 {targetName} 的 README 或官网。"
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "只需添加一次 Flatport，即可在软件中心或终端中安装并自动更新全部 {totalCount} 款已验证应用，与 Flathub 完美并存。"
 
-#: src/routes/index.tsx:515
+#: src/routes/index.tsx:516
 msgid "Add Flatport Repository"
 msgstr "添加 Flatport 软件源"
 
@@ -90,7 +90,7 @@ msgstr "添加软件源"
 msgid "Add the Flatport repository"
 msgstr "添加 Flatport 软件源"
 
-#: src/routes/index.tsx:604
+#: src/routes/index.tsx:605
 msgid "All"
 msgstr "全部"
 
@@ -98,7 +98,7 @@ msgstr "全部"
 msgid "All automated checks passed"
 msgstr "所有自动化检查均已通过"
 
-#: src/routes/index.tsx:654
+#: src/routes/index.tsx:655
 msgid "All Categories"
 msgstr "全部分类"
 
@@ -106,11 +106,11 @@ msgstr "全部分类"
 msgid "All Publishers"
 msgstr "所有发布者"
 
-#: src/lib/i18n.tsx:94
+#: src/lib/i18n.tsx:95
 msgid "Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt."
 msgstr "在应用支持标准系统摄像头授权提示之前，允许直接访问摄像头以进行视频通话和拍摄。"
 
-#: src/routes/apps.$appId.tsx:1183
+#: src/routes/apps.$appId.tsx:1186
 msgid "App ID"
 msgstr "应用 ID"
 
@@ -118,11 +118,11 @@ msgstr "应用 ID"
 msgid "App ID copied"
 msgstr "已复制 App ID"
 
-#: src/routes/apps.$appId.tsx:1413
+#: src/routes/apps.$appId.tsx:1416
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "此安装包内含的应用界面语言（共 {languagesCount} 种）。"
 
-#: src/routes/apps.$appId.tsx:1117
+#: src/routes/apps.$appId.tsx:1120
 msgid "Approved by the app's developer"
 msgstr "已获应用开发者官方认可"
 
@@ -138,7 +138,7 @@ msgstr "{pubName} 的应用"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "应用保持安全隔离，不会获取整台电脑或主目录的广泛权限；如需要开发者命令等额外权限，都会在应用详情页明确标出。"
 
-#: src/routes/apps.$appId.tsx:1209
+#: src/routes/apps.$appId.tsx:1212
 msgid "Architectures"
 msgstr "支持架构"
 
@@ -158,7 +158,7 @@ msgstr "{appName} 的自动化构建验证、SBOM 与来源证明详情。"
 msgid "Automatic, unified updates"
 msgstr "统一自动更新"
 
-#: src/routes/apps.$appId.tsx:772
+#: src/routes/apps.$appId.tsx:773
 msgid "Back to Catalog"
 msgstr "返回目录"
 
@@ -170,7 +170,7 @@ msgstr "每款应用在获得金牌、银牌或兼容徽章前，都必须通过
 msgid "Browse all {totalCount} apps"
 msgstr "浏览全部 {totalCount} 款应用"
 
-#: src/routes/apps.$appId.tsx:1370
+#: src/routes/apps.$appId.tsx:1373
 msgid "Browse full catalog →"
 msgstr "浏览完整目录 →"
 
@@ -179,7 +179,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "探索 Flatport 应用背后的独立开发者、开源社区与软件团队。"
 
 #: src/components/BuildReportModal.tsx:297
-#: src/routes/apps.$appId.tsx:1320
+#: src/routes/apps.$appId.tsx:1323
 msgid "Build & security report"
 msgstr "构建与安全报告"
 
@@ -187,11 +187,11 @@ msgstr "构建与安全报告"
 msgid "Build report pending"
 msgstr "构建报告待生成"
 
-#: src/lib/i18n.tsx:119
+#: src/lib/i18n.tsx:120
 msgid "Built from source"
 msgstr "源码构建"
 
-#: src/lib/i18n.tsx:125
+#: src/lib/i18n.tsx:126
 msgid "Built transparently from public open-source code"
 msgstr "基于公开开源代码透明构建"
 
@@ -199,11 +199,11 @@ msgstr "基于公开开源代码透明构建"
 msgid "Built-in safety standards across all tiers"
 msgstr "覆盖所有等级的安全底线"
 
-#: src/routes/apps.$appId.tsx:804
+#: src/routes/apps.$appId.tsx:805
 msgid "by"
 msgstr "开发者："
 
-#: src/lib/i18n.tsx:114
+#: src/lib/i18n.tsx:115
 msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
 msgstr "可在隔离环境之外运行命令和开发工具，例如本地编译器、Git 或终端。"
 
@@ -217,7 +217,7 @@ msgid "Catalog JSON:"
 msgstr "目录 JSON："
 
 #: src/components/SearchModal.tsx:595
-#: src/routes/index.tsx:594
+#: src/routes/index.tsx:595
 msgid "Clear search"
 msgstr "清除搜索"
 
@@ -229,10 +229,10 @@ msgstr "清除搜索"
 #: src/components/InstallSplitButton.tsx:400
 #: src/components/SearchModal.tsx:600
 #: src/components/SearchModal.tsx:769
-#: src/routes/apps.$appId.tsx:1404
-#: src/routes/apps.$appId.tsx:1450
-#: src/routes/apps.$appId.tsx:1469
-#: src/routes/apps.$appId.tsx:1574
+#: src/routes/apps.$appId.tsx:1407
+#: src/routes/apps.$appId.tsx:1453
+#: src/routes/apps.$appId.tsx:1472
+#: src/routes/apps.$appId.tsx:1577
 #: src/routes/publishers.$slug.tsx:378
 #: src/routes/publishers.$slug.tsx:447
 msgid "Close"
@@ -242,7 +242,7 @@ msgstr "关闭"
 msgid "Communication"
 msgstr "即时通讯"
 
-#: src/lib/i18n.tsx:101
+#: src/lib/i18n.tsx:102
 msgid "Compatibility Display Mode"
 msgstr "X11 兼容显示"
 
@@ -300,24 +300,24 @@ msgstr "深色背景"
 msgid "Design & Photo"
 msgstr "设计与图像"
 
-#: src/lib/i18n.tsx:61
+#: src/lib/i18n.tsx:62
 msgid "Desktop Apps"
 msgstr "桌面应用"
 
-#: src/lib/i18n.tsx:98
+#: src/lib/i18n.tsx:99
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "检测通过 USB 连接的物理许可密钥，以解锁专业功能。"
 
-#: src/components/AppCard.tsx:197
-#: src/components/AppCard.tsx:198
-#: src/routes/apps.$appId.tsx:791
+#: src/components/AppCard.tsx:200
+#: src/components/AppCard.tsx:201
 #: src/routes/apps.$appId.tsx:792
-#: src/routes/apps.$appId.tsx:797
-#: src/routes/index.tsx:716
+#: src/routes/apps.$appId.tsx:793
+#: src/routes/apps.$appId.tsx:798
+#: src/routes/index.tsx:717
 msgid "Developer Approved"
 msgstr "开发者认可"
 
-#: src/lib/i18n.tsx:113
+#: src/lib/i18n.tsx:114
 msgid "Developer Command Access"
 msgstr "开发者命令权限"
 
@@ -325,7 +325,7 @@ msgstr "开发者命令权限"
 msgid "Developer Tools"
 msgstr "开发工具"
 
-#: src/lib/i18n.tsx:73
+#: src/lib/i18n.tsx:74
 msgid "Documents Folder"
 msgstr "文档文件夹"
 
@@ -341,20 +341,20 @@ msgstr "下载 repo.flatpakrepo"
 msgid "Download size"
 msgstr "下载大小"
 
-#: src/lib/i18n.tsx:127
+#: src/lib/i18n.tsx:128
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "安装时下载官方应用并进行加密校验"
 
-#: src/lib/i18n.tsx:106
+#: src/lib/i18n.tsx:107
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "安装时从开发者处下载官方应用，并核对其数字指纹以确保文件未经篡改。"
 
-#: src/routes/apps.$appId.tsx:1329
+#: src/routes/apps.$appId.tsx:1332
 #: src/routes/publishers.$slug.tsx:343
 msgid "Embed badge"
 msgstr "嵌入徽章"
 
-#: src/routes/apps.$appId.tsx:1245
+#: src/routes/apps.$appId.tsx:1248
 msgid "English only"
 msgstr "仅英文"
 
@@ -395,8 +395,8 @@ msgstr "每一枚等级徽章都基于真实 Linux 电脑的实机测试，绝�
 msgid "Example: install Helium Browser"
 msgstr "示例：安装 Helium 浏览器"
 
-#: src/routes/index.tsx:397
-#: src/routes/index.tsx:778
+#: src/routes/index.tsx:398
+#: src/routes/index.tsx:781
 msgid "Featured"
 msgstr "精选推荐"
 
@@ -409,9 +409,13 @@ msgstr "精选应用"
 msgid "First time? Add Flatport remote"
 msgstr "首次使用？添加 Flatport 软件源"
 
-#: src/routes/apps.$appId.tsx:1195
+#: src/routes/apps.$appId.tsx:1198
 msgid "Flatport Hosted"
 msgstr "Flatport 托管"
+
+#: src/lib/i18n.tsx:61
+msgid "Games"
+msgstr "游戏"
 
 #: src/components/EmbedBadgeModal.tsx:157
 msgid "Get it on Flatport Badge"
@@ -430,19 +434,19 @@ msgstr "金牌"
 msgid "Gold apps feel right at home on modern Linux displays with sharp scaling and need no extra folder, keychain, or device permissions."
 msgstr "金牌应用在现代 Linux 显示器上缩放清晰自然，且无需任何额外的文件夹、密钥环或设备权限。"
 
-#: src/lib/i18n.tsx:109
+#: src/lib/i18n.tsx:110
 msgid "GPU Hardware Access"
 msgstr "GPU 硬件访问"
 
-#: src/routes/apps.$appId.tsx:1069
+#: src/routes/apps.$appId.tsx:1072
 msgid "Hardware-tested by Flatport"
 msgstr "已通过 Flatport 真机测试"
 
-#: src/routes/apps.$appId.tsx:1032
+#: src/routes/apps.$appId.tsx:1035
 msgid "Hide older releases"
 msgstr "收起历史版本"
 
-#: src/routes/index.tsx:524
+#: src/routes/index.tsx:525
 msgid "How tiers work"
 msgstr "了解认证等级"
 
@@ -450,7 +454,7 @@ msgstr "了解认证等级"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/routes/apps.$appId.tsx:917
+#: src/routes/apps.$appId.tsx:920
 msgid "Included in this package"
 msgstr "包含的应用"
 
@@ -500,15 +504,15 @@ msgid "Install for your account without administrator privileges."
 msgstr "仅安装到当前账户，无需管理员权限。"
 
 #: src/components/BuildReportModal.tsx:429
-#: src/routes/apps.$appId.tsx:1224
+#: src/routes/apps.$appId.tsx:1227
 msgid "Install size"
 msgstr "安装大小"
 
-#: src/routes/apps.$appId.tsx:925
+#: src/routes/apps.$appId.tsx:928
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "安装 {appName} 后，会将以下 {includedCount} 款应用添加到你的应用启动器。"
 
-#: src/routes/apps.$appId.tsx:923
+#: src/routes/apps.$appId.tsx:926
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "安装 {appName} 后，会将这款应用添加到你的应用启动器。"
 
@@ -524,39 +528,39 @@ msgstr "存在问题"
 msgid "Language"
 msgstr "语言"
 
-#: src/routes/apps.$appId.tsx:1234
+#: src/routes/apps.$appId.tsx:1237
 msgid "Languages"
 msgstr "支持语言"
 
-#: src/routes/index.tsx:679
+#: src/routes/index.tsx:680
 msgid "Latest verified releases across Flatport"
 msgstr "Flatport 最新实测发布的版本"
 
-#: src/routes/apps.$appId.tsx:1171
+#: src/routes/apps.$appId.tsx:1174
 msgid "Learn how Gold, Silver & Compatible tiers work →"
 msgstr "了解金牌、银牌与兼容等级 →"
 
-#: src/lib/i18n.tsx:86
+#: src/lib/i18n.tsx:87
 msgid "Lets the app scan and play your local audio library inside your Music folder."
 msgstr "用于扫描和播放保存在“音乐”文件夹中的本地音频库。"
 
-#: src/lib/i18n.tsx:78
+#: src/lib/i18n.tsx:79
 msgid "Lets you browse, import, and export images directly from your Pictures folder."
 msgstr "用于直接从“图片”文件夹浏览、导入和导出图像。"
 
-#: src/lib/i18n.tsx:90
+#: src/lib/i18n.tsx:91
 msgid "Lets you import and save assets across your Documents, Pictures, Videos, and Music folders."
 msgstr "用于在文档、图片、视频和音乐文件夹中导入和保存素材。"
 
-#: src/lib/i18n.tsx:82
+#: src/lib/i18n.tsx:83
 msgid "Lets you open and export video files directly in your Videos folder."
 msgstr "用于在“视频”文件夹中直接打开和导出视频文件。"
 
-#: src/lib/i18n.tsx:74
+#: src/lib/i18n.tsx:75
 msgid "Lets you open, save, and organize projects directly inside your Documents folder."
 msgstr "用于在“文档”文件夹中直接打开、保存和整理项目文件。"
 
-#: src/routes/apps.$appId.tsx:1261
+#: src/routes/apps.$appId.tsx:1264
 msgid "License"
 msgstr "许可证"
 
@@ -572,11 +576,11 @@ msgstr "Markdown（GitHub README）"
 msgid "Media & Audio"
 msgstr "影音媒体"
 
-#: src/lib/i18n.tsx:89
+#: src/lib/i18n.tsx:90
 msgid "Media Folders"
 msgstr "媒体文件夹"
 
-#: src/routes/apps.$appId.tsx:1342
+#: src/routes/apps.$appId.tsx:1345
 msgid "More by {developerName}"
 msgstr "{developerName} 的更多应用"
 
@@ -585,17 +589,17 @@ msgstr "{developerName} 的更多应用"
 msgid "More install options"
 msgstr "更多安装选项"
 
-#: src/routes/index.tsx:399
-#: src/routes/index.tsx:785
+#: src/routes/index.tsx:400
+#: src/routes/index.tsx:788
 msgid "Most installed"
 msgstr "最多安装"
 
-#: src/routes/index.tsx:400
-#: src/routes/index.tsx:789
+#: src/routes/index.tsx:401
+#: src/routes/index.tsx:792
 msgid "Most Starred"
 msgstr "最多星标"
 
-#: src/lib/i18n.tsx:85
+#: src/lib/i18n.tsx:86
 msgid "Music Folder"
 msgstr "音乐文件夹"
 
@@ -607,7 +611,7 @@ msgstr "选择"
 msgid "Newly packaged; awaiting hands-on verification."
 msgstr "已完成打包，正在等待真机测试。"
 
-#: src/routes/index.tsx:807
+#: src/routes/index.tsx:810
 msgid "No apps match those filters."
 msgstr "未找到匹配的应用。"
 
@@ -615,15 +619,15 @@ msgstr "未找到匹配的应用。"
 msgid "No matching apps or publishers"
 msgstr "未找到相关结果"
 
-#: src/lib/i18n.tsx:126
+#: src/lib/i18n.tsx:127
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "官方开发者版本，由 Flatport 打包并签名"
 
-#: src/routes/apps.$appId.tsx:1562
+#: src/routes/apps.$appId.tsx:1565
 msgid "Official license & terms"
 msgstr "查看官方许可协议"
 
-#: src/routes/index.tsx:569
+#: src/routes/index.tsx:570
 msgid "on ARM"
 msgstr "款支持 ARM"
 
@@ -639,11 +643,11 @@ msgstr "OSTree 提交"
 msgid "OSTree Remote:"
 msgstr "OSTree 地址："
 
-#: src/routes/apps.$appId.tsx:1178
+#: src/routes/apps.$appId.tsx:1181
 msgid "Package Details"
 msgstr "软件包详情"
 
-#: src/routes/apps.$appId.tsx:1189
+#: src/routes/apps.$appId.tsx:1192
 msgid "Packaging"
 msgstr "分发方式"
 
@@ -655,7 +659,7 @@ msgstr "已通过"
 msgid "Pending"
 msgstr "待验证"
 
-#: src/lib/i18n.tsx:77
+#: src/lib/i18n.tsx:78
 msgid "Pictures Folder"
 msgstr "图片文件夹"
 
@@ -663,7 +667,7 @@ msgstr "图片文件夹"
 msgid "Preview"
 msgstr "预览"
 
-#: src/routes/apps.$appId.tsx:1095
+#: src/routes/apps.$appId.tsx:1098
 msgid "Privacy protected, with the reviewed permissions listed below"
 msgstr "已启用隐私保护，所需审核权限见下方列表"
 
@@ -675,7 +679,7 @@ msgstr "默认守护隐私"
 msgid "Productivity"
 msgstr "效率办公"
 
-#: src/routes/apps.$appId.tsx:1281
+#: src/routes/apps.$appId.tsx:1284
 msgid "Project Website"
 msgstr "官方网站"
 
@@ -683,12 +687,12 @@ msgstr "官方网站"
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "一旦应用不再需要额外权限，即会自动升级为金牌。"
 
-#: src/routes/apps.$appId.tsx:707
-#: src/routes/apps.$appId.tsx:1546
+#: src/routes/apps.$appId.tsx:708
+#: src/routes/apps.$appId.tsx:1549
 msgid "Proprietary"
 msgstr "专有软件"
 
-#: src/routes/apps.$appId.tsx:1201
+#: src/routes/apps.$appId.tsx:1204
 msgid "Provenance"
 msgstr "构建来源"
 
@@ -707,25 +711,25 @@ msgstr "发布者"
 msgid "Reading & Notes"
 msgstr "阅读与笔记"
 
-#: src/routes/index.tsx:501
+#: src/routes/index.tsx:502
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "即装即用、自动保持更新，并具备清晰透明的隐私保护——支持 Intel、AMD 与 ARM 电脑。"
 
-#: src/routes/index.tsx:398
-#: src/routes/index.tsx:781
+#: src/routes/index.tsx:399
+#: src/routes/index.tsx:784
 msgid "Recently updated"
 msgstr "最近更新"
 
-#: src/routes/index.tsx:671
-#: src/routes/index.tsx:676
+#: src/routes/index.tsx:672
+#: src/routes/index.tsx:677
 msgid "Recently Updated"
 msgstr "最近更新"
 
-#: src/routes/apps.$appId.tsx:968
+#: src/routes/apps.$appId.tsx:971
 msgid "Release Notes"
 msgstr "更新日志"
 
-#: src/lib/i18n.tsx:120
+#: src/lib/i18n.tsx:121
 msgid "Repackaged upstream"
 msgstr "官方发行版"
 
@@ -733,19 +737,19 @@ msgstr "官方发行版"
 msgid "Repo Manifest:"
 msgstr "软件源清单："
 
-#: src/routes/apps.$appId.tsx:1289
+#: src/routes/apps.$appId.tsx:1292
 msgid "Report an Issue"
 msgstr "反馈问题"
 
-#: src/routes/apps.$appId.tsx:1310
+#: src/routes/apps.$appId.tsx:1313
 msgid "Report packaging issue"
 msgstr "反馈打包问题"
 
-#: src/routes/index.tsx:763
+#: src/routes/index.tsx:766
 msgid "Reset filters"
 msgstr "重置筛选"
 
-#: src/routes/apps.$appId.tsx:1145
+#: src/routes/apps.$appId.tsx:1148
 msgid "Reviewed Permissions & Notes"
 msgstr "已审核的权限"
 
@@ -761,20 +765,20 @@ msgstr "在终端中运行以下命令，即可直接从 Flatport 软件源安�
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "在终端中运行以下命令，即可一次性从 Flatport 安装 {pubName} 的全部 {appsCount} 款应用。"
 
-#: src/routes/apps.$appId.tsx:1082
+#: src/routes/apps.$appId.tsx:1085
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "以显示兼容模式（XWayland）运行"
 
-#: src/routes/apps.$appId.tsx:1080
+#: src/routes/apps.$appId.tsx:1083
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "在现代 Linux 显示器（Wayland）上流畅运行"
 
-#: src/lib/i18n.tsx:102
+#: src/lib/i18n.tsx:103
 msgid "Runs using legacy display compatibility (XWayland) while full support for modern Linux displays is still in progress."
 msgstr "在完全适配现代 Linux 显示之前，暂时通过传统显示兼容模式（XWayland）运行。"
 
 #: src/components/BuildReportModal.tsx:396
-#: src/routes/apps.$appId.tsx:1217
+#: src/routes/apps.$appId.tsx:1220
 msgid "Runtime"
 msgstr "运行环境"
 
@@ -788,7 +792,7 @@ msgstr "SBOM (CycloneDX)"
 msgid "Search apps and publishers"
 msgstr "搜索应用与发布者"
 
-#: src/routes/index.tsx:483
+#: src/routes/index.tsx:484
 msgid "Search apps, developers, or App IDs..."
 msgstr "搜索应用、发布者或 App ID…"
 
@@ -810,7 +814,7 @@ msgstr "安装指南"
 msgid "Setup Guide"
 msgstr "安装指南"
 
-#: src/routes/index.tsx:749
+#: src/routes/index.tsx:752
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "显示 {shownCount} / {totalCount} 款应用"
 
@@ -830,7 +834,7 @@ msgstr "银牌"
 msgid "Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam."
 msgstr "银牌应用的运行流畅度与金牌无异，但需要某项特定权限才能发挥功能——例如在系统密钥环中保存登录信息、打开“文档”或“图片”文件夹，或调用摄像头。"
 
-#: src/routes/apps.$appId.tsx:1364
+#: src/routes/apps.$appId.tsx:1367
 msgid "Similar apps"
 msgstr "相似应用"
 
@@ -838,11 +842,11 @@ msgstr "相似应用"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "在高分辨率屏幕缩放或剪贴板共享等小细节上，表现可能略有不同。"
 
-#: src/routes/index.tsx:771
+#: src/routes/index.tsx:774
 msgid "Sort apps"
 msgstr "排序方式"
 
-#: src/routes/index.tsx:685
+#: src/routes/index.tsx:686
 msgid "Sort by recent"
 msgstr "按更新时间看"
 
@@ -850,11 +854,11 @@ msgstr "按更新时间看"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "随其他应用一起自动保持最新，不会弹出额外的更新窗口。"
 
-#: src/lib/i18n.tsx:70
+#: src/lib/i18n.tsx:71
 msgid "Stores your sign-in details securely in your system keychain instead of plain text."
 msgstr "将你的登录信息安全加密保存在系统密钥环中，而非以明文存储。"
 
-#: src/routes/apps.$appId.tsx:1093
+#: src/routes/apps.$appId.tsx:1096
 msgid "Strongest privacy protection—only accesses files you choose to open"
 msgstr "最高级别隐私保护——仅访问你主动打开的文件"
 
@@ -867,12 +871,12 @@ msgstr "最高级别隐私保护：仅访问你通过系统文件选择器明确
 msgid "Supported"
 msgstr "受支持"
 
-#: src/routes/apps.$appId.tsx:838
-#: src/routes/index.tsx:640
+#: src/routes/apps.$appId.tsx:841
+#: src/routes/index.tsx:641
 msgid "Supports {currentLangName}"
 msgstr "支持{currentLangName}"
 
-#: src/lib/i18n.tsx:69
+#: src/lib/i18n.tsx:70
 msgid "System Keychain"
 msgstr "系统钥匙串"
 
@@ -888,7 +892,7 @@ msgstr "终端命令"
 msgid "Terminal install instructions…"
 msgstr "终端安装说明…"
 
-#: src/routes/index.tsx:536
+#: src/routes/index.tsx:537
 msgid "Terminal setup"
 msgstr "终端安装"
 
@@ -909,7 +913,7 @@ msgstr "已在现代 Linux 显示器（Wayland）上完成实机测试。"
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "经测试开箱即可可靠安装并顺畅启动。"
 
-#: src/routes/apps.$appId.tsx:1550
+#: src/routes/apps.$appId.tsx:1553
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "此应用为专有软件，按开发商官方许可协议分发，源代码未以开源协议开放修改或再分发。"
 
@@ -923,11 +927,11 @@ msgstr "认证等级"
 msgid "Toggle dark mode"
 msgstr "切换主题"
 
-#: src/routes/apps.$appId.tsx:1054
+#: src/routes/apps.$appId.tsx:1057
 msgid "Trust & Verification"
 msgstr "信任与安全"
 
-#: src/routes/index.tsx:494
+#: src/routes/index.tsx:495
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "值得信赖的 Linux 桌面应用，<0>全线真机实测。</0>"
 
@@ -939,7 +943,7 @@ msgstr "全线真机实测的值得信赖的 Linux 桌面应用"
 msgid "Try another name, category, or App ID."
 msgstr "试试其他名称、分类或 App ID。"
 
-#: src/routes/index.tsx:810
+#: src/routes/index.tsx:813
 msgid "Try clearing your search or switching tiers."
 msgstr "试试清除搜索关键词或切换其他筛选条件。"
 
@@ -947,11 +951,11 @@ msgstr "试试清除搜索关键词或切换其他筛选条件。"
 msgid "Update all installed apps"
 msgstr "更新所有已安装应用"
 
-#: src/lib/i18n.tsx:97
+#: src/lib/i18n.tsx:98
 msgid "USB License Dongle"
 msgstr "USB 硬件加密狗"
 
-#: src/lib/i18n.tsx:110
+#: src/lib/i18n.tsx:111
 msgid "Uses your graphics card directly for hardware-accelerated graphics, video, or local AI tasks."
 msgstr "直接调用你的显卡，用于硬件加速图形渲染、视频处理或本地 AI 任务。"
 
@@ -963,7 +967,7 @@ msgstr "实用工具"
 msgid "Validation Tiers"
 msgstr "认证等级"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:122
 msgid "Vendor binary (SHA-256)"
 msgstr "官方发行包 (SHA-256)"
 
@@ -975,7 +979,7 @@ msgstr "验证于 {verifiedDate}"
 msgid "Verified & signed"
 msgstr "经过验证与签名"
 
-#: src/routes/index.tsx:546
+#: src/routes/index.tsx:547
 msgid "verified apps"
 msgstr "款已验证应用"
 
@@ -983,38 +987,38 @@ msgstr "款已验证应用"
 msgid "Verified on real hardware"
 msgstr "真实硬件实测"
 
-#: src/lib/i18n.tsx:105
-#: src/routes/apps.$appId.tsx:1193
+#: src/lib/i18n.tsx:106
+#: src/routes/apps.$appId.tsx:1196
 msgid "Verified Vendor Download"
 msgstr "官方校验下载"
 
-#: src/lib/i18n.tsx:81
+#: src/lib/i18n.tsx:82
 msgid "Videos Folder"
 msgstr "视频文件夹"
 
-#: src/routes/apps.$appId.tsx:1526
+#: src/routes/apps.$appId.tsx:1529
 msgid "View full SPDX license text"
 msgstr "查看完整 SPDX 许可文本"
 
-#: src/routes/apps.$appId.tsx:879
-#: src/routes/apps.$appId.tsx:1267
+#: src/routes/apps.$appId.tsx:882
+#: src/routes/apps.$appId.tsx:1270
 msgid "View license"
 msgstr "查看许可证"
 
 #: src/components/BuildReportModal.tsx:552
-#: src/routes/apps.$appId.tsx:1300
+#: src/routes/apps.$appId.tsx:1303
 msgid "View Manifest on GitHub"
 msgstr "在 GitHub 查看清单"
 
-#: src/routes/apps.$appId.tsx:1349
+#: src/routes/apps.$appId.tsx:1352
 msgid "View publisher page →"
 msgstr "查看发布者 →"
 
-#: src/routes/apps.$appId.tsx:1240
+#: src/routes/apps.$appId.tsx:1243
 msgid "View supported languages"
 msgstr "查看支持的语言"
 
-#: src/routes/apps.$appId.tsx:1126
+#: src/routes/apps.$appId.tsx:1129
 msgid "View verification"
 msgstr "查看证明"
 
@@ -1023,20 +1027,20 @@ msgstr "查看证明"
 msgid "Warnings"
 msgstr "警告"
 
-#: src/lib/i18n.tsx:93
+#: src/lib/i18n.tsx:94
 msgid "Webcam Access"
 msgstr "摄像头访问"
 
-#: src/routes/apps.$appId.tsx:904
+#: src/routes/apps.$appId.tsx:907
 msgid "Why Flatport"
 msgstr "为何选择 Flatport"
 
 #: src/components/SearchModal.tsx:445
-#: src/routes/apps.$appId.tsx:846
+#: src/routes/apps.$appId.tsx:849
 msgid "Works offline"
 msgstr "支持离线"
 
-#: src/routes/apps.$appId.tsx:1106
+#: src/routes/apps.$appId.tsx:1109
 msgid "Works offline—no internet access required or granted"
 msgstr "离线运行——无需且未授予联网权限"
 

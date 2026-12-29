@@ -58,6 +58,7 @@ export const CATEGORY_LABELS: Record<string, MessageDescriptor> = {
   Communication: msg`Communication`,
   Utilities: msg`Utilities`,
   "Reading & Notes": msg`Reading & Notes`,
+  Games: msg`Games`,
   "Desktop Apps": msg`Desktop Apps`,
 };
 
