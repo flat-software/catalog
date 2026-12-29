@@ -13,9 +13,6 @@ finish-args:
   - --socket=pulseaudio
   - --device=dri
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
-  - --filesystem=xdg-documents
-  - --filesystem=xdg-pictures
-  - --filesystem=xdg-download
   - --filesystem=xdg-data/craft-fonts:ro
 
 modules:

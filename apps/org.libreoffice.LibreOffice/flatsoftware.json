@@ -11,12 +11,10 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "silver",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
-    "disclosures": [
-      "documents-folder-access"
-    ],
+    "sandbox": "strict",
+    "disclosures": [],
     "tested": {
       "version": "26.8.4",
       "arch": [
@@ -27,7 +25,7 @@
     }
   },
   "store": {
-    "why_flatport": "Hardware-verified native Wayland support on the current GNOME 51 runtime for both Intel and ARM64, packaged with a tighter sandbox scoped to Documents and Downloads rather than full home or host filesystem access.",
+    "why_flatport": "Hardware-verified native Wayland support on the current GNOME 51 runtime for both Intel and ARM64, hardened with strict portal-only sandboxing and zero permanent folder access instead of full home or host filesystem access.",
     "screenshots": [
       "screenshots/writer.png",
       "screenshots/calc.png",
