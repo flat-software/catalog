@@ -35,6 +35,7 @@ modules:
       - install -Dm755 beeper.sh /app/bin/beeper
       - install -Dm644 com.automattic.Beeper.desktop /app/share/applications/com.automattic.Beeper.desktop
       - install -Dm644 com.automattic.Beeper.metainfo.xml /app/share/metainfo/com.automattic.Beeper.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.automattic.Beeper.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.automattic.Beeper.png
     sources:
       - type: extra-data

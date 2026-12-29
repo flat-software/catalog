@@ -30,7 +30,6 @@ modules:
         for s in 16 32 64 128 256 512; do
           install -Dm644 icon${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
         done
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
       - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
       - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
 
@@ -66,9 +65,6 @@ modules:
 
       - type: file
         path: rocks.spotifast.Spotifast.metainfo.xml
-
-      - type: file
-        path: icons/icon.svg
 
       - type: file
         path: icons/icon16.png

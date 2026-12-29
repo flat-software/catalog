@@ -34,6 +34,7 @@ modules:
       - install -Dm755 standard-notes.sh /app/bin/standard-notes
       - install -Dm644 org.standardnotes.standardnotes.desktop /app/share/applications/org.standardnotes.standardnotes.desktop
       - install -Dm644 org.standardnotes.standardnotes.metainfo.xml /app/share/metainfo/org.standardnotes.standardnotes.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.standardnotes.standardnotes.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes.png
       - rm -rf stage
     sources:

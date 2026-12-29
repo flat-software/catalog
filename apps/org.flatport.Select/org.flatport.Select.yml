@@ -43,7 +43,6 @@ modules:
         for s in 16 24 36 48 64 72 96 128 192 256 384 512; do
           install -Dm644 ${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
         done
-      - install -Dm644 scalable.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
       - install -Dm644 symbolic.png /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.png
 
       - install -Dm755 select.sh /app/bin/${FLATPAK_ID}
@@ -125,9 +124,6 @@ modules:
 
       - type: file
         path: icons/512.png
-
-      - type: file
-        path: icons/scalable.svg
 
       - type: file
         path: icons/symbolic.png

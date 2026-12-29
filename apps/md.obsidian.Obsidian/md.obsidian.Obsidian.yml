@@ -31,7 +31,8 @@ modules:
       - install -Dm755 obsidian.sh /app/bin/obsidian
       - install -Dm644 md.obsidian.Obsidian.desktop /app/share/applications/md.obsidian.Obsidian.desktop
       - install -Dm644 md.obsidian.Obsidian.metainfo.xml /app/share/metainfo/md.obsidian.Obsidian.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/md.obsidian.Obsidian.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/md.obsidian.Obsidian.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/md.obsidian.Obsidian.png
     sources:
       - type: extra-data
         filename: obsidian.tar.gz

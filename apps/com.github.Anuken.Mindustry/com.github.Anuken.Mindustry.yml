@@ -35,7 +35,6 @@ modules:
       - install -Dm644 com.github.Anuken.Mindustry.metainfo.xml /app/share/metainfo/com.github.Anuken.Mindustry.metainfo.xml
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.github.Anuken.Mindustry.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.github.Anuken.Mindustry.png
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.github.Anuken.Mindustry.svg
       - install -Dm644 app-data.json /app/share/app-data/app-data.json
     sources:
       - type: file
@@ -56,7 +55,5 @@ modules:
         path: icons/icon256.png
       - type: file
         path: icons/icon512.png
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: app-data.json

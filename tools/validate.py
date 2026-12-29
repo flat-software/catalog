@@ -267,16 +267,14 @@ def validate_desktop_file(app_id: str, desktop_path: Path, icons_dir: Path) -> l
             )
         if icon_val == expected_sub_icon and icons_dir.is_dir():
             sub_icon_candidates = [
-                icons_dir / f"{suffix}.svg",
                 icons_dir / f"{suffix}256.png",
                 icons_dir / f"{suffix}512.png",
-                icons_dir / f"{expected_sub_icon}.svg",
                 icons_dir / f"{expected_sub_icon}.png",
             ]
             if not any(c.is_file() for c in sub_icon_candidates):
                 errors.append(
-                    f"{app_id}: {fname} declares Icon={expected_sub_icon!r} but no matching icon "
-                    f"({suffix}.svg / {suffix}256.png / {suffix}512.png) found in icons/"
+                    f"{app_id}: {fname} declares Icon={expected_sub_icon!r} but no matching PNG icon "
+                    f"({suffix}256.png / {suffix}512.png) found in icons/"
                 )
 
     actions_raw = entry.get("Actions") or ""
@@ -388,6 +386,22 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             combined_build_text += "\n" + apply_extra_path.read_text(encoding="utf-8", errors="ignore")
         if "app.asar" in combined_build_text and "app-update.yml" not in combined_build_text:
             errors.append(f"{app_id}: Electron app referencing app.asar must remove resources/app-update.yml to disable auto-updater")
+        # Reject installing SVG icons into /app/share/icons/hicolor/scalable/apps/
+        # (Flatpak apps must install PNG icons only to avoid compositor/launcher SVG rendering issues).
+        for build_line in combined_build_text.splitlines():
+            b_stripped = build_line.strip()
+            if not b_stripped or b_stripped.startswith("#"):
+                continue
+            if (
+                "/app/share/icons/hicolor/scalable/apps/" in b_stripped
+                and ".svg" in b_stripped.lower()
+                and not re.match(r"^(?:-\s+)?rm\b", b_stripped)
+            ):
+                errors.append(
+                    f"{app_id}: manifest must not install *.svg into /app/share/icons/hicolor/scalable/apps/ "
+                    f"(install 256x256 and 512x512 PNG icons instead)"
+                )
+                break
 
     # Parse metainfo XML
     if metainfo_path.is_file():
@@ -633,9 +647,9 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             if ratio < 1.25 or ratio > 2.40:
                 print(f"WARN {app_id}: screenshot {rel_shot} has unusual aspect ratio ({w}x{h}, {ratio:.2f}:1; prefer 16:10 or 16:9)")
 
-    # High-res square icon check (SVG or PNG >= 256x256)
+    # High-res square PNG icon check (PNG >= 256x256 required; SVG-only is not allowed)
     icons_dir = app_dir / "icons"
-    has_hires_icon = False
+    has_hires_png = False
     if icons_dir.is_dir():
         for icon in icons_dir.rglob("*"):
             if not icon.is_file():
@@ -650,16 +664,15 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                             errors.append(f"{app_id}: SVG icon {icon.name} is not square (viewBox {vw:g}x{vh:g})")
                 except Exception:
                     pass
-                has_hires_icon = True
             elif icon.suffix.lower() == ".png":
                 dims = png_dimensions(icon)
                 if dims:
                     if dims[0] != dims[1]:
                         errors.append(f"{app_id}: PNG icon {icon.name} is not square ({dims[0]}x{dims[1]})")
                     if dims[0] >= 256 and dims[1] >= 256:
-                        has_hires_icon = True
-    if not has_hires_icon:
-        errors.append(f"{app_id}: icons/ must contain an SVG or at least a 256x256 PNG icon")
+                        has_hires_png = True
+    if not has_hires_png:
+        errors.append(f"{app_id}: icons/ must contain at least a 256x256 PNG icon (SVG-only is not allowed)")
 
     # Validate primary and any sub-app (<app-id>.*.desktop) desktop files
     desktop_files = sorted(p for p in app_dir.glob("*.desktop") if p.is_file())

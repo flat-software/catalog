@@ -476,6 +476,33 @@ def find_unstripped_updaters_in_ostree(repo_dir: Path, commit_ref: str) -> list[
     return hits
 
 
+def find_exported_scalable_svgs_from_ls(ls_output: str) -> list[str]:
+    """Extract exported /export/share/icons/hicolor/scalable/apps/*.svg paths from `ostree ls -R` output."""
+    hits: list[str] = []
+    for line in ls_output.splitlines():
+        parts = line.split(None, 4)
+        if len(parts) < 5:
+            continue
+        if parts[0].startswith("d"):
+            continue
+        path = parts[4].split(" -> ", 1)[0]
+        if path.startswith("/export/share/icons/hicolor/scalable/apps/") and path.lower().endswith(".svg"):
+            hits.append(path)
+    return hits
+
+
+def find_exported_scalable_svgs_in_ostree(repo_dir: Path, commit_ref: str) -> list[str]:
+    """Return any /export/share/icons/hicolor/scalable/apps/*.svg files exported by a built Flatpak."""
+    res = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "ls", "-R", commit_ref, "/export/share/icons/hicolor/scalable/apps"],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return []
+    return find_exported_scalable_svgs_from_ls(res.stdout)
+
+
 def check_permission_creep(base: str, head: str) -> tuple[list[str], list[str]]:
     """Compare finish-args between base and head git commits for changed apps.
 
@@ -622,6 +649,13 @@ def run_ostree_audit(
     if updaters:
         errors.append(f"{app_id} ({arch}): unstripped auto-updater config(s) in built Flatpak: {', '.join(updaters)}")
 
+    exported_scalable_svgs = find_exported_scalable_svgs_in_ostree(repo_dir, ref)
+    if exported_scalable_svgs:
+        errors.append(
+            f"{app_id} ({arch}): exported SVG icon(s) in /export/share/icons/hicolor/scalable/apps/ are forbidden "
+            f"(export PNG icons only): {', '.join(exported_scalable_svgs)}"
+        )
+
     # Defense in depth: reject spoofed flathub::verification::* keys in compiled AppStream XML
     for mi_rel in (
         f"/export/share/metainfo/{app_id}.metainfo.xml",
@@ -667,6 +701,7 @@ def run_ostree_audit(
         "electron_version": electron_ver,
         "electron_eol": electron_eol,
         "unstripped_updaters": updaters,
+        "exported_scalable_svgs": exported_scalable_svgs,
         "warnings": warnings,
         "errors": errors,
         "passed": len(errors) == 0,
@@ -770,6 +805,19 @@ org.freedesktop.Flatpak=talk
     far_token = b"\x7fELF" + (b"\x00" * 2048) + b"Chrome/138.0.0.0 Electron/37.0.0\x00"
     assert extract_electron_version_from_stream(io.BytesIO(far_token), max_bytes=1024, chunk_size=256) is None
     assert extract_electron_version_from_stream(io.BytesIO(far_token), max_bytes=4096, chunk_size=256) == "37.0.0"
+
+    # 6. Exported scalable SVG icon rejection
+    sample_export_ls = "\n".join([
+        "d00755 0 0 0 /export/share/icons/hicolor/scalable/apps",
+        "-00644 0 0 2048 /export/share/icons/hicolor/scalable/apps/org.example.Test.svg",
+        "l00777 0 0 0 /export/share/icons/hicolor/scalable/apps/org.example.Link.svg -> ../../../foo.svg",
+        "-00644 0 0 4096 /export/share/icons/hicolor/256x256/apps/org.example.Test.png",
+        "-00644 0 0 1024 /export/share/icons/hicolor/symbolic/apps/org.example.Test-symbolic.svg",
+    ])
+    assert find_exported_scalable_svgs_from_ls(sample_export_ls) == [
+        "/export/share/icons/hicolor/scalable/apps/org.example.Test.svg",
+        "/export/share/icons/hicolor/scalable/apps/org.example.Link.svg",
+    ]
 
     print("audit-flatpak.py self-test passed.")
     return 0

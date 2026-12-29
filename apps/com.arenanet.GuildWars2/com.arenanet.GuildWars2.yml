@@ -33,7 +33,6 @@ modules:
       - install -Dm755 gw2-launcher.sh /app/bin/guild-wars-2
       - install -Dm644 com.arenanet.GuildWars2.desktop /app/share/applications/com.arenanet.GuildWars2.desktop
       - install -Dm644 com.arenanet.GuildWars2.metainfo.xml /app/share/metainfo/com.arenanet.GuildWars2.metainfo.xml
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.arenanet.GuildWars2.svg
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.arenanet.GuildWars2.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.arenanet.GuildWars2.png
     sources:
@@ -52,8 +51,6 @@ modules:
         path: com.arenanet.GuildWars2.desktop
       - type: file
         path: com.arenanet.GuildWars2.metainfo.xml
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: icons/icon256.png
       - type: file

@@ -33,7 +33,8 @@ modules:
       - install -Dm755 folo.sh /app/bin/folo
       - install -Dm644 is.folo.Folo.desktop /app/share/applications/is.folo.Folo.desktop
       - install -Dm644 is.folo.Folo.metainfo.xml /app/share/metainfo/is.folo.Folo.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/is.folo.Folo.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/is.folo.Folo.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/is.folo.Folo.png
       - rm -rf stage
     sources:
       - type: file

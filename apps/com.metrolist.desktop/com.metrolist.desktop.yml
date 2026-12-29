@@ -49,7 +49,7 @@ modules:
       - install -Dm755 metrolist.sh /app/bin/metrolist
       - install -Dm644 com.metrolist.desktop.desktop /app/share/applications/com.metrolist.desktop.desktop
       - install -Dm644 com.metrolist.desktop.metainfo.xml /app/share/metainfo/com.metrolist.desktop.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.metrolist.desktop.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.metrolist.desktop.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.metrolist.desktop.png
     sources:
       - type: file

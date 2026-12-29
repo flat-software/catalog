@@ -30,7 +30,6 @@ modules:
       - install -Dm755 brave-origin.sh /app/bin/brave-origin
       - install -Dm644 com.brave.Origin.desktop /app/share/applications/com.brave.Origin.desktop
       - install -Dm644 com.brave.Origin.metainfo.xml /app/share/metainfo/com.brave.Origin.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.brave.Origin.svg
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.brave.Origin.png
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.brave.Origin.png
     sources:

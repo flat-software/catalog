@@ -30,6 +30,7 @@ modules:
       - install -Dm755 openscreen.sh /app/bin/openscreen
       - install -Dm644 com.etiennelescot.openscreen.desktop /app/share/applications/com.etiennelescot.openscreen.desktop
       - install -Dm644 com.etiennelescot.openscreen.metainfo.xml /app/share/metainfo/com.etiennelescot.openscreen.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.etiennelescot.openscreen.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.etiennelescot.openscreen.png
       - rm -rf stage
     sources:

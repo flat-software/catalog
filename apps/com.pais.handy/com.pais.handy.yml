@@ -33,6 +33,7 @@ modules:
       - install -Dm755 handy.sh /app/bin/handy
       - install -Dm644 com.pais.handy.desktop /app/share/applications/com.pais.handy.desktop
       - install -Dm644 com.pais.handy.metainfo.xml /app/share/metainfo/com.pais.handy.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.pais.handy.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.pais.handy.png
       - rm -rf stage
     sources:

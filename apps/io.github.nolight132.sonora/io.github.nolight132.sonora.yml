@@ -24,7 +24,8 @@ modules:
       - install -Dm755 sonora.sh /app/bin/sonora
       - install -Dm644 io.github.nolight132.sonora.desktop /app/share/applications/io.github.nolight132.sonora.desktop
       - install -Dm644 io.github.nolight132.sonora.metainfo.xml /app/share/metainfo/io.github.nolight132.sonora.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.nolight132.sonora.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.nolight132.sonora.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.nolight132.sonora.png
     sources:
       - type: file
         dest-filename: sonora-bin

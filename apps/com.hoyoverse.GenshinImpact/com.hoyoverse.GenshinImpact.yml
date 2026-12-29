@@ -33,7 +33,6 @@ modules:
       - install -Dm755 genshin-launcher.sh /app/bin/genshin-impact
       - install -Dm644 com.hoyoverse.GenshinImpact.desktop /app/share/applications/com.hoyoverse.GenshinImpact.desktop
       - install -Dm644 com.hoyoverse.GenshinImpact.metainfo.xml /app/share/metainfo/com.hoyoverse.GenshinImpact.metainfo.xml
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.hoyoverse.GenshinImpact.svg
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.hoyoverse.GenshinImpact.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.hoyoverse.GenshinImpact.png
     sources:
@@ -52,8 +51,6 @@ modules:
         path: com.hoyoverse.GenshinImpact.desktop
       - type: file
         path: com.hoyoverse.GenshinImpact.metainfo.xml
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: icons/icon256.png
       - type: file

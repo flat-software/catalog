@@ -38,7 +38,6 @@ modules:
       - install -Dm755 albion-online.sh /app/bin/albion-online
       - install -Dm644 com.albiononline.AlbionOnline.desktop /app/share/applications/com.albiononline.AlbionOnline.desktop
       - install -Dm644 com.albiononline.AlbionOnline.metainfo.xml /app/share/metainfo/com.albiononline.AlbionOnline.metainfo.xml
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.albiononline.AlbionOnline.svg
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.albiononline.AlbionOnline.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.albiononline.AlbionOnline.png
     sources:
@@ -64,8 +63,6 @@ modules:
         path: com.albiononline.AlbionOnline.desktop
       - type: file
         path: com.albiononline.AlbionOnline.metainfo.xml
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: icons/icon256.png
       - type: file

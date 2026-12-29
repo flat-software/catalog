@@ -34,7 +34,8 @@ modules:
       - install -Dm755 helium.sh /app/bin/helium
       - install -Dm644 net.imput.helium.desktop /app/share/applications/net.imput.helium.desktop
       - install -Dm644 net.imput.helium.metainfo.xml /app/share/metainfo/net.imput.helium.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/net.imput.helium.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/net.imput.helium.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/net.imput.helium.png
       - rm -f /app/helium/helium.sh /app/helium/net.imput.helium.desktop /app/helium/net.imput.helium.metainfo.xml
       - rm -rf /app/helium/icons
     sources:

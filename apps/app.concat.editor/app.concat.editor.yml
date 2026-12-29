@@ -23,7 +23,7 @@ modules:
       - install -Dm755 concat.sh /app/bin/concat
       - install -Dm644 app.concat.editor.desktop /app/share/applications/app.concat.editor.desktop
       - install -Dm644 app.concat.editor.metainfo.xml /app/share/metainfo/app.concat.editor.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/app.concat.editor.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/app.concat.editor.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/app.concat.editor.png
       - rm -rf stage
     sources:

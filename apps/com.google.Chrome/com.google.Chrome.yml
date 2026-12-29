@@ -37,7 +37,6 @@ modules:
       - install -Dm644 com.google.Chrome.metainfo.xml /app/share/metainfo/com.google.Chrome.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.google.Chrome.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.google.Chrome.png
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.google.Chrome.svg
     sources:
       - type: extra-data
         filename: chrome.deb

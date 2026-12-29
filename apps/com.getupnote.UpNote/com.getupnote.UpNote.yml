@@ -53,6 +53,7 @@ modules:
       - install -Dm755 upnote.sh /app/bin/upnote
       - install -Dm644 com.getupnote.UpNote.desktop /app/share/applications/com.getupnote.UpNote.desktop
       - install -Dm644 com.getupnote.UpNote.metainfo.xml /app/share/metainfo/com.getupnote.UpNote.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.getupnote.UpNote.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.getupnote.UpNote.png
     sources:
       - type: extra-data

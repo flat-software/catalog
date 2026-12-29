@@ -34,7 +34,7 @@ modules:
       - install -Dm755 flow.sh /app/bin/flow
       - install -Dm644 io.github.aedev.flow.desktop.desktop /app/share/applications/io.github.aedev.flow.desktop.desktop
       - install -Dm644 io.github.aedev.flow.desktop.metainfo.xml /app/share/metainfo/io.github.aedev.flow.desktop.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.aedev.flow.desktop.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.aedev.flow.desktop.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.aedev.flow.desktop.png
     sources:
       - type: file

@@ -34,6 +34,7 @@ modules:
       - install -Dm755 affine.sh /app/bin/affine
       - install -Dm644 pro.affine.AFFiNE.desktop /app/share/applications/pro.affine.AFFiNE.desktop
       - install -Dm644 pro.affine.AFFiNE.metainfo.xml /app/share/metainfo/pro.affine.AFFiNE.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/pro.affine.AFFiNE.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/pro.affine.AFFiNE.png
       - rm -rf stage
     sources:
