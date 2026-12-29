@@ -1,0 +1,77 @@
+app-id: app.spokenly.Spokenly
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: spokenly
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=xdg-run/tray-icon:create
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - ../../shared/modules/intltool-0.51.json
+  - ../../shared/modules/libayatana-appindicator.json
+  - ../../shared/modules/gtk-layer-shell.json
+
+  - name: libevdev
+    buildsystem: meson
+    config-opts:
+      - -Dtests=disabled
+      - -Ddocumentation=disabled
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: archive
+        url: https://www.freedesktop.org/software/libevdev/libevdev-1.14.0.tar.xz
+        sha256: 5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332
+
+  - name: spokenly
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 spokenly.sh /app/bin/spokenly
+      - install -Dm644 app.spokenly.Spokenly.desktop /app/share/applications/app.spokenly.Spokenly.desktop
+      - install -Dm644 app.spokenly.Spokenly.metainfo.xml /app/share/metainfo/app.spokenly.Spokenly.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/app.spokenly.Spokenly.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/app.spokenly.Spokenly.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/app.spokenly.Spokenly.svg
+    sources:
+      - type: extra-data
+        filename: spokenly.deb
+        only-arches:
+          - x86_64
+        url: https://cdn.spokenly.app/releases/linux/Spokenly_1.5.25_amd64.deb
+        sha256: f89b679d43a3aec9c663b2a274a278539530e4e99ba7693ec8a579ad620ba38e
+        size: 38373216
+      - type: extra-data
+        filename: spokenly.deb
+        only-arches:
+          - aarch64
+        url: https://cdn.spokenly.app/releases/linux/Spokenly_1.5.25_arm64.deb
+        sha256: 26e448a64f06b734d5965afab68a5354b3e0dca4ff89ba3998109b5a0965b673
+        size: 32782696
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: spokenly.sh
+      - type: file
+        path: app.spokenly.Spokenly.desktop
+      - type: file
+        path: app.spokenly.Spokenly.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

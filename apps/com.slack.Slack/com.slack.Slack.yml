@@ -1,0 +1,75 @@
+app-id: com.slack.Slack
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: com.slack.Slack
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --system-talk-name=org.freedesktop.UPower
+  - --system-talk-name=org.freedesktop.login1
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: slack
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 slack.sh /app/bin/${FLATPAK_ID}
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+
+    sources:
+      - type: extra-data
+        filename: slack.deb
+        only-arches:
+          - x86_64
+        url: https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.304/slack-desktop-4.53.304-amd64.deb
+        sha256: 5a454a99a48f062bc54926a1e0316b5984846db43a0bb3c418d4427c5bf6d309
+        size: 97199410
+        x-checker-data:
+          type: html
+          url: https://slack.com/downloads/instructions/linux?ddl=1&build=deb
+          pattern: (https://downloads\.slack-edge\.com/desktop-releases/linux/x64/([0-9.]+)/slack-desktop-\2-amd64\.deb)
+          is-main-source: true
+
+      - type: file
+        path: apply_extra.sh
+
+      - type: file
+        path: slack.sh
+
+      - type: file
+        path: com.slack.Slack.desktop
+
+      - type: file
+        path: com.slack.Slack.metainfo.xml
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png

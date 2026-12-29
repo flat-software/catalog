@@ -1,0 +1,40 @@
+[Desktop Entry]
+Name=Steam
+Comment=Play, manage, and discover PC games on Steam
+Exec=steam %U
+Icon=com.valvesoftware.Steam
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;Game;
+MimeType=x-scheme-handler/steam;x-scheme-handler/steamlink;
+StartupNotify=true
+StartupWMClass=steam
+Actions=Store;Community;Library;Screenshots;Settings;BigPicture;Friends;
+
+[Desktop Action Store]
+Name=Store
+Exec=steam steam://store
+
+[Desktop Action Community]
+Name=Community
+Exec=steam steam://url/CommunityHome/
+
+[Desktop Action Library]
+Name=Library
+Exec=steam steam://open/games
+
+[Desktop Action Screenshots]
+Name=Screenshots
+Exec=steam steam://open/screenshots
+
+[Desktop Action Settings]
+Name=Settings
+Exec=steam steam://open/settings
+
+[Desktop Action BigPicture]
+Name=Big Picture
+Exec=steam steam://open/bigpicture
+
+[Desktop Action Friends]
+Name=Friends
+Exec=steam steam://open/friends

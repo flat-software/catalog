@@ -1,0 +1,79 @@
+app-id: com.visualstudio.code
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: code
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --device=dri
+  - --allow=devel
+  - --filesystem=xdg-documents
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: vscode
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 code.sh /app/bin/code
+      - install -Dm644 com.visualstudio.code.desktop /app/share/applications/com.visualstudio.code.desktop
+      - install -Dm644 com.visualstudio.code.metainfo.xml /app/share/metainfo/com.visualstudio.code.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.visualstudio.code.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.visualstudio.code.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.visualstudio.code.svg
+    sources:
+      - type: extra-data
+        filename: code.tar.gz
+        only-arches:
+          - x86_64
+        url: https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/code-stable-x64-1797643138.tar.gz
+        sha256: c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
+        size: 364382913
+        x-checker-data:
+          type: json
+          url: https://update.code.visualstudio.com/api/update/linux-x64/stable/latest
+          version-query: .productVersion
+          url-query: .url
+          is-main-source: true
+      - type: extra-data
+        filename: code.tar.gz
+        only-arches:
+          - aarch64
+        url: https://vscode.download.prss.microsoft.com/dbazure/download/stable/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/code-stable-arm64-1797642897.tar.gz
+        sha256: 29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404
+        size: 339801465
+        x-checker-data:
+          type: json
+          url: https://update.code.visualstudio.com/api/update/linux-arm64/stable/latest
+          version-query: .productVersion
+          url-query: .url
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: code.sh
+      - type: file
+        path: com.visualstudio.code.desktop
+      - type: file
+        path: com.visualstudio.code.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

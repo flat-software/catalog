@@ -1,0 +1,78 @@
+app-id: com.google.Chrome
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: chrome
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --socket=pcsc
+  - --filesystem=xdg-download
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.secrets
+  - --own-name=org.mpris.MediaPlayer2.chrome
+  - --env=CHROME_VERSION_EXTRA=stable
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: chrome
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 chrome.sh /app/bin/chrome
+      - install -Dm644 com.google.Chrome.desktop /app/share/applications/com.google.Chrome.desktop
+      - install -Dm644 com.google.Chrome.metainfo.xml /app/share/metainfo/com.google.Chrome.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.google.Chrome.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.google.Chrome.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.google.Chrome.svg
+    sources:
+      - type: extra-data
+        filename: chrome.deb
+        only-arches:
+          - x86_64
+        url: https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.112-1_amd64.deb
+        sha256: 41145cd1d7b45a1e6138cb5dd57af3ceadd500693c011638c9befc8be8cede84
+        size: 151773312
+        x-checker-data:
+          type: debian-repo
+          package-name: google-chrome-stable
+          root: https://dl.google.com/linux/chrome/deb
+          dist: stable
+          component: main
+      - type: extra-data
+        filename: chrome.deb
+        only-arches:
+          - aarch64
+        url: https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.112-1_arm64.deb
+        sha256: 532edb79c34742f2c1a474581ac519c0bcb9fa0a9428e69aa581334e52646d5b
+        size: 141972020
+        x-checker-data:
+          type: debian-repo
+          package-name: google-chrome-stable
+          root: https://dl.google.com/linux/chrome/deb
+          dist: stable
+          component: main
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: chrome.sh
+      - type: file
+        path: com.google.Chrome.desktop
+      - type: file
+        path: com.google.Chrome.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,101 @@
+app-id: com.spotify.Client
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: spotify
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.gnome.SettingsDaemon.MediaKeys
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --own-name=org.mpris.MediaPlayer2.spotify
+  - --env=LD_LIBRARY_PATH=/app/lib
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/doc
+  - "*.la"
+  - "*.a"
+
+modules:
+  - ../../shared/modules/libayatana-appindicator.json
+
+  - name: spotify-preload
+    buildsystem: simple
+    build-commands:
+      - cc -O2 -Wall -Wextra spotify-preload.c -o spotify-preload.so -fPIC -shared -ldl
+      - install -Dm644 spotify-preload.so /app/lib/spotify-preload.so
+    sources:
+      - type: file
+        path: spotify-preload.c
+
+  - name: spotify
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 spotify.sh /app/bin/spotify
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 ${FLATPAK_ID}-symbolic.svg /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.svg
+
+    sources:
+      - type: extra-data
+        filename: spotify.deb
+        only-arches:
+          - x86_64
+        url: https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_1.3.4.258.gc60b10b0946a_amd64.deb
+        sha256: 20f327441d11b202c82e65b69ec990ef631eb66605da15f41076c049acb718e4
+        size: 179241028
+        x-checker-data:
+          type: debian-repo
+          package-name: spotify-client
+          root: https://repository.spotify.com
+          dist: stable
+          component: non-free
+          is-main-source: true
+
+      - type: file
+        path: apply_extra.sh
+
+      - type: file
+        path: spotify.sh
+
+      - type: file
+        path: com.spotify.Client.desktop
+
+      - type: file
+        path: com.spotify.Client.metainfo.xml
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png
+
+      - type: file
+        path: icons/com.spotify.Client-symbolic.svg

@@ -1,0 +1,23 @@
+[Desktop Entry]
+Name=Cursor
+Comment=AI-powered code editor for intelligent autocomplete, inline edits, and coding agents
+GenericName=AI Code Editor
+Exec=cursor %F
+Icon=com.cursor.Cursor
+Type=Application
+StartupNotify=true
+StartupWMClass=Cursor
+Categories=TextEditor;Development;IDE;
+MimeType=text/plain;inode/directory;application/x-cursor-workspace;x-scheme-handler/cursor;
+Actions=new-empty-window;
+Keywords=cursor;ai;code;editor;ide;agent;programming;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Name[de]=Neues leeres Fenster
+Name[es]=Nueva ventana vacía
+Name[fr]=Nouvelle fenêtre vide
+Name[ja]=新しい空のウィンドウ
+Name[zh_CN]=新建空窗口
+Exec=cursor --new-window %F
+Icon=com.cursor.Cursor

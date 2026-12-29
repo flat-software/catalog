@@ -1,0 +1,79 @@
+app-id: com.cursor.Cursor
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: cursor
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --device=dri
+  - --allow=devel
+  - --filesystem=xdg-documents
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: cursor
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 cursor.sh /app/bin/cursor
+      - install -Dm644 com.cursor.Cursor.desktop /app/share/applications/com.cursor.Cursor.desktop
+      - install -Dm644 com.cursor.Cursor.metainfo.xml /app/share/metainfo/com.cursor.Cursor.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.cursor.Cursor.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.cursor.Cursor.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.cursor.Cursor.svg
+    sources:
+      - type: extra-data
+        filename: cursor.deb
+        only-arches:
+          - x86_64
+        url: https://downloads.cursor.com/production/f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/x64/deb/amd64/deb/cursor_3.36.19_amd64.deb
+        sha256: 06aeab06e8e72cfdede68f68f3694bf18a3b9ab94364b943042350b34523d37c
+        size: 193045300
+        x-checker-data:
+          type: json
+          url: https://cursor.com/api/download?platform=linux-x64&releaseTrack=stable
+          version-query: .version
+          url-query: .debUrl
+          is-main-source: true
+      - type: extra-data
+        filename: cursor.deb
+        only-arches:
+          - aarch64
+        url: https://downloads.cursor.com/production/f95ea8356c851019b59cc1c68184dccdb45b10a9/linux/arm64/deb/arm64/deb/cursor_3.36.19_arm64.deb
+        sha256: 4a941f28c38048dc6b909727e5b13aea2e1b50273db57e9ca9c1b77f73b4a72b
+        size: 168025088
+        x-checker-data:
+          type: json
+          url: https://cursor.com/api/download?platform=linux-arm64&releaseTrack=stable
+          version-query: .version
+          url-query: .debUrl
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: cursor.sh
+      - type: file
+        path: com.cursor.Cursor.desktop
+      - type: file
+        path: com.cursor.Cursor.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

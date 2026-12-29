@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.getpostman.Postman</id>
+  <launchable type="desktop-id">com.getpostman.Postman.desktop</launchable>
+  <name>Postman</name>
+  <summary>Build, test, and document APIs in one collaborative workspace</summary>
+  <summary xml:lang="de">APIs entwickeln, testen und dokumentieren in einem gemeinsamen Arbeitsbereich</summary>
+  <summary xml:lang="es">Diseña, prueba y documenta APIs desde un único espacio de trabajo</summary>
+  <summary xml:lang="fr">Concevez, testez et documentez vos API dans un espace collaboratif</summary>
+  <summary xml:lang="ja">APIの設計・テスト・ドキュメント作成をひとつのワークスペースで</summary>
+  <summary xml:lang="zh-Hans">在一个协作工作区中构建、测试并文档化 API</summary>
+  <developer id="com.postman">
+    <name>Postman Inc.</name>
+  </developer>
+  <url type="homepage">https://www.postman.com/</url>
+  <url type="help">https://learning.postman.com/docs/</url>
+  <project_license>LicenseRef-proprietary=https://www.postman.com/legal/terms/</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Postman is a complete desktop API platform for designing, sending, debugging, and testing REST, GraphQL, gRPC, WebSocket, and Server-Sent Events endpoints.</p>
+    <p>Organize requests into reusable collections with environment variables, inspect formatted JSON and streaming responses, write automated test scripts, generate client code snippets, and share workspaces cleanly across engineering teams.</p>
+    <p xml:lang="de">Postman ist eine umfassende Desktop-API-Plattform zum Entwerfen, Senden, Debuggen und Testen von REST-, GraphQL-, gRPC-, WebSocket- und Server-Sent-Events-Endpunkten.</p>
+    <p xml:lang="de">Organisiere Anfragen in wiederverwendbaren Sammlungen mit Umgebungsvariablen, prüfe formatierte JSON- und Streaming-Antworten, schreibe automatisierte Testskripte, erzeuge Client-Code-Snippets und teile Arbeitsbereiche nahtlos im Team.</p>
+    <p xml:lang="es">Postman es una plataforma de escritorio completa para diseñar, enviar, depurar y probar endpoints REST, GraphQL, gRPC, WebSocket y Server-Sent Events.</p>
+    <p xml:lang="es">Organiza peticiones en colecciones reutilizables con variables de entorno, inspecciona respuestas JSON y flujos en tiempo real, escribe scripts de pruebas automatizadas, genera fragmentos de código cliente y comparte espacios de trabajo con tu equipo.</p>
+    <p xml:lang="fr">Postman est une plateforme de bureau complète pour concevoir, envoyer, déboguer et tester vos points de terminaison REST, GraphQL, gRPC, WebSocket et Server-Sent Events.</p>
+    <p xml:lang="fr">Organisez vos requêtes en collections réutilisables avec variables d'environnement, inspectez les réponses JSON formatées et les flux en temps réel, écrivez des scripts de test automatisés, générez des extraits de code client et partagez vos espaces de travail en équipe.</p>
+    <p xml:lang="ja">Postmanは、REST、GraphQL、gRPC、WebSocket、Server-Sent Eventsのエンドポイントを設計・送信・デバッグ・テストできる包括的なデスクトップAPIプラットフォームです。</p>
+    <p xml:lang="ja">環境変数を使った再利用可能なコレクションでリクエストを整理し、整形されたJSONやストリーミングレスポンスの検証、自動テストスクリプトの作成、クライアントコードの生成、チーム間でのワークスペース共有までスムーズに行えます。</p>
+    <p xml:lang="zh-Hans">Postman 是一款功能完整的桌面 API 平台，支持设计、发送、调试与测试 REST、GraphQL、gRPC、WebSocket 以及 Server-Sent Events 接口。</p>
+    <p xml:lang="zh-Hans">你可以利用环境变量将请求整理为可复用的集合，查看格式化 JSON 与实时流式响应，编写自动化测试脚本、生成客户端代码片段，并与团队轻松共享工作区。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>WebDevelopment</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#FFE8DF</color>
+    <color type="primary" scheme_preference="dark">#4A1B0A</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.getpostman.Postman/screenshots/screenshot1.png</image>
+      <caption>HTTP request builder with environment variables, query parameters, and formatted JSON response</caption>
+      <caption xml:lang="de">HTTP-Request-Builder mit Umgebungsvariablen, Abfrageparametern und formatierter JSON-Antwort</caption>
+      <caption xml:lang="es">Constructor de peticiones HTTP con variables de entorno, parámetros de consulta y respuesta JSON formateada</caption>
+      <caption xml:lang="fr">Éditeur de requêtes HTTP avec variables d'environnement, paramètres de requête et réponse JSON formatée</caption>
+      <caption xml:lang="ja">環境変数、クエリパラメータ、整形済みJSONレスポンスを表示するHTTPリクエストビルダー</caption>
+      <caption xml:lang="zh-Hans">HTTP 请求构建器，支持环境变量、查询参数与格式化 JSON 响应</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.getpostman.Postman/screenshots/screenshot2.png</image>
+      <caption>Live Server-Sent Events stream inspection with timestamped event logs and timing metrics</caption>
+      <caption xml:lang="de">Live-Inspektion von Server-Sent-Events-Streams mit Zeitstempeln und Antwortzeiten</caption>
+      <caption xml:lang="es">Inspección en directo de flujos Server-Sent Events con registro de eventos y métricas de latencia</caption>
+      <caption xml:lang="fr">Inspection en direct d'un flux Server-Sent Events avec journal horodaté et temps de réponse</caption>
+      <caption xml:lang="ja">タイムスタンプ付きイベントログと応答時間をリアルタイムで確認できるSSEストリーム検証</caption>
+      <caption xml:lang="zh-Hans">Server-Sent Events 实时事件流检查界面，包含时间戳日志与耗时指标</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.getpostman.Postman/screenshots/screenshot3.png</image>
+      <caption>GraphQL workspace with interactive schema explorer, query editor, and structured response view</caption>
+      <caption xml:lang="de">GraphQL-Arbeitsbereich mit interaktivem Schema-Explorer, Abfrage-Editor und strukturierter Antwortansicht</caption>
+      <caption xml:lang="es">Espacio de trabajo GraphQL con explorador interactivo de esquemas, editor de consultas y respuesta estructurada</caption>
+      <caption xml:lang="fr">Espace GraphQL avec explorateur de schéma interactif, éditeur de requêtes et réponse structurée</caption>
+      <caption xml:lang="ja">インタラクティブなスキーマ探索とクエリ編集を備えたGraphQLワークスペース</caption>
+      <caption xml:lang="zh-Hans">GraphQL 工作区，提供交互式 Schema 浏览器、查询编辑器与结构化响应视图</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="12.42.3" date="2026-12-23">
+      <url type="details">https://www.postman.com/release-notes/postman-app/</url>
+      <description>
+        <ul>
+          <li>Stability and reliability improvements across request execution, collections, and response inspection in Postman 12.</li>
+          <li>Updated bundled Postman CLI and protocol runtime components for HTTP, GraphQL, gRPC, and streaming endpoints.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="12.42.1" date="2026-12-21">
+      <url type="details">https://www.postman.com/release-notes/postman-app/</url>
+      <description>
+        <ul>
+          <li>Refined Postman 12 request builder responsiveness, workspace synchronization, and local vault handling.</li>
+          <li>General bug fixes and performance improvements for desktop sessions.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">proprietary-extra-data</value>
+  </custom>
+</component>

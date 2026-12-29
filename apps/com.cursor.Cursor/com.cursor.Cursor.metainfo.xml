@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.cursor.Cursor</id>
+  <launchable type="desktop-id">com.cursor.Cursor.desktop</launchable>
+  <name>Cursor</name>
+  <summary>AI code editor built for codebase-aware autocomplete, inline edits, and coding agents</summary>
+  <summary xml:lang="de">KI-Code-Editor für projektbewusste Autovervollständigung, direkte Code-Bearbeitung und Coding-Agenten</summary>
+  <summary xml:lang="es">Editor de código con IA para autocompletado contextual, ediciones directas y agentes de programación</summary>
+  <summary xml:lang="fr">Éditeur de code assisté par IA avec complétion contextuelle, édition directe et agents de développement</summary>
+  <summary xml:lang="ja">コードベースを理解する補完、インライン編集、コーディングエージェントを備えた AI コードエディター</summary>
+  <summary xml:lang="zh-Hans">面向代码库理解的 AI 代码编辑器，支持智能补全、内联修改与编程智能体</summary>
+  <developer id="com.cursor">
+    <name>Anysphere, Inc.</name>
+  </developer>
+  <url type="homepage">https://cursor.com/</url>
+  <url type="help">https://cursor.com/docs</url>
+  <project_license>LicenseRef-proprietary=https://cursor.com/terms-of-service</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Cursor is an AI-native code editor designed to understand your entire project so you can write, refactor, and review code faster. Predict multi-line edits with Cursor Tab, ask questions about unfamiliar files, or delegate larger multi-file tasks to interactive coding agents.</p>
+    <p>Keep your familiar keybindings, themes, and extensions while working seamlessly across local folders and remote SSH workspaces, with side-by-side diffs and fine-grained review before applying changes.</p>
+    <p xml:lang="de">Cursor ist ein von Grund auf für KI entwickelter Code-Editor, der dein gesamtes Projekt versteht, damit du Code schneller schreiben, umbauen und prüfen kannst. Lass dir mehrzeilige Änderungen mit Cursor Tab vorschlagen, stelle Fragen zu unbekannten Dateien oder übergib größere Aufgaben über mehrere Dateien an interaktive Coding-Agenten.</p>
+    <p xml:lang="de">Behalte deine gewohnten Tastenkürzel, Themes und Erweiterungen bei und arbeite nahtlos in lokalen Ordnern oder über SSH auf entfernten Systemen — inklusive übersichtlicher Diff-Ansichten vor dem Übernehmen von Änderungen.</p>
+    <p xml:lang="es">Cursor es un editor de código diseñado con IA desde su base para comprender todo tu proyecto y ayudarte a escribir, refactorizar y revisar código más rápido. Predice ediciones de varias líneas con Cursor Tab, consulta dudas sobre archivos desconocidos o delega cambios en múltiples archivos a agentes interactivos.</p>
+    <p xml:lang="es">Conserva tus atajos, temas y extensiones habituales mientras trabajas en carpetas locales o espacios remotos por SSH, revisando cada cambio lado a lado antes de aplicarlo.</p>
+    <p xml:lang="fr">Cursor est un éditeur de code pensé autour de l'IA pour comprendre l'ensemble de votre projet et vous aider à écrire, refactoriser et relire votre code plus vite. Anticipez des modifications sur plusieurs lignes avec Cursor Tab, posez des questions sur des fichiers complexes ou confiez des tâches multi-fichiers à des agents interactifs.</p>
+    <p xml:lang="fr">Conservez vos raccourcis, thèmes et extensions habituels tout en travaillant sur vos dossiers locaux ou en SSH distant, avec comparaison côte à côte avant d'appliquer chaque changement.</p>
+    <p xml:lang="ja">Cursor はプロジェクト全体を理解する AI ネイティブなコードエディターで、コードの記述やリファクタリング、レビューを高速化します。Cursor Tab による複数行の補完予測やファイルへの質問に加え、複数ファイルにまたがる作業を対話型エージェントに任せることができます。</p>
+    <p xml:lang="ja">使い慣れたキーバインドやテーマ、拡張機能をそのまま活かしつつ、ローカルフォルダや SSH リモート環境で快適に開発でき、変更適用前に差分をしっかり確認できます。</p>
+    <p xml:lang="zh-Hans">Cursor 是一款原生融合 AI 能力的代码编辑器，能够理解整个项目上下文，帮助你更高效地编写、重构和审查代码。通过 Cursor Tab 预测多行修改，向不熟悉的代码文件提问，或将跨文件的复杂任务交给交互式编程智能体完成。</p>
+    <p xml:lang="zh-Hans">保留你熟悉的快捷键、主题和扩展生态，流畅衔接本地文件夹与远程 SSH 工作区，并在应用变更前通过清晰的差异对比逐项确认。</p>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#14120b</color>
+    <color type="primary" scheme_preference="dark">#edecec</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cursor.Cursor/screenshots/01-dark.png</image>
+      <caption>Cursor workspace in dark mode with file explorer, code editor, and AI chat panel</caption>
+      <caption xml:lang="de">Cursor-Arbeitsbereich im Dunkelmodus mit Datei-Explorer, Code-Editor und KI-Chat-Bereich</caption>
+      <caption xml:lang="es">Espacio de trabajo de Cursor en modo oscuro con explorador de archivos, editor de código y panel de chat con IA</caption>
+      <caption xml:lang="fr">Espace de travail Cursor en mode sombre avec explorateur de fichiers, éditeur de code et panneau de discussion IA</caption>
+      <caption xml:lang="ja">ファイルエクスプローラー、コードエディター、AI チャットパネルを備えたダークモードの Cursor ワークスペース</caption>
+      <caption xml:lang="zh-Hans">深色模式下的 Cursor 工作区，包含文件资源管理器、代码编辑器与 AI 对话面板</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cursor.Cursor/screenshots/02-light.png</image>
+      <caption>Cursor agent session and live diff review in light mode</caption>
+      <caption xml:lang="de">Cursor-Agentensitzung mit direkter Diff-Prüfung im Hellmodus</caption>
+      <caption xml:lang="es">Sesión de agente de Cursor y revisión de cambios en vivo en modo claro</caption>
+      <caption xml:lang="fr">Session d'agent Cursor et relecture des différences en direct en mode clair</caption>
+      <caption xml:lang="ja">ライトモードでの Cursor エージェントセッションとライブ差分レビュー</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的 Cursor 智能体会话与实时代码差异审查</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="3.36.19" date="2026-12-29">
+      <url type="details">https://cursor.com/changelog</url>
+      <description>
+        <p>Cursor 3.36.19 delivers refinements across the 3.36 release line for both x86_64 and ARM64 Linux desktops.</p>
+        <ul>
+          <li>Updated Model Context Protocol (MCP) server approval controls for project workspaces</li>
+          <li>Improved agent workflows, collaboration integrations, and interface language coverage</li>
+          <li>General editor stability and performance improvements</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access,secret-service-keyring,documents-folder-access,proprietary-extra-data</value>
+  </custom>
+</component>

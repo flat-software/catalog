@@ -1,0 +1,35 @@
+{
+  "id": "com.discordapp.Discord",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.discordapp.Discord.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Runs with crisp scaling and working screen sharing on modern displays right out of the box, never traps you on an update prompt, and keeps your personal folders private by only accessing files you choose to share.",
+    "why_flatport_i18n": {
+      "de": "Startet sofort mit scharfer Darstellung und funktionierender Bildschirmfreigabe auf modernen Displays, blockiert dich nie mit Update-Hinweisen und schützt deine persönlichen Ordner, da nur gezielt geteilte Dateien freigegeben werden.",
+      "es": "Funciona desde el primer momento con imagen nítida y pantalla compartida en pantallas modernas, nunca te bloquea con avisos de actualización y mantiene tus carpetas personales privadas accediendo solo a los archivos que eliges compartir.",
+      "fr": "Offre dès le premier lancement un affichage net et le partage d'écran sur les écrans modernes, évite les blocages liés aux mises à jour et préserve vos dossiers personnels en n'accédant qu'aux fichiers que vous choisissez d'envoyer.",
+      "ja": "最新のディスプレイでもくっきり表示され、画面共有もそのまま利用できます。アプリ内の更新画面で足止めされることもなく、共有を選んだファイルだけにアクセスして個人フォルダを守ります。",
+      "zh-Hans": "开箱即在现代显示器上呈现清晰画面并支持屏幕共享，不会被应用内更新提示卡住，且仅访问你主动选择分享的文件，守护个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-dark.png",
+      "screenshots/02-light.png"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.valvesoftware.Steam</id>
+  <launchable type="desktop-id">com.valvesoftware.Steam.desktop</launchable>
+  <name>Steam</name>
+  <summary>Play, discover, and manage your PC game library</summary>
+  <summary xml:lang="de">PC-Spiele entdecken, herunterladen und verwalten</summary>
+  <summary xml:lang="es">Juega, descubre y organiza tu biblioteca de juegos para PC</summary>
+  <summary xml:lang="fr">Découvrez, gérez et jouez à votre bibliothèque de jeux PC</summary>
+  <summary xml:lang="ja">PCゲームのライブラリを管理して発見・プレイ</summary>
+  <summary xml:lang="zh-Hans">畅玩、发现并管理你的 PC 游戏库</summary>
+  <developer id="com.valvesoftware">
+    <name>Valve Corporation</name>
+  </developer>
+  <url type="homepage">https://store.steampowered.com/</url>
+  <url type="help">https://help.steampowered.com/</url>
+  <project_license>LicenseRef-proprietary=https://store.steampowered.com/subscriber_agreement/</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Steam is the premier PC gaming platform for buying, downloading, updating, and playing thousands of games—from indie favorites to blockbuster releases—with built-in Linux compatibility powered by Steam Play and Proton.</p>
+    <p>Organize your library with custom collections and external drives, sync saves and screenshots through Steam Cloud, connect controllers via Steam Input, and stay in touch with friends using voice chat, game invites, and the customizable in-game overlay.</p>
+    <p xml:lang="de">Steam ist die führende Plattform für PC-Gaming: Kaufe, lade, aktualisiere und spiele Tausende Spiele — von Indie-Perlen bis zu großen Blockbustern — inklusive integrierter Linux-Kompatibilität über Steam Play und Proton.</p>
+    <p xml:lang="de">Organisiere deine Bibliothek mit eigenen Sammlungen und externen Laufwerken, synchronisiere Spielstände und Screenshots über Steam Cloud, verbinde Controller über Steam Input und bleibe per Sprachchat, Spieleinladungen und anpassbarem In-Game-Overlay mit Freunden verbunden.</p>
+    <p xml:lang="es">Steam es la plataforma de referencia para jugar en PC: compra, descarga, actualiza y disfruta de miles de títulos, desde joyas independientes hasta grandes lanzamientos, con compatibilidad integrada para Linux gracias a Steam Play y Proton.</p>
+    <p xml:lang="es">Organiza tu biblioteca con colecciones personalizadas y discos externos, sincroniza partidas guardadas y capturas con Steam Cloud, configura mandos con Steam Input y mantente en contacto con tus amigos mediante chat de voz, invitaciones y la interfaz superpuesta dentro del juego.</p>
+    <p xml:lang="fr">Steam est la plateforme incontournable pour acheter, télécharger, mettre à jour et lancer des milliers de jeux PC, des créations indépendantes aux grands classiques, avec une compatibilité Linux intégrée grâce à Steam Play et Proton.</p>
+    <p xml:lang="fr">Organisez votre bibliothèque avec des collections personnalisées et des disques externes, synchronisez vos sauvegardes et captures d'écran via Steam Cloud, connectez vos manettes avec Steam Input et retrouvez vos amis grâce au chat vocal, aux invitations et à l'interface en jeu personnalisable.</p>
+    <p xml:lang="ja">Steamは、インディーの名作から大型タイトルまで数多くのPCゲームを購入・ダウンロード・更新・プレイできる定番プラットフォームです。Steam PlayとProtonによるLinux互換機能も標準で備えています。</p>
+    <p xml:lang="ja">カスタムコレクションや外付けドライブでライブラリを整理し、Steamクラウドでセーブデータやスクリーンショットを同期できます。Steam入力によるコントローラー対応や、ボイスチャット、ゲーム招待、カスタマイズ可能なゲーム内オーバーレイも利用できます。</p>
+    <p xml:lang="zh-Hans">Steam 是广受欢迎的 PC 游戏平台，提供从独立佳作到 3A 大作的购买、下载、更新与游玩体验，并内置由 Steam Play 与 Proton 驱动的 Linux 兼容支持。</p>
+    <p xml:lang="zh-Hans">你可以使用自定义收藏夹和外置硬盘整理游戏库，通过 Steam 云同步存档与截图，借助 Steam 输入适配各类手柄，并通过语音聊天、游戏邀请以及可自定义的游戏中界面与好友保持联系。</p>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#DCEBF7</color>
+    <color type="primary" scheme_preference="dark">#11243E</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.valvesoftware.Steam/screenshots/screenshot1.png</image>
+      <caption>Steam Library with installed games, cloud saves, achievements, and friend activity</caption>
+      <caption xml:lang="de">Steam-Bibliothek mit installierten Spielen, Cloud-Spielständen, Errungenschaften und Aktivitäten von Freunden</caption>
+      <caption xml:lang="es">Biblioteca de Steam con juegos instalados, guardados en la nube, logros y actividad de amigos</caption>
+      <caption xml:lang="fr">Bibliothèque Steam affichant vos jeux installés, sauvegardes cloud, succès et activité de vos amis</caption>
+      <caption xml:lang="ja">インストール済みゲーム、クラウドセーブ、実績、フレンドのアクティビティを表示するSteamライブラリ</caption>
+      <caption xml:lang="zh-Hans">Steam 游戏库，展示已安装游戏、云存档状态、成就与好友动态</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.valvesoftware.Steam/screenshots/screenshot2.png</image>
+      <caption>Downloads manager tracking live network speed, disk throughput, and scheduled game updates</caption>
+      <caption xml:lang="de">Download-Manager mit Live-Netzwerkgeschwindigkeit, Festplattenauslastung und geplanten Spiele-Updates</caption>
+      <caption xml:lang="es">Gestor de descargas con velocidad de red en directo, uso del disco y actualizaciones programadas</caption>
+      <caption xml:lang="fr">Gestionnaire de téléchargements avec débit réseau en direct, activité disque et mises à jour planifiées</caption>
+      <caption xml:lang="ja">ネットワーク速度、ディスク使用率、予定されたアップデートを確認できるダウンロードマネージャー</caption>
+      <caption xml:lang="zh-Hans">下载管理器，实时显示网络速度、磁盘读写速率与计划更新队列</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.valvesoftware.Steam/screenshots/screenshot3.png</image>
+      <caption>In-game overlay with quick notes, achievement progress, guides, and friends chat</caption>
+      <caption xml:lang="de">In-Game-Overlay mit schnellen Notizen, Errungenschaftsfortschritt, Guides und Freundeschat</caption>
+      <caption xml:lang="es">Interfaz dentro del juego con notas rápidas, progreso de logros, guías y chat con amigos</caption>
+      <caption xml:lang="fr">Interface en jeu avec notes rapides, suivi des succès, guides et messagerie entre amis</caption>
+      <caption xml:lang="ja">メモ、実績の進捗、ガイド、フレンドチャットを素早く開けるゲーム内オーバーレイ</caption>
+      <caption xml:lang="zh-Hans">游戏中界面，支持快捷笔记、成就进度、社区指南与好友聊天</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">intense</content_attribute>
+    <content_attribute id="social-audio">intense</content_attribute>
+    <content_attribute id="money-purchasing">intense</content_attribute>
+  </content_rating>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.0.0.87" date="2026-06-26">
+      <url type="details">https://store.steampowered.com/news/app/593110</url>
+      <description>
+        <ul>
+          <li>Updated Steam client bootstrap and Steam Runtime (scout) libraries.</li>
+          <li>Refined Steam Input device rules to avoid log errors on wakeup attributes and improve Valve hidraw device handling.</li>
+          <li>Expanded controller detection across 8BitDo, Flydigi, DualSense Edge, Xbox Elite 2, and Nintendo Switch controllers.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.0.85" date="2025-09-30">
+      <description>
+        <ul>
+          <li>Updated Steam Linux launcher and Steam Runtime bootstrapper packages.</li>
+          <li>Improved launcher stability and controller device rules for modern Linux systems.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>bg</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>es_419</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nl</lang>
+    <lang>no</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">xwayland-required</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">xwayland-required,gpu-hardware-access,proprietary-extra-data</value>
+  </custom>
+</component>

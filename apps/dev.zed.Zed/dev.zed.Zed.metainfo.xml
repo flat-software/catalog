@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.zed.Zed</id>
+  <launchable type="desktop-id">dev.zed.Zed.desktop</launchable>
+  <name>Zed</name>
+  <summary>High-performance, multiplayer code editor written in Rust</summary>
+  <summary xml:lang="de">Blitzschneller Multiplayer-Code-Editor in Rust</summary>
+  <summary xml:lang="es">Editor de código ultrarrápido y colaborativo escrito en Rust</summary>
+  <summary xml:lang="fr">Éditeur de code haute performance et collaboratif écrit en Rust</summary>
+  <summary xml:lang="ja">Rustで開発された高速・マルチプレイヤー対応コードエディタ</summary>
+  <summary xml:lang="zh-Hans">使用 Rust 打造的高性能多人协作代码编辑器</summary>
+  <developer id="dev.zed">
+    <name>Zed Industries</name>
+  </developer>
+  <url type="homepage">https://zed.dev/</url>
+  <url type="help">https://zed.dev/docs/</url>
+  <url type="bugtracker">https://github.com/zed-industries/zed/issues</url>
+  <url type="vcs-browser">https://github.com/zed-industries/zed</url>
+  <project_license>GPL-3.0-or-later AND Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Zed is a next-generation code editor engineered from the ground up in Rust for instant startup, low-latency typing, and fluid 120 FPS GPU-accelerated rendering across large codebases.</p>
+    <p>Work seamlessly with built-in language servers, tree-sitter syntax highlighting, multibuffer project search, visual Git history and diffs, an integrated terminal, remote SSH editing, collaborative channels, and optional AI coding assistants.</p>
+    <p xml:lang="de">Zed ist ein moderner Code-Editor, der von Grund auf in Rust entwickelt wurde — für sofortigen Start, minimale Eingabelatenz und flüssiges, GPU-beschleunigtes Rendering selbst in großen Projekten.</p>
+    <p xml:lang="de">Arbeite produktiv mit integrierten Sprachservern, Tree-sitter-Syntaxhervorhebung, projektweiter Multibuffer-Suche, visuellem Git-Verlauf und Diffs, integriertem Terminal, Remote-SSH-Bearbeitung, gemeinsamen Kanälen und optionalen KI-Assistenten.</p>
+    <p xml:lang="es">Zed es un editor de código de nueva generación creado desde cero en Rust para ofrecer arranque instantáneo, escritura sin latencia y renderizado fluido acelerado por GPU incluso en proyectos grandes.</p>
+    <p xml:lang="es">Trabaja con servidores de lenguaje integrados, resaltado con tree-sitter, búsqueda multibuffer en todo el proyecto, historial visual y diffs de Git, terminal integrado, edición remota por SSH, canales colaborativos y asistentes de IA opcionales.</p>
+    <p xml:lang="fr">Zed est un éditeur de code nouvelle génération conçu en Rust pour offrir un démarrage instantané, une saisie ultra-réactive et un rendu fluide accéléré par le GPU, même sur de grands projets.</p>
+    <p xml:lang="fr">Profitez des serveurs de langage intégrés, de la coloration syntaxique tree-sitter, de la recherche multi-tampons, de l'historique et des diffs Git visuels, du terminal intégré, de l'édition distante par SSH, des salons collaboratifs et d'assistants IA en option.</p>
+    <p xml:lang="ja">ZedはRustでゼロから設計された次世代コードエディタです。瞬時の起動、低遅延なタイピング、大規模なコードベースでも滑らかなGPUアクセラレーション描画を実現します。</p>
+    <p xml:lang="ja">Language Serverやtree-sitterシンタックスハイライト、プロジェクト全体のマルチバッファ検索、視覚的なGit履歴と差分表示、統合ターミナル、リモートSSH編集、共同編集チャンネル、任意のAIコーディング支援まで一つに備えています。</p>
+    <p xml:lang="zh-Hans">Zed 是基于 Rust 从零打造的新一代代码编辑器，提供瞬间启动、超低延迟输入，以及在大型代码库中依然流畅的 GPU 加速渲染体验。</p>
+    <p xml:lang="zh-Hans">内置语言服务器、tree-sitter 语法高亮、跨项目多缓冲区搜索、可视化 Git 提交历史与差异对比、集成终端、远程 SSH 开发、多人协作频道以及可选的 AI 编程助手。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+    <category>TextEditor</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#E6ECF5</color>
+    <color type="primary" scheme_preference="dark">#1A1D24</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.zed.Zed/screenshots/screenshot1.png</image>
+      <caption>Code editor with Rust syntax highlighting and Project Panel in dark mode</caption>
+      <caption xml:lang="de">Code-Editor mit Rust-Syntaxhervorhebung und Projekt-Panel im Dunkelmodus</caption>
+      <caption xml:lang="es">Editor de código con resaltado de sintaxis Rust y panel de proyecto en modo oscuro</caption>
+      <caption xml:lang="fr">Éditeur de code avec coloration syntaxique Rust et panneau de projet en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのRustシンタックスハイライトとプロジェクトパネル</caption>
+      <caption xml:lang="zh-Hans">深色模式下的 Rust 语法高亮编辑器与项目面板</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.zed.Zed/screenshots/screenshot2.png</image>
+      <caption>Built-in Git commit graph, branch history, and project tree in light mode</caption>
+      <caption xml:lang="de">Integrierter Git-Commit-Graph, Branch-Verlauf und Projektbaum im Hellmodus</caption>
+      <caption xml:lang="es">Gráfico de commits de Git, historial de ramas y árbol del proyecto en modo claro</caption>
+      <caption xml:lang="fr">Graphe de commits Git intégré, historique des branches et arborescence du projet en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのGitコミットグラフ、ブランチ履歴、プロジェクトツリー</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的内置 Git 提交图、分支历史与项目文件树</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">moderate</content_attribute>
+    <content_attribute id="social-audio">moderate</content_attribute>
+  </content_rating>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.33.0" date="2026-12-16">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.33.0</url>
+      <description>
+        <ul>
+          <li>Added an action to open terminal output directly inside an editor buffer tab.</li>
+          <li>Expanded Mermaid diagram support in Markdown preview and accelerated editing inside multibuffers.</li>
+          <li>Added experimental controls for automatic npm package downloads and improved agent thread import and streaming performance.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.32.0" date="2026-12-09">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.32.0</url>
+      <description>
+        <ul>
+          <li>Added a toolbar picker in single-file Git diffs to switch between uncommitted, unstaged, and staged changes.</li>
+          <li>Added side-by-side comparison while previewing themes in the theme picker.</li>
+          <li>Improved scrolling smoothness with Git blame enabled and reduced memory usage across large repositories.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access,secret-service-keyring</value>
+  </custom>
+</component>

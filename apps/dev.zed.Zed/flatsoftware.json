@@ -1,0 +1,37 @@
+{
+  "id": "dev.zed.Zed",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "dev.zed.Zed.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access",
+      "secret-service-keyring"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with smooth GPU-accelerated display scaling and automatic updates. Connects cleanly to your local developer tools and terminals without requesting blanket access to your home folder.",
+    "why_flatport_i18n": {
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un rendu fluide accéléré par le GPU et des mises à jour automatiques. Se connecte à vos outils de développement et terminaux locaux sans demander un accès global à votre dossier personnel.",
+      "de": "Für Intel-, AMD- und ARM-Computer mit flüssiger, GPU-beschleunigter Darstellung und automatischen Updates. Verbindet sich sauber mit deinen lokalen Entwicklertools und Terminals, ohne pauschalen Zugriff auf deinen persönlichen Ordner zu verlangen.",
+      "es": "Disponible para equipos Intel, AMD y ARM con escalado fluido acelerado por GPU y actualizaciones automáticas. Se conecta con tus herramientas de desarrollo y terminales locales sin pedir acceso completo a tu carpeta personal.",
+      "ja": "Intel・AMD・ARM に対応し、GPUアクセラレーションによる滑らかな表示と自動アップデートを備えています。ホームフォルダ全体へのアクセスを求めずに、ローカルの開発ツールやターミナルと連携できます。",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，具备 GPU 加速的流畅高分屏渲染与自动更新。无需申请整个主目录访问权限，即可顺畅连接本地开发工具与终端。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png"
+    ]
+  }
+}
