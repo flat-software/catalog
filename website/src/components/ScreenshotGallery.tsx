@@ -121,14 +121,12 @@ const TrailerBadge = tiwi.div`
   items-center
   gap-1.5
   rounded-full
-  bg-black/60
+  bg-black/55
   px-3
-  py-1
+  py-1.5
   text-xs
   font-medium
-  text-white/95
-  ring-1
-  ring-white/15
+  text-white
   backdrop-blur-sm
 `;
 
@@ -257,23 +255,11 @@ const CaptionBar = tiwi.div`
   px-4
   py-2.5
   text-xs
+  leading-4
   text-zinc-600
   dark:border-zinc-800
   dark:bg-zinc-900
   dark:text-zinc-300
-`;
-
-const ResolutionPill = tiwi.span`
-  shrink-0
-  rounded-md
-  bg-stone-100
-  px-2
-  py-0.5
-  font-mono
-  text-[11px]
-  text-zinc-500
-  dark:bg-zinc-800
-  dark:text-zinc-400
 `;
 
 const ThumbStrip = tiwi.div`
@@ -553,19 +539,19 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
           src={video.poster_url}
           alt={caption}
           draggable={false}
-          loading="lazy"
+          loading={isActive ? "eager" : "lazy"}
           className="size-full object-contain select-none"
         />
       ) : null}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-black/25" />
       <TrailerBadge>
-        <Play size={11} className="fill-current" />
+        <Play size={12} className="fill-current" />
         <span>
           <Trans>Trailer</Trans>
         </span>
         {durationLabel ? (
-          <span className="font-mono text-[11px] text-white/80">
-            · {durationLabel}
+          <span className="tabular-nums text-white/75">
+            {durationLabel}
           </span>
         ) : null}
       </TrailerBadge>
@@ -597,7 +583,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     [screenshots, resolved]
   );
 
-  // Place video trailers right after the default hero screenshot so visitors immediately spot them
+  // Place video trailers first so visitors can play them immediately
   const galleryItems = useMemo<GalleryItem[]>(() => {
     const shotItems: GalleryItem[] = orderedScreenshots.map((shot, shotIndex) => ({
       kind: "screenshot",
@@ -611,13 +597,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       video,
       videoIndex,
     }));
-    if (videoItems.length === 0) {
-      return shotItems;
-    }
-    if (shotItems.length === 0) {
-      return videoItems;
-    }
-    return [shotItems[0], ...videoItems, ...shotItems.slice(1)];
+    return [...videoItems, ...shotItems];
   }, [orderedScreenshots, videos]);
 
   const [index, setIndex] = useState(0);
@@ -933,8 +913,6 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
   const current = galleryItems[index] ?? galleryItems[0];
   const caption = getItemCaption(current);
-  const currentDuration =
-    current.kind === "video" ? formatVideoDuration(current.video.duration) : null;
 
   const prev = () => goTo(index - 1);
   const next = () => goTo(index + 1);
@@ -1001,16 +979,11 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         </StageFrame>
         <CaptionBar>
           <span className="truncate">{caption}</span>
-          <div className="flex items-center gap-2 shrink-0">
-            {hasMultiple ? (
-              <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                {index + 1} / {galleryItems.length}
-              </span>
-            ) : null}
-            {currentDuration ? (
-              <ResolutionPill>{currentDuration}</ResolutionPill>
-            ) : null}
-          </div>
+          {hasMultiple ? (
+            <span className="shrink-0 font-mono text-[11px] leading-4 text-zinc-400 dark:text-zinc-500">
+              {index + 1} / {galleryItems.length}
+            </span>
+          ) : null}
         </CaptionBar>
       </Stage>
 
