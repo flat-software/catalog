@@ -213,6 +213,19 @@ const CATEGORY_MAP: Record<string, string> = {
   System: "Utilities",
   Education: "Reading & Notes",
   Literature: "Reading & Notes",
+  Game: "Games",
+  ActionGame: "Games",
+  AdventureGame: "Games",
+  ArcadeGame: "Games",
+  BoardGame: "Games",
+  CardGame: "Games",
+  Emulator: "Games",
+  KidsGame: "Games",
+  LogicGame: "Games",
+  RolePlaying: "Games",
+  Simulation: "Games",
+  SportsGame: "Games",
+  StrategyGame: "Games",
 };
 
 export function getPrimaryCategory(categories: string[]): string {
