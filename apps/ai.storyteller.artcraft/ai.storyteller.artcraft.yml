@@ -6,10 +6,8 @@ command: artcraft
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
 

@@ -6,10 +6,8 @@ command: zapfast
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=all
   - --talk-name=org.freedesktop.portal.Desktop

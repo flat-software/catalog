@@ -6,10 +6,8 @@ command: spotifast
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --socket=pulseaudio
   - --device=dri
   # Soloist's private audio route, for its equalizer and visualizers.

@@ -6,10 +6,8 @@ command: yaak-app-client
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --talk-name=org.freedesktop.Notifications
   - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1

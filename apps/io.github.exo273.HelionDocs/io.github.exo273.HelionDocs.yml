@@ -1,0 +1,48 @@
+app-id: io.github.exo273.HelionDocs
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: helion-docs
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/helion-docs/cargo
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: helion-docs
+    buildsystem: simple
+    build-commands:
+      - mkdir -p .flatpak-lib
+      - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
+      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline
+      - install -Dm755 target/release/helion-docs /app/bin/helion-docs
+      - install -Dm644 io.github.exo273.HelionDocs.desktop /app/share/applications/io.github.exo273.HelionDocs.desktop
+      - install -Dm644 io.github.exo273.HelionDocs.metainfo.xml /app/share/metainfo/io.github.exo273.HelionDocs.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.exo273.HelionDocs.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionDocs.png
+    sources:
+      - type: archive
+        url: https://github.com/exo273/helion-docs/archive/refs/tags/v1.0.0-rc.6.tar.gz
+        sha256: 6409c8e6001acd3b575198988650e7d2c7e71871d3a351ba99ce54524cb0332e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/exo273/helion-docs/releases
+          version-query: .[0].tag_name | ltrimstr("v")
+          url-query: '"https://github.com/exo273/helion-docs/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: io.github.exo273.HelionDocs.desktop
+      - type: file
+        path: io.github.exo273.HelionDocs.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

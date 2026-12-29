@@ -1,0 +1,38 @@
+{
+  "id": "io.github.exo273.HelionSlides",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.exo273.HelionSlides.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/slides-light.png",
+      "screenshots/slides-dark.png",
+      "screenshots/materials-light.png",
+      "screenshots/materials-dark.png"
+    ],
+    "screenshot_upgrade_pending": true,
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with GPU material acceleration, bundled diagram engines, and strict privacy protection—only accessing the decks you choose to open.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit GPU-Materialbeschleunigung, integrierten Diagramm-Engines und starkem Datenschutz — greift nur auf ausgewählte Dateien zu.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con materiales acelerados por GPU, motores de diagramas incluidos y privacidad estricta: solo accede a los archivos que elijas abrir.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec matériaux accélérés par GPU, moteurs de diagrammes intégrés et confidentialité stricte : n'accède qu'aux fichiers ouverts.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、GPU マテリアル加速、内蔵図表エンジン、開くファイルのみにアクセスする厳格なプライバシー保護を備えています。",
+      "ko": "Intel·AMD·ARM 컴퓨터용으로 소스에서 빌드되었으며 GPU 재질 가속, 내장 다이어그램 엔진, 선택한 파일에만 접근하는 강력한 개인정보 보호를 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持 GPU 材质加速与内置图表引擎，并提供严格隐私保护——仅访问你选择打开的演示文稿。"
+    }
+  }
+}
