@@ -1,0 +1,31 @@
+{
+  "zones": {
+    "flatport.org": {
+      "dnssec": true,
+      "settings": {
+        "browser_cache_ttl": 0,
+        "ssl": "strict",
+        "always_use_https": "on",
+        "min_tls_version": "1.2",
+        "tls_1_3": "on",
+        "automatic_https_rewrites": "on",
+        "security_header": {
+          "strict_transport_security": {
+            "enabled": true,
+            "max_age": 31536000,
+            "include_subdomains": true,
+            "preload": false,
+            "nosniff": true
+          }
+        },
+        "email_obfuscation": "off",
+        "early_hints": "on",
+        "brotli": "on",
+        "http2": "on",
+        "http3": "on",
+        "rocket_loader": "off",
+        "always_online": "off"
+      }
+    }
+  }
+}
