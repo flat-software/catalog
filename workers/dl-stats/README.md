@@ -4,7 +4,7 @@ Thin Cloudflare Worker fronting the Flatport OSTree R2 bucket (`catalog`) on `dl
 
 - Direct R2 object serving (`GET` / `HEAD`) with `ETag`, `304 Not Modified`, HTTP `Range` (`206 Partial Content` / `416`), CORS for `/media/*` trailers and `/stats/*`, and per-path `Cache-Control` headers.
 - Privacy-preserving install & update telemetry via Cloudflare Workers Analytics Engine (`flatport_downloads` dataset).
-- Hourly watermarked UTC daily rollups (`0 * * * *`) stored in **Cloudflare D1** (`daily_stats` + `rollup_watermarks`, managed by **Drizzle ORM v1**), mirrored as daily JSON backups in R2 (`stats/daily/YYYY-MM-DD.json`), and summarized into durable 30-day + all-time totals in R2 (`stats/totals.json`).
+- Hourly watermarked UTC daily rollups (`5 * * * *`) stored in **Cloudflare D1** (`daily_stats` + `rollup_watermarks`, managed by **Drizzle ORM v1**), mirrored as daily JSON backups in R2 (`stats/daily/YYYY-MM-DD.json`), and summarized into durable 30-day + all-time totals in R2 (`stats/totals.json`).
 
 ## Privacy Model
 

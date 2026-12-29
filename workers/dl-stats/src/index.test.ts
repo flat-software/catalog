@@ -385,6 +385,26 @@ test("computeDaysToRollup picks up after last finalized day with exact UTC range
       ["2026-12-29", false],
     ],
   );
+
+  // Within the 5-minute grace buffer right after midnight (00:02 UTC), yesterday stays unfinalized
+  // so the 00:05 UTC cron catches any late-settling Analytics Engine events before locking it
+  const rightAfterMidnight = computeDaysToRollup(new Date("2026-12-30T00:02:00Z"), "2026-12-28");
+  assert.deepEqual(
+    rightAfterMidnight.map((w) => [w.day, w.windowEnd, w.finalized]),
+    [
+      ["2026-12-29", "2026-12-30T00:00:00Z", false],
+      ["2026-12-30", "2026-12-30T00:02:00Z", false],
+    ],
+  );
+
+  const afterGrace = computeDaysToRollup(new Date("2026-12-30T00:05:00Z"), "2026-12-28");
+  assert.deepEqual(
+    afterGrace.map((w) => [w.day, w.windowEnd, w.finalized]),
+    [
+      ["2026-12-29", "2026-12-30T00:00:00Z", true],
+      ["2026-12-30", "2026-12-30T00:05:00Z", false],
+    ],
+  );
 });
 
 function createSqliteD1Adapter(sqlite: DatabaseSync): AnyD1Database {
