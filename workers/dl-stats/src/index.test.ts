@@ -577,3 +577,100 @@ test("refreshTotalsInR2 writes watermarked daily rows via Drizzle to D1, daily J
     updates_total: 0,
   });
 });
+
+test("in-worker caches.default serves HITs with zero R2 reads while still counting telemetry", async () => {
+  resetCommitMapCache();
+  const enc = new TextEncoder();
+  const hexCommit = "11".repeat(32);
+  const commitKey = `repo/objects/${hexCommit.slice(0, 2)}/${hexCommit.slice(2)}.commit`;
+  const commitMap = {
+    commits: {
+      [hexCommit]: { app_id: "org.flatport.Cached", arch: "x86_64", branch: "stable" },
+    },
+  };
+  let r2GetCalls = 0;
+  const baseBucket = createMockBucket({
+    "repo/flatport-commit-map.json": enc.encode(JSON.stringify(commitMap)),
+    [commitKey]: enc.encode("commit-bytes"),
+  });
+  const countingBucket: R2BucketLike = {
+    head: (k) => baseBucket.head(k),
+    put: (k, v, o) => baseBucket.put(k, v, o),
+    list: (o) => baseBucket.list!(o),
+    async get(k, o) {
+      if (k === commitKey) r2GetCalls += 1;
+      return baseBucket.get(k, o);
+    },
+  };
+
+  const events: Array<{ blobs?: unknown[] }> = [];
+  const env: Env = {
+    R2_CATALOG: countingBucket,
+    FLATPORT_STATS: {
+      writeDataPoint(ev) {
+        if (ev) events.push(ev);
+      },
+    },
+  };
+
+  const store = new Map<string, { body: Uint8Array; status: number; headers: Headers }>();
+  const mockCache = {
+    async match(req: Request) {
+      const hit = store.get(req.url);
+      if (!hit) return undefined;
+      return new Response(hit.body.slice(), { status: hit.status, headers: new Headers(hit.headers) });
+    },
+    async put(req: Request, res: Response) {
+      const buf = new Uint8Array(await res.arrayBuffer());
+      store.set(req.url, { body: buf, status: res.status, headers: new Headers(res.headers) });
+    },
+  };
+
+  const origCaches = (globalThis as { caches?: unknown }).caches;
+  (globalThis as { caches?: unknown }).caches = { default: mockCache };
+  try {
+    const pending: Promise<unknown>[] = [];
+    const ctx = { waitUntil(p: Promise<unknown>) { pending.push(p); } };
+
+    // 1st GET -> MISS (reads R2, populates cache, records telemetry)
+    const r1 = await worker.fetch(
+      new Request(`https://dl.flatport.org/${commitKey}`) as IncomingRequest,
+      env,
+      ctx,
+    );
+    await Promise.all(pending.splice(0));
+    assert.equal(r1.status, 200);
+    assert.equal(r1.headers.get("x-flatport-cache"), "MISS");
+    assert.equal(await r1.text(), "commit-bytes");
+    assert.equal(r2GetCalls, 1);
+    assert.equal(events.length, 1);
+
+    // 2nd GET -> HIT (0 additional R2 reads, STILL records telemetry!)
+    const r2 = await worker.fetch(
+      new Request(`https://dl.flatport.org/${commitKey}`) as IncomingRequest,
+      env,
+      ctx,
+    );
+    await Promise.all(pending.splice(0));
+    assert.equal(r2.status, 200);
+    assert.equal(r2.headers.get("x-flatport-cache"), "HIT");
+    assert.equal(await r2.text(), "commit-bytes");
+    assert.equal(r2GetCalls, 1);
+    assert.equal(events.length, 2);
+
+    // 3rd GET with matching If-None-Match -> 304 from edge cache (0 R2 reads, no duplicate telemetry)
+    const r3 = await worker.fetch(
+      new Request(`https://dl.flatport.org/${commitKey}`, {
+        headers: { "If-None-Match": r2.headers.get("etag")! },
+      }) as IncomingRequest,
+      env,
+      ctx,
+    );
+    assert.equal(r3.status, 304);
+    assert.equal(r3.headers.get("x-flatport-cache"), "HIT");
+    assert.equal(r2GetCalls, 1);
+    assert.equal(events.length, 2);
+  } finally {
+    (globalThis as { caches?: unknown }).caches = origCaches;
+  }
+});
