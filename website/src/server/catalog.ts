@@ -1093,8 +1093,11 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
 
   if (copyMedia) {
     gpgKey = readRepoGpgKey(publicDir);
-    fs.rmSync(mediaDir, {recursive: true, force: true});
     fs.mkdirSync(mediaDir, {recursive: true});
+    for (const entry of fs.readdirSync(mediaDir, {withFileTypes: true})) {
+      if (entry.name === "og") continue;
+      fs.rmSync(path.join(mediaDir, entry.name), {recursive: true, force: true});
+    }
     fs.rmSync(flatpakRefsDir, {recursive: true, force: true});
     fs.mkdirSync(flatpakRefsDir, {recursive: true});
   }
@@ -1261,6 +1264,24 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         : null;
 
     const buildReports = buildReportsMap[meta.id] ?? [];
+    const primarySizeReport =
+      buildReports.find(
+        (r) => r.arch === "x86_64" && (r.installed_size != null || r.download_size != null)
+      ) ??
+      buildReports.find((r) => r.installed_size != null || r.download_size != null) ??
+      null;
+    const installedSize =
+      typeof primarySizeReport?.installed_size === "number" &&
+      Number.isFinite(primarySizeReport.installed_size) &&
+      primarySizeReport.installed_size > 0
+        ? primarySizeReport.installed_size
+        : null;
+    const downloadSize =
+      typeof primarySizeReport?.download_size === "number" &&
+      Number.isFinite(primarySizeReport.download_size) &&
+      primarySizeReport.download_size > 0
+        ? primarySizeReport.download_size
+        : null;
 
     apps.push({
       id: meta.id,
@@ -1296,6 +1317,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,
+      ...(installedSize !== null ? {installed_size: installedSize} : {}),
+      ...(downloadSize !== null ? {download_size: downloadSize} : {}),
       ...(buildReports.length > 0 ? {build_reports: buildReports} : {}),
     });
   }

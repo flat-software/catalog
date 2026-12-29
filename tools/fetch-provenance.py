@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Fetch per-app build provenance and audit reports from dl.flatport.org.
+"""Fetch per-app build provenance, audit reports, and package sizes from dl.flatport.org.
 
 Reads `flatport-commit-map.json`, fetches each commit's `audit.json` in parallel,
 deduplicates multiple commits per (app_id, arch) by choosing the latest `checked_at`,
-and writes a deterministic snapshot to `website/src/data/provenance.json`.
+extracts exact `installed_size` and `download_size` (in bytes, including `extra-data`
+payloads) from the OSTree repo `summary` (`xa.cache`) with per-commit `.commit`
+GVariant fallback, and writes a deterministic snapshot to `website/src/data/provenance.json`.
 """
 
 from __future__ import annotations
 
 import argparse
+import configparser
 import http.client
 import json
 import ssl
+import struct
 import sys
 import threading
 import time
@@ -23,7 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_COMMIT_MAP_URL = "https://dl.flatport.org/repo/flatport-commit-map.json"
+DEFAULT_REPO_BASE_URL = "https://dl.flatport.org/repo"
+DEFAULT_COMMIT_MAP_URL = f"{DEFAULT_REPO_BASE_URL}/flatport-commit-map.json"
 DEFAULT_PROVENANCE_BASE_URL = "https://dl.flatport.org/provenance/commits"
 DEFAULT_OUT = ROOT / "website" / "src" / "data" / "provenance.json"
 ATTESTATIONS_URL = "https://github.com/flatport/catalog/attestations"
@@ -31,6 +36,322 @@ USER_AGENT = "flatport-catalog-sync/1.0"
 ARCH_ORDER = ("x86_64", "aarch64")
 _THREAD_LOCAL = threading.local()
 _SSL_CONTEXT = ssl.create_default_context()
+
+# Pure-Python GVariant decoder for OSTree summary and commit objects.
+# Spec: https://docs.gtk.org/glib/gvariant-format-strings.html
+_GV_FIXED_BASIC: dict[str, tuple[int, int, str]] = {
+    "b": (1, 1, "?"),
+    "y": (1, 1, "B"),
+    "n": (2, 2, "<h"),
+    "q": (2, 2, "<H"),
+    "i": (4, 4, "<i"),
+    "u": (4, 4, "<I"),
+    "h": (4, 4, "<i"),
+    "x": (8, 8, "<q"),
+    "t": (8, 8, "<Q"),
+    "d": (8, 8, "<d"),
+}
+_OSTREE_SUMMARY_SIG = "(a(s(taya{sv}))a{sv})"
+_OSTREE_COMMIT_SIG = "(a{sv}aya(say)sstayay)"
+
+
+def _gv_round_up(value: int, align: int) -> int:
+    return (value + align - 1) & ~(align - 1)
+
+
+def _gv_split_type(sig: str, idx: int = 0) -> tuple[str, int]:
+    ch = sig[idx]
+    if ch in _GV_FIXED_BASIC or ch in ("s", "o", "g", "v"):
+        return sig[idx : idx + 1], idx + 1
+    if ch in ("a", "m"):
+        inner, nxt = _gv_split_type(sig, idx + 1)
+        return ch + inner, nxt
+    if ch == "(":
+        cur = idx + 1
+        while sig[cur] != ")":
+            _, cur = _gv_split_type(sig, cur)
+        return sig[idx : cur + 1], cur + 1
+    if ch == "{":
+        cur = idx + 1
+        _, cur = _gv_split_type(sig, cur)
+        _, cur = _gv_split_type(sig, cur)
+        if sig[cur] != "}":
+            raise ValueError(f"Unterminated dict entry in GVariant signature {sig!r}")
+        return sig[idx : cur + 1], cur + 1
+    raise ValueError(f"Unsupported GVariant type character {ch!r} in {sig!r}")
+
+
+def _gv_tuple_children(sig: str) -> list[str]:
+    children: list[str] = []
+    cur = 1
+    end = len(sig) - 1
+    while cur < end:
+        child, cur = _gv_split_type(sig, cur)
+        children.append(child)
+    return children
+
+
+def _gv_type_info(sig: str) -> tuple[int, int | None]:
+    """Return (alignment, fixed_size_or_None) for a GVariant type signature."""
+    ch = sig[0]
+    if ch in _GV_FIXED_BASIC:
+        align, size, _ = _GV_FIXED_BASIC[ch]
+        return align, size
+    if ch in ("s", "o", "g"):
+        return 1, None
+    if ch == "v":
+        return 8, None
+    if ch in ("a", "m"):
+        align, _ = _gv_type_info(sig[1:])
+        return align, None
+    if ch in ("(", "{"):
+        children = _gv_tuple_children(sig)
+        if not children:
+            return 1, 1
+        align = 1
+        fixed = True
+        pos = 0
+        for child in children:
+            ca, cs = _gv_type_info(child)
+            if ca > align:
+                align = ca
+            if cs is None:
+                fixed = False
+            elif fixed:
+                pos = _gv_round_up(pos, ca) + cs
+        if fixed:
+            return align, _gv_round_up(pos, align)
+        return align, None
+    raise ValueError(f"Unsupported GVariant signature {sig!r}")
+
+
+def _gv_offset_size(length: int) -> int:
+    if length <= 0xFF:
+        return 1
+    if length <= 0xFFFF:
+        return 2
+    if length <= 0xFFFFFFFF:
+        return 4
+    return 8
+
+
+def _gv_read_offset(buf: memoryview, pos: int, osz: int) -> int:
+    return int.from_bytes(buf[pos : pos + osz], "little")
+
+
+def decode_gvariant(sig: str, raw: bytes | memoryview) -> object:
+    """Decode a little-endian GVariant binary buffer according to `sig`."""
+    buf = raw if isinstance(raw, memoryview) else memoryview(raw)
+    ch = sig[0]
+    if ch in _GV_FIXED_BASIC:
+        _, size, fmt = _GV_FIXED_BASIC[ch]
+        if len(buf) < size:
+            raise ValueError(f"Truncated GVariant {sig!r}: need {size} bytes, got {len(buf)}")
+        return struct.unpack(fmt, buf[:size])[0]
+    if ch in ("s", "o", "g"):
+        data = bytes(buf[:-1] if len(buf) > 0 and buf[-1] == 0 else buf)
+        return data.decode("utf-8", errors="replace")
+    if ch == "v":
+        raw_bytes = bytes(buf)
+        sep = raw_bytes.rfind(b"\x00")
+        if sep < 0:
+            raise ValueError("Invalid GVariant variant: missing NUL separator")
+        inner_sig = raw_bytes[sep + 1 :].decode("ascii")
+        return decode_gvariant(inner_sig, buf[:sep])
+    if ch == "m":
+        if len(buf) == 0:
+            return None
+        inner = sig[1:]
+        _, fs = _gv_type_info(inner)
+        return decode_gvariant(inner, buf if fs is not None else buf[:-1])
+    if ch == "a":
+        inner = sig[1:]
+        if inner == "y":
+            return bytes(buf)
+        ia, ifs = _gv_type_info(inner)
+        if len(buf) == 0:
+            return {} if inner.startswith("{") else []
+        items: list[object] = []
+        if ifs is not None:
+            if ifs > 0:
+                count = len(buf) // ifs
+                for i in range(count):
+                    items.append(decode_gvariant(inner, buf[i * ifs : (i + 1) * ifs]))
+        else:
+            osz = _gv_offset_size(len(buf))
+            if len(buf) < osz:
+                raise ValueError("Truncated variable-width GVariant array")
+            last_end = _gv_read_offset(buf, len(buf) - osz, osz)
+            if last_end > len(buf) or (len(buf) - last_end) % osz != 0:
+                raise ValueError(f"Corrupt GVariant array frame table (last_end={last_end}, len={len(buf)})")
+            count = (len(buf) - last_end) // osz
+            pos = 0
+            for i in range(count):
+                end = _gv_read_offset(buf, last_end + i * osz, osz)
+                start = _gv_round_up(pos, ia)
+                items.append(decode_gvariant(inner, buf[start:end]))
+                pos = end
+        if inner.startswith("{"):
+            return dict(items)  # type: ignore[arg-type]
+        return items
+    if ch in ("(", "{"):
+        children = _gv_tuple_children(sig)
+        if not children:
+            return ()
+        n_children = len(children)
+        child_infos = [_gv_type_info(child) for child in children]
+        osz = _gv_offset_size(len(buf))
+        var_non_last = sum(1 for i in range(n_children - 1) if child_infos[i][1] is None)
+        end_of_data = len(buf) - var_non_last * osz
+        offset_cursor = len(buf)
+        pos = 0
+        out: list[object] = []
+        for i, (child, (ca, cs)) in enumerate(zip(children, child_infos)):
+            pos = _gv_round_up(pos, ca)
+            if cs is not None:
+                out.append(decode_gvariant(child, buf[pos : pos + cs]))
+                pos += cs
+            else:
+                if i == n_children - 1:
+                    end = end_of_data
+                else:
+                    offset_cursor -= osz
+                    end = _gv_read_offset(buf, offset_cursor, osz)
+                out.append(decode_gvariant(child, buf[pos:end]))
+                pos = end
+        return tuple(out)
+    raise ValueError(f"Unsupported GVariant signature {sig!r}")
+
+
+def _ostree_be64(value: object) -> int | None:
+    """Convert an OSTree/Flatpak big-endian uint64 stored in a GVariant `t` to host int."""
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        return None
+    try:
+        return int.from_bytes(value.to_bytes(8, "little"), "big")
+    except OverflowError:
+        return None
+
+
+def _extra_data_unaccounted_installed_bytes(metadata_ini: str) -> int:
+    """Sum extra-data payload bytes not already counted in `xa.installed-size`.
+
+    Flatpak's `xa.cache` adds each extra-data source's `size` into `download_size`,
+    and only adds `installed-size` into `installed_size`. When `installed-size` is
+    omitted (0), `xa.cache`'s `installed_size` only reflects the tiny OSTree wrapper,
+    so we add the downloaded payload `size` as a realistic lower-bound disk footprint.
+    """
+    if "[Extra Data]" not in metadata_ini:
+        return 0
+    parser = configparser.RawConfigParser(strict=False)
+    try:
+        parser.read_string(metadata_ini)
+    except configparser.Error:
+        return 0
+    if not parser.has_section("Extra Data"):
+        return 0
+    sec = parser["Extra Data"]
+    extra_bytes = 0
+    for key, raw_val in sec.items():
+        if key == "size" or (key.startswith("size") and key[4:].isdigit()):
+            suffix = key[4:]
+            try:
+                dl_size = int(raw_val.strip())
+            except ValueError:
+                continue
+            raw_inst = sec.get(f"installed-size{suffix}", "0")
+            try:
+                inst_size = int(raw_inst.strip())
+            except ValueError:
+                inst_size = 0
+            if inst_size <= 0 and dl_size > 0:
+                extra_bytes += dl_size
+    return extra_bytes
+
+
+def parse_ostree_summary_sizes(
+    summary_bytes: bytes,
+) -> tuple[dict[str, tuple[int | None, int | None]], dict[tuple[str, str], tuple[int | None, int | None]]]:
+    """Extract (installed_size, download_size) maps from an OSTree `summary` GVariant.
+
+    Returns:
+      - by_commit: commit_hash -> (installed_size, download_size)
+      - by_app_arch: (app_id, arch) -> (installed_size, download_size) for `app/<id>/<arch>/stable`
+    """
+    decoded = decode_gvariant(_OSTREE_SUMMARY_SIG, summary_bytes)
+    if not isinstance(decoded, tuple) or len(decoded) != 2:
+        raise ValueError("Unexpected OSTree summary GVariant shape")
+    refs, meta = decoded
+    if not isinstance(refs, list) or not isinstance(meta, dict):
+        raise ValueError("Missing refs or metadata in OSTree summary")
+
+    ref_to_commit: dict[str, str] = {}
+    for entry in refs:
+        if not isinstance(entry, tuple) or len(entry) != 2:
+            continue
+        ref_name, ref_val = entry
+        if isinstance(ref_name, str) and isinstance(ref_val, tuple) and len(ref_val) >= 2:
+            csum = ref_val[1]
+            if isinstance(csum, (bytes, bytearray)) and len(csum) == 32:
+                ref_to_commit[ref_name] = bytes(csum).hex()
+
+    xa_cache = meta.get("xa.cache")
+    if not isinstance(xa_cache, dict):
+        raise ValueError("Missing 'xa.cache' metadata in OSTree summary")
+
+    by_commit: dict[str, tuple[int | None, int | None]] = {}
+    by_app_arch: dict[tuple[str, str], tuple[int | None, int | None]] = {}
+
+    for ref_name, cache_val in xa_cache.items():
+        if not isinstance(ref_name, str) or not ref_name.startswith("app/"):
+            continue
+        if not isinstance(cache_val, tuple) or len(cache_val) < 2:
+            continue
+        inst = _ostree_be64(cache_val[0])
+        dl = _ostree_be64(cache_val[1])
+        meta_ini = cache_val[2] if len(cache_val) > 2 and isinstance(cache_val[2], str) else ""
+        if inst is not None:
+            inst += _extra_data_unaccounted_installed_bytes(meta_ini)
+        sizes = (
+            inst if inst is not None and inst > 0 else None,
+            dl if dl is not None and dl > 0 else None,
+        )
+        commit_hash = ref_to_commit.get(ref_name)
+        if commit_hash:
+            by_commit[commit_hash] = sizes
+        parts = ref_name.split("/")
+        if len(parts) == 4 and parts[0] == "app" and parts[3] == "stable":
+            by_app_arch[(parts[1], parts[2])] = sizes
+
+    return by_commit, by_app_arch
+
+
+def parse_ostree_commit_sizes(commit_bytes: bytes) -> tuple[int | None, int | None]:
+    """Extract (installed_size, download_size) directly from an OSTree `.commit` GVariant."""
+    decoded = decode_gvariant(_OSTREE_COMMIT_SIG, commit_bytes)
+    if not isinstance(decoded, tuple) or not decoded or not isinstance(decoded[0], dict):
+        raise ValueError("Unexpected OSTree commit GVariant shape")
+    meta = decoded[0]
+
+    inst = _ostree_be64(meta.get("xa.installed-size"))
+    dl = _ostree_be64(meta.get("xa.download-size"))
+
+    extra_sources = meta.get("xa.extra-data-sources")
+    if isinstance(extra_sources, list):
+        for source in extra_sources:
+            if not isinstance(source, tuple) or len(source) < 3:
+                continue
+            ed_dl = _ostree_be64(source[1]) or 0
+            ed_inst = _ostree_be64(source[2]) or 0
+            if dl is not None and ed_dl > 0:
+                dl += ed_dl
+            if inst is not None:
+                inst += ed_inst if ed_inst > 0 else ed_dl
+
+    return (
+        inst if inst is not None and inst > 0 else None,
+        dl if dl is not None and dl > 0 else None,
+    )
 
 
 def _parse_iso_timestamp(value: str | None) -> float:
@@ -73,10 +394,14 @@ def _reset_keepalive_conn(host: str, port: int | None) -> None:
             pass
 
 
-def _fetch_once(url: str, timeout: float) -> tuple[object | None, int | None, str | None, bool]:
-    """Return (parsed_json, status_code, error_message, retryable)."""
+def _fetch_bytes_once(
+    url: str,
+    timeout: float,
+    accept: str = "*/*",
+) -> tuple[bytes | None, int | None, str | None, bool]:
+    """Return (raw_bytes, status_code, error_message, retryable)."""
     headers = {
-        "Accept": "application/json",
+        "Accept": accept,
         "User-Agent": USER_AGENT,
     }
     parsed = urllib.parse.urlsplit(url)
@@ -94,38 +419,35 @@ def _fetch_once(url: str, timeout: float) -> tuple[object | None, int | None, st
                 # Fall back to urllib for redirects
                 _reset_keepalive_conn(parsed.hostname, parsed.port)
             elif status == 200:
-                return json.loads(body.decode("utf-8")), status, None, False
+                return body, status, None, False
             else:
                 retryable = status in (429, 500, 502, 503, 504)
                 return None, status, f"HTTP {status} fetching {url}", retryable
         except (http.client.HTTPException, OSError, TimeoutError) as exc:
             _reset_keepalive_conn(parsed.hostname, parsed.port)
             return None, None, f"Failed to fetch {url}: {exc}", True
-        except ValueError as exc:
-            return None, 200, f"Invalid JSON from {url}: {exc}", False
 
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8")), getattr(resp, "status", 200), None, False
+            return resp.read(), getattr(resp, "status", 200), None, False
     except urllib.error.HTTPError as exc:
         retryable = exc.code in (429, 500, 502, 503, 504)
         return None, exc.code, f"HTTP {exc.code} fetching {url}", retryable
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return None, None, f"Failed to fetch {url}: {exc}", True
-    except ValueError as exc:
-        return None, None, f"Invalid JSON from {url}: {exc}", False
 
 
-def fetch_json(
+def fetch_bytes(
     url: str,
     timeout: float = 15.0,
     retries: int = 2,
-) -> tuple[object | None, int | None, str | None]:
+    accept: str = "*/*",
+) -> tuple[bytes | None, int | None, str | None]:
     last_status: int | None = None
     last_err: str | None = None
     for attempt in range(retries + 1):
-        data, status, err, retryable = _fetch_once(url, timeout=timeout)
+        data, status, err, retryable = _fetch_bytes_once(url, timeout=timeout, accept=accept)
         if err is None:
             return data, status, None
         last_status, last_err = status, err
@@ -133,6 +455,35 @@ def fetch_json(
             break
         time.sleep(0.5 * (attempt + 1))
     return None, last_status, last_err
+
+
+def fetch_json(
+    url: str,
+    timeout: float = 15.0,
+    retries: int = 2,
+) -> tuple[object | None, int | None, str | None]:
+    raw, status, err = fetch_bytes(url, timeout=timeout, retries=retries, accept="application/json")
+    if err is not None or raw is None:
+        return None, status, err
+    try:
+        return json.loads(raw.decode("utf-8")), status, None
+    except ValueError as exc:
+        return None, status, f"Invalid JSON from {url}: {exc}"
+
+
+def fetch_commit_sizes(
+    commit_hash: str,
+    repo_base_url: str,
+    timeout: float,
+) -> tuple[tuple[int | None, int | None], str | None]:
+    commit_url = f"{repo_base_url.rstrip('/')}/objects/{commit_hash[:2]}/{commit_hash[2:]}.commit"
+    raw, _, err = fetch_bytes(commit_url, timeout=timeout)
+    if err is not None or raw is None:
+        return (None, None), err or f"Empty commit object from {commit_url}"
+    try:
+        return parse_ostree_commit_sizes(raw), None
+    except ValueError as exc:
+        return (None, None), f"Failed to decode commit {commit_hash[:12]}: {exc}"
 
 
 def build_report(
@@ -151,6 +502,8 @@ def build_report(
     report = {
         "arch": arch,
         "ostree_commit": ostree_commit,
+        "installed_size": None,
+        "download_size": None,
         "checked_at": audit.get("checked_at") if isinstance(audit.get("checked_at"), str) else None,
         "runtime": audit.get("runtime") if isinstance(audit.get("runtime"), str) else None,
         "runtime_eol": bool(audit.get("runtime_eol", False)),
@@ -205,6 +558,11 @@ def fetch_commit_audit(
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Fetch per-app provenance and build audit reports from dl.flatport.org"
+    )
+    parser.add_argument(
+        "--repo-base-url",
+        default=DEFAULT_REPO_BASE_URL,
+        help=f"Base URL for OSTree repo summary and commit objects (default: {DEFAULT_REPO_BASE_URL})",
     )
     parser.add_argument(
         "--commit-map-url",
@@ -294,14 +652,71 @@ def main() -> int:
             )
             return 1
 
+    summary_by_commit: dict[str, tuple[int | None, int | None]] = {}
+    summary_by_app_arch: dict[tuple[str, str], tuple[int | None, int | None]] = {}
+    summary_url = f"{args.repo_base_url.rstrip('/')}/summary"
+    summary_bytes, _, summary_err = fetch_bytes(summary_url, timeout=args.timeout)
+    if summary_err is not None or summary_bytes is None:
+        print(
+            f"WARN: {summary_err or f'Empty summary from {summary_url}'}; will fall back to per-commit .commit objects",
+            file=sys.stderr,
+        )
+    else:
+        try:
+            summary_by_commit, summary_by_app_arch = parse_ostree_summary_sizes(summary_bytes)
+        except ValueError as exc:
+            print(
+                f"WARN: Failed to decode OSTree summary ({exc}); will fall back to per-commit .commit objects",
+                file=sys.stderr,
+            )
+
     apps_out: dict[str, dict[str, dict]] = {}
     total_arch_reports = 0
+    sized_reports = 0
+    fallback_targets: list[tuple[str, str, dict]] = []
+
     for app_id in sorted(per_app):
         arch_map = per_app[app_id]
         ordered_arches = [a for a in ARCH_ORDER if a in arch_map]
         ordered_arches.extend(sorted(a for a in arch_map if a not in ARCH_ORDER))
-        apps_out[app_id] = {arch: arch_map[arch] for arch in ordered_arches}
-        total_arch_reports += len(ordered_arches)
+        apps_out[app_id] = {}
+        for arch in ordered_arches:
+            report = arch_map[arch]
+            commit_hash = report["ostree_commit"]
+            if commit_hash in summary_by_commit:
+                inst_sz, dl_sz = summary_by_commit[commit_hash]
+                report["installed_size"] = inst_sz
+                report["download_size"] = dl_sz
+                if inst_sz is not None or dl_sz is not None:
+                    sized_reports += 1
+            else:
+                fallback_targets.append((app_id, arch, report))
+            apps_out[app_id][arch] = report
+            total_arch_reports += 1
+
+    if fallback_targets:
+        max_workers = max(1, args.workers)
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            future_map = {
+                pool.submit(
+                    fetch_commit_sizes,
+                    report["ostree_commit"],
+                    args.repo_base_url,
+                    args.timeout,
+                ): (app_id, arch, report)
+                for app_id, arch, report in fallback_targets
+            }
+            for fut in as_completed(future_map):
+                app_id, arch, report = future_map[fut]
+                (inst_sz, dl_sz), size_err = fut.result()
+                if size_err is not None:
+                    print(f"WARN {app_id}/{arch}: {size_err}", file=sys.stderr)
+                    if (app_id, arch) in summary_by_app_arch:
+                        inst_sz, dl_sz = summary_by_app_arch[(app_id, arch)]
+                report["installed_size"] = inst_sz
+                report["download_size"] = dl_sz
+                if inst_sz is not None or dl_sz is not None:
+                    sized_reports += 1
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -316,7 +731,8 @@ def main() -> int:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(serialized, encoding="utf-8")
         print(
-            f"Wrote provenance for {len(apps_out)} app(s) ({total_arch_reports} per-arch report(s); "
+            f"Wrote provenance for {len(apps_out)} app(s) ({total_arch_reports} per-arch report(s), "
+            f"{sized_reports}/{total_arch_reports} sized; "
             f"{succeeded_commits}/{len(commit_items)} commit(s) fetched, {skipped_commits} skipped) -> {out_path}",
             file=sys.stderr,
         )

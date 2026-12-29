@@ -483,6 +483,12 @@ def read_provenance() -> dict[str, dict]:
         return {}
 
 
+def _size_bytes_or_none(raw: object) -> int | None:
+    if isinstance(raw, int) and not isinstance(raw, bool) and raw > 0:
+        return raw
+    return None
+
+
 def ordered_build_reports(app_provenance: object) -> list[dict]:
     if not isinstance(app_provenance, dict):
         return []
@@ -492,8 +498,35 @@ def ordered_build_reports(app_provenance: object) -> list[dict]:
     for arch in ordered_arches:
         entry = app_provenance.get(arch)
         if isinstance(entry, dict):
-            reports.append(entry)
+            normalized = dict(entry)
+            normalized["installed_size"] = _size_bytes_or_none(entry.get("installed_size"))
+            normalized["download_size"] = _size_bytes_or_none(entry.get("download_size"))
+            reports.append(normalized)
     return reports
+
+
+def primary_app_sizes(build_reports: list[dict]) -> tuple[int | None, int | None]:
+    """Return top-level (installed_size, download_size) preferring x86_64 then aarch64."""
+    by_arch = {
+        str(report.get("arch")): report
+        for report in build_reports
+        if isinstance(report, dict) and report.get("arch")
+    }
+    ordered_candidates = [by_arch[a] for a in ARCH_ORDER if a in by_arch]
+    ordered_candidates.extend(
+        report for report in build_reports if isinstance(report, dict) and report.get("arch") not in ARCH_ORDER
+    )
+
+    installed_size: int | None = None
+    download_size: int | None = None
+    for report in ordered_candidates:
+        if installed_size is None:
+            installed_size = _size_bytes_or_none(report.get("installed_size"))
+        if download_size is None:
+            download_size = _size_bytes_or_none(report.get("download_size"))
+        if installed_size is not None and download_size is not None:
+            break
+    return installed_size, download_size
 
 
 def parse_metainfo(metainfo_path: Path) -> dict:
@@ -893,6 +926,7 @@ def main() -> int:
         github_stars = star_entry.get("stars") if isinstance(star_entry.get("stars"), int) else None
         github_repo = star_entry.get("repo") if isinstance(star_entry.get("repo"), str) else None
         build_reports = ordered_build_reports(provenance_map.get(app_id))
+        installed_size, download_size = primary_app_sizes(build_reports)
 
         catalog_apps.append({
             "id": app_id,
@@ -919,6 +953,8 @@ def main() -> int:
             "why_flatport": why_flatport,
             "why_flatport_i18n": why_flatport_i18n,
             "validation": val,
+            "installed_size": installed_size,
+            "download_size": download_size,
             "build_reports": build_reports,
             "icon": icon_url,
             "icon_path": icon_path,

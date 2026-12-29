@@ -72,6 +72,8 @@ export interface AppBuildReport {
   audit_url: string;
   sbom_url: string;
   attestations_url: string;
+  installed_size?: number | null;
+  download_size?: number | null;
 }
 
 export interface CatalogApp {
@@ -108,6 +110,8 @@ export interface CatalogApp {
   included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
+  installed_size?: number | null;
+  download_size?: number | null;
   build_reports?: AppBuildReport[];
 }
 
@@ -250,6 +254,22 @@ export function formatInstallCount(count: number): string {
     return `${(count / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
   }
   return String(count);
+}
+
+export function formatByteSize(bytes: number | null | undefined): string | null {
+  if (bytes == null || !Number.isFinite(bytes) || bytes <= 0) {
+    return null;
+  }
+  if (bytes >= 999_500_000) {
+    return `${(bytes / 1_000_000_000).toFixed(1).replace(/\.0$/, "")} GB`;
+  }
+  if (bytes >= 10_000_000) {
+    return `${Math.round(bytes / 1_000_000)} MB`;
+  }
+  if (bytes >= 1_000_000) {
+    return `${(bytes / 1_000_000).toFixed(1).replace(/\.0$/, "")} MB`;
+  }
+  return `${Math.max(1, Math.round(bytes / 1_000))} KB`;
 }
 
 export function appSupportsLocale(languages: string[], locale: string): boolean {

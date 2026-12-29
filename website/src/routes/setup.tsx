@@ -4,19 +4,21 @@ import {Download, KeyRound} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
 import {Button} from "../components/ui/Button";
+import {SITE_ORIGIN} from "../data/types";
+import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/setup")({
   loader: () => getCatalogIndex(),
   head: () => ({
-    meta: [
-      {title: "Install Flatport — Setup Guide"},
-      {
-        name: "description",
-        content:
-          "Add the Flatport Flatpak repository to your Linux desktop in one command or download repo.flatpakrepo.",
-      },
-    ],
+    meta: buildOgMeta({
+      title: "Install Flatport — Setup Guide",
+      description:
+        "Add the Flatport Flatpak repository to your Linux desktop in one command or download repo.flatpakrepo.",
+      url: `${SITE_ORIGIN}/setup`,
+      imageUrl: getSiteOgImageUrl(),
+      imageAlt: "Install Flatport — Setup Guide",
+    }),
   }),
   component: SetupPage,
 });

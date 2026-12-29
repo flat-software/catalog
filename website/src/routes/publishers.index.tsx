@@ -3,20 +3,22 @@ import {createFileRoute, Link} from "@tanstack/react-router";
 import {Cpu} from "lucide-react";
 import tiwi from "tiwi";
 import {AppIcon} from "../components/AppIcon";
+import {SITE_ORIGIN} from "../data/types";
 import {CATEGORY_LABELS, TIER_LABELS} from "../lib/i18n";
+import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogPublishers} from "../server/catalogFns";
 
 export const Route = createFileRoute("/publishers/")({
   loader: () => getCatalogPublishers(),
   head: () => ({
-    meta: [
-      {title: "Publishers — Flatport"},
-      {
-        name: "description",
-        content:
-          "Browse all publishers and developers distributing hardware-verified Flatpak apps on Flatport.",
-      },
-    ],
+    meta: buildOgMeta({
+      title: "Publishers — Flatport",
+      description:
+        "Browse all publishers and developers distributing hardware-verified Flatpak apps on Flatport.",
+      url: `${SITE_ORIGIN}/publishers`,
+      imageUrl: getSiteOgImageUrl(),
+      imageAlt: "Flatport Publishers",
+    }),
   }),
   component: PublishersPage,
 });

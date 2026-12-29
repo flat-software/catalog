@@ -41,6 +41,7 @@ import {
   useUserInstallMode,
 } from "../lib/installPreference";
 import {TIER_LABELS} from "../lib/i18n";
+import {buildOgMeta, getPublisherOgImageUrl, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogPublisher} from "../server/catalogFns";
 
 export const Route = createFileRoute("/publishers/$slug")({
@@ -51,21 +52,29 @@ export const Route = createFileRoute("/publishers/$slug")({
     }
     return publisher;
   },
-  head: ({loaderData}) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `${loaderData.name} — Flatport`
-          : "Publisher Not Found — Flatport",
-      },
-      {
-        name: "description",
-        content: loaderData
-          ? `Hardware-verified Flatpak apps published by ${loaderData.name} on Flatport.`
-          : "Flatport publisher page",
-      },
-    ],
-  }),
+  head: ({loaderData}) => {
+    const title = loaderData
+      ? `${loaderData.name} — Flatport`
+      : "Publisher Not Found — Flatport";
+    const description = loaderData
+      ? `Hardware-verified Flatpak apps published by ${loaderData.name} on Flatport.`
+      : "Flatport publisher page";
+    const url = loaderData
+      ? `${SITE_ORIGIN}/publishers/${loaderData.slug}`
+      : `${SITE_ORIGIN}/publishers`;
+    const imageUrl = loaderData
+      ? getPublisherOgImageUrl(loaderData.slug)
+      : getSiteOgImageUrl();
+    return {
+      meta: buildOgMeta({
+        title,
+        description,
+        url,
+        imageUrl,
+        imageAlt: loaderData ? `${loaderData.name} on Flatport` : "Flatport Publishers",
+      }),
+    };
+  },
   component: PublisherDetailPage,
 });
 
