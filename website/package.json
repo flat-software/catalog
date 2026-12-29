@@ -8,7 +8,8 @@
     "og:generate": "node scripts/generate-og-images.mjs",
     "build": "node scripts/generate-og-images.mjs && vite build",
     "preview": "vite preview",
-    "deploy": "yarn build && cf deploy dist/client",
+    "cf:prepare": "node scripts/prepare-cf-output.mjs",
+    "deploy": "yarn build && yarn cf:prepare && cf deploy --prebuilt",
     "typecheck": "tsc --noEmit",
     "extract": "lingui extract",
     "audit:i18n": "node scripts/audit-i18n-layout.mjs"
