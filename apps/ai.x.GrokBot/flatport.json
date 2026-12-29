@@ -1,0 +1,100 @@
+{
+  "id": "ai.x.GrokBot",
+  "packaging": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.x.GrokBot.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official Grok Bot release for Intel, AMD, and ARM computers during install and verifies its digital fingerprint. Runs smoothly on modern displays, updates automatically, and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt die offizielle Grok-Bot-Version für Intel-, AMD- und ARM-Computer bei der Installation herunter und prüft ihren digitalen Fingerabdruck. Läuft flüssig auf modernen Displays, aktualisiert sich automatisch und hält deine persönlichen Ordner privat.",
+      "es": "Descarga la versión oficial de Grok Bot para equipos Intel, AMD y ARM durante la instalación y verifica su huella digital. Funciona con fluidez en pantallas modernas, se actualiza automáticamente y mantiene privadas tus carpetas personales.",
+      "fr": "Télécharge la version officielle de Grok Bot pour ordinateurs Intel, AMD et ARM lors de l'installation et vérifie son empreinte numérique. S'affiche nettement sur les écrans modernes, se met à jour automatiquement et garde vos dossiers personnels privés.",
+      "ja": "インストール時に Intel・AMD・ARM 向けの公式 Grok Bot リリースを取得し、デジタル指紋を検証します。モダンなディスプレイで滑らかに動作し、自動更新に対応しながら個人フォルダのプライバシーを守ります。",
+      "ko": "설치 시 Intel, AMD, ARM 컴퓨터용 공식 Grok Bot 릴리스를 내려받아 디지털 지문을 검증합니다. 최신 디스플레이에서 선명하게 동작하며 자동으로 업데이트되고 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "安装时自动下载适用于 Intel、AMD 与 ARM 电脑的官方 Grok Bot 版本并校验数字指纹。在现代显示器上流畅清晰，自动保持最新，并保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "subscription",
+      "free_tier": false,
+      "headline": {
+        "amount": "$30",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Premium",
+          "amount": "$30",
+          "period": "month",
+          "summary": "Includes Grok Bot, cloud agents and automations, and 4x the Plus usage pool.",
+          "summary_i18n": {
+            "de": "Enthält Grok Bot, Cloud-Agenten und Automatisierungen sowie das 4-fache Nutzungskontingent von Plus.",
+            "es": "Incluye Grok Bot, agentes en la nube y automatizaciones, con 4 veces el cupo de uso de Plus.",
+            "fr": "Inclut Grok Bot, les agents cloud et automatisations, avec 4 fois le volume d'utilisation de Plus.",
+            "ja": "Grok Bot、クラウドエージェントと自動化機能を含み、Plusの4倍の利用枠を提供。",
+            "ko": "Grok Bot, 클라우드 에이전트 및 자동화 기능과 Plus 대비 4배의 사용량을 제공합니다.",
+            "zh-Hans": "包含 Grok Bot、云端代理与自动化功能，提供 Plus 方案 4 倍的使用额度。"
+          },
+          "prices": {
+            "USD": "$30"
+          }
+        },
+        {
+          "name": "Super",
+          "amount": "$100",
+          "period": "month",
+          "summary": "Higher usage limits (15x Plus), early access to new features, and faster peak responses.",
+          "summary_i18n": {
+            "de": "Höhere Nutzungslimits (15x Plus), früher Zugang zu neuen Funktionen und schnellere Antworten zu Stoßzeiten.",
+            "es": "Límites de uso más altos (15x Plus), acceso anticipado a nuevas funciones y respuestas más rápidas en horas pico.",
+            "fr": "Limites d'utilisation étendues (15x Plus), accès anticipé aux nouveautés et réponses plus rapides aux heures de pointe.",
+            "ja": "より高い利用上限（Plusの15倍）、新機能への早期アクセス、ピーク時の高速応答を提供。",
+            "ko": "확대된 사용량 한도(Plus 대비 15배), 신기능 조기 액세스, 피크 시간대 빠른 응답을 제공합니다.",
+            "zh-Hans": "更高使用额度（Plus 方案 15 倍）、新功能抢先体验以及高峰时段更快响应。"
+          },
+          "prices": {
+            "USD": "$100"
+          }
+        },
+        {
+          "name": "Ultra",
+          "amount": "$200",
+          "period": "month",
+          "summary": "Highest usage limits (50x Plus), earliest feature access, and priority access at peak times.",
+          "summary_i18n": {
+            "de": "Höchste Nutzungslimits (50x Plus), frühester Zugang zu neuen Funktionen und bevorzugter Zugang zu Stoßzeiten.",
+            "es": "Máximos límites de uso (50x Plus), acceso más temprano a novedades y acceso prioritario en horas pico.",
+            "fr": "Limites d'utilisation maximales (50x Plus), accès prioritaire aux nouveautés et accès réservé aux heures de pointe.",
+            "ja": "最大級の利用上限（Plusの50倍）、最新機能への最優先アクセス、ピーク時の優先利用を提供。",
+            "ko": "최대 사용량 한도(Plus 대비 50배), 신기능 최우선 액세스 및 피크 시간대 우선 접속을 제공합니다.",
+            "zh-Hans": "最高使用额度（Plus 方案 50 倍）、最早体验新功能以及高峰时段优先访问权限。"
+          },
+          "prices": {
+            "USD": "$200"
+          }
+        }
+      ],
+      "url": "https://grok.com/pricing"
+    },
+    "screenshots": [
+      "screenshots/grok-bot-01-analysis.png",
+      "screenshots/grok-bot-02-integrations.png",
+      "screenshots/grok-bot-03-routines.png"
+    ]
+  }
+}

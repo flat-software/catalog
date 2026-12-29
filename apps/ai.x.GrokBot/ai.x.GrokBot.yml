@@ -1,0 +1,70 @@
+app-id: ai.x.GrokBot
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: grok-bot
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.secrets
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: grok-bot
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 grok-bot.sh /app/bin/grok-bot
+      - install -Dm644 ai.x.GrokBot.desktop /app/share/applications/ai.x.GrokBot.desktop
+      - install -Dm644 ai.x.GrokBot.metainfo.xml /app/share/metainfo/ai.x.GrokBot.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/ai.x.GrokBot.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/ai.x.GrokBot.png
+    sources:
+      - type: extra-data
+        filename: grok-bot.deb
+        only-arches:
+          - x86_64
+        url: https://downloads.cursor.com/grokbot/stable/8b9b7c38bb27eb38f9da586a5eadc449e23b2b12/linux/x64/grok-bot_1.16.0_amd64.deb
+        sha256: 2a36cd7c68dc5258a3bf36dab5f6ed8d878b59ad7b60c5440cb5fcf9aae3c15c
+        size: 126565020
+        x-checker-data:
+          type: rotating-url
+          url: https://api2.cursor.sh/updates/download/stable/linux-x64/grok-bot-fb0a830618be0c54
+          pattern: https://downloads\.cursor\.com/grokbot/stable/[^/]+/linux/x64/grok-bot_([0-9.]+)_amd64\.deb
+          is-main-source: true
+      - type: extra-data
+        filename: grok-bot.deb
+        only-arches:
+          - aarch64
+        url: https://downloads.cursor.com/grokbot/stable/8b9b7c38bb27eb38f9da586a5eadc449e23b2b12/linux/arm64/grok-bot_1.16.0_arm64.deb
+        sha256: 5a349f58a03aff601d79df3ae7dc09e4d35baa7ab67104a5fb994260629cdc6b
+        size: 122256996
+        x-checker-data:
+          type: rotating-url
+          url: https://api2.cursor.sh/updates/download/stable/linux-arm64/grok-bot-922bf0a2bf7ebaa3
+          pattern: https://downloads\.cursor\.com/grokbot/stable/[^/]+/linux/arm64/grok-bot_([0-9.]+)_arm64\.deb
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: grok-bot.sh
+      - type: file
+        path: ai.x.GrokBot.desktop
+      - type: file
+        path: ai.x.GrokBot.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
