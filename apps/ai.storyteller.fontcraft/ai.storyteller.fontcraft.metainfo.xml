@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.fontcraft</id>
+  <launchable type="desktop-id">ai.storyteller.fontcraft.desktop</launchable>
+  <name>FontCraft</name>
+  <summary>Open-source font manager for browsing and activating fonts in Rust</summary>
+  <summary xml:lang="de">Quelloffene Schriftverwaltung zum Durchsuchen und Aktivieren in Rust</summary>
+  <summary xml:lang="es">Gestor de fuentes de código abierto para explorar y activar fuentes en Rust</summary>
+  <summary xml:lang="fr">Gestionnaire de polices open source pour parcourir et activer vos polices</summary>
+  <summary xml:lang="ja">書体の閲覧・インストール・有効化ができるRust製フォント管理ツール</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源字体管理工具，支持浏览、安装与启用</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://github.com/storytold/fontcraft</url>
+  <url type="bugtracker">https://github.com/storytold/fontcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/fontcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>FontCraft is a fast, open-source font manager written from scratch in pure Rust for organizing local font libraries, inspecting styles, glyphs, and OpenType features, and activating or deactivating typefaces across your desktop.</p>
+    <p>Search with structured query formulas, group fonts with collections, smart filters, and color-coded tags, print one-page specimen sheets, and install thousands of open-source families directly from Google Fonts, Noto, and Craft Fonts.</p>
+    <p xml:lang="de">FontCraft ist eine schnelle, quelloffene Schriftverwaltung in reinem Rust zum Organisieren lokaler Schriftbibliotheken, Prüfen von Schriftschnitten, Glyphen und OpenType-Funktionen sowie zum Aktivieren und Deaktivieren von Schriften auf Ihrem Desktop.</p>
+    <p xml:lang="de">Suchen Sie mit strukturierten Suchformeln, ordnen Sie Schriften mit Sammlungen, intelligenten Filtern und farbigen Tags, drucken Sie einseitige Schriftmuster und installieren Sie Tausende quelloffene Familien direkt aus Google Fonts, Noto und Craft Fonts.</p>
+    <p xml:lang="es">FontCraft es un gestor de fuentes rápido y de código abierto escrito desde cero en Rust puro para organizar bibliotecas tipográficas locales, inspeccionar estilos, glifos y funciones OpenType, y activar o desactivar fuentes en tu escritorio.</p>
+    <p xml:lang="es">Busca con fórmulas de consulta estructuradas, organiza fuentes con colecciones, filtros inteligentes y etiquetas de color, imprime hojas de muestra de una página e instala miles de familias de código abierto desde Google Fonts, Noto y Craft Fonts.</p>
+    <p xml:lang="fr">FontCraft est un gestionnaire de polices rapide et open source écrit entièrement en Rust pour organiser vos bibliothèques locales, inspecter les styles, glyphes et fonctions OpenType, et activer ou désactiver des polices sur votre bureau.</p>
+    <p xml:lang="fr">Recherchez avec des formules structurées, classez vos polices par collections, filtres intelligents et étiquettes colorées, imprimez des planches spécimens d'une page et installez des milliers de familles open source depuis Google Fonts, Noto et Craft Fonts.</p>
+    <p xml:lang="ja">FontCraftは、純粋なRustでゼロから書かれた高速なオープンソースのフォントマネージャーです。ローカル書体ライブラリの整理、スタイル・グリフ・OpenType機能の検査、デスクトップ全体のフォント有効化・無効化を行えます。</p>
+    <p xml:lang="ja">構造化検索式での絞り込み、コレクション・スマートフィルター・色分けタグによる分類、1ページ書体見本シートの印刷に対応し、Google Fonts、Noto、Craft Fontsから数千種類のオープンソース書体を直接インストールできます。</p>
+    <p xml:lang="zh-Hans">FontCraft 是一款用纯 Rust 从零编写的高速开源字体管理器，可用于整理本地字体库、查看字重样式、字形表与 OpenType 特性，并随时在桌面端启用或停用字体。</p>
+    <p xml:lang="zh-Hans">支持结构化查询语法、合集、智能筛选器与彩色标签分类，可打印单页字体样张，并直接从 Google Fonts、Noto 与 Craft Fonts 在线浏览和安装数千款开源字体家族。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.fontcraft/screenshots/library-light.png</image>
+      <caption>Font library in light mode with live specimen previews, category filters, and collection sidebar</caption>
+      <caption xml:lang="de">Schriftbibliothek im hellen Design mit Live-Schriftproben, Kategoriefiltern und Sammlungs-Seitenleiste</caption>
+      <caption xml:lang="es">Biblioteca de fuentes en modo claro con vistas previas en vivo, filtros por categoría y barra de colecciones</caption>
+      <caption xml:lang="fr">Bibliothèque de polices en mode clair avec aperçus en direct, filtres par catégorie et barre de collections</caption>
+      <caption xml:lang="ja">リアルタイム書体プレビュー、カテゴリフィルター、コレクション一覧を備えたライトモードのフォントライブラリ</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的字体库视图，包含实时样张预览、分类筛选与合集侧边栏</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.fontcraft/screenshots/details-dark.png</image>
+      <caption>Dark mode font inspector displaying all styles, OpenType features, glyphs, and metadata</caption>
+      <caption xml:lang="de">Dunkler Schrift-Inspektor mit allen Schriftschnitten, OpenType-Funktionen, Glyphen und Metadaten</caption>
+      <caption xml:lang="es">Inspector de fuentes en modo oscuro mostrando todos los estilos, funciones OpenType, glifos y metadatos</caption>
+      <caption xml:lang="fr">Inspecteur de polices en mode sombre affichant tous les styles, fonctions OpenType, glyphes et métadonnées</caption>
+      <caption xml:lang="ja">スタイル一覧、OpenType機能、グリフ、メタデータを表示するダークモードのフォントインスペクター</caption>
+      <caption xml:lang="zh-Hans">深色模式下的字体检查器，展示全部字重样式、OpenType 特性、字形与元数据</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.fontcraft/screenshots/google-fonts-light.png</image>
+      <caption>Online catalog browser for previewing and installing Google Fonts, Noto, and Craft Fonts</caption>
+      <caption xml:lang="de">Online-Katalogbrowser zum Vorschauen und Installieren von Google Fonts, Noto und Craft Fonts</caption>
+      <caption xml:lang="es">Explorador de catálogo en línea para previsualizar e instalar fuentes de Google Fonts, Noto y Craft Fonts</caption>
+      <caption xml:lang="fr">Navigateur de catalogue en ligne pour prévisualiser et installer Google Fonts, Noto et Craft Fonts</caption>
+      <caption xml:lang="ja">Google Fonts、Noto、Craft Fontsをプレビューして直接インストールできるオンラインカタログ画面</caption>
+      <caption xml:lang="zh-Hans">支持预览并一键安装 Google Fonts、Noto 与 Craft Fonts 的在线字体目录浏览器</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#edd8b4</color>
+    <color type="primary" scheme_preference="dark">#7a5926</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>tablet</control>
+  </supports>
+  <provides>
+    <binary>fontcraft</binary>
+    <mediatype>font/ttf</mediatype>
+    <mediatype>font/otf</mediatype>
+    <mediatype>font/collection</mediatype>
+    <mediatype>font/woff</mediatype>
+    <mediatype>font/woff2</mediatype>
+  </provides>
+  <releases>
+    <release version="0.2.0" date="2026-12-23">
+      <url>https://github.com/storytold/fontcraft/releases/tag/v0.2.0</url>
+      <description>
+        <p>FontCraft v0.2.0 introduces structured search formulas, printable one-page font specimen sheets, a right-to-left preview toggle, custom colors for collections and tags, the Craft Fonts online collection, and safer trash/undo handling.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>de</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>ja</lang>
+    <lang>pt_BR</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

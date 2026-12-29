@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.figcraft</id>
+  <launchable type="desktop-id">ai.storyteller.figcraft.desktop</launchable>
+  <name>FigCraft</name>
+  <summary>Open-source interface design and prototyping studio written in Rust</summary>
+  <summary xml:lang="de">Quelloffenes Studio für Oberflächendesign und Prototyping in Rust</summary>
+  <summary xml:lang="es">Estudio de diseño de interfaces y prototipado de código abierto en Rust</summary>
+  <summary xml:lang="fr">Studio de design d'interface et de prototypage open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソースUIデザイン・プロトタイピングスタジオ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源界面设计与原型制作工作室</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/figcraft</url>
+  <url type="bugtracker">https://github.com/storytold/figcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/figcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>FigCraft is a fast, open-source interface design and prototyping tool written from scratch in pure Rust featuring frames, auto layout, components and variants, vector networks, design variables, and clickable prototypes.</p>
+    <p>Work locally on plain .figcraft archives with SVG, PNG, PDF, Sketch, and .fig import/export, inspect ready-for-dev code snippets, drive workflows from the CLI, or collaborate live over the local network or a self-hosted server.</p>
+    <p xml:lang="de">FigCraft ist ein schnelles, quelloffenes Werkzeug für Interface-Design und Prototyping in reinem Rust mit Frames, Auto-Layout, Komponenten und Varianten, Vektornetzen, Design-Variablen und klickbaren Prototypen.</p>
+    <p xml:lang="de">Arbeiten Sie lokal an offenen .figcraft-Archiven mit Import/Export für SVG, PNG, PDF, Sketch und .fig, prüfen Sie entwicklungsfertige Code-Snippets, steuern Sie Abläufe über die CLI oder arbeiten Sie live im lokalen Netzwerk oder über einen eigenen Server zusammen.</p>
+    <p xml:lang="es">FigCraft es una herramienta rápida y de código abierto para diseño de interfaces y prototipado escrita desde cero en Rust puro, con marcos, auto layout, componentes y variantes, redes vectoriales, variables de diseño y prototipos interactivos.</p>
+    <p xml:lang="es">Trabaja localmente con archivos .figcraft abiertos e importa o exporta SVG, PNG, PDF, Sketch y .fig, inspecciona fragmentos de código listos para desarrollo, automatiza flujos desde la CLI o colabora en vivo en red local o en un servidor propio.</p>
+    <p xml:lang="fr">FigCraft est un outil rapide et open source de conception d'interfaces et de prototypage écrit entièrement en Rust, proposant des cadres, la mise en page automatique, des composants et variantes, des réseaux vectoriels, des variables et des prototypes cliquables.</p>
+    <p xml:lang="fr">Travaillez localement sur des archives .figcraft ouvertes avec import/export SVG, PNG, PDF, Sketch et .fig, inspectez le code prêt pour le développement, automatisez via la CLI ou collaborez en direct sur votre réseau local ou un serveur auto-hébergé.</p>
+    <p xml:lang="ja">FigCraftは、フレーム、オートレイアウト、コンポーネントとバリアント、ベクターネットワーク、デザイン変数、クリック可能なプロトタイプを備えた純粋なRust製の高速オープンソースUIデザインツールです。</p>
+    <p xml:lang="ja">ローカルの.figcraftファイルで作業し、SVG・PNG・PDF・Sketch・.figの入出力や開発向けコード検査、CLIによる自動化に対応。ローカルネットワークやセルフホストサーバーでのライブ共同編集も可能です。</p>
+    <p xml:lang="zh-Hans">FigCraft 是一款用纯 Rust 从零编写的高速开源界面设计与原型工具，支持画框、自动布局、组件与变体、矢量网络、设计变量以及可点击交互原型。</p>
+    <p xml:lang="zh-Hans">可直接在本地编辑开放的 .figcraft 文档，支持导入导出 SVG、PNG、PDF、Sketch 与 .fig 文件，提供面向开发的代码检视与内置 CLI，并支持通过局域网或自建服务器进行实时协作。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.figcraft/screenshots/workspace-dark.png</image>
+      <caption>Dark workspace editing mobile app screens with auto layout, component instances, and theme variables</caption>
+      <caption xml:lang="de">Dunkler Arbeitsbereich beim Gestalten mobiler App-Ansichten mit Auto-Layout, Komponenteninstanzen und Design-Variablen</caption>
+      <caption xml:lang="es">Espacio de trabajo en modo oscuro editando pantallas móviles con auto layout, instancias de componentes y variables de tema</caption>
+      <caption xml:lang="fr">Espace de travail sombre éditant des écrans mobiles avec mise en page automatique, instances de composants et variables de thème</caption>
+      <caption xml:lang="ja">オートレイアウト、コンポーネントインスタンス、テーマ変数を備えたダークテーマのモバイルUI編集画面</caption>
+      <caption xml:lang="zh-Hans">深色模式工作区，使用自动布局、组件实例与主题变量编辑移动端界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.figcraft/screenshots/dashboard-light.png</image>
+      <caption>Light workspace displaying a responsive analytics dashboard with column grids and Design inspector</caption>
+      <caption xml:lang="de">Heller Arbeitsbereich mit responsivem Analyse-Dashboard, Spaltenraster und Design-Inspektor</caption>
+      <caption xml:lang="es">Espacio de trabajo en modo claro mostrando un panel de analítica adaptable con cuadrícula de columnas e inspector de diseño</caption>
+      <caption xml:lang="fr">Espace de travail clair affichant un tableau de bord analytique adaptatif avec grille de colonnes et inspecteur Design</caption>
+      <caption xml:lang="ja">カラムグリッドとデザインインスペクタを表示するライトテーマのダッシュボード編集画面</caption>
+      <caption xml:lang="zh-Hans">浅色模式工作区，展示带列网格与设计检视面板的响应式数据分析仪表盘</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.figcraft/screenshots/components-variants.png</image>
+      <caption>Design system library with component sets, variant properties, and live Assets thumbnails</caption>
+      <caption xml:lang="de">Designsystem-Bibliothek mit Komponentensets, Varianteneigenschaften und Live-Vorschauen im Assets-Bedienfeld</caption>
+      <caption xml:lang="es">Biblioteca de sistema de diseño con conjuntos de componentes, propiedades de variantes y miniaturas en vivo</caption>
+      <caption xml:lang="fr">Bibliothèque de design system avec jeux de composants, propriétés de variantes et aperçus en direct dans le panneau Assets</caption>
+      <caption xml:lang="ja">コンポーネントセット、バリアント設定、ライブサムネイルを表示するデザインシステム画面</caption>
+      <caption xml:lang="zh-Hans">包含组件集、变体属性与实时缩略图资源面板的设计系统库</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#b9f5e0</color>
+    <color type="primary" scheme_preference="dark">#067d57</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>VectorGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>figcraft</binary>
+    <binary>figcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.21.0" date="2026-12-16">
+      <url>https://github.com/storytold/figcraft/releases/tag/v0.21.0</url>
+      <description>
+        <p>FigCraft v0.21.0 adds drag-and-drop variable reordering, refined marquee selection and layers tree dropping, mind-map child node handles, vector cut closing, and hardened collaboration token redaction.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,pictures-folder-access</value>
+  </custom>
+</component>

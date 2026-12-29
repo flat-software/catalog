@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.effectcraft</id>
+  <launchable type="desktop-id">ai.storyteller.effectcraft.desktop</launchable>
+  <name>EffectCraft</name>
+  <summary>Open-source motion graphics and visual effects compositor written in Rust</summary>
+  <summary xml:lang="de">Quelloffener Motion-Graphics- und VFX-Compositor in Rust</summary>
+  <summary xml:lang="es">Compositor de gráficos en movimiento y VFX de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Compositeur motion design et effets visuels open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース・モーショングラフィックス＆VFXコンポジター</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源动态图形与视觉特效合成软件</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/effectcraft</url>
+  <url type="bugtracker">https://github.com/storytold/effectcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/effectcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>EffectCraft is a fast, open-source motion graphics and visual effects compositor written from scratch in pure Rust with layered compositions, keyframes, a Bezier graph editor, masks, text animators, expressions, and over 300 effects.</p>
+    <p>Build 2D and Classic 3D scenes with cameras, lights, Lottie import and export, After Effects project interchange, pure-Rust video encoding, a render queue, an included CLI, and zero network permissions required.</p>
+    <p xml:lang="de">EffectCraft ist ein schneller, quelloffener Motion-Graphics- und Visual-Effects-Compositor in reinem Rust mit Kompositionsebenen, Keyframes, Bezier-Kurveneditor, Masken, Textanimatoren, Expressions und über 300 Effekten.</p>
+    <p xml:lang="de">Erstellen Sie 2D- und Classic-3D-Szenen mit Kameras, Lichtern, Lottie-Import und -Export, After-Effects-Projektaustausch, Video-Encoding in reinem Rust, Render-Queue, integriertem CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">EffectCraft es un compositor rápido y de código abierto de motion graphics y efectos visuales escrito desde cero en Rust puro, con composiciones por capas, fotogramas clave, editor de gráficos Bézier, máscaras, animadores de texto, expresiones y más de 300 efectos.</p>
+    <p xml:lang="es">Crea escenas 2D y 3D clásicas con cámaras, luces, importación y exportación Lottie, intercambio de proyectos After Effects, codificación de video en Rust puro, cola de renderizado, CLI incluida y sin permisos de red.</p>
+    <p xml:lang="fr">EffectCraft est un compositeur rapide et open source de motion graphics et d'effets visuels écrit de zéro en Rust pur, avec compositions multicouches, images clés, éditeur graphique de Bézier, masques, animateurs de texte, expressions et plus de 300 effets.</p>
+    <p xml:lang="fr">Créez des scènes 2D et 3D classique avec caméras, lumières, import/export Lottie, échange de projets After Effects, encodage vidéo en Rust pur, file de rendu, CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">EffectCraftは、純粋なRustでゼロから構築された高速なオープンソースのモーショングラフィックス・VFXコンポジターです。レイヤーコンポジション、キーフレーム、ベジェグラフエディタ、マスク、テキストアニメーター、エクスプレッション、300種以上のエフェクトを備えています。</p>
+    <p xml:lang="ja">カメラ・ライトを使った2Dおよびクラシック3Dシーン制作、Lottie入出力、After Effectsプロジェクト互換、純Rust製動画エンコード、レンダーキュー、内蔵CLIを搭載し、ネットワーク権限なしで動作します。</p>
+    <p xml:lang="zh-Hans">EffectCraft 是一款用纯 Rust 从零编写的高速开源动态图形与视觉特效合成工具，支持多图层合成、关键帧、贝塞尔曲线图表编辑器、遮罩、文字动画器、表达式以及 300 多种内置特效。</p>
+    <p xml:lang="zh-Hans">支持带摄像机与灯光的 2D 及经典 3D 场景合成、Lottie 导入导出、After Effects 工程互通、纯 Rust 视频编码、渲染队列与内置命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.effectcraft/screenshots/composition-workspace.png</image>
+      <caption>Main composition workspace with timeline layers, preview viewport, and text properties</caption>
+      <caption xml:lang="de">Kompositions-Arbeitsbereich mit Ebenen-Zeitleiste, Vorschaufenster und Texteigenschaften</caption>
+      <caption xml:lang="es">Espacio de composición principal con capas en la línea de tiempo, vista previa y propiedades de texto</caption>
+      <caption xml:lang="fr">Espace de composition principal avec calques sur la timeline, prévisualisation et propriétés de texte</caption>
+      <caption xml:lang="ja">タイムラインレイヤー、プレビュービューポート、テキストプロパティを備えたメインコンポジション画面</caption>
+      <caption xml:lang="zh-Hans">主合成工作区：时间线图层、实时预览视口与文字属性面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.effectcraft/screenshots/graph-editor.png</image>
+      <caption>Keyframe Graph Editor with Bezier easing curves and animated layer transforms</caption>
+      <caption xml:lang="de">Keyframe-Kurveneditor mit Bezier-Übergängen und animierten Ebenentransformationen</caption>
+      <caption xml:lang="es">Editor de gráficos de fotogramas clave con curvas Bézier y transformaciones animadas</caption>
+      <caption xml:lang="fr">Éditeur graphique d'images clés avec courbes de Bézier et transformations animées</caption>
+      <caption xml:lang="ja">ベジェイージング曲線とレイヤー変換アニメーションを調整するキーフレームグラフエディタ</caption>
+      <caption xml:lang="zh-Hans">关键帧图表编辑器：贝塞尔缓动曲线与图层变换动画调节</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.effectcraft/screenshots/classic-3d.png</image>
+      <caption>Classic 3D composition workspace with cameras, lights, shadows, and depth of field</caption>
+      <caption xml:lang="de">Classic-3D-Kompositionsbereich mit Kameras, Lichtern, Schatten und Tiefenschärfe</caption>
+      <caption xml:lang="es">Espacio de composición 3D clásica con cámaras, luces, sombras y profundidad de campo</caption>
+      <caption xml:lang="fr">Espace de composition 3D classique avec caméras, lumières, ombres et profondeur de champ</caption>
+      <caption xml:lang="ja">カメラ、ライト、影、被写界深度を扱うクラシック3Dコンポジションワークスペース</caption>
+      <caption xml:lang="zh-Hans">经典 3D 合成工作区：摄像机、灯光、阴影与景深效果</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f8c6e0</color>
+    <color type="primary" scheme_preference="dark">#a81e67</color>
+  </branding>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Graphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>effectcraft</binary>
+    <binary>effectcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.27.0" date="2026-12-20">
+      <url>https://github.com/storytold/effectcraft/releases/tag/v0.27.0</url>
+      <description>
+        <p>EffectCraft v0.27.0 improves nested-composition export reliability, MPEG timing and MP4 AAC trimming, Roto Brush tracking speed and memory usage, Classic 3D camera and light workflows, and After Effects project interchange, with dual-arch Linux releases.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>uk</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">media-folders-access</value>
+  </custom>
+</component>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.anicraft</id>
+  <launchable type="desktop-id">ai.storyteller.anicraft.desktop</launchable>
+  <name>AniCraft</name>
+  <summary>Open-source 2D vector animation studio with timeline and tweens in Rust</summary>
+  <summary xml:lang="de">Quelloffenes 2D-Vektoranimationsstudio mit Zeitleiste und Tweens in Rust</summary>
+  <summary xml:lang="es">Estudio de animación vectorial 2D de código abierto con línea de tiempo e interpolaciones en Rust</summary>
+  <summary xml:lang="fr">Studio d'animation vectorielle 2D open source avec timeline et interpolations en Rust</summary>
+  <summary xml:lang="ja">タイムラインとトゥイーンを備えたRust製のオープンソース2Dベクターアニメーションスタジオ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 2D 矢量动画工作室，支持时间轴与补间动画</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/anicraft</url>
+  <url type="bugtracker">https://github.com/storytold/anicraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/anicraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>AniCraft is a fast, open-source 2D vector animation studio written from scratch in pure Rust with editable vector drawing tools, layered timelines, symbols, onion skinning, and classic, shape, and motion tweens.</p>
+    <p>Import FLA, XFL, and dotLottie projects, sculpt curves with easing graphs and a motion editor, export animated PNG, WebP, GIF, sprite sheets, SVG, Lottie, and video, and script animations with the included CLI and zero network permissions required.</p>
+    <p xml:lang="de">AniCraft ist ein schnelles, quelloffenes 2D-Vektoranimationsstudio in reinem Rust mit editierbaren Vektorzeichenwerkzeugen, Ebenen-Zeitleiste, Symbolen, Zwiebelschalen-Ansicht sowie Classic-, Form- und Bewegungstweens.</p>
+    <p xml:lang="de">Importieren Sie FLA-, XFL- und dotLottie-Projekte, formen Sie Bewegungsabläufe mit Easing-Kurven und Bewegungseditor, exportieren Sie animierte PNG-, WebP-, GIF-, Sprite-Sheet-, SVG-, Lottie- und Videodateien und automatisieren Sie Animationen per CLI komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">AniCraft es un estudio rápido y de código abierto de animación vectorial 2D escrito desde cero en Rust puro, con herramientas vectoriales editables, línea de tiempo por capas, símbolos, papel cebolla e interpolaciones clásicas, de forma y de movimiento.</p>
+    <p xml:lang="es">Importa proyectos FLA, XFL y dotLottie, ajusta curvas de aceleración y el editor de movimiento, exporta PNG animado, WebP, GIF, hojas de sprites, SVG, Lottie y vídeo, y automatiza animaciones mediante CLI sin requerir permisos de red.</p>
+    <p xml:lang="fr">AniCraft est un studio d'animation vectorielle 2D rapide et open source écrit entièrement en Rust, doté d'outils de dessin vectoriel éditables, d'une timeline multi-calques, de symboles, de pelure d'oignon et d'interpolations classiques, de forme et de mouvement.</p>
+    <p xml:lang="fr">Importez des projets FLA, XFL et dotLottie, affinez vos courbes d'accélération et l'éditeur de mouvement, exportez en PNG animé, WebP, GIF, planches de sprites, SVG, Lottie et vidéo, et scriptez vos animations via la CLI incluse sans aucune permission réseau.</p>
+    <p xml:lang="ja">AniCraftは、純粋なRustでゼロから書かれた高速なオープンソース2Dベクターアニメーションスタジオです。編集可能なベクター描画ツール、レイヤー対応タイムライン、シンボル、オニオンスキン、クラシック・シェイプ・モーショントゥイーンを搭載しています。</p>
+    <p xml:lang="ja">FLA・XFL・dotLottie形式を読み込み、イージンググラフやモーションエディターで動きを調整。アニメーションPNG、WebP、GIF、スプライトシート、SVG、Lottie、動画への書き出しと内蔵CLIに対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">AniCraft 是一款用纯 Rust 从零编写的高速开源 2D 矢量动画工作室，内置可编辑矢量绘图工具、分层时间轴、元件库、洋葱皮预览以及传统、形状与动作补间功能。</p>
+    <p xml:lang="zh-Hans">支持导入 FLA、XFL 与 dotLottie 项目，通过缓动曲线与动作编辑器精细调校动画，支持导出动态 PNG、WebP、GIF、精灵图、SVG、Lottie 与视频，并提供内置命令行工具，完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.anicraft/screenshots/stage-timeline.png</image>
+      <caption>Animation stage with layered timeline, classic tweens, easing curve inspector, and symbol library</caption>
+      <caption xml:lang="de">Animationsbühne mit Ebenen-Zeitleiste, Classic-Tweens, Easing-Kurven-Inspektor und Symbolbibliothek</caption>
+      <caption xml:lang="es">Escenario de animación con línea de tiempo por capas, interpolaciones clásicas, curva de suavizado y biblioteca de símbolos</caption>
+      <caption xml:lang="fr">Scène d'animation avec timeline multi-calques, interpolations classiques, courbe d'accélération et bibliothèque de symboles</caption>
+      <caption xml:lang="ja">レイヤー付きタイムライン、クラシックトゥイーン、イージングカーブ、シンボルライブラリを備えたステージ画面</caption>
+      <caption xml:lang="zh-Hans">带有分层时间轴、传统补间、缓动曲线检查器与元件库的动画舞台界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.anicraft/screenshots/subselection-vectors.png</image>
+      <caption>Subselection and vector shape editing directly on the stage with live fill and stroke properties</caption>
+      <caption xml:lang="de">Unterauswahl und direkte Bearbeitung von Vektorformen auf der Bühne mit Füll- und Kontureigenschaften</caption>
+      <caption xml:lang="es">Subselección y edición de formas vectoriales directamente en el escenario con propiedades de relleno y trazo</caption>
+      <caption xml:lang="fr">Sous-sélection et édition directe de formes vectorielles sur la scène avec propriétés de remplissage et de contour</caption>
+      <caption xml:lang="ja">塗りと線のプロパティをリアルタイム調整しながらステージ上でベクター形状を直接編集する画面</caption>
+      <caption xml:lang="zh-Hans">在舞台上直接进行部分选取与矢量图形编辑，实时调整填充与描边属性</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.anicraft/screenshots/keyframe-tweening.png</image>
+      <caption>Multi-layer keyframe scrubbing and frame range selection along the timeline</caption>
+      <caption xml:lang="de">Mehrspuriges Keyframe-Scrubbing und Bildbereichsauswahl entlang der Zeitleiste</caption>
+      <caption xml:lang="es">Desplazamiento por fotogramas clave multicapa y selección de rangos en la línea de tiempo</caption>
+      <caption xml:lang="fr">Navigation multi-calques par images clés et sélection de plages d'images sur la timeline</caption>
+      <caption xml:lang="ja">複数レイヤーにまたがるキーフレーム移動とタイムライン上のフレーム範囲選択</caption>
+      <caption xml:lang="zh-Hans">在多图层时间轴上进行关键帧预览与帧区间选择</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f2e66a</color>
+    <color type="primary" scheme_preference="dark">#6b6102</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>VectorGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>tablet</control>
+  </supports>
+  <provides>
+    <binary>anicraft</binary>
+    <binary>anicraft-cli</binary>
+    <mediatype>application/x-anicraft</mediatype>
+    <mediatype>application/x-fla</mediatype>
+    <mediatype>application/x-xfl</mediatype>
+    <mediatype>application/zip+dotlottie</mediatype>
+  </provides>
+  <releases>
+    <release version="0.3.0" date="2026-11-28">
+      <url>https://github.com/storytold/anicraft/releases/tag/v0.3.0</url>
+      <description>
+        <p>AniCraft v0.3.0 adds animated PNG and WebP export, per-layer onion skinning and outline mode, standalone Test Movie preview windows, templates and SVG library import, and improved keyboard and accessibility support.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">media-folders-access</value>
+  </custom>
+</component>

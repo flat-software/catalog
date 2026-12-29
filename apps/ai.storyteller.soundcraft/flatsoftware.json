@@ -1,0 +1,28 @@
+{
+  "id": "ai.storyteller.soundcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.soundcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "music-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/mix.png",
+      "screenshots/edit.png",
+      "screenshots/midi.png"
+    ]
+  }
+}

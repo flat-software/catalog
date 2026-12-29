@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.lightcraft</id>
+  <launchable type="desktop-id">ai.storyteller.lightcraft.desktop</launchable>
+  <name>LightCraft</name>
+  <summary>Open-source non-destructive photo library and RAW developer written in Rust</summary>
+  <summary xml:lang="de">Quelloffene, nicht-destruktive Fotobibliothek und RAW-Entwicklung in Rust</summary>
+  <summary xml:lang="es">Biblioteca fotográfica y revelador RAW no destructivo de código abierto en Rust</summary>
+  <summary xml:lang="fr">Photothèque et développeur RAW non destructif open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース非破壊写真ライブラリ・RAW現像ソフト</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源无损照片库与 RAW 后期冲印工具</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/lightcraft</url>
+  <url type="bugtracker">https://github.com/storytold/lightcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/lightcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>LightCraft is a fast, open-source photo library and non-destructive RAW developer written from scratch in pure Rust with a scene-referred, wide-gamut, 32-bit float processing pipeline.</p>
+    <p>Organize camera libraries and develop DNG, ARW, CR2, CR3, NEF, RAF, HEIF, TIFF, and JPEG photos with local masking, parametric and point tone curves, 3-way OkLCh color grading, an included CLI, and zero network permissions required.</p>
+    <p xml:lang="de">LightCraft ist eine schnelle, quelloffene Fotobibliothek und ein nicht-destruktiver RAW-Entwickler in reinem Rust mit einer szenenbezogenen 32-Bit-Gleitkomma-Farbpipeline im erweiterten Farbraum.</p>
+    <p xml:lang="de">Organisieren Sie Fotobibliotheken und entwickeln Sie DNG-, ARW-, CR2-, CR3-, NEF-, RAF-, HEIF-, TIFF- und JPEG-Aufnahmen mit lokalen Masken, Tonwertkurven, 3-Wege-OkLCh-Farbkorrektur, integriertem CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">LightCraft es una biblioteca de fotos rápida y de código abierto y un revelador RAW no destructivo escrito desde cero en Rust puro, con procesamiento de 32 bits en coma flotante y amplia gama cromática.</p>
+    <p xml:lang="es">Organiza colecciones y revela archivos DNG, ARW, CR2, CR3, NEF, RAF, HEIF, TIFF y JPEG con máscaras locales, curvas tonales paramétricas y de puntos, gradación de color OkLCh de 3 vías, CLI incluida y sin permisos de red.</p>
+    <p xml:lang="fr">LightCraft est une photothèque rapide et un développeur RAW non destructif open source écrit de zéro en Rust pur, avec un pipeline de traitement 32 bits flottants à large gamme chromatique.</p>
+    <p xml:lang="fr">Organisez vos bibliothèques et développez vos fichiers DNG, ARW, CR2, CR3, NEF, RAF, HEIF, TIFF et JPEG avec masquage local, courbes de tonalité, étalonnage couleur OkLCh à trois roues, CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">LightCraftは、純粋なRustでゼロから書かれた高速なオープンソースの写真ライブラリ兼非破壊RAW現像ソフトです。広色域・32ビット浮動小数点のシーン参照パイプラインを備えています。</p>
+    <p xml:lang="ja">DNG、ARW、CR2、CR3、NEF、RAF、HEIF、TIFF、JPEGを整理・現像でき、ローカルマスク、トーンカーブ、3ウェイOkLChカラーグレーディング、内蔵CLIを搭載しながらネットワーク権限なしで動作します。</p>
+    <p xml:lang="zh-Hans">LightCraft 是一款用纯 Rust 从零编写的高速开源照片管理与无损 RAW 后期工具，采用场景参考的广色域 32 位浮点处理管线。</p>
+    <p xml:lang="zh-Hans">支持整理图库并无损冲印 DNG、ARW、CR2、CR3、NEF、RAF、HEIF、TIFF 与 JPEG 照片，提供局部蒙版、参数与点色调曲线、三路 OkLCh 调色与内置命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.lightcraft/screenshots/edit-loupe.jpg</image>
+      <caption>Non-destructive Edit workspace with live histogram, Light and Effects controls, and filmstrip</caption>
+      <caption xml:lang="de">Nicht-destruktiver Bearbeitungsbereich mit Live-Histogramm, Licht- und Effektreglern sowie Filmstreifen</caption>
+      <caption xml:lang="es">Espacio de edición no destructiva con histograma en vivo, controles de luz y efectos y tira de diapositivas</caption>
+      <caption xml:lang="fr">Espace d'édition non destructive avec histogramme en direct, réglages Lumière et Effets et pellicule</caption>
+      <caption xml:lang="ja">リアルタイムヒストグラム、ライト・エフェクト調整パネル、フィルムストリップを備えた非破壊編集画面</caption>
+      <caption xml:lang="zh-Hans">无损编辑工作区：实时直方图、光效与细节滑块以及底部胶片预览条</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.lightcraft/screenshots/color-grading.jpg</image>
+      <caption>Three-way OkLCh Color Grading wheels and Color Mixer panel</caption>
+      <caption xml:lang="de">3-Wege-OkLCh-Farbräder für Color Grading und der Farbmischer</caption>
+      <caption xml:lang="es">Ruedas de gradación de color OkLCh de tres vías y panel mezclador de color</caption>
+      <caption xml:lang="fr">Roues d'étalonnage couleur OkLCh à trois voies et panneau Mélangeur de couleurs</caption>
+      <caption xml:lang="ja">3ウェイOkLChカラーグレーディングホイールとカラーミキサーパネル</caption>
+      <caption xml:lang="zh-Hans">三路 OkLCh 调色色轮与混色器面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.lightcraft/screenshots/masking.jpg</image>
+      <caption>Local radial and sky masking with non-destructive per-mask tone adjustments</caption>
+      <caption xml:lang="de">Lokale Radial- und Himmelsmasken mit nicht-destruktiven Tonwertanpassungen pro Maske</caption>
+      <caption xml:lang="es">Máscaras radiales y de cielo con ajustes tonales locales no destructivos</caption>
+      <caption xml:lang="fr">Masquage local radial et du ciel avec réglages tonaux non destructifs par masque</caption>
+      <caption xml:lang="ja">マスクごとに非破壊のトーン調整を行える円形・空マスキング画面</caption>
+      <caption xml:lang="zh-Hans">支持按蒙版进行无损影调调整的径向与天空局部蒙版</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#fde4a8</color>
+    <color type="primary" scheme_preference="dark">#9a6500</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>RasterGraphics</category>
+    <category>Photography</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>lightcraft</binary>
+    <binary>lightcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.24.0" date="2026-12-25">
+      <url>https://github.com/storytold/lightcraft/releases/tag/v0.24.0</url>
+      <description>
+        <p>LightCraft v0.24.0 upgrades the catalog format with automatic backups, refines highlight roll-off and camera profile color fidelity, hardens external editor automation, and ships dual-arch Linux releases.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">pictures-folder-access</value>
+  </custom>
+</component>

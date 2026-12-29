@@ -1,0 +1,72 @@
+app-id: ai.storyteller.filmcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: filmcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-music
+  - --filesystem=xdg-pictures
+
+modules:
+  - name: filmcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/filmcraft /app/libexec/filmcraft
+      - |
+        if [ -f bin/filmcraft-cli ]; then
+          install -Dm755 bin/filmcraft-cli /app/bin/filmcraft-cli
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.filmcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.filmcraft.xml /app/share/mime/packages/ai.storyteller.filmcraft.xml
+        fi
+      - |
+        if [ -d share/doc/filmcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/filmcraft /app/share/doc/
+        fi
+      - install -Dm755 filmcraft.sh /app/bin/filmcraft
+      - install -Dm644 ai.storyteller.filmcraft.desktop /app/share/applications/ai.storyteller.filmcraft.desktop
+      - install -Dm644 ai.storyteller.filmcraft.metainfo.xml /app/share/metainfo/ai.storyteller.filmcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.filmcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-linux-x86_64.tar.gz
+        sha256: 899e882e0b09ecbb7f3903b3babc61e774fb9c517074e3f0c47afb1b91b9a172
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/filmcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^filmcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/filmcraft/releases/download/v0.21.1/filmcraft-0.21.1-linux-aarch64.tar.gz
+        sha256: 1d4904136260dc566dc7335a7d7f2c101ba52f455aca1e43f45c2651dc296432
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/filmcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^filmcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: filmcraft.sh
+      - type: file
+        path: ai.storyteller.filmcraft.desktop
+      - type: file
+        path: ai.storyteller.filmcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

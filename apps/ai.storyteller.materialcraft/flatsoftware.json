@@ -1,0 +1,29 @@
+{
+  "id": "ai.storyteller.materialcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.materialcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access",
+      "pictures-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/node-graph-brick.png",
+      "screenshots/lava-emissive.png",
+      "screenshots/mossy-ground.png"
+    ]
+  }
+}

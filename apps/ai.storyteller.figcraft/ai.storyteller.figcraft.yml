@@ -1,0 +1,75 @@
+app-id: ai.storyteller.figcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: figcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-download
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: figcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/figcraft /app/libexec/figcraft
+      - |
+        if [ -f bin/figcraft-cli ]; then
+          install -Dm755 bin/figcraft-cli /app/bin/figcraft-cli
+        fi
+      - |
+        if [ -d share/doc/figcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/figcraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.figcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.figcraft.xml /app/share/mime/packages/ai.storyteller.figcraft.xml
+        fi
+      - install -Dm755 figcraft.sh /app/bin/figcraft
+      - install -Dm644 ai.storyteller.figcraft.desktop /app/share/applications/ai.storyteller.figcraft.desktop
+      - install -Dm644 ai.storyteller.figcraft.metainfo.xml /app/share/metainfo/ai.storyteller.figcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.figcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-x86_64.tar.gz
+        sha256: 89efe1ee3cfdd1db99afe319428045041509a1dec1e64addcdd3e06662e567b7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/figcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^figcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/figcraft/releases/download/v0.21.0/figcraft-0.21.0-linux-aarch64.tar.gz
+        sha256: f289aa79c0720b2979a54aa8b8886fe1a7b86017c3d3ad086c16c6a6ca5fcd75
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/figcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^figcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: figcraft.sh
+      - type: file
+        path: ai.storyteller.figcraft.desktop
+      - type: file
+        path: ai.storyteller.figcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,28 @@
+{
+  "id": "ai.storyteller.artcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "ai.storyteller.artcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "media-folders-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/scene-3d.jpg",
+      "screenshots/canvas-2d.jpg",
+      "screenshots/canvas-sketch.jpg"
+    ]
+  }
+}

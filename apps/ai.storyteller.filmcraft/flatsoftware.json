@@ -1,0 +1,28 @@
+{
+  "id": "ai.storyteller.filmcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.filmcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "media-folders-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/color-workspace.png",
+      "screenshots/assembly-workspace.png",
+      "screenshots/scopes-grading.png"
+    ]
+  }
+}

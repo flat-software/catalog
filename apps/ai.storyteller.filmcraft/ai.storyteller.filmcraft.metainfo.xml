@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.filmcraft</id>
+  <launchable type="desktop-id">ai.storyteller.filmcraft.desktop</launchable>
+  <name>FilmCraft</name>
+  <summary>Open-source nonlinear video editor written in pure Rust</summary>
+  <summary xml:lang="de">Quelloffener nicht-linearer Videoeditor in reinem Rust</summary>
+  <summary xml:lang="es">Editor de video no lineal de código abierto escrito en Rust puro</summary>
+  <summary xml:lang="fr">Éditeur vidéo non linéaire open source écrit en Rust pur</summary>
+  <summary xml:lang="ja">純粋なRust製のオープンソース・ノンリニア動画エディタ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源非线性视频剪辑软件</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/filmcraft</url>
+  <url type="bugtracker">https://github.com/storytold/filmcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/filmcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>FilmCraft is a fast, open-source nonlinear video editor written from scratch in pure Rust with multi-track timelines, three-point editing, ripple and roll trimming, captions, and GPU-accelerated compositing in linear light.</p>
+    <p>Grade footage with RGB curves, color wheels, HSL secondaries, and live waveform and vectorscope monitors using built-in Rust H.264, HEVC, ProRes, and AAC codecs, an included CLI, and zero network permissions required.</p>
+    <p xml:lang="de">FilmCraft ist ein schneller, quelloffener nicht-linearer Videoeditor, der von Grund auf in reinem Rust entwickelt wurde – mit Mehrspur-Zeitleisten, Drei-Punkt-Schnitt, Ripple- und Roll-Trimming, Untertiteln und GPU-beschleunigtem Compositing in linearem Licht.</p>
+    <p xml:lang="de">Bearbeiten Sie Farben mit RGB-Kurven, Farbrädern, sekundärer HSL-Korrektur sowie Live-Waveform- und Vektorskop-Monitoren mithilfe integrierter Rust-Codecs für H.264, HEVC, ProRes und AAC, inklusive CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">FilmCraft es un editor de video no lineal rápido y de código abierto escrito desde cero en Rust puro, con líneas de tiempo multipista, edición de tres puntos, recorte por rizo y rodillo, subtítulos y composición acelerada por GPU en luz lineal.</p>
+    <p xml:lang="es">Etalona material con curvas RGB, ruedas de color, correcciones HSL secundarias y monitores de forma de onda y vectorscopio en tiempo real usando códecs Rust integrados para H.264, HEVC, ProRes y AAC, CLI incluida y sin permisos de red.</p>
+    <p xml:lang="fr">FilmCraft est un éditeur vidéo non linéaire rapide et open source écrit de zéro en Rust pur, avec montage multipiste, montage trois points, raccord propagé et glissé, sous-titres et compositing GPU en lumière linéaire.</p>
+    <p xml:lang="fr">Étalonnez vos rushes avec des courbes RVB, des roues chromatiques, des corrections HSL secondaires ainsi que des scopes forme d'onde et vecteurscope en direct, avec codecs Rust H.264, HEVC, ProRes et AAC intégrés, CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">FilmCraftは、純粋なRustでゼロから構築された高速なオープンソースのノンリニア動画エディタです。マルチトラックタイムライン、3ポイント編集、リップル・ロールトリム、字幕、リニアライトでのGPU合成を備えています。</p>
+    <p xml:lang="ja">RGBカーブ、カラーホイール、HSLセカンダリ、リアルタイムの波形・ベクトルスコープによるカラーグレーディングに加え、内蔵のRust製H.264/HEVC/ProRes/AACコーデックとCLIを搭載し、ネットワーク権限なしで動作します。</p>
+    <p xml:lang="zh-Hans">FilmCraft 是一款用纯 Rust 从零编写的高速开源非线性视频剪辑工具，支持多轨道时间线、三点剪辑、波纹与滚动修剪、字幕以及线性光 GPU 加速合成。</p>
+    <p xml:lang="zh-Hans">内置 RGB 曲线、色轮、HSL 二级调色与实时波形/矢量示波器，自带纯 Rust 实现的 H.264、HEVC、ProRes 与 AAC 编解码器以及命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.filmcraft/screenshots/color-workspace.png</image>
+      <caption>Color workspace with documentary timeline, grading controls, captions, and loudness meters</caption>
+      <caption xml:lang="de">Farb-Arbeitsbereich mit Dokumentarfilm-Zeitleiste, Farbkorrektur, Untertiteln und Lautheitsmessern</caption>
+      <caption xml:lang="es">Espacio de color con línea de tiempo documental, controles de etalonaje, subtítulos y medidores de sonoridad</caption>
+      <caption xml:lang="fr">Espace Couleur avec montage documentaire, réglages d'étalonnage, sous-titres et vu-mètres de loudness</caption>
+      <caption xml:lang="ja">ドキュメンタリータイムライン、カラーグレーディング、字幕、ラウドネスメーターを備えたカラーワークスペース</caption>
+      <caption xml:lang="zh-Hans">调色工作区：纪录片时间线、调色面板、字幕与实时响度表</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.filmcraft/screenshots/assembly-workspace.png</image>
+      <caption>Assembly workspace with media bins, Source and Program monitors, and multi-track timeline</caption>
+      <caption xml:lang="de">Assembly-Arbeitsbereich mit Medienablagen, Quell- und Programmmonitoren sowie Mehrspur-Zeitleiste</caption>
+      <caption xml:lang="es">Espacio de ensamblaje con bandejas de medios, monitores de origen y programa, y línea de tiempo multipista</caption>
+      <caption xml:lang="fr">Espace Assemblage avec chutiers, moniteurs Source et Programme, et timeline multipiste</caption>
+      <caption xml:lang="ja">メディアビン、ソース・プログラムモニター、マルチトラックタイムラインを備えたアセンブリワークスペース</caption>
+      <caption xml:lang="zh-Hans">粗剪工作区：素材箱、源监视器与节目监视器以及多轨道时间线</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.filmcraft/screenshots/scopes-grading.png</image>
+      <caption>Live waveform and vectorscope monitors beside the Program preview and sequence timeline</caption>
+      <caption xml:lang="de">Live-Waveform- und Vektorskop-Monitore neben der Programmvorschau und Sequenz-Zeitleiste</caption>
+      <caption xml:lang="es">Monitores en vivo de forma de onda y vectorscopio junto a la vista previa del programa y la secuencia</caption>
+      <caption xml:lang="fr">Moniteurs forme d'onde et vecteurscope en direct à côté de l'aperçu Programme et de la séquence</caption>
+      <caption xml:lang="ja">プログラムプレビューとシーケンスタイムライン横に並ぶリアルタイム波形・ベクトルスコープ</caption>
+      <caption xml:lang="zh-Hans">位于节目预览与序列时间线旁的实时波形与矢量示波器</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#d8c6fc</color>
+    <color type="primary" scheme_preference="dark">#6a3fd6</color>
+  </branding>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>AudioVideoEditing</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>filmcraft</binary>
+    <binary>filmcraft-cli</binary>
+    <mediatype>application/x-filmcraft</mediatype>
+  </provides>
+  <releases>
+    <release version="0.21.1" date="2026-12-07">
+      <url>https://github.com/storytold/filmcraft/releases/tag/v0.21.1</url>
+      <description>
+        <p>FilmCraft v0.21.1 fixes media going offline when a project file is copied to another folder without its source clips by saving absolute media and proxy fallback locations, with a new Find media preference and dual-arch Linux releases.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">media-folders-access</value>
+  </custom>
+</component>

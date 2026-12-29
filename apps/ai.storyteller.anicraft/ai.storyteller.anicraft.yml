@@ -1,0 +1,73 @@
+app-id: ai.storyteller.anicraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: anicraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: anicraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/anicraft /app/libexec/anicraft
+      - |
+        if [ -f bin/anicraft-cli ]; then
+          install -Dm755 bin/anicraft-cli /app/bin/anicraft-cli
+        fi
+      - |
+        if [ -d share/doc/anicraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/anicraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.anicraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.anicraft.xml /app/share/mime/packages/ai.storyteller.anicraft.xml
+        fi
+      - install -Dm755 anicraft.sh /app/bin/anicraft
+      - install -Dm644 ai.storyteller.anicraft.desktop /app/share/applications/ai.storyteller.anicraft.desktop
+      - install -Dm644 ai.storyteller.anicraft.metainfo.xml /app/share/metainfo/ai.storyteller.anicraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.anicraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-x86_64.tar.gz
+        sha256: c83b78c1293bf37920aefe8bdca4443cf1d53fec450499872fc7fe5243eb114d
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/anicraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^anicraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-linux-aarch64.tar.gz
+        sha256: 3244bd8b26ffd96602559524a9f3a068777a0f421ce870d5c57dd578a6d30e82
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/anicraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^anicraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: anicraft.sh
+      - type: file
+        path: ai.storyteller.anicraft.desktop
+      - type: file
+        path: ai.storyteller.anicraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,72 @@
+app-id: ai.storyteller.effectcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: effectcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-documents
+
+modules:
+  - name: effectcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/effectcraft /app/libexec/effectcraft
+      - |
+        if [ -f bin/effectcraft-cli ]; then
+          install -Dm755 bin/effectcraft-cli /app/bin/effectcraft-cli
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.effectcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.effectcraft.xml /app/share/mime/packages/ai.storyteller.effectcraft.xml
+        fi
+      - |
+        if [ -d share/doc/effectcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/effectcraft /app/share/doc/
+        fi
+      - install -Dm755 effectcraft.sh /app/bin/effectcraft
+      - install -Dm644 ai.storyteller.effectcraft.desktop /app/share/applications/ai.storyteller.effectcraft.desktop
+      - install -Dm644 ai.storyteller.effectcraft.metainfo.xml /app/share/metainfo/ai.storyteller.effectcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.effectcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.tar.gz
+        sha256: dc9374a70cc151a4a00ceea2dbfa0e90181c6fa89d74d111890794a62c0cb285
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/effectcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^effectcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-aarch64.tar.gz
+        sha256: 68d91e20820680220d8d4a90dbd1f7d54fbe3a2b7387e457b4aa7b22baec42d4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/effectcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^effectcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: effectcraft.sh
+      - type: file
+        path: ai.storyteller.effectcraft.desktop
+      - type: file
+        path: ai.storyteller.effectcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

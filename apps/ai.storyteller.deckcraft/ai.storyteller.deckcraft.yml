@@ -1,0 +1,72 @@
+app-id: ai.storyteller.deckcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: deckcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: deckcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/deckcraft /app/libexec/deckcraft
+      - |
+        if [ -f bin/deckcraft-cli ]; then
+          install -Dm755 bin/deckcraft-cli /app/bin/deckcraft-cli
+        fi
+      - |
+        if [ -d share/doc/deckcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/deckcraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.deckcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.deckcraft.xml /app/share/mime/packages/ai.storyteller.deckcraft.xml
+        fi
+      - install -Dm755 deckcraft.sh /app/bin/deckcraft
+      - install -Dm644 ai.storyteller.deckcraft.desktop /app/share/applications/ai.storyteller.deckcraft.desktop
+      - install -Dm644 ai.storyteller.deckcraft.metainfo.xml /app/share/metainfo/ai.storyteller.deckcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/ai.storyteller.deckcraft.svg
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.deckcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-linux-x86_64.tar.gz
+        sha256: d2a1687892d614aa22e727b9b90d459ce563fc2709c7a3f47462cf70e164a65e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/deckcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^deckcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/deckcraft/releases/download/v0.21.0/deckcraft-0.21.0-linux-aarch64.tar.gz
+        sha256: 3dd23f9e44a1aa2e45976d81ad7e3b2ef3ce1aff6f7a6984ee101d2adf668ab5
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/deckcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^deckcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: deckcraft.sh
+      - type: file
+        path: ai.storyteller.deckcraft.desktop
+      - type: file
+        path: ai.storyteller.deckcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
