@@ -56,10 +56,11 @@ interface InstallSplitButtonProps {
 type CopiedKind = "install" | "run" | "id" | null;
 
 const Wrapper = tiwi.div`
-  flex
-  flex-wrap
-  items-center
-  gap-3
+  inline-flex
+  flex-col
+  items-start
+  md:items-end
+  gap-2
 `;
 
 const SplitGroup = tiwi.div`
@@ -82,6 +83,7 @@ const PrimaryHalf = tiwi(ButtonBase)`
   px-5
   text-sm
   font-semibold
+  whitespace-nowrap
   text-white
   hover:bg-coral-700
   dark:hover:bg-coral-500

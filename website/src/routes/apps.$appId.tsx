@@ -118,9 +118,14 @@ const HeaderTop = tiwi.div`
   flex
   flex-col
   gap-6
-  lg:flex-row
-  lg:items-start
-  lg:justify-between
+  md:flex-row
+  md:items-center
+  md:justify-between
+`;
+
+const HeaderActions = tiwi.div`
+  shrink-0
+  md:pl-4
 `;
 
 const AppIdentity = tiwi.div`
@@ -284,21 +289,6 @@ const WhyFlatportCard = tiwi.section`
   sm:p-6
   dark:border-coral-400/20
   dark:bg-coral-500/[0.07]
-`;
-
-const InstallSection = tiwi.div`
-  mt-6
-  pt-6
-  border-t
-  border-stone-100
-  dark:border-zinc-800
-`;
-
-const InstallActions = tiwi.div`
-  flex
-  flex-wrap
-  items-center
-  gap-2.5
 `;
 
 const MainLayout = tiwi.div`
@@ -713,13 +703,11 @@ function AppDetailPage() {
               </BadgesRow>
             </div>
           </AppIdentity>
-        </HeaderTop>
 
-        <InstallSection>
-          <InstallActions>
+          <HeaderActions>
             <InstallSplitButton app={app} />
-          </InstallActions>
-        </InstallSection>
+          </HeaderActions>
+        </HeaderTop>
       </HeaderCard>
 
       <MainLayout>
