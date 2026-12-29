@@ -1061,6 +1061,43 @@ export async function refreshTotalsInR2(
   return totalsDoc;
 }
 
+interface EdgeCacheLike {
+  match(request: Request): Promise<Response | undefined>;
+  put(request: Request, response: Response): Promise<void>;
+}
+
+function getEdgeCache(): EdgeCacheLike | null {
+  const g = globalThis as { caches?: { default?: EdgeCacheLike } };
+  return g.caches?.default ?? null;
+}
+
+function etagMatches(ifNoneMatch: string | null, etag: string | null): boolean {
+  if (!ifNoneMatch || !etag) return false;
+  const trimmed = ifNoneMatch.trim();
+  if (trimmed === "*") return true;
+  const normalize = (v: string) => v.trim().replace(/^W\//, "");
+  const target = normalize(etag);
+  return trimmed.split(",").some((part) => normalize(part) === target);
+}
+
+function maybeRecordTelemetry(
+  request: IncomingRequest,
+  url: URL,
+  env: Env,
+  ctx: WorkerExecutionContext,
+): void {
+  const parsedEvent = parseOstreeTelemetryPath(url.pathname);
+  if (!parsedEvent) return;
+  const asn = request.cf?.asn;
+  if (typeof asn === "number" && EXCLUDED_CLOUD_CI_ASNS.has(asn)) return;
+  const rawCountry = request.cf?.country;
+  const country =
+    typeof rawCountry === "string" && rawCountry.length === 2
+      ? rawCountry.toUpperCase()
+      : "XX";
+  ctx.waitUntil(recordTelemetryEvent(env, parsedEvent, country));
+}
+
 const worker = {
   async fetch(
     request: IncomingRequest,
@@ -1093,7 +1130,18 @@ const worker = {
       return new Response("Not Found", { status: 404 });
     }
 
+    const edgeCache = getEdgeCache();
+    const cacheKey = new Request(`${url.origin}${url.pathname}`, { method: "GET" });
+
     if (request.method === "HEAD") {
+      if (edgeCache) {
+        const cached = await edgeCache.match(cacheKey);
+        if (cached) {
+          const headers = new Headers(cached.headers);
+          headers.set("x-flatport-cache", "HIT");
+          return new Response(null, { status: 200, headers });
+        }
+      }
       const head = await env.R2_CATALOG.head(key);
       if (!head) {
         return new Response("Not Found", { status: 404 });
@@ -1101,6 +1149,7 @@ const worker = {
       const headers = new Headers();
       applyCommonHeaders(headers, head, url.pathname);
       headers.set("content-length", String(head.size));
+      headers.set("x-flatport-cache", "MISS");
       return new Response(null, { status: 200, headers });
     }
 
@@ -1119,6 +1168,19 @@ const worker = {
       });
     }
 
+    if (rangeResult.kind === "none" && edgeCache) {
+      const cached = await edgeCache.match(cacheKey);
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        headers.set("x-flatport-cache", "HIT");
+        if (etagMatches(request.headers.get("if-none-match"), headers.get("etag"))) {
+          return new Response(null, { status: 304, headers });
+        }
+        maybeRecordTelemetry(request, url, env, ctx);
+        return new Response(cached.body, { status: cached.status, headers });
+      }
+    }
+
     const getOptions: { range?: R2RangeSpec; onlyIf?: Headers } = {
       onlyIf: request.headers,
     };
@@ -1135,6 +1197,7 @@ const worker = {
     applyCommonHeaders(headers, object, url.pathname);
 
     if (!isR2ObjectBody(object)) {
+      headers.set("x-flatport-cache", "MISS");
       return new Response(null, { status: 304, headers });
     }
 
@@ -1151,25 +1214,19 @@ const worker = {
       }
       headers.set("content-range", `bytes ${bounds.start}-${bounds.end}/${object.size}`);
       headers.set("content-length", String(bounds.end - bounds.start + 1));
+      headers.set("x-flatport-cache", "BYPASS");
       return new Response(object.body, { status: 206, headers });
     }
 
     headers.set("content-length", String(object.size));
+    headers.set("x-flatport-cache", "MISS");
 
-    const parsedEvent = parseOstreeTelemetryPath(url.pathname);
-    if (parsedEvent) {
-      const asn = request.cf?.asn;
-      if (typeof asn !== "number" || !EXCLUDED_CLOUD_CI_ASNS.has(asn)) {
-        const rawCountry = request.cf?.country;
-        const country =
-          typeof rawCountry === "string" && rawCountry.length === 2
-            ? rawCountry.toUpperCase()
-            : "XX";
-        ctx.waitUntil(recordTelemetryEvent(env, parsedEvent, country));
-      }
+    const response = new Response(object.body, { status: 200, headers });
+    if (edgeCache) {
+      ctx.waitUntil(edgeCache.put(cacheKey, response.clone()));
     }
-
-    return new Response(object.body, { status: 200, headers });
+    maybeRecordTelemetry(request, url, env, ctx);
+    return response;
   },
 
   async scheduled(
