@@ -17,6 +17,7 @@ import {
   type CatalogScreenshot,
   type CatalogStats,
   type CatalogValidation,
+  type CatalogVideo,
   type DeveloperApproval,
   getPrimaryCategory,
   type IncludedApp,
@@ -609,6 +610,7 @@ function parseMetainfo(filePath: string) {
   const releases: CatalogRelease[] = [];
   const captionsByIndex: Array<Record<string, string>> = [];
   const themesByIndex: Array<"light" | "dark" | null> = [];
+  const metainfoVideos: CatalogVideo[] = [];
   let license = "";
   let developer = "";
 
@@ -679,6 +681,43 @@ function parseMetainfo(filePath: string) {
     } else if (tag === "screenshots") {
       for (const sk of kids) {
         if (nodeTag(sk) !== "screenshot") continue;
+        const shotChildren = nodeChildren(sk, "screenshot");
+        const caps: Record<string, string> = {};
+        let videoNode: OrderedNode | null = null;
+        let hasImageNode = false;
+
+        for (const sChild of shotChildren) {
+          const childTag = nodeTag(sChild);
+          if (childTag === "caption") {
+            const lang = nodeAttrs(sChild)["@_xml:lang"] ?? "en";
+            const txt = nodeText(nodeChildren(sChild, "caption"));
+            if (txt) caps[lang] = txt;
+          } else if (childTag === "video" && !videoNode) {
+            videoNode = sChild;
+          } else if (childTag === "image") {
+            hasImageNode = true;
+          }
+        }
+
+        if (videoNode && !hasImageNode) {
+          const vidUrl = nodeText(nodeChildren(videoNode, "video"));
+          if (vidUrl) {
+            const vAttrs = nodeAttrs(videoNode);
+            const parsedW = Number(vAttrs["@_width"]);
+            const parsedH = Number(vAttrs["@_height"]);
+            metainfoVideos.push({
+              hls_url: null,
+              webm_url: vidUrl,
+              poster_url: null,
+              width: Number.isInteger(parsedW) && parsedW > 0 ? parsedW : null,
+              height: Number.isInteger(parsedH) && parsedH > 0 ? parsedH : null,
+              duration: null,
+              captions: caps,
+            });
+          }
+          continue;
+        }
+
         const env = (nodeAttrs(sk)["@_environment"] ?? "").trim().toLowerCase();
         const theme: "light" | "dark" | null = env.endsWith(":dark")
           ? "dark"
@@ -686,14 +725,6 @@ function parseMetainfo(filePath: string) {
             ? "light"
             : null;
         themesByIndex.push(theme);
-        const caps: Record<string, string> = {};
-        for (const sChild of nodeChildren(sk, "screenshot")) {
-          if (nodeTag(sChild) === "caption") {
-            const lang = nodeAttrs(sChild)["@_xml:lang"] ?? "en";
-            const txt = nodeText(nodeChildren(sChild, "caption"));
-            if (txt) caps[lang] = txt;
-          }
-        }
         captionsByIndex.push(caps);
       }
     } else if (tag === "releases") {
@@ -743,6 +774,7 @@ function parseMetainfo(filePath: string) {
     releases,
     captions: captionsByIndex,
     themes: themesByIndex,
+    videos: metainfoVideos,
   };
 }
 
@@ -1136,6 +1168,16 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       };
       store?: {
         screenshots?: string[];
+        videos?: Array<{
+          hls_url?: string | null;
+          webm_url?: string;
+          poster_url?: string | null;
+          width?: number | null;
+          height?: number | null;
+          duration?: number | null;
+          webm_size_bytes?: number | null;
+          captions?: Record<string, string>;
+        }>;
         why_flatport?: string;
         why_flatport_i18n?: Record<string, string>;
       };
@@ -1199,6 +1241,60 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         theme: info.themes[i] ?? null,
         captions: info.captions[i] ?? {},
       });
+    }
+
+    const videosOut: CatalogVideo[] = [];
+    const rawStoreVideos = meta.store?.videos;
+    if (Array.isArray(rawStoreVideos) && rawStoreVideos.length > 0) {
+      for (const item of rawStoreVideos) {
+        if (!item || typeof item !== "object") continue;
+        const webmUrl = typeof item.webm_url === "string" ? item.webm_url.trim() : "";
+        if (!webmUrl) continue;
+        const caps: Record<string, string> = {};
+        if (item.captions && typeof item.captions === "object") {
+          for (const [k, v] of Object.entries(item.captions)) {
+            if (typeof v === "string" && k.trim() && v.trim()) {
+              caps[k.trim()] = v.trim();
+            }
+          }
+        }
+        const hlsUrl =
+          typeof item.hls_url === "string" && item.hls_url.trim() ? item.hls_url.trim() : null;
+        const posterUrl =
+          typeof item.poster_url === "string" && item.poster_url.trim()
+            ? item.poster_url.trim()
+            : null;
+        const width =
+          typeof item.width === "number" && Number.isInteger(item.width) && item.width > 0
+            ? item.width
+            : null;
+        const height =
+          typeof item.height === "number" && Number.isInteger(item.height) && item.height > 0
+            ? item.height
+            : null;
+        const duration =
+          typeof item.duration === "number" && Number.isInteger(item.duration) && item.duration > 0
+            ? item.duration
+            : null;
+        const webmSize =
+          typeof item.webm_size_bytes === "number" &&
+          Number.isInteger(item.webm_size_bytes) &&
+          item.webm_size_bytes > 0
+            ? item.webm_size_bytes
+            : null;
+        videosOut.push({
+          hls_url: hlsUrl,
+          webm_url: webmUrl,
+          poster_url: posterUrl,
+          width,
+          height,
+          duration,
+          ...(webmSize !== null ? {webm_size_bytes: webmSize} : {}),
+          captions: caps,
+        });
+      }
+    } else if (info.videos.length > 0) {
+      videosOut.push(...info.videos);
     }
 
     const badge = meta.validation.badge ?? "pending";
@@ -1315,6 +1411,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       flatpakref_path: flatpakrefPath,
       flatpakref_url: flatpakrefUrl,
       screenshots: shotsOut,
+      videos: videosOut,
       included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,

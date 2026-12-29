@@ -1,0 +1,240 @@
+name: Publish App Trailer (R2)
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Flatpak App ID (e.g. com.example.App)"
+        required: true
+        type: string
+      source_url:
+        description: "Direct video URL or yt-dlp-supported official URL (YouTube, Vimeo, PeerTube, etc.)"
+        required: true
+        type: string
+      start_sec:
+        description: "Start offset in seconds"
+        required: false
+        default: "0"
+        type: string
+      duration_sec:
+        description: "Maximum trailer duration in seconds"
+        required: false
+        default: "45"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-trailer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Validate inputs
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          SOURCE_URL: ${{ inputs.source_url }}
+          START_SEC: ${{ inputs.start_sec }}
+          DURATION_SEC: ${{ inputs.duration_sec }}
+        run: |
+          if [[ ! "$APP_ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || [[ "$APP_ID" == *".."* ]]; then
+            echo "::error::Invalid app_id: $APP_ID"
+            exit 1
+          fi
+          if [[ ! "$SOURCE_URL" =~ ^https?:// ]]; then
+            echo "::error::source_url must start with http:// or https://"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os, sys
+          try:
+              start = float(os.environ["START_SEC"])
+              dur = float(os.environ["DURATION_SEC"])
+              assert start >= 0 and dur > 0
+          except Exception:
+              print("::error::start_sec must be >= 0 and duration_sec must be > 0", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Install ffmpeg (and yt-dlp when needed)
+        id: fetch
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg webp
+
+          mkdir -p /tmp/trailer-src
+          URL_NO_QUERY="${SOURCE_URL%%\?*}"
+          URL_LOWER="$(echo "$URL_NO_QUERY" | tr '[:upper:]' '[:lower:]')"
+
+          if [[ "$URL_LOWER" =~ \.(mp4|webm|mkv|mov|m4v)$ ]]; then
+            echo "Downloading direct media URL..."
+            SRC_FILE="/tmp/trailer-src/source.${URL_LOWER##*.}"
+            curl -fsSL --retry 3 --retry-all-errors "$SOURCE_URL" -o "$SRC_FILE"
+          else
+            echo "Installing yt-dlp to fetch official video URL..."
+            curl -fsSL --retry 3 --retry-all-errors \
+              "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp" \
+              -o /tmp/yt-dlp
+            chmod +x /tmp/yt-dlp
+            /tmp/yt-dlp \
+              --no-playlist \
+              -f "bestvideo[height<=2160][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=2160]+bestaudio/best[height<=2160]/best" \
+              --merge-output-format mp4 \
+              -o "/tmp/trailer-src/source.%(ext)s" \
+              "$SOURCE_URL"
+            SRC_FILE="$(find /tmp/trailer-src -maxdepth 1 -type f -name 'source.*' | head -n 1)"
+          fi
+
+          if [ -z "$SRC_FILE" ] || [ ! -s "$SRC_FILE" ]; then
+            echo "::error::Failed to download source video from $SOURCE_URL"
+            exit 1
+          fi
+          echo "Downloaded source video: $SRC_FILE ($(stat -c%s "$SRC_FILE") bytes)"
+          echo "source_file=$SRC_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Transcode adaptive HLS + VP9 WebM fallback + WebP poster
+        id: prepare
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          START_SEC: ${{ inputs.start_sec }}
+          DURATION_SEC: ${{ inputs.duration_sec }}
+        run: |
+          python3 tools/prepare-trailer.py \
+            --input "${{ steps.fetch.outputs.source_file }}" \
+            --app "$APP_ID" \
+            --out trailer-out \
+            --start "$START_SEC" \
+            --duration "$DURATION_SEC" \
+            --meta-out trailer-meta.json
+
+          HASH10="$(find trailer-out -mindepth 1 -maxdepth 1 -type d ! -name '.*' -exec basename {} \; | head -n 1)"
+          if [[ ! "$HASH10" =~ ^[0-9a-f]{10}$ ]]; then
+            echo "::error::Could not determine content hash directory under trailer-out/"
+            exit 1
+          fi
+          echo "hash=$HASH10" >> "$GITHUB_OUTPUT"
+          echo "bundle_dir=trailer-out/$HASH10" >> "$GITHUB_OUTPUT"
+
+      - name: Sync trailer bundle to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+          APP_ID: ${{ inputs.app_id }}
+          HASH10: ${{ steps.prepare.outputs.hash }}
+          BUNDLE_DIR: ${{ steps.prepare.outputs.bundle_dir }}
+        run: |
+          if [ -z "$R2_OSTREE_URI" ] || [ -z "$R2_ENDPOINT_URL" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Missing R2 credentials/variables (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_ENDPOINT_URL, R2_OSTREE_URI)."
+            exit 1
+          fi
+
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+            unzip -q /tmp/awscliv2.zip -d /tmp
+            sudo /tmp/aws/install
+          fi
+
+          R2_OSTREE_URI_CLEAN="${R2_OSTREE_URI%/}"
+          R2_TRAILER_URI="${R2_OSTREE_URI_CLEAN%/repo}/media/${APP_ID}/trailers/${HASH10}"
+          if [[ "$R2_TRAILER_URI" != s3://*/media/*/trailers/* ]]; then
+            echo "::error::Refusing to upload to unexpected R2 URI: $R2_TRAILER_URI"
+            exit 1
+          fi
+
+          CACHE_HEADER="public, max-age=31536000, immutable"
+
+          sync_ext() {
+            local pattern="$1"
+            local content_type="$2"
+            AWS_DEFAULT_REGION=auto aws s3 sync "$BUNDLE_DIR/" "$R2_TRAILER_URI/" \
+              --endpoint-url "$R2_ENDPOINT_URL" \
+              --no-progress \
+              --exclude "*" \
+              --include "$pattern" \
+              --cache-control "$CACHE_HEADER" \
+              --content-type "$content_type"
+          }
+
+          sync_ext "*.m3u8" "application/vnd.apple.mpegurl"
+          sync_ext "*.m4s" "video/mp4"
+          sync_ext "*.mp4" "video/mp4"
+          sync_ext "*.webm" "video/webm"
+          sync_ext "*.webp" "image/webp"
+
+          echo "Synced trailer bundle to $R2_TRAILER_URI/"
+
+      - name: Write copy-paste snippets to Step Summary
+        env:
+          APP_ID: ${{ inputs.app_id }}
+          HASH10: ${{ steps.prepare.outputs.hash }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          meta = json.loads(Path("trailer-meta.json").read_text(encoding="utf-8"))
+          app_id = os.environ["APP_ID"]
+          hash10 = os.environ["HASH10"]
+          size_mb = meta["webm_size_bytes"] / (1024 * 1024)
+
+          store_entry = dict(meta)
+          store_entry.setdefault("captions", {"en": "App trailer"})
+          flatsoftware_snippet = json.dumps({"videos": [store_entry]}, indent=2, ensure_ascii=False)
+
+          webm_w = meta["width"]
+          webm_h = meta["height"]
+          if webm_w > 1920 or webm_h > 1080:
+              scale = min(1920 / webm_w, 1080 / webm_h)
+              webm_w = int(webm_w * scale) // 2 * 2
+              webm_h = int(webm_h * scale) // 2 * 2
+
+          appstream_snippet = (
+              f'  <screenshot>\n'
+              f'    <video container="webm" codec="vp9" width="{webm_w}" height="{webm_h}">'
+              f'{meta["webm_url"]}</video>\n'
+              f'    <caption>App trailer</caption>\n'
+              f'  </screenshot>'
+          )
+
+          summary = f"""## Published Trailer for `{app_id}` (`{hash10}`)
+
+          | Asset | URL |
+          | --- | --- |
+          | **Adaptive HLS** | `{meta["hls_url"]}` |
+          | **VP9 WebM Fallback** | `{meta["webm_url"]}` ({size_mb:.2f} MB) |
+          | **Poster (WebP)** | `{meta["poster_url"]}` |
+          | **Dimensions / Duration** | `{meta["width"]}×{meta["height"]}` · `{meta["duration"]}s` |
+
+          ### 1. Paste into `apps/{app_id}/flatsoftware.json` (inside `"store": {{ ... }}`)
+
+          ```json
+          {flatsoftware_snippet}
+          ```
+
+          ### 2. Optional AppStream 1.0 `<video>` snippet for `apps/{app_id}/{app_id}.metainfo.xml`
+
+          ```xml
+          {appstream_snippet}
+          ```
+
+          > **Note:** After updating `flatsoftware.json`, run `python3 tools/sync-metainfo-custom.py --app {app_id}` to sync `FlatPort::videos` into `<custom>`.
+          >
+          > **CORS reminder (`dl.flatport.org`):** `hls.js` fetches `.m3u8` and `.m4s` cross-origin from `https://flatport.org`, so `dl.flatport.org` must serve `Access-Control-Allow-Origin: *` (and `Access-Control-Expose-Headers: content-length, content-range, accept-ranges`) on `/media/*` (handled by `workers/dl-stats` or R2 bucket CORS rules).
+          """
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as fh:
+              fh.write(summary.strip() + "\n")
+          PY
+
+      - name: Upload trailer-meta.json artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: trailer-meta-${{ inputs.app_id }}-${{ steps.prepare.outputs.hash }}
+          path: trailer-meta.json
+          retention-days: 14

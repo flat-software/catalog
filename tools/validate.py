@@ -26,6 +26,59 @@ MAX_SCREENSHOT_WIDTH = 2560
 MAX_SCREENSHOT_HEIGHT = 1800
 MAX_WHY_FLATPORT_LEN = 320
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FORBIDDEN_CAPTION_RE = re.compile(
+    r"\b(?:flat-software|flat\.software|rougeos|rouge-os|rouge\s+os)\b",
+    re.IGNORECASE,
+)
+VALID_APPSTREAM_VIDEO_CONTAINERS = {"webm", "matroska"}
+VALID_APPSTREAM_VIDEO_CODECS = {"vp9", "av1"}
+
+
+def is_valid_https_url(value: object) -> bool:
+    return (
+        isinstance(value, str)
+        and value.startswith("https://")
+        and len(value) > len("https://")
+        and not any(ch.isspace() for ch in value)
+    )
+
+
+def is_positive_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def normalize_custom_videos(raw_videos: object) -> list[dict]:
+    if not isinstance(raw_videos, list):
+        return []
+    out: list[dict] = []
+    for item in raw_videos:
+        if not isinstance(item, dict):
+            continue
+        webm_url = item.get("webm_url")
+        if not isinstance(webm_url, str) or not webm_url.strip():
+            continue
+        entry: dict = {}
+        hls_url = item.get("hls_url")
+        if isinstance(hls_url, str) and hls_url.strip():
+            entry["hls_url"] = hls_url.strip()
+        entry["webm_url"] = webm_url.strip()
+        poster_url = item.get("poster_url")
+        if isinstance(poster_url, str) and poster_url.strip():
+            entry["poster_url"] = poster_url.strip()
+        for dim_key in ("width", "height", "duration"):
+            if is_positive_int(item.get(dim_key)):
+                entry[dim_key] = item[dim_key]
+        raw_caps = item.get("captions")
+        if isinstance(raw_caps, dict):
+            caps = {
+                str(k).strip(): str(v).strip()
+                for k, v in raw_caps.items()
+                if isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+            }
+            if caps:
+                entry["captions"] = caps
+        out.append(entry)
+    return out
 
 
 def expected_flatport_custom(meta: dict) -> dict[str, str]:
@@ -51,6 +104,9 @@ def expected_flatport_custom(meta: dict) -> dict[str, str]:
             out["FlatPort::tested-arch"] = ",".join(t_arches)
         if t_date:
             out["FlatPort::tested-date"] = t_date
+    store_videos = normalize_custom_videos((meta.get("store") or {}).get("videos"))
+    if store_videos:
+        out["FlatPort::videos"] = json.dumps(store_videos, ensure_ascii=False, separators=(",", ":"))
     return out
 
 FORBIDDEN_FINISH_ARGS = [
@@ -332,6 +388,31 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                     env_err = validate_screenshot_environment(raw_env)
                     if env_err:
                         errors.append(f"{app_id}: invalid screenshot environment {raw_env!r} ({env_err})")
+                for vid in shot.findall("video"):
+                    container = (vid.attrib.get("container") or "").strip().lower()
+                    codec = (vid.attrib.get("codec") or "").strip().lower()
+                    if container and container not in VALID_APPSTREAM_VIDEO_CONTAINERS:
+                        errors.append(
+                            f"{app_id}: invalid <screenshot><video container={container!r}> "
+                            f"(expected webm or matroska)"
+                        )
+                    if codec and codec not in VALID_APPSTREAM_VIDEO_CODECS:
+                        errors.append(
+                            f"{app_id}: invalid <screenshot><video codec={codec!r}> "
+                            f"(expected vp9 or av1)"
+                        )
+                    vid_url = (vid.text or "").strip()
+                    if not is_valid_https_url(vid_url):
+                        errors.append(
+                            f"{app_id}: <screenshot><video> URL must be a valid https:// URL (got {vid_url!r})"
+                        )
+                    for dim_attr in ("width", "height"):
+                        if dim_attr in vid.attrib:
+                            raw_dim = (vid.attrib.get(dim_attr) or "").strip()
+                            if not raw_dim.isdigit() or int(raw_dim) <= 0:
+                                errors.append(
+                                    f"{app_id}: <screenshot><video {dim_attr}={raw_dim!r}> must be a positive integer"
+                                )
             for rel_parent in ("requires", "recommends", "supports"):
                 for inet in root.findall(f"./{rel_parent}/internet"):
                     val = (inet.text or "").strip()
@@ -373,6 +454,44 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             errors.append(
                 f"{app_id}: store.why_flatport exceeds {MAX_WHY_FLATPORT_LEN} characters ({len(why_flatport)})"
             )
+    if "videos" in store_cfg and store_cfg["videos"] is not None:
+        store_videos = store_cfg["videos"]
+        if not isinstance(store_videos, list):
+            errors.append(f"{app_id}: store.videos must be an array")
+        else:
+            for v_idx, v_entry in enumerate(store_videos):
+                prefix = f"{app_id}: store.videos[{v_idx}]"
+                if not isinstance(v_entry, dict):
+                    errors.append(f"{prefix} must be an object")
+                    continue
+                if not is_valid_https_url(v_entry.get("webm_url")):
+                    errors.append(f"{prefix}.webm_url is required and must be a valid https:// URL")
+                if "hls_url" in v_entry and v_entry["hls_url"] is not None:
+                    if not is_valid_https_url(v_entry["hls_url"]):
+                        errors.append(f"{prefix}.hls_url must be a valid https:// URL")
+                if "poster_url" in v_entry and v_entry["poster_url"] is not None:
+                    if not is_valid_https_url(v_entry["poster_url"]):
+                        errors.append(f"{prefix}.poster_url must be a valid https:// URL")
+                for dim_key in ("width", "height", "duration"):
+                    if not is_positive_int(v_entry.get(dim_key)):
+                        errors.append(f"{prefix}.{dim_key} must be a positive integer")
+                if "webm_size_bytes" in v_entry and v_entry["webm_size_bytes"] is not None:
+                    if not is_positive_int(v_entry["webm_size_bytes"]):
+                        errors.append(f"{prefix}.webm_size_bytes must be a positive integer")
+                if "captions" in v_entry and v_entry["captions"] is not None:
+                    v_caps = v_entry["captions"]
+                    if not isinstance(v_caps, dict):
+                        errors.append(f"{prefix}.captions must be an object mapping locale to caption")
+                    else:
+                        for c_lang, c_text in v_caps.items():
+                            if not isinstance(c_lang, str) or not c_lang.strip():
+                                errors.append(f"{prefix}.captions contains an empty locale key")
+                            elif not isinstance(c_text, str) or not c_text.strip():
+                                errors.append(f"{prefix}.captions[{c_lang!r}] must be a non-empty string")
+                            elif FORBIDDEN_CAPTION_RE.search(c_text):
+                                errors.append(
+                                    f"{prefix}.captions[{c_lang!r}] contains a forbidden internal/legacy name"
+                                )
     store_shots = store_cfg.get("screenshots") or []
     compact_exempt = set(store_cfg.get("compact_screenshots") or [])
     legacy_lowres = bool(store_cfg.get("screenshot_upgrade_pending", False))

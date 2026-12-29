@@ -88,6 +88,10 @@ test("cacheControlForPath applies immutable vs short TTL policies", () => {
     cacheControlForPath("/provenance/commits/abcd.json"),
     "public, max-age=31536000, immutable",
   );
+  assert.equal(
+    cacheControlForPath("/media/org.test.App/trailers/abcdef1234/master.m3u8"),
+    "public, max-age=31536000, immutable",
+  );
   assert.equal(cacheControlForPath("/repo/summary"), "public, max-age=60");
   assert.equal(cacheControlForPath("/repo/summary.idx.sig"), "public, max-age=60");
   assert.equal(cacheControlForPath("/repo/refs/heads/app/org.test.App/x86_64/stable"), "public, max-age=300");
@@ -293,4 +297,50 @@ test("worker serves R2 objects with Range support and records non-CI install tel
   const missingReq = new Request("https://dl.flatport.org/repo/does-not-exist") as IncomingRequest;
   const missingRes = await worker.fetch(missingReq, env, ctx);
   assert.equal(missingRes.status, 404);
+});
+
+test("worker serves /media/ trailer assets with immutable caching, MIME types, and CORS", async () => {
+  const enc = new TextEncoder();
+  const hlsKey = "media/org.flatport.Alpha/trailers/0123456789/master.m3u8";
+  const segKey = "media/org.flatport.Alpha/trailers/0123456789/1080p/seg_000.m4s";
+  const bucket = createMockBucket({
+    [hlsKey]: enc.encode("#EXTM3U\n#EXT-X-VERSION:7\n"),
+    [segKey]: enc.encode("0123456789"),
+  });
+  const env: Env = { R2_CATALOG: bucket };
+  const ctx = { waitUntil() {} };
+
+  const optReq = new Request(`https://dl.flatport.org/${hlsKey}`, {
+    method: "OPTIONS",
+  }) as IncomingRequest;
+  const optRes = await worker.fetch(optReq, env, ctx);
+  assert.equal(optRes.status, 204);
+  assert.equal(optRes.headers.get("access-control-allow-origin"), "*");
+  assert.equal(optRes.headers.get("access-control-allow-methods"), "GET, HEAD, OPTIONS");
+
+  const hlsRes = await worker.fetch(
+    new Request(`https://dl.flatport.org/${hlsKey}`) as IncomingRequest,
+    env,
+    ctx,
+  );
+  assert.equal(hlsRes.status, 200);
+  assert.equal(hlsRes.headers.get("content-type"), "application/vnd.apple.mpegurl");
+  assert.equal(hlsRes.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  assert.equal(hlsRes.headers.get("access-control-allow-origin"), "*");
+  assert.equal(
+    hlsRes.headers.get("access-control-expose-headers"),
+    "content-length, content-range, accept-ranges",
+  );
+
+  const segRes = await worker.fetch(
+    new Request(`https://dl.flatport.org/${segKey}`, {
+      headers: { Range: "bytes=0-3" },
+    }) as IncomingRequest,
+    env,
+    ctx,
+  );
+  assert.equal(segRes.status, 206);
+  assert.equal(segRes.headers.get("content-type"), "video/mp4");
+  assert.equal(segRes.headers.get("access-control-allow-origin"), "*");
+  assert.equal(await segRes.text(), "0123");
 });

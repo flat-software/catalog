@@ -155,6 +155,14 @@ Follow the full specification in **[docs/screenshots.md](screenshots.md)**. Key 
 - **Shot counts & light/dark pairs:** Ship **2–4 screenshots** for desktop apps and **6–10 diverse in-game screenshots** for games (varied biomes, gameplay, combat, menus, multiplayer), listed in `flatsoftware.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream 1.0 `environment="gnome"` (light/default) and `environment="gnome:dark"` (dark), keeping `type="default"` on the first screenshot. **Never use `environment="gnome:light"`** — `appstreamcli validate` rejects `:light` (`W: screenshot-invalid-env-style gnome:light`).
 - **Mandatory visual inspection:** Open and visually inspect every final screenshot image after capture and resizing to verify sharp 2× typography, clean framing, accurate captions, and zero visual defects before opening a PR.
 
+#### Video Trailers (Optional)
+
+Apps and games may optionally include hosted video trailers (adaptive fMP4 HLS up to 4K + AppStream 1.0 VP9 WebM fallback + WebP poster) served from `https://dl.flatport.org/media/<app-id>/trailers/<hash10>/`:
+
+1. **Publish to R2 via GitHub Actions:** Trigger **Publish App Trailer (R2)** (`.github/workflows/publish-trailer.yml`) with `app_id`, `source_url` (direct video URL or official YouTube/Vimeo/PeerTube URL), and optional `start_sec` / `duration_sec` (default `45`s). Or transcode locally with `python3 tools/prepare-trailer.py --input <file-or-url> --app <app-id> --out <dir>` (produces `2160p`/`1440p`/`1080p`/`720p`/`480p` fMP4 HLS capped at source height without upscaling, `fallback.webm` capped at 1080p, `poster.webp` capped at 2560×1440, and `trailer-meta.json`).
+2. **Add to `flatsoftware.json`:** Paste the emitted entry into `store.videos` (supports localized `captions` per locale; `webm_url`, `width`, `height`, and `duration` are required, and `hls_url` + `poster_url` are recommended).
+3. **Sync AppStream `<custom>` metadata:** Run `python3 tools/sync-metainfo-custom.py --app <app-id>` to mirror `store.videos` into `FlatPort::videos` inside `<app-id>.metainfo.xml`. You may also optionally add an AppStream 1.0 `<screenshot><video container="webm" codec="vp9" width="..." height="...">https://dl.flatport.org/.../fallback.webm</video></screenshot>` element (the workflow step summary prints both snippets ready to paste).
+
 ---
 
 ### Step 6: Sandbox Disclosures, Hardware QA & Tier Assignment

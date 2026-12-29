@@ -24,7 +24,46 @@ FLATPORT_KEY_ORDER = (
     "FlatPort::tested-version",
     "FlatPort::tested-arch",
     "FlatPort::tested-date",
+    "FlatPort::videos",
 )
+
+
+def _is_positive_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _normalize_custom_videos(raw_videos: object) -> list[dict]:
+    if not isinstance(raw_videos, list):
+        return []
+    out: list[dict] = []
+    for item in raw_videos:
+        if not isinstance(item, dict):
+            continue
+        webm_url = item.get("webm_url")
+        if not isinstance(webm_url, str) or not webm_url.strip():
+            continue
+        entry: dict = {}
+        hls_url = item.get("hls_url")
+        if isinstance(hls_url, str) and hls_url.strip():
+            entry["hls_url"] = hls_url.strip()
+        entry["webm_url"] = webm_url.strip()
+        poster_url = item.get("poster_url")
+        if isinstance(poster_url, str) and poster_url.strip():
+            entry["poster_url"] = poster_url.strip()
+        for dim_key in ("width", "height", "duration"):
+            if _is_positive_int(item.get(dim_key)):
+                entry[dim_key] = item[dim_key]
+        raw_caps = item.get("captions")
+        if isinstance(raw_caps, dict):
+            caps = {
+                str(k).strip(): str(v).strip()
+                for k, v in raw_caps.items()
+                if isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+            }
+            if caps:
+                entry["captions"] = caps
+        out.append(entry)
+    return out
 
 
 def expected_custom_values(meta: dict) -> dict[str, str]:
@@ -60,6 +99,10 @@ def expected_custom_values(meta: dict) -> dict[str, str]:
             out["FlatPort::tested-arch"] = ",".join(t_arches)
         if t_date:
             out["FlatPort::tested-date"] = t_date
+
+    store_videos = _normalize_custom_videos((meta.get("store") or {}).get("videos"))
+    if store_videos:
+        out["FlatPort::videos"] = json.dumps(store_videos, ensure_ascii=False, separators=(",", ":"))
 
     return out
 

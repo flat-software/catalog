@@ -590,7 +590,32 @@ def parse_metainfo(metainfo_path: Path) -> dict:
 
     captions_by_index: list[dict[str, str]] = []
     themes_by_index: list[str | None] = []
+    metainfo_videos: list[dict] = []
     for shot in root.findall("./screenshots/screenshot"):
+        caps: dict[str, str] = {}
+        for cap in shot.findall("caption"):
+            lang = cap.attrib.get(XML_LANG, "en")
+            if cap.text:
+                caps[lang] = cap.text.strip()
+
+        video_el = shot.find("video")
+        image_el = shot.find("image")
+        if video_el is not None and image_el is None:
+            vid_url = (video_el.text or "").strip()
+            if vid_url:
+                raw_w = (video_el.attrib.get("width") or "").strip()
+                raw_h = (video_el.attrib.get("height") or "").strip()
+                metainfo_videos.append({
+                    "hls_url": None,
+                    "webm_url": vid_url,
+                    "poster_url": None,
+                    "width": int(raw_w) if raw_w.isdigit() and int(raw_w) > 0 else None,
+                    "height": int(raw_h) if raw_h.isdigit() and int(raw_h) > 0 else None,
+                    "duration": None,
+                    "captions": caps,
+                })
+            continue
+
         env = (shot.attrib.get("environment") or "").strip().lower()
         if env.endswith(":dark"):
             theme: str | None = "dark"
@@ -599,11 +624,6 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         else:
             theme = None
         themes_by_index.append(theme)
-        caps: dict[str, str] = {}
-        for cap in shot.findall("caption"):
-            lang = cap.attrib.get(XML_LANG, "en")
-            if cap.text:
-                caps[lang] = cap.text.strip()
         captions_by_index.append(caps)
 
     return {
@@ -621,6 +641,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         "releases": releases,
         "captions": captions_by_index,
         "themes": themes_by_index,
+        "videos": metainfo_videos,
     }
 
 
@@ -880,6 +901,48 @@ def main() -> int:
                 "captions": caps,
             })
 
+        videos_out = []
+        raw_store_videos = (meta.get("store") or {}).get("videos")
+        if isinstance(raw_store_videos, list) and raw_store_videos:
+            for item in raw_store_videos:
+                if not isinstance(item, dict):
+                    continue
+                webm_url = item.get("webm_url")
+                if not isinstance(webm_url, str) or not webm_url.strip():
+                    continue
+                raw_caps = item.get("captions")
+                caps = (
+                    {
+                        str(k).strip(): str(v).strip()
+                        for k, v in raw_caps.items()
+                        if isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+                    }
+                    if isinstance(raw_caps, dict)
+                    else {}
+                )
+                hls_url = item.get("hls_url")
+                poster_url = item.get("poster_url")
+                width = item.get("width")
+                height = item.get("height")
+                duration = item.get("duration")
+                webm_size = item.get("webm_size_bytes")
+                videos_out.append({
+                    "hls_url": hls_url.strip() if isinstance(hls_url, str) and hls_url.strip() else None,
+                    "webm_url": webm_url.strip(),
+                    "poster_url": poster_url.strip() if isinstance(poster_url, str) and poster_url.strip() else None,
+                    "width": width if isinstance(width, int) and not isinstance(width, bool) and width > 0 else None,
+                    "height": height if isinstance(height, int) and not isinstance(height, bool) and height > 0 else None,
+                    "duration": duration if isinstance(duration, int) and not isinstance(duration, bool) and duration > 0 else None,
+                    **(
+                        {"webm_size_bytes": webm_size}
+                        if isinstance(webm_size, int) and not isinstance(webm_size, bool) and webm_size > 0
+                        else {}
+                    ),
+                    "captions": caps,
+                })
+        elif info["videos"]:
+            videos_out = info["videos"]
+
         val = dict(meta["validation"])
         tier_key = val.get("badge", "pending")
         tier_meta = TIER_INFO.get(tier_key, TIER_INFO["pending"])
@@ -962,6 +1025,7 @@ def main() -> int:
             "flatpakref_path": flatpakref_path,
             "flatpakref_url": flatpakref_url,
             "screenshots": shots_out,
+            "videos": videos_out,
             "included_apps": included_apps,
             "latest_release": info["releases"][0] if info["releases"] else None,
             "latest_release_date": (info["releases"][0].get("date") or None) if info["releases"] else None,

@@ -1,8 +1,8 @@
 import {Trans, useLingui} from "@lingui/react/macro";
-import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
+import {ChevronLeft, ChevronRight, Maximize2, Play, X} from "lucide-react";
 import {type FC, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import tiwi from "tiwi";
-import type {CatalogScreenshot} from "../data/types";
+import type {CatalogScreenshot, CatalogVideo} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {useTheme} from "../lib/theme";
 import {ButtonBase} from "./ui/Button";
@@ -11,7 +11,22 @@ import {BareDialog, DialogClose} from "./ui/Dialog";
 interface ScreenshotGalleryProps {
   appName: string;
   screenshots: CatalogScreenshot[];
+  videos?: CatalogVideo[];
 }
+
+type GalleryItem =
+  | {
+      kind: "screenshot";
+      key: string;
+      shot: CatalogScreenshot;
+      shotIndex: number;
+    }
+  | {
+      kind: "video";
+      key: string;
+      video: CatalogVideo;
+      videoIndex: number;
+    };
 
 const Stage = tiwi.div`
   relative
@@ -62,6 +77,96 @@ const StageImage = tiwi.img`
   object-contain
   cursor-zoom-in
   select-none
+`;
+
+const VideoPosterSurface = tiwi.div`
+  relative
+  flex
+  size-full
+  items-center
+  justify-center
+  overflow-hidden
+  bg-gradient-to-b
+  from-zinc-900
+  to-zinc-950
+  cursor-pointer
+`;
+
+const VideoPlayBtn = tiwi(ButtonBase)`
+  z-10
+  size-16
+  sm:size-18
+  rounded-full
+  bg-black/60
+  text-white
+  ring-1
+  ring-white/25
+  shadow-xl
+  backdrop-blur-md
+  transition-all
+  duration-150
+  hover:scale-105
+  hover:bg-coral-600/90
+  hover:ring-white/40
+`;
+
+const TrailerBadge = tiwi.div`
+  pointer-events-none
+  absolute
+  top-3
+  left-3
+  z-10
+  inline-flex
+  items-center
+  gap-1.5
+  rounded-full
+  bg-black/60
+  px-3
+  py-1
+  text-xs
+  font-medium
+  text-white/95
+  ring-1
+  ring-white/15
+  backdrop-blur-sm
+`;
+
+const ThumbPlayOverlay = tiwi.span`
+  pointer-events-none
+  absolute
+  inset-0
+  flex
+  items-center
+  justify-center
+  bg-black/25
+`;
+
+const ThumbPlayDot = tiwi.span`
+  flex
+  size-7
+  items-center
+  justify-center
+  rounded-full
+  bg-black/65
+  text-white
+  ring-1
+  ring-white/30
+  backdrop-blur-xs
+`;
+
+const ThumbDurationChip = tiwi.span`
+  pointer-events-none
+  absolute
+  right-1
+  bottom-1
+  rounded
+  bg-black/75
+  px-1
+  py-0.5
+  font-mono
+  text-[10px]
+  leading-none
+  text-white/95
 `;
 
 const LightboxTrack = tiwi.div`
@@ -252,6 +357,16 @@ const LightboxCaption = tiwi.div`
   backdrop-blur-md
 `;
 
+function formatVideoDuration(seconds: number | null | undefined): string | null {
+  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) {
+    return null;
+  }
+  const total = Math.round(seconds);
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
 function orderScreenshotsByTheme(
   screenshots: CatalogScreenshot[],
   theme: "light" | "dark"
@@ -268,9 +383,208 @@ function orderScreenshotsByTheme(
   return matched.length > 0 ? [...matched, ...rest] : screenshots;
 }
 
+interface VideoSlidePlayerProps {
+  video: CatalogVideo;
+  caption: string;
+  isActive: boolean;
+  variant: "stage" | "lightbox";
+}
+
+const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
+  video,
+  caption,
+  isActive,
+  variant,
+}) => {
+  const {t} = useLingui();
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const durationLabel = formatVideoDuration(video.duration);
+
+  // Reset to poster state if the video URL changes
+  useEffect(() => {
+    setPlaying(false);
+  }, [video.hls_url, video.webm_url]);
+
+  // Pause automatically when swiping away, opening lightbox, or closing lightbox
+  useEffect(() => {
+    if (!isActive && videoRef.current && !videoRef.current.paused) {
+      videoRef.current.pause();
+    }
+  }, [isActive]);
+
+  // Attach HLS (native or dynamically imported hls.js) with seamless WebM fallback
+  useEffect(() => {
+    if (!playing) {
+      return;
+    }
+    const el = videoRef.current;
+    if (!el) {
+      return;
+    }
+
+    let cancelled = false;
+    let hlsInstance: import("hls.js").default | null = null;
+    let usingWebmFallback = false;
+
+    const startWebmFallback = () => {
+      if (cancelled || usingWebmFallback) {
+        return;
+      }
+      usingWebmFallback = true;
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      el.src = video.webm_url;
+      el.load();
+      void el.play().catch(() => {});
+    };
+
+    const onNativeError = () => {
+      if (!usingWebmFallback && video.webm_url) {
+        startWebmFallback();
+      }
+    };
+
+    const setup = async () => {
+      const hlsUrl = video.hls_url?.trim();
+      if (hlsUrl && el.canPlayType("application/vnd.apple.mpegurl") !== "") {
+        el.addEventListener("error", onNativeError, {once: true});
+        el.src = hlsUrl;
+        el.load();
+        void el.play().catch(() => {});
+        return;
+      }
+
+      if (hlsUrl) {
+        try {
+          const {default: Hls} = await import("hls.js");
+          if (cancelled) {
+            return;
+          }
+          if (Hls.isSupported()) {
+            const hls = new Hls({
+              enableWorker: true,
+              startLevel: -1,
+            });
+            hlsInstance = hls;
+            hls.on(Hls.Events.ERROR, (_event, data) => {
+              if (data.fatal) {
+                startWebmFallback();
+              }
+            });
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+              if (!cancelled) {
+                void el.play().catch(() => {});
+              }
+            });
+            hls.loadSource(hlsUrl);
+            hls.attachMedia(el);
+            return;
+          }
+        } catch {
+          // Dynamic import or hls.js init failed; fall through to WebM
+        }
+      }
+
+      startWebmFallback();
+    };
+
+    void setup();
+
+    return () => {
+      cancelled = true;
+      el.removeEventListener("error", onNativeError);
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      el.pause();
+      el.removeAttribute("src");
+      el.load();
+    };
+  }, [playing, video.hls_url, video.webm_url]);
+
+  const startPlayback = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setPlaying(true);
+  };
+
+  if (playing) {
+    return (
+      <div
+        className={
+          variant === "lightbox"
+            ? "flex items-center justify-center max-h-[82vh] max-w-[92vw] sm:max-w-[84vw]"
+            : "flex size-full items-center justify-center bg-black"
+        }
+        onClick={(e) => e.stopPropagation()}
+      >
+        <video
+          ref={videoRef}
+          controls
+          playsInline
+          preload="metadata"
+          poster={video.poster_url ?? undefined}
+          aria-label={caption}
+          className={
+            variant === "lightbox"
+              ? "max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl bg-black shadow-2xl"
+              : "size-full object-contain bg-black"
+          }
+        />
+      </div>
+    );
+  }
+
+  return (
+    <VideoPosterSurface
+      onClick={startPlayback}
+      className={
+        variant === "lightbox"
+          ? "aspect-[16/9] max-h-[82vh] w-[min(92vw,72rem)] rounded-xl shadow-2xl ring-1 ring-white/10"
+          : undefined
+      }
+    >
+      {video.poster_url ? (
+        <img
+          src={video.poster_url}
+          alt={caption}
+          draggable={false}
+          loading="lazy"
+          className="size-full object-contain select-none"
+        />
+      ) : null}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-black/25" />
+      <TrailerBadge>
+        <Play size={11} className="fill-current" />
+        <span>
+          <Trans>Trailer</Trans>
+        </span>
+        {durationLabel ? (
+          <span className="font-mono text-[11px] text-white/80">
+            · {durationLabel}
+          </span>
+        ) : null}
+      </TrailerBadge>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <VideoPlayBtn
+          type="button"
+          onClick={startPlayback}
+          aria-label={t`Play trailer`}
+        >
+          <Play size={28} className="translate-x-0.5 fill-current" />
+        </VideoPlayBtn>
+      </div>
+    </VideoPosterSurface>
+  );
+};
+
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   appName,
   screenshots,
+  videos = [],
 }) => {
   const {locale} = useLocale();
   const {t} = useLingui();
@@ -279,6 +593,30 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     () => orderScreenshotsByTheme(screenshots, resolved),
     [screenshots, resolved]
   );
+
+  // Place video trailers right after the default hero screenshot so visitors immediately spot them
+  const galleryItems = useMemo<GalleryItem[]>(() => {
+    const shotItems: GalleryItem[] = orderedScreenshots.map((shot, shotIndex) => ({
+      kind: "screenshot",
+      key: `shot:${shot.path}`,
+      shot,
+      shotIndex,
+    }));
+    const videoItems: GalleryItem[] = videos.map((video, videoIndex) => ({
+      kind: "video",
+      key: `video:${video.hls_url ?? video.webm_url}:${videoIndex}`,
+      video,
+      videoIndex,
+    }));
+    if (videoItems.length === 0) {
+      return shotItems;
+    }
+    if (shotItems.length === 0) {
+      return videoItems;
+    }
+    return [shotItems[0], ...videoItems, ...shotItems.slice(1)];
+  }, [orderedScreenshots, videos]);
+
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -287,13 +625,48 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const thumbRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollRafRef = useRef<number | null>(null);
   const lightboxRafRef = useRef<number | null>(null);
-  const programmaticTargetRef = useRef<number | null>(null);
-  const programmaticTimerRef = useRef<number | null>(null);
+  const scrollLockRef = useRef<{token: number; targetIndex: number} | null>(null);
+  const scrollTokenRef = useRef(0);
+  const settleTimerRef = useRef<number | null>(null);
+  const instantUnlockRafRef = useRef<number | null>(null);
+  const scrollEndCleanupRef = useRef<(() => void) | null>(null);
   const indexRef = useRef(index);
   indexRef.current = index;
 
-  const hasMultiple = orderedScreenshots.length > 1;
-  const count = orderedScreenshots.length;
+  const hasMultiple = galleryItems.length > 1;
+  const count = galleryItems.length;
+
+  const releaseScrollLock = useCallback((expectedToken?: number) => {
+    if (expectedToken !== undefined && scrollTokenRef.current !== expectedToken) {
+      return;
+    }
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = null;
+    }
+    if (instantUnlockRafRef.current !== null) {
+      window.cancelAnimationFrame(instantUnlockRafRef.current);
+      instantUnlockRafRef.current = null;
+    }
+    if (scrollEndCleanupRef.current !== null) {
+      scrollEndCleanupRef.current();
+      scrollEndCleanupRef.current = null;
+    }
+    scrollLockRef.current = null;
+  }, []);
+
+  const armSettleTimer = useCallback(
+    (token: number) => {
+      if (settleTimerRef.current !== null) {
+        window.clearTimeout(settleTimerRef.current);
+      }
+      settleTimerRef.current = window.setTimeout(() => {
+        settleTimerRef.current = null;
+        releaseScrollLock(token);
+      }, 150);
+    },
+    [releaseScrollLock]
+  );
 
   const getSlideOffset = (el: HTMLDivElement, target: number): number => {
     const child = el.children[target] as HTMLElement | undefined;
@@ -329,34 +702,49 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   );
 
   const goTo = useCallback(
-    (target: number, behavior: ScrollBehavior = "smooth") => {
+    (target: number, options?: {instant?: boolean}) => {
       if (count === 0) {
         return;
       }
-      const normalized = ((target % count) + count) % count;
-      if (programmaticTimerRef.current !== null) {
-        window.clearTimeout(programmaticTimerRef.current);
-        programmaticTimerRef.current = null;
-      }
-      programmaticTargetRef.current = normalized;
-      programmaticTimerRef.current = window.setTimeout(() => {
-        programmaticTargetRef.current = null;
-        programmaticTimerRef.current = null;
-      }, 600);
+      const nextIndex = ((target % count) + count) % count;
+      const instant = Boolean(options?.instant);
+      const behavior: ScrollBehavior = instant ? "instant" : "smooth";
 
-      indexRef.current = normalized;
-      setIndex(normalized);
+      releaseScrollLock();
+      const token = ++scrollTokenRef.current;
+      scrollLockRef.current = {token, targetIndex: nextIndex};
+      indexRef.current = nextIndex;
+      setIndex(nextIndex);
+
+      const activeTrack = lightboxOpen ? lightboxTrackRef.current : trackRef.current;
       if (lightboxOpen) {
-        scrollTrackTo(lightboxTrackRef.current, normalized, behavior);
-        scrollTrackTo(trackRef.current, normalized, "instant");
+        scrollTrackTo(lightboxTrackRef.current, nextIndex, behavior);
+        scrollTrackTo(trackRef.current, nextIndex, "instant");
       } else {
-        scrollTrackTo(trackRef.current, normalized, behavior);
+        scrollTrackTo(trackRef.current, nextIndex, behavior);
+      }
+
+      if (instant || !activeTrack) {
+        instantUnlockRafRef.current = window.requestAnimationFrame(() => {
+          instantUnlockRafRef.current = null;
+          releaseScrollLock(token);
+        });
+      } else {
+        const onScrollEnd = () => {
+          releaseScrollLock(token);
+        };
+        activeTrack.addEventListener("scrollend", onScrollEnd, {once: true});
+        scrollEndCleanupRef.current = () => {
+          activeTrack.removeEventListener("scrollend", onScrollEnd);
+        };
+        armSettleTimer(token);
       }
     },
-    [count, lightboxOpen, scrollTrackTo]
+    [armSettleTimer, count, lightboxOpen, releaseScrollLock, scrollTrackTo]
   );
 
   useEffect(() => {
+    releaseScrollLock();
     setIndex(0);
     if (trackRef.current) {
       trackRef.current.scrollLeft = 0;
@@ -364,7 +752,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     if (lightboxTrackRef.current) {
       lightboxTrackRef.current.scrollLeft = 0;
     }
-  }, [resolved, screenshots]);
+  }, [releaseScrollLock, resolved, screenshots, videos]);
 
   // Keep active slide aligned if the viewport resizes
   useEffect(() => {
@@ -385,13 +773,21 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     if (!lightboxOpen) {
       return;
     }
+    releaseScrollLock();
+    const token = ++scrollTokenRef.current;
+    scrollLockRef.current = {token, targetIndex: indexRef.current};
     const raf = window.requestAnimationFrame(() => {
       scrollTrackTo(lightboxTrackRef.current, indexRef.current, "instant");
+      instantUnlockRafRef.current = window.requestAnimationFrame(() => {
+        instantUnlockRafRef.current = null;
+        releaseScrollLock(token);
+      });
     });
     return () => {
       window.cancelAnimationFrame(raf);
+      releaseScrollLock(token);
     };
-  }, [lightboxOpen, scrollTrackTo]);
+  }, [lightboxOpen, releaseScrollLock, scrollTrackTo]);
 
   // Keep the active thumbnail visible in the strip
   useEffect(() => {
@@ -407,11 +803,9 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       if (lightboxRafRef.current !== null) {
         window.cancelAnimationFrame(lightboxRafRef.current);
       }
-      if (programmaticTimerRef.current !== null) {
-        window.clearTimeout(programmaticTimerRef.current);
-      }
+      releaseScrollLock();
     };
-  }, []);
+  }, [releaseScrollLock]);
 
   useEffect(() => {
     if (!hasMultiple) {
@@ -428,6 +822,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
+          target.tagName === "VIDEO" ||
           target.isContentEditable)
       ) {
         return;
@@ -451,80 +846,94 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     };
   }, [lightboxOpen, hasMultiple, goTo]);
 
-  const clearProgrammatic = () => {
-    programmaticTargetRef.current = null;
-    if (programmaticTimerRef.current !== null) {
-      window.clearTimeout(programmaticTimerRef.current);
-      programmaticTimerRef.current = null;
+  const handleManualScrollIntent = () => {
+    if (scrollLockRef.current !== null) {
+      releaseScrollLock();
     }
   };
 
   const handleTrackScroll = () => {
-    if (lightboxOpen || scrollRafRef.current !== null) {
+    if (lightboxOpen) {
+      return;
+    }
+    if (scrollLockRef.current !== null) {
+      armSettleTimer(scrollLockRef.current.token);
+      return;
+    }
+    if (scrollRafRef.current !== null) {
       return;
     }
     scrollRafRef.current = window.requestAnimationFrame(() => {
       scrollRafRef.current = null;
+      if (lightboxOpen || scrollLockRef.current !== null) {
+        return;
+      }
       const el = trackRef.current;
       if (!el || el.clientWidth <= 0) {
         return;
       }
-      if (programmaticTargetRef.current !== null) {
-        const targetOffset = getSlideOffset(el, programmaticTargetRef.current);
-        if (Math.abs(el.scrollLeft - targetOffset) <= 2) {
-          programmaticTargetRef.current = null;
-          if (programmaticTimerRef.current !== null) {
-            window.clearTimeout(programmaticTimerRef.current);
-            programmaticTimerRef.current = null;
-          }
-        }
-        return;
-      }
       const nextIdx = getNearestSlideIndex(el);
       if (nextIdx !== indexRef.current) {
+        indexRef.current = nextIdx;
         setIndex(nextIdx);
       }
     });
   };
 
   const handleLightboxScroll = () => {
-    if (!lightboxOpen || lightboxRafRef.current !== null) {
+    if (!lightboxOpen) {
+      return;
+    }
+    if (scrollLockRef.current !== null) {
+      armSettleTimer(scrollLockRef.current.token);
+      return;
+    }
+    if (lightboxRafRef.current !== null) {
       return;
     }
     lightboxRafRef.current = window.requestAnimationFrame(() => {
       lightboxRafRef.current = null;
+      if (!lightboxOpen || scrollLockRef.current !== null) {
+        return;
+      }
       const el = lightboxTrackRef.current;
       if (!el || el.clientWidth <= 0) {
         return;
       }
-      if (programmaticTargetRef.current !== null) {
-        const targetOffset = getSlideOffset(el, programmaticTargetRef.current);
-        if (Math.abs(el.scrollLeft - targetOffset) <= 2) {
-          programmaticTargetRef.current = null;
-          if (programmaticTimerRef.current !== null) {
-            window.clearTimeout(programmaticTimerRef.current);
-            programmaticTimerRef.current = null;
-          }
-        }
-        return;
-      }
       const nextIdx = getNearestSlideIndex(el);
       if (nextIdx !== indexRef.current) {
+        indexRef.current = nextIdx;
         setIndex(nextIdx);
         scrollTrackTo(trackRef.current, nextIdx, "instant");
       }
     });
   };
 
-  if (orderedScreenshots.length === 0) {
+  if (galleryItems.length === 0) {
     return null;
   }
 
-  const getCaption = (shot: CatalogScreenshot, i: number) =>
-    shot.captions[locale] ?? shot.captions.en ?? `${appName} screenshot ${i + 1}`;
+  const getItemCaption = (item: GalleryItem) => {
+    if (item.kind === "video") {
+      return (
+        item.video.captions[locale] ??
+        item.video.captions.en ??
+        t`${appName} trailer`
+      );
+    }
+    return (
+      item.shot.captions[locale] ??
+      item.shot.captions.en ??
+      `${appName} screenshot ${item.shotIndex + 1}`
+    );
+  };
 
-  const current = orderedScreenshots[index] ?? orderedScreenshots[0];
-  const caption = getCaption(current, index);
+  const current = galleryItems[index] ?? galleryItems[0];
+  const caption = getItemCaption(current);
+  const currentWidth = current.kind === "video" ? current.video.width : current.shot.width;
+  const currentHeight = current.kind === "video" ? current.video.height : current.shot.height;
+  const currentDuration =
+    current.kind === "video" ? formatVideoDuration(current.video.duration) : null;
 
   const prev = () => goTo(index - 1);
   const next = () => goTo(index + 1);
@@ -536,17 +945,30 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           <ScrollTrack
             ref={trackRef}
             onScroll={hasMultiple ? handleTrackScroll : undefined}
-            onWheel={clearProgrammatic}
-            onTouchStart={clearProgrammatic}
-            aria-label={`${appName} screenshots`}
+            onPointerDown={handleManualScrollIntent}
+            onWheel={handleManualScrollIntent}
+            onTouchStart={handleManualScrollIntent}
+            aria-label={`${appName} media gallery`}
           >
-            {orderedScreenshots.map((shot, i) => {
-              const shotCaption = getCaption(shot, i);
+            {galleryItems.map((item, i) => {
+              const itemCaption = getItemCaption(item);
+              if (item.kind === "video") {
+                return (
+                  <Slide key={item.key}>
+                    <VideoSlidePlayer
+                      video={item.video}
+                      caption={itemCaption}
+                      isActive={!lightboxOpen && i === index}
+                      variant="stage"
+                    />
+                  </Slide>
+                );
+              }
               return (
-                <Slide key={shot.path}>
+                <Slide key={item.key}>
                   <StageImage
-                    src={shot.path}
-                    alt={shotCaption}
+                    src={item.shot.path}
+                    alt={itemCaption}
                     draggable={false}
                     loading={i === 0 ? "eager" : "lazy"}
                     onClick={() => setLightboxOpen(true)}
@@ -566,10 +988,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           </ExpandButton>
           {hasMultiple ? (
             <>
-              <NavArrow $side="left" onClick={prev} aria-label="Previous screenshot">
+              <NavArrow $side="left" onClick={prev} aria-label={t`Previous item`}>
                 <ChevronLeft size={18} />
               </NavArrow>
-              <NavArrow $side="right" onClick={next} aria-label="Next screenshot">
+              <NavArrow $side="right" onClick={next} aria-label={t`Next item`}>
                 <ChevronRight size={18} />
               </NavArrow>
             </>
@@ -580,12 +1002,15 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           <div className="flex items-center gap-2 shrink-0">
             {hasMultiple ? (
               <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                {index + 1} / {orderedScreenshots.length}
+                {index + 1} / {galleryItems.length}
               </span>
             ) : null}
-            {current.width && current.height ? (
+            {currentDuration ? (
+              <ResolutionPill>{currentDuration}</ResolutionPill>
+            ) : null}
+            {currentWidth && currentHeight ? (
               <ResolutionPill>
-                {current.width}×{current.height}
+                {currentWidth}×{currentHeight}
               </ResolutionPill>
             ) : null}
           </div>
@@ -594,27 +1019,65 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
       {hasMultiple ? (
         <ThumbStrip>
-          {orderedScreenshots.map((shot, i) => (
-            <ThumbButton
-              key={shot.path}
-              ref={(el) => {
-                thumbRefs.current[i] = el;
-              }}
-              onClick={() => goTo(i)}
-              $active={i === index}
-              $inactive={i !== index}
-              aria-label={`Screenshot ${i + 1}`}
-              aria-pressed={i === index}
-            >
-              <img
-                src={shot.path}
-                alt=""
-                loading="lazy"
-                draggable={false}
-                className="size-full object-cover"
-              />
-            </ThumbButton>
-          ))}
+          {galleryItems.map((item, i) => {
+            if (item.kind === "video") {
+              const dur = formatVideoDuration(item.video.duration);
+              const trailerNum = item.videoIndex + 1;
+              return (
+                <ThumbButton
+                  key={item.key}
+                  ref={(el) => {
+                    thumbRefs.current[i] = el;
+                  }}
+                  onClick={() => goTo(i)}
+                  $active={i === index}
+                  $inactive={i !== index}
+                  aria-label={t`Trailer ${trailerNum}`}
+                  aria-pressed={i === index}
+                >
+                  {item.video.poster_url ? (
+                    <img
+                      src={item.video.poster_url}
+                      alt=""
+                      loading="lazy"
+                      draggable={false}
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <div className="size-full bg-gradient-to-br from-zinc-800 to-zinc-950" />
+                  )}
+                  <ThumbPlayOverlay>
+                    <ThumbPlayDot>
+                      <Play size={13} className="translate-x-px fill-current" />
+                    </ThumbPlayDot>
+                  </ThumbPlayOverlay>
+                  {dur ? <ThumbDurationChip>{dur}</ThumbDurationChip> : null}
+                </ThumbButton>
+              );
+            }
+            const shotNum = item.shotIndex + 1;
+            return (
+              <ThumbButton
+                key={item.key}
+                ref={(el) => {
+                  thumbRefs.current[i] = el;
+                }}
+                onClick={() => goTo(i)}
+                $active={i === index}
+                $inactive={i !== index}
+                aria-label={t`Screenshot ${shotNum}`}
+                aria-pressed={i === index}
+              >
+                <img
+                  src={item.shot.path}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                  className="size-full object-cover"
+                />
+              </ThumbButton>
+            );
+          })}
         </ThumbStrip>
       ) : null}
 
@@ -624,7 +1087,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         ariaLabel={caption}
       >
         <DialogClose
-          aria-label="Close fullscreen preview"
+          aria-label={t`Close fullscreen preview`}
           render={<LightboxCloseBtn />}
         >
           <X size={20} />
@@ -638,7 +1101,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
                 e.stopPropagation();
                 prev();
               }}
-              aria-label="Previous screenshot"
+              aria-label={t`Previous item`}
             >
               <ChevronLeft size={22} />
             </LightboxNavArrow>
@@ -648,7 +1111,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
                 e.stopPropagation();
                 next();
               }}
-              aria-label="Next screenshot"
+              aria-label={t`Next item`}
             >
               <ChevronRight size={22} />
             </LightboxNavArrow>
@@ -658,30 +1121,49 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         <LightboxTrack
           ref={lightboxTrackRef}
           onScroll={hasMultiple ? handleLightboxScroll : undefined}
-          onWheel={clearProgrammatic}
-          onTouchStart={clearProgrammatic}
+          onPointerDown={handleManualScrollIntent}
+          onWheel={handleManualScrollIntent}
+          onTouchStart={handleManualScrollIntent}
         >
-          {orderedScreenshots.map((shot, i) => (
-            <LightboxSlide
-              key={shot.path}
-              onClick={() => setLightboxOpen(false)}
-            >
-              <img
-                src={shot.path}
-                alt={getCaption(shot, i)}
-                draggable={false}
-                onClick={(e) => e.stopPropagation()}
-                className="max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl object-contain shadow-2xl select-none"
-              />
-            </LightboxSlide>
-          ))}
+          {galleryItems.map((item, i) => {
+            const itemCaption = getItemCaption(item);
+            if (item.kind === "video") {
+              return (
+                <LightboxSlide
+                  key={item.key}
+                  onClick={() => setLightboxOpen(false)}
+                >
+                  <VideoSlidePlayer
+                    video={item.video}
+                    caption={itemCaption}
+                    isActive={lightboxOpen && i === index}
+                    variant="lightbox"
+                  />
+                </LightboxSlide>
+              );
+            }
+            return (
+              <LightboxSlide
+                key={item.key}
+                onClick={() => setLightboxOpen(false)}
+              >
+                <img
+                  src={item.shot.path}
+                  alt={itemCaption}
+                  draggable={false}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl object-contain shadow-2xl select-none"
+                />
+              </LightboxSlide>
+            );
+          })}
         </LightboxTrack>
 
         <LightboxCaption onClick={(e) => e.stopPropagation()}>
           <span className="truncate">{caption}</span>
           {hasMultiple ? (
             <span className="shrink-0 font-mono text-[11px] text-white/65">
-              {index + 1} / {orderedScreenshots.length}
+              {index + 1} / {galleryItems.length}
             </span>
           ) : null}
         </LightboxCaption>
