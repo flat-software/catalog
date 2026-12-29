@@ -1,0 +1,31 @@
+{
+  "id": "com.onepassword.OnePassword",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.onepassword.OnePassword.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-vault-dark.png",
+      "screenshots/02-vault-light.png",
+      "screenshots/03-watchtower-dark.png",
+      "screenshots/04-watchtower-light.png"
+    ]
+  }
+}
