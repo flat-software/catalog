@@ -897,7 +897,12 @@ function AppDetailPage() {
 
       <MainLayout>
         <div className="space-y-6 min-w-0">
-          <ScreenshotGallery key={app.id} appName={app.name} screenshots={app.screenshots} />
+          <ScreenshotGallery
+            key={app.id}
+            appName={app.name}
+            screenshots={app.screenshots}
+            videos={app.videos}
+          />
 
           {app.why_flatport ? (
             <WhyFlatportCard>

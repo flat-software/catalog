@@ -12,6 +12,17 @@ export interface CatalogScreenshot {
   captions: Record<string, string>;
 }
 
+export interface CatalogVideo {
+  hls_url?: string | null;
+  webm_url: string;
+  poster_url?: string | null;
+  width: number | null;
+  height: number | null;
+  duration?: number | null;
+  webm_size_bytes?: number | null;
+  captions: Record<string, string>;
+}
+
 export interface CatalogRelease {
   version: string;
   date: string;
@@ -107,6 +118,7 @@ export interface CatalogApp {
   flatpakref_path: string;
   flatpakref_url: string;
   screenshots: CatalogScreenshot[];
+  videos: CatalogVideo[];
   included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];

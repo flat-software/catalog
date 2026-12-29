@@ -265,7 +265,8 @@ export function cacheControlForPath(pathname: string): string {
   if (
     pathname.startsWith("/repo/objects/") ||
     pathname.startsWith("/repo/deltas/") ||
-    pathname.startsWith("/provenance/commits/")
+    pathname.startsWith("/provenance/commits/") ||
+    pathname.startsWith("/media/")
   ) {
     return "public, max-age=31536000, immutable";
   }
@@ -388,6 +389,16 @@ function sanitizeObjectKey(pathname: string): string | null {
   return decoded.join("/");
 }
 
+function fallbackContentType(pathname: string): string | null {
+  const lower = pathname.toLowerCase();
+  if (lower.endsWith(".json")) return "application/json; charset=utf-8";
+  if (lower.endsWith(".m3u8")) return "application/vnd.apple.mpegurl";
+  if (lower.endsWith(".m4s") || lower.endsWith(".mp4")) return "video/mp4";
+  if (lower.endsWith(".webm")) return "video/webm";
+  if (lower.endsWith(".webp")) return "image/webp";
+  return null;
+}
+
 function applyCommonHeaders(
   headers: Headers,
   object: R2ObjectLike,
@@ -397,11 +408,24 @@ function applyCommonHeaders(
   headers.set("etag", object.httpEtag);
   headers.set("accept-ranges", "bytes");
   headers.set("cache-control", cacheControlForPath(pathname));
-  if (!headers.has("content-type") && pathname.endsWith(".json")) {
-    headers.set("content-type", "application/json; charset=utf-8");
+  if (!headers.has("content-type")) {
+    const inferred = fallbackContentType(pathname);
+    if (inferred) {
+      headers.set("content-type", inferred);
+    }
   }
-  if (pathname === "/stats/totals.json" || pathname === "/repo/flatport-commit-map.json") {
+  if (
+    pathname === "/stats/totals.json" ||
+    pathname === "/repo/flatport-commit-map.json" ||
+    pathname.startsWith("/media/")
+  ) {
     headers.set("access-control-allow-origin", "*");
+  }
+  if (pathname.startsWith("/media/")) {
+    headers.set(
+      "access-control-expose-headers",
+      "content-length, content-range, accept-ranges",
+    );
   }
 }
 
@@ -643,14 +667,27 @@ const worker = {
     env: Env,
     ctx: WorkerExecutionContext,
   ): Promise<Response> {
-    if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response("Method Not Allowed", {
-        status: 405,
-        headers: { Allow: "GET, HEAD" },
+    const url = new URL(request.url);
+
+    if (request.method === "OPTIONS" && url.pathname.startsWith("/media/")) {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "GET, HEAD, OPTIONS",
+          "access-control-allow-headers": "Range",
+          "access-control-max-age": "86400",
+        },
       });
     }
 
-    const url = new URL(request.url);
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { Allow: "GET, HEAD, OPTIONS" },
+      });
+    }
+
     const key = sanitizeObjectKey(url.pathname);
     if (!key) {
       return new Response("Not Found", { status: 404 });
