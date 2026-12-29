@@ -6,12 +6,19 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit",
     "test": "node --test src/index.test.ts"
   },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6"
+  },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20261215.0",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/node": "^22.15.0",
+    "drizzle-kit": "1.0.0-rc.6",
     "typescript": "^5.9.3",
     "wrangler": "^4.0.0"
   }
