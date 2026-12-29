@@ -11,8 +11,6 @@ finish-args:
   - --socket=fallback-x11
   - --device=dri
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
-  - --filesystem=xdg-documents
-  - --filesystem=xdg-pictures
   - --filesystem=xdg-data/craft-fonts:ro
 
 modules:

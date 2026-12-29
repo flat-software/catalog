@@ -11,12 +11,10 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "silver",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
-    "disclosures": [
-      "music-folder-access"
-    ],
+    "sandbox": "strict",
+    "disclosures": [],
     "tested": {
       "version": "3.12.1",
       "arch": [
