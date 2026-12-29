@@ -9,5 +9,16 @@
     "Mise en page web adaptative en mode sombre avec Auto Layout, typographie et curseurs en direct",
     "Inspection Dev Mode en mode sombre avec mesures, Code Connect et ressources",
     "Illustration vectorielle avec pinceaux personnalisés, plume et collaboration en temps réel"
-  ]
+  ],
+  "releases": {
+    "0.27.0": [
+      "Passage à la base figma-linux-next (Electron 45.6.1 / Chromium 156, prise en charge native de Wayland).",
+      "• Ajout d'outils MCP d'inspection et de comparaison d'historique de versions (get_version_tree, get_version_diff et get_versions paginé).",
+      "• Renforcement de la persistance des paramètres, de la fusion des options Chromium, de l'échappement du gestionnaire d'URL et du rafraîchissement à chaud du cache fontDirs.",
+      "• Correction des hausses de mémoire à la fermeture des fenêtres et des exceptions lors de la fermeture via le gestionnaire de fenêtres.",
+      "• Correction du cycle de vie de la déconnexion et de l'onglet Communauté.",
+      "• Meilleure isolation du preload, de l'IPC, des permissions et des jetons.",
+      "• Correction des délais dépassés de capture MCP, des surveillances de fichiers en double et de la récursion du gestionnaire de protocole figma://."
+    ]
+  }
 }

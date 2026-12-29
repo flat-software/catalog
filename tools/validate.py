@@ -265,17 +265,17 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
     errors: list[str] = []
     app_id = app_dir.name
 
-    meta_json_path = app_dir / "flatsoftware.json"
+    meta_json_path = app_dir / "flatport.json"
     if not meta_json_path.is_file():
-        return [f"{app_id}: missing flatsoftware.json"]
+        return [f"{app_id}: missing flatport.json"]
 
     try:
         meta = json.loads(meta_json_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        return [f"{app_id}: invalid flatsoftware.json: {e}"]
+        return [f"{app_id}: invalid flatport.json: {e}"]
 
     if meta.get("id") != app_id:
-        errors.append(f"{app_id}: flatsoftware.json id ({meta.get('id')!r}) != directory name")
+        errors.append(f"{app_id}: flatport.json id ({meta.get('id')!r}) != directory name")
     if meta.get("packaging") not in VALID_PACKAGING:
         errors.append(f"{app_id}: invalid packaging {meta.get('packaging')!r}")
     if not meta.get("arches"):
@@ -427,7 +427,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             mi_raw = metainfo_path.read_text(encoding="utf-8", errors="ignore")
             if "flat-software" in mi_raw or "flat.software" in mi_raw:
                 errors.append(f"{app_id}: metainfo still references legacy flat-software/flat.software domain")
-            # Enforce FlatPort::* <custom> keys strictly match flatsoftware.json (prevent spoofing/drift)
+            # Enforce FlatPort::* <custom> keys strictly match flatport.json (prevent spoofing/drift)
             actual_fp_custom: dict[str, str] = {}
             for el in root.findall("./custom/value"):
                 k = el.get("key") or ""
@@ -438,7 +438,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             expected_fp_custom = expected_flatport_custom(meta)
             if actual_fp_custom != expected_fp_custom:
                 errors.append(
-                    f"{app_id}: metainfo <custom> FlatPort::* keys out of sync with flatsoftware.json "
+                    f"{app_id}: metainfo <custom> FlatPort::* keys out of sync with flatport.json "
                     f"(run python3 tools/sync-metainfo-custom.py)"
                 )
         except ET.ParseError as e:
@@ -454,6 +454,48 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             errors.append(
                 f"{app_id}: store.why_flatport exceeds {MAX_WHY_FLATPORT_LEN} characters ({len(why_flatport)})"
             )
+    if "pricing" in store_cfg and store_cfg["pricing"] is not None:
+        pricing_cfg = store_cfg["pricing"]
+        valid_models = {"paid", "subscription", "freemium", "in-app-purchases"}
+        valid_periods = {"month", "year", "one-time", "from-month", "from-year", "from-one-time", "varies"}
+        if not isinstance(pricing_cfg, dict):
+            errors.append(f"{app_id}: store.pricing must be an object")
+        else:
+            if pricing_cfg.get("model") not in valid_models:
+                errors.append(f"{app_id}: store.pricing.model must be one of {sorted(valid_models)}")
+            if not isinstance(pricing_cfg.get("free_tier"), bool):
+                errors.append(f"{app_id}: store.pricing.free_tier must be a boolean")
+            if "headline" in pricing_cfg and pricing_cfg["headline"] is not None:
+                hl = pricing_cfg["headline"]
+                if not isinstance(hl, dict) or hl.get("period") not in valid_periods:
+                    errors.append(f"{app_id}: store.pricing.headline.period must be one of {sorted(valid_periods)}")
+            if "url" in pricing_cfg and pricing_cfg["url"] is not None:
+                if not is_valid_https_url(pricing_cfg["url"]):
+                    errors.append(f"{app_id}: store.pricing.url must be a valid https:// URL")
+            plans = pricing_cfg.get("plans")
+            if not isinstance(plans, list) or not plans:
+                errors.append(f"{app_id}: store.pricing.plans must be a non-empty array")
+            else:
+                for p_idx, p_entry in enumerate(plans):
+                    p_prefix = f"{app_id}: store.pricing.plans[{p_idx}]"
+                    if not isinstance(p_entry, dict):
+                        errors.append(f"{p_prefix} must be an object")
+                        continue
+                    if not isinstance(p_entry.get("name"), str) or not p_entry["name"].strip():
+                        errors.append(f"{p_prefix}.name must be a non-empty string")
+                    if "period" in p_entry and p_entry["period"] is not None:
+                        if p_entry["period"] not in valid_periods:
+                            errors.append(f"{p_prefix}.period must be one of {sorted(valid_periods)}")
+                    if "prices" in p_entry and p_entry["prices"] is not None:
+                        p_prices = p_entry["prices"]
+                        if not isinstance(p_prices, dict):
+                            errors.append(f"{p_prefix}.prices must be an object mapping currency code to price string")
+                        else:
+                            for curr, val in p_prices.items():
+                                if not isinstance(curr, str) or len(curr) != 3 or not curr.isalpha():
+                                    errors.append(f"{p_prefix}.prices has invalid currency key {curr!r}")
+                                elif not isinstance(val, str) or not val.strip():
+                                    errors.append(f"{p_prefix}.prices[{curr!r}] must be a non-empty string")
     if "videos" in store_cfg and store_cfg["videos"] is not None:
         store_videos = store_cfg["videos"]
         if not isinstance(store_videos, list):
@@ -496,7 +538,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
     compact_exempt = set(store_cfg.get("compact_screenshots") or [])
     legacy_lowres = bool(store_cfg.get("screenshot_upgrade_pending", False))
     if not store_shots:
-        errors.append(f"{app_id}: flatsoftware.json store.screenshots must list at least one local screenshot")
+        errors.append(f"{app_id}: flatport.json store.screenshots must list at least one local screenshot")
     for rel_shot in store_shots:
         sp = app_dir / rel_shot
         if not sp.is_file() or sp.stat().st_size == 0:

@@ -7,5 +7,15 @@
   "captions": [
     "Bandeja unificada y lector de mensajes de Hylki en modo claro",
     "Bandeja unificada y lector de mensajes de Hylki en modo oscuro"
-  ]
+  ],
+  "releases": {
+    "2.3.2": [
+      "• Se corrigió un problema de seguridad por el cual un enlace malicioso en un mensaje podía modificar o eliminar correos en una cuenta IMAP.",
+      "• Se corrigió un fallo por el que deshacer o posponer movía ocasionalmente otro mensaje con un ID similar.",
+      "• Incluye las correcciones de la versión 2.3.1 para líneas de vista previa cortadas, diseño con fuentes personalizadas, notificaciones de error S/MIME y el cierre de los diálogos Configuración y Mover a con la tecla Escape."
+    ],
+    "2.3.0": [
+      "Hylki v2.3.0 con renderizado mejorado en Wayland, vistas previas de adjuntos y mejoras en la bandeja de entrada unificada."
+    ]
+  }
 }

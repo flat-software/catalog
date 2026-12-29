@@ -8,6 +8,7 @@
   <summary xml:lang="es">Lector de escritorio accesible para EPUB, PDF, audiolibros y cómics</summary>
   <summary xml:lang="fr">Liseuse de bureau accessible pour EPUB, PDF, livres audio et bandes dessinées</summary>
   <summary xml:lang="ja">EPUB・PDF・オーディオブック・コミック対応のアクセシブルな電子書籍リーダー</summary>
+  <summary xml:lang="ko">EPUB, PDF, 오디오북, 만화를 위한 접근성 중심 데스크톱 리더</summary>
   <summary xml:lang="zh-Hans">支持 EPUB、PDF、有声书与漫画的无障碍桌面阅读器</summary>
   <developer id="org.edrlab">
     <name>EDRLab</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Profitez d'une typographie personnalisable, de signets, d'annotations, de catalogues OPDS et d'une accessibilité exemplaire (lecteurs d'écran et lecture à voix haute) sans publicité ni pistage.</p>
     <p xml:lang="ja">Thorium Readerは、EPUB 3、PDF、DAISY、オーディオブック、コミック、LCP保護付き図書館電子書籍に対応するEDRLab公式のオープンソース電子書籍リーダーです。</p>
     <p xml:lang="ja">広告やトラッキングなしで、カスタマイズ可能なタイポグラフィ、しおり、注釈、OPDSカタログ閲覧、優れたスクリーンリーダーおよび音声読み上げ機能を利用できます。</p>
+    <p xml:lang="ko">Thorium Reader는 EDRLab이 개발한 오픈소스 표준 데스크톱 전자책 리더로, EPUB 3, PDF, DAISY, 오디오북, 시각 서사 콘텐츠, LCP 보호 도서관 전자책을 폭넓게 지원합니다.</p>
+    <p xml:lang="ko">광고나 추적 없이 사용자 맞춤 타이포그래피, 북마크, 주석, OPDS 카탈로그 탐색은 물론, 최상급 스크린 리더 및 소리 내어 읽기 접근성 기능을 제공합니다.</p>
     <p xml:lang="zh-Hans">Thorium Reader 是 EDRLab 推出的开源参考级桌面电子书阅读器，完整支持 EPUB 3、PDF、DAISY、有声书、漫画与 LCP 保护的图书馆电子书。</p>
     <p xml:lang="zh-Hans">提供可自定义排版、书签、批注、OPDS 书库浏览以及一流的屏幕阅读器与朗读无障碍体验，全程无广告、无追踪。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Estantería y exploración de libros en catálogos OPDS en Thorium Reader</caption>
       <caption xml:lang="fr">Bibliothèque et navigation dans les catalogues de livres OPDS dans Thorium Reader</caption>
       <caption xml:lang="ja">Thorium Readerの本棚およびOPDSカタログ書籍一覧表示</caption>
+      <caption xml:lang="ko">Thorium Reader 책장과 OPDS 카탈로그 도서 탐색 화면</caption>
       <caption xml:lang="zh-Hans">Thorium Reader 书架与 OPDS 图书目录浏览视图</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Directorio de fuentes OPDS para descubrir y añadir catálogos remotos de libros electrónicos</caption>
       <caption xml:lang="fr">Répertoire de flux OPDS pour découvrir et ajouter des catalogues de livres numériques</caption>
       <caption xml:lang="ja">外部の電子書籍カタログを検索・追加できるOPDSフィード一覧</caption>
+      <caption xml:lang="ko">원격 전자책 카탈로그를 찾고 추가하는 OPDS 피드 디렉터리</caption>
       <caption xml:lang="zh-Hans">用于发现和添加远程电子书书库的 OPDS 目录管理</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Lector EPUB accesible con anotaciones y tipografía personalizable</caption>
       <caption xml:lang="fr">Lecteur EPUB accessible avec annotations et typographie personnalisable</caption>
       <caption xml:lang="ja">注釈機能とタイポグラフィ調整に対応したアクセシブルなEPUBリーダー</caption>
+      <caption xml:lang="ko">주석과 맞춤 타이포그래피를 지원하는 접근성 중심 EPUB 리더</caption>
       <caption xml:lang="zh-Hans">支持批注与自定义排版的无障碍 EPUB 阅读器</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/edrlab/thorium-reader/releases/tag/v3.5.1</url>
       <description>
         <p>Thorium Reader v3.5.1 with dual-arch Linux builds, EPUB 3 and PDF rendering enhancements, and accessibility updates.</p>
+        <p xml:lang="de">Thorium Reader v3.5.1 mit Linux-Builds für x86_64 und ARM64, verbesserter EPUB-3- und PDF-Darstellung sowie Aktualisierungen für Barrierefreiheit.</p>
+        <p xml:lang="es">Thorium Reader v3.5.1 con compilaciones de Linux para x86_64 y ARM64, mejoras en el renderizado de EPUB 3 y PDF y novedades de accesibilidad.</p>
+        <p xml:lang="fr">Thorium Reader v3.5.1 avec paquets Linux x86_64 et ARM64, rendu EPUB 3 et PDF amélioré et mises à jour d'accessibilité.</p>
+        <p xml:lang="ja">x86_64・ARM64 両対応の Linux ビルド、EPUB 3・PDF 描画の強化、アクセシビリティ改善を含む Thorium Reader v3.5.1 です。</p>
+        <p xml:lang="ko">듀얼 아키텍처 Linux 빌드, EPUB 3 및 PDF 렌더링 향상, 접근성 업데이트가 포함된 Thorium Reader v3.5.1입니다.</p>
+        <p xml:lang="zh-Hans">Thorium Reader v3.5.1 提供 x86_64 与 ARM64 双架构 Linux 版本，增强 EPUB 3 与 PDF 渲染效果并带来多项无障碍更新。</p>
       </description>
     </release>
   </releases>

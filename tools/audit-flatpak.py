@@ -3,9 +3,9 @@
 
 Checks enforced:
 1. Compiled Flatpak `/metadata` sandbox verification (blocks host/home/flatpak-spawn/wildcards
-   and verifies compiled permissions agree with flatsoftware.json disclosures & wayland tier).
+   and verifies compiled permissions agree with flatport.json disclosures & wayland tier).
 2. PR/commit permission-creep diffing (fails if a routine update adds sensitive permissions
-   that are not disclosed in flatsoftware.json).
+   that are not disclosed in flatport.json).
 3. Flatpak runtime EOL enforcement against supported platform branches.
 4. Bundled Electron / Chromium engine version extraction & EOL window auditing.
 5. Compiled `/files` check verifying upstream `app-update.yml` auto-updater configs are absent.
@@ -48,7 +48,7 @@ FORBIDDEN_PERMISSIONS = [
     (re.compile(r"^--socket=system-bus$"), "unrestricted system-bus access is forbidden"),
 ]
 
-# Mapping from sensitive finish-arg patterns to expected disclosure codes in flatsoftware.json.
+# Mapping from sensitive finish-arg patterns to expected disclosure codes in flatport.json.
 SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = [
     (
         re.compile(r"^--talk-name=org\.freedesktop\.Flatpak$"),
@@ -505,7 +505,7 @@ def check_permission_creep(base: str, head: str) -> tuple[list[str], list[str]]:
 
     for app_id in touched_apps:
         app_dir = APPS_DIR / app_id
-        meta_path = app_dir / "flatsoftware.json"
+        meta_path = app_dir / "flatport.json"
         if not meta_path.is_file():
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -552,7 +552,7 @@ def run_manifest_check(base: str, head: str) -> int:
     errors: list[str] = []
     for app_dir in sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")):
         app_id = app_dir.name
-        meta_path = app_dir / "flatsoftware.json"
+        meta_path = app_dir / "flatport.json"
         if not meta_path.is_file():
             continue
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -590,7 +590,7 @@ def run_ostree_audit(
     min_electron_major: int,
     out_report: Path | None,
 ) -> int:
-    meta_path = APPS_DIR / app_id / "flatsoftware.json"
+    meta_path = APPS_DIR / app_id / "flatport.json"
     if not meta_path.is_file():
         print(f"ERROR: missing {meta_path}", file=sys.stderr)
         return 1

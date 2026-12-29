@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente rápido de correo, calendario, contactos y tareas escrito en Rust</summary>
   <summary xml:lang="fr">Client rapide de messagerie, calendrier, contacts et tâches écrit en Rust</summary>
   <summary xml:lang="ja">Rustで書かれた高速なメール・カレンダー・連絡先・タスククライアント</summary>
+  <summary xml:lang="ko">Rust로 처음부터 설계한 빠르고 가벼운 이메일·캘린더·연락처·할 일 클라이언트</summary>
   <summary xml:lang="zh-Hans">使用 Rust 编写的高速邮件、日历、联系人与任务客户端</summary>
   <developer id="io.github.billsecond">
     <name>MailCraft Contributors</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Gérez plusieurs comptes IMAP/SMTP, calendriers CalDAV et carnets d'adresses CardDAV avec fluidité sur Intel, AMD et ARM, dans un environnement respectueux de votre vie privée.</p>
     <p xml:lang="ja">MailCraftは、ブラウザエンジンを使わずGPU高速化描画を備えたRust製ネイティブのメール・カレンダー・連絡先・タスク統合デスクトップアプリです。</p>
     <p xml:lang="ja">複数の IMAP/SMTP アカウント、CalDAV カレンダー、CardDAV アドレス帳を Intel・AMD・ARM のパソコンで快適に管理でき、プライバシーもしっかり守られます。</p>
+    <p xml:lang="ko">MailCraft는 브라우저 엔진 부담 없이 GPU 가속 렌더링과 순수 Rust로 처음부터 구축한 빠른 네이티브 데스크톱 이메일·캘린더·연락처·할 일 통합 앱입니다.</p>
+    <p xml:lang="ko">강력한 개인정보 보호와 함께 Intel, AMD, ARM 컴퓨터 전반에서 여러 IMAP/SMTP 계정, CalDAV 캘린더, CardDAV 주소록을 매끄럽게 관리할 수 있습니다.</p>
     <p xml:lang="zh-Hans">MailCraft 是一款采用 Rust 从零打造、具备 GPU 加速渲染的原生邮件、日历、联系人与任务套件，告别浏览器内核开销。</p>
     <p xml:lang="zh-Hans">在 Intel、AMD 与 ARM 电脑上流畅管理多个 IMAP/SMTP 邮箱、CalDAV 日历与 CardDAV 通讯录，并享有严密的隐私保护。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Bandeja unificada y lector de mensajes de MailCraft en modo oscuro</caption>
       <caption xml:lang="fr">Boîte de réception unifiée et lecteur de messages MailCraft en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのMailCraft統合受信トレイとメッセージリーダー</caption>
+      <caption xml:lang="ko">다크 모드의 MailCraft 통합 받은편지함과 메시지 읽기 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的 MailCraft 统一收件箱与邮件阅读器</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Vista de calendario integrada para gestionar agendas y próximos eventos</caption>
       <caption xml:lang="fr">Vue calendrier intégrée pour gérer votre emploi du temps et vos événements</caption>
       <caption xml:lang="ja">スケジュールや今後の予定を管理できる統合カレンダービュー</caption>
+      <caption xml:lang="ko">일정과 예정된 이벤트를 관리하는 통합 캘린더 보기</caption>
       <caption xml:lang="zh-Hans">用于管理日程与待办活动的集成日历视图</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Directorio de contactos para organizar personas y detalles de cuentas</caption>
       <caption xml:lang="fr">Répertoire de contacts pour organiser vos interlocuteurs et leurs coordonnées</caption>
       <caption xml:lang="ja">連絡先とアカウント情報を整理できるコンタクトディレクトリ</caption>
+      <caption xml:lang="ko">연락처와 계정 정보를 정리하는 주소록 디렉터리</caption>
       <caption xml:lang="zh-Hans">用于整理联系人与账户信息的通讯录视图</caption>
     </screenshot>
   </screenshots>
@@ -77,6 +83,12 @@
       <url>https://github.com/UCSLabs/mailcraft/releases/tag/v0.19.0</url>
       <description>
         <p>MailCraft 0.19.0 with IMAP, calendar, and rendering improvements for x86_64 and aarch64.</p>
+        <p xml:lang="de">MailCraft 0.19.0 mit Verbesserungen für IMAP, Kalender und Darstellung auf x86_64 und aarch64.</p>
+        <p xml:lang="es">MailCraft 0.19.0 con mejoras en IMAP, calendario y renderizado para x86_64 y aarch64.</p>
+        <p xml:lang="fr">MailCraft 0.19.0 apporte des améliorations IMAP, calendrier et d'affichage pour x86_64 et aarch64.</p>
+        <p xml:lang="ja">x86_64 および aarch64 向けに IMAP、カレンダー、描画品質を改善した MailCraft 0.19.0 です。</p>
+        <p xml:lang="ko">x86_64 및 aarch64 환경에서 IMAP, 캘린더, 렌더링 성능을 개선한 MailCraft 0.19.0 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">MailCraft 0.19.0 面向 x86_64 与 aarch64 平台，带来 IMAP、日历及界面渲染优化。</p>
       </description>
     </release>
   </releases>

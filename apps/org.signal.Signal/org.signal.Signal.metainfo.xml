@@ -8,6 +8,7 @@
   <summary xml:lang="es">Mensajería privada, llamadas de voz y videollamadas con cifrado de extremo a extremo</summary>
   <summary xml:lang="fr">Messagerie privée, appels vocaux et vidéo chiffrés de bout en bout</summary>
   <summary xml:lang="ja">エンドツーエンド暗号化によるプライベートなメッセージ・音声通話・ビデオ通話</summary>
+  <summary xml:lang="ko">종단 간 암호화를 지원하는 프라이빗 메시징, 음성 및 영상 통화</summary>
   <summary xml:lang="zh-Hans">采用端到端加密的私密消息、语音与视频通话应用</summary>
   <developer id="org.signal">
     <name>Signal Messenger, LLC</name>
@@ -35,6 +36,9 @@
     <p xml:lang="ja">Signal は、オープンソースのエンドツーエンド暗号化を基盤とした独立した非営利のメッセージアプリです。メッセージ、ボイスメッセージ、写真、ファイル、通話のすべてが会話相手とあなただけの間で安全に守られます。</p>
     <p xml:lang="ja">スマートフォンと Signal Desktop をリンクして会話を同期し、ピン留めやリアクションでグループチャットを整理できます。広告やトラッカー、データ収集のない環境で消えるメッセージも利用できます。</p>
     <p xml:lang="ja">グリッド・サイドバー・スピーカーの各表示に切り替えられる暗号化グループビデオ通話、目に優しいライト・ダークテーマ、デスクトップからのスムーズなメディアやドキュメント共有に対応しています。</p>
+    <p xml:lang="ko">Signal은 오픈소스 종단 간 암호화를 중심으로 만든 독립 비영리 메시징 앱입니다. 모든 메시지, 음성 메모, 사진, 파일, 통화는 오직 대화 참여자들 사이에서만 안전하게 보호됩니다.</p>
+    <p xml:lang="ko">Signal 데스크톱을 휴대폰과 연결해 기기 간 대화를 동기화하고, 고정된 메시지와 반응으로 그룹 채팅을 정리하며, 광고나 추적, 데이터 수집 없이 사라지는 메시지를 보낼 수 있습니다.</p>
+    <p xml:lang="ko">유연한 격자·사이드바·발표자 보기를 지원하는 선명한 암호화 음성 및 그룹 영상 통화, 편안한 라이트·다크 테마, 데스크톱에서 미디어와 문서를 공유하는 기능까지 모두 갖추고 있습니다.</p>
     <p xml:lang="zh-Hans">Signal 是一款独立、非营利的即时通讯应用，基于开源端到端加密技术构建。你的每一条消息、语音留言、照片、文件和通话都只属于你与对话对象之间。</p>
     <p xml:lang="zh-Hans">将 Signal Desktop 与手机关联即可跨设备同步聊天记录，使用置顶消息和表情回应轻松管理群聊，并发送阅后即焚消息，全程无广告、无追踪器、无数据收集。</p>
     <p xml:lang="zh-Hans">支持清晰的加密语音和群组视频通话，可自由切换网格、侧边栏和演讲者视图，提供舒适的浅色与深色主题，并可直接在桌面分享媒体和文档。</p>
@@ -47,6 +51,7 @@
       <caption xml:lang="es">Conversación grupal privada en modo oscuro en Signal Desktop</caption>
       <caption xml:lang="fr">Conversation de groupe privée en mode sombre dans Signal Desktop</caption>
       <caption xml:lang="ja">ダークモードで表示した Signal Desktop のプライベートグループチャット</caption>
+      <caption xml:lang="ko">Signal 데스크톱 다크 모드의 프라이빗 그룹 대화 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下 Signal Desktop 中的私密群聊对话</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -56,6 +61,7 @@
       <caption xml:lang="es">Mensajes fijados y fotos compartidas en modo claro en Signal Desktop</caption>
       <caption xml:lang="fr">Messages épinglés et partage de photos en mode clair dans Signal Desktop</caption>
       <caption xml:lang="ja">ライトモードでのピン留めメッセージと写真共有の画面</caption>
+      <caption xml:lang="ko">Signal 데스크톱 라이트 모드의 고정된 메시지와 사진 공유 화면</caption>
       <caption xml:lang="zh-Hans">浅色模式下 Signal Desktop 中的置顶消息与照片分享</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -65,6 +71,7 @@
       <caption xml:lang="es">Videollamadas grupales cifradas de extremo a extremo con vistas en cuadrícula, barra lateral y orador</caption>
       <caption xml:lang="fr">Appels vidéo de groupe chiffrés de bout en bout avec vues grille, barre latérale et intervenant</caption>
       <caption xml:lang="ja">グリッド・サイドバー・スピーカー表示を備えたエンドツーエンド暗号化グループビデオ通話</caption>
+      <caption xml:lang="ko">격자, 사이드바, 발표자 레이아웃을 지원하는 종단 간 암호화 그룹 영상 통화</caption>
       <caption xml:lang="zh-Hans">支持网格、侧边栏与演讲者视图的端到端加密群组视频通话</caption>
     </screenshot>
   </screenshots>
@@ -88,6 +95,12 @@
       <url>https://github.com/signalapp/Signal-Desktop/releases/tag/v8.39.3</url>
       <description>
         <p>Signal Desktop 8.39.3 includes bug fixes, polish, and performance improvements for messaging, voice, and video calls.</p>
+        <p xml:lang="de">Signal Desktop 8.39.3 enthält Fehlerbehebungen, Feinschliff und Leistungsverbesserungen für Nachrichten sowie Sprach- und Videoanrufe.</p>
+        <p xml:lang="es">Signal Desktop 8.39.3 incluye correcciones de errores, ajustes generales y mejoras de rendimiento para mensajes, llamadas de voz y videollamadas.</p>
+        <p xml:lang="fr">Signal Desktop 8.39.3 apporte des correctifs, des finitions et des améliorations de performances pour les messages, les appels vocaux et les appels vidéo.</p>
+        <p xml:lang="ja">Signal Desktop 8.39.3 では、メッセージ、音声通話、ビデオ通話の不具合修正、細部のブラッシュアップ、パフォーマンス改善を実施しました。</p>
+        <p xml:lang="ko">Signal 데스크톱 8.39.3에는 메시징, 음성 통화, 영상 통화를 위한 버그 수정, 완성도 다듬기 및 성능 개선이 포함되어 있습니다.</p>
+        <p xml:lang="zh-Hans">Signal Desktop 8.39.3 包含多项错误修复、细节打磨及性能优化，进一步提升消息收发与音视频通话体验。</p>
       </description>
     </release>
   </releases>

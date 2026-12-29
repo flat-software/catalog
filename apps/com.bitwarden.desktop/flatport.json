@@ -28,6 +28,64 @@
   },
   "store": {
     "why_flatport": "Tested on real Linux hardware for Intel, AMD, and ARM computers, with smooth scaling on modern displays. Stays up to date automatically, protects your vault by disabling crash memory dumps, and only accesses your system keychain and Downloads folder.",
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$19.80",
+        "period": "year"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Unlimited passwords and passkeys synced across unlimited devices.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Passwörter und Passkeys auf beliebig vielen Geräten.",
+            "es": "Contraseñas y llaves de acceso ilimitadas sincronizadas en todos tus dispositivos.",
+            "fr": "Mots de passe et clés d'accès illimités sur tous vos appareils.",
+            "ja": "デバイス数無制限でパスワードとパスキーを無制限に同期。",
+            "ko": "기기 제한 없이 무제한 비밀번호 및 패스키 동기화.",
+            "zh-Hans": "无限量密码与通行密钥，支持无限台设备同步。"
+          }
+        },
+        {
+          "name": "Premium",
+          "amount": "$19.80",
+          "period": "year",
+          "summary": "Built-in 2FA authenticator, emergency access, and encrypted attachments.",
+          "summary_i18n": {
+            "de": "Integrierter 2FA-Authentifikator, Notfallzugriff und verschlüsselte Anhänge.",
+            "es": "Autenticador 2FA integrado, acceso de emergencia y archivos adjuntos cifrados.",
+            "fr": "Authentificateur 2FA intégré, accès d'urgence et pièces jointes chiffrées.",
+            "ja": "内蔵2FA認証、緊急アクセス、暗号化ファイル添付機能を追加。",
+            "ko": "내장 2FA 인증기, 비상 접근 및 암호화 첨부 파일 지원.",
+            "zh-Hans": "内置两步验证器、紧急访问权限及加密文件附件。"
+          },
+          "prices": {
+            "USD": "$19.80"
+          }
+        },
+        {
+          "name": "Families",
+          "amount": "$47.88",
+          "period": "year",
+          "summary": "Premium features and unlimited shared collections for up to 6 people.",
+          "summary_i18n": {
+            "de": "Premium-Funktionen und geteilte Sammlungen für bis zu 6 Personen.",
+            "es": "Funciones Premium y colecciones compartidas para hasta 6 personas.",
+            "fr": "Fonctions Premium et collections partagées pour jusqu'à 6 personnes.",
+            "ja": "最大6人で使えるPremium機能と無制限の共有コレクション。",
+            "ko": "최대 6명을 위한 Premium 기능 및 공유 컬렉션 제공.",
+            "zh-Hans": "最多 6 人共享 Premium 功能与无限量共享密码库。"
+          },
+          "prices": {
+            "USD": "$47.88"
+          }
+        }
+      ],
+      "url": "https://bitwarden.com/pricing/"
+    },
     "screenshots": [
       "screenshots/vault.png",
       "screenshots/login-details.png",
@@ -38,7 +96,8 @@
       "de": "Auf echter Linux-Hardware für Intel-, AMD- und ARM-Computer getestet, mit gestochen scharfer Darstellung auf modernen Displays. Bleibt automatisch aktuell, schützt deinen Tresor ohne Absturz-Speicherabbilder und greift nur auf deinen Schlüsselbund und den Downloads-Ordner zu.",
       "es": "Probado en equipos Linux reales para Intel, AMD y ARM, con una visualización nítida en pantallas modernas. Se actualiza automáticamente, protege tu bóveda sin guardar volcados de memoria ante cierres y solo accede a tu llavero del sistema y a Descargas.",
       "ja": "Intel・AMD・ARM 向けの Linux 実機で検証済みで、モダンなディスプレイでも美しく表示されます。自動で最新に保たれ、クラッシュ時のメモリダンプを無効化して保管庫を守り、アクセスもキーリングとダウンロードフォルダのみに限定しています。",
-      "zh-Hans": "已在 Intel、AMD 与 ARM 平台的真实 Linux 设备上验证，在现代显示器上清晰流畅。自动保持更新，禁用崩溃内存转储以保护密码库安全，且仅访问系统密钥环与下载文件夹。"
+      "zh-Hans": "已在 Intel、AMD 与 ARM 平台的真实 Linux 设备上验证，在现代显示器上清晰流畅。自动保持更新，禁用崩溃内存转储以保护密码库安全，且仅访问系统密钥环与下载文件夹。",
+      "ko": "Intel, AMD, ARM용 실제 Linux 하드웨어에서 검증되어 최신 디스플레이에서도 선명하게 표시됩니다. 자동으로 최신 상태를 유지하고 충돌 시 메모리 덤프를 비활성화해 보관함을 보호하며, 시스템 키체인과 다운로드 폴더에만 접근합니다."
     }
   }
 }

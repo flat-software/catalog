@@ -53,8 +53,8 @@ This creates or updates `website/src/locales/<locale>/messages.po` with every ex
 
 Per-app catalog content falls back cleanly to English when a translation is absent, but for full localization:
 
-1. Add `apps/<app-id>/translations/<locale>.json` for each app (containing `summary`, `description`, `captions`, and optional `included_apps` / `name` overrides as needed).
-2. Add `<locale>` entries under `store.why_flatport_i18n` in `apps/<app-id>/flatsoftware.json` for apps that define `store.why_flatport`.
+1. Add `apps/<app-id>/translations/<locale>.json` for each app (containing `summary`, `description`, `captions`, `releases` keyed by release version—preferring official upstream localized release notes when available—and optional `included_apps` / `name` overrides as needed).
+2. Add `<locale>` entries under `store.why_flatport_i18n` in `apps/<app-id>/flatport.json` for apps that define `store.why_flatport`.
 3. Update `tools/compile-i18n.py` and `tools/validate.py` if the new locale becomes part of the required baseline locale set, then run:
    ```bash
    python3 tools/compile-i18n.py

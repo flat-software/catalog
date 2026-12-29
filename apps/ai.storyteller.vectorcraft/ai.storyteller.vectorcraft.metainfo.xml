@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de ilustración vectorial, SVG y PDF de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">Éditeur d'illustration vectorielle, SVG et PDF open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース・ベクターイラスト・SVG・PDFエディタ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 벡터 일러스트레이션, SVG 및 PDF 편집기</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源矢量插画、SVG 与 PDF 编辑器</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Créez et modifiez des documents natifs .vectorcraft ainsi que des fichiers SVG et PDF sur un canevas accéléré par GPU à plus de 60 FPS, avec CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">VectorCraftは、ペン・ベジェ曲線ツール、アートボード、タイポグラフィ、ライブブレンド、グラデーション、正確な曲線ブーリアン演算を備えた純粋なRust製の高速オープンソース・ベクターイラストツールです。</p>
     <p xml:lang="ja">ネイティブの.vectorcraft形式やSVG、PDFファイルをGPUアクセラレーションによる60FPS以上のキャンバスと内蔵CLIで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">VectorCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 벡터 일러스트레이션 스튜디오로, 펜·베지어 도구, 아트보드, 타이포그래피, 실시간 블렌드, 그라데이션, 정밀한 곡선 불리언 연산을 제공합니다.</p>
+    <p xml:lang="ko">GPU 가속 60+ FPS 캔버스 렌더링으로 네이티브 .vectorcraft 문서와 SVG, PDF 파일을 제작하고 편집할 수 있으며, 헤드리스 CLI를 내장하고 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">VectorCraft 是一款用纯 Rust 从零编写的高速开源矢量插画工作室，具备钢笔与贝塞尔路径工具、多画板、文字排版、实时混合、渐变与精确曲线布尔运算。</p>
     <p xml:lang="zh-Hans">支持创建与编辑原生 .vectorcraft 文档以及 SVG 与 PDF 文件，拥有 60+ FPS GPU 加速画布与内置命令行工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Ilustración vectorial de póster con efecto Resplandor exterior en vivo en el panel Apariencia</caption>
       <caption xml:lang="fr">Illustration vectorielle d'affiche avec effet Lueur externe en direct dans le panneau Aspect</caption>
       <caption xml:lang="ja">アピアランスパネルでライブ光彩（外側）エフェクトを適用したポスターイラスト編集画面</caption>
+      <caption xml:lang="ko">모양(Appearance) 패널에서 실시간 외부 광선 효과를 적용한 벡터 포스터 일러스트레이션</caption>
       <caption xml:lang="zh-Hans">在外观面板中应用实时外发光效果的矢量海报插画</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Fusiones de color en vivo de múltiples pasos con trazados Bézier editables y panel Capas</caption>
       <caption xml:lang="fr">Dégradés de couleurs en direct multi-étapes avec courbes de Bézier modifiables et panneau Calques</caption>
       <caption xml:lang="ja">編集可能なベジェ軸とレイヤーパネルによる多段階ライブカラーブレンド</caption>
+      <caption xml:lang="ko">편집 가능한 베지어 스파인과 레이어 패널이 표시된 다단계 실시간 컬러 블렌드</caption>
       <caption xml:lang="zh-Hans">带可编辑贝塞尔脊线与图层面板的多步实时色彩混合</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Booleanos exactos de Buscatrazos y edición directa de nodos Bézier</caption>
       <caption xml:lang="fr">Opérations booléennes Pathfinder exactes et édition directe des points d'ancrage Bézier</caption>
       <caption xml:lang="ja">正確なパスファインダー曲線ブーリアン演算とアンカーポイントの直接編集</caption>
+      <caption xml:lang="ko">정밀한 패스파인더 곡선 불리언과 직접 앵커 포인트 베지어 패스 편집</caption>
       <caption xml:lang="zh-Hans">精确的路径查找器曲线布尔运算与锚点直接编辑</caption>
     </screenshot>
   </screenshots>
@@ -84,6 +90,12 @@
       <url>https://github.com/storytold/vectorcraft/releases/tag/v0.27.0</url>
       <description>
         <p>VectorCraft v0.27.0 expands Repeater and Create Font tools, adds timed saves, fixes Data Recovery folder safety, and reduces redraw overhead across typing, dragging, and panels.</p>
+        <p xml:lang="de">VectorCraft v0.27.0 erweitert die Werkzeuge "Wiederholen" und "Schrift erstellen", ergänzt zeitgesteuertes Speichern, erhöht die Sicherheit des Datenwiederherstellungs-Ordners und reduziert Neuzeichnungs-Overhead beim Tippen, Ziehen und in Bedienfeldern.</p>
+        <p xml:lang="es">VectorCraft v0.27.0 amplía las herramientas Repetidor y Crear fuente, añade guardados programados, refuerza la seguridad de la carpeta de recuperación de datos y reduce la carga de redibujado al escribir, arrastrar y usar paneles.</p>
+        <p xml:lang="fr">VectorCraft v0.27.0 enrichit les outils Répéteur et Créer une police, ajoute l'enregistrement périodique, sécurise davantage le dossier de récupération des données et réduit le coût de rafraîchissement lors de la saisie, du déplacement et dans les panneaux.</p>
+        <p xml:lang="ja">VectorCraft v0.27.0では、リピーター機能とフォント作成ツールを拡充し、定期自動保存を追加しました。さらにデータ復元フォルダの安全性を修正し、文字入力・ドラッグ操作・パネル描画時の負荷を軽減しています。</p>
+        <p xml:lang="ko">VectorCraft v0.27.0에서는 리피터 및 폰트 생성 도구를 확장하고, 주기적 자동 저장을 추가했으며, 데이터 복구 폴더 안전성을 수정하고 입력·드래그·패널 조작 시 다시 그리기 부하를 줄였습니다.</p>
+        <p xml:lang="zh-Hans">VectorCraft v0.27.0 增强了重复器与创建字体工具，新增定时保存，修复了数据恢复文件夹的安全性问题，并降低了文字输入、拖拽操作与面板渲染的重绘开销。</p>
       </description>
     </release>
   </releases>

@@ -26,6 +26,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$6.75",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Local-first docs and whiteboards with free cloud sync.",
+          "summary_i18n": {
+            "de": "Lokale Dokumente und Whiteboards mit kostenloser Cloud-Synchronisierung.",
+            "es": "Documentos y pizarras locales con sincronización gratuita en la nube.",
+            "fr": "Documents et tableaux blancs locaux avec synchronisation cloud gratuite.",
+            "ja": "無料クラウド同期付きのローカルファースト文書・ホワイトボード。",
+            "ko": "무료 클라우드 동기화를 지원하는 로컬 우선 문서 및 화이트보드.",
+            "zh-Hans": "本地优先的文档与白板工作区，附带免费云同步。"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$6.75",
+          "period": "month",
+          "summary": "Billed annually; larger cloud storage, bigger uploads, and team seats.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; mehr Cloud-Speicher, größere Uploads und Team-Plätze.",
+            "es": "Facturación anual; más almacenamiento en la nube, archivos grandes y puestos de equipo.",
+            "fr": "Facturation annuelle ; plus de stockage cloud, fichiers plus lourds et accès équipe.",
+            "ja": "年額払い；大容量クラウド保存、大きなファイル添付、チーム対応。",
+            "ko": "연간 결제; 확장된 클라우드 저장 공간, 대용량 업로드 및 팀 좌석.",
+            "zh-Hans": "按年计费；更大云存储空间、更大文件上传与团队协作席位。"
+          },
+          "prices": {
+            "USD": "$6.75"
+          }
+        },
+        {
+          "name": "AFFiNE AI",
+          "amount": "$8.90",
+          "period": "month",
+          "summary": "Billed annually; integrated AI writing and visual canvas assistant.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; integrierter KI-Assistent für Texte und Whiteboards.",
+            "es": "Facturación anual; asistente de IA integrado para escritura y lienzo visual.",
+            "fr": "Facturation annuelle ; assistant IA intégré pour la rédaction et le tableau.",
+            "ja": "年額払い；文書作成とキャンバス向けの統合AIアシスタント。",
+            "ko": "연간 결제; 통합 AI 글쓰기 및 비주얼 캔버스 어시스턴트.",
+            "zh-Hans": "按年计费；集成 AI 写作与可视化白板智能助手。"
+          },
+          "prices": {
+            "USD": "$8.90"
+          }
+        }
+      ],
+      "url": "https://affine.pro/pricing"
+    },
     "screenshots": [
       "screenshots/screenshot1.jpg",
       "screenshots/screenshot2.jpg",

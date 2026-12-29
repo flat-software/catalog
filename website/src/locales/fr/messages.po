@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:227
+#: src/components/AppCard.tsx:244
 #: src/components/SearchModal.tsx:733
 #: src/routes/publishers.$slug.tsx:279
 #: src/routes/publishers.index.tsx:182
@@ -22,15 +22,15 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# résultat} other {# résultats}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1069
+#: src/routes/apps.$appId.tsx:1328
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, one {Afficher # version précédente} other {Afficher # versions précédentes}}"
 
-#: src/routes/apps.$appId.tsx:1435
+#: src/routes/apps.$appId.tsx:1695
 msgid "{appName} Languages"
 msgstr "Langues de {appName}"
 
-#: src/routes/apps.$appId.tsx:1500
+#: src/routes/apps.$appId.tsx:1760
 msgid "{appName} License"
 msgstr "Licence de {appName}"
 
@@ -38,24 +38,32 @@ msgstr "Licence de {appName}"
 msgid "{appName} trailer"
 msgstr "Bande-annonce de {appName}"
 
-#: src/routes/apps.$appId.tsx:775
+#: src/lib/pricing.ts:31
+#~ msgid "{cleanAmount}/mo"
+#~ msgstr "{cleanAmount}/mois"
+
+#: src/lib/pricing.ts:33
+#~ msgid "{cleanAmount}/yr"
+#~ msgstr "{cleanAmount}/an"
+
+#: src/routes/apps.$appId.tsx:931
 msgid "{downloadSizeFormatted} download"
 msgstr "{downloadSizeFormatted} à télécharger"
 
-#: src/routes/apps.$appId.tsx:855
+#: src/routes/apps.$appId.tsx:1011
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, one {Inclut # app} other {Inclut # apps}}"
 
-#: src/routes/apps.$appId.tsx:889
+#: src/routes/apps.$appId.tsx:1051
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} installations / 30 j"
 
-#: src/components/AppCard.tsx:234
-#: src/routes/apps.$appId.tsx:886
+#: src/components/AppCard.tsx:263
+#: src/routes/apps.$appId.tsx:1048
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "{installsFormatted} installations sur 30 jours"
 
-#: src/routes/apps.$appId.tsx:1282
+#: src/routes/apps.$appId.tsx:1542
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, one {# langue} other {# langues}}"
 
@@ -63,12 +71,20 @@ msgstr "{languagesCount, plural, one {# langue} other {# langues}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "{tierCount} apps en niveau {tier}"
 
+#: src/lib/pricing.ts:46
+msgid "/mo"
+msgstr "/mois"
+
+#: src/lib/pricing.ts:49
+msgid "/yr"
+msgstr "/an"
+
 #: src/components/CatalogView.tsx:530
 #: src/components/CatalogView.tsx:936
 msgid "A–Z"
 msgstr "A–Z"
 
-#: src/routes/apps.$appId.tsx:991
+#: src/routes/apps.$appId.tsx:1239
 msgid "About {appName}"
 msgstr "À propos de {appName}"
 
@@ -110,11 +126,11 @@ msgstr "Toutes les catégories"
 msgid "All Publishers"
 msgstr "Tous les éditeurs"
 
-#: src/lib/i18n.tsx:95
+#: src/lib/i18n.tsx:97
 msgid "Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt."
 msgstr "Autorise un accès direct à la webcam pour les appels vidéo et la capture, en attendant que l'app adopte la demande d'autorisation caméra du système."
 
-#: src/routes/apps.$appId.tsx:1218
+#: src/routes/apps.$appId.tsx:1478
 msgid "App ID"
 msgstr "App ID"
 
@@ -122,11 +138,11 @@ msgstr "App ID"
 msgid "App ID copied"
 msgstr "App ID copié"
 
-#: src/routes/apps.$appId.tsx:1448
+#: src/routes/apps.$appId.tsx:1708
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "Langues d'interface incluses dans cette installation ({languagesCount})."
 
-#: src/routes/apps.$appId.tsx:1152
+#: src/routes/apps.$appId.tsx:1412
 msgid "Approved by the app's developer"
 msgstr "Approuvée par le développeur de l'app"
 
@@ -142,7 +158,7 @@ msgstr "Apps de {pubName}"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "Les apps restent isolées sans accès libre à votre ordinateur ni à votre dossier personnel — toute permission supplémentaire, comme l’accès aux commandes développeur, est clairement signalée sur la fiche de l’app."
 
-#: src/routes/apps.$appId.tsx:1244
+#: src/routes/apps.$appId.tsx:1504
 msgid "Architectures"
 msgstr "Architectures"
 
@@ -162,7 +178,7 @@ msgstr "Vérification automatique du build, SBOM et provenance pour {appName}."
 msgid "Automatic, unified updates"
 msgstr "Mises à jour automatiques et unifiées"
 
-#: src/routes/apps.$appId.tsx:783
+#: src/routes/apps.$appId.tsx:939
 msgid "Back to Catalog"
 msgstr "Retour au catalogue"
 
@@ -174,7 +190,7 @@ msgstr "Avant d'obtenir un niveau Or, Argent ou Compatible, chaque app passe nos
 msgid "Browse all {totalCount} apps"
 msgstr "Parcourir les {totalCount} apps"
 
-#: src/routes/apps.$appId.tsx:1405
+#: src/routes/apps.$appId.tsx:1665
 msgid "Browse full catalog →"
 msgstr "Voir tout le catalogue →"
 
@@ -183,7 +199,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Découvrez les développeurs indépendants, collectifs open source et studios présents sur Flatport."
 
 #: src/components/BuildReportModal.tsx:297
-#: src/routes/apps.$appId.tsx:1355
+#: src/routes/apps.$appId.tsx:1615
 msgid "Build & security report"
 msgstr "Rapport de build et sécurité"
 
@@ -191,11 +207,11 @@ msgstr "Rapport de build et sécurité"
 msgid "Build report pending"
 msgstr "Rapport de build en attente"
 
-#: src/lib/i18n.tsx:120
+#: src/lib/i18n.tsx:122
 msgid "Built from source"
 msgstr "Compilée des sources"
 
-#: src/lib/i18n.tsx:126
+#: src/lib/i18n.tsx:128
 msgid "Built transparently from public open-source code"
 msgstr "Compilée en toute transparence depuis le code open source public"
 
@@ -203,11 +219,11 @@ msgstr "Compilée en toute transparence depuis le code open source public"
 msgid "Built-in safety standards across all tiers"
 msgstr "Des garanties de sécurité sur tous les niveaux"
 
-#: src/routes/apps.$appId.tsx:825
+#: src/routes/apps.$appId.tsx:981
 msgid "by"
 msgstr "par"
 
-#: src/lib/i18n.tsx:115
+#: src/lib/i18n.tsx:117
 msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
 msgstr "Peut lancer des commandes et outils de développement hors de son isolation, comme vos compilateurs locaux, Git ou un terminal."
 
@@ -233,10 +249,10 @@ msgstr "Effacer"
 #: src/components/InstallSplitButton.tsx:400
 #: src/components/SearchModal.tsx:600
 #: src/components/SearchModal.tsx:769
-#: src/routes/apps.$appId.tsx:1439
-#: src/routes/apps.$appId.tsx:1485
-#: src/routes/apps.$appId.tsx:1504
-#: src/routes/apps.$appId.tsx:1609
+#: src/routes/apps.$appId.tsx:1699
+#: src/routes/apps.$appId.tsx:1745
+#: src/routes/apps.$appId.tsx:1764
+#: src/routes/apps.$appId.tsx:1869
 #: src/routes/publishers.$slug.tsx:376
 #: src/routes/publishers.$slug.tsx:445
 msgid "Close"
@@ -246,15 +262,15 @@ msgstr "Fermer"
 msgid "Close fullscreen preview"
 msgstr "Fermer l'aperçu plein écran"
 
-#: src/lib/i18n.tsx:58
+#: src/lib/i18n.tsx:60
 msgid "Communication"
 msgstr "Communication"
 
-#: src/lib/i18n.tsx:102
+#: src/lib/i18n.tsx:104
 msgid "Compatibility Display Mode"
 msgstr "Affichage compatible X11"
 
-#: src/lib/i18n.tsx:41
+#: src/lib/i18n.tsx:43
 msgid "Compatible"
 msgstr "Compatible"
 
@@ -304,36 +320,36 @@ msgstr "Mon compte uniquement (--user)"
 msgid "Dark background"
 msgstr "Fond sombre"
 
-#: src/lib/i18n.tsx:54
+#: src/lib/i18n.tsx:56
 msgid "Design & Photo"
 msgstr "Design et photo"
 
-#: src/lib/i18n.tsx:62
+#: src/lib/i18n.tsx:64
 msgid "Desktop Apps"
 msgstr "Applications"
 
-#: src/lib/i18n.tsx:99
+#: src/lib/i18n.tsx:101
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "Détecte votre clé matérielle branchée en USB pour activer les fonctions pro."
 
-#: src/components/AppCard.tsx:204
-#: src/components/AppCard.tsx:205
+#: src/components/AppCard.tsx:221
+#: src/components/AppCard.tsx:222
 #: src/components/CatalogView.tsx:861
-#: src/routes/apps.$appId.tsx:812
-#: src/routes/apps.$appId.tsx:813
-#: src/routes/apps.$appId.tsx:818
+#: src/routes/apps.$appId.tsx:968
+#: src/routes/apps.$appId.tsx:969
+#: src/routes/apps.$appId.tsx:974
 msgid "Developer Approved"
 msgstr "Validée par l'éditeur"
 
-#: src/lib/i18n.tsx:114
+#: src/lib/i18n.tsx:116
 msgid "Developer Command Access"
 msgstr "Accès aux commandes développeur"
 
-#: src/lib/i18n.tsx:55
+#: src/lib/i18n.tsx:57
 msgid "Developer Tools"
 msgstr "Développement"
 
-#: src/lib/i18n.tsx:74
+#: src/lib/i18n.tsx:76
 msgid "Documents Folder"
 msgstr "Dossier Documents"
 
@@ -349,20 +365,20 @@ msgstr "Télécharger repo.flatpakrepo"
 msgid "Download size"
 msgstr "Taille à télécharger"
 
-#: src/lib/i18n.tsx:128
+#: src/lib/i18n.tsx:130
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "Télécharge l'app officielle lors de l'installation avec vérification cryptographique"
 
-#: src/lib/i18n.tsx:107
+#: src/lib/i18n.tsx:109
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "Télécharge l'app officielle depuis son éditeur lors de l'installation et vérifie son empreinte numérique pour garantir son intégrité."
 
-#: src/routes/apps.$appId.tsx:1364
+#: src/routes/apps.$appId.tsx:1624
 #: src/routes/publishers.$slug.tsx:341
 msgid "Embed badge"
 msgstr "Intégrer le badge"
 
-#: src/routes/apps.$appId.tsx:1280
+#: src/routes/apps.$appId.tsx:1540
 msgid "English only"
 msgstr "Anglais uniquement"
 
@@ -374,6 +390,10 @@ msgstr "Obsolète"
 #: src/components/BuildReportModal.tsx:461
 msgid "Errors"
 msgstr "Erreurs"
+
+#: src/routes/apps.$appId.tsx:1252
+#~ msgid "Estimated in {localCurrency} from official prices; actual regional pricing may vary."
+#~ msgstr "Estimation en {localCurrency} d'après les tarifs officiels ; les prix régionaux peuvent varier."
 
 #: src/routes/tiers.index.tsx:417
 msgid "Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch."
@@ -417,11 +437,35 @@ msgstr "Apps à la une"
 msgid "First time? Add Flatport remote"
 msgstr "Première fois ? Ajouter le dépôt Flatport"
 
-#: src/routes/apps.$appId.tsx:1230
+#: src/routes/apps.$appId.tsx:1490
 msgid "Flatport Hosted"
 msgstr "Hébergé sur Flatport"
 
-#: src/lib/i18n.tsx:61
+#: src/routes/apps.$appId.tsx:1201
+msgid "Free"
+msgstr "Gratuit"
+
+#: src/lib/pricing.ts:14
+#~ msgid "Free with paid plans"
+#~ msgstr "Gratuit avec offres payantes"
+
+#: src/lib/pricing.ts:106
+msgid "From"
+msgstr "Dès"
+
+#: src/lib/pricing.ts:41
+#~ msgid "From {cleanAmount}"
+#~ msgstr "Dès {cleanAmount}"
+
+#: src/lib/pricing.ts:37
+#~ msgid "From {cleanAmount}/mo"
+#~ msgstr "Dès {cleanAmount}/mois"
+
+#: src/lib/pricing.ts:39
+#~ msgid "From {cleanAmount}/yr"
+#~ msgstr "Dès {cleanAmount}/an"
+
+#: src/lib/i18n.tsx:63
 msgid "Games"
 msgstr "Jeux"
 
@@ -434,7 +478,7 @@ msgstr "Badge Get it on Flatport"
 msgid "GitHub Attestations"
 msgstr "Attestations GitHub"
 
-#: src/lib/i18n.tsx:39
+#: src/lib/i18n.tsx:41
 msgid "Gold"
 msgstr "Or"
 
@@ -442,15 +486,15 @@ msgstr "Or"
 msgid "Gold apps feel right at home on modern Linux displays with sharp scaling and need no extra folder, keychain, or device permissions."
 msgstr "Les apps Or s'intègrent parfaitement aux écrans Linux modernes avec une mise à l'échelle nette, sans aucune permission supplémentaire de dossier, trousseau ou périphérique."
 
-#: src/lib/i18n.tsx:110
+#: src/lib/i18n.tsx:112
 msgid "GPU Hardware Access"
 msgstr "Accès matériel GPU"
 
-#: src/routes/apps.$appId.tsx:1104
+#: src/routes/apps.$appId.tsx:1364
 msgid "Hardware-tested by Flatport"
 msgstr "Testée sur vraie machine par Flatport"
 
-#: src/routes/apps.$appId.tsx:1067
+#: src/routes/apps.$appId.tsx:1326
 msgid "Hide older releases"
 msgstr "Masquer l'historique"
 
@@ -462,7 +506,13 @@ msgstr "Découvrir les niveaux"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/routes/apps.$appId.tsx:952
+#: src/lib/pricing.ts:18
+#: src/lib/pricing.ts:19
+#: src/lib/pricing.ts:36
+msgid "In-app purchases"
+msgstr "Achats intégrés"
+
+#: src/routes/apps.$appId.tsx:1114
 msgid "Included in this package"
 msgstr "Inclus dans ce paquet"
 
@@ -512,19 +562,19 @@ msgid "Install for your account without administrator privileges."
 msgstr "Installe pour votre session sans droits administrateur."
 
 #: src/components/BuildReportModal.tsx:429
-#: src/routes/apps.$appId.tsx:1259
+#: src/routes/apps.$appId.tsx:1519
 msgid "Install size"
 msgstr "Taille installée"
 
-#: src/routes/apps.$appId.tsx:960
+#: src/routes/apps.$appId.tsx:1122
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "L'installation de {appName} ajoute ces {includedCount} apps à votre lanceur."
 
-#: src/routes/apps.$appId.tsx:958
+#: src/routes/apps.$appId.tsx:1120
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "L'installation de {appName} ajoute cette app à votre lanceur."
 
-#: src/lib/i18n.tsx:57
+#: src/lib/i18n.tsx:59
 msgid "Internet & Mail"
 msgstr "Internet et mail"
 
@@ -536,7 +586,7 @@ msgstr "Problèmes"
 msgid "Language"
 msgstr "Langue"
 
-#: src/routes/apps.$appId.tsx:1269
+#: src/routes/apps.$appId.tsx:1529
 msgid "Languages"
 msgstr "Langues"
 
@@ -544,31 +594,31 @@ msgstr "Langues"
 msgid "Latest verified releases across Flatport"
 msgstr "Dernières versions vérifiées sur Flatport"
 
-#: src/routes/apps.$appId.tsx:1206
+#: src/routes/apps.$appId.tsx:1466
 msgid "Learn how Gold, Silver & Compatible tiers work →"
 msgstr "Niveaux Or, Argent et Compatible →"
 
-#: src/lib/i18n.tsx:87
+#: src/lib/i18n.tsx:89
 msgid "Lets the app scan and play your local audio library inside your Music folder."
 msgstr "Permet d'indexer et de lire votre bibliothèque audio locale dans Musique."
 
-#: src/lib/i18n.tsx:79
+#: src/lib/i18n.tsx:81
 msgid "Lets you browse, import, and export images directly from your Pictures folder."
 msgstr "Permet de parcourir, importer et exporter vos images directement depuis Images."
 
-#: src/lib/i18n.tsx:91
+#: src/lib/i18n.tsx:93
 msgid "Lets you import and save assets across your Documents, Pictures, Videos, and Music folders."
 msgstr "Permet d'importer et d'enregistrer vos fichiers dans Documents, Images, Vidéos et Musique."
 
-#: src/lib/i18n.tsx:83
+#: src/lib/i18n.tsx:85
 msgid "Lets you open and export video files directly in your Videos folder."
 msgstr "Permet d'ouvrir et d'exporter des vidéos directement dans votre dossier Vidéos."
 
-#: src/lib/i18n.tsx:75
+#: src/lib/i18n.tsx:77
 msgid "Lets you open, save, and organize projects directly inside your Documents folder."
 msgstr "Permet d'ouvrir, d'enregistrer et d'organiser vos projets directement dans Documents."
 
-#: src/routes/apps.$appId.tsx:1296
+#: src/routes/apps.$appId.tsx:1556
 msgid "License"
 msgstr "Licence"
 
@@ -580,15 +630,15 @@ msgstr "Fond clair"
 msgid "Markdown (GitHub README)"
 msgstr "Markdown (README GitHub)"
 
-#: src/lib/i18n.tsx:53
+#: src/lib/i18n.tsx:55
 msgid "Media & Audio"
 msgstr "Audio et vidéo"
 
-#: src/lib/i18n.tsx:90
+#: src/lib/i18n.tsx:92
 msgid "Media Folders"
 msgstr "Dossiers multimédias"
 
-#: src/routes/apps.$appId.tsx:1377
+#: src/routes/apps.$appId.tsx:1637
 msgid "More by {developerName}"
 msgstr "Autres apps de {developerName}"
 
@@ -607,7 +657,7 @@ msgstr "Les plus installées"
 msgid "Most Starred"
 msgstr "Plus d'étoiles"
 
-#: src/lib/i18n.tsx:86
+#: src/lib/i18n.tsx:88
 msgid "Music Folder"
 msgstr "Dossier Musique"
 
@@ -615,7 +665,7 @@ msgstr "Dossier Musique"
 msgid "Navigate"
 msgstr "Naviguer"
 
-#: src/lib/i18n.tsx:49
+#: src/lib/i18n.tsx:51
 msgid "Newly packaged; awaiting hands-on verification."
 msgstr "Empaquetée ; en attente de test sur machine."
 
@@ -632,17 +682,29 @@ msgstr "Aucune app ne correspond à ces filtres."
 msgid "No matching apps or publishers"
 msgstr "Aucun résultat"
 
-#: src/lib/i18n.tsx:127
+#: src/lib/i18n.tsx:129
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "Version officielle du développeur, empaquetée et signée par Flatport"
 
-#: src/routes/apps.$appId.tsx:1597
+#: src/routes/apps.$appId.tsx:1857
 msgid "Official license & terms"
 msgstr "Conditions officielles"
+
+#: src/routes/apps.$appId.tsx:1229
+msgid "Official listed pricing; final price may vary by region or tax."
+msgstr "Tarifs officiels affichés ; le prix final peut varier selon la région ou les taxes."
+
+#: src/routes/apps.$appId.tsx:1176
+msgid "Official pricing"
+msgstr "Tarifs officiels"
 
 #: src/components/CatalogView.tsx:705
 msgid "on ARM"
 msgstr "sur ARM"
+
+#: src/lib/pricing.ts:52
+msgid "one-time"
+msgstr "paiement unique"
 
 #: src/components/SearchModal.tsx:763
 msgid "Open"
@@ -656,23 +718,31 @@ msgstr "Commit OSTree"
 msgid "OSTree Remote:"
 msgstr "Dépôt OSTree :"
 
-#: src/routes/apps.$appId.tsx:1213
+#: src/routes/apps.$appId.tsx:1473
 msgid "Package Details"
 msgstr "Détails du paquet"
 
-#: src/routes/apps.$appId.tsx:1224
+#: src/routes/apps.$appId.tsx:1484
 msgid "Packaging"
 msgstr "Distribution"
+
+#: src/lib/pricing.ts:34
+msgid "Paid"
+msgstr "Payant"
+
+#: src/lib/pricing.ts:16
+msgid "Paid license"
+msgstr "Licence payante"
 
 #: src/components/BuildReportModal.tsx:342
 msgid "Passed"
 msgstr "Validé"
 
-#: src/lib/i18n.tsx:42
+#: src/lib/i18n.tsx:44
 msgid "Pending"
 msgstr "En attente"
 
-#: src/lib/i18n.tsx:78
+#: src/lib/i18n.tsx:80
 msgid "Pictures Folder"
 msgstr "Dossier Images"
 
@@ -689,7 +759,15 @@ msgstr "Aperçu"
 msgid "Previous item"
 msgstr "Élément précédent"
 
-#: src/routes/apps.$appId.tsx:1130
+#: src/routes/apps.$appId.tsx:1256
+#~ msgid "Prices shown in USD and may vary by region."
+#~ msgstr "Prix indiqués en USD, susceptibles de varier selon la région."
+
+#: src/routes/apps.$appId.tsx:1162
+msgid "Pricing"
+msgstr "Tarifs"
+
+#: src/routes/apps.$appId.tsx:1390
 msgid "Privacy protected, with the reviewed permissions listed below"
 msgstr "Vie privée protégée, avec les permissions vérifiées ci-dessous"
 
@@ -697,11 +775,11 @@ msgstr "Vie privée protégée, avec les permissions vérifiées ci-dessous"
 msgid "Private by default"
 msgstr "Confidentialité par défaut"
 
-#: src/lib/i18n.tsx:56
+#: src/lib/i18n.tsx:58
 msgid "Productivity"
 msgstr "Productivité"
 
-#: src/routes/apps.$appId.tsx:1316
+#: src/routes/apps.$appId.tsx:1576
 msgid "Project Website"
 msgstr "Site officiel"
 
@@ -709,12 +787,12 @@ msgstr "Site officiel"
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "Passe automatiquement au niveau Or dès que l'app n'a plus besoin de permissions supplémentaires."
 
-#: src/routes/apps.$appId.tsx:720
-#: src/routes/apps.$appId.tsx:1581
+#: src/routes/apps.$appId.tsx:876
+#: src/routes/apps.$appId.tsx:1841
 msgid "Proprietary"
 msgstr "Propriétaire"
 
-#: src/routes/apps.$appId.tsx:1236
+#: src/routes/apps.$appId.tsx:1496
 msgid "Provenance"
 msgstr "Origine"
 
@@ -729,7 +807,7 @@ msgstr "Site de l'éditeur"
 msgid "Publishers"
 msgstr "Éditeurs"
 
-#: src/lib/i18n.tsx:60
+#: src/lib/i18n.tsx:62
 msgid "Reading & Notes"
 msgstr "Lecture et notes"
 
@@ -747,11 +825,11 @@ msgstr "Mises à jour récentes"
 msgid "Recently Updated"
 msgstr "Mises à jour récentes"
 
-#: src/routes/apps.$appId.tsx:1003
+#: src/routes/apps.$appId.tsx:1256
 msgid "Release Notes"
 msgstr "Notes de version"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:123
 msgid "Repackaged upstream"
 msgstr "Release officielle"
 
@@ -759,11 +837,11 @@ msgstr "Release officielle"
 msgid "Repo Manifest:"
 msgstr "Manifeste :"
 
-#: src/routes/apps.$appId.tsx:1324
+#: src/routes/apps.$appId.tsx:1584
 msgid "Report an Issue"
 msgstr "Signaler un bug"
 
-#: src/routes/apps.$appId.tsx:1345
+#: src/routes/apps.$appId.tsx:1605
 msgid "Report packaging issue"
 msgstr "Signaler un souci de paquet"
 
@@ -771,7 +849,7 @@ msgstr "Signaler un souci de paquet"
 msgid "Reset filters"
 msgstr "Réinitialiser"
 
-#: src/routes/apps.$appId.tsx:1180
+#: src/routes/apps.$appId.tsx:1440
 msgid "Reviewed Permissions & Notes"
 msgstr "Accès système vérifiés"
 
@@ -787,20 +865,20 @@ msgstr "Lancez cette commande dans votre terminal pour installer l'app directeme
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "Lancez cette commande dans votre terminal pour installer d'un coup les {appsCount} apps de {pubName}."
 
-#: src/routes/apps.$appId.tsx:1117
+#: src/routes/apps.$appId.tsx:1377
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "Fonctionne en mode de compatibilité d'affichage (XWayland)"
 
-#: src/routes/apps.$appId.tsx:1115
+#: src/routes/apps.$appId.tsx:1375
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "Affichage fluide sur les écrans Linux modernes (Wayland)"
 
-#: src/lib/i18n.tsx:103
+#: src/lib/i18n.tsx:105
 msgid "Runs using legacy display compatibility (XWayland) while full support for modern Linux displays is still in progress."
 msgstr "Utilise le mode de compatibilité d'affichage (XWayland) en attendant la prise en charge complète des écrans Linux modernes."
 
 #: src/components/BuildReportModal.tsx:396
-#: src/routes/apps.$appId.tsx:1252
+#: src/routes/apps.$appId.tsx:1512
 msgid "Runtime"
 msgstr "Runtime"
 
@@ -852,7 +930,7 @@ msgstr "Clé de signature 1 :"
 msgid "Signing Key 2:"
 msgstr "Clé de signature 2 :"
 
-#: src/lib/i18n.tsx:40
+#: src/lib/i18n.tsx:42
 msgid "Silver"
 msgstr "Argent"
 
@@ -860,7 +938,7 @@ msgstr "Argent"
 msgid "Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam."
 msgstr "Les apps Argent sont aussi fluides que les apps Or, mais demandent une permission précise pour fonctionner — comme enregistrer vos identifiants dans le trousseau, ouvrir vos dossiers Documents ou Images, ou accéder à votre webcam."
 
-#: src/routes/apps.$appId.tsx:1399
+#: src/routes/apps.$appId.tsx:1659
 msgid "Similar apps"
 msgstr "Apps similaires"
 
@@ -880,11 +958,11 @@ msgstr "Voir les plus récentes"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "Se met à jour automatiquement avec vos autres apps, sans fenêtres de mise à jour supplémentaires."
 
-#: src/lib/i18n.tsx:71
+#: src/lib/i18n.tsx:73
 msgid "Stores your sign-in details securely in your system keychain instead of plain text."
 msgstr "Enregistre vos informations de connexion en toute sécurité dans votre trousseau système plutôt qu'en texte clair."
 
-#: src/routes/apps.$appId.tsx:1128
+#: src/routes/apps.$appId.tsx:1388
 msgid "Strongest privacy protection—only accesses files you choose to open"
 msgstr "Protection maximale de la vie privée : accède uniquement aux fichiers que vous ouvrez"
 
@@ -892,17 +970,21 @@ msgstr "Protection maximale de la vie privée : accède uniquement aux fichiers 
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "Confidentialité maximale : n'accède qu'aux fichiers que vous sélectionnez dans le sélecteur système."
 
+#: src/lib/pricing.ts:17
+msgid "Subscription required"
+msgstr "Abonnement requis"
+
 #: src/components/BuildReportModal.tsx:404
 #: src/components/BuildReportModal.tsx:419
 msgid "Supported"
 msgstr "Maintenu"
 
 #: src/components/CatalogView.tsx:782
-#: src/routes/apps.$appId.tsx:867
+#: src/routes/apps.$appId.tsx:1029
 msgid "Supports {currentLangName}"
 msgstr "En {currentLangName}"
 
-#: src/lib/i18n.tsx:70
+#: src/lib/i18n.tsx:72
 msgid "System Keychain"
 msgstr "Trousseau système"
 
@@ -922,7 +1004,7 @@ msgstr "Installation en terminal…"
 msgid "Terminal setup"
 msgstr "Installer via le terminal"
 
-#: src/lib/i18n.tsx:48
+#: src/lib/i18n.tsx:50
 #: src/routes/tiers.index.tsx:347
 msgid "Tested and works reliably using compatibility mode."
 msgstr "Testée et fiable en mode de compatibilité."
@@ -939,7 +1021,7 @@ msgstr "Testée sur de vraies machines sur les écrans Linux modernes (Wayland).
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "Testée pour s'installer et se lancer de façon fiable dès le premier essai."
 
-#: src/routes/apps.$appId.tsx:1585
+#: src/routes/apps.$appId.tsx:1845
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "Ce logiciel est propriétaire et distribué selon les conditions officielles de son éditeur. Son code source n'est pas librement modifiable ni redistribuable."
 
@@ -961,7 +1043,7 @@ msgstr "Bande-annonce"
 msgid "Trailer {trailerNum}"
 msgstr "Bande-annonce {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1089
+#: src/routes/apps.$appId.tsx:1349
 msgid "Trust & Verification"
 msgstr "Confiance et sécurité"
 
@@ -985,15 +1067,15 @@ msgstr "Essayez une autre recherche ou changez de niveau."
 msgid "Update all installed apps"
 msgstr "Mettre à jour toutes vos apps"
 
-#: src/lib/i18n.tsx:98
+#: src/lib/i18n.tsx:100
 msgid "USB License Dongle"
 msgstr "Clé de licence USB"
 
-#: src/lib/i18n.tsx:111
+#: src/lib/i18n.tsx:113
 msgid "Uses your graphics card directly for hardware-accelerated graphics, video, or local AI tasks."
 msgstr "Utilise directement votre carte graphique pour l'accélération matérielle graphique, vidéo ou l'IA locale."
 
-#: src/lib/i18n.tsx:59
+#: src/lib/i18n.tsx:61
 msgid "Utilities"
 msgstr "Utilitaires"
 
@@ -1001,7 +1083,11 @@ msgstr "Utilitaires"
 msgid "Validation Tiers"
 msgstr "Niveaux de confiance"
 
-#: src/lib/i18n.tsx:122
+#: src/lib/pricing.ts:103
+msgid "Varies"
+msgstr "Variable"
+
+#: src/lib/i18n.tsx:124
 msgid "Vendor binary (SHA-256)"
 msgstr "Binaire éditeur (SHA-256)"
 
@@ -1021,38 +1107,38 @@ msgstr "apps vérifiées"
 msgid "Verified on real hardware"
 msgstr "Testée sur vraie machine"
 
-#: src/lib/i18n.tsx:106
-#: src/routes/apps.$appId.tsx:1228
+#: src/lib/i18n.tsx:108
+#: src/routes/apps.$appId.tsx:1488
 msgid "Verified Vendor Download"
 msgstr "Téléchargement officiel vérifié"
 
-#: src/lib/i18n.tsx:82
+#: src/lib/i18n.tsx:84
 msgid "Videos Folder"
 msgstr "Dossier Vidéos"
 
-#: src/routes/apps.$appId.tsx:1561
+#: src/routes/apps.$appId.tsx:1821
 msgid "View full SPDX license text"
 msgstr "Lire le texte complet SPDX"
 
-#: src/routes/apps.$appId.tsx:908
-#: src/routes/apps.$appId.tsx:1302
+#: src/routes/apps.$appId.tsx:1070
+#: src/routes/apps.$appId.tsx:1562
 msgid "View license"
 msgstr "Voir la licence"
 
 #: src/components/BuildReportModal.tsx:552
-#: src/routes/apps.$appId.tsx:1335
+#: src/routes/apps.$appId.tsx:1595
 msgid "View Manifest on GitHub"
 msgstr "Voir le manifeste sur GitHub"
 
-#: src/routes/apps.$appId.tsx:1384
+#: src/routes/apps.$appId.tsx:1644
 msgid "View publisher page →"
 msgstr "Voir l'éditeur →"
 
-#: src/routes/apps.$appId.tsx:1275
+#: src/routes/apps.$appId.tsx:1535
 msgid "View supported languages"
 msgstr "Voir les langues disponibles"
 
-#: src/routes/apps.$appId.tsx:1161
+#: src/routes/apps.$appId.tsx:1421
 msgid "View verification"
 msgstr "Voir la preuve"
 
@@ -1061,29 +1147,29 @@ msgstr "Voir la preuve"
 msgid "Warnings"
 msgstr "Alertes"
 
-#: src/lib/i18n.tsx:94
+#: src/lib/i18n.tsx:96
 msgid "Webcam Access"
 msgstr "Accès webcam"
 
-#: src/routes/apps.$appId.tsx:939
+#: src/routes/apps.$appId.tsx:1101
 msgid "Why Flatport"
 msgstr "Pourquoi Flatport"
 
 #: src/components/SearchModal.tsx:445
-#: src/routes/apps.$appId.tsx:875
+#: src/routes/apps.$appId.tsx:1037
 msgid "Works offline"
 msgstr "Hors ligne"
 
-#: src/routes/apps.$appId.tsx:1141
+#: src/routes/apps.$appId.tsx:1401
 msgid "Works offline—no internet access required or granted"
 msgstr "Fonctionne hors ligne : aucun accès Internet requis ni accordé"
 
-#: src/lib/i18n.tsx:46
+#: src/lib/i18n.tsx:48
 #: src/routes/tiers.index.tsx:267
 msgid "Works seamlessly out of the box with our strongest privacy protection."
 msgstr "Fonctionne sans effort dès l'installation avec notre protection maximale de la vie privée."
 
-#: src/lib/i18n.tsx:47
+#: src/lib/i18n.tsx:49
 #: src/routes/tiers.index.tsx:308
 msgid "Works smoothly on modern Linux desktops, with specific reviewed permissions."
 msgstr "Fonctionne avec fluidité sur les bureaux Linux modernes, avec quelques permissions vérifiées."

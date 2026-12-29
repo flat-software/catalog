@@ -13,6 +13,9 @@ import {
   type CatalogAppSummary,
   type CatalogIndexPayload,
   type CatalogLicenseInfo,
+  type CatalogPricing,
+  type CatalogPricingHeadline,
+  type CatalogPricingPlan,
   type CatalogRelease,
   type CatalogScreenshot,
   type CatalogStats,
@@ -21,6 +24,8 @@ import {
   type DeveloperApproval,
   getPrimaryCategory,
   type IncludedApp,
+  type PricingModel,
+  type PricingPeriod,
   type PublisherDetail,
   type PublisherSummary,
   REPO_MANIFEST_URL,
@@ -265,7 +270,7 @@ function walkFiles(dir: string): string[] {
   return results.sort();
 }
 
-const SUPPORTED_STORE_LOCALES = ["en", "fr", "de", "es", "ja", "zh-Hans"] as const;
+const SUPPORTED_STORE_LOCALES = ["en", "fr", "de", "es", "ja", "ko", "zh-Hans"] as const;
 const PRIMARY_PNG_RE = /^(?:icon)?\d+\.png$/i;
 const DESKTOP_KEY_LOCALE_RE = /^([A-Za-z0-9-]+)\[([^\]]+)\]$/;
 
@@ -329,11 +334,11 @@ function normalizeDesktopLocale(raw: string): [string, number] | null {
   if (lower.startsWith("zh-")) {
     return null;
   }
-  if (lower === "en" || lower === "fr" || lower === "de" || lower === "es" || lower === "ja") {
+  if (lower === "en" || lower === "fr" || lower === "de" || lower === "es" || lower === "ja" || lower === "ko") {
     return [lower, 2];
   }
   const base = lower.split("-")[0];
-  if (base === "en" || base === "fr" || base === "de" || base === "es" || base === "ja") {
+  if (base === "en" || base === "fr" || base === "de" || base === "es" || base === "ja" || base === "ko") {
     return [base, 1];
   }
   return null;
@@ -732,19 +737,22 @@ function parseMetainfo(filePath: string) {
         if (nodeTag(rk) !== "release") continue;
         if (releases.length >= 10) break;
         const rattrs = nodeAttrs(rk);
-        const notes: string[] = [];
+        const notesByLang: Record<string, string[]> = {};
         for (const rChild of nodeChildren(rk, "release")) {
           if (nodeTag(rChild) !== "description") continue;
           for (const rd of nodeChildren(rChild, "description")) {
             const rdTag = nodeTag(rd);
+            if (!rdTag) continue;
+            const rdLang = nodeAttrs(rd)["@_xml:lang"] ?? "en";
             if (rdTag === "p") {
               const txt = nodeText(nodeChildren(rd, "p"));
-              if (txt) notes.push(txt);
+              if (txt) (notesByLang[rdLang] ??= []).push(txt);
             } else if (rdTag === "ul") {
               for (const li of nodeChildren(rd, "ul")) {
                 if (nodeTag(li) === "li") {
+                  const liLang = nodeAttrs(li)["@_xml:lang"] ?? rdLang;
                   const txt = nodeText(nodeChildren(li, "li"));
-                  if (txt) notes.push(`• ${txt}`);
+                  if (txt) (notesByLang[liLang] ??= []).push(`• ${txt}`);
                 }
               }
             }
@@ -753,7 +761,8 @@ function parseMetainfo(filePath: string) {
         releases.push({
           version: rattrs["@_version"] ?? "",
           date: rattrs["@_date"] ?? "",
-          notes,
+          notes: notesByLang.en ?? [],
+          notes_i18n: notesByLang,
         });
       }
     }
@@ -1145,7 +1154,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
 
   for (const appId of dirs) {
     const appDir = path.join(appsDir, appId);
-    const metaPath = path.join(appDir, "flatsoftware.json");
+    const metaPath = path.join(appDir, "flatport.json");
     const metainfoPath = path.join(appDir, `${appId}.metainfo.xml`);
     if (!fs.existsSync(metaPath) || !fs.existsSync(metainfoPath)) {
       continue;
@@ -1180,6 +1189,24 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         }>;
         why_flatport?: string;
         why_flatport_i18n?: Record<string, string>;
+        pricing?: {
+          model?: string;
+          free_tier?: boolean;
+          headline?: {
+            amount?: string | null;
+            period?: string;
+          } | null;
+          plans?: Array<{
+            name?: string;
+            is_free?: boolean;
+            amount?: string | null;
+            prices?: Record<string, string>;
+            period?: string | null;
+            summary?: string | null;
+            summary_i18n?: Record<string, string>;
+          }>;
+          url?: string | null;
+        } | null;
       };
     };
 
@@ -1326,6 +1353,90 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       }
     }
 
+    const VALID_PRICING_MODELS = new Set<PricingModel>([
+      "paid",
+      "subscription",
+      "freemium",
+      "in-app-purchases",
+    ]);
+    const VALID_PRICING_PERIODS = new Set<PricingPeriod>([
+      "month",
+      "year",
+      "one-time",
+      "from-month",
+      "from-year",
+      "from-one-time",
+      "varies",
+    ]);
+    const rawPricing = meta.store?.pricing;
+    let pricing: CatalogPricing | null = null;
+    if (
+      rawPricing &&
+      typeof rawPricing === "object" &&
+      typeof rawPricing.model === "string" &&
+      VALID_PRICING_MODELS.has(rawPricing.model as PricingModel)
+    ) {
+      const plans: CatalogPricingPlan[] = [];
+      if (Array.isArray(rawPricing.plans)) {
+        for (const p of rawPricing.plans) {
+          if (!p || typeof p !== "object" || typeof p.name !== "string" || !p.name.trim()) {
+            continue;
+          }
+          const summaryI18n: Record<string, string> = {};
+          if (p.summary_i18n && typeof p.summary_i18n === "object") {
+            for (const [loc, val] of Object.entries(p.summary_i18n)) {
+              if (typeof val === "string" && val.trim()) {
+                summaryI18n[loc] = val.trim();
+              }
+            }
+          }
+          const pricesMap: Record<string, string> = {};
+          if (p.prices && typeof p.prices === "object") {
+            for (const [curr, val] of Object.entries(p.prices)) {
+              if (typeof val === "string" && val.trim()) {
+                pricesMap[curr.toUpperCase()] = val.trim();
+              }
+            }
+          }
+          const period =
+            typeof p.period === "string" && VALID_PRICING_PERIODS.has(p.period as PricingPeriod)
+              ? (p.period as PricingPeriod)
+              : null;
+          plans.push({
+            name: p.name.trim(),
+            ...(p.is_free ? {is_free: true} : {}),
+            ...(typeof p.amount === "string" && p.amount.trim() ? {amount: p.amount.trim()} : {}),
+            ...(Object.keys(pricesMap).length > 0 ? {prices: pricesMap} : {}),
+            ...(period ? {period} : {}),
+            ...(typeof p.summary === "string" && p.summary.trim() ? {summary: p.summary.trim()} : {}),
+            ...(Object.keys(summaryI18n).length > 0 ? {summary_i18n: summaryI18n} : {}),
+          });
+        }
+      }
+      const rawHeadline = rawPricing.headline;
+      const headline: CatalogPricingHeadline | null =
+        rawHeadline &&
+        typeof rawHeadline === "object" &&
+        typeof rawHeadline.period === "string" &&
+        VALID_PRICING_PERIODS.has(rawHeadline.period as PricingPeriod)
+          ? {
+              ...(typeof rawHeadline.amount === "string" && rawHeadline.amount.trim()
+                ? {amount: rawHeadline.amount.trim()}
+                : {}),
+              period: rawHeadline.period as PricingPeriod,
+            }
+          : null;
+      pricing = {
+        model: rawPricing.model as PricingModel,
+        free_tier: Boolean(rawPricing.free_tier),
+        ...(headline ? {headline} : {}),
+        plans,
+        ...(typeof rawPricing.url === "string" && rawPricing.url.trim()
+          ? {url: rawPricing.url.trim()}
+          : {}),
+      };
+    }
+
     const validation: CatalogValidation = {
       ...meta.validation,
       disclosures,
@@ -1405,6 +1516,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       installs_30d: installs30d,
       why_flatport: whyFlatport,
       ...(Object.keys(whyFlatportI18n).length > 0 ? {why_flatport_i18n: whyFlatportI18n} : {}),
+      ...(pricing ? {pricing} : {}),
       validation,
       icon: iconUrl,
       icon_path: iconPath,
@@ -1499,6 +1611,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       network_access: app.network_access,
       icon_path: app.icon_path,
       included_apps_count: app.included_apps.length,
+      ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
     };
@@ -1559,6 +1672,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     network_access: app.network_access,
     icon_path: app.icon_path,
     included_apps_count: app.included_apps.length,
+    ...(app.pricing ? {pricing: app.pricing} : {}),
     latest_version: app.latest_release?.version ?? null,
     latest_release_date: app.latest_release?.date || null,
   };
@@ -1670,6 +1784,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       network_access: app.network_access,
       icon_path: app.icon_path,
       included_apps_count: app.included_apps.length,
+      ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
     }))

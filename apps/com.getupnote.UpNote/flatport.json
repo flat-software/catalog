@@ -27,6 +27,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$1.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Up to 50 notes with automatic cross-device sync.",
+          "summary_i18n": {
+            "de": "Bis zu 50 Notizen mit automatischer Geräte-Synchronisierung.",
+            "es": "Hasta 50 notas con sincronización automática entre dispositivos.",
+            "fr": "Jusqu'à 50 notes avec synchronisation automatique entre appareils.",
+            "ja": "デバイス間同期付きで最大50件のノートを作成可能。",
+            "ko": "기기 간 자동 동기화를 지원하는 최대 50개 노트 작성.",
+            "zh-Hans": "免费创建最多 50 篇笔记，支持跨设备自动同步。"
+          }
+        },
+        {
+          "name": "Premium (Monthly)",
+          "amount": "$1.99",
+          "period": "month",
+          "summary": "Unlimited notes, notebooks, version history, and PDF/Markdown export.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Notizen, Notizbücher, Versionsverlauf und PDF-/Markdown-Export.",
+            "es": "Notas y cuadernos ilimitados, historial de versiones y exportación PDF/Markdown.",
+            "fr": "Notes et carnets illimités, historique des versions et export PDF/Markdown.",
+            "ja": "無制限のノート・ノートブック、変更履歴、PDF/Markdown書き出し。",
+            "ko": "무제한 노트·노트북, 버전 기록 및 PDF/Markdown 내보내기 지원.",
+            "zh-Hans": "无限量笔记与笔记本、历史版本以及 PDF/Markdown 导出。"
+          },
+          "prices": {
+            "USD": "$1.99"
+          }
+        },
+        {
+          "name": "Premium (Lifetime)",
+          "amount": "$39.99",
+          "period": "one-time",
+          "summary": "All Premium features forever with a single one-time purchase.",
+          "summary_i18n": {
+            "de": "Alle Premium-Funktionen dauerhaft mit nur einer Einmalzahlung.",
+            "es": "Todas las funciones Premium para siempre con un solo pago.",
+            "fr": "Toutes les fonctionnalités Premium à vie en un seul paiement.",
+            "ja": "1回の買い切り購入ですべてのPremium機能を永続利用。",
+            "ko": "단 한 번의 결제로 모든 Premium 기능을 영구 이용.",
+            "zh-Hans": "一次买断，永久解锁全部 Premium 高级功能。"
+          },
+          "prices": {
+            "USD": "$39.99"
+          }
+        }
+      ],
+      "url": "https://getupnote.com/"
+    },
     "screenshots": [
       "screenshots/upnote-01-editor-light.png",
       "screenshots/upnote-02-notebooks.png",

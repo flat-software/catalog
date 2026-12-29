@@ -39,7 +39,7 @@ jobs:
             echo "::error::Invalid app_id format: $APP_ID"
             exit 1
           fi
-          if [ ! -f "apps/$APP_ID/flatsoftware.json" ]; then
+          if [ ! -f "apps/$APP_ID/flatport.json" ]; then
             echo "::error::App '$APP_ID' does not exist in apps/"
             exit 1
           fi

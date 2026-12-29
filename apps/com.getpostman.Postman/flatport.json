@@ -34,7 +34,66 @@
       "de": "Für Intel-, AMD- und ARM-Computer mit scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Hält deine persönlichen Ordner privat und greift nur auf Dateien zu, die du gezielt öffnest oder exportierst.",
       "es": "Disponible para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas junto con el resto de tus apps. Mantiene privadas tus carpetas personales y solo accede a los archivos que eliges abrir o exportar.",
       "ja": "Intel・AMD・ARM に対応し、高精細ディスプレイでの鮮明な表示と他のアプリと一体化した自動アップデートを備えています。開く・書き出す操作で選択したファイルにのみアクセスし、個人フォルダのプライバシーを守ります。",
-      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在高分屏上显示锐利，并与其他应用一同自动更新。仅访问你主动选择打开或导出的文件，保护个人文件夹隐私。"
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在高分屏上显示锐利，并与其他应用一同自动更新。仅访问你主动选择打开或导出的文件，保护个人文件夹隐私。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 제작되어 최신 디스플레이의 선명한 배율 조정과 다른 앱과 함께 이뤄지는 자동 업데이트를 제공합니다. 직접 열거나 내보내는 파일에만 접근해 개인 폴더를 안전하게 보호합니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "API client, collections, and small-team collaboration.",
+          "summary_i18n": {
+            "de": "API-Client, Sammlungen und Zusammenarbeit für kleine Teams.",
+            "es": "Cliente API, colecciones y colaboración para equipos pequeños.",
+            "fr": "Client API, collections et collaboration pour petites équipes.",
+            "ja": "APIクライアント、コレクション管理、小規模チーム向け共同作業。",
+            "ko": "API 클라이언트, 컬렉션 및 소규모 팀 협업 기능 제공.",
+            "zh-Hans": "API 客户端、接口集合以及小团队基础协作功能。"
+          }
+        },
+        {
+          "name": "Solo",
+          "amount": "$9",
+          "period": "month",
+          "summary": "Billed annually; higher cloud sync, mock, and API testing limits.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; höhere Limits für Cloud-Sync und API-Tests.",
+            "es": "Facturación anual; mayores límites de sincronización en la nube y pruebas.",
+            "fr": "Facturation annuelle ; limites étendues de synchro cloud et de tests.",
+            "ja": "年額払い；クラウド同期やAPIテストの上限を拡張。",
+            "ko": "연간 결제; 확장된 클라우드 동기화 및 API 테스트 한도 제공.",
+            "zh-Hans": "按年计费；提供更高的云端同步与 API 测试额度。"
+          },
+          "prices": {
+            "USD": "$9"
+          }
+        },
+        {
+          "name": "Team",
+          "amount": "$19",
+          "period": "month",
+          "summary": "Per user billed annually; shared workspaces and API governance.",
+          "summary_i18n": {
+            "de": "Pro Nutzer jährlich; gemeinsame Workspaces und API-Governance.",
+            "es": "Por usuario con facturación anual; espacios compartidos y gobernanza API.",
+            "fr": "Par utilisateur (annuel) ; espaces partagés et gouvernance API.",
+            "ja": "年額払い・1ユーザーあたり；共有ワークスペースとAPIガバナンス。",
+            "ko": "연간 결제 기준 사용자당 요금; 공유 워크스페이스 및 API 거버넌스.",
+            "zh-Hans": "按年计费（每用户）；含共享工作区与 API 治理功能。"
+          },
+          "prices": {
+            "USD": "$19"
+          }
+        }
+      ],
+      "url": "https://www.postman.com/pricing/"
     },
     "screenshots": [
       "screenshots/screenshot1.png",

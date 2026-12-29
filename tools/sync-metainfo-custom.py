@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync FlatPort::* <custom> keys from flatsoftware.json into <app-id>.metainfo.xml."""
+"""Sync FlatPort::* <custom> keys from flatport.json into <app-id>.metainfo.xml."""
 
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def render_custom_block(existing_non_flatport: list[tuple[str, str]], fp_values:
 
 def sync_app(app_dir: Path, check_only: bool) -> bool:
     app_id = app_dir.name
-    meta_path = app_dir / "flatsoftware.json"
+    meta_path = app_dir / "flatport.json"
     metainfo_path = app_dir / f"{app_id}.metainfo.xml"
     if not meta_path.is_file() or not metainfo_path.is_file():
         return False

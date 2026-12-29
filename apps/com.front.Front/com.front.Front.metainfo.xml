@@ -8,6 +8,7 @@
   <summary xml:lang="es">Plataforma de atención al cliente impulsada por IA</summary>
   <summary xml:lang="fr">Plateforme de service client collaborative assistée par IA</summary>
   <summary xml:lang="ja">AI搭載のチーム向けカスタマーサポートプラットフォーム</summary>
+  <summary xml:lang="ko">고객 서비스의 새로운 기준을 여는 협업 플랫폼</summary>
   <summary xml:lang="zh-Hans">AI 驱动的团队客户服务平台</summary>
   <developer id="com.front">
     <name>FrontApp Inc.</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Automatisez vos workflows, collaborez en coulisses et offrez un support client exceptionnel depuis votre bureau Linux.</p>
     <p xml:lang="ja">Frontは、メール・チャット・サポートチケットを共有受信トレイで一元管理できるチーム向けカスタマーサービスプラットフォームです。</p>
     <p xml:lang="ja">ワークフローの自動化やAI支援機能により、迅速で高品質な顧客対応をLinuxデスクトップから実現します。</p>
+    <p xml:lang="ko">Front는 탁월한 고객 경험이 비즈니스 성장의 핵심임을 아는 팀을 위한 AI 기반 고객 서비스 플랫폼입니다.</p>
+    <p xml:lang="ko">평생 고객을 만드는 수준 높은 고객 지원을 실현해 보세요.</p>
     <p xml:lang="zh-Hans">Front 是面向团队的协作式客户服务平台，可将电子邮件、即时聊天与工单统一汇聚到共享收件箱中。</p>
     <p xml:lang="zh-Hans">借助自动化工作流与内置 AI 工具，在 Linux 桌面上高效协同并打造卓越的客户体验。</p>
   </description>
@@ -43,6 +46,7 @@
       <caption xml:lang="es">Bandeja compartida de Front que reúne conversaciones multicanal, etiquetas y comentarios internos</caption>
       <caption xml:lang="fr">Boîte de réception partagée Front réunissant conversations omnicanales, tags et commentaires internes</caption>
       <caption xml:lang="ja">オムニチャネル会話・タグ・社内コメントを一元管理するFront共有受信トレイ</caption>
+      <caption xml:lang="ko">옴니채널 대화, 태그, 팀 내부 댓글을 한데 모은 Front 공유 받은편지함</caption>
       <caption xml:lang="zh-Hans">整合全渠道对话、标签与内部团队评论的 Front 共享收件箱</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -52,6 +56,7 @@
       <caption xml:lang="es">Asistente de IA Front Copilot integrado para resumir hilos y mostrar el contexto del cliente</caption>
       <caption xml:lang="fr">Assistant IA Front Copilot intégré pour résumer les échanges et afficher le contexte client</caption>
       <caption xml:lang="ja">会話の要約や顧客コンテキストを提示するFront Copilot AIアシスタント</caption>
+      <caption xml:lang="ko">스레드를 요약하고 고객 맥락을 바로 보여 주는 내장 Front Copilot AI 어시스턴트</caption>
       <caption xml:lang="zh-Hans">内置 Front Copilot AI 助手，随时总结对话并提供客户上下文</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -61,6 +66,7 @@
       <caption xml:lang="es">Panel de analíticas Smart CSAT para seguir la satisfacción del cliente y las reseñas del equipo</caption>
       <caption xml:lang="fr">Tableau de bord analytique Smart CSAT suivant la satisfaction client et les avis d'équipe</caption>
       <caption xml:lang="ja">顧客満足度スコアやチームレビューを追跡するSmart CSAT分析ダッシュボード</caption>
+      <caption xml:lang="ko">고객 만족도 점수와 팀 리뷰를 추적하는 스마트 CSAT 분석 대시보드</caption>
       <caption xml:lang="zh-Hans">追踪客户满意度评分与团队评价的 Smart CSAT 分析仪表盘</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -70,6 +76,7 @@
       <caption xml:lang="es">Editor visual de reglas de flujo de trabajo con ramificación de conversaciones mediante IA</caption>
       <caption xml:lang="fr">Éditeur visuel de règles de workflow avec routage intelligent des conversations par IA</caption>
       <caption xml:lang="ja">AIによる会話分岐を備えたビジュアルワークフロールールビルダー</caption>
+      <caption xml:lang="ko">AI 기반 대화 분기 기능을 갖춘 시각적 워크플로 규칙 빌더</caption>
       <caption xml:lang="zh-Hans">支持 AI 对话分支的可视化工作流规则构建器</caption>
     </screenshot>
   </screenshots>
@@ -85,21 +92,45 @@
     <release version="3.84.1" date="2026-12-14">
       <description>
         <p>Fixed an issue where Front Desktop could show an error screen during sign-in even after the sign-in page loaded.</p>
+        <p xml:lang="de">Problem behoben, bei dem Front Desktop während der Anmeldung selbst nach dem Laden der Anmeldeseite eine Fehlerseite anzeigen konnte.</p>
+        <p xml:lang="es">Se corrigió un problema por el que Front Desktop podía mostrar una pantalla de error al iniciar sesión incluso después de cargar la página de acceso.</p>
+        <p xml:lang="fr">Correction d'un problème où Front Desktop pouvait afficher un écran d'erreur lors de la connexion même après le chargement de la page d'identification.</p>
+        <p xml:lang="ja">サインイン画面が読み込まれた後でも Front Desktop にエラー画面が表示されることがある不具合を修正しました。</p>
+        <p xml:lang="ko">로그인 페이지가 정상적으로 로드된 뒤에도 Front Desktop에서 로그인 중 오류 화면이 표시될 수 있던 문제를 수정했습니다.</p>
+        <p xml:lang="zh-Hans">修复 Front Desktop 在登录页面已加载完成后仍可能显示错误界面的问题。</p>
       </description>
     </release>
     <release version="3.65.4" date="2025-06-15">
       <description>
         <p>Temporary downgrade to Chromium 132 and Electron 34 while issues with Chromium 134 are being resolved.</p>
+        <p xml:lang="de">Vorübergehendes Downgrade auf Chromium 132 und Electron 34, während Probleme mit Chromium 134 behoben werden.</p>
+        <p xml:lang="es">Regresión temporal a Chromium 132 y Electron 34 mientras se resuelven los problemas con Chromium 134.</p>
+        <p xml:lang="fr">Retour temporaire à Chromium 132 et Electron 34 le temps de résoudre les problèmes liés à Chromium 134.</p>
+        <p xml:lang="ja">Chromium 134 の不具合対応のため、Chromium 132 および Electron 34 へ一時的にダウングレードしました。</p>
+        <p xml:lang="ko">Chromium 134 관련 문제가 해결되는 동안 Chromium 132 및 Electron 34로 임시 다운그레이드했습니다.</p>
+        <p xml:lang="zh-Hans">在解决 Chromium 134 相关问题期间，临时回退至 Chromium 132 与 Electron 34。</p>
       </description>
     </release>
     <release version="3.65.1" date="2025-05-14">
       <description>
         <p>Upgrade to Electron 35.2.2 and Chromium 134.</p>
+        <p xml:lang="de">Upgrade auf Electron 35.2.2 und Chromium 134.</p>
+        <p xml:lang="es">Actualización a Electron 35.2.2 y Chromium 134.</p>
+        <p xml:lang="fr">Passage à Electron 35.2.2 et Chromium 134.</p>
+        <p xml:lang="ja">Electron 35.2.2 および Chromium 134 へアップグレードしました。</p>
+        <p xml:lang="ko">Electron 35.2.2 및 Chromium 134로 업그레이드했습니다.</p>
+        <p xml:lang="zh-Hans">升级至 Electron 35.2.2 与 Chromium 134。</p>
       </description>
     </release>
     <release version="3.63.2" date="2025-04-10">
       <description>
         <p>Update to Electron 34.2.0.</p>
+        <p xml:lang="de">Update auf Electron 34.2.0.</p>
+        <p xml:lang="es">Actualización a Electron 34.2.0.</p>
+        <p xml:lang="fr">Mise à jour vers Electron 34.2.0.</p>
+        <p xml:lang="ja">Electron 34.2.0 へアップデートしました。</p>
+        <p xml:lang="ko">Electron 34.2.0으로 업데이트했습니다.</p>
+        <p xml:lang="zh-Hans">更新至 Electron 34.2.0。</p>
       </description>
     </release>
   </releases>

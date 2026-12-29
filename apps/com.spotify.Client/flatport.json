@@ -33,7 +33,94 @@
       "es": "Incluye la versión más reciente de Spotify sobre bibliotecas de sistema al día, con escalado nítido en pantallas modernas, controles multimedia integrados y privacidad sin acceso permanente a tus carpetas de música o fotos.",
       "fr": "Propose la dernière version de bureau de Spotify sur des bibliothèques système à jour, avec un affichage net sur les écrans modernes, les commandes multimédias intégrées et aucun accès permanent à vos dossiers de musique ou de photos.",
       "ja": "最新のシステムライブラリ上で動作するSpotifyの最新デスクトップ版を提供し、高精細ディスプレイでもくっきり表示。デスクトップのメディア操作に対応しつつ、音楽や写真フォルダへの常時アクセスを行いません。",
-      "zh-Hans": "提供基于最新系统库运行的 Spotify 桌面新版，在现代显示器上呈现清晰流畅的界面，支持系统媒体控制，且不会常驻访问你的音乐或照片文件夹。"
+      "zh-Hans": "提供基于最新系统库运行的 Spotify 桌面新版，在现代显示器上呈现清晰流畅的界面，支持系统媒体控制，且不会常驻访问你的音乐或照片文件夹。",
+      "ko": "최신 시스템 라이브러리를 기반으로 최신 Spotify 데스크톱 릴리스를 제공하며, 선명한 디스플레이 배율과 네이티브 미디어 키 제어를 지원합니다. 로컬 음악이나 사진 폴더에 접근하지 않아 개인정보를 안전하게 지킵니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$12.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Ad-supported music streaming and podcasts.",
+          "summary_i18n": {
+            "de": "Werbefinanziertes Musik-Streaming und Podcasts.",
+            "es": "Música en streaming con anuncios y podcasts.",
+            "fr": "Streaming musical financé par la publicité et podcasts.",
+            "ja": "広告付きの音楽ストリーミングとポッドキャスト聴取。",
+            "ko": "광고 포함 무료 음악 스트리밍 및 팟캐스트 청취.",
+            "zh-Hans": "含广告的免费音乐流媒体与播客收听。"
+          }
+        },
+        {
+          "name": "Premium Individual",
+          "amount": "$12.99",
+          "period": "month",
+          "summary": "Ad-free listening, offline downloads, and lossless audio.",
+          "summary_i18n": {
+            "de": "Werbefreies Hören, Offline-Downloads und verlustfreier Klang.",
+            "es": "Escucha sin anuncios, descargas sin conexión y audio sin pérdida.",
+            "fr": "Écoute sans publicité, téléchargements hors ligne et audio sans perte.",
+            "ja": "広告なし再生、オフライン保存、ロスレス音質に対応。",
+            "ko": "광고 없는 감상, 오프라인 저장 및 무손실 음질 지원.",
+            "zh-Hans": "无广告畅听、离线下载及无损音质。"
+          },
+          "prices": {
+            "USD": "$12.99",
+            "EUR": "€12.99",
+            "GBP": "£12.99",
+            "JPY": "¥1,080",
+            "KRW": "₩11,990"
+          }
+        },
+        {
+          "name": "Premium Duo",
+          "amount": "$18.99",
+          "period": "month",
+          "summary": "2 separate Premium accounts for people living under one roof.",
+          "summary_i18n": {
+            "de": "2 eigene Premium-Konten für zwei Personen im selben Haushalt.",
+            "es": "2 cuentas Premium independientes para personas bajo el mismo techo.",
+            "fr": "2 comptes Premium distincts pour deux personnes vivant sous le même toit.",
+            "ja": "同じ住所に住む2人向けの独立したPremiumアカウント2枠。",
+            "ko": "한 집에 거주하는 2인을 위한 개별 Premium 계정 2개.",
+            "zh-Hans": "同住双人专享 2 个独立 Premium 账号。"
+          },
+          "prices": {
+            "USD": "$18.99",
+            "EUR": "€17.99",
+            "GBP": "£17.99",
+            "JPY": "¥1,480",
+            "KRW": "₩17,985"
+          }
+        },
+        {
+          "name": "Premium Family",
+          "amount": "$21.99",
+          "period": "month",
+          "summary": "Up to 6 Premium accounts with parental controls.",
+          "summary_i18n": {
+            "de": "Bis zu 6 Premium-Konten inklusive Jugendschutz-Optionen.",
+            "es": "Hasta 6 cuentas Premium con controles parentales.",
+            "fr": "Jusqu'à 6 comptes Premium avec contrôle parental.",
+            "ja": "ペアレンタルコントロール付きの最大6人向けPremiumプラン。",
+            "ko": "자녀 보호 기능을 포함한 최대 6개 Premium 계정.",
+            "zh-Hans": "最多 6 个 Premium 账号，内置家长控制功能。"
+          },
+          "prices": {
+            "USD": "$21.99",
+            "EUR": "€21.99",
+            "GBP": "£21.99",
+            "JPY": "¥1,880"
+          }
+        }
+      ],
+      "url": "https://www.spotify.com/us/premium/"
     },
     "screenshots": [
       "screenshots/01-artist.png",

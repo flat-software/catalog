@@ -12,7 +12,7 @@ Curated, patched, and hardware-validated Flatpak packages and storefront for [Fl
 ## Repository Layout
 
 ```text
-├── apps/<app-id>/          # Manifest, metainfo.xml, .desktop, icons/, screenshots/, translations/, flatsoftware.json
+├── apps/<app-id>/          # Manifest, metainfo.xml, .desktop, icons/, screenshots/, translations/, flatport.json
 ├── docs/                   # Contributor playbook, icon spec, and screenshot guidelines
 ├── shared/                 # Shared Flatpak modules and launch helpers
 ├── tools/                  # Catalog validator, security auditor, i18n compiler, website sync, CI helpers

@@ -25,6 +25,81 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$8",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full open-source app using local compute or your own API keys.",
+          "summary_i18n": {
+            "de": "Vollständige Open-Source-App mit lokaler Berechnung oder eigenen API-Schlüsseln.",
+            "es": "App de código abierto completa con cómputo local o tus propias claves API.",
+            "fr": "Application open source complète avec calcul local ou vos propres clés API.",
+            "ja": "ローカル計算や自分のAPIキーで使える完全なオープンソース版アプリ。",
+            "ko": "로컬 연산 또는 개인 API 키로 사용하는 전체 오픈소스 앱.",
+            "zh-Hans": "完整开源应用，支持本地算力或使用自有 API 密钥。"
+          }
+        },
+        {
+          "name": "Basic",
+          "amount": "$8",
+          "period": "month",
+          "summary": "Starter ArtCraft Cloud AI credits, billed annually.",
+          "summary_i18n": {
+            "de": "Einstiegs-KI-Guthaben für ArtCraft Cloud bei jährlicher Abrechnung.",
+            "es": "Créditos iniciales de IA en ArtCraft Cloud con facturación anual.",
+            "fr": "Crédits IA de départ sur ArtCraft Cloud, facturation annuelle.",
+            "ja": "ArtCraft Cloudのエントリー向けAIクレジット（年額払い）。",
+            "ko": "연간 결제 기준 ArtCraft Cloud 입문용 AI 크레딧 제공.",
+            "zh-Hans": "按年计费的 ArtCraft Cloud 入门级 AI 额度。"
+          },
+          "prices": {
+            "USD": "$8"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$28",
+          "period": "month",
+          "summary": "Expanded ArtCraft Cloud AI credits for regular creators, billed annually.",
+          "summary_i18n": {
+            "de": "Erweitertes ArtCraft-Cloud-KI-Guthaben für regelmäßige Nutzung, jährlich abgerechnet.",
+            "es": "Más créditos de IA en ArtCraft Cloud para creadores frecuentes, facturación anual.",
+            "fr": "Crédits IA étendus sur ArtCraft Cloud pour créateurs réguliers, facturation annuelle.",
+            "ja": "頻繁な制作向けの拡張ArtCraft Cloud AIクレジット（年額払い）。",
+            "ko": "꾸준한 창작자를 위한 확장 ArtCraft Cloud AI 크레딧(연간 결제).",
+            "zh-Hans": "按年计费的进阶 ArtCraft Cloud AI 额度，适合日常创作者。"
+          },
+          "prices": {
+            "USD": "$28"
+          }
+        },
+        {
+          "name": "Max",
+          "amount": "$48",
+          "period": "month",
+          "summary": "High-volume ArtCraft Cloud AI credits for studios and heavy projects, billed annually.",
+          "summary_i18n": {
+            "de": "Großes ArtCraft-Cloud-KI-Guthaben für Studios und intensive Projekte, jährlich abgerechnet.",
+            "es": "Alto volumen de créditos de IA en ArtCraft Cloud para estudios, facturación anual.",
+            "fr": "Grand volume de crédits IA ArtCraft Cloud pour studios et projets intensifs, annuel.",
+            "ja": "スタジオや大規模制作向けの大容量ArtCraft Cloud AIクレジット（年額払い）。",
+            "ko": "스튜디오 및 대량 작업을 위한 대용량 ArtCraft Cloud AI 크레딧(연간 결제).",
+            "zh-Hans": "按年计费的大容量 ArtCraft Cloud AI 额度，适合工作室与重度项目。"
+          },
+          "prices": {
+            "USD": "$48"
+          }
+        }
+      ],
+      "url": "https://getartcraft.com/pricing"
+    },
     "screenshots": [
       "screenshots/scene-3d.jpg",
       "screenshots/canvas-2d.jpg",

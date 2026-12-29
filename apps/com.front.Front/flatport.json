@@ -28,6 +28,68 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "subscription",
+      "free_tier": false,
+      "headline": {
+        "amount": "$25",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Starter",
+          "amount": "$25",
+          "period": "month",
+          "summary": "Per seat billed annually; shared inboxes and core team workflows.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Zahlung; gemeinsame Posteingänge und Basis-Workflows.",
+            "es": "Por usuario con facturación anual; bandejas compartidas y flujos esenciales.",
+            "fr": "Par utilisateur (annuel) ; boîtes partagées et workflows essentiels.",
+            "ja": "年額払い・1席あたり；共有受信箱と基本ワークフロー。",
+            "ko": "연간 결제 기준 좌석당 요금; 공유 받은편지함 및 기본 워크플로.",
+            "zh-Hans": "按年计费（每席位）；含共享收件箱与核心团队协作流。"
+          },
+          "prices": {
+            "USD": "$25"
+          }
+        },
+        {
+          "name": "Professional",
+          "amount": "$65",
+          "period": "month",
+          "summary": "Per seat billed annually; advanced automation rules and analytics.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Zahlung; erweiterte Automatisierung und Analysen.",
+            "es": "Por usuario con facturación anual; automatización avanzada y analíticas.",
+            "fr": "Par utilisateur (annuel) ; automatisation avancée et analyses.",
+            "ja": "年額払い・1席あたり；高度な自動化ルールと分析機能。",
+            "ko": "연간 결제 기준 좌석당 요금; 고급 자동화 및 분석 기능.",
+            "zh-Hans": "按年计费（每席位）；含高级自动化规则与数据分析。"
+          },
+          "prices": {
+            "USD": "$65"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "amount": "$105",
+          "period": "month",
+          "summary": "Per seat billed annually; custom controls, integrations, and security.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Zahlung; individuelle Steuerung und Sicherheit.",
+            "es": "Por usuario con facturación anual; controles personalizados y seguridad avanzada.",
+            "fr": "Par utilisateur (annuel) ; contrôles sur mesure et sécurité renforcée.",
+            "ja": "年額払い・1席あたり；カスタム制御と高度なセキュリティ。",
+            "ko": "연간 결제 기준 좌석당 요금; 맞춤 제어 및 엔터프라이즈 보안.",
+            "zh-Hans": "按年计费（每席位）；含自定义权限控制与企业级安全保障。"
+          },
+          "prices": {
+            "USD": "$105"
+          }
+        }
+      ],
+      "url": "https://front.com/pricing"
+    },
     "screenshots": [
       "screenshots/front-01-inbox.png",
       "screenshots/front-02-copilot.png",

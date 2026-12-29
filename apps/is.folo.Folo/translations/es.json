@@ -8,5 +8,16 @@
     "Lector unificado de artículos RSS y boletines en Folo",
     "Resumen diario con IA de los canales suscritos y noticias destacadas",
     "Vista de galería visual para canales de fotografía y medios"
-  ]
+  ],
+  "releases": {
+    "1.20.0": [
+      "• Deja de seguir, edita, mueve y renombra fuentes y categorías sin conexión, con sincronización automática al reconectar, además de reversión y avisos si falla al guardar.",
+      "• Mejor diagnóstico de errores de RSSHub y carga más rápida al eliminar peticiones de red redundantes.",
+      "• Se corrigieron el comportamiento de Marcar anteriores/siguientes como leídos, los conflictos de sincronización de lecturas y favoritos entre dispositivos y los contadores de no leídos que revertían tras actualizar.",
+      "• Se evitó que las entradas nuevas desplacen la lista mientras lees y se corrigió la ausencia de fuentes sin categoría en la barra lateral tras importar."
+    ],
+    "1.19.0": [
+      "Versión de escritorio Folo 1.19.0 con mejoras en el lector de fuentes y optimizaciones de Electron en Wayland."
+    ]
+  }
 }

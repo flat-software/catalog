@@ -20,7 +20,7 @@ RUNNER_FOR_ARCH = {
 def load_all_apps() -> dict[str, dict]:
     apps: dict[str, dict] = {}
     for d in sorted(APPS_DIR.iterdir()):
-        meta_path = d / "flatsoftware.json"
+        meta_path = d / "flatport.json"
         if d.is_dir() and meta_path.is_file():
             apps[d.name] = json.loads(meta_path.read_text(encoding="utf-8"))
     return apps
@@ -73,13 +73,28 @@ def expand_arches(entries: list[dict]) -> list[dict]:
     return expanded
 
 
-def flatsoftware_build_config_changed(base: str, head: str, rel_path: str) -> bool:
-    """Return True if flatsoftware.json changed build-affecting fields (arches/build/runtime), not just store/validation."""
+def flatport_build_config_changed(base: str, head: str, rel_path: str) -> bool:
+    """Return True if flatport.json changed build-affecting fields (arches/build/runtime), not just store/validation."""
     if not base or set(base) == {"0"}:
         return True
+    parts = rel_path.split("/")
+    app_prefix = "/".join(parts[:2])
+    old_candidates = [f"{app_prefix}/flatport.json", f"{app_prefix}/flatsoftware.json"]
+    old_raw = None
+    for cand in old_candidates:
+        try:
+            old_raw = subprocess.check_output(
+                ["git", "show", f"{base}:{cand}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+            )
+            break
+        except Exception:
+            continue
+    if old_raw is None:
+        return True
     try:
-        old_raw = subprocess.check_output(["git", "show", f"{base}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
-        new_raw = subprocess.check_output(["git", "show", f"{head}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+        new_raw = subprocess.check_output(
+            ["git", "show", f"{head}:{app_prefix}/flatport.json"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        )
         old = json.loads(old_raw)
         new = json.loads(new_raw)
     except Exception:
@@ -94,10 +109,10 @@ def is_store_only_change(base: str, head: str, rel_path: str) -> bool:
     if len(parts) < 3:
         return False
     sub = parts[2]
-    if sub == "screenshots":
+    if sub in ("screenshots", "translations"):
         return True
-    if sub == "flatsoftware.json":
-        return not flatsoftware_build_config_changed(base, head, rel_path)
+    if sub in ("flatport.json", "flatsoftware.json"):
+        return not flatport_build_config_changed(base, head, rel_path)
     return False
 
 

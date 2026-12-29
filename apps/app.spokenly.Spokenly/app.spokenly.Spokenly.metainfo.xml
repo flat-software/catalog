@@ -8,6 +8,7 @@
   <summary xml:lang="es">Dictado por voz rápido en tu equipo y con IA para tu escritorio</summary>
   <summary xml:lang="fr">Dictée vocale rapide en local et avec IA pour votre bureau</summary>
   <summary xml:lang="ja">高速なオンデバイス音声入力と AI 文字起こしをデスクトップで</summary>
+  <summary xml:lang="ko">데스크톱을 위한 빠른 온디바이스·AI 음성 받아쓰기</summary>
   <summary xml:lang="zh-Hans">面向桌面的高速本地与 AI 语音听写工具</summary>
   <developer id="app.spokenly">
     <name>Spokenly</name>
@@ -32,6 +33,9 @@
     <p xml:lang="ja">Spokenly は自然な話し言葉をあらゆるアプリ上で読みやすいテキストに変換します。音声入力を開始して話すだけで、メール、チャット、メモ、ブラウザ、コードエディタにそのまま入力できます。</p>
     <p xml:lang="ja">NVIDIA Parakeet、Cohere Transcribe、Whisper などの無料かつプライベートなローカル音声認識モデルを GPU アクセラレーションで高速実行できるほか、自分のクラウド API キーや AI 整形モードを連携して、話しながら整形・要約・翻訳も行えます。</p>
     <p xml:lang="ja">音声や動画ファイルの文字起こし、カスタム辞書や単語置換、検索可能な履歴管理に加え、話すスピードや節約できた時間をわかりやすいダッシュボードで確認できます。</p>
+    <p xml:lang="ko">Spokenly는 어떤 앱에서든 자연스러운 음성을 깔끔한 텍스트로 바꿔 줍니다. 받아쓰기를 시작하고 평소처럼 말하면 정리된 문장이 이메일, 채팅, 메모, 브라우저, 코드 에디터에 바로 입력됩니다.</p>
+    <p xml:lang="ko">NVIDIA Parakeet, Cohere Transcribe, Whisper 등 무료 온디바이스 음성 인식 모델을 GPU 가속으로 프라이빗하게 실행하거나, 개인 클라우드 API 키와 AI 텍스트 다듬기 모드를 연결해 말하면서 바로 서식 정리, 요약, 번역까지 처리할 수 있습니다.</p>
+    <p xml:lang="ko">오디오·영상 파일을 한 번에 텍스트로 변환하고, 사용자 지정 사전과 단어 치환 규칙을 구성하며, 검색 가능한 받아쓰기 기록과 깔끔한 대시보드에서 말하기 속도와 절약한 시간을 확인해 보세요.</p>
     <p xml:lang="zh-Hans">Spokenly 可在任意应用中将自然口语转为整洁文字：启动听写并自然发言，即可直接将流畅的文本输入到邮件、聊天软件、笔记、浏览器或代码编辑器中。</p>
     <p xml:lang="zh-Hans">免费在本地私密运行支持 GPU 加速的语音识别模型，包括 NVIDIA Parakeet、Cohere Transcribe 与 Whisper；也可接入自定义云端 API 密钥和 AI 文本整理模式，边说边完成排版、摘要或翻译。</p>
     <p xml:lang="zh-Hans">支持一键转录音视频文件、自定义词典与词汇替换、可搜索的听写历史记录，并通过清晰的数据面板追踪语速与节省的时间。</p>
@@ -44,6 +48,7 @@
       <caption xml:lang="es">Elige modelos locales de dictado rápidos y privados como Cohere Transcribe y NVIDIA Parakeet</caption>
       <caption xml:lang="fr">Choisissez des modèles de dictée locaux rapides et privés tels que Cohere Transcribe et NVIDIA Parakeet</caption>
       <caption xml:lang="ja">Cohere Transcribe や NVIDIA Parakeet など高速でプライベートなローカル音声入力モデルを選択</caption>
+      <caption xml:lang="ko">Cohere Transcribe와 NVIDIA Parakeet을 비롯한 빠르고 프라이빗한 온디바이스 받아쓰기 모델 선택 화면</caption>
       <caption xml:lang="zh-Hans">选择 Cohere Transcribe 与 NVIDIA Parakeet 等高速私密的本地听写模型</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -53,6 +58,7 @@
       <caption xml:lang="es">Consulta rachas diarias, ritmo de habla, palabras dictadas y tiempo ahorrado en tus aplicaciones</caption>
       <caption xml:lang="fr">Suivez vos séries quotidiennes, votre rythme de parole, le nombre de mots dictés et le temps gagné dans vos applications</caption>
       <caption xml:lang="ja">連続利用日数、発話ペース、入力した単語数、節約できた時間をダッシュボードで確認</caption>
+      <caption xml:lang="ko">데스크톱 앱 전반의 일일 연속 기록, 말하기 속도, 받아쓴 단어 수, 절약한 시간을 추적하는 대시보드</caption>
       <caption xml:lang="zh-Hans">在主页统计面板中查看连续使用天数、语速、听写字数与各应用节省的时间</caption>
     </screenshot>
   </screenshots>
@@ -73,7 +79,19 @@
       <description>
         <ul>
           <li>Fixed pasting dictated text into Brave and other Chromium-based browsers on Wayland.</li>
+          <li xml:lang="de">Problem beim Einfügen diktierter Texte in Brave und andere Chromium-basierte Browser unter Wayland behoben.</li>
+          <li xml:lang="es">Se corrigió el pegado de texto dictado en Brave y otros navegadores basados en Chromium bajo Wayland.</li>
+          <li xml:lang="fr">Correction du collage de texte dicté dans Brave et les autres navigateurs basés sur Chromium sous Wayland.</li>
+          <li xml:lang="ja">Wayland環境でBraveや他のChromiumベースブラウザへ音声入力テキストを貼り付けられない不具合を修正しました。</li>
+          <li xml:lang="ko">Wayland 환경에서 Brave 및 기타 Chromium 기반 브라우저에 받아쓴 텍스트를 붙여넣을 때 발생하던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了在 Wayland 下将听写文本粘贴到 Brave 及其他 Chromium 内核浏览器时出现的问题。</li>
           <li>Fixed the floating recording panel being clipped when using larger system text sizes.</li>
+          <li xml:lang="de">Abschneiden des schwebenden Aufnahmefensters bei größeren Systemschriften behoben.</li>
+          <li xml:lang="es">Se corrigió el recorte del panel flotante de grabación al usar tamaños grandes de texto del sistema.</li>
+          <li xml:lang="fr">Correction du rognage du panneau d'enregistrement flottant avec les grandes tailles de police système.</li>
+          <li xml:lang="ja">システムの文字サイズを大きく設定した際にフローティング録音パネルが見切れる不具合を修正しました。</li>
+          <li xml:lang="ko">시스템 글꼴 크기를 크게 설정했을 때 플로팅 녹음 패널이 잘리던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了启用较大系统字体时悬浮录音面板被裁切的问题。</li>
         </ul>
       </description>
     </release>

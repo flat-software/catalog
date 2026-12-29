@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor vectorial de diseño UI y prototipado colaborativo de código abierto</summary>
   <summary xml:lang="fr">Éditeur open source de design d'interface vectoriel et de prototypage collaboratif</summary>
   <summary xml:lang="ja">オープンソースのベクターUIデザイン＆共同プロトタイピングエディター</summary>
+  <summary xml:lang="ko">오픈소스 벡터 UI 디자인 및 실시간 협업 프로토타이핑 에디터</summary>
   <summary xml:lang="zh-Hans">开源矢量界面设计与协作原型编辑器</summary>
   <developer id="dev.openpencil">
     <name>OpenPencil Contributors</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Travaillez en local avec des assistants IA optionnels, inspectez les styles et exportez vos ressources de production avec fluidité sur les bureaux Linux modernes.</p>
     <p xml:lang="ja">OpenPencilは、インターフェース設計、オートレイアウトコンポーネント、デザイントークン、.fig互換のリアルタイム共同編集を備えた高速なオープンソースUIエディターです。</p>
     <p xml:lang="ja">オプションの AI デザインアシスタントを使ってローカルで作業し、スタイルの確認から本番アセットの書き出しまでモダンな Linux デスクトップで快適に行えます。</p>
+    <p xml:lang="ko">OpenPencil은 인터페이스 디자인, 오토 레이아웃 컴포넌트, 디자인 토큰, 실시간 P2P 협업을 위해 만든 빠르고 가벼운 오픈소스 벡터 UI 디자인 에디터로, `.fig` 파일을 완벽하게 호환합니다.</p>
+    <p xml:lang="ko">선택형 AI 디자인 어시스턴트를 활용해 로컬에서 작업하고, 스타일을 검사하며, 최신 Linux 데스크톱에서 프로덕션 에셋을 매끄럽게 내보낼 수 있습니다.</p>
     <p xml:lang="zh-Hans">OpenPencil 是一款高速开源矢量 UI 设计编辑器，支持界面设计、自动布局组件、设计令牌与实时点对点协作，并兼容 .fig 文件。</p>
     <p xml:lang="zh-Hans">支持本地创作与可选 AI 设计助手，轻松审查样式并在现代 Linux 桌面上流畅导出生产级设计资源。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Lienzo vectorial de OpenPencil con capas, auto-layout e inspector</caption>
       <caption xml:lang="fr">Canevas vectoriel OpenPencil avec calques, auto-layout et inspecteur</caption>
       <caption xml:lang="ja">レイヤー・オートレイアウト・インスペクターを備えたOpenPencilベクターキャンバス</caption>
+      <caption xml:lang="ko">레이어, 오토 레이아웃, 인스펙터 도구가 배치된 OpenPencil 벡터 UI 캔버스</caption>
       <caption xml:lang="zh-Hans">包含图层、自动布局与属性检查器的 OpenPencil 矢量画布</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Variantes de componentes, tokens de diseño y documentación Markdown en vivo</caption>
       <caption xml:lang="fr">Variantes de composants, jetons de design et spécifications Markdown en direct</caption>
       <caption xml:lang="ja">コンポーネントバリアント・デザイントークン・ライブMarkdown仕様書</caption>
+      <caption xml:lang="ko">컴포넌트 배리언트, 디자인 토큰, 실시간 Markdown 사양 문서</caption>
       <caption xml:lang="zh-Hans">组件变体、设计令牌与实时 Markdown 规范文档</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Línea de tiempo de animación por fotogramas clave con transformación y opacidad</caption>
       <caption xml:lang="fr">Chronologie d'animation par images clés avec transformation, opacité et courbes</caption>
       <caption xml:lang="ja">変形・不透明度・イージングを制御できるキーフレームアニメーションタイムライン</caption>
+      <caption xml:lang="ko">변형, 불투명도, 이징을 제어하는 키프레임 애니메이션 타임라인</caption>
       <caption xml:lang="zh-Hans">支持变换、不透明度与缓动控制的关键帧动画时间轴</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/open-pencil/open-pencil/releases/tag/v0.19.0</url>
       <description>
         <p>OpenPencil 0.19.0 with improved Figma file compatibility, vector editing tools, and Wayland canvas refinements.</p>
+        <p xml:lang="de">OpenPencil 0.19.0 mit besserer Figma-Dateikompatibilität, optimierten Vektorwerkzeugen und Feinschliff an der Wayland-Zeichenfläche.</p>
+        <p xml:lang="es">OpenPencil 0.19.0 con mayor compatibilidad con archivos de Figma, mejoras en las herramientas vectoriales y ajustes del lienzo en Wayland.</p>
+        <p xml:lang="fr">OpenPencil 0.19.0 améliore la compatibilité avec les fichiers Figma, les outils vectoriels et la fluidité du canevas sous Wayland.</p>
+        <p xml:lang="ja">Figma ファイルの互換性向上、ベクター編集ツールの強化、Wayland キャンバスの描画改善を含む OpenPencil 0.19.0 です。</p>
+        <p xml:lang="ko">Figma 파일 호환성, 벡터 편집 도구, Wayland 캔버스 완성도를 개선한 OpenPencil 0.19.0 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">OpenPencil 0.19.0 进一步提升 Figma 文件兼容性，优化矢量编辑工具与 Wayland 画布渲染表现。</p>
       </description>
     </release>
   </releases>

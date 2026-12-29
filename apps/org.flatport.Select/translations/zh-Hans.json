@@ -9,5 +9,16 @@
     "深色模式下的响应式网页布局，支持自动布局、字体排版与实时光标协作",
     "深色模式下的 Dev Mode 标注检查、Code Connect 与切图资源",
     "配备自定义画笔、钢笔工具与实时协作的矢量插画工作区"
-  ]
+  ],
+  "releases": {
+    "0.27.0": [
+      "上游切换至 figma-linux-next（基于 Electron 45.6.1 / Chromium 156，原生支持 Wayland）。",
+      "• 新增用于查看与对比版本历史的 MCP 工具（get_version_tree、get_version_diff 及支持分页的 get_versions）。",
+      "• 加固设置持久化、Chromium 启动参数合并、URL 处理器转义以及 fontDirs 缓存实时刷新机制。",
+      "• 修复关闭窗口时的内存增长问题，以及通过窗口管理器关闭窗口时触发的异常。",
+      "• 修复退出登录与 Community 标签页的生命周期问题。",
+      "• 增强 preload、IPC、权限与令牌的隔离安全性。",
+      "• 修复 MCP 采集超时、重复文件监听器及 figma:// 协议处理器递归调用问题。"
+    ]
+  }
 }

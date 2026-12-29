@@ -81,7 +81,7 @@ jobs:
                   return None, str(exc)
 
           targets: list[tuple[str, str]] = []
-          for meta_path in sorted(Path("apps").glob("*/flatsoftware.json")):
+          for meta_path in sorted(Path("apps").glob("*/flatport.json")):
               try:
                   meta = json.loads(meta_path.read_text(encoding="utf-8"))
               except Exception:

@@ -7,5 +7,17 @@
   "captions": [
     "Editor de código con resaltado de sintaxis Rust y panel de proyecto en modo oscuro",
     "Gráfico de commits de Git, historial de ramas y árbol del proyecto en modo claro"
-  ]
+  ],
+  "releases": {
+    "1.33.0": [
+      "• Se añadió una acción para abrir la salida del terminal directamente en una pestaña de búfer del editor.",
+      "• Se amplió el soporte de diagramas Mermaid en la vista previa de Markdown y se aceleró la edición en multibúferes.",
+      "• Se añadieron controles experimentales para la descarga automática de paquetes npm y se mejoró el rendimiento al importar y transmitir hilos de agentes."
+    ],
+    "1.32.0": [
+      "• Se añadió un selector en la barra de herramientas de diffs de Git de un solo archivo para alternar entre cambios sin confirmar, sin preparar y preparados.",
+      "• Se incorporó una vista comparativa lado a lado al previsualizar temas en el selector de temas.",
+      "• Desplazamiento más fluido con Git blame activado y menor uso de memoria en repositorios grandes."
+    ]
+  }
 }

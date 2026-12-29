@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio de autoedición y maquetación de páginas de código abierto en Rust</summary>
   <summary xml:lang="fr">Studio de PAO et de mise en page open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソースDTP・ページレイアウトスタジオ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 탁상출판(DTP) 및 페이지 레이아웃 스튜디오</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源桌面出版与页面排版工作室</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Importez et exportez des paquets IDML, ouvrez des fichiers INDD et publiez des documents prêts pour l'impression en PDF/X-4, PDF/A-2b, EPUB, PNG et PPTX modifiables en local, avec CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">DesignCraftは、見開きページ、親ページ、連結テキストフレーム、Knuth–Plass段落コンポーザー、光学的マージン揃え、テキスト回り込みを備えた純粋なRust製の高速オープンソースDTPアプリです。</p>
     <p xml:lang="ja">IDMLパッケージの入出力やINDDファイルの読み込みに対応し、印刷向けPDF/X-4・PDF/A-2b・EPUB・PNG・編集可能なPPTXを内蔵CLIとともにローカルで出力でき、ネットワーク権限を必要としません。</p>
+    <p xml:lang="ko">DesignCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 탁상출판 및 페이지 레이아웃 애플리케이션으로, 양면 스프레드, 부모 페이지, 연결된 텍스트 프레임, Knuth–Plass 단락 조판, 시각적 여백 정렬, 텍스트 감싸기를 지원합니다.</p>
+    <p xml:lang="ko">IDML 패키지를 가져오고 내보내며 INDD 파일을 열 수 있고, 인쇄용 PDF/X-4, PDF/A-2b, EPUB, PNG, 편집 가능한 PPTX 문서를 로컬에서 발행할 수 있습니다. 내장 CLI를 포함하며 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">DesignCraft 是一款用纯 Rust 从零编写的高速开源桌面出版与页面排版工具，支持对页跨页、主页模板、串接文本框、Knuth–Plass 段落排版器、光学边距对齐与图文绕排。</p>
     <p xml:lang="zh-Hans">支持导入导出 IDML 文档、打开 INDD 文件，并在本地直接输出印刷级 PDF/X-4、PDF/A-2b、EPUB、PNG 与可编辑 PPTX，内置命令行工具且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Pliego de revista con marcos de texto enlazados en tres columnas, cita destacada con ceñido de texto y panel Propiedades</caption>
       <caption xml:lang="fr">Double page de magazine avec blocs de texte chaînés sur trois colonnes, citation habillée et panneau Propriétés</caption>
       <caption xml:lang="ja">3段組の連結テキストフレーム、回り込み付き引用枠、プロパティパネルを表示した雑誌の見開きレイアウト</caption>
+      <caption xml:lang="ko">연결된 3단 텍스트 프레임, 텍스트 감싸기가 적용된 인용구, 속성 패널이 표시된 잡지 스프레드</caption>
       <caption xml:lang="zh-Hans">包含三栏串接文本框、绕排引文框与属性面板的杂志跨页排版工作区</caption>
     </screenshot>
   </screenshots>
@@ -65,6 +69,12 @@
       <url>https://github.com/storytold/designcraft/releases/tag/v0.23.0</url>
       <description>
         <p>DesignCraft v0.23.0 adds multiple tables of contents with saved TOC styles, a special-character picker for Find and Change, keyboard shortcuts for leading and Indent to Here, and improved caret visibility while typing.</p>
+        <p xml:lang="de">DesignCraft v0.23.0 unterstützt mehrere Inhaltsverzeichnisse mit gespeicherten Formaten, eine Sonderzeichenauswahl für Suchen und Ersetzen, Tastenkürzel für Zeilenabstand und "Einzug bis hierhin" sowie eine besser sichtbare Textmarke beim Tippen.</p>
+        <p xml:lang="es">DesignCraft v0.23.0 añade múltiples tablas de contenido con estilos guardados, un selector de caracteres especiales para Buscar y cambiar, atajos de teclado para el interlineado y "Sangría hasta aquí", y una mejor visibilidad del cursor al escribir.</p>
+        <p xml:lang="fr">DesignCraft v0.23.0 ajoute la gestion de plusieurs tables des matières avec styles enregistrés, un sélecteur de caractères spéciaux pour Rechercher/Remplacer, des raccourcis clavier pour l'interlignage et "Retrait jusqu'à ce point", ainsi qu'un curseur plus lisible pendant la saisie.</p>
+        <p xml:lang="ja">DesignCraft v0.23.0では、保存済みスタイルを用いた複数目次の作成、検索と置換の特殊文字ピッカー、行送りと「ここまでインデント」のキーボードショートカットを追加し、入力中のカーソル視認性を改善しました。</p>
+        <p xml:lang="ko">DesignCraft v0.23.0에서는 저장된 목차 스타일을 지원하는 다중 목차, 찾기/바꾸기용 특수 문자 선택기, 행간 및 '여기로 들여쓰기' 단축키를 추가하고 입력 중 커서 가시성을 개선했습니다.</p>
+        <p xml:lang="zh-Hans">DesignCraft v0.23.0 新增支持保存样式的多目录功能、用于查找和更改的特殊字符选择器、行距与“缩进到此位置”快捷键，并提升了输入时的光标可见度。</p>
       </description>
     </release>
   </releases>

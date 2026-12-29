@@ -27,6 +27,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$90",
+        "period": "year"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "End-to-end encrypted plain-text notes with unlimited device sync.",
+          "summary_i18n": {
+            "de": "Ende-zu-Ende-verschlüsselte Textnotizen mit unbegrenzter Gerätesynchronisierung.",
+            "es": "Notas de texto plano cifradas de extremo a extremo con sincronización ilimitada.",
+            "fr": "Notes en texte brut chiffrées de bout en bout avec synchro illimitée.",
+            "ja": "デバイス数無制限で同期できるエンドツーエンド暗号化テキストノート。",
+            "ko": "기기 제한 없이 동기화되는 종단간 암호화 일반 텍스트 노트.",
+            "zh-Hans": "端到端加密纯文本笔记，支持无限台设备同步。"
+          }
+        },
+        {
+          "name": "Productivity",
+          "amount": "$90",
+          "period": "year",
+          "summary": "Rich-text editors, checklists, nested folders, and 100 MB attachments.",
+          "summary_i18n": {
+            "de": "Rich-Text-Editoren, Checklisten, Ordner und 100-MB-Anhänge.",
+            "es": "Editores enriquecidos, listas de tareas, carpetas y adjuntos de 100 MB.",
+            "fr": "Éditeurs enrichis, listes de tâches, dossiers et pièces jointes de 100 Mo.",
+            "ja": "リッチテキスト、チェックリスト、フォルダ管理、100MB添付対応。",
+            "ko": "서식 편집기, 체크리스트, 폴더 및 100MB 첨부 파일 지원.",
+            "zh-Hans": "解锁富文本编辑器、待办清单、嵌套文件夹及 100 MB 附件。"
+          },
+          "prices": {
+            "USD": "$90"
+          }
+        },
+        {
+          "name": "Professional",
+          "amount": "$120",
+          "period": "year",
+          "summary": "100 GB encrypted file storage and unlimited note version history.",
+          "summary_i18n": {
+            "de": "100 GB verschlüsselter Dateispeicher und unbegrenzter Versionsverlauf.",
+            "es": "100 GB de almacenamiento cifrado e historial de versiones ilimitado.",
+            "fr": "100 Go de stockage chiffré et historique de versions illimité.",
+            "ja": "100GBの暗号化ファイル保存と無制限のバージョン履歴。",
+            "ko": "100GB 암호화 파일 저장소 및 무제한 버전 기록 제공.",
+            "zh-Hans": "100 GB 加密文件存储与无限量笔记历史版本。"
+          },
+          "prices": {
+            "USD": "$120"
+          }
+        }
+      ],
+      "url": "https://standardnotes.com/plans"
+    },
     "screenshots": [
       "screenshots/01-protected-notes.png",
       "screenshots/02-super-editor.png",

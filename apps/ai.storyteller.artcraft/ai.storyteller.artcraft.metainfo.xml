@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio open source de lienzo 2D y escenas 3D para creación de imágenes y video con IA</summary>
   <summary xml:lang="fr">Studio open source de canevas 2D et de scènes 3D pour la création d'images et de vidéos IA</summary>
   <summary xml:lang="ja">AI画像・動画制作のためのオープンソース2Dキャンバス＆3Dシーンスタジオ</summary>
+  <summary xml:lang="ko">AI 이미지·영상 제작을 위한 오픈소스 2D 캔버스 및 3D 씬 스튜디오</summary>
   <summary xml:lang="zh-Hans">开源 2D 画布与 3D 场景 AI 图像和视频创作工作室</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Connectez les principaux fournisseurs d'images, de vidéos, de musique, de maillages 3D et de mondes Gaussian splats dans un espace unique pour un contrôle visuel précis et reproductible.</p>
     <p xml:lang="ja">ArtCraftは、インタラクティブなAI画像・動画・音声・3D制作のためのオープンソースデスクトップスタジオです。描画・マスク・背景切り抜きを備えた2Dキャンバスでの合成や、リアルタイム3Dビューポートでのカメラ配置・キャラクターポージングを生成前に行えます。</p>
     <p xml:lang="ja">主要な画像・動画・音楽・3Dメッシュ・Gaussian Splatワールド生成プロバイダをひとつのワークスペースから使い分け、正確で再現性の高いビジュアル制作を実現します。</p>
+    <p xml:lang="ko">ArtCraft는 인터랙티브 AI 이미지, 영상, 오디오, 3D 제작을 위한 오픈소스 데스크톱 스튜디오입니다. 2D 캔버스에서 드로잉, 마스킹, 배경 제거로 레이어 장면을 구성하거나, 생성 전에 실시간 3D 뷰포트에서 소품, 카메라, 캐릭터 포즈를 배치할 수 있습니다.</p>
+    <p xml:lang="ko">주요 이미지, 영상, 음악, 3D 메시, 가우시안 스플랫 월드 제공업체를 하나의 작업 공간에서 연결해 정밀하고 일관된 비주얼 연출을 완성하세요.</p>
     <p xml:lang="zh-Hans">ArtCraft 是一款用于交互式 AI 图像、视频、音频与 3D 创作的开源桌面工作室。你可以在 2D 画布上通过绘图、蒙版和抠图进行图层合成，也可以在实时 3D 视口中布置道具、机位与角色姿态后再进行生成。</p>
     <p xml:lang="zh-Hans">在单一工作区中统一调用主流图像、视频、音乐、3D 网格与高斯泼溅世界生成服务，实现精准且可复现的视觉创作控制。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio interactivo de puesta en escena 3D con posado de personajes, inspector de transformaciones y barra de prompts</caption>
       <caption xml:lang="fr">Espace de mise en scène 3D interactif avec pose de personnage, inspecteur de transformation et barre de prompt</caption>
       <caption xml:lang="ja">キャラクターのポージング、トランスフォームインスペクタ、プロンプトバーを備えたインタラクティブ3Dシーン編集画面</caption>
+      <caption xml:lang="ko">캐릭터 포즈 설정, 트랜스폼 인스펙터, 프롬프트 바를 갖춘 인터랙티브 3D 씬 스테이징 작업 공간</caption>
       <caption xml:lang="zh-Hans">交互式 3D 场景搭建工作区：角色摆姿、变换属性面板与提示词栏</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Lienzo 2D de composición de imágenes con capas y generación asistida por IA</caption>
       <caption xml:lang="fr">Canevas de compositing d'images 2D avec calques et génération IA guidée</caption>
       <caption xml:lang="ja">レイヤー合成とガイド付きAI生成を行う2Dイメージキャンバス</caption>
+      <caption xml:lang="ko">레이어 장면 구성과 가이드형 AI 생성을 지원하는 2D 이미지 합성 캔버스</caption>
       <caption xml:lang="zh-Hans">支持多图层构图与引导式 AI 生成的 2D 图像合成画布</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Bocetado a mano alzada con pincel y composición de producto sobre el lienzo 2D</caption>
       <caption xml:lang="fr">Esquisse au pinceau à main levée et compositing produit sur le canevas 2D</caption>
       <caption xml:lang="ja">2Dキャンバス上でのフリーハンドブラシスケッチとプロダクト合成</caption>
+      <caption xml:lang="ko">2D 캔버스에서의 프리핸드 브러시 스케치 및 제품 합성</caption>
       <caption xml:lang="zh-Hans">在 2D 画布上进行手绘画笔草图与产品合成</caption>
     </screenshot>
   </screenshots>
@@ -83,6 +89,12 @@
       <url>https://github.com/storytold/artcraft/releases/tag/artcraft-v0.41.1</url>
       <description>
         <p>ArtCraft v0.41.1 desktop release with native dual-arch Linux packages, interactive 2D canvas and 3D scene compositing, and multi-provider image, video, audio, and 3D generation workflows.</p>
+        <p xml:lang="de">Desktop-Version ArtCraft v0.41.1 mit nativen Linux-Paketen für x86_64 und ARM64, interaktiver 2D-Leinwand- und 3D-Szenenkomposition sowie anbieterübergreifenden Workflows zur Bild-, Video-, Audio- und 3D-Generierung.</p>
+        <p xml:lang="es">Versión de escritorio ArtCraft v0.41.1 con paquetes nativos de Linux para x86_64 y ARM64, composición interactiva en lienzo 2D y escenas 3D, y flujos de generación de imagen, video, audio y 3D con múltiples proveedores.</p>
+        <p xml:lang="fr">Version de bureau ArtCraft v0.41.1 avec paquets Linux natifs pour x86_64 et ARM64, composition interactive sur canevas 2D et scènes 3D, et workflows multi-fournisseurs de génération d'images, de vidéos, d'audio et de 3D.</p>
+        <p xml:lang="ja">ArtCraft v0.41.1デスクトップ版。x86_64およびARM64向けネイティブLinuxパッケージ、インタラクティブな2Dキャンバスと3Dシーン合成、複数プロバイダー対応の画像・動画・音声・3D生成ワークフローを備えています。</p>
+        <p xml:lang="ko">ArtCraft v0.41.1 데스크톱 릴리스로, 네이티브 듀얼 아키텍처 Linux 패키지, 인터랙티브 2D 캔버스 및 3D 씬 합성, 멀티 프로바이더 이미지·영상·오디오·3D 생성 워크플로를 제공합니다.</p>
+        <p xml:lang="zh-Hans">ArtCraft v0.41.1 桌面版现已发布，提供原生 x86_64 与 ARM64 Linux 安装包，支持交互式 2D 画布与 3D 场景合成，以及对接多家服务商的图像、视频、音频和 3D 生成工作流。</p>
       </description>
     </release>
   </releases>

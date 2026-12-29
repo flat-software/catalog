@@ -9,5 +9,21 @@
     "Bóveda Todos los elementos con búsqueda, categorías y 2FA en modo claro",
     "Panel de seguridad Watchtower en modo oscuro",
     "Auditoría de contraseñas y 2FA de Watchtower en modo claro"
-  ]
+  ],
+  "releases": {
+    "8.12.50": [
+      "• Se añadieron avisos y guías de migración ante el fin de soporte previsto para el destino AWS Secrets Manager en 1Password Environments.",
+      "• Se corrigió un problema que podía solicitar desbloqueo biométrico por error en cuentas con inicio de sesión único (SSO) o passkeys que aún requerían iniciar sesión."
+    ],
+    "8.12.48": [
+      "• Se añadió compatibilidad para guardar y mostrar códigos Steam Guard de 5 caracteres en los campos de contraseña de un solo uso.",
+      "• Se movió Atajos de teclado a su propia categoría en Configuración, entre Navegador y Desarrollador.",
+      "• Se mejoró la navegación con teclado y lector de pantalla durante el proceso de bienvenida."
+    ],
+    "8.12.46": [
+      "• Los elementos abiertos recientemente ahora aparecen en el desplegable de la barra de búsqueda para encontrarlos más rápido.",
+      "• Se añadió un resumen general de 1Password Environments en los ajustes de Desarrollador.",
+      "• Se mejoraron el contraste de los iconos de monograma, el plegado adaptable de la barra lateral y los avisos para lectores de pantalla."
+    ]
+  }
 }

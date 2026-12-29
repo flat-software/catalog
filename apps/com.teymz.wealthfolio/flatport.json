@@ -27,6 +27,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$2.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Complete local-first open-source investment portfolio tracker.",
+          "summary_i18n": {
+            "de": "Vollständiger lokaler Open-Source-Portfolio-Tracker.",
+            "es": "Gestor completo de carteras de inversión local y de código abierto.",
+            "fr": "Suivi de portefeuille open source complet et stocké en local.",
+            "ja": "ローカル完結型の完全なオープンソース資産ポートフォリオ管理。",
+            "ko": "로컬 우선 방식의 완전한 오픈소스 투자 포트폴리오 관리 앱.",
+            "zh-Hans": "完整的本地优先开源投资组合追踪工具。"
+          }
+        },
+        {
+          "name": "Connect Basic",
+          "amount": "$29",
+          "period": "year",
+          "summary": "Encrypted cloud sync across all your devices.",
+          "summary_i18n": {
+            "de": "Verschlüsselte Cloud-Synchronisierung auf allen deinen Geräten.",
+            "es": "Sincronización cifrada en la nube en todos tus dispositivos.",
+            "fr": "Synchronisation cloud chiffrée sur tous vos appareils.",
+            "ja": "複数デバイス間での暗号化クラウド同期を提供。",
+            "ko": "모든 기기 간 암호화된 클라우드 동기화 지원.",
+            "zh-Hans": "支持多设备间加密云端数据同步。"
+          },
+          "prices": {
+            "USD": "$29"
+          }
+        },
+        {
+          "name": "Connect Essentials",
+          "amount": "$79",
+          "period": "year",
+          "summary": "Automatic brokerage account connections plus cross-device sync.",
+          "summary_i18n": {
+            "de": "Automatische Broker-Verbindungen inklusive Geräte-Synchronisierung.",
+            "es": "Conexiones automáticas con brókeres y sincronización entre dispositivos.",
+            "fr": "Connexion automatique aux courtiers et synchronisation multi-appareils.",
+            "ja": "証券口座の自動連携とデバイス間同期に対応。",
+            "ko": "자동 증권사 계좌 연동 및 기기 간 동기화 제공.",
+            "zh-Hans": "支持券商账户自动连接与跨设备同步。"
+          },
+          "prices": {
+            "USD": "$79"
+          }
+        }
+      ],
+      "url": "https://wealthfolio.app/"
+    },
     "screenshots": [
       "screenshots/01-investment-tracking.png",
       "screenshots/02-net-worth.png",

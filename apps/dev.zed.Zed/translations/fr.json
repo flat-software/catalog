@@ -7,5 +7,17 @@
   "captions": [
     "Éditeur de code avec coloration syntaxique Rust et panneau de projet en mode sombre",
     "Graphe de commits Git intégré, historique des branches et arborescence du projet en mode clair"
-  ]
+  ],
+  "releases": {
+    "1.33.0": [
+      "• Ajout d'une action permettant d'ouvrir directement la sortie du terminal dans un onglet tampon de l'éditeur.",
+      "• Prise en charge étendue des diagrammes Mermaid dans l'aperçu Markdown et édition accélérée dans les multitampons.",
+      "• Ajout de réglages expérimentaux pour le téléchargement automatique des paquets npm et amélioration des performances d'import et de streaming des fils d'agents."
+    ],
+    "1.32.0": [
+      "• Ajout d'un sélecteur dans la barre d'outils des diffs Git mono-fichier pour basculer entre les modifications non validées, non indexées et indexées.",
+      "• Ajout d'une comparaison côte à côte lors de l'aperçu des thèmes dans le sélecteur de thèmes.",
+      "• Défilement plus fluide lorsque Git blame est activé et consommation mémoire réduite sur les grands dépôts."
+    ]
+  }
 }

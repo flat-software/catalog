@@ -27,7 +27,72 @@
       "de": "Sofort nach der Installation startklar — ohne Einrichtungsassistent oder zusätzliche Downloads. Läuft mit Hardware-Grafikbeschleunigung, bleibt automatisch aktuell und greift nur auf Dateien zu, die du gezielt öffnest.",
       "es": "Lista para usar nada más instalarla, sin asistentes ni descargas adicionales. Funciona con aceleración gráfica por hardware, se actualiza automáticamente y solo accede a los archivos que eliges abrir.",
       "ja": "インストール後すぐに起動でき、セットアップ手順や追加ダウンロードは不要です。ハードウェア GPU アクセラレーションに対応し、自動で最新に保たれ、開いたファイルにのみアクセスします。",
-      "zh-Hans": "安装完即可直接启动，无需配置向导或额外下载。支持硬件 GPU 加速、自动保持更新，并且仅访问你主动打开的文件。"
+      "zh-Hans": "安装完即可直接启动，无需配置向导或额外下载。支持硬件 GPU 加速、自动保持更新，并且仅访问你主动打开的文件。",
+      "ko": "설치 후 별도의 설정 마법사나 추가 다운로드 없이 바로 실행할 수 있습니다. 하드웨어 GPU 가속으로 구동되며 자동으로 최신 상태를 유지하고, 직접 선택한 파일에만 접근합니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$18",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full Vector, Pixel, and Layout studios with a free Canva account.",
+          "summary_i18n": {
+            "de": "Vollständige Vector-, Pixel- und Layout-Studios mit kostenlosem Canva-Konto.",
+            "es": "Estudios completos de Vector, Pixel y Maquetación con cuenta gratuita de Canva.",
+            "fr": "Studios Vecteur, Pixel et Mise en page complets avec un compte Canva gratuit.",
+            "ja": "無料CanvaアカウントでVector・Pixel・Layoutの全スタジオを利用可能。",
+            "ko": "무료 Canva 계정으로 Vector, Pixel, Layout 스튜디오 전체 이용.",
+            "zh-Hans": "使用免费 Canva 账号即可畅用完整矢量、像素与排版工作室。"
+          }
+        },
+        {
+          "name": "Canva Pro",
+          "amount": "$18",
+          "period": "month",
+          "summary": "Adds built-in Canva AI tools ($144/yr billed annually).",
+          "summary_i18n": {
+            "de": "Schaltet integrierte Canva-KI-Tools frei (144 $/Jahr bei jährlicher Zahlung).",
+            "es": "Añade herramientas de IA integradas de Canva ($144/año con pago anual).",
+            "fr": "Ajoute les outils IA intégrés de Canva (144 $/an en facturation annuelle).",
+            "ja": "組み込みのCanva AIツールを追加（年額払い$144/年）。",
+            "ko": "내장 Canva AI 도구 추가(연간 결제 시 $144/년).",
+            "zh-Hans": "解锁内置 Canva AI 工具（按年计费为 $144/年）。"
+          },
+          "prices": {
+            "USD": "$18",
+            "EUR": "€12",
+            "GBP": "£13",
+            "JPY": "¥1,180"
+          }
+        },
+        {
+          "name": "Canva Business",
+          "amount": "$25",
+          "period": "month",
+          "summary": "Team brand kits, collaboration controls, and Canva AI per user.",
+          "summary_i18n": {
+            "de": "Team-Markenunterlagen und Canva KI pro Benutzer.",
+            "es": "Kits de marca para equipos e IA de Canva por usuario.",
+            "fr": "Kits de marque d'équipe et Canva IA par utilisateur.",
+            "ja": "チーム向けブランドキットとCanva AIをユーザーごとに提供。",
+            "ko": "사용자당 팀 브랜드 키트 및 Canva AI 기능 제공.",
+            "zh-Hans": "按用户提供团队品牌套件、协作管理与 Canva AI。"
+          },
+          "prices": {
+            "USD": "$25",
+            "EUR": "€17",
+            "GBP": "£18",
+            "JPY": "¥1,880"
+          }
+        }
+      ],
+      "url": "https://www.canva.com/pricing/"
     },
     "screenshots": [
       "screenshots/screenshot1.png",

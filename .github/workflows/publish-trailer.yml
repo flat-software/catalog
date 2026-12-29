@@ -186,7 +186,7 @@ jobs:
 
           store_entry = dict(meta)
           store_entry.setdefault("captions", {"en": "App trailer"})
-          flatsoftware_snippet = json.dumps({"videos": [store_entry]}, indent=2, ensure_ascii=False)
+          flatport_snippet = json.dumps({"videos": [store_entry]}, indent=2, ensure_ascii=False)
 
           webm_w = meta["width"]
           webm_h = meta["height"]
@@ -212,10 +212,10 @@ jobs:
           | **Poster (WebP)** | `{meta["poster_url"]}` |
           | **Dimensions / Duration** | `{meta["width"]}×{meta["height"]}` · `{meta["duration"]}s` |
 
-          ### 1. Paste into `apps/{app_id}/flatsoftware.json` (inside `"store": {{ ... }}`)
+          ### 1. Paste into `apps/{app_id}/flatport.json` (inside `"store": {{ ... }}`)
 
           ```json
-          {flatsoftware_snippet}
+          {flatport_snippet}
           ```
 
           ### 2. Optional AppStream 1.0 `<video>` snippet for `apps/{app_id}/{app_id}.metainfo.xml`
@@ -224,7 +224,7 @@ jobs:
           {appstream_snippet}
           ```
 
-          > **Note:** After updating `flatsoftware.json`, run `python3 tools/sync-metainfo-custom.py --app {app_id}` to sync `FlatPort::videos` into `<custom>`.
+          > **Note:** After updating `flatport.json`, run `python3 tools/sync-metainfo-custom.py --app {app_id}` to sync `FlatPort::videos` into `<custom>`.
           >
           > **CORS reminder (`dl.flatport.org`):** `hls.js` fetches `.m3u8` and `.m4s` cross-origin from `https://flatport.org`, so `dl.flatport.org` must serve `Access-Control-Allow-Origin: *` (and `Access-Control-Expose-Headers: content-length, content-range, accept-ranges`) on `/media/*` (handled by `workers/dl-stats` or R2 bucket CORS rules).
           """

@@ -37,7 +37,66 @@
       "es": "Disponible para equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps. Mantiene privada tu carpeta personal en lugar de pedir acceso total al sistema de archivos.",
       "fr": "Pensé pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps. Préserve votre dossier personnel au lieu de demander un accès complet au disque.",
       "ja": "Intel・AMD・ARM に対応し、モダンなディスプレイでのくっきりした表示と他のアプリと一緒の自動更新を実現しています。システム全体へのファイル権限を求めず、個人フォルダのプライバシーを守ります。",
-      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在现代显示器上清晰锐利，并随其他应用自动更新。无需请求整个文件系统的访问权限，更好保护你的个人目录隐私。"
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在现代显示器上清晰锐利，并随其他应用自动更新。无需请求整个文件系统的访问权限，更好保护你的个人目录隐私。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 제작되어 최신 디스플레이의 선명한 배율 조정과 자동 업데이트를 제공합니다. 전체 파일 시스템 접근을 요구하지 않아 홈 디렉터리를 안전하게 보호합니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$10",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full code editor, extensions, debugging, and GitHub Copilot Free.",
+          "summary_i18n": {
+            "de": "Vollständiger Code-Editor, Erweiterungen, Debugging und GitHub Copilot Free.",
+            "es": "Editor completo, extensiones, depuración y GitHub Copilot Free.",
+            "fr": "Éditeur complet, extensions, débogage et GitHub Copilot Free.",
+            "ja": "フル機能コードエディタ、拡張機能、デバッグ、GitHub Copilot Free。",
+            "ko": "전체 기능 코드 에디터, 확장 프로그램, 디버깅 및 GitHub Copilot Free.",
+            "zh-Hans": "完整代码编辑器、扩展生态、调试工具及 GitHub Copilot 免费版。"
+          }
+        },
+        {
+          "name": "GitHub Copilot Pro",
+          "amount": "$10",
+          "period": "month",
+          "summary": "Unlimited code completions and expanded AI chat and agent requests.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Codevervollständigungen sowie erweiterte KI-Chat- und Agent-Anfragen.",
+            "es": "Autocompletado ilimitado y más solicitudes de chat y agente de IA.",
+            "fr": "Complétions illimitées et requêtes de chat et d'agent IA étendues.",
+            "ja": "無制限のコード補完と拡張されたAIチャット・エージェント利用枠。",
+            "ko": "무제한 코드 자동완성 및 확장된 AI 채팅·에이전트 요청 제공.",
+            "zh-Hans": "无限量代码补全，以及更高额度的 AI 对话与智能体请求。"
+          },
+          "prices": {
+            "USD": "$10"
+          }
+        },
+        {
+          "name": "GitHub Copilot Pro+",
+          "amount": "$39",
+          "period": "month",
+          "summary": "Higher usage limits and access to all premium AI coding models.",
+          "summary_i18n": {
+            "de": "Höhere Nutzungslimits und Zugang zu allen Premium-KI-Modellen.",
+            "es": "Límites más altos y acceso a todos los modelos premium de IA.",
+            "fr": "Limites plus élevées et accès à tous les modèles IA avancés.",
+            "ja": "より高い利用上限とすべてのプレミアムAIモデルへのアクセス。",
+            "ko": "확대된 사용 한도와 모든 프리미엄 AI 코딩 모델 지원.",
+            "zh-Hans": "更高使用限额，解锁全部高级 AI 编程模型。"
+          },
+          "prices": {
+            "USD": "$39"
+          }
+        }
+      ],
+      "url": "https://github.com/features/copilot/plans"
     },
     "screenshots": [
       "screenshots/01-workspace.png",

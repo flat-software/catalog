@@ -9,5 +9,16 @@
     "Responsives Weblayout im Dunkelmodus mit Auto Layout, Typografie und Live-Cursorn",
     "Dev-Mode-Inspektor im Dunkelmodus mit Abständen, Code Connect und Assets",
     "Vektorillustration mit eigenen Pinseln, Zeichenwerkzeugen und Zusammenarbeit in Echtzeit"
-  ]
+  ],
+  "releases": {
+    "0.27.0": [
+      "Upstream-Basis auf figma-linux-next umgestellt (Electron 45.6.1 / Chromium 156, native Wayland-Unterstützung).",
+      "• MCP-Werkzeuge zur Prüfung und zum Vergleich des Versionsverlaufs hinzugefügt (get_version_tree, get_version_diff und paginiertes get_versions).",
+      "• Speicherung von Einstellungen, Zusammenführung von Chromium-Flags, Quoting im URL-Handler und Live-Aktualisierung des fontDirs-Caches gehärtet.",
+      "• Speicherzuwachs beim Schließen von Fenstern sowie Ausnahmen beim Beenden über den Fenstermanager behoben.",
+      "• Lebenszyklus von Abmeldung und Community-Tab korrigiert.",
+      "• Isolierung von Preload, IPC, Berechtigungen und Tokens verbessert.",
+      "• Timeouts in der MCP-Aufnahme-Pipeline, doppelte Dateiüberwacher und Endlosrekursionen im figma://-Protokollhandler behoben."
+    ]
+  }
 }

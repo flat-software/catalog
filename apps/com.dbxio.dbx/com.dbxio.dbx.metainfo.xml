@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente de bases de datos rápido y moderno para PostgreSQL, MySQL, SQLite, DuckDB, Redis y más</summary>
   <summary xml:lang="fr">Client de bases de données rapide et moderne pour PostgreSQL, MySQL, SQLite, DuckDB, Redis et plus</summary>
   <summary xml:lang="ja">PostgreSQL・MySQL・SQLite・DuckDB・Redis等に対応する高速モダンデータベースクライアント</summary>
+  <summary xml:lang="ko">PostgreSQL, MySQL, SQLite, DuckDB, Redis 등을 지원하는 빠르고 현대적인 데스크톱 데이터베이스 클라이언트</summary>
   <summary xml:lang="zh-Hans">支持 PostgreSQL、MySQL、SQLite、DuckDB、Redis 等的高速现代数据库客户端</summary>
   <developer id="com.dbxio">
     <name>DBX Contributors</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Explorez vos schémas, modifiez des lignes directement, exécutez des requêtes SQL multi-onglets avec saisie semi-automatique et exportez vos résultats sur Intel, AMD et ARM.</p>
     <p xml:lang="ja">DBXはRustとTauriで構築された高速なオープンソースデータベースGUIで、PostgreSQL、MySQL、SQLite、DuckDB、ClickHouse、Redis、MongoDBなど100種類以上のエンジンに対応します。</p>
     <p xml:lang="ja">スキーマ閲覧、行のインライン編集、自動補完付きのマルチタブ SQL クエリ実行、結果のエクスポートまで Intel・AMD・ARM のパソコンで快適にこなせます。</p>
+    <p xml:lang="ko">DBX는 Rust와 Tauri로 제작된 빠르고 가벼운 오픈소스 데이터베이스 관리 GUI로, PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, Redis, MongoDB를 포함해 100개 이상의 SQL 및 NoSQL 엔진에 연결할 수 있습니다.</p>
+    <p xml:lang="ko">Intel, AMD, ARM 컴퓨터에서 스키마를 탐색하고 행 데이터를 인라인으로 편집하며, 자동 완성을 지원하는 멀티 탭 SQL 쿼리를 실행하고 결과를 깔끔하게 내보낼 수 있습니다.</p>
     <p xml:lang="zh-Hans">DBX 是一款采用 Rust 与 Tauri 构建的开源数据库图形客户端，支持 PostgreSQL、MySQL、SQLite、DuckDB、ClickHouse、Redis、MongoDB 等 100 多种 SQL 与 NoSQL 引擎。</p>
     <p xml:lang="zh-Hans">在 Intel、AMD 与 ARM 电脑上流畅浏览数据库架构、行内编辑数据、运行带自动补全的多标签页 SQL 查询，并清爽导出结果。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de trabajo oscuro de DBX con tabla de datos y asistente de IA</caption>
       <caption xml:lang="fr">Espace de travail sombre DBX avec grille de données et assistant IA</caption>
       <caption xml:lang="ja">データグリッドとAIアシスタントを備えたDBXダークワークスペース</caption>
+      <caption xml:lang="ko">데이터 그리드와 AI 어시스턴트가 함께 배치된 다크 모드의 DBX 데이터베이스 작업 공간</caption>
       <caption xml:lang="zh-Hans">包含数据网格与 AI 助手的 DBX 深色数据库工作区</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Diagrama entidad-relación interactivo para explorar esquemas de tablas</caption>
       <caption xml:lang="fr">Diagramme entité-relation interactif pour explorer les schémas de tables</caption>
       <caption xml:lang="ja">テーブルスキーマを視覚的に確認できるインタラクティブなER図</caption>
+      <caption xml:lang="ko">테이블 스키마를 시각적으로 탐색하는 대화형 개체-관계 다이어그램(ERD)</caption>
       <caption xml:lang="zh-Hans">用于浏览表结构的交互式实体关系图</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Editor de consultas SQL en modo claro con navegador de esquemas y resultados</caption>
       <caption xml:lang="fr">Éditeur de requêtes SQL en mode clair avec explorateur de schémas et résultats</caption>
       <caption xml:lang="ja">スキーマブラウザと結果表示を備えたライトモードSQLクエリエディター</caption>
+      <caption xml:lang="ko">스키마 브라우저와 결과 보기를 갖춘 라이트 모드의 SQL 쿼리 편집기</caption>
       <caption xml:lang="zh-Hans">带有模式浏览器与结果视图的浅色模式 SQL 查询编辑器</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/t8y2/dbx/releases/tag/v0.6.85</url>
       <description>
         <p>DBX 0.6.85 with expanded database engine support, query editor improvements, and dual-arch Linux builds.</p>
+        <p xml:lang="de">DBX 0.6.85 mit erweiterter Datenbank-Engine-Unterstützung, Verbesserungen im Abfrage-Editor und Linux-Builds für x86_64 und ARM64.</p>
+        <p xml:lang="es">DBX 0.6.85 con mayor compatibilidad de motores de bases de datos, mejoras en el editor de consultas y compilaciones Linux para x86_64 y ARM64.</p>
+        <p xml:lang="fr">DBX 0.6.85 avec prise en charge élargie des moteurs de bases de données, améliorations de l'éditeur de requêtes et versions Linux x86_64 et ARM64.</p>
+        <p xml:lang="ja">対応データベースエンジンの拡充、クエリエディタの改善、x86_64・ARM64 両対応 Linux ビルドを備えた DBX 0.6.85。</p>
+        <p xml:lang="ko">확장된 데이터베이스 엔진 지원, 쿼리 편집기 개선, 듀얼 아키텍처 Linux 빌드가 포함된 DBX 0.6.85 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">DBX 0.6.85，扩展数据库引擎支持，优化查询编辑器，并提供 x86_64 与 ARM64 双架构 Linux 版本。</p>
       </description>
     </release>
   </releases>

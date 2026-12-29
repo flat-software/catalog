@@ -8,5 +8,10 @@
     "高效组织与调试 REST、GraphQL、gRPC 与 WebSocket 请求",
     "支持请求头自动补全与 JSON 响应格式化的 HTTP 请求编辑器",
     "带有消息时间线的实时 Server-Sent Events 流检视器"
-  ]
+  ],
+  "releases": {
+    "2026.9.1": [
+      "更新内置 Node.js 运行时与 HTTP 引擎，以修复 Brotli 解码器安全漏洞（CVE-2026-111497）。"
+    ]
+  }
 }

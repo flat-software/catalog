@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de fotos e imágenes PSD con capas de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">Éditeur photo et PSD multicouche open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース写真・レイヤーPSD画像エディタ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 사진 및 레이어 PSD 이미지 편집기</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源照片与多层 PSD 图像编辑器</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez et modifiez vos fichiers PSD, PSB, Krita, OpenRaster, PNG, JPEG, WebP, AVIF, TIFF et EXR avec un canevas accéléré par GPU et sans aucune permission réseau.</p>
     <p xml:lang="ja">PhotoCraftは、非破壊調整レイヤー、マスク、レイヤースタイル、タイポグラフィ、ベクター図形を備えた純粋なRust製の高速オープンソース写真・画像エディタです。</p>
     <p xml:lang="ja">PSD、PSB、Krita、OpenRaster、PNG、JPEG、WebP、AVIF、TIFF、EXRをGPUアクセラレーション付きキャンバスで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">PhotoCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 사진·래스터 그래픽 편집기로, 비파괴 조정 레이어, 마스크, 레이어 스타일, 타이포그래피, 벡터 도형을 지원합니다.</p>
+    <p xml:lang="ko">GPU 가속 캔버스 렌더링으로 PSD, PSB, Krita, OpenRaster, PNG, JPEG, WebP, AVIF, TIFF, EXR 파일을 열고 편집할 수 있으며 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">PhotoCraft 是一款用纯 Rust 从零编写的高速开源照片与光栅图像编辑器，支持无损调整图层、蒙版、图层样式、文字排版与矢量图形。</p>
     <p xml:lang="zh-Hans">支持打开与编辑 PSD、PSB、Krita、OpenRaster、PNG、JPEG、WebP、AVIF、TIFF 与 EXR 文件，配备 GPU 加速画布且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de edición por capas en PhotoCraft con tipografía y efectos</caption>
       <caption xml:lang="fr">Espace d'édition multicouche PhotoCraft avec typographie et effets</caption>
       <caption xml:lang="ja">タイポグラフィとエフェクトを備えたPhotoCraftのレイヤー編集画面</caption>
+      <caption xml:lang="ko">타이포그래피와 효과가 적용된 PhotoCraft 레이어 편집 작업 공간</caption>
       <caption xml:lang="zh-Hans">PhotoCraft 多图层编辑工作区与排版效果</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Ajustes no destructivos de niveles y vibrancia con histograma en vivo</caption>
       <caption xml:lang="fr">Réglages non destructifs des niveaux et de la vibrance avec histogramme en direct</caption>
       <caption xml:lang="ja">リアルタイムヒストグラム付きの非破壊レベル・自然な彩度調整</caption>
+      <caption xml:lang="ko">비파괴 레벨, 생동감(Vibrance) 조정 및 실시간 히스토그램</caption>
       <caption xml:lang="zh-Hans">带实时直方图的无损色阶与自然饱和度调整</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Interfaz en tema claro y diálogo de exportación</caption>
       <caption xml:lang="fr">Interface en thème clair et fenêtre d'exportation</caption>
       <caption xml:lang="ja">ライトテーマのインターフェースとエクスポートダイアログ</caption>
+      <caption xml:lang="ko">라이트 테마 인터페이스와 내보내기 대화 상자</caption>
       <caption xml:lang="zh-Hans">浅色主题界面与导出对话框</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/storytold/photocraft/releases/tag/v0.24.6</url>
       <description>
         <p>PhotoCraft v0.24.6 with dual-arch Linux releases, non-destructive filters, and PSD/PSB compatibility improvements.</p>
+        <p xml:lang="de">PhotoCraft v0.24.6 mit Linux-Versionen für x86_64 und ARM64, nicht-destruktiven Filtern sowie verbesserter PSD-/PSB-Kompatibilität.</p>
+        <p xml:lang="es">PhotoCraft v0.24.6 con versiones Linux para x86_64 y ARM64, filtros no destructivos y mejoras de compatibilidad con PSD y PSB.</p>
+        <p xml:lang="fr">PhotoCraft v0.24.6 avec versions Linux pour x86_64 et ARM64, filtres non destructifs et compatibilité PSD/PSB améliorée.</p>
+        <p xml:lang="ja">PhotoCraft v0.24.6。x86_64・ARM64両対応のLinux版、非破壊フィルター、PSD/PSB互換性の改善を含みます。</p>
+        <p xml:lang="ko">PhotoCraft v0.24.6에서는 듀얼 아키텍처 Linux 릴리스, 비파괴 필터, PSD/PSB 호환성 개선을 제공합니다.</p>
+        <p xml:lang="zh-Hans">PhotoCraft v0.24.6 带来 x86_64 与 ARM64 Linux 版本、无损滤镜，以及更出色的 PSD/PSB 兼容性。</p>
       </description>
     </release>
   </releases>

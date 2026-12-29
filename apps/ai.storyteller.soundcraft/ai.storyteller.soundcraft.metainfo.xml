@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estación de trabajo de audio digital de código abierto para grabar, editar y mezclar en Rust</summary>
   <summary xml:lang="fr">Station de travail audio numérique open source pour enregistrer, éditer et mixer en Rust</summary>
   <summary xml:lang="ja">録音・編集・ミキシングに対応したRust製のオープンソースDAW</summary>
+  <summary xml:lang="ko">Rust로 작성된 녹음·편집·믹싱용 오픈소스 디지털 오디오 워크스테이션(DAW)</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源数字音频工作站，支持录音、剪辑与混音</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Travaillez dans des vues dédiées Mixage, Édition et piano-roll MIDI avec des clips non destructifs, des départs, des bus, l'automatisation, un égaliseur et des effets intégrés, la prise en charge des greffons VST3/CLAP, une CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">SoundCraftは、純粋なRustでゼロから書かれた高速なオープンソースのデジタル・オーディオ・ワークステーション（DAW）です。マルチトラック音声やMIDIの録音・編集・ミキシングをローカルで完結できます。</p>
     <p xml:lang="ja">専用のミックス、エディット、MIDIピアノロール画面に加え、非破壊クリップ編集、センド・バス、オートメーション、内蔵EQ・エフェクト、VST3/CLAPプラグイン対応、ヘッドレスCLIを備え、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">SoundCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 디지털 오디오 워크스테이션으로, 데스크톱 로컬 환경에서 멀티트랙 오디오와 MIDI를 녹음, 편집, 믹싱할 수 있습니다.</p>
+    <p xml:lang="ko">전용 믹스, 편집, MIDI 피아노 롤 보기에서 비파괴 클립, 센드, 버스, 오토메이션, 내장 EQ·이펙트, VST3/CLAP 플러그인 호스팅을 지원하며 헤드리스 CLI를 포함하고 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">SoundCraft 是一款用纯 Rust 从零编写的高速开源数字音频工作站（DAW），支持在本地桌面完成多轨音频与 MIDI 的录制、剪辑与混音。</p>
     <p xml:lang="zh-Hans">提供专用的混音、剪辑与 MIDI 钢琴卷帘视图，支持无损片段编辑、发送总线、自动化包络、内置均衡器与效果器、VST3/CLAP 插件加载以及无头命令行工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Ventana de mezcla con canales, inserciones, envíos, faders y ecualizador de 7 bandas</caption>
       <caption xml:lang="fr">Fenêtre de mixage avec tranches de console, inserts, départs, faders et égaliseur 7 bandes</caption>
       <caption xml:lang="ja">チャンネルストリップ、インサート、センド、フェーダー、7バンドEQを備えたミキサー画面</caption>
+      <caption xml:lang="ko">채널 스트립, 인서트, 센드, 페이더, 7밴드 EQ가 배치된 믹서 창</caption>
       <caption xml:lang="zh-Hans">包含通道条、插入效果、发送总线、推子与七段均衡器的混音器窗口</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Línea de tiempo multipista con formas de onda de audio, pistas MIDI, marcadores y lista de clips</caption>
       <caption xml:lang="fr">Timeline d'édition multipiste avec formes d'onde audio, pistes MIDI, marqueurs et liste de clips</caption>
       <caption xml:lang="ja">音声波形、MIDIトラック、マーカー、クリップ一覧を表示するマルチトラック編集タイムライン</caption>
+      <caption xml:lang="ko">오디오 파형, MIDI 트랙, 마커, 클립 목록이 표시된 멀티트랙 편집 타임라인</caption>
       <caption xml:lang="zh-Hans">展示音频波形、MIDI 轨道、标记点与片段列表的多轨剪辑时间轴</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Editor MIDI piano roll acoplado con carril de velocidad debajo del arreglo multipista</caption>
       <caption xml:lang="fr">Éditeur MIDI piano-roll ancré avec piste de vélocité sous l'arrangement multipiste</caption>
       <caption xml:lang="ja">マルチトラック構成の下部にベロシティレーン付きで表示されたMIDIピアノロールエディター</caption>
+      <caption xml:lang="ko">멀티트랙 편곡 창 아래에 도킹된 벨로시티 레인 포함 MIDI 피아노 롤 에디터</caption>
       <caption xml:lang="zh-Hans">停靠在多轨编曲下方的 MIDI 钢琴卷帘编辑器及力度轨道</caption>
     </screenshot>
   </screenshots>
@@ -84,6 +90,12 @@
       <url>https://github.com/storytold/soundcraft/releases/tag/v0.21.0</url>
       <description>
         <p>SoundCraft v0.21.0 improves MIDI playback reliability across seeks and clip boundaries, adds bus-send pan and mute automation, refines audio callback underrun tracking and metering, and adds French, Spanish, and Simplified Chinese interface translations.</p>
+        <p xml:lang="de">SoundCraft v0.21.0 verbessert die Zuverlässigkeit der MIDI-Wiedergabe bei Sprüngen und Clip-Übergängen, ergänzt Panorama- und Stummschaltungs-Automation für Bus-Sends, verfeinert Underrun-Erfassung und Pegelanzeigen in Audio-Callbacks und bietet nun französische, spanische sowie vereinfacht chinesische Oberflächen.</p>
+        <p xml:lang="es">SoundCraft v0.21.0 mejora la fiabilidad de la reproducción MIDI en saltos y límites de clip, añade automatización de panorama y silencio en envíos de bus, perfecciona la medición y el seguimiento de cortes en callbacks de audio e incorpora traducciones de la interfaz al francés, español y chino simplificado.</p>
+        <p xml:lang="fr">SoundCraft v0.21.0 fiabilise la lecture MIDI lors des déplacements et aux transitions de clips, ajoute l'automatisation du panoramique et du mute sur les départs de bus, affine le suivi des décrochages audio et la mesure des niveaux, et intègre les traductions française, espagnole et chinoise simplifiée de l'interface.</p>
+        <p xml:lang="ja">SoundCraft v0.21.0では、シークやクリップ境界をまたぐMIDI再生の安定性を高め、バスセンドのパンとミュートのオートメーションを追加しました。さらにオーディオコールバックのアンダーラン監視とメータリングを改善し、フランス語・スペイン語・簡体字中国語のUI翻訳を追加しています。</p>
+        <p xml:lang="ko">SoundCraft v0.21.0에서는 탐색(시크) 및 클립 경계 구간에서의 MIDI 재생 안정성을 높이고, 버스 센드 팬·뮤트 오토메이션을 추가했으며, 오디오 콜백 언더런 추적과 미터링을 개선하고 프랑스어·스페인어·중국어(간체) UI 번역을 추가했습니다.</p>
+        <p xml:lang="zh-Hans">SoundCraft v0.21.0 提升了跨跳转与片段边界时的 MIDI 播放稳定性，新增总线发送声像与静音自动化，优化音频回调欠载监测与电平表精度，并新增法语、西班牙语和简体中文界面翻译。</p>
       </description>
     </release>
   </releases>

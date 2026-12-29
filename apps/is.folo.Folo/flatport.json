@@ -24,6 +24,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$49.99",
+        "period": "from-year"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Follow up to 150 feeds with 3 daily AI summaries.",
+          "summary_i18n": {
+            "de": "Bis zu 150 Feeds verfolgen inklusive 3 KI-Zusammenfassungen pro Tag.",
+            "es": "Sigue hasta 150 feeds con 3 resúmenes diarios con IA.",
+            "fr": "Suivez jusqu'à 150 flux avec 3 résumés IA par jour.",
+            "ja": "最大150件のフィード購読と1日3回のAI要約に対応。",
+            "ko": "최대 150개 피드 구독 및 하루 3회 AI 요약 제공.",
+            "zh-Hans": "免费订阅最多 150 个信息源，每日含 3 次 AI 摘要。"
+          }
+        },
+        {
+          "name": "Basic",
+          "amount": "$49.99",
+          "period": "year",
+          "summary": "More feeds, custom lists, and expanded AI reading tools.",
+          "summary_i18n": {
+            "de": "Mehr Feeds, eigene Listen und erweiterte KI-Lesefunktionen.",
+            "es": "Más feeds, listas personalizadas y herramientas de lectura con IA.",
+            "fr": "Plus de flux, listes personnalisées et outils de lecture IA étendus.",
+            "ja": "フィード上限拡大、カスタムリスト、拡張AIリーディング機能。",
+            "ko": "더 많은 피드, 맞춤 목록 및 확장된 AI 읽기 도구 지원.",
+            "zh-Hans": "更多订阅源上限、自定义列表及进阶 AI 阅读工具。"
+          },
+          "prices": {
+            "USD": "$49.99"
+          }
+        },
+        {
+          "name": "Plus",
+          "amount": "$99.99",
+          "period": "year",
+          "summary": "Higher AI limits and priority access to new features.",
+          "summary_i18n": {
+            "de": "Höhere KI-Limits und bevorzugter Zugang zu neuen Funktionen.",
+            "es": "Límites de IA más altos y acceso prioritario a nuevas funciones.",
+            "fr": "Limites IA plus élevées et accès prioritaire aux nouveautés.",
+            "ja": "より高いAI利用上限と新機能への優先アクセス。",
+            "ko": "확대된 AI 사용 한도와 신규 기능 우선 제공.",
+            "zh-Hans": "更高 AI 使用限额，并优先体验新功能。"
+          },
+          "prices": {
+            "USD": "$99.99"
+          }
+        }
+      ],
+      "url": "https://folo.is/pricing"
+    },
     "screenshots": [
       "screenshots/01-article-reader.png",
       "screenshots/02-ai-daily-briefing.png",

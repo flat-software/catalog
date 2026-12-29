@@ -9,5 +9,15 @@
     "Studio Vector avec roue chromatique, réglages de contour et outils d'illustration",
     "Studio Pixel pour la retouche photo non destructive, les filtres dynamiques et l'histogramme RVB",
     "Studio Layout pour les doubles pages éditoriales, maquettes et typographie fluide"
-  ]
+  ],
+  "releases": {
+    "3.3.4.5118": [
+      "Correctifs de sécurité, améliorations d'exportation et gains de stabilité dans les studios Vector, Pixel et Layout :",
+      "• Correction de failles de sécurité lors de l'analyse de fichiers PSD, TGA, EPS et .afphoto forgés (CVE-2026-133510 à CVE-2026-133515).",
+      "• Chargement plus rapide des documents contenant des copies intégrées d'autres documents.",
+      "• Correction des préréglages PDF Passthrough, des exports PNG déterministes, de l'export PDF des motifs de hachures à tiret nul et du positionnement du texte SVG.",
+      "• Correction de plantages dans Fusion HDR, Fusion de mise au point, la modification du fond ou du contour des zones de texte, l'outil Contour sur les symboles et le placement multiple de fichiers RTF par Maj+clic.",
+      "• Rétablissement des curseurs manquants dans les macros paramétrées et de l'option d'impression N-Up \"Remplir la dernière page\", ainsi que diverses améliorations du Scripting SDK et des traductions."
+    ]
+  }
 }

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente de escritorio para APIs offline y compatible con Git</summary>
   <summary xml:lang="fr">Client API de bureau hors ligne et compatible Git</summary>
   <summary xml:lang="ja">オフライン対応・Git親和性の高いデスクトップAPIクライアント</summary>
+  <summary xml:lang="ko">오프라인 우선 Git 친화적 데스크톱 API 클라이언트</summary>
   <summary xml:lang="zh-Hans">离线优先且对 Git 友好的桌面 API 客户端</summary>
   <developer id="app.yaak">
     <name>Mountain Loop</name>
@@ -29,6 +30,8 @@
     <p xml:lang="fr">Travaillez hors ligne avec chiffrement des secrets, variables d'environnement, synchronisation Git et extensions sans compte cloud obligatoire.</p>
     <p xml:lang="ja">YaakはRustとTauriで構築された高速なネイティブAPIクライアントで、REST・GraphQL・gRPC・WebSocket・SSEリクエストに対応します。</p>
     <p xml:lang="ja">暗号化されたシークレット管理、環境変数、Gitディレクトリ同期、プラグイン機能をクラウドアカウント不要のオフライン環境で利用できます。</p>
+    <p xml:lang="ko">Yaak은 Rust와 Tauri로 개발된 빠른 네이티브 데스크톱 API 클라이언트로, REST, GraphQL, gRPC, WebSocket, Server-Sent Events 요청을 체계적으로 관리하고 실행할 수 있습니다.</p>
+    <p xml:lang="ko">필수 클라우드 계정 없이 암호화된 시크릿, 환경 변수, Git 친화적 디렉터리 동기화, 응답 체이닝, 플러그인을 활용해 오프라인으로 작업할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Yaak 是基于 Rust 和 Tauri 打造的轻量级桌面 API 客户端，支持 REST、GraphQL、gRPC、WebSocket 与 Server-Sent Events 请求。</p>
     <p xml:lang="zh-Hans">支持本地加密密钥、环境变量、Git 目录同步与插件扩展，无需强制登录云端账号即可离线使用。</p>
   </description>
@@ -44,6 +47,7 @@
       <caption xml:lang="es">Organiza e inspecciona peticiones REST, GraphQL, gRPC y WebSocket</caption>
       <caption xml:lang="fr">Organisez et inspectez vos requêtes REST, GraphQL, gRPC et WebSocket</caption>
       <caption xml:lang="ja">REST・GraphQL・gRPC・WebSocketリクエストの整理と検証</caption>
+      <caption xml:lang="ko">REST, GraphQL, gRPC, WebSocket 요청을 정리하고 검사하는 작업 공간</caption>
       <caption xml:lang="zh-Hans">高效组织与调试 REST、GraphQL、gRPC 与 WebSocket 请求</caption>
     </screenshot>
     <screenshot>
@@ -53,6 +57,7 @@
       <caption xml:lang="es">Editor de peticiones HTTP con autocompletado de cabeceras y formato JSON</caption>
       <caption xml:lang="fr">Éditeur de requêtes HTTP avec saisie semi-automatique des en-têtes et formatage JSON</caption>
       <caption xml:lang="ja">ヘッダー自動補完とJSONレスポンス整形を備えたHTTPリクエストエディター</caption>
+      <caption xml:lang="ko">스마트 헤더 자동 완성과 JSON 응답 포맷팅을 지원하는 HTTP 요청 편집기</caption>
       <caption xml:lang="zh-Hans">支持请求头自动补全与 JSON 响应格式化的 HTTP 请求编辑器</caption>
     </screenshot>
     <screenshot>
@@ -62,6 +67,7 @@
       <caption xml:lang="es">Inspector en tiempo real de flujos Server-Sent Events con línea temporal</caption>
       <caption xml:lang="fr">Inspecteur de flux Server-Sent Events en temps réel avec chronologie des messages</caption>
       <caption xml:lang="ja">メッセージタイムライン付きのリアルタイムServer-Sent Eventsインスペクター</caption>
+      <caption xml:lang="ko">메시지 타임라인이 포함된 실시간 Server-Sent Events 스트림 인스펙터</caption>
       <caption xml:lang="zh-Hans">带有消息时间线的实时 Server-Sent Events 流检视器</caption>
     </screenshot>
   </screenshots>
@@ -76,6 +82,12 @@
       <url>https://github.com/mountain-loop/yaak/releases/tag/v2026.9.1</url>
       <description>
         <p>Updated the bundled Node.js runtime and HTTP engine to patch a Brotli decoder vulnerability (CVE-2026-111497).</p>
+        <p xml:lang="de">Aktualisierte integrierte Node.js-Laufzeitumgebung und HTTP-Engine zur Behebung einer Sicherheitslücke im Brotli-Decoder (CVE-2026-111497).</p>
+        <p xml:lang="es">Se actualizaron el entorno Node.js integrado y el motor HTTP para corregir una vulnerabilidad en el decodificador Brotli (CVE-2026-111497).</p>
+        <p xml:lang="fr">Mise à jour du moteur HTTP et de l'environnement Node.js intégré pour corriger une faille dans le décodeur Brotli (CVE-2026-111497).</p>
+        <p xml:lang="ja">Brotliデコーダーの脆弱性（CVE-2026-111497）を修正するため、同梱のNode.jsランタイムとHTTPエンジンを更新しました。</p>
+        <p xml:lang="ko">Brotli 디코더 취약점(CVE-2026-111497)을 패치하기 위해 내장 Node.js 런타임과 HTTP 엔진을 업데이트했습니다.</p>
+        <p xml:lang="zh-Hans">更新内置 Node.js 运行时与 HTTP 引擎，以修复 Brotli 解码器安全漏洞（CVE-2026-111497）。</p>
       </description>
     </release>
   </releases>

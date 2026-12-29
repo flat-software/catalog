@@ -8,6 +8,7 @@
   <summary xml:lang="es">Gestor de contraseñas de código abierto y bóveda cifrada para todos tus dispositivos</summary>
   <summary xml:lang="fr">Gestionnaire de mots de passe open source et coffre-fort chiffré pour tous vos appareils</summary>
   <summary xml:lang="ja">すべてのデバイスで使えるオープンソースの暗号化パスワードマネージャー</summary>
+  <summary xml:lang="ko">모든 기기에서 사용하는 오픈소스 암호화 비밀번호 관리자</summary>
   <summary xml:lang="zh-Hans">跨设备同步的开源加密密码管理器</summary>
   <developer id="com.bitwarden">
     <name>Bitwarden Inc.</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Fondé sur un chiffrement à connaissance nulle, Bitwarden prend en charge l'auto-hébergement, l'authentification TOTP, les clés de sécurité et le trousseau du système.</p>
     <p xml:lang="ja">Bitwardenは、ログイン情報、パスキー、セキュアノート、クレジットカード、個人情報をすべてのデバイス間で同期するエンドツーエンド暗号化のオープンソースパスワードマネージャーです。</p>
     <p xml:lang="ja">ゼロ知識暗号化を採用し、セルフホストサーバー、TOTP認証、セキュリティキー、システムキーリング連携に対応しています。</p>
+    <p xml:lang="ko">Bitwarden은 종단간 암호화를 적용한 오픈소스 비밀번호 관리자로, 로그인 정보, 패스키, 보안 노트, 결제 카드, 신원 정보를 모든 기기에서 안전하게 동기화합니다.</p>
+    <p xml:lang="ko">영지식(Zero-Knowledge) 암호화 기반으로 설계되었으며 자체 호스팅 서버, TOTP 인증기, 하드웨어 보안 키, 시스템 키링 연동을 지원합니다.</p>
     <p xml:lang="zh-Hans">Bitwarden 是一款端到端加密的开源密码管理器，可在所有设备间安全同步您的登录凭据、通行密钥、安全笔记、银行卡和身份信息。</p>
     <p xml:lang="zh-Hans">采用零知识加密架构，支持自托管服务器、TOTP 动态验证码、安全密钥以及系统密钥环集成。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Bóveda cifrada de contraseñas de Bitwarden en escritorio</caption>
       <caption xml:lang="fr">Coffre-fort chiffré Bitwarden sur le bureau</caption>
       <caption xml:lang="ja">Bitwardenデスクトップの暗号化パスワード保管庫</caption>
+      <caption xml:lang="ko">Bitwarden 데스크톱의 암호화 비밀번호 보관함</caption>
       <caption xml:lang="zh-Hans">Bitwarden 桌面端加密密码库界面</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Detalles de inicio de sesión con generador de contraseñas, passkeys y códigos TOTP</caption>
       <caption xml:lang="fr">Détails d'identifiant avec générateur de mots de passe, clés d'accès et codes TOTP</caption>
       <caption xml:lang="ja">パスワード生成・パスキー・TOTPコード対応のログイン項目詳細</caption>
+      <caption xml:lang="ko">비밀번호 생성기, 패스키 지원, TOTP 코드가 포함된 로그인 항목 상세 화면</caption>
       <caption xml:lang="zh-Hans">支持密码生成器、通行密钥与 TOTP 验证码的登录凭据详情</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Almacenamiento cifrado de tarjetas de pago con botones de copia rápida</caption>
       <caption xml:lang="fr">Stockage chiffré des cartes de paiement avec copie rapide</caption>
       <caption xml:lang="ja">暗号化された決済カード保管とワンクリックコピー操作</caption>
+      <caption xml:lang="ko">암호화된 결제 카드 보관 및 빠른 복사 컨트롤</caption>
       <caption xml:lang="zh-Hans">加密银行卡存储与快捷复制控制</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2</url>
       <description>
         <p>Bitwarden Desktop 2026.11.2 with security updates, process isolation hardening, and vault performance improvements.</p>
+        <p xml:lang="de">Bitwarden Desktop 2026.11.2 mit Sicherheitsupdates, verstärkter Prozessisolierung und Leistungsverbesserungen für den Tresor.</p>
+        <p xml:lang="es">Bitwarden Desktop 2026.11.2 con actualizaciones de seguridad, aislamiento de procesos reforzado y mejoras de rendimiento en la bóveda.</p>
+        <p xml:lang="fr">Bitwarden Desktop 2026.11.2 avec mises à jour de sécurité, isolation des processus renforcée et meilleures performances du coffre-fort.</p>
+        <p xml:lang="ja">Bitwarden Desktop 2026.11.2。セキュリティアップデート、プロセス分離の強化、保管庫のパフォーマンス改善を含みます。</p>
+        <p xml:lang="ko">Bitwarden Desktop 2026.11.2에서는 보안 업데이트, 프로세스 격리 강화 및 보관함 성능 개선을 제공합니다.</p>
+        <p xml:lang="zh-Hans">Bitwarden Desktop 2026.11.2 带来安全更新、更严格的进程隔离加固以及密码库性能优化。</p>
       </description>
     </release>
   </releases>

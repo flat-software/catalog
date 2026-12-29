@@ -26,6 +26,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$10",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full open-source desktop design app and Free Cloud with your own API keys.",
+          "summary_i18n": {
+            "de": "Vollständige Open-Source-Design-App und Free Cloud mit eigenen API-Schlüsseln.",
+            "es": "App de diseño de código abierto completa y Free Cloud con tus propias claves.",
+            "fr": "Application de design open source complète et Free Cloud avec vos clés API.",
+            "ja": "完全なオープンソースデザインアプリと自分のキーで使えるFree Cloud。",
+            "ko": "전체 오픈소스 디자인 앱 및 개인 API 키를 지원하는 Free Cloud.",
+            "zh-Hans": "完整开源桌面设计应用，免费云端版支持自有 API 密钥。"
+          }
+        },
+        {
+          "name": "Cloud Pro",
+          "amount": "$10",
+          "period": "month",
+          "summary": "Up to 5 editors and hosted AI credits for cloud collaboration.",
+          "summary_i18n": {
+            "de": "Bis zu 5 Bearbeiter und gehostetes KI-Guthaben für Cloud-Zusammenarbeit.",
+            "es": "Hasta 5 editores y créditos de IA alojados para colaborar en la nube.",
+            "fr": "Jusqu'à 5 éditeurs et crédits IA hébergés pour collaborer dans le cloud.",
+            "ja": "最大5名の編集者とホスト型AIクレジットによるクラウド共同編集。",
+            "ko": "최대 5명의 편집자 및 호스팅 AI 크레딧을 제공하는 클라우드 협업.",
+            "zh-Hans": "支持最多 5 位编辑者协作，并包含托管 AI 额度。"
+          },
+          "prices": {
+            "USD": "$10"
+          }
+        },
+        {
+          "name": "Cloud Team",
+          "amount": "$35",
+          "period": "from-month",
+          "summary": "Up to 20 editors and shared team workspaces.",
+          "summary_i18n": {
+            "de": "Bis zu 20 Bearbeiter und gemeinsame Team-Workspaces.",
+            "es": "Hasta 20 editores y espacios de trabajo compartidos para equipos.",
+            "fr": "Jusqu'à 20 éditeurs et espaces de travail partagés en équipe.",
+            "ja": "最大20名の編集者とチーム共有ワークスペースを提供。",
+            "ko": "최대 20명의 편집자 및 팀 공유 워크스페이스 제공.",
+            "zh-Hans": "支持最多 20 位编辑者与团队共享工作区。"
+          },
+          "prices": {
+            "USD": "$35"
+          }
+        }
+      ],
+      "url": "https://openpencil.dev/"
+    },
     "screenshots": [
       "screenshots/screen1.png",
       "screenshots/screen2.png",

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Aplicación de dibujo y diseño CAD 2D y 3D de código abierto en Rust</summary>
   <summary xml:lang="fr">Application de dessin et CAO 2D et 3D open source écrite en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース2D・3D CAD製図アプリケーション</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 2D·3D CAD 제도 애플리케이션</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 2D 与 3D CAD 制图软件</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez et enregistrez des plans DXF et DWG, composez des mises en page en espace papier avec des fenêtres à l'échelle pour tracer en PDF, SVG ou PNG et automatisez vos flux avec la CLI incluse, sans aucune permission réseau.</p>
     <p xml:lang="ja">CADCraftは、使い慣れたコマンドライン、オブジェクトスナップ、レイヤー、寸法、ハッチング、表、ブロックを備えた純粋なRust製の高速オープンソースCAD製図ツールです。</p>
     <p xml:lang="ja">DXFおよびDWG図面を開いて保存し、縮尺付きビューポートを備えたペーパー空間レイアウトからPDF・SVG・PNGへ出力できます。内蔵CLIによる自動化に対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">CADCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 CAD 제도 애플리케이션으로, 친숙한 명령줄, 객체 스냅, 레이어, 치수, 해치, 표, 블록 기능을 갖추고 있습니다.</p>
+    <p xml:lang="ko">DXF와 DWG 도면을 열고 저장할 수 있으며, 축척 뷰포트가 포함된 도면 공간 레이아웃을 구성해 PDF, SVG, PNG로 출력하고 내장 CLI로 워크플로를 자동화할 수 있습니다. 네트워크 권한은 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">CADCraft 是一款用纯 Rust 从零编写的高速开源计算机辅助设计与制图应用，提供熟悉的命令行、对象捕捉、图层、尺寸标注、图案填充、表格与图块功能。</p>
     <p xml:lang="zh-Hans">支持打开与保存 DXF 和 DWG 图纸，在图纸空间排布带比例视口的打印布局并导出 PDF、SVG 或 PNG，内置命令行自动化工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Plano de apartamento con muros sombreados, tabla de superficies, cotas y panel de capas</caption>
       <caption xml:lang="fr">Plan d'appartement avec murs hachurés, tableau des surfaces, cotes et panneau Calques</caption>
       <caption xml:lang="ja">壁ハッチング、部屋面積表、寸法線、レイヤーパネルを備えた集合住宅の平面図</caption>
+      <caption xml:lang="ko">해치 벽체, 실별 일람표, 치수선, 레이어 패널이 표시된 아파트 평면도</caption>
       <caption xml:lang="zh-Hans">带墙体填充、房间面积表、建筑标注与图层面板的公寓平面图</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Plano mecánico de soporte de montaje con vista frontal, sección sombreada y cajetín</caption>
       <caption xml:lang="fr">Plan mécanique d'un support de fixation avec vue de face, coupe hachurée et cartouche</caption>
       <caption xml:lang="ja">正面図、ハッチング付き断面図、表題欄を含む機械部品ブラケットの図面</caption>
+      <caption xml:lang="ko">정면도, 해치 단면도, 표제란이 포함된 기계 장착 브래킷 도면</caption>
       <caption xml:lang="zh-Hans">包含主视图、剖面填充视图与标题栏的机械安装支架零件图</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Hoja de presentación A1 en espacio papel con ventana gráfica a escala lista para trazar a PDF</caption>
       <caption xml:lang="fr">Feuille de mise en page A1 en espace papier avec fenêtre à l'échelle prête à tracer en PDF</caption>
       <caption xml:lang="ja">PDF出力向けに縮尺ビューポートを配置したペーパー空間のA1レイアウト用紙</caption>
+      <caption xml:lang="ko">PDF 출력을 위해 축척 뷰포트를 배치한 도면 공간 A1 레이아웃 시트</caption>
       <caption xml:lang="zh-Hans">配备比例视口、可直接导出打印为 PDF 的图纸空间 A1 布局</caption>
     </screenshot>
   </screenshots>
@@ -84,6 +90,12 @@
       <url>https://github.com/storytold/cadcraft/releases/tag/v0.22.1</url>
       <description>
         <p>CADCraft v0.22.1 adds in-place xref editing (REFEDIT), polyline FILLET/CHAMFER and OFFSETGAPTYPE corner handling, drawing locks and WHOHAS, JIS and Japanese plot paper sizes, SCALE Reference with copy, and responsive Linux file dialogs.</p>
+        <p xml:lang="de">CADCraft v0.22.1 bietet direkte XRef-Bearbeitung (REFEDIT), Polylinien-FILLET/CHAMFER und OFFSETGAPTYPE-Eckenbehandlung, Zeichnungssperren und WHOHAS, JIS- und japanische Plotpapierformate, SCALE Reference mit Kopieroption sowie reaktionsschnelle Linux-Dateidialoge.</p>
+        <p xml:lang="es">CADCraft v0.22.1 añade edición in situ de referencias externas (REFEDIT), gestión de esquinas FILLET/CHAMFER en polilíneas y OFFSETGAPTYPE, bloqueos de dibujo y WHOHAS, tamaños de papel de trazado JIS y japoneses, SCALE Reference con copia y cuadros de diálogo de archivos más ágiles en Linux.</p>
+        <p xml:lang="fr">CADCraft v0.22.1 ajoute l'édition sur place des références externes (REFEDIT), les congés/chanfreins de polylignes (FILLET/CHAMFER) et la gestion des angles OFFSETGAPTYPE, le verrouillage de dessins et WHOHAS, les formats de papier JIS et japonais, SCALE Reference avec copie et des boîtes de dialogue de fichiers plus réactives sous Linux.</p>
+        <p xml:lang="ja">CADCraft v0.22.1では、外部参照のインプレイス編集（REFEDIT）、ポリラインのFILLET/CHAMFERとOFFSETGAPTYPEによるコーナー処理、図面ロックとWHOHAS、JISおよび日本規格のプロット用紙サイズ、コピー対応のSCALE Reference、応答性の高いLinuxファイルダイアログを追加しました。</p>
+        <p xml:lang="ko">CADCraft v0.22.1에서는 내부 편집 외부 참조(REFEDIT), 폴리라인 FILLET/CHAMFER 및 OFFSETGAPTYPE 모서리 처리, 도면 잠금 및 WHOHAS, JIS 및 일본 출력 용지 크기, 복사 포함 SCALE 참조 기능과 반응형 Linux 파일 대화 상자를 추가했습니다.</p>
+        <p xml:lang="zh-Hans">CADCraft v0.22.1 新增外部参照在位编辑（REFEDIT）、多段线 FILLET/CHAMFER 与 OFFSETGAPTYPE 拐角处理、图纸锁定与 WHOHAS、JIS 及日本绘图纸张尺寸、支持复制的 SCALE Reference，以及响应更快的 Linux 文件对话框。</p>
       </description>
     </release>
   </releases>

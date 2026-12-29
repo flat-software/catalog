@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente ultrarrápido de correo y calendario de código abierto en Rust</summary>
   <summary xml:lang="fr">Client open source ultra-rapide de messagerie et calendrier écrit en Rust</summary>
   <summary xml:lang="ja">Rust製の超高速オープンソースメール＆カレンダークライアント</summary>
+  <summary xml:lang="ko">Rust로 만든 초고속 오픈소스 이메일 및 캘린더 클라이언트</summary>
   <summary xml:lang="zh-Hans">基于 Rust 编写的超高速开源邮件与日历客户端</summary>
   <developer id="email.hyperbox">
     <name>Hyperbox Contributors</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Unifiez plusieurs comptes e-mail, consultez vos agendas côte à côte, triez vos fils avec des raccourcis style Vim et travaillez hors ligne sans lourdeur de navigateur.</p>
     <p xml:lang="ja">Hyperboxは、キーボード中心のワークフロー、コマンドパレット、瞬時の全文検索を備えたRust製の高速ローカルファーストメール＆カレンダークライアントです。</p>
     <p xml:lang="ja">複数のメールアカウントを統合し、カレンダーを並べて表示しながら、Vim風ショートカットでスレッドを素早く処理でき、オフラインでも軽快に動作します。</p>
+    <p xml:lang="ko">Hyperbox는 키보드 중심 워크플로, 명령 팔레트 탐색, 즉각적인 전문 검색을 갖춘 Rust 기반의 빠른 로컬 우선 데스크톱 이메일·캘린더 클라이언트입니다.</p>
+    <p xml:lang="ko">여러 이메일 계정을 하나로 통합하고, 캘린더를 나란히 확인하며, Vim 스타일 단축키로 메일 스레드를 정리하고, 브라우저 부담 없이 오프라인에서도 생산성을 유지할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Hyperbox 是一款以本地优先与键盘效率为核心的 Rust 开源桌面邮件与日历客户端，配备命令面板与即时全文搜索。</p>
     <p xml:lang="zh-Hans">支持多账户统一收件箱、并排日历视图与 Vim 风格快捷键，无需浏览器内核开销即可流畅离线办公。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Bandeja de entrada y lectura de mensajes de Hyperbox en modo oscuro</caption>
       <caption xml:lang="fr">Boîte de réception et lecture des messages Hyperbox en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのHyperbox受信トレイとメッセージ表示</caption>
+      <caption xml:lang="ko">다크 모드의 Hyperbox 받은편지함과 메시지 보기 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的 Hyperbox 收件箱与邮件阅读视图</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Bandeja de entrada y lectura de mensajes de Hyperbox en modo claro</caption>
       <caption xml:lang="fr">Boîte de réception et lecture des messages Hyperbox en mode clair</caption>
       <caption xml:lang="ja">ライトモードのHyperbox受信トレイとメッセージ表示</caption>
+      <caption xml:lang="ko">라이트 모드의 Hyperbox 받은편지함과 메시지 보기 화면</caption>
       <caption xml:lang="zh-Hans">浅色模式下的 Hyperbox 收件箱与邮件阅读视图</caption>
     </screenshot>
   </screenshots>
@@ -68,7 +73,19 @@
       <description>
         <ul>
           <li>Custom HTML signatures now display and send remote HTTPS images cleanly.</li>
+          <li xml:lang="de">Benutzerdefinierte HTML-Signaturen zeigen und versenden entfernte HTTPS-Bilder jetzt zuverlässig.</li>
+          <li xml:lang="es">Las firmas HTML personalizadas ahora muestran y envían correctamente imágenes HTTPS remotas.</li>
+          <li xml:lang="fr">Les signatures HTML personnalisées affichent et envoient désormais proprement les images HTTPS distantes.</li>
+          <li xml:lang="ja">カスタム HTML 署名でリモートの HTTPS 画像が正しく表示・送信されるよう修正。</li>
+          <li xml:lang="ko">사용자 지정 HTML 서명에서 원격 HTTPS 이미지가 깔끔하게 표시되고 전송되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">自定义 HTML 签名现可正常显示并发送远程 HTTPS 图片。</li>
           <li>Additional attachment download fixes and stability improvements.</li>
+          <li xml:lang="de">Weitere Korrekturen beim Herunterladen von Anhängen sowie allgemeine Stabilitätsverbesserungen.</li>
+          <li xml:lang="es">Correcciones adicionales al descargar archivos adjuntos y mejoras generales de estabilidad.</li>
+          <li xml:lang="fr">Correctifs supplémentaires pour le téléchargement des pièces jointes et améliorations de stabilité.</li>
+          <li xml:lang="ja">添付ファイルダウンロードの追加修正と安定性の向上。</li>
+          <li xml:lang="ko">첨부 파일 다운로드 오류 수정 및 전반적인 안정성 개선을 적용했습니다.</li>
+          <li xml:lang="zh-Hans">修复更多附件下载问题，并进一步提升整体稳定性。</li>
         </ul>
       </description>
     </release>
@@ -76,6 +93,12 @@
       <url>https://github.com/daedlock/hyperbox/releases/tag/v0.1.80</url>
       <description>
         <p>Hyperbox v0.1.80 with dual-arch Linux releases, command palette refinements, and calendar improvements.</p>
+        <p xml:lang="de">Hyperbox v0.1.80 mit Linux-Builds für x86_64 und ARM64, verfeinerter Befehlspalette und Kalenderverbesserungen.</p>
+        <p xml:lang="es">Hyperbox v0.1.80 con compilaciones de Linux para x86_64 y ARM64, mejoras en la paleta de comandos y novedades en el calendario.</p>
+        <p xml:lang="fr">Hyperbox v0.1.80 avec paquets Linux x86_64 et ARM64, ajustements de la palette de commandes et améliorations du calendrier.</p>
+        <p xml:lang="ja">x86_64・ARM64 両対応の Linux ビルド、コマンドパレットの改良、カレンダー機能の改善を含む Hyperbox v0.1.80 です。</p>
+        <p xml:lang="ko">듀얼 아키텍처 Linux 릴리스, 명령 팔레트 다듬기, 캘린더 개선 사항이 포함된 Hyperbox v0.1.80입니다.</p>
+        <p xml:lang="zh-Hans">Hyperbox v0.1.80 带来 x86_64 与 ARM64 双架构 Linux 版本，并优化了命令面板与日历体验。</p>
       </description>
     </release>
   </releases>

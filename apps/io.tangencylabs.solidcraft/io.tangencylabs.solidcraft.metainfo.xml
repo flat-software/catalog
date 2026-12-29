@@ -8,6 +8,7 @@
   <summary xml:lang="es">CAD 3D paramétrico de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">CAO 3D paramétrique open source écrite en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース・パラメトリック3D CAD</summary>
+  <summary xml:lang="ko">Rust로 만든 오픈소스 파라메트릭 3D CAD</summary>
   <summary xml:lang="zh-Hans">基于 Rust 开发的开源参数化 3D CAD</summary>
   <developer id="io.tangencylabs">
     <name>Tangency Labs</name>
@@ -29,6 +30,8 @@
     <p xml:lang="fr">Esquissez des profils 2D contraints, extrudez des solides, modifiez l'historique paramétrique et importez ou exportez en STEP, IGES, STL et 3MF hors ligne.</p>
     <p xml:lang="ja">SolidCraftは、GPUアクセラレーション対応ビューポートを備えた純粋なRust製の高速オープンソース・パラメトリック3D CADです。</p>
     <p xml:lang="ja">拘束付き2Dスケッチ、押し出し、履歴ベースのパラメトリック編集、STEP/IGES/STL/3MF入出力をクラウド不要のオフライン環境で行えます。</p>
+    <p xml:lang="ko">SolidCraft는 하드웨어 가속 Vulkan/OpenGL 뷰포트를 갖춘 순수 Rust 기반의 빠르고 가벼운 오픈소스 파라메트릭 3D CAD 앱입니다.</p>
+    <p xml:lang="ko">기하학적 구속조건으로 2D 프로파일을 스케치하고, 솔리드를 돌출·로프트하며, 파라메트릭 피처 타임라인을 편집하고, 클라우드 종속 없이 오프라인에서 STEP, IGES, STL, 3MF 모델을 가져오고 내보낼 수 있습니다.</p>
     <p xml:lang="zh-Hans">SolidCraft 是一款采用纯 Rust 编写、支持 GPU 加速视口的快速开源参数化 3D CAD 软件。</p>
     <p xml:lang="zh-Hans">支持带几何约束的 2D 草图绘制、实体拉伸、特征时间线编辑，并可完全离线导入导出 STEP、IGES、STL 和 3MF 模型。</p>
   </description>
@@ -45,6 +48,7 @@
       <caption xml:lang="es">Modelado paramétrico de piezas 3D en modo oscuro</caption>
       <caption xml:lang="fr">Modélisation paramétrique 3D en mode sombre</caption>
       <caption xml:lang="ja">ダークモードでのパラメトリック3D部品モデリング</caption>
+      <caption xml:lang="ko">다크 모드의 파라메트릭 3D 부품 모델링 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的参数化 3D 零件建模</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -54,6 +58,7 @@
       <caption xml:lang="es">Visor y línea de tiempo en tema claro</caption>
       <caption xml:lang="fr">Vue 3D et chronologie en thème clair</caption>
       <caption xml:lang="ja">ライトテーマのビューポートと機能タイムライン</caption>
+      <caption xml:lang="ko">라이트 테마 뷰포트와 피처 타임라인</caption>
       <caption xml:lang="zh-Hans">浅色主题视口与特征时间线</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -63,6 +68,7 @@
       <caption xml:lang="es">Extrusión interactiva de bocetos y restricciones</caption>
       <caption xml:lang="fr">Extrusion interactive d'esquisse et contraintes</caption>
       <caption xml:lang="ja">対話的なスケッチ押し出しと拘束編集</caption>
+      <caption xml:lang="ko">대화형 스케치 돌출과 구속조건 편집</caption>
       <caption xml:lang="zh-Hans">交互式草图拉伸与几何约束</caption>
     </screenshot>
   </screenshots>
@@ -78,7 +84,19 @@
       <description>
         <ul>
           <li>Section Analysis cuts can now follow a face, axis, or plane and span two holes or three points.</li>
+          <li xml:lang="de">Schnitte in der Schnittanalyse können jetzt einer Fläche, Achse oder Ebene folgen sowie zwei Bohrungen oder drei Punkte verbinden.</li>
+          <li xml:lang="es">Los cortes de Análisis de sección ahora pueden seguir una cara, un eje o un plano, y extenderse entre dos orificios o tres puntos.</li>
+          <li xml:lang="fr">Les coupes de l'analyse en coupe peuvent désormais suivre une face, un axe ou un plan, et passer par deux perçages ou trois points.</li>
+          <li xml:lang="ja">断面解析のカットで、面・軸・平面に沿った指定や、2 つの穴・3 点を結ぶ指定に対応。</li>
+          <li xml:lang="ko">단면 분석(Section Analysis) 절단이 이제 면, 축, 평면을 따라가거나 두 개의 구멍 또는 세 점을 잇도록 지정할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">截面分析（Section Analysis）剖切现支持沿面、轴或基准面定位，也可跨两个孔位或三点生成截面。</li>
           <li>Move/Copy now supports right-clicking a face to place the gizmo at the clicked point.</li>
+          <li xml:lang="de">Beim Verschieben/Kopieren lässt sich das Gizmo nun per Rechtsklick auf eine Fläche direkt am angeklickten Punkt platzieren.</li>
+          <li xml:lang="es">Mover/Copiar ahora permite hacer clic derecho en una cara para colocar el gizmo justo en el punto pulsado.</li>
+          <li xml:lang="fr">L'outil Déplacer/Copier permet désormais un clic droit sur une face pour positionner le gizmo exactement au point cliqué.</li>
+          <li xml:lang="ja">移動/コピー機能で面を右クリックし、クリックした位置に直接ギズモを配置できるようになりました。</li>
+          <li xml:lang="ko">이동/복사(Move/Copy)에서 면을 우클릭해 클릭한 지점에 기즈모를 배치하는 기능을 지원합니다.</li>
+          <li xml:lang="zh-Hans">移动/复制（Move/Copy）现支持右键点击模型表面，将操作控件精准放置于点击位置。</li>
         </ul>
       </description>
     </release>
@@ -86,6 +104,12 @@
       <url>https://github.com/tangency-labs/solidcraft/releases/tag/v0.73.0</url>
       <description>
         <p>Added Inset Surface trimming along sheet edges along with continued parametric modeling, sketching, and stability improvements.</p>
+        <p xml:lang="de">Trimmung für versetzte Flächen entlang von Flächenkanten ergänzt sowie laufende Verbesserungen bei parametrischer Modellierung, Skizzieren und Stabilität.</p>
+        <p xml:lang="es">Se añadió el recorte de superficie desplazada a lo largo de los bordes de láminas, junto con mejoras continuas en modelado paramétrico, bocetado y estabilidad.</p>
+        <p xml:lang="fr">Ajout du découpage de surface décalée le long des arêtes de tôle, ainsi que des améliorations continues de la modélisation paramétrique, de l'esquisse et de la stabilité.</p>
+        <p xml:lang="ja">シートエッジに沿ったインセットサーフェスのトリミングを追加し、パラメトリックモデリング、スケッチ機能、安定性を継続的に改善しました。</p>
+        <p xml:lang="ko">시트 가장자리를 따라 다듬는 Inset Surface 트리밍 기능과 함께 파라메트릭 모델링, 스케칭, 안정성 개선을 적용했습니다.</p>
+        <p xml:lang="zh-Hans">新增沿片体边缘的内嵌曲面（Inset Surface）修剪功能，并持续优化参数化建模、草图绘制与整体稳定性。</p>
       </description>
     </release>
   </releases>

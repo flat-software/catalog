@@ -8,6 +8,7 @@
   <summary xml:lang="es">Diseñador procedural de materiales PBR basado en nodos de código abierto en Rust</summary>
   <summary xml:lang="fr">Concepteur nodal de matériaux PBR procéduraux open source écrit en Rust</summary>
   <summary xml:lang="ja">ノードグラフでPBRマテリアルを作成するRust製のオープンソース・プロシージャル設計ツール</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 노드 기반 절차적 PBR 머티리얼 디자이너</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源节点式程序化 PBR 材质设计器</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Combinez bruits, motifs, déformations, filtres, histogrammes et nœuds de hauteur vers normales pour exporter vos cartes de couleur de base, normales, rugosité, métallique, hauteur, émission et occlusion ambiante en PNG, EXR, TGA, JPEG ou TIFF, avec CLI incluse et sans permission réseau.</p>
     <p xml:lang="ja">MaterialCraftは、純粋なRustでゼロから書かれた高速なオープンソースのプロシージャルマテリアルデザイナーです。ノードグラフと同期した2D・3DリアルタイムプレビューでシームレスなPBRマテリアルを構築できます。</p>
     <p xml:lang="ja">ノイズ、パターン、ワープ、フィルター、ヒストグラム、ハイト・法線変換ノードを組み合わせてベースカラー、法線、ラフネス、メタリック、ハイト、エミッシブ、AOマップをPNG・EXR・TGA・JPEG・TIFFで書き出せ、内蔵CLI付きでネットワーク権限も不要です。</p>
+    <p xml:lang="ko">MaterialCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 절차적 머티리얼 디자이너로, 실시간 노드 그래프와 동기화된 2D·3D 미리보기를 통해 타일링 가능한 PBR 머티리얼을 제작할 수 있습니다.</p>
+    <p xml:lang="ko">노이즈, 패턴, 워프, 필터, 히스토그램, 하이트-투-노멀 노드를 조합해 베이스 컬러, 노멀, 거칠기, 메탈릭, 하이트, 발광, 앰비언트 오클루전 맵을 PNG, EXR, TGA, JPEG, TIFF로 내보낼 수 있으며 내장 CLI와 완전 오프라인 작업을 지원합니다.</p>
     <p xml:lang="zh-Hans">MaterialCraft 是一款用纯 Rust 从零编写的高速开源程序化材质设计工具，通过可视化节点图与同步 2D/3D 实时预览创作可无缝平铺的 PBR 材质。</p>
     <p xml:lang="zh-Hans">自由组合噪波、图案、扭曲、滤镜、直方图与高度转法线节点，将基础色、法线、粗糙度、金属度、高度、自发光与环境光遮蔽贴图导出为 PNG、EXR、TGA、JPEG 或 TIFF，内置命令行工具且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Grafo de nodos procedural de pared de ladrillo con vista previa 3D PBR en vivo, vista 2D e histograma</caption>
       <caption xml:lang="fr">Graphe nodal procédural de mur de briques avec aperçu 3D PBR en direct, vue 2D et histogramme</caption>
       <caption xml:lang="ja">ライブ3D PBRプレビュー、2Dテクスチャ表示、ヒストグラムを備えたレンガ壁のノードグラフ</caption>
+      <caption xml:lang="ko">실시간 3D PBR 미리보기, 2D 텍스처 뷰, 히스토그램이 표시된 절차적 벽돌 벽 노드 그래프</caption>
       <caption xml:lang="zh-Hans">程序化砖墙节点图，同步展示实时 3D PBR 预览、2D 贴图视图与直方图</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Material procedural de roca volcánica emisiva con grietas incandescentes sobre un cubo 3D redondeado</caption>
       <caption xml:lang="fr">Graphe de roche volcanique émissive aux fissures incandescentes sur un cube 3D arrondi</caption>
       <caption xml:lang="ja">丸角3Dキューブ上で発光する亀裂を描画したエミッシブ溶岩マテリアルグラフ</caption>
+      <caption xml:lang="ko">3D 둥근 큐브에 빛나는 균열로 렌더링된 발광 용암석 머티리얼 그래프</caption>
       <caption xml:lang="zh-Hans">在 3D 圆角立方体上渲染炽热裂缝的自发光熔岩材质节点图</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Material de adoquines con musgo mostrando múltiples canales PBR de salida y parámetros del grafo</caption>
       <caption xml:lang="fr">Matériau de pavés moussus illustrant les sorties PBR multicanaux et les paramètres du graphe</caption>
       <caption xml:lang="ja">マルチ出力PBRチャンネルとグラフパラメータを表示する苔むした石畳マテリアル</caption>
+      <caption xml:lang="ko">멀티 출력 PBR 채널과 그래프 파라미터를 보여주는 이끼 낀 조약돌 바닥 머티리얼</caption>
       <caption xml:lang="zh-Hans">展示多通道 PBR 输出与节点图参数的苔藓石板地面材质</caption>
     </screenshot>
   </screenshots>
@@ -87,6 +93,12 @@
       <url>https://github.com/storytold/materialcraft/releases/tag/v0.5.0</url>
       <description>
         <p>MaterialCraft v0.5.0 adds 3D viewport alpha transparency, wire selection, swapping, and rerouting, a Levels histogram editor with range handles, explorer context-menu output export, and complete Arabic UI localization.</p>
+        <p xml:lang="de">MaterialCraft v0.5.0 ergänzt Alpha-Transparenz im 3D-Viewport, das Auswählen, Tauschen und Umleiten von Verbindungen, einen Tonwert-Histogrammeditor mit Bereichsreglern, den Ausgaben-Export über das Kontextmenü im Explorer sowie eine vollständige arabische Benutzeroberfläche.</p>
+        <p xml:lang="es">MaterialCraft v0.5.0 añade transparencia alfa en la vista 3D, selección, intercambio y redirección de conexiones, un editor de histograma de Niveles con controles de rango, exportación de salidas desde el menú contextual del explorador y traducción completa de la interfaz al árabe.</p>
+        <p xml:lang="fr">MaterialCraft v0.5.0 ajoute la transparence alpha dans la vue 3D, la sélection, l'échange et le routage des connexions, un éditeur d'histogramme Niveaux avec poignées de plage, l'export de sorties depuis le menu contextuel de l'explorateur ainsi qu'une interface complète en arabe.</p>
+        <p xml:lang="ja">MaterialCraft v0.5.0では、3Dビューポートでのアルファ透過、ワイヤーの選択・入れ替え・リルート、範囲ハンドル付きのレベルヒストグラムエディタ、エクスプローラーのコンテキストメニューからの出力書き出し、完全なアラビア語UI翻訳を追加しました。</p>
+        <p xml:lang="ko">MaterialCraft v0.5.0에서는 3D 뷰포트 알파 투명도, 와이어 선택·교체·경로 재지정, 범위 핸들이 있는 레벨 히스토그램 에디터, 탐색기 컨텍스트 메뉴 출력 내보내기 및 완전한 아랍어 UI 번역을 추가했습니다.</p>
+        <p xml:lang="zh-Hans">MaterialCraft v0.5.0 新增 3D 视口 Alpha 透明显示、节点连线选择/交换与重路由、带范围滑块的色阶直方图编辑器、资源管理器右键菜单导出输出，以及完整的阿拉伯语界面本地化。</p>
       </description>
     </release>
   </releases>

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Procesador de textos DOCX nativo de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">Traitement de texte natif DOCX open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソースDOCXネイティブ・ワードプロセッサ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 DOCX 네이티브 워드 프로세서</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源原生 DOCX 文字处理软件</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez et modifiez des documents DOCX, ODT, RTF, HTML et Markdown, exportez des PDF nets et automatisez vos conversions avec wordcraft-cli, entièrement hors ligne et sans permission réseau.</p>
     <p xml:lang="ja">WordCraftは、親しみやすいリボンUI、ライブスタイルギャラリー、表、変更履歴、参考資料、差し込み印刷を備えた純粋なRust製の高速オープンソース文書作成ソフトです。</p>
     <p xml:lang="ja">DOCX、ODT、RTF、HTML、Markdown文書の編集や高精細なPDF出力、wordcraft-cliによる自動変換に対応し、ネットワーク権限なしで完全オフライン動作します。</p>
+    <p xml:lang="ko">WordCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 워드 프로세서로, 친숙한 리본 인터페이스, 실시간 스타일 갤러리, 표, 변경 내용 추적, 참고 자료, 편지 병합 기능을 제공합니다.</p>
+    <p xml:lang="ko">DOCX, ODT, RTF, HTML, Markdown 문서를 열고 편집하며 선명한 PDF로 내보낼 수 있고, wordcraft-cli로 변환 작업을 자동화할 수 있습니다. 네트워크 권한 없이 완전 오프라인으로 동작합니다.</p>
     <p xml:lang="zh-Hans">WordCraft 是一款用纯 Rust 从零编写的高速开源文字处理软件，提供熟悉的功能区界面、实时样式库、表格、修订跟踪、目录引用与邮件合并功能。</p>
     <p xml:lang="zh-Hans">支持打开与编辑 DOCX、ODT、RTF、HTML 和 Markdown 文档，导出高清 PDF 并通过 wordcraft-cli 自动化转换，全程离线运行且无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Editor de documentos en modo claro con cinta Inicio, estilos en vivo y panel de navegación</caption>
       <caption xml:lang="fr">Éditeur de documents en mode clair avec ruban Accueil, styles en direct et volet de navigation</caption>
       <caption xml:lang="ja">ホームリボン、ライブスタイル、ナビゲーションペインを備えたライトモードの文書編集画面</caption>
+      <caption xml:lang="ko">홈 리본 메뉴, 실시간 스타일, 탐색 창이 표시된 라이트 모드 문서 편집기</caption>
       <caption xml:lang="zh-Hans">浅色模式下的文档编辑界面，包含开始功能区、实时样式与导航窗格</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Interfaz en modo oscuro con la cinta Insertar y marcas de formato visibles</caption>
       <caption xml:lang="fr">Interface en mode sombre avec le ruban Insertion et les marques de mise en forme</caption>
       <caption xml:lang="ja">挿入リボンと編集記号を表示したダークモードのインターフェース</caption>
+      <caption xml:lang="ko">삽입 리본 메뉴와 서식 기호가 표시된 다크 모드 인터페이스</caption>
       <caption xml:lang="zh-Hans">深色模式界面，展示插入功能区与格式标记</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Pestaña Diseño con temas de documento, estilos tipográficos y marcas de agua</caption>
       <caption xml:lang="fr">Onglet Création avec thèmes de document, jeux typographiques et filigranes de page</caption>
       <caption xml:lang="ja">ドキュメントテーマ、書体プリセット、透かしを設定できるデザインタブ</caption>
+      <caption xml:lang="ko">문서 테마, 타이포그래피 프리셋, 페이지 워터마크가 포함된 디자인 탭</caption>
       <caption xml:lang="zh-Hans">设计选项卡，提供文档主题、排版预设与页面水印设置</caption>
     </screenshot>
   </screenshots>
@@ -83,6 +89,12 @@
       <url>https://github.com/storytold/wordcraft/releases/tag/v0.22.0</url>
       <description>
         <p>WordCraft v0.22.0 adds opening and saving embedded document files, improves Compare, mail merge, table layout, and right-to-left text handling, and ships dual-arch Linux releases.</p>
+        <p xml:lang="de">WordCraft v0.22.0 ermöglicht das Öffnen und Speichern eingebetteter Dokumentdateien, verbessert Dokumentvergleich, Serienbriefe, Tabellenlayout und Rechts-nach-links-Texte und erscheint als Linux-Version für x86_64 und ARM64.</p>
+        <p xml:lang="es">WordCraft v0.22.0 permite abrir y guardar archivos incrustados en documentos, mejora la comparación de documentos, la combinación de correspondencia, el diseño de tablas y el texto de derecha a izquierda, e incluye versiones Linux para x86_64 y ARM64.</p>
+        <p xml:lang="fr">WordCraft v0.22.0 permet d'ouvrir et d'enregistrer des documents incorporés, améliore la comparaison, le publipostage, la mise en page des tableaux et la gestion des textes de droite à gauche, et propose des versions Linux pour x86_64 et ARM64.</p>
+        <p xml:lang="ja">WordCraft v0.22.0では、埋め込みドキュメントファイルの開閉と保存に対応し、文書比較・差し込み印刷・表レイアウト・右から左へのテキスト処理を改善しました。x86_64・ARM64両対応のLinux版を提供しています。</p>
+        <p xml:lang="ko">WordCraft v0.22.0에서는 포함된(임베디드) 문서 파일 열기 및 저장 기능을 추가하고, 문서 비교, 편지 병합, 표 레이아웃 및 오른쪽에서 왼쪽(RTL) 텍스트 처리를 개선했으며 듀얼 아키텍처 Linux 릴리스를 제공합니다.</p>
+        <p xml:lang="zh-Hans">WordCraft v0.22.0 新增打开与保存嵌入式文档文件的支持，优化文档比较、邮件合并、表格排版与从右到左文本处理，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
   </releases>

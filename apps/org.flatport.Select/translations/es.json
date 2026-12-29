@@ -9,5 +9,16 @@
     "Diseño web adaptable en modo oscuro con Auto Layout, tipografía y cursores en vivo",
     "Inspección Dev Mode en modo oscuro con medidas, Code Connect y recursos",
     "Ilustración vectorial con pinceles personalizados, pluma y colaboración en tiempo real"
-  ]
+  ],
+  "releases": {
+    "0.27.0": [
+      "Se cambió la base upstream a figma-linux-next (Electron 45.6.1 / Chromium 156, soporte nativo para Wayland).",
+      "• Se añadieron herramientas MCP para inspeccionar y comparar el historial de versiones (get_version_tree, get_version_diff y get_versions paginado).",
+      "• Se reforzaron la persistencia de ajustes, la combinación de parámetros de Chromium, el escapado del controlador de URL y la actualización en vivo de la caché fontDirs.",
+      "• Se corrigieron fugas de memoria al cerrar ventanas y excepciones al cerrarlas desde el gestor de ventanas.",
+      "• Se corrigió el ciclo de vida del cierre de sesión y de la pestaña Comunidad.",
+      "• Se mejoró el aislamiento de preload, IPC, permisos y tokens.",
+      "• Se resolvieron tiempos de espera en la captura MCP, observadores de archivos duplicados y recursión en el controlador de protocolo figma://."
+    ]
+  }
 }

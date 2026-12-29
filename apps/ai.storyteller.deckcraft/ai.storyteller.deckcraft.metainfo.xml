@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio de presentaciones y diapositivas de código abierto en Rust</summary>
   <summary xml:lang="fr">Studio de présentation et de diaporamas open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース・プレゼンテーション作成スタジオ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 프레젠테이션·슬라이드 스튜디오</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源演示文稿与幻灯片工作室</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez et enregistrez des présentations PowerPoint (.pptx), importez d'anciens fichiers .ppt et exportez des PDF à texte sélectionnable, des images ou des GIF animés en local avec la CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">DeckCraftは、スライドマスター、テーマ、図形、グラフ、表、変形トランジション、アニメーション、全画面発表者ビューを備えた純粋なRust製の高速オープンソース・プレゼンテーション作成ツールです。</p>
     <p xml:lang="ja">PowerPoint形式（.pptx）の開閉や旧.pptファイルの読み込みに対応し、テキスト選択可能なPDF、画像、アニメーションGIFを内蔵CLIとともにローカルで書き出せ、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">DeckCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 프레젠테이션 스튜디오로, 슬라이드 마스터, 테마, 도형, 차트, 표, 모핑(Morph) 화면 전환, 애니메이션, 전체 화면 발표자 보기를 지원합니다.</p>
+    <p xml:lang="ko">PowerPoint .pptx 파일을 열고 저장할 수 있으며 구형 .ppt 파일 가져오기와 텍스트 선택 가능한 PDF, 이미지, 애니메이션 GIF 로컬 내보내기를 지원합니다. 내장 CLI를 포함하며 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">DeckCraft 是一款用纯 Rust 从零编写的高速开源演示文稿工作室，内置幻灯片母版、主题、形状、图表、表格、平滑切换、动画效果以及全屏演讲者视图。</p>
     <p xml:lang="zh-Hans">支持直接打开与保存 PowerPoint .pptx 文件、导入旧版 .ppt 演示文稿，并在本地导出可选中文字的 PDF、图片或动态 GIF，附带命令行工具且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Editor de diapositivas en modo claro con cinta de herramientas, miniaturas por sección, diagrama de proceso y notas</caption>
       <caption xml:lang="fr">Éditeur de diapositives en thème clair avec ruban, miniatures par section, diagramme de processus et notes</caption>
       <caption xml:lang="ja">リボンツールバー、セクション別サムネイル、プロセス図、スピーカーノートを備えたライトモードの編集画面</caption>
+      <caption xml:lang="ko">리본 도구 모음, 구역 썸네일, 프로세스 다이어그램, 발표자 노트가 표시된 라이트 모드 슬라이드 편집기</caption>
       <caption xml:lang="zh-Hans">浅色模式幻灯片编辑器，包含功能区工具栏、分节缩略图、流程图与演讲者备注</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Espacio de trabajo en modo oscuro mostrando una diapositiva con gráfico de barras nativo</caption>
       <caption xml:lang="fr">Espace de travail en mode sombre affichant une diapositive avec graphique en barres natif</caption>
       <caption xml:lang="ja">ネイティブの集合縦棒グラフを表示するダークモードのスライド編集画面</caption>
+      <caption xml:lang="ko">네이티브 묶은 세로 막대형 차트가 표시된 다크 모드 슬라이드 작업 공간</caption>
       <caption xml:lang="zh-Hans">深色模式下展示原生分组柱状图的幻灯片编辑界面</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Vista Clasificador de diapositivas con miniaturas y etiquetas de transición en cada diapositiva</caption>
       <caption xml:lang="fr">Vue Trieuse de diapositives présentant les miniatures et les transitions de chaque diapositive</caption>
       <caption xml:lang="ja">各スライドのサムネイルとトランジション種別を一覧表示するスライド一覧ビュー</caption>
+      <caption xml:lang="ko">슬라이드별 전환 효과 라벨과 함께 썸네일을 한눈에 보는 여러 슬라이드 보기 격자</caption>
       <caption xml:lang="zh-Hans">集中展示幻灯片缩略图与各页切换效果标签的幻灯片浏览视图</caption>
     </screenshot>
   </screenshots>
@@ -83,6 +89,12 @@
       <url>https://github.com/storytold/deckcraft/releases/tag/v0.21.0</url>
       <description>
         <p>DeckCraft v0.21.0 adds German, French, and Spanish interface translations via craft-i18n, ports the interface onto craft-ui, introduces non-blocking file dialogs, configurable PDF export resolution, and hardened Flatpak sandboxing.</p>
+        <p xml:lang="de">DeckCraft v0.21.0 bringt deutsche, französische und spanische Oberflächenübersetzungen über craft-i18n, stellt die Oberfläche auf craft-ui um, führt nicht blockierende Dateidialoge, eine einstellbare PDF-Exportauflösung sowie eine verstärkte Flatpak-Isolierung ein.</p>
+        <p xml:lang="es">DeckCraft v0.21.0 añade traducciones de la interfaz al alemán, francés y español mediante craft-i18n, migra la interfaz a craft-ui e introduce diálogos de archivos no bloqueantes, resolución configurable para la exportación a PDF y un aislamiento Flatpak reforzado.</p>
+        <p xml:lang="fr">DeckCraft v0.21.0 ajoute les traductions allemande, française et espagnole de l'interface via craft-i18n, migre l'interface vers craft-ui et introduit des boîtes de dialogue de fichiers non bloquantes, une résolution d'export PDF réglable ainsi qu'une isolation Flatpak renforcée.</p>
+        <p xml:lang="ja">DeckCraft v0.21.0では、craft-i18nによるドイツ語・フランス語・スペイン語のUI翻訳を追加し、インターフェースをcraft-uiへ移行しました。さらに、操作を妨げないファイルダイアログ、設定可能なPDF書き出し解像度、強化されたFlatpakサンドボックスを導入しています。</p>
+        <p xml:lang="ko">DeckCraft v0.21.0에서는 craft-i18n을 통한 독일어·프랑스어·스페인어 UI 번역과 craft-ui 기반 인터페이스 전환, 비차단 파일 대화 상자, 설정 가능한 PDF 내보내기 해상도, 강화된 Flatpak 샌드박싱을 도입했습니다.</p>
+        <p xml:lang="zh-Hans">DeckCraft v0.21.0 通过 craft-i18n 新增德语、法语和西班牙语界面翻译，将界面迁移至 craft-ui，并引入非阻塞文件对话框、可自定义分辨率的 PDF 导出以及更严格的 Flatpak 隔离保护。</p>
       </description>
     </release>
   </releases>

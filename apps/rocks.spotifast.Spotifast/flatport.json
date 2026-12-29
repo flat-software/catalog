@@ -25,6 +25,58 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "subscription",
+      "free_tier": false,
+      "headline": {
+        "amount": "$12.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Spotify Premium Individual",
+          "amount": "$12.99",
+          "period": "month",
+          "summary": "Free open-source client, but playback requires a Spotify Premium account.",
+          "summary_i18n": {
+            "de": "Kostenloser Open-Source-Client; die Wiedergabe erfordert Spotify Premium.",
+            "es": "Cliente de código abierto gratuito, pero requiere Spotify Premium para reproducir.",
+            "fr": "Client open source gratuit, mais la lecture nécessite Spotify Premium.",
+            "ja": "無料オープンソースクライアントですが、再生にはSpotify Premiumが必要です。",
+            "ko": "무료 오픈소스 클라이언트이나 음악 재생에는 Spotify Premium 계정이 필요합니다.",
+            "zh-Hans": "客户端本身免费开源，但播放音乐需要 Spotify Premium 账号。"
+          },
+          "prices": {
+            "USD": "$12.99",
+            "EUR": "€12.99",
+            "GBP": "£12.99",
+            "JPY": "¥1,080",
+            "KRW": "₩11,990"
+          }
+        },
+        {
+          "name": "Spotify Premium Family",
+          "amount": "$21.99",
+          "period": "month",
+          "summary": "Up to 6 Spotify Premium accounts usable with Spotifast.",
+          "summary_i18n": {
+            "de": "Bis zu 6 Spotify-Premium-Konten für die Nutzung mit Spotifast.",
+            "es": "Hasta 6 cuentas de Spotify Premium compatibles con Spotifast.",
+            "fr": "Jusqu'à 6 comptes Spotify Premium utilisables avec Spotifast.",
+            "ja": "Spotifastで使える最大6つのSpotify Premiumアカウント。",
+            "ko": "Spotifast에서 사용할 수 있는 최대 6개 Spotify Premium 계정.",
+            "zh-Hans": "包含最多 6 个可用于 Spotifast 的 Spotify Premium 账号。"
+          },
+          "prices": {
+            "USD": "$21.99",
+            "EUR": "€21.99",
+            "GBP": "£21.99",
+            "JPY": "¥1,880"
+          }
+        }
+      ],
+      "url": "https://www.spotify.com/us/premium/"
+    },
     "screenshots": [
       "screenshots/screenshot1.png",
       "screenshots/screenshot2.png",

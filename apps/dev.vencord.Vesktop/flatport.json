@@ -25,6 +25,70 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Open-source Discord client with all free Discord features.",
+          "summary_i18n": {
+            "de": "Open-Source-Discord-Client mit allen kostenlosen Discord-Funktionen.",
+            "es": "Cliente de Discord de código abierto con todas las funciones gratuitas.",
+            "fr": "Client Discord open source avec toutes les fonctions gratuites de Discord.",
+            "ja": "Discordの無料機能をすべて使えるオープンソースクライアント。",
+            "ko": "Discord의 모든 무료 기능을 제공하는 오픈소스 클라이언트.",
+            "zh-Hans": "开源 Discord 客户端，完整支持 Discord 全部免费功能。"
+          }
+        },
+        {
+          "name": "Discord Nitro Basic",
+          "amount": "$2.99",
+          "period": "month",
+          "summary": "Optional Discord subscription for custom emoji and 50 MB uploads.",
+          "summary_i18n": {
+            "de": "Optionales Discord-Abo für eigene Emojis und 50-MB-Uploads.",
+            "es": "Suscripción opcional de Discord con emojis personalizados y subidas de 50 MB.",
+            "fr": "Abonnement Discord optionnel pour émojis personnalisés et envois de 50 Mo.",
+            "ja": "カスタム絵文字と50MBファイル送信を追加する任意のDiscordサブスクリプション。",
+            "ko": "맞춤 이모지 및 50MB 업로드를 위한 선택형 Discord 구독.",
+            "zh-Hans": "可选 Discord 订阅，解锁自定义表情与 50 MB 上传。"
+          },
+          "prices": {
+            "USD": "$2.99",
+            "EUR": "€2.99",
+            "JPY": "¥350",
+            "KRW": "₩3,500"
+          }
+        },
+        {
+          "name": "Discord Nitro",
+          "amount": "$9.99",
+          "period": "month",
+          "summary": "Optional Discord subscription for HD streaming and 500 MB uploads.",
+          "summary_i18n": {
+            "de": "Optionales Discord-Abo für HD-Streaming und 500-MB-Uploads.",
+            "es": "Suscripción opcional de Discord con transmisión HD y subidas de 500 MB.",
+            "fr": "Abonnement Discord optionnel pour streaming HD et envois de 500 Mo.",
+            "ja": "HD配信と500MBアップロードに対応する任意のDiscordサブスクリプション。",
+            "ko": "HD 스트리밍 및 500MB 업로드를 위한 선택형 Discord 구독.",
+            "zh-Hans": "可选 Discord 订阅，解锁高清直播与 500 MB 文件上传。"
+          },
+          "prices": {
+            "USD": "$9.99",
+            "EUR": "€9.99",
+            "JPY": "¥1,050",
+            "KRW": "₩9,800"
+          }
+        }
+      ],
+      "url": "https://discord.com/nitro"
+    },
     "screenshots": [
       "screenshots/01-vencord-settings.png"
     ]

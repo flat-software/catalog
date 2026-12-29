@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio de pintura de texturas 3D PBR de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">Studio de peinture de textures 3D PBR open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソース3D PBRテクスチャペイントスタジオ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 3D PBR 텍스처 페인팅 스튜디오</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 3D PBR 纹理绘制工作室</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez vos modèles glTF/GLB, FBX, COLLADA, USD, Alembic, OBJ, PLY et STL, peignez simultanément couleur de base, rugosité, métallique, normales et hauteur, exportez vos textures en PNG, EXR, TGA, JPEG ou TIFF et scriptez vos flux via la CLI incluse sans aucune permission réseau.</p>
     <p xml:lang="ja">TextureCraftは、純粋なRustでゼロから書かれた高速なオープンソース3Dテクスチャペイントソフトです。3D・2D UV分割ビューポート、PBRレイヤー構成、マスク、塗りつぶし、メッシュマップベイクを備えています。</p>
     <p xml:lang="ja">glTF/GLB、FBX、COLLADA、USD、Alembic、OBJ、PLY、STLモデルを開き、ベースカラー・ラフネス・メタリック・法線・ハイトを同時にペイント可能。PNG、EXR、TGA、JPEG、TIFF出力と内蔵CLIに対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">TextureCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 3D 텍스처 페인터로, 분할된 3D·2D UV 뷰포트, 레이어 PBR 머티리얼 스택, 마스크, 채우기, 메시 맵 베이킹을 제공합니다.</p>
+    <p xml:lang="ko">glTF/GLB, FBX, COLLADA, USD, Alembic, OBJ, PLY, STL 메시를 불러와 베이스 컬러, 거칠기, 메탈릭, 노멀, 하이트 채널을 동시에 페인팅하고 PNG, EXR, TGA, JPEG, TIFF 텍스처 세트로 내보낼 수 있습니다. 내장 CLI로 워크플로를 자동화할 수 있으며 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">TextureCraft 是一款用纯 Rust 从零编写的高速开源 3D 纹理绘制工具，提供 3D 与 2D UV 双视口、分层 PBR 材质堆栈、蒙版、填充与网格贴图烘焙功能。</p>
     <p xml:lang="zh-Hans">支持打开 glTF/GLB、FBX、COLLADA、USD、Alembic、OBJ、PLY 与 STL 模型，同步绘制基础色、粗糙度、金属度、法线与高度通道，支持导出 PNG、EXR、TGA、JPEG 与 TIFF 贴图集并内置命令行工具，完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de trabajo 3D y UV 2D en modo oscuro con biblioteca de materiales PBR y pila de capas</caption>
       <caption xml:lang="fr">Espace de peinture 3D et UV 2D en mode sombre avec bibliothèque de matériaux PBR et pile de calques</caption>
       <caption xml:lang="ja">PBRマテリアルライブラリとレイヤー構成を備えたダークモードの3D・2D UVペイント画面</caption>
+      <caption xml:lang="ko">PBR 머티리얼 라이브러리와 레이어 스택이 표시된 다크 모드 3D·2D UV 페인팅 작업 공간</caption>
       <caption xml:lang="zh-Hans">深色模式下的 3D 与 2D UV 绘制工作区，包含 PBR 材质库与图层面板</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Espacio de trabajo en modo claro mostrando una televisión retro con materiales PBR por capas</caption>
       <caption xml:lang="fr">Espace de peinture en mode clair présentant un téléviseur rétro avec matériaux PBR en couches</caption>
       <caption xml:lang="ja">レトロなテレビモデルにPBRマテリアルを重ねたライトモードのペイント画面</caption>
+      <caption xml:lang="ko">레이어 PBR 머티리얼이 적용된 빈티지 TV 메시를 보여주는 라이트 모드 페인팅 작업 공간</caption>
       <caption xml:lang="zh-Hans">浅色模式下的绘制工作区，展示复古电视机模型与分层 PBR 材质效果</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Vista de horneado de mapas de malla para normales, oclusión ambiental, curvatura y grosor</caption>
       <caption xml:lang="fr">Mode de baking de cartes de maillage pour normales, occlusion ambiante, courbure et épaisseur</caption>
       <caption xml:lang="ja">法線・アンビエントオクルージョン・曲率・厚みマップを生成するメッシュマップベイク画面</caption>
+      <caption xml:lang="ko">노멀, 앰비언트 오클루전, 곡률, 두께 맵을 생성하는 메시 맵 베이킹 작업 공간</caption>
       <caption xml:lang="zh-Hans">用于烘焙法线、环境光遮蔽、曲率与厚度贴图的网格贴图烘焙界面</caption>
     </screenshot>
   </screenshots>
@@ -98,6 +104,12 @@
       <url>https://github.com/storytold/texturecraft/releases/tag/v0.7.4</url>
       <description>
         <p>TextureCraft v0.7.4 adds individual autosave copy recovery, multi-set bake settings editing, drag-and-drop resource import, customizable viewport zoom and shortcuts, and faster GPU-accelerated packed glTF ORM export.</p>
+        <p xml:lang="de">TextureCraft v0.7.4 ergänzt die Wiederherstellung einzelner Autosave-Kopien, das gemeinsame Bearbeiten von Bake-Einstellungen über mehrere Sets, den Ressourcenimport per Drag-and-Drop, anpassbaren Viewport-Zoom und Tastenkürzel sowie einen schnelleren GPU-beschleunigten Export gepackter glTF-ORM-Maps.</p>
+        <p xml:lang="es">TextureCraft v0.7.4 añade recuperación individual de copias de autoguardado, edición conjunta de ajustes de horneado en varios conjuntos, importación de recursos por arrastrar y soltar, zoom de visor y atajos personalizables, y exportación más rápida con aceleración GPU de mapas glTF ORM empaquetados.</p>
+        <p xml:lang="fr">TextureCraft v0.7.4 ajoute la récupération individuelle des sauvegardes automatiques, l'édition groupée des paramètres de baking sur plusieurs jeux, l'import de ressources par glisser-déposer, le zoom et les raccourcis personnalisables de la vue 3D ainsi qu'un export glTF ORM empaqueté plus rapide grâce à l'accélération GPU.</p>
+        <p xml:lang="ja">TextureCraft v0.7.4では、個別の自動保存コピーからの復元、複数セットにわたるベイク設定の一括編集、ドラッグ＆ドロップによるリソース取り込み、カスタマイズ可能なビューポートズームとショートカット、GPUアクセラレーションによる高速なパック済みglTF ORM書き出しを追加しました。</p>
+        <p xml:lang="ko">TextureCraft v0.7.4에서는 개별 자동 저장 사본 복구, 멀티 세트 베이크 설정 편집, 드래그 앤 드롭 리소스 가져오기, 사용자 지정 가능한 뷰포트 줌·단축키와 더 빠른 GPU 가속 패킹 glTF ORM 내보내기를 추가했습니다.</p>
+        <p xml:lang="zh-Hans">TextureCraft v0.7.4 新增独立自动保存副本恢复、多材质集烘焙设置批量编辑、资源拖拽导入、可自定义视口缩放与快捷键，以及更快的 GPU 加速打包 glTF ORM 导出。</p>
       </description>
     </release>
   </releases>

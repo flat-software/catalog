@@ -37,7 +37,83 @@
       "es": "Instala Cursor de forma limpia en equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps, manteniendo privada tu carpeta personal sin dar acceso total al disco.",
       "fr": "Installez Cursor proprement sur les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps, tout en préservant votre dossier personnel sans accès complet au disque.",
       "ja": "Intel・AMD・ARM の各パソコンにすっきり導入でき、モダンなディスプレイでの高精細表示と他のアプリと一緒の自動更新に対応。システム全体へのファイル権限を与えずに個人フォルダのプライバシーを守ります。",
-      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上轻松安装 Cursor，享有现代显示器的清晰缩放与统一自动更新，同时保护个人目录隐私，无需授予完整文件系统访问权限。"
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上轻松安装 Cursor，享有现代显示器的清晰缩放与统一自动更新，同时保护个人目录隐私，无需授予完整文件系统访问权限。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 최신 디스플레이의 선명한 배율 조정과 자동 업데이트로 Cursor를 깔끔하게 사용할 수 있습니다. 전체 파일 시스템 대신 필요한 범위만 접근해 홈 디렉터리를 안전하게 보호합니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$8",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Core code editor with limited AI completions and agent requests.",
+          "summary_i18n": {
+            "de": "Code-Editor mit begrenzten KI-Vervollständigungen und Agent-Anfragen.",
+            "es": "Editor de código con autocompletado y solicitudes de agente IA limitadas.",
+            "fr": "Éditeur de code avec complétions IA et requêtes d'agent limitées.",
+            "ja": "制限付きAI補完とエージェント機能を備えた基本コードエディタ。",
+            "ko": "제한된 AI 자동완성 및 에이전트 요청이 포함된 기본 코드 에디터.",
+            "zh-Hans": "核心代码编辑器，含有限量的 AI 补全与智能体请求。"
+          }
+        },
+        {
+          "name": "Plus",
+          "amount": "$8",
+          "period": "month",
+          "summary": "Higher AI code completion and chat limits for everyday coding.",
+          "summary_i18n": {
+            "de": "Höhere Limits für KI-Codevervollständigung und Chat im Alltag.",
+            "es": "Límites más altos de autocompletado y chat de IA para programar a diario.",
+            "fr": "Limites plus élevées pour la complétion et le chat IA au quotidien.",
+            "ja": "日常開発向けにAI補完とチャットの上限を拡大。",
+            "ko": "일상 코딩을 위한 확대된 AI 자동완성 및 채팅 한도.",
+            "zh-Hans": "提升日常编码的 AI 代码补全与对话额度。"
+          },
+          "prices": {
+            "USD": "$8"
+          }
+        },
+        {
+          "name": "Premium",
+          "amount": "$30",
+          "period": "month",
+          "summary": "Expanded frontier AI models and multi-step agent workflows.",
+          "summary_i18n": {
+            "de": "Erweiterte Top-KI-Modelle und mehrstufige Agent-Workflows.",
+            "es": "Modelos de IA avanzados ampliados y flujos de trabajo con agentes.",
+            "fr": "Accès étendu aux modèles IA avancés et aux workflows d'agents.",
+            "ja": "最先端AIモデルの拡張利用とマルチステップのエージェント機能。",
+            "ko": "확장된 최신 프런티어 AI 모델 및 에이전트 워크플로 지원.",
+            "zh-Hans": "扩展前沿 AI 模型额度与多步骤智能体工作流。"
+          },
+          "prices": {
+            "USD": "$30"
+          }
+        },
+        {
+          "name": "Super",
+          "amount": "$100",
+          "period": "month",
+          "summary": "High-volume AI usage built for heavy agentic development.",
+          "summary_i18n": {
+            "de": "Hohes KI-Nutzungsvolumen für intensive KI-gestützte Entwicklung.",
+            "es": "Alto volumen de uso de IA para desarrollo intensivo con agentes.",
+            "fr": "Volume d'utilisation IA élevé pour le développement intensif par agents.",
+            "ja": "ヘビーなAIコーディング向けの大容量利用プラン。",
+            "ko": "집중적인 AI 코딩 작업을 위한 대용량 사용 한도.",
+            "zh-Hans": "专为高强度 AI 编程与智能体开发打造的大容量额度。"
+          },
+          "prices": {
+            "USD": "$100"
+          }
+        }
+      ],
+      "url": "https://cursor.com/pricing"
     },
     "screenshots": [
       "screenshots/01-dark.png",

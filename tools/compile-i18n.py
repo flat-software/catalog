@@ -46,9 +46,44 @@ def compile_app(app_dir: Path, check_only: bool = False) -> bool:
             if XML_LANG in cap.attrib:
                 shot.remove(cap)
 
+    releases_by_version: dict[str, list[ET.Element]] = {}
+    for rel in root.findall("./releases/release"):
+        rdesc = rel.find("description")
+        if rdesc is not None:
+            for child in list(rdesc):
+                if XML_LANG in child.attrib:
+                    rdesc.remove(child)
+                elif child.tag == "ul":
+                    for li in list(child):
+                        if XML_LANG in li.attrib:
+                            child.remove(li)
+        ver = rel.attrib.get("version", "").strip()
+        if ver:
+            releases_by_version.setdefault(ver, []).append(rel)
+
+    # Snapshot base English release slots before inserting localized siblings
+    release_slots: dict[int, list[tuple[ET.Element, ET.Element, str]]] = {}
+    for rel_list in releases_by_version.values():
+        for rel in rel_list:
+            rdesc = rel.find("description")
+            if rdesc is None:
+                continue
+            slots: list[tuple[ET.Element, ET.Element, str]] = []
+            for child in list(rdesc):
+                if child.tag == "p":
+                    slots.append((rdesc, child, "p"))
+                elif child.tag == "ul":
+                    for li in list(child):
+                        if li.tag == "li":
+                            slots.append((child, li, "li"))
+            release_slots[id(rel)] = slots
+
     # Locate base <summary> index
     children = list(root)
     summary_idx = next((i for i, el in enumerate(children) if el.tag == "summary"), None)
+
+    # Track insertion offsets for release slots across locales
+    slot_inserted_count: dict[tuple[int, int], int] = {}
 
     for lf in lang_files:
         lang = lf.stem
@@ -72,6 +107,42 @@ def compile_app(app_dir: Path, check_only: bool = False) -> bool:
                 if cap_text:
                     c_el = ET.SubElement(shot, "caption", {XML_LANG: lang})
                     c_el.text = str(cap_text).strip()
+
+        if "releases" in data and isinstance(data["releases"], dict):
+            for ver, raw_notes in data["releases"].items():
+                if not isinstance(raw_notes, list) or not raw_notes:
+                    continue
+                for rel in releases_by_version.get(str(ver).strip(), []):
+                    rdesc = rel.find("description")
+                    if rdesc is None:
+                        continue
+                    slots = release_slots.get(id(rel), [])
+                    cleaned = [str(item).strip() for item in raw_notes if str(item).strip()]
+                    if not cleaned:
+                        continue
+                    if len(cleaned) == len(slots):
+                        for idx, (text, (parent, base_el, tag)) in enumerate(zip(cleaned, slots)):
+                            if tag == "li" and text.startswith("• "):
+                                text = text[2:].strip()
+                            el = ET.Element(tag, {XML_LANG: lang})
+                            el.text = text
+                            base_pos = list(parent).index(base_el)
+                            offset = slot_inserted_count.get((id(rel), idx), 0) + 1
+                            parent.insert(base_pos + offset, el)
+                            slot_inserted_count[(id(rel), idx)] = offset
+                    else:
+                        fallback_ul: ET.Element | None = None
+                        for text in cleaned:
+                            if text.startswith("• "):
+                                if fallback_ul is None:
+                                    existing_uls = rdesc.findall("ul")
+                                    fallback_ul = existing_uls[-1] if existing_uls else ET.SubElement(rdesc, "ul")
+                                li_el = ET.SubElement(fallback_ul, "li", {XML_LANG: lang})
+                                li_el.text = text[2:].strip()
+                            else:
+                                fallback_ul = None
+                                p_el = ET.SubElement(rdesc, "p", {XML_LANG: lang})
+                                p_el.text = text
 
     ET.indent(tree, space="  ")
     rendered = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"

@@ -27,7 +27,68 @@
       "es": "Descarga el lanzador nativo oficial de Linux al instalar, verifica su huella digital y ofrece aceleración gráfica por hardware y compatibilidad con mandos manteniendo privadas tus carpetas personales.",
       "fr": "Télécharge le lanceur natif officiel pour Linux à l'installation, vérifie son empreinte numérique et prend en charge l'accélération graphique matérielle et les manettes tout en gardant vos dossiers personnels privés.",
       "ja": "インストール時に公式の Linux ネイティブランチャーを取得して署名を検証し、個人フォルダを保護しながらハードウェア GPU アクセラレーションとコントローラーに対応します。",
-      "zh-Hans": "安装时自动获取官方原生 Linux 启动器并校验数字指纹，提供硬件 GPU 加速与手柄支持，同时保护你的个人文件夹隐私。"
+      "zh-Hans": "安装时自动获取官方原生 Linux 启动器并校验数字指纹，提供硬件 GPU 加速与手柄支持，同时保护你的个人文件夹隐私。",
+      "ko": "설치 시 공식 네이티브 Linux 런처를 다운로드해 디지털 지문을 검증하며, 개인 폴더를 안전하게 보호한 상태에서 하드웨어 GPU와 컨트롤러를 바로 지원합니다."
+    },
+    "pricing": {
+      "model": "in-app-purchases",
+      "free_tier": true,
+      "headline": {
+        "amount": "$0.99",
+        "period": "from-one-time"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full multiplayer air, ground, and naval combat with earnable vehicles.",
+          "summary_i18n": {
+            "de": "Vollständige Luft-, Land- und Seeschlachten mit freispielbaren Fahrzeugen.",
+            "es": "Combate multijugador aéreo, terrestre y naval completo con vehículos desbloqueables.",
+            "fr": "Combats multijoueurs aériens, terrestres et navals avec véhicules à débloquer.",
+            "ja": "空・陸・海のマルチプレイ戦闘と開発可能な兵器を無料でプレイ。",
+            "ko": "해금 가능한 장비로 즐기는 공중·지상·해상 멀티플레이 전투.",
+            "zh-Hans": "免费畅玩完整海陆空多人对战，载具均可通过游玩解锁。"
+          }
+        },
+        {
+          "name": "Golden Eagles",
+          "amount": "$0.99",
+          "period": "from-one-time",
+          "summary": "Optional in-game currency packs for vehicles, crew, and cosmetics.",
+          "summary_i18n": {
+            "de": "Optionale Spielwährungspakete für Fahrzeuge, Besatzung und Kosmetik.",
+            "es": "Paquetes opcionales de moneda del juego para vehículos y personalización.",
+            "fr": "Packs optionnels de monnaie en jeu pour véhicules, équipages et cosmétiques.",
+            "ja": "兵器や搭乗員、カスタマイズに使える任意のゲーム内通貨パック。",
+            "ko": "장비, 승무원 및 치장 아이템용 선택형 게임 내 재화 팩.",
+            "zh-Hans": "可选游戏内货币礼包，用于载具、乘员与外观定制。"
+          },
+          "prices": {
+            "USD": "$0.99",
+            "EUR": "€0.99"
+          }
+        },
+        {
+          "name": "Premium Account",
+          "amount": "$7.49",
+          "period": "from-one-time",
+          "summary": "Faster research and Silver Lions; 20–180 day packs and vehicle bundles.",
+          "summary_i18n": {
+            "de": "Schnellere Forschung und mehr Silver Lions; 20–180-Tage-Pakete und Bundles.",
+            "es": "Investigación y Silver Lions más rápidos; paquetes de 20 a 180 días y lotes.",
+            "fr": "Recherche et Silver Lions accélérés ; packs de 20 à 180 jours et lots.",
+            "ja": "研究とシルバーライオン獲得を加速する20〜180日パックや兵器バンドル。",
+            "ko": "연구 속도 및 실버 라이온 보너스 제공(20~180일 팩 및 장비 번들).",
+            "zh-Hans": "加速研发与银狮获取；含 20 至 180 天礼包及载具组合包。"
+          },
+          "prices": {
+            "USD": "$7.49",
+            "EUR": "€7.49"
+          }
+        }
+      ],
+      "url": "https://store.gaijin.net/"
     },
     "screenshots": [
       "screenshots/screenshot1.jpg",
