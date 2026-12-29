@@ -14,6 +14,10 @@ on:
     - cron: "0 7 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -48,9 +52,10 @@ jobs:
           yarn install --immutable
           yarn build
           yarn typecheck
+          yarn cf:prepare
           if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
-            yarn cf deploy dist/client --force
+            yarn cf deploy --prebuilt --force
           else
-            yarn cf deploy dist/client --dry-run
-            echo "::warning::CF_API_TOKEN is not set on this repo; verified static assets dry-run only."
+            yarn cf deploy --prebuilt --dry-run
+            echo "::warning::CF_API_TOKEN is not set on this repo; verified prebuilt Worker + assets dry-run only."
           fi
