@@ -14,7 +14,12 @@ on:
         default: ""
         type: string
       release_tag:
-        description: "Optional GitHub Release tag (may be a draft release) containing pre-built trailer bundle tarball(s) to sync to R2"
+        description: "Optional GitHub Release tag (may be a draft release) containing a raw source video (with release_asset) or pre-built bundle tarball(s)"
+        required: false
+        default: ""
+        type: string
+      release_asset:
+        description: "Optional asset filename inside release_tag to download as the raw source video for transcoding on GitHub Actions"
         required: false
         default: ""
         type: string
@@ -44,10 +49,11 @@ jobs:
           APP_ID: ${{ inputs.app_id }}
           SOURCE_URL: ${{ inputs.source_url }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_ASSET: ${{ inputs.release_asset }}
           START_SEC: ${{ inputs.start_sec }}
           DURATION_SEC: ${{ inputs.duration_sec }}
         run: |
-          if [ -n "$RELEASE_TAG" ]; then
+          if [ -n "$RELEASE_TAG" ] && [ -z "$RELEASE_ASSET" ]; then
             echo "Mode: sync pre-built trailer bundle(s) from release $RELEASE_TAG"
             exit 0
           fi
@@ -55,8 +61,8 @@ jobs:
             echo "::error::Invalid app_id: $APP_ID"
             exit 1
           fi
-          if [[ ! "$SOURCE_URL" =~ ^https?:// ]]; then
-            echo "::error::source_url must start with http:// or https://"
+          if [ -z "$RELEASE_ASSET" ] && [[ ! "$SOURCE_URL" =~ ^https?:// ]]; then
+            echo "::error::source_url must start with http:// or https:// (or pass release_tag + release_asset)"
             exit 1
           fi
           python3 - <<'PY'
@@ -71,7 +77,7 @@ jobs:
           PY
 
       - name: Sync pre-built trailer bundle(s) from GitHub Release to R2
-        if: ${{ inputs.release_tag != '' }}
+        if: ${{ inputs.release_tag != '' && inputs.release_asset == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
@@ -122,46 +128,55 @@ jobs:
           echo "Synced all pre-built trailer bundles to $R2_MEDIA_URI/"
 
       - name: Install ffmpeg (and yt-dlp when needed)
-        if: ${{ inputs.release_tag == '' }}
+        if: ${{ inputs.release_tag == '' || inputs.release_asset != '' }}
         id: fetch
         env:
+          GH_TOKEN: ${{ github.token }}
           SOURCE_URL: ${{ inputs.source_url }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_ASSET: ${{ inputs.release_asset }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg webp
 
           mkdir -p /tmp/trailer-src
-          URL_NO_QUERY="${SOURCE_URL%%\?*}"
-          URL_LOWER="$(echo "$URL_NO_QUERY" | tr '[:upper:]' '[:lower:]')"
-
-          if [[ "$URL_LOWER" =~ \.(mp4|webm|mkv|mov|m4v)$ ]]; then
-            echo "Downloading direct media URL..."
-            SRC_FILE="/tmp/trailer-src/source.${URL_LOWER##*.}"
-            curl -fsSL --retry 3 --retry-all-errors "$SOURCE_URL" -o "$SRC_FILE"
+          if [ -n "$RELEASE_TAG" ] && [ -n "$RELEASE_ASSET" ]; then
+            echo "Downloading source asset $RELEASE_ASSET from release $RELEASE_TAG..."
+            gh release download "$RELEASE_TAG" --pattern "$RELEASE_ASSET" --dir /tmp/trailer-src
+            SRC_FILE="/tmp/trailer-src/$RELEASE_ASSET"
           else
-            echo "Installing yt-dlp to fetch official video URL..."
-            curl -fsSL --retry 3 --retry-all-errors \
-              "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp" \
-              -o /tmp/yt-dlp
-            chmod +x /tmp/yt-dlp
-            /tmp/yt-dlp \
-              --no-playlist \
-              -f "bestvideo[height<=2160][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=2160]+bestaudio/best[height<=2160]/best" \
-              --merge-output-format mp4 \
-              -o "/tmp/trailer-src/source.%(ext)s" \
-              "$SOURCE_URL"
-            SRC_FILE="$(find /tmp/trailer-src -maxdepth 1 -type f -name 'source.*' | head -n 1)"
+            URL_NO_QUERY="${SOURCE_URL%%\?*}"
+            URL_LOWER="$(echo "$URL_NO_QUERY" | tr '[:upper:]' '[:lower:]')"
+
+            if [[ "$URL_LOWER" =~ \.(mp4|webm|mkv|mov|m4v)$ ]]; then
+              echo "Downloading direct media URL..."
+              SRC_FILE="/tmp/trailer-src/source.${URL_LOWER##*.}"
+              curl -fsSL --retry 3 --retry-all-errors "$SOURCE_URL" -o "$SRC_FILE"
+            else
+              echo "Installing yt-dlp to fetch official video URL..."
+              curl -fsSL --retry 3 --retry-all-errors \
+                "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp" \
+                -o /tmp/yt-dlp
+              chmod +x /tmp/yt-dlp
+              /tmp/yt-dlp \
+                --no-playlist \
+                -f "bestvideo[height<=2160][ext=mp4]+bestaudio[ext=m4a]/bestvideo[height<=2160]+bestaudio/best[height<=2160]/best" \
+                --merge-output-format mp4 \
+                -o "/tmp/trailer-src/source.%(ext)s" \
+                "$SOURCE_URL"
+              SRC_FILE="$(find /tmp/trailer-src -maxdepth 1 -type f -name 'source.*' | head -n 1)"
+            fi
           fi
 
           if [ -z "$SRC_FILE" ] || [ ! -s "$SRC_FILE" ]; then
-            echo "::error::Failed to download source video from $SOURCE_URL"
+            echo "::error::Failed to download source video"
             exit 1
           fi
           echo "Downloaded source video: $SRC_FILE ($(stat -c%s "$SRC_FILE") bytes)"
           echo "source_file=$SRC_FILE" >> "$GITHUB_OUTPUT"
 
       - name: Transcode adaptive HLS + VP9 WebM fallback + WebP poster
-        if: ${{ inputs.release_tag == '' }}
+        if: ${{ inputs.release_tag == '' || inputs.release_asset != '' }}
         id: prepare
         env:
           APP_ID: ${{ inputs.app_id }}
@@ -185,7 +200,7 @@ jobs:
           echo "bundle_dir=trailer-out/$HASH10" >> "$GITHUB_OUTPUT"
 
       - name: Sync trailer bundle to Cloudflare R2
-        if: ${{ inputs.release_tag == '' }}
+        if: ${{ inputs.release_tag == '' || inputs.release_asset != '' }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -236,7 +251,7 @@ jobs:
           echo "Synced trailer bundle to $R2_TRAILER_URI/"
 
       - name: Write copy-paste snippets to Step Summary
-        if: ${{ inputs.release_tag == '' }}
+        if: ${{ inputs.release_tag == '' || inputs.release_asset != '' }}
         env:
           APP_ID: ${{ inputs.app_id }}
           HASH10: ${{ steps.prepare.outputs.hash }}
@@ -300,7 +315,7 @@ jobs:
           PY
 
       - name: Upload trailer-meta.json artifact
-        if: ${{ inputs.release_tag == '' }}
+        if: ${{ inputs.release_tag == '' || inputs.release_asset != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: trailer-meta-${{ inputs.app_id }}-${{ steps.prepare.outputs.hash }}
