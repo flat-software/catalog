@@ -17,9 +17,9 @@ on:
         default: "0"
         type: string
       duration_sec:
-        description: "Maximum trailer duration in seconds"
+        description: "Maximum trailer duration in seconds (0 = full remaining video)"
         required: false
-        default: "45"
+        default: "0"
         type: string
 
 permissions:
@@ -52,9 +52,9 @@ jobs:
           try:
               start = float(os.environ["START_SEC"])
               dur = float(os.environ["DURATION_SEC"])
-              assert start >= 0 and dur > 0
+              assert start >= 0 and dur >= 0
           except Exception:
-              print("::error::start_sec must be >= 0 and duration_sec must be > 0", file=sys.stderr)
+              print("::error::start_sec must be >= 0 and duration_sec must be >= 0", file=sys.stderr)
               sys.exit(1)
           PY
 

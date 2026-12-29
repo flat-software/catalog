@@ -29,6 +29,8 @@ from pathlib import Path
 
 DEFAULT_BASE_URL = "https://dl.flatport.org"
 DEFAULT_DURATION = 45.0
+DEFAULT_FADE_IN = 0.6
+DEFAULT_FADE_OUT = 0.8
 DEFAULT_H264_CRF = 23
 DEFAULT_VP9_CRF = 32
 SEGMENT_SECONDS = 4
@@ -334,6 +336,22 @@ def write_master_playlist(stage_dir: Path, variants: list[dict]) -> Path:
     return master_path
 
 
+def build_audio_filter(
+    clip_duration: float,
+    fade_in_sec: float,
+    fade_out_sec: float,
+) -> str | None:
+    filters: list[str] = []
+    if fade_in_sec > 0:
+        d_in = min(fade_in_sec, clip_duration * 0.4)
+        filters.append(f"afade=t=in:st=0:d={d_in:.3f}")
+    if fade_out_sec > 0:
+        d_out = min(fade_out_sec, clip_duration * 0.4)
+        st_out = max(0.0, clip_duration - d_out)
+        filters.append(f"afade=t=out:st={st_out:.3f}:d={d_out:.3f}")
+    return ",".join(filters) if filters else None
+
+
 def encode_hls_rendition(
     ffmpeg: str,
     src_path: Path,
@@ -344,6 +362,8 @@ def encode_hls_rendition(
     clip_duration: float,
     crf: int,
     has_audio: bool,
+    fade_in_sec: float = 0.0,
+    fade_out_sec: float = 0.0,
     quiet: bool,
 ) -> None:
     rendition_dir.mkdir(parents=True, exist_ok=True)
@@ -368,8 +388,11 @@ def encode_hls_rendition(
     ])
 
     if has_audio:
+        cmd.extend(["-map", "0:a:0"])
+        af = build_audio_filter(clip_duration, fade_in_sec, fade_out_sec)
+        if af:
+            cmd.extend(["-af", af])
         cmd.extend([
-            "-map", "0:a:0",
             "-c:a", "aac",
             "-b:a", f"{rendition.audio_kbps}k",
             "-ac", "2",
@@ -400,6 +423,8 @@ def encode_webm_fallback(
     clip_duration: float,
     vp9_crf: int,
     has_audio: bool,
+    fade_in_sec: float = 0.0,
+    fade_out_sec: float = 0.0,
     quiet: bool,
 ) -> None:
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error" if quiet else "warning"]
@@ -422,8 +447,11 @@ def encode_webm_fallback(
     ])
 
     if has_audio:
+        cmd.extend(["-map", "0:a:0"])
+        af = build_audio_filter(clip_duration, fade_in_sec, fade_out_sec)
+        if af:
+            cmd.extend(["-af", af])
         cmd.extend([
-            "-map", "0:a:0",
             "-c:a", "libopus",
             "-b:a", "96k",
             "-ac", "2",
@@ -539,6 +567,8 @@ def prepare_trailer(
     out_dir: Path,
     start_sec: float = 0.0,
     duration_sec: float = DEFAULT_DURATION,
+    fade_in_sec: float | None = None,
+    fade_out_sec: float | None = None,
     crf: int = DEFAULT_H264_CRF,
     vp9_crf: int = DEFAULT_VP9_CRF,
     base_url: str = DEFAULT_BASE_URL,
@@ -549,8 +579,8 @@ def prepare_trailer(
         raise ValueError(f"Invalid app_id: {app_id!r}")
     if start_sec < 0:
         raise ValueError("--start must be >= 0")
-    if duration_sec <= 0:
-        raise ValueError("--duration must be > 0")
+    if duration_sec < 0:
+        raise ValueError("--duration must be >= 0 (0 = full remaining duration)")
 
     ffmpeg, ffprobe = require_binaries()
     out_dir = out_dir.resolve()
@@ -572,9 +602,19 @@ def prepare_trailer(
                 raise ValueError(
                     f"--start ({start_sec}s) exceeds source duration ({src_info.duration:.2f}s)"
                 )
-            clip_duration = min(duration_sec, remaining)
+            clip_duration = remaining if duration_sec == 0 else min(duration_sec, remaining)
         else:
+            if duration_sec == 0:
+                raise ValueError("Source duration unknown; pass an explicit --duration > 0")
             clip_duration = duration_sec
+
+        # Auto-apply smooth audio fade-in / fade-out whenever we trim from the start or end.
+        trimmed_start = start_sec > 0.05
+        trimmed_end = src_info.duration > 0 and (start_sec + clip_duration) < (src_info.duration - 0.5)
+        eff_fade_in = (DEFAULT_FADE_IN if trimmed_start else 0.0) if fade_in_sec is None else max(0.0, fade_in_sec)
+        eff_fade_out = (DEFAULT_FADE_OUT if trimmed_end else 0.0) if fade_out_sec is None else max(0.0, fade_out_sec)
+        if not quiet and (eff_fade_in > 0 or eff_fade_out > 0):
+            print(f"[audio] Applying audio fade (in={eff_fade_in:.2f}s, out={eff_fade_out:.2f}s)")
 
         renditions = select_renditions(src_info.height)
         stage_dir = out_dir / f".staging-{os.getpid()}"
@@ -597,6 +637,8 @@ def prepare_trailer(
                     clip_duration=clip_duration,
                     crf=crf,
                     has_audio=src_info.has_audio,
+                    fade_in_sec=eff_fade_in,
+                    fade_out_sec=eff_fade_out,
                     quiet=quiet,
                 )
                 variants.append(
@@ -616,6 +658,8 @@ def prepare_trailer(
                 clip_duration=clip_duration,
                 vp9_crf=vp9_crf,
                 has_audio=src_info.has_audio,
+                fade_in_sec=eff_fade_in,
+                fade_out_sec=eff_fade_out,
                 quiet=quiet,
             )
 
@@ -770,7 +814,19 @@ def main() -> int:
         "--duration",
         type=float,
         default=DEFAULT_DURATION,
-        help=f"Max duration in seconds (default: {int(DEFAULT_DURATION)})",
+        help=f"Max duration in seconds; 0 = full remaining video (default: {int(DEFAULT_DURATION)})",
+    )
+    parser.add_argument(
+        "--fade-in",
+        type=float,
+        default=None,
+        help=f"Audio fade-in duration in seconds (default: {DEFAULT_FADE_IN}s automatically when --start > 0, else 0)",
+    )
+    parser.add_argument(
+        "--fade-out",
+        type=float,
+        default=None,
+        help=f"Audio fade-out duration in seconds (default: {DEFAULT_FADE_OUT}s automatically when trimmed before end, else 0)",
     )
     parser.add_argument(
         "--crf",
@@ -812,6 +868,8 @@ def main() -> int:
         out_dir=Path(args.out),
         start_sec=args.start,
         duration_sec=args.duration,
+        fade_in_sec=args.fade_in,
+        fade_out_sec=args.fade_out,
         crf=args.crf,
         vp9_crf=args.vp9_crf,
         base_url=args.base_url,
