@@ -63,6 +63,16 @@
     <internet>always</internet>
   </requires>
   <releases>
+    <release version="2.3.2" date="2026-12-27">
+      <url>https://github.com/hyprlab/hylki/releases/tag/v2.3.2</url>
+      <description>
+        <ul>
+          <li>Fixed a security issue where a crafted message link could modify or delete mail in an IMAP account.</li>
+          <li>Fixed undo and snooze occasionally moving a different message with a similar ID.</li>
+          <li>Includes 2.3.1 fixes for truncated preview lines, custom font layout, S/MIME error reporting, and Escape closing the Settings and Move To dialogs.</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.3.0" date="2026-12-24">
       <url>https://github.com/hyprlab/hylki/releases/tag/v2.3.0</url>
       <description>
