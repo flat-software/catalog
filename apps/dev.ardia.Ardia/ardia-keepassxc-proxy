@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Sandbox-safe KeePassXC native messaging Unix-socket bridge for Flatpak.
+
+Implements the exact Chromium Native Messaging <-> KeePassXC BrowserServer
+Unix domain socket framing (keepassxc-proxy) without requiring flatpak-spawn
+or host command execution.
+"""
+
+from __future__ import annotations
+
+import os
+import selectors
+import socket
+import struct
+import sys
+
+MAX_MESSAGE_BYTES = 16 * 1024 * 1024
+SOCKET_READ_BYTES = 65536
+
+
+def candidate_socket_paths() -> list[str]:
+    override = os.environ.get("KEEPASSXC_BROWSER_SOCKET")
+    if override:
+        return [override]
+    runtime_dir = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    return [
+        os.path.join(runtime_dir, "app", "org.keepassxc.KeePassXC", "org.keepassxc.KeePassXC.BrowserServer"),
+        os.path.join(runtime_dir, "org.keepassxc.KeePassXC.BrowserServer"),
+        os.path.join(runtime_dir, "kpxc_server"),
+    ]
+
+
+def connect_keepassxc() -> socket.socket | None:
+    for path in candidate_socket_paths():
+        if not os.path.exists(path):
+            continue
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            sock.connect(path)
+            sock.setblocking(False)
+            return sock
+        except OSError:
+            sock.close()
+    return None
+
+
+def write_all_fd(fd: int, data: bytes) -> bool:
+    view = memoryview(data)
+    sent = 0
+    while sent < len(view):
+        try:
+            n = os.write(fd, view[sent:])
+            if n <= 0:
+                return False
+            sent += n
+        except BlockingIOError:
+            continue
+        except OSError:
+            return False
+    return True
+
+
+def write_all_sock(sock: socket.socket, data: bytes) -> bool:
+    view = memoryview(data)
+    sent = 0
+    sel = selectors.DefaultSelector()
+    sel.register(sock, selectors.EVENT_WRITE)
+    try:
+        while sent < len(view):
+            try:
+                n = sock.send(view[sent:])
+                if n <= 0:
+                    return False
+                sent += n
+            except BlockingIOError:
+                sel.select(timeout=5.0)
+            except OSError:
+                return False
+        return True
+    finally:
+        sel.close()
+
+
+def main() -> int:
+    sock = connect_keepassxc()
+    if sock is None:
+        return 1
+
+    stdin_fd = sys.stdin.fileno()
+    stdout_fd = sys.stdout.fileno()
+    os.set_blocking(stdin_fd, False)
+
+    sel = selectors.DefaultSelector()
+    sel.register(stdin_fd, selectors.EVENT_READ, data="stdin")
+    sel.register(sock, selectors.EVENT_READ, data="sock")
+
+    in_buf = bytearray()
+    try:
+        while True:
+            for key, _ in sel.select():
+                if key.data == "stdin":
+                    try:
+                        chunk = os.read(stdin_fd, SOCKET_READ_BYTES)
+                    except BlockingIOError:
+                        continue
+                    except OSError:
+                        return 0
+                    if not chunk:
+                        sel.unregister(stdin_fd)
+                        try:
+                            sock.shutdown(socket.SHUT_WR)
+                        except OSError:
+                            pass
+                        continue
+                    in_buf.extend(chunk)
+                    while len(in_buf) >= 4:
+                        msg_len = struct.unpack("=I", in_buf[:4])[0]
+                        if msg_len == 0 or msg_len > MAX_MESSAGE_BYTES:
+                            return 1
+                        if len(in_buf) < 4 + msg_len:
+                            break
+                        payload = bytes(in_buf[4 : 4 + msg_len])
+                        del in_buf[: 4 + msg_len]
+                        if not write_all_sock(sock, payload):
+                            return 0
+                else:
+                    try:
+                        reply = sock.recv(SOCKET_READ_BYTES)
+                    except BlockingIOError:
+                        continue
+                    except OSError:
+                        return 0
+                    if not reply:
+                        return 0
+                    framed = struct.pack("=I", len(reply)) + reply
+                    if not write_all_fd(stdout_fd, framed):
+                        return 0
+    finally:
+        sel.close()
+        sock.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

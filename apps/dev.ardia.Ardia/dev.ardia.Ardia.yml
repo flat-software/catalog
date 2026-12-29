@@ -1,0 +1,117 @@
+app-id: dev.ardia.Ardia
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.chromium.Chromium.BaseApp
+base-version: "26.08"
+command: ardia
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --socket=cups
+  - --socket=pcsc
+  - --device=all
+  - --filesystem=xdg-download
+  - --filesystem=xdg-run/pipewire-0
+  - --filesystem=xdg-config/mimeapps.list:create
+  - --filesystem=xdg-run/app/org.keepassxc.KeePassXC:create
+  - --persist=.pki
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd5
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.freedesktop.FileManager1
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.portal.WebExtensions
+  - --system-talk-name=org.freedesktop.UPower
+  - --system-talk-name=org.freedesktop.GeoClue2
+  - --system-talk-name=org.freedesktop.PolicyKit1
+  - --own-name=org.mpris.MediaPlayer2.chromium.*
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: zypak
+    sources:
+      - type: git
+        url: https://github.com/refi64/zypak
+        tag: v2025.09
+        commit: 693a71c5ffa80ec9c9ce2ae03b1ccc493c698e53
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      - type: patch
+        path: zypak-bus-wait.patch
+
+  - name: ardia
+    buildsystem: simple
+    build-options:
+      no-debuginfo: true
+      strip: false
+    build-commands:
+      - install -d /app/lib /app/bin
+      - cp -a lib/ardia /app/lib/ardia
+      - chmod 0755 /app/lib/ardia/chrome-sandbox
+      - test -x /app/lib/ardia/ardia
+      - test -x /app/lib/ardia/ardia-launch
+      - install -Dm755 ardia.sh /app/bin/ardia
+      - install -Dm755 xdg-settings /app/bin/xdg-settings
+      - install -Dm755 xdg-mime /app/bin/xdg-mime
+      - install -Dm755 ardia-keepassxc-proxy /app/bin/ardia-keepassxc-proxy
+      - install -Dm644 cobalt.ini /app/etc/cobalt.ini
+      - install -Dm644 dev.ardia.Ardia.desktop /app/share/applications/dev.ardia.Ardia.desktop
+      - |
+        for cls in little settings import; do
+          src="share/applications/ardia-${cls}.desktop"
+          if [ -f "$src" ]; then
+            sed -e "s/^Icon=ardia$/Icon=dev.ardia.Ardia/" "$src" > "dev.ardia.Ardia.${cls}.desktop"
+            install -Dm644 "dev.ardia.Ardia.${cls}.desktop" "/app/share/applications/dev.ardia.Ardia.${cls}.desktop"
+          fi
+        done
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/dev.ardia.Ardia.svg
+      - install -Dm644 dev.ardia.Ardia.metainfo.xml /app/share/metainfo/dev.ardia.Ardia.metainfo.xml
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-linux-x64.tar.xz
+        sha256: d7de386dd2307b7b50ec9f72070c76d72b86705d5d9f0065143a89f1efb2ebd9
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ardia-browser/ardia/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "Ardia-" + $version + "-linux-x64.tar.xz") | .browser_download_url
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-linux-arm64.tar.xz
+        sha256: b03be3e058477ee89b343c4036aadd24f9bb253e29f0d63aa23113a00669c731
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ardia-browser/ardia/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "Ardia-" + $version + "-linux-arm64.tar.xz") | .browser_download_url
+          timestamp-query: .published_at
+      - type: file
+        path: cobalt.ini
+      - type: file
+        path: ardia.sh
+      - type: file
+        path: xdg-settings
+      - type: file
+        path: xdg-mime
+      - type: file
+        path: ardia-keepassxc-proxy
+      - type: file
+        path: dev.ardia.Ardia.desktop
+      - type: file
+        path: dev.ardia.Ardia.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

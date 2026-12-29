@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Sandbox-safe xdg-mime companion shim for dev.ardia.Ardia.
+
+Supports `xdg-mime query default <mimetype>` and `xdg-mime default <desktop> <mimetypes...>`
+backed by the host mimeapps.list mounted via --filesystem=xdg-config/mimeapps.list:create.
+Delegates any other subcommands to /usr/bin/xdg-mime if present.
+"""
+
+from __future__ import annotations
+
+import importlib.machinery
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+
+def load_xdg_settings():
+    shim_path = Path(__file__).resolve().with_name("xdg-settings")
+    loader = importlib.machinery.SourceFileLoader("ardia_xdg_settings", str(shim_path))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    assert spec is not None
+    mod = importlib.util.module_from_spec(spec)
+    loader.exec_module(mod)
+    return mod
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[0] == "query" and argv[1] == "default":
+        xs = load_xdg_settings()
+        cur = xs.read_defaults(xs.mimeapps_path()).get(argv[2].strip(), "")
+        if cur:
+            print(cur)
+        return 0
+
+    if len(argv) >= 3 and argv[0] == "default":
+        xs = load_xdg_settings()
+        desktop = xs.canonical_desktop_id(argv[1])
+        if not xs.VALID_DESKTOP_RE.fullmatch(desktop):
+            return 2
+        updates = {m.strip(): desktop for m in argv[2:] if m.strip()}
+        if not updates:
+            return 1
+        xs.write_mimeapps(xs.mimeapps_path(), updates)
+        return 0
+
+    system_bin = "/usr/bin/xdg-mime"
+    if os.path.isfile(system_bin) and os.access(system_bin, os.X_OK):
+        os.execv(system_bin, [system_bin, *argv])
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
