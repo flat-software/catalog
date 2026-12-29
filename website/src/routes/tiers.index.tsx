@@ -17,7 +17,7 @@ import {TIER_LABELS} from "../lib/i18n";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
-export const Route = createFileRoute("/tiers")({
+export const Route = createFileRoute("/tiers/")({
   loader: () => getCatalogIndex(),
   head: () => ({
     meta: buildOgMeta({

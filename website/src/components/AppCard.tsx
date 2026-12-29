@@ -3,7 +3,12 @@ import {Link} from "@tanstack/react-router";
 import {BadgeCheck, Download, Layers, Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
+import {
+  type CatalogAppSummary,
+  formatInstallCount,
+  formatStarCount,
+  hasDisplayableInstalls,
+} from "../data/types";
 import {CATEGORY_LABELS, useLocale} from "../lib/i18n";
 import {formatShortVersion} from "../lib/version";
 import {AppIcon} from "./AppIcon";
@@ -178,10 +183,9 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
   const localizedCategory = CATEGORY_LABELS[app.category]
     ? i18n._(CATEGORY_LABELS[app.category])
     : app.category;
-  const installsFormatted =
-    app.installs_30d != null && app.installs_30d > 0
-      ? app.installs_30d.toLocaleString()
-      : null;
+  const installsFormatted = hasDisplayableInstalls(app.installs_30d)
+    ? app.installs_30d.toLocaleString()
+    : null;
 
   return (
     <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full">
