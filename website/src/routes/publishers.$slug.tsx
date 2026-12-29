@@ -1,12 +1,44 @@
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
-import {ArrowLeft, Code2, Cpu, ExternalLink, ShieldCheck} from "lucide-react";
-import {useEffect, useState} from "react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Cpu,
+  Download,
+  ExternalLink,
+  ShieldCheck,
+  Terminal,
+  X,
+} from "lucide-react";
+import {useEffect, useId, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
+import {CopyCommand} from "../components/CopyCommand";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {Button} from "../components/ui/Button";
+import {
+  CollapsiblePanel,
+  CollapsibleRoot,
+  CollapsibleTrigger,
+} from "../components/ui/Collapsible";
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../components/ui/Dialog";
+import {Switch} from "../components/ui/Switch";
 import {SITE_ORIGIN} from "../data/types";
+import {
+  formatFlatpakInstallCommand,
+  formatFlatpakRemoteAddCommand,
+  useUserInstallMode,
+} from "../lib/installPreference";
 import {useLocale} from "../lib/i18n";
 import {getCatalogPublisher} from "../server/catalogFns";
 
@@ -154,14 +186,58 @@ const HeroActions = tiwi.div`
   shrink-0
 `;
 
+const ToggleRow = tiwi.div`
+  flex
+  items-center
+  justify-between
+  gap-4
+  rounded-xl
+  border
+  border-stone-200
+  bg-white
+  px-4
+  py-3
+  dark:border-zinc-800
+  dark:bg-zinc-900
+`;
+
+const DrawerCard = tiwi.div`
+  rounded-xl
+  border
+  border-stone-200
+  bg-white
+  p-4
+  dark:border-zinc-800
+  dark:bg-zinc-900
+`;
+
+const DrawerTrigger = tiwi(CollapsibleTrigger)`
+  w-full
+  justify-between
+  text-xs
+  sm:text-sm
+`;
+
 function PublisherDetailPage() {
   const pub = Route.useLoaderData();
   const {t} = useLocale();
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
+  const [installAllOpen, setInstallAllOpen] = useState(false);
+  const [remoteDrawerOpen, setRemoteDrawerOpen] = useState(false);
+  const [userOnly, setUserOnly] = useUserInstallMode();
+  const toggleId = useId();
   const isMulti = pub.icons.length > 1;
+  const hasMultipleApps = pub.apps.length >= 2;
+  const installAllCommand = formatFlatpakInstallCommand(
+    pub.apps.map((app) => app.id),
+    userOnly,
+  );
+  const remoteAddCommand = formatFlatpakRemoteAddCommand(userOnly);
 
   useEffect(() => {
     setBadgeModalOpen(false);
+    setInstallAllOpen(false);
+    setRemoteDrawerOpen(false);
   }, [pub.slug]);
 
   return (
@@ -219,6 +295,16 @@ function PublisherDetailPage() {
           </Identity>
 
           <HeroActions>
+            {hasMultipleApps ? (
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => setInstallAllOpen(true)}
+              >
+                <Download size={14} />
+                <span>{t.publishersPage.installAllButton(pub.apps.length)}</span>
+              </Button>
+            ) : null}
             {pub.website ? (
               <Button
                 variant="secondary"
@@ -254,6 +340,85 @@ function PublisherDetailPage() {
         targetUrl={`${SITE_ORIGIN}/publishers/${pub.slug}`}
         targetName={pub.name}
       />
+
+      {hasMultipleApps ? (
+        <Dialog open={installAllOpen} onOpenChange={setInstallAllOpen}>
+          <DialogHeader>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <DialogTitle>
+                {t.publishersPage.installAllDialogTitle(pub.apps.length, pub.name)}
+              </DialogTitle>
+            </div>
+            <DialogClose
+              aria-label={t.app.close}
+              render={<Button variant="ghost" size="iconSm" shape="rounded" />}
+            >
+              <X size={18} />
+            </DialogClose>
+          </DialogHeader>
+
+          <DialogBody>
+            <div className="space-y-4">
+              <DialogDescription>
+                {t.publishersPage.installAllDialogSubtitle(pub.apps.length, pub.name)}
+              </DialogDescription>
+
+              <CopyCommand
+                command={installAllCommand}
+                label={t.publishersPage.installAllCommandLabel(pub.apps.length)}
+              />
+
+              <ToggleRow>
+                <label htmlFor={toggleId} className="cursor-pointer min-w-0">
+                  <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    {t.app.userInstallToggleLabel}
+                  </div>
+                  <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    {t.app.userInstallToggleHint}
+                  </div>
+                </label>
+                <Switch
+                  id={toggleId}
+                  checked={userOnly}
+                  onCheckedChange={(checked) => setUserOnly(checked)}
+                />
+              </ToggleRow>
+
+              <DrawerCard>
+                <CollapsibleRoot
+                  open={remoteDrawerOpen}
+                  onOpenChange={setRemoteDrawerOpen}
+                >
+                  <DrawerTrigger>
+                    <span>{t.app.firstTimeRemoteDrawer}</span>
+                    {remoteDrawerOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </DrawerTrigger>
+
+                  <CollapsiblePanel>
+                    <div className="mt-3 space-y-3 pt-3 border-t border-stone-100 dark:border-zinc-800">
+                      <CopyCommand command={remoteAddCommand} />
+                      <div className="flex justify-end">
+                        <Link
+                          to="/setup"
+                          onClick={() => setInstallAllOpen(false)}
+                          className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+                        >
+                          {t.app.setupGuideBtn} →
+                        </Link>
+                      </div>
+                    </div>
+                  </CollapsiblePanel>
+                </CollapsibleRoot>
+              </DrawerCard>
+            </div>
+          </DialogBody>
+
+          <DialogFooter>
+            <DialogClose>{t.app.close}</DialogClose>
+          </DialogFooter>
+        </Dialog>
+      ) : null}
     </Page>
   );
 }

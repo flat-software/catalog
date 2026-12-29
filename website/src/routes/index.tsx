@@ -2,6 +2,8 @@ import {createFileRoute, Link} from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpDown,
+  BadgeCheck,
+  Clock,
   Cpu,
   Download,
   Languages,
@@ -14,6 +16,8 @@ import {
 import {useEffect, useMemo, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
+import {AppIcon} from "../components/AppIcon";
+import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
 import {Select, SelectItem} from "../components/ui/Select";
 import {appSupportsLocale, type TierBadgeId} from "../data/types";
@@ -262,6 +266,89 @@ const AppGrid = tiwi.section`
   lg:grid-cols-3
 `;
 
+const DiscoverySection = tiwi.section`
+  mt-8
+  rounded-2xl
+  border
+  border-stone-200/80
+  bg-stone-100/55
+  p-4
+  sm:p-5
+  dark:border-zinc-800/80
+  dark:bg-zinc-900/45
+`;
+
+const DiscoveryHeader = tiwi.div`
+  mb-3.5
+  flex
+  flex-wrap
+  items-center
+  justify-between
+  gap-2
+`;
+
+const DiscoveryTitleRow = tiwi.div`
+  flex
+  items-center
+  gap-2
+`;
+
+const DiscoveryHeading = tiwi.h2`
+  text-sm
+  font-semibold
+  tracking-tight
+  text-zinc-900
+  dark:text-zinc-100
+`;
+
+const DiscoverySubtitle = tiwi.span`
+  hidden
+  sm:inline
+  text-xs
+  text-zinc-500
+  dark:text-zinc-400
+`;
+
+const DiscoveryActionBtn = tiwi(ButtonBase)`
+  gap-1
+  rounded-md
+  text-xs
+  font-medium
+  text-coral-600
+  hover:text-coral-700
+  dark:text-coral-400
+  dark:hover:text-coral-300
+`;
+
+const DiscoveryGrid = tiwi.div`
+  grid
+  grid-cols-1
+  gap-3
+  md:grid-cols-3
+`;
+
+const DiscoveryCard = tiwi.article`
+  group
+  flex
+  h-full
+  flex-col
+  justify-between
+  rounded-xl
+  border
+  border-stone-200/90
+  bg-white
+  p-4
+  shadow-[0_1px_2px_rgba(0,0,0,0.03)]
+  hover:border-stone-300
+  hover:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.12)]
+  hover:-translate-y-0.5
+  dark:border-zinc-800/90
+  dark:bg-zinc-900/95
+  dark:hover:border-zinc-700
+  transition-all
+  duration-150
+`;
+
 const EmptyState = tiwi.div`
   rounded-2xl
   border
@@ -281,7 +368,7 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
-type SortOption = "featured" | "installed" | "stars" | "az";
+type SortOption = "featured" | "updated" | "installed" | "stars" | "az";
 
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
@@ -309,10 +396,26 @@ function HomePage() {
 
   const sortLabels: Record<SortOption, string> = {
     featured: t.home.sortFeatured,
+    updated: t.home.sortRecentlyUpdated,
     installed: t.home.sortMostInstalled,
     stars: t.home.sortMostStarred,
     az: t.home.sortAZ,
   };
+
+  const recentlyUpdatedApps = useMemo(() => {
+    return [...apps]
+      .filter((app) => Boolean(app.latest_release_date))
+      .sort((a, b) => {
+        const dateDiff = (b.latest_release_date ?? "").localeCompare(
+          a.latest_release_date ?? "",
+        );
+        if (dateDiff !== 0) return dateDiff;
+        const tierDiff = TIER_ORDER[a.badge] - TIER_ORDER[b.badge];
+        if (tierDiff !== 0) return tierDiff;
+        return a.name.localeCompare(b.name);
+      })
+      .slice(0, 3);
+  }, [apps]);
 
   const filteredApps = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -346,6 +449,12 @@ function HomePage() {
         );
       })
       .sort((a, b) => {
+        if (effectiveSortBy === "updated") {
+          const dateDiff = (b.latest_release_date ?? "").localeCompare(
+            a.latest_release_date ?? "",
+          );
+          if (dateDiff !== 0) return dateDiff;
+        }
         if (effectiveSortBy === "installed") {
           const installDiff = (b.installs_30d ?? -1) - (a.installs_30d ?? -1);
           if (installDiff !== 0) return installDiff;
@@ -537,6 +646,76 @@ function HomePage() {
         </CategoryBar>
       </ControlsSection>
 
+      {!hasFilters && recentlyUpdatedApps.length > 0 ? (
+        <DiscoverySection aria-label={t.home.recentlyUpdatedTitle}>
+          <DiscoveryHeader>
+            <DiscoveryTitleRow>
+              <Clock size={14} className="text-coral-600 dark:text-coral-400" />
+              <DiscoveryHeading>{t.home.recentlyUpdatedTitle}</DiscoveryHeading>
+              <DiscoverySubtitle>· {t.home.recentlyUpdatedSubtitle}</DiscoverySubtitle>
+            </DiscoveryTitleRow>
+            {effectiveSortBy !== "updated" ? (
+              <DiscoveryActionBtn onClick={() => setSortBy("updated")}>
+                <span>{t.home.recentlyUpdatedAction}</span>
+                <ArrowRight size={12} />
+              </DiscoveryActionBtn>
+            ) : null}
+          </DiscoveryHeader>
+
+          <DiscoveryGrid>
+            {recentlyUpdatedApps.map((app) => {
+              const localizedName = app.names?.[locale] ?? app.name;
+              const localizedSummary = app.summaries[locale] ?? app.summary;
+              return (
+                <Link
+                  key={app.id}
+                  to="/apps/$appId"
+                  params={{appId: app.slug}}
+                  className="block h-full"
+                >
+                  <DiscoveryCard>
+                    <div>
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <AppIcon src={app.icon_path} name={localizedName} size="sm" />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1 min-w-0">
+                              <h3 className="truncate text-sm font-semibold tracking-tight text-zinc-950 group-hover:text-coral-700 dark:text-zinc-50 dark:group-hover:text-coral-400 transition-colors">
+                                {localizedName}
+                              </h3>
+                              {app.developer_approved ? (
+                                <span
+                                  className="inline-flex shrink-0 text-blue-600 dark:text-blue-400"
+                                  title={t.app.developerApproved}
+                                >
+                                  <BadgeCheck size={13} />
+                                </span>
+                              ) : null}
+                            </div>
+                            <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                              {app.developer || app.id}
+                            </p>
+                          </div>
+                        </div>
+                        <TierBadge tier={app.badge} size="sm" />
+                      </div>
+                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                        {localizedSummary}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 pt-2.5 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                      <span>{app.latest_version ? `v${app.latest_version}` : ""}</span>
+                      <span>{app.latest_release_date ?? ""}</span>
+                    </div>
+                  </DiscoveryCard>
+                </Link>
+              );
+            })}
+          </DiscoveryGrid>
+        </DiscoverySection>
+      ) : null}
+
       <ResultsHeader>
         <div className="flex items-center gap-3">
           <span>{t.home.showing(filteredApps.length, stats.total)}</span>
@@ -565,6 +744,7 @@ function HomePage() {
             }
           >
             <SelectItem value="featured">{t.home.sortFeatured}</SelectItem>
+            <SelectItem value="updated">{t.home.sortRecentlyUpdated}</SelectItem>
             {hasInstallStats ? (
               <SelectItem value="installed">{t.home.sortMostInstalled}</SelectItem>
             ) : null}

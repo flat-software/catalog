@@ -50,9 +50,13 @@ interface Messages {
     supportsLocaleFilter: (langName: string) => string;
     sortLabel: string;
     sortFeatured: string;
+    sortRecentlyUpdated: string;
     sortMostInstalled: string;
     sortMostStarred: string;
     sortAZ: string;
+    recentlyUpdatedTitle: string;
+    recentlyUpdatedSubtitle: string;
+    recentlyUpdatedAction: string;
     showing: (shown: number, total: number) => string;
     resetFilters: string;
     emptyTitle: string;
@@ -61,6 +65,7 @@ interface Messages {
   tiers: Record<TierBadgeId, {label: string; summary: string}>;
   categories: Record<string, string>;
   disclosures: Record<string, string>;
+  disclosureDetails: Record<string, {title: string; reason: string}>;
   copy: {
     copy: string;
     copied: string;
@@ -95,9 +100,24 @@ interface Messages {
     by: string;
     installApp: string;
     installViaTerminal: string;
+    moreInstallOptions: string;
+    copyInstallCommand: string;
+    copyRunCommand: string;
+    copyAppId: string;
+    terminalInstructions: string;
+    copiedInstallCommand: string;
+    copiedRunCommand: string;
+    copiedAppId: string;
+    userInstallToggleLabel: string;
+    userInstallToggleHint: string;
+    firstTimeRemoteDrawer: string;
     terminalDialogTitle: (name: string) => string;
     terminalDialogSubtitle: string;
     terminalDialogRemoteNote: string;
+    whyFlatportTitle: string;
+    developerApproved: string;
+    developerApprovedTrust: string;
+    viewApprovalProof: string;
     installLabel: string;
     addRepoBtn: string;
     setupGuideBtn: string;
@@ -163,6 +183,10 @@ interface Messages {
     backToPublishers: string;
     appsBy: (name: string) => string;
     website: string;
+    installAllButton: (count: number) => string;
+    installAllDialogTitle: (count: number, name: string) => string;
+    installAllDialogSubtitle: (count: number, name: string) => string;
+    installAllCommandLabel: (count: number) => string;
   };
   tiersPage: {
     title: string;
@@ -242,9 +266,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Supports ${langName}`,
       sortLabel: "Sort apps",
       sortFeatured: "Featured",
+      sortRecentlyUpdated: "Recently updated",
       sortMostInstalled: "Most installed",
       sortMostStarred: "Most Starred",
       sortAZ: "A–Z",
+      recentlyUpdatedTitle: "Recently Updated",
+      recentlyUpdatedSubtitle: "Latest verified releases across Flatport",
+      recentlyUpdatedAction: "Sort by recent",
       showing: (shown, total) => `Showing ${shown} of ${total} apps`,
       resetFilters: "Reset filters",
       emptyTitle: "No apps match those filters.",
@@ -290,6 +318,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "USB device access for hardware license dongles",
       "xwayland-required": "Runs via compatibility mode (upstream does not yet support native Wayland)",
       "proprietary-extra-data": "Downloads the official vendor binary at install time and verifies its checksum",
+      "gpu-hardware-access": "Direct GPU hardware access for graphics acceleration or compute",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "System Keychain",
+        reason: "Saves sign-in sessions and API tokens encrypted in your desktop keychain instead of plain text.",
+      },
+      "documents-folder-access": {
+        title: "Documents Folder",
+        reason: "Lets you open, save, and organize projects directly inside your Documents folder.",
+      },
+      "pictures-folder-access": {
+        title: "Pictures Folder",
+        reason: "Lets you browse, import, and export images directly from your Pictures folder.",
+      },
+      "videos-folder-access": {
+        title: "Videos Folder",
+        reason: "Lets you open and export video files directly in your Videos folder.",
+      },
+      "music-folder-access": {
+        title: "Music Folder",
+        reason: "Lets the app scan and play your local audio library inside your Music folder.",
+      },
+      "media-folders-access": {
+        title: "Media Folders",
+        reason: "Lets you import and save assets across your Documents, Pictures, Videos, and Music folders.",
+      },
+      "direct-camera-v4l2": {
+        title: "Webcam Access",
+        reason: "Needed for video calls and camera capture until the app adopts the standard desktop camera portal.",
+      },
+      "usb-license-dongle": {
+        title: "USB License Dongle",
+        reason: "Detects your physical hardware license key connected over USB to unlock pro features.",
+      },
+      "xwayland-required": {
+        title: "Compatibility Display Mode",
+        reason: "Displays windows via X11 compatibility mode because the app does not yet support native Wayland.",
+      },
+      "proprietary-extra-data": {
+        title: "Verified Vendor Download",
+        reason: "Fetches the official vendor package during installation and verifies its SHA-256 checksum to respect its license.",
+      },
+      "gpu-hardware-access": {
+        title: "GPU Hardware Access",
+        reason: "Uses your graphics card directly for hardware-accelerated rendering, encoding, or local compute.",
+      },
     },
     copy: {copy: "Copy", copied: "Copied"},
     search: {
@@ -323,10 +398,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "by",
       installApp: "Install",
       installViaTerminal: "Install via Terminal",
+      moreInstallOptions: "More install options",
+      copyInstallCommand: "Copy install command",
+      copyRunCommand: "Copy run command",
+      copyAppId: "Copy App ID",
+      terminalInstructions: "Terminal install instructions…",
+      copiedInstallCommand: "Install command copied",
+      copiedRunCommand: "Run command copied",
+      copiedAppId: "App ID copied",
+      userInstallToggleLabel: "Current user only (--user)",
+      userInstallToggleHint: "Install for your account without administrator privileges.",
+      firstTimeRemoteDrawer: "First time? Add Flatport remote",
       terminalDialogTitle: (name) => `Install ${name} via Terminal`,
       terminalDialogSubtitle:
         "Run this command in your terminal to install directly from the Flatport repository.",
       terminalDialogRemoteNote: "Haven't added the Flatport repository yet?",
+      whyFlatportTitle: "Why Flatport's build",
+      developerApproved: "Developer Approved",
+      developerApprovedTrust: "Approved by the upstream developer",
+      viewApprovalProof: "View verification",
       installLabel: "Install with Flatpak (after adding the Flatport remote)",
       addRepoBtn: "Add Flatport Repo",
       setupGuideBtn: "Setup Guide",
@@ -402,6 +492,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "All Publishers",
       appsBy: (name) => `Apps by ${name}`,
       website: "Publisher Website",
+      installAllButton: (count) => `Install all ${count}`,
+      installAllDialogTitle: (count, name) => `Install all ${count} apps by ${name}`,
+      installAllDialogSubtitle: (count, name) =>
+        `Run this single command in your terminal to install all ${count} apps by ${name} from Flatport.`,
+      installAllCommandLabel: (count) => `Install command (${count} apps)`,
     },
     tiersPage: {
       title: "Validation Tiers",
@@ -503,9 +598,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
       sortLabel: "Trier les applications",
       sortFeatured: "En vedette",
+      sortRecentlyUpdated: "Mises à jour récentes",
       sortMostInstalled: "Les plus installées",
       sortMostStarred: "Les plus étoilées",
       sortAZ: "A–Z",
+      recentlyUpdatedTitle: "Mises à jour récentes",
+      recentlyUpdatedSubtitle: "Dernières versions vérifiées sur Flatport",
+      recentlyUpdatedAction: "Trier par date",
       showing: (shown, total) => `${shown} sur ${total} applications`,
       resetFilters: "Réinitialiser les filtres",
       emptyTitle: "Aucune application ne correspond à ces filtres.",
@@ -539,6 +638,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "Accès USB pour les clés matérielles de licence",
       "xwayland-required": "Fonctionne en mode de compatibilité X11 (Wayland natif non pris en charge)",
       "proprietary-extra-data": "Télécharge le binaire officiel de l'éditeur à l'installation avec vérification SHA-256",
+      "gpu-hardware-access": "Accès matériel direct au GPU pour le rendu ou le calcul",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "Trousseau système",
+        reason: "Stocke vos sessions et jetons chiffrés dans le trousseau du bureau plutôt qu'en texte clair.",
+      },
+      "documents-folder-access": {
+        title: "Dossier Documents",
+        reason: "Permet d'ouvrir, d'enregistrer et d'organiser vos projets directement dans Documents.",
+      },
+      "pictures-folder-access": {
+        title: "Dossier Images",
+        reason: "Permet de parcourir, d'importer et d'exporter des images directement depuis Images.",
+      },
+      "videos-folder-access": {
+        title: "Dossier Vidéos",
+        reason: "Permet d'ouvrir et d'exporter des fichiers vidéo directement dans votre dossier Vidéos.",
+      },
+      "music-folder-access": {
+        title: "Dossier Musique",
+        reason: "Permet à l'application d'indexer et de lire votre bibliothèque audio locale dans Musique.",
+      },
+      "media-folders-access": {
+        title: "Dossiers multimédias",
+        reason: "Permet d'importer et d'enregistrer vos fichiers dans Documents, Images, Vidéos et Musique.",
+      },
+      "direct-camera-v4l2": {
+        title: "Accès webcam",
+        reason: "Nécessaire pour la visioconférence et la capture en attendant le support du portail Caméra.",
+      },
+      "usb-license-dongle": {
+        title: "Clé USB de licence",
+        reason: "Détecte votre clé matérielle de licence branchée en USB pour activer les fonctions pro.",
+      },
+      "xwayland-required": {
+        title: "Mode d'affichage compatible",
+        reason: "Affiche l'application via la compatibilité X11 car Wayland natif n'est pas encore pris en charge.",
+      },
+      "proprietary-extra-data": {
+        title: "Téléchargement éditeur vérifié",
+        reason: "Télécharge le paquet officiel à l'installation et vérifie son empreinte SHA-256 selon sa licence.",
+      },
+      "gpu-hardware-access": {
+        title: "Accès matériel GPU",
+        reason: "Utilise directement votre carte graphique pour l'accélération matérielle, l'encodage ou le calcul local.",
+      },
     },
     copy: {copy: "Copier", copied: "Copié"},
     search: {
@@ -572,10 +718,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "par",
       installApp: "Installer",
       installViaTerminal: "Installer par terminal",
+      moreInstallOptions: "Plus d'options d'installation",
+      copyInstallCommand: "Copier la commande d'installation",
+      copyRunCommand: "Copier la commande de lancement",
+      copyAppId: "Copier l'App ID",
+      terminalInstructions: "Instructions d'installation terminal…",
+      copiedInstallCommand: "Commande d'installation copiée",
+      copiedRunCommand: "Commande de lancement copiée",
+      copiedAppId: "App ID copié",
+      userInstallToggleLabel: "Utilisateur actuel uniquement (--user)",
+      userInstallToggleHint: "Installe uniquement pour votre compte, sans droits administrateur.",
+      firstTimeRemoteDrawer: "Première fois ? Ajouter le dépôt Flatport",
       terminalDialogTitle: (name) => `Installer ${name} via le terminal`,
       terminalDialogSubtitle:
         "Exécutez cette commande dans votre terminal pour installer l'application directement depuis Flatport.",
       terminalDialogRemoteNote: "Vous n'avez pas encore ajouté le dépôt Flatport ?",
+      whyFlatportTitle: "Pourquoi la version Flatport",
+      developerApproved: "Approuvé par le développeur",
+      developerApprovedTrust: "Approuvé par le développeur officiel",
+      viewApprovalProof: "Voir la vérification",
       installLabel: "Installer avec Flatpak (après avoir ajouté le dépôt Flatport)",
       addRepoBtn: "Ajouter Flatport",
       setupGuideBtn: "Guide d'installation",
@@ -652,6 +813,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "Tous les éditeurs",
       appsBy: (name) => `Applications par ${name}`,
       website: "Site de l'éditeur",
+      installAllButton: (count) => `Tout installer (${count})`,
+      installAllDialogTitle: (count, name) => `Installer les ${count} apps de ${name}`,
+      installAllDialogSubtitle: (count, name) =>
+        `Exécutez cette commande unique dans votre terminal pour installer les ${count} applications de ${name} depuis Flatport.`,
+      installAllCommandLabel: (count) => `Commande d'installation (${count} apps)`,
     },
     tiersPage: {
       title: "Niveaux de validation",
@@ -753,9 +919,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Auf ${langName}`,
       sortLabel: "Apps sortieren",
       sortFeatured: "Empfohlen",
+      sortRecentlyUpdated: "Kürzlich aktualisiert",
       sortMostInstalled: "Am häufigsten installiert",
       sortMostStarred: "Meiste Sterne",
       sortAZ: "A–Z",
+      recentlyUpdatedTitle: "Kürzlich aktualisiert",
+      recentlyUpdatedSubtitle: "Neueste geprüfte Releases auf Flatport",
+      recentlyUpdatedAction: "Nach Datum sortieren",
       showing: (shown, total) => `${shown} von ${total} Apps`,
       resetFilters: "Filter zurücksetzen",
       emptyTitle: "Keine Apps entsprechen diesen Filtern.",
@@ -789,6 +959,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "USB-Zugriff für Hardware-Lizenzdongles",
       "xwayland-required": "Läuft im X11-Kompatibilitätsmodus (kein natives Wayland)",
       "proprietary-extra-data": "Lädt bei der Installation die offizielle Herstellerdatei mit SHA-256-Prüfung",
+      "gpu-hardware-access": "Direkter GPU-Hardwarezugriff für Grafikbeschleunigung oder Compute",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "System-Schlüsselbund",
+        reason: "Speichert Anmeldesitzungen und Tokens verschlüsselt im Schlüsselbund statt im Klartext.",
+      },
+      "documents-folder-access": {
+        title: "Ordner Dokumente",
+        reason: "Ermöglicht das Öffnen, Speichern und Organisieren von Projekten direkt im Ordner Dokumente.",
+      },
+      "pictures-folder-access": {
+        title: "Ordner Bilder",
+        reason: "Ermöglicht das Durchsuchen, Importieren und Exportieren von Bildern direkt aus dem Ordner Bilder.",
+      },
+      "videos-folder-access": {
+        title: "Ordner Videos",
+        reason: "Ermöglicht das direkte Öffnen und Exportieren von Videodateien im Ordner Videos.",
+      },
+      "music-folder-access": {
+        title: "Ordner Musik",
+        reason: "Ermöglicht das Einlesen und Abspielen deiner lokalen Musikbibliothek im Ordner Musik.",
+      },
+      "media-folders-access": {
+        title: "Medienordner",
+        reason: "Ermöglicht das Importieren und Speichern von Dateien in Dokumente, Bilder, Videos und Musik.",
+      },
+      "direct-camera-v4l2": {
+        title: "Webcam-Zugriff",
+        reason: "Wird für Videoanrufe und Kameraaufnahmen benötigt, bis das Standard-Kameraportal unterstützt wird.",
+      },
+      "usb-license-dongle": {
+        title: "USB-Lizenzdongle",
+        reason: "Erkennt deinen angeschlossenen USB-Lizenzschlüssel zum Freischalten von Pro-Funktionen.",
+      },
+      "xwayland-required": {
+        title: "Kompatibilitäts-Anzeigemodus",
+        reason: "Zeigt Fenster über X11-Kompatibilität an, da die App noch kein natives Wayland unterstützt.",
+      },
+      "proprietary-extra-data": {
+        title: "Geprüfter Hersteller-Download",
+        reason: "Lädt das offizielle Herstellerpaket bei der Installation herunter und prüft die SHA-256-Prüfsumme.",
+      },
+      "gpu-hardware-access": {
+        title: "GPU-Hardwarezugriff",
+        reason: "Nutzt deine Grafikkarte direkt für hardwarebeschleunigtes Rendering, Encoding oder lokales Compute.",
+      },
     },
     copy: {copy: "Kopieren", copied: "Kopiert"},
     search: {
@@ -822,10 +1039,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "von",
       installApp: "Installieren",
       installViaTerminal: "Über Terminal installieren",
+      moreInstallOptions: "Weitere Installationsoptionen",
+      copyInstallCommand: "Installationsbefehl kopieren",
+      copyRunCommand: "Startbefehl kopieren",
+      copyAppId: "App-ID kopieren",
+      terminalInstructions: "Terminal-Anleitung…",
+      copiedInstallCommand: "Installationsbefehl kopiert",
+      copiedRunCommand: "Startbefehl kopiert",
+      copiedAppId: "App-ID kopiert",
+      userInstallToggleLabel: "Nur aktueller Benutzer (--user)",
+      userInstallToggleHint: "Installiert für dein Konto ohne Administratorrechte.",
+      firstTimeRemoteDrawer: "Zum ersten Mal hier? Flatport-Quelle hinzufügen",
       terminalDialogTitle: (name) => `${name} über das Terminal installieren`,
       terminalDialogSubtitle:
         "Führe diesen Befehl im Terminal aus, um die App direkt aus dem Flatport-Repository zu installieren.",
       terminalDialogRemoteNote: "Flatport-Quelle noch nicht hinzugefügt?",
+      whyFlatportTitle: "Warum der Flatport-Build",
+      developerApproved: "Vom Entwickler bestätigt",
+      developerApprovedTrust: "Vom offiziellen Entwickler bestätigt",
+      viewApprovalProof: "Nachweis ansehen",
       installLabel: "Mit Flatpak installieren (nach Hinzufügen der Flatport-Quelle)",
       addRepoBtn: "Flatport hinzufügen",
       setupGuideBtn: "Anleitung",
@@ -902,6 +1134,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "Alle Anbieter",
       appsBy: (name) => `Apps von ${name}`,
       website: "Anbieter-Website",
+      installAllButton: (count) => `Alle ${count} installieren`,
+      installAllDialogTitle: (count, name) => `Alle ${count} Apps von ${name} installieren`,
+      installAllDialogSubtitle: (count, name) =>
+        `Führe diesen Befehl im Terminal aus, um alle ${count} Apps von ${name} über Flatport zu installieren.`,
+      installAllCommandLabel: (count) => `Installationsbefehl (${count} Apps)`,
     },
     tiersPage: {
       title: "Prüfstufen",
@@ -1003,9 +1240,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `Disponible en ${langName}`,
       sortLabel: "Ordenar apps",
       sortFeatured: "Destacadas",
+      sortRecentlyUpdated: "Actualizadas recientemente",
       sortMostInstalled: "Más instaladas",
       sortMostStarred: "Más estrellas",
       sortAZ: "A–Z",
+      recentlyUpdatedTitle: "Actualizadas recientemente",
+      recentlyUpdatedSubtitle: "Últimas versiones verificadas en Flatport",
+      recentlyUpdatedAction: "Ordenar por recientes",
       showing: (shown, total) => `Mostrando ${shown} de ${total} apps`,
       resetFilters: "Restablecer filtros",
       emptyTitle: "Ninguna app coincide con esos filtros.",
@@ -1039,6 +1280,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "Acceso USB para llaves de licencia de hardware",
       "xwayland-required": "Se ejecuta en modo de compatibilidad X11 (aún sin Wayland nativo)",
       "proprietary-extra-data": "Descarga el binario oficial del fabricante al instalar con verificación SHA-256",
+      "gpu-hardware-access": "Acceso directo al hardware de la GPU para gráficos o cómputo",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "Llavero del sistema",
+        reason: "Guarda tus sesiones y tokens cifrados en el llavero del escritorio en lugar de texto plano.",
+      },
+      "documents-folder-access": {
+        title: "Carpeta Documentos",
+        reason: "Permite abrir, guardar y organizar proyectos directamente dentro de tu carpeta Documentos.",
+      },
+      "pictures-folder-access": {
+        title: "Carpeta Imágenes",
+        reason: "Permite explorar, importar y exportar imágenes directamente desde tu carpeta Imágenes.",
+      },
+      "videos-folder-access": {
+        title: "Carpeta Vídeos",
+        reason: "Permite abrir y exportar archivos de vídeo directamente en tu carpeta Vídeos.",
+      },
+      "music-folder-access": {
+        title: "Carpeta Música",
+        reason: "Permite explorar y reproducir tu biblioteca local de audio dentro de tu carpeta Música.",
+      },
+      "media-folders-access": {
+        title: "Carpetas multimedia",
+        reason: "Permite importar y guardar archivos en tus carpetas Documentos, Imágenes, Vídeos y Música.",
+      },
+      "direct-camera-v4l2": {
+        title: "Acceso a cámara web",
+        reason: "Necesario para videollamadas y captura hasta que la app adopte el portal estándar de cámara.",
+      },
+      "usb-license-dongle": {
+        title: "Llave USB de licencia",
+        reason: "Detecta tu llave física de licencia conectada por USB para activar funciones profesionales.",
+      },
+      "xwayland-required": {
+        title: "Modo de pantalla compatible",
+        reason: "Muestra las ventanas mediante compatibilidad X11 porque la app aún no soporta Wayland nativo.",
+      },
+      "proprietary-extra-data": {
+        title: "Descarga oficial verificada",
+        reason: "Descarga el paquete oficial del fabricante al instalar y verifica su suma SHA-256 según su licencia.",
+      },
+      "gpu-hardware-access": {
+        title: "Acceso de hardware GPU",
+        reason: "Usa tu tarjeta gráfica directamente para renderizado acelerado, codificación o cómputo local.",
+      },
     },
     copy: {copy: "Copiar", copied: "Copiado"},
     search: {
@@ -1072,10 +1360,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "por",
       installApp: "Instalar",
       installViaTerminal: "Instalar por terminal",
+      moreInstallOptions: "Más opciones de instalación",
+      copyInstallCommand: "Copiar comando de instalación",
+      copyRunCommand: "Copiar comando de ejecución",
+      copyAppId: "Copiar App ID",
+      terminalInstructions: "Instrucciones de terminal…",
+      copiedInstallCommand: "Comando de instalación copiado",
+      copiedRunCommand: "Comando de ejecución copiado",
+      copiedAppId: "App ID copiado",
+      userInstallToggleLabel: "Solo usuario actual (--user)",
+      userInstallToggleHint: "Instala solo para tu cuenta, sin permisos de administrador.",
+      firstTimeRemoteDrawer: "¿Primera vez? Añadir repositorio Flatport",
       terminalDialogTitle: (name) => `Instalar ${name} por terminal`,
       terminalDialogSubtitle:
         "Ejecuta este comando en tu terminal para instalarla directamente desde el repositorio Flatport.",
       terminalDialogRemoteNote: "¿Todavía no has añadido el repositorio Flatport?",
+      whyFlatportTitle: "Por qué la compilación de Flatport",
+      developerApproved: "Aprobada por el desarrollador",
+      developerApprovedTrust: "Aprobada por el desarrollador original",
+      viewApprovalProof: "Ver verificación",
       installLabel: "Instalar con Flatpak (tras añadir el repositorio Flatport)",
       addRepoBtn: "Añadir Flatport",
       setupGuideBtn: "Guía de instalación",
@@ -1152,6 +1455,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "Todos los editores",
       appsBy: (name) => `Apps de ${name}`,
       website: "Sitio del editor",
+      installAllButton: (count) => `Instalar las ${count}`,
+      installAllDialogTitle: (count, name) => `Instalar las ${count} apps de ${name}`,
+      installAllDialogSubtitle: (count, name) =>
+        `Ejecuta este comando en tu terminal para instalar las ${count} apps de ${name} desde Flatport.`,
+      installAllCommandLabel: (count) => `Comando de instalación (${count} apps)`,
     },
     tiersPage: {
       title: "Niveles de validación",
@@ -1253,9 +1561,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `${langName}対応`,
       sortLabel: "並び替え",
       sortFeatured: "おすすめ順",
+      sortRecentlyUpdated: "最近の更新順",
       sortMostInstalled: "インストール数順",
       sortMostStarred: "スター数順",
       sortAZ: "名前順 (A–Z)",
+      recentlyUpdatedTitle: "最近のアップデート",
+      recentlyUpdatedSubtitle: "Flatportの最新検証済みリリース",
+      recentlyUpdatedAction: "更新順で表示",
       showing: (shown, total) => `${total}件中 ${shown}件を表示`,
       resetFilters: "フィルタをリセット",
       emptyTitle: "条件に一致するアプリがありません。",
@@ -1289,6 +1601,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "ハードウェアライセンスドングル用のUSBアクセス",
       "xwayland-required": "X11互換モードで動作します（Waylandネイティブ未対応）",
       "proprietary-extra-data": "インストール時に公式バイナリを取得しSHA-256を検証します",
+      "gpu-hardware-access": "描画・計算高速化のためのGPUハードウェア直接アクセス",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "システムキーリング",
+        reason: "ログインセッションやトークンを平文ではなくデスクトップの暗号化キーリングに安全に保存します。",
+      },
+      "documents-folder-access": {
+        title: "ドキュメントフォルダ",
+        reason: "ドキュメントフォルダ内のプロジェクトを直接開いて保存・整理するために必要です。",
+      },
+      "pictures-folder-access": {
+        title: "ピクチャフォルダ",
+        reason: "ピクチャフォルダの画像を直接閲覧・読み込み・書き出しするために必要です。",
+      },
+      "videos-folder-access": {
+        title: "ビデオフォルダ",
+        reason: "ビデオフォルダ内の動画ファイルを直接開いたり書き出したりするために必要です。",
+      },
+      "music-folder-access": {
+        title: "ミュージックフォルダ",
+        reason: "ミュージックフォルダ内のローカル音楽ライブラリを読み込んで再生するために必要です。",
+      },
+      "media-folders-access": {
+        title: "メディアフォルダ",
+        reason: "ドキュメント・画像・動画・音楽の各フォルダから素材を読み込み、書き出すために必要です。",
+      },
+      "direct-camera-v4l2": {
+        title: "Webカメラアクセス",
+        reason: "アプリが標準カメラポータルに対応するまで、ビデオ通話や撮影のためにカメラへ直接接続します。",
+      },
+      "usb-license-dongle": {
+        title: "USBライセンスドングル",
+        reason: "USB接続された物理ライセンスキーを認識してプロ機能を有効にするために必要です。",
+      },
+      "xwayland-required": {
+        title: "互換表示モード",
+        reason: "アプリがネイティブWaylandに未対応のため、X11互換レイヤー経由で画面を表示します。",
+      },
+      "proprietary-extra-data": {
+        title: "公式バイナリ検証取得",
+        reason: "ライセンス条件に従い、インストール時に公式パッケージを取得してSHA-256ハッシュを検証します。",
+      },
+      "gpu-hardware-access": {
+        title: "GPUハードウェアアクセス",
+        reason: "描画やエンコード、ローカル演算を高速化するためにグラフィックカードへ直接アクセスします。",
+      },
     },
     copy: {copy: "コピー", copied: "コピー済み"},
     search: {
@@ -1322,10 +1681,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "開発:",
       installApp: "インストール",
       installViaTerminal: "ターミナルでインストール",
+      moreInstallOptions: "その他のインストール方法",
+      copyInstallCommand: "インストールコマンドをコピー",
+      copyRunCommand: "起動コマンドをコピー",
+      copyAppId: "App IDをコピー",
+      terminalInstructions: "ターミナルでの導入手順…",
+      copiedInstallCommand: "インストールコマンドをコピーしました",
+      copiedRunCommand: "起動コマンドをコピーしました",
+      copiedAppId: "App IDをコピーしました",
+      userInstallToggleLabel: "現在のユーザーのみ (--user)",
+      userInstallToggleHint: "管理者権限なしで自分のアカウントにのみインストールします。",
+      firstTimeRemoteDrawer: "初めてですか？Flatportリポジトリを追加",
       terminalDialogTitle: (name) => `${name} をターミナルでインストール`,
       terminalDialogSubtitle:
         "ターミナルで以下のコマンドを実行すると、Flatportリポジトリから直接インストールできます。",
       terminalDialogRemoteNote: "Flatportリポジトリをまだ追加していませんか？",
+      whyFlatportTitle: "Flatportビルドの特長",
+      developerApproved: "開発者公認",
+      developerApprovedTrust: "公式開発者によって承認済み",
+      viewApprovalProof: "確認リンクを見る",
       installLabel: "Flatpakでインストール（Flatportリポジトリ追加後）",
       addRepoBtn: "Flatportを追加",
       setupGuideBtn: "導入ガイド",
@@ -1401,6 +1775,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "すべてのパブリッシャー",
       appsBy: (name) => `${name} のアプリ`,
       website: "公式サイト",
+      installAllButton: (count) => `${count}本すべてインストール`,
+      installAllDialogTitle: (count, name) => `${name} の全${count}アプリをインストール`,
+      installAllDialogSubtitle: (count, name) =>
+        `ターミナルで以下のコマンドを実行すると、${name} の全${count}アプリをFlatportからまとめてインストールできます。`,
+      installAllCommandLabel: (count) => `インストールコマンド（${count}本）`,
     },
     tiersPage: {
       title: "検証ティア",
@@ -1502,9 +1881,13 @@ const MESSAGES: Record<Locale, Messages> = {
       supportsLocaleFilter: (langName) => `支持${langName}`,
       sortLabel: "排序方式",
       sortFeatured: "精选推荐",
+      sortRecentlyUpdated: "最近更新",
       sortMostInstalled: "最多安装",
       sortMostStarred: "最多星标",
       sortAZ: "名称 (A–Z)",
+      recentlyUpdatedTitle: "最近更新",
+      recentlyUpdatedSubtitle: "Flatport 最新验证发布",
+      recentlyUpdatedAction: "按更新时间排序",
       showing: (shown, total) => `显示 ${shown} / ${total} 款应用`,
       resetFilters: "重置筛选",
       emptyTitle: "没有符合条件的应用。",
@@ -1538,6 +1921,53 @@ const MESSAGES: Record<Locale, Messages> = {
       "usb-license-dongle": "访问 USB 硬件加密狗",
       "xwayland-required": "通过 X11 兼容模式运行（上游暂不支持原生 Wayland）",
       "proprietary-extra-data": "安装时下载官方发行包并校验 SHA-256 哈希",
+      "gpu-hardware-access": "直接访问 GPU 硬件用于图形加速或本地计算",
+    },
+    disclosureDetails: {
+      "secret-service-keyring": {
+        title: "系统钥匙串",
+        reason: "将登录会话与令牌加密保存在桌面钥匙串中，而非以明文存储。",
+      },
+      "documents-folder-access": {
+        title: "文档文件夹",
+        reason: "用于直接在“文档”文件夹中打开、保存和整理你的项目文件。",
+      },
+      "pictures-folder-access": {
+        title: "图片文件夹",
+        reason: "用于直接从“图片”文件夹浏览、导入和导出图像。",
+      },
+      "videos-folder-access": {
+        title: "视频文件夹",
+        reason: "用于直接在“视频”文件夹中打开和导出视频文件。",
+      },
+      "music-folder-access": {
+        title: "音乐文件夹",
+        reason: "用于扫描和播放你保存在“音乐”文件夹中的本地音频库。",
+      },
+      "media-folders-access": {
+        title: "媒体文件夹",
+        reason: "用于在文档、图片、视频和音乐文件夹之间导入和保存素材。",
+      },
+      "direct-camera-v4l2": {
+        title: "摄像头访问",
+        reason: "在上游支持标准桌面摄像头 Portal 前，用于视频通话和画面采集。",
+      },
+      "usb-license-dongle": {
+        title: "USB 硬件许可狗",
+        reason: "用于检测通过 USB 连接的物理硬件许可密钥以解锁专业功能。",
+      },
+      "xwayland-required": {
+        title: "兼容显示模式",
+        reason: "因上游暂未支持原生 Wayland，通过 X11 兼容模式显示应用窗口。",
+      },
+      "proprietary-extra-data": {
+        title: "官方校验下载",
+        reason: "为遵循许可协议，在安装时拉取官方发行包并校验其 SHA-256 哈希。",
+      },
+      "gpu-hardware-access": {
+        title: "GPU 硬件访问",
+        reason: "直接调用显卡进行硬件加速渲染、视频编解码或本地计算。",
+      },
     },
     copy: {copy: "复制", copied: "已复制"},
     search: {
@@ -1571,10 +2001,25 @@ const MESSAGES: Record<Locale, Messages> = {
       by: "开发者：",
       installApp: "安装",
       installViaTerminal: "通过终端安装",
+      moreInstallOptions: "更多安装选项",
+      copyInstallCommand: "复制安装命令",
+      copyRunCommand: "复制运行命令",
+      copyAppId: "复制 App ID",
+      terminalInstructions: "终端安装说明…",
+      copiedInstallCommand: "已复制安装命令",
+      copiedRunCommand: "已复制运行命令",
+      copiedAppId: "已复制 App ID",
+      userInstallToggleLabel: "仅当前用户 (--user)",
+      userInstallToggleHint: "仅为当前账户安装，无需管理员权限。",
+      firstTimeRemoteDrawer: "首次使用？添加 Flatport 软件源",
       terminalDialogTitle: (name) => `通过终端安装 ${name}`,
       terminalDialogSubtitle:
         "在终端中运行以下命令即可直接从 Flatport 软件源安装。",
       terminalDialogRemoteNote: "尚未添加 Flatport 软件源？",
+      whyFlatportTitle: "为什么选择 Flatport 构建",
+      developerApproved: "开发者认可",
+      developerApprovedTrust: "已获上游开发者认可",
+      viewApprovalProof: "查看认证证明",
       installLabel: "通过 Flatpak 安装（添加 Flatport 软件源后）",
       addRepoBtn: "添加 Flatport 源",
       setupGuideBtn: "安装指南",
@@ -1650,6 +2095,11 @@ const MESSAGES: Record<Locale, Messages> = {
       backToPublishers: "所有发布者",
       appsBy: (name) => `${name} 发布的应用`,
       website: "发布者官网",
+      installAllButton: (count) => `全部安装 (${count})`,
+      installAllDialogTitle: (count, name) => `安装 ${name} 的全部 ${count} 款应用`,
+      installAllDialogSubtitle: (count, name) =>
+        `在终端中运行以下单条命令，即可从 Flatport 一次性安装 ${name} 的全部 ${count} 款应用。`,
+      installAllCommandLabel: (count) => `安装命令（共 ${count} 款应用）`,
     },
     tiersPage: {
       title: "认证等级",

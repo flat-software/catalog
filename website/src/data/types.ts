@@ -26,11 +26,17 @@ export interface CatalogLicenseInfo {
   text: string | null;
 }
 
+export interface DeveloperApproval {
+  proof_url: string;
+  date?: string;
+}
+
 export interface CatalogValidation {
   badge: TierBadgeId;
   wayland: "native" | "xwayland-required";
   sandbox: "strict" | "disclosed";
   disclosures: string[];
+  developer_approved?: DeveloperApproval | null;
   tested?: {
     version?: string;
     date?: string;
@@ -64,6 +70,7 @@ export interface CatalogApp {
   github_stars: number | null;
   github_repo: string | null;
   installs_30d?: number | null;
+  why_flatport?: string | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
@@ -78,6 +85,7 @@ export interface CatalogAppSummary {
   id: string;
   slug: string;
   name: string;
+  names?: Record<string, string>;
   summary: string;
   summaries: Record<string, string>;
   developer: string;
@@ -89,10 +97,12 @@ export interface CatalogAppSummary {
   github_repo: string | null;
   installs_30d?: number | null;
   badge: TierBadgeId;
+  developer_approved?: boolean;
   provenance: AppProvenance;
   network_access: boolean;
   icon_path: string | null;
   latest_version: string | null;
+  latest_release_date?: string | null;
 }
 
 export interface PublisherSummary {

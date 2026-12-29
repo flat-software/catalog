@@ -1,5 +1,5 @@
 import {Link} from "@tanstack/react-router";
-import {Download, Star} from "lucide-react";
+import {BadgeCheck, Download, Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
@@ -63,6 +63,13 @@ const AppTitle = tiwi.h3`
   dark:text-zinc-50
   dark:group-hover:text-coral-400
   transition-colors
+`;
+
+const DeveloperRow = tiwi.div`
+  flex
+  items-center
+  gap-1
+  min-w-0
 `;
 
 const Developer = tiwi.p`
@@ -146,6 +153,7 @@ const Version = tiwi.span`
 export const AppCard: FC<AppCardProps> = ({app}) => {
   const {locale, t} = useLocale();
   const hasArm64 = app.arches.includes("aarch64");
+  const localizedName = app.names?.[locale] ?? app.name;
   const localizedSummary = app.summaries[locale] ?? app.summary;
   const localizedCategory = t.categories[app.category] ?? app.category;
 
@@ -155,10 +163,21 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
         <div>
           <TopRow>
             <Identity>
-              <AppIcon src={app.icon_path} name={app.name} size="md" />
+              <AppIcon src={app.icon_path} name={localizedName} size="md" />
               <TitleBlock>
-                <AppTitle>{app.name}</AppTitle>
-                <Developer>{app.developer || app.id}</Developer>
+                <AppTitle>{localizedName}</AppTitle>
+                <DeveloperRow>
+                  <Developer>{app.developer || app.id}</Developer>
+                  {app.developer_approved ? (
+                    <span
+                      className="inline-flex shrink-0 text-blue-600 dark:text-blue-400"
+                      title={t.app.developerApproved}
+                      aria-label={t.app.developerApproved}
+                    >
+                      <BadgeCheck size={13} />
+                    </span>
+                  ) : null}
+                </DeveloperRow>
               </TitleBlock>
             </Identity>
             <TierBadge tier={app.badge} size="sm" />
