@@ -11,10 +11,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "0.18.0",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to play right after install with no separate launcher download. Works on Intel, AMD, and ARM computers with crisp display scaling, controller support, and automatic updates while keeping your personal folders private.",

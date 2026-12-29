@@ -10,10 +10,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "1.2988.0",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Keeps the game engine, downloaded maps, and replays neatly isolated from your personal folders, runs with hardware graphics acceleration and crisp scaling, and updates cleanly alongside your other apps.",

@@ -197,10 +197,13 @@
     <lang>zh-Hant</lang>
   </languages>
   <custom>
-    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::tier">compatible</value>
     <value key="FlatPort::wayland">xwayland-required</value>
     <value key="FlatPort::sandbox">disclosed</value>
     <value key="FlatPort::disclosures">xwayland-required,gpu-hardware-access,proprietary-extra-data</value>
+    <value key="FlatPort::tested-version">1.0.3.50</value>
+    <value key="FlatPort::tested-arch">x86_64</value>
+    <value key="FlatPort::tested-date">2026-12-29</value>
     <value key="FlatPort::system-requirements">{"minimum":{"cpu":"Dual-core 2.2 GHz (SSE4.2)","cpu_cores":2,"ram":"4 GB","ram_gb":4,"gpu":"Vulkan GPU (GTX 660 / Radeon HD 77XX)","vram_gb":1,"vulkan":"1.1","storage":"24 GB (minimal client)","storage_gb":24},"recommended":{"cpu":"Intel Core i7 / AMD Ryzen 5 3600+","cpu_cores":6,"ram":"16 GB","ram_gb":16,"gpu":"Vulkan GPU, 4 GB+ VRAM (GTX 1060 / RX 570)","vram_gb":4,"vulkan":"1.3","storage":"76 GB SSD (full client; up to 150 GB Ultra HQ)","storage_gb":76},"note":"Broadband internet connection required."}</value>
   </custom>
 </component>

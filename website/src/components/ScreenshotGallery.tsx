@@ -933,8 +933,6 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
   const current = galleryItems[index] ?? galleryItems[0];
   const caption = getItemCaption(current);
-  const currentWidth = current.kind === "video" ? current.video.width : current.shot.width;
-  const currentHeight = current.kind === "video" ? current.video.height : current.shot.height;
   const currentDuration =
     current.kind === "video" ? formatVideoDuration(current.video.duration) : null;
 
@@ -1011,11 +1009,6 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
             ) : null}
             {currentDuration ? (
               <ResolutionPill>{currentDuration}</ResolutionPill>
-            ) : null}
-            {currentWidth && currentHeight ? (
-              <ResolutionPill>
-                {currentWidth}×{currentHeight}
-              </ResolutionPill>
             ) : null}
           </div>
         </CaptionBar>
