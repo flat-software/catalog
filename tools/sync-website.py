@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -23,6 +24,10 @@ GITHUB_STARS_PATH = PUBLIC_DIR / "github-stars.json"
 PROVENANCE_PATH = DATA_DIR / "provenance.json"
 ARCH_ORDER = ("x86_64", "aarch64")
 SITE_ORIGIN = "https://flatport.org"
+
+
+def short_file_hash(file_path: Path) -> str:
+    return hashlib.sha256(file_path.read_bytes()).hexdigest()[:10]
 REPO_URL = "https://dl.flatport.org/repo/"
 RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
@@ -422,7 +427,7 @@ def parse_included_apps(
         if src_icon is not None:
             apps_media_dir = app_media / "apps"
             apps_media_dir.mkdir(parents=True, exist_ok=True)
-            dest_name = f"{suffix}{src_icon.suffix.lower()}"
+            dest_name = f"{suffix}.{short_file_hash(src_icon)}{src_icon.suffix.lower()}"
             shutil.copy2(src_icon, apps_media_dir / dest_name)
             sub_icon_path = f"/media/{app_id}/apps/{dest_name}"
 
@@ -808,7 +813,7 @@ def main() -> int:
         icon_path = None
         best_icon = pick_best_icon(app_dir, app_id)
         if best_icon:
-            dest_icon = app_media / f"icon{best_icon.suffix.lower()}"
+            dest_icon = app_media / f"icon.{short_file_hash(best_icon)}{best_icon.suffix.lower()}"
             shutil.copy2(best_icon, dest_icon)
             icon_path = f"/media/{app_id}/{dest_icon.name}"
             icon_url = f"{SITE_ORIGIN}{icon_path}"
@@ -823,13 +828,14 @@ def main() -> int:
                 continue
             shots_dir = app_media / "screenshots"
             shots_dir.mkdir(parents=True, exist_ok=True)
-            dest = shots_dir / src.name
+            hashed_name = f"{src.stem}.{short_file_hash(src)}{src.suffix.lower()}"
+            dest = shots_dir / hashed_name
             shutil.copy2(src, dest)
             dims = image_dimensions(src)
             w, h = dims if dims else (None, None)
             caps = info["captions"][idx] if idx < len(info["captions"]) else {}
             theme = info["themes"][idx] if idx < len(info["themes"]) else None
-            shot_path = f"/media/{app_id}/screenshots/{src.name}"
+            shot_path = f"/media/{app_id}/screenshots/{hashed_name}"
             shots_out.append({
                 "path": shot_path,
                 "url": f"{SITE_ORIGIN}{shot_path}",
