@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.slack.Slack</id>
+  <launchable type="desktop-id">com.slack.Slack.desktop</launchable>
+  <name>Slack</name>
+  <summary>Team messaging, huddles, and workspace collaboration</summary>
+  <summary xml:lang="de">Team-Messaging, Huddles und Zusammenarbeit im Workspace</summary>
+  <summary xml:lang="es">Mensajería en equipo, juntas y colaboración en espacios de trabajo</summary>
+  <summary xml:lang="fr">Messagerie d'équipe, appels rapides et collaboration en espace de travail</summary>
+  <summary xml:lang="ja">チームメッセージ、ハドルミーティング、ワークスペースでの共同作業</summary>
+  <summary xml:lang="zh-Hans">团队即时沟通、语音视频 Huddles 与工作区协作</summary>
+  <developer id="com.slack">
+    <name>Slack Technologies, LLC</name>
+  </developer>
+  <url type="homepage">https://slack.com/</url>
+  <url type="help">https://slack.com/help</url>
+  <project_license>LicenseRef-proprietary=https://slack.com/terms-of-service/user</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Slack brings your team's conversations, files, and tools together in organized channels so work stays searchable and easy to follow. Switch effortlessly between multiple workspaces, catch up on threaded discussions, and jump into audio or video huddles with screen sharing whenever you need to collaborate live.</p>
+    <p>From quick direct messages and shared canvases to workflow automations and integrations with your favorite productivity tools, Slack keeps teams aligned across desktop and mobile.</p>
+    <p xml:lang="de">Slack vereint Gespräche, Dateien und Tools deines Teams in übersichtlichen Kanälen, damit alles leicht auffindbar und nachvollziehbar bleibt. Wechsle mühelos zwischen mehreren Workspaces, verfolge geordnete Threads und starte jederzeit Audio- oder Video-Huddles mit Bildschirmfreigabe für die direkte Zusammenarbeit.</p>
+    <p xml:lang="de">Von schnellen Direktnachrichten und gemeinsamen Canvases bis zu Workflow-Automatisierungen und Integrationen mit deinen wichtigsten Produktivitätstools hält Slack Teams auf Desktop und Mobilgeräten auf dem gleichen Stand.</p>
+    <p xml:lang="es">Slack reúne las conversaciones, archivos y herramientas de tu equipo en canales organizados para que el trabajo sea fácil de buscar y seguir. Cambia sin esfuerzo entre varios espacios de trabajo, ponte al día con hilos de mensajes e inicia juntas de audio o video con pantalla compartida cuando necesites colaborar en directo.</p>
+    <p xml:lang="es">Desde mensajes directos y lienzos compartidos hasta automatizaciones de flujos de trabajo e integraciones con tus herramientas de productividad favoritas, Slack mantiene a tu equipo sincronizado en escritorio y móvil.</p>
+    <p xml:lang="fr">Slack rassemble les échanges, fichiers et outils de votre équipe dans des canaux organisés pour que chaque projet reste facile à suivre et à retrouver. Passez facilement d'un espace de travail à l'autre, consultez les fils de discussion et lancez des appels audio ou vidéo avec partage d'écran dès que vous devez collaborer en direct.</p>
+    <p xml:lang="fr">Des messages directs rapides et canevas partagés aux automatisations et intégrations avec vos outils du quotidien, Slack garde vos équipes synchronisées sur ordinateur comme sur mobile.</p>
+    <p xml:lang="ja">Slackは、チームの会話、ファイル、ツールを整理されたチャンネルにまとめ、必要な情報をいつでも検索・追跡しやすくします。複数のワークスペースをスムーズに切り替え、スレッドで議論を追いかけ、リアルタイムで協力したいときは画面共有付きの音声・ビデオハドルをすぐに始められます。</p>
+    <p xml:lang="ja">手軽なダイレクトメッセージや共有キャンバスから、ワークフローの自動化やお気に入りの業務ツール連携まで、デスクトップとモバイルでチーム全体の連携を支えます。</p>
+    <p xml:lang="zh-Hans">Slack 将团队的讨论、文件和常用工具汇聚到井井有条的频道中，让工作内容易于搜索与追踪。你可以轻松切换多个工作区、跟进话题串讨论，并在需要实时协作时随时发起支持屏幕共享的语音或视频 Huddles。</p>
+    <p xml:lang="zh-Hans">无论是快捷私信、共享画布，还是工作流自动化与各类效率工具集成，Slack 都能帮助团队在桌面端和移动端保持高效同步。</p>
+  </description>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+    <category>Office</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#F4EEF6</color>
+    <color type="primary" scheme_preference="dark">#2B1530</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.slack.Slack/screenshots/01-workspace-dark.png</image>
+      <caption>Team channel conversation with code formatting and huddles in dark mode</caption>
+      <caption xml:lang="de">Team-Kanal mit Codeformatierung und Huddles im Dunkelmodus</caption>
+      <caption xml:lang="es">Conversación de canal en equipo con formato de código y Huddles en modo oscuro</caption>
+      <caption xml:lang="fr">Conversation de canal d'équipe avec mise en forme de code et appels en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのコード表示とハドル機能を備えたチームチャンネル</caption>
+      <caption xml:lang="zh-Hans">深色模式下带代码格式与 Huddles 功能的团队频道</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.slack.Slack/screenshots/02-workspace-light.png</image>
+      <caption>Team channel conversation with sidebar navigation and huddles in light mode</caption>
+      <caption xml:lang="de">Team-Kanal mit Seitenleisten-Navigation und Huddles im Hellmodus</caption>
+      <caption xml:lang="es">Conversación de canal en equipo con barra lateral y Huddles en modo claro</caption>
+      <caption xml:lang="fr">Conversation de canal d'équipe avec barre latérale et appels en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのサイドバーとハドル機能を備えたチームチャンネル</caption>
+      <caption xml:lang="zh-Hans">浅色模式下带侧边栏导航与 Huddles 功能的团队频道</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">moderate</content_attribute>
+    <content_attribute id="social-audio">intense</content_attribute>
+  </content_rating>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <provides>
+    <mediatype>x-scheme-handler/slack</mediatype>
+  </provides>
+  <releases>
+    <release version="4.53.304" date="2026-12-03">
+      <description>
+        <ul>
+          <li>Updated to Slack Desktop 4.53.304 from Slack's official Linux release channel.</li>
+          <li>Stability, workspace performance, and desktop notification improvements.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>af</lang>
+    <lang>am</lang>
+    <lang>ar</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>en_GB</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>sw</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">proprietary-extra-data</value>
+  </custom>
+</component>

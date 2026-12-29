@@ -1,0 +1,37 @@
+{
+  "id": "org.signal.Signal",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.signal.Signal.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "secret-service-keyring"
+    ]
+  },
+  "store": {
+    "why_flatport": "Protects your local message keys with your system keyring right out of the box—no plaintext fallback or warning popups. Runs smoothly on modern displays for Intel, AMD, and ARM computers, and only accesses files you choose to share.",
+    "screenshots": [
+      "screenshots/01-chat-dark.png",
+      "screenshots/02-chat-light.png",
+      "screenshots/03-group-call.png"
+    ],
+    "why_flatport_i18n": {
+      "de": "Schützt deine lokalen Nachrichtenschlüssel ab dem ersten Start mit dem System-Schlüsselbund — ohne unverschlüsselten Fallback oder Warnmeldungen. Läuft flüssig auf Intel-, AMD- und ARM-Computern und greift nur auf Dateien zu, die du gezielt teilst.",
+      "es": "Protege tus claves locales con el llavero cifrado del sistema desde el primer momento, sin alertas ni almacenamiento en texto plano. Funciona con fluidez en ordenadores Intel, AMD y ARM y solo accede a los archivos que eliges compartir.",
+      "fr": "Protège vos clés locales avec le trousseau chiffré du système dès le premier lancement, sans mode non chiffré ni fenêtre d'avertissement. Fonctionne avec fluidité sur Intel, AMD et ARM et n'accède qu'aux fichiers que vous choisissez de partager.",
+      "ja": "初回起動時からシステムの暗号化キーリングでローカル鍵を保護し、平文保存や警告ポップアップを回避します。Intel・AMD・ARM のモダンなディスプレイで快適に動作し、共有を選んだファイルにのみアクセスします。",
+      "zh-Hans": "开箱即使用系统加密密钥环保护本地消息密钥，告别明文存储与警告弹窗。适配 Intel、AMD 与 ARM 电脑的现代显示器，并仅访问你主动选择分享的文件。"
+    }
+  }
+}

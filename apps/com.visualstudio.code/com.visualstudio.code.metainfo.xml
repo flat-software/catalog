@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.visualstudio.code</id>
+  <launchable type="desktop-id">com.visualstudio.code.desktop</launchable>
+  <name>Visual Studio Code</name>
+  <summary>Fast, extensible code editor with built-in debugging, Git, and IntelliSense</summary>
+  <summary xml:lang="de">Schneller, erweiterbarer Code-Editor mit integriertem Debugging, Git und IntelliSense</summary>
+  <summary xml:lang="es">Editor de código rápido y extensible con depuración, Git e IntelliSense integrados</summary>
+  <summary xml:lang="fr">Éditeur de code rapide et extensible avec débogage, Git et IntelliSense intégrés</summary>
+  <summary xml:lang="ja">デバッグ、Git、IntelliSense を備えた高速で拡張性の高いコードエディター</summary>
+  <summary xml:lang="zh-Hans">快速且高度可扩展的代码编辑器，内置调试、Git 与 IntelliSense</summary>
+  <developer id="com.microsoft">
+    <name>Microsoft Corporation</name>
+  </developer>
+  <url type="homepage">https://code.visualstudio.com/</url>
+  <url type="bugtracker">https://github.com/microsoft/vscode/issues</url>
+  <url type="help">https://code.visualstudio.com/docs</url>
+  <project_license>LicenseRef-proprietary=https://code.visualstudio.com/license</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Visual Studio Code combines the speed of a lightweight code editor with the tools developers rely on every day, including smart code completion, refactoring, syntax highlighting, and integrated debugging across dozens of languages.</p>
+    <p>Manage Git repositories side by side, run interactive notebooks, connect to remote servers over SSH, and tailor your workspace with thousands of themes and extensions from the marketplace.</p>
+    <p xml:lang="de">Visual Studio Code verbindet die Geschwindigkeit eines schlanken Code-Editors mit den Werkzeugen, auf die Entwickler täglich setzen: intelligente Code-Vervollständigung, Refactoring, Syntaxhervorhebung und integriertes Debugging für Dutzende Sprachen.</p>
+    <p xml:lang="de">Verwalte Git-Repositories direkt im Editor, führe interaktive Notebooks aus, verbinde dich per SSH mit entfernten Servern und passe deinen Arbeitsbereich mit tausenden Themes und Erweiterungen an.</p>
+    <p xml:lang="es">Visual Studio Code combina la agilidad de un editor ligero con las herramientas que usas a diario: autocompletado inteligente, refactorización, resaltado de sintaxis y depuración integrada para decenas de lenguajes.</p>
+    <p xml:lang="es">Gestiona repositorios Git desde el editor, ejecuta cuadernos interactivos, conéctate a servidores remotos por SSH y adapta tu espacio de trabajo con miles de temas y extensiones.</p>
+    <p xml:lang="fr">Visual Studio Code associe la réactivité d'un éditeur léger aux outils essentiels du quotidien : complétion intelligente, refactorisation, coloration syntaxique et débogage intégré pour des dizaines de langages.</p>
+    <p xml:lang="fr">Gérez vos dépôts Git directement dans l'interface, exécutez des notebooks interactifs, connectez-vous à des serveurs distants en SSH et personnalisez votre environnement grâce à des milliers de thèmes et d'extensions.</p>
+    <p xml:lang="ja">Visual Studio Code は軽量エディターの軽快さと、日々の開発に欠かせない機能を兼ね備えています。スマートなコード補完、リファクタリング、シンタックスハイライト、統合デバッガーを多数のプログラミング言語で利用できます。</p>
+    <p xml:lang="ja">Git リポジトリの管理や対話型ノートブックの実行、SSH 経由のリモート開発にも対応し、数多くのテーマや拡張機能でワークスペースを自由にカスタマイズできます。</p>
+    <p xml:lang="zh-Hans">Visual Studio Code 将轻量级编辑器的流畅体验与日常开发所需的强大功能结合在一起，为数十种编程语言提供智能代码补全、重构、语法高亮和集成调试。</p>
+    <p xml:lang="zh-Hans">你可以在编辑器内直接管理 Git 仓库、运行交互式 Notebook、通过 SSH 连接远程服务器，并借助丰富的主题与扩展自由定制工作区。</p>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#007acc</color>
+    <color type="primary" scheme_preference="dark">#1f9cf0</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.visualstudio.code/screenshots/01-workspace.png</image>
+      <caption>Multi-tab TypeScript workspace with Explorer, breadcrumbs, and syntax highlighting</caption>
+      <caption xml:lang="de">TypeScript-Arbeitsbereich mit mehreren Tabs, Datei-Explorer, Breadcrumbs und Syntaxhervorhebung</caption>
+      <caption xml:lang="es">Espacio de trabajo TypeScript con varias pestañas, explorador de archivos y resaltado de sintaxis</caption>
+      <caption xml:lang="fr">Espace de travail TypeScript multi-onglets avec explorateur de fichiers, fil d'Ariane et coloration syntaxique</caption>
+      <caption xml:lang="ja">エクスプローラー、パンくずリスト、シンタックスハイライトを備えたマルチタブの TypeScript ワークスペース</caption>
+      <caption xml:lang="zh-Hans">带有文件资源管理器、路径导航与语法高亮的多标签 TypeScript 工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.visualstudio.code/screenshots/02-intellisense.png</image>
+      <caption>IntelliSense code completion with inline API documentation</caption>
+      <caption xml:lang="de">IntelliSense-Codevervollständigung mit direkter API-Dokumentation</caption>
+      <caption xml:lang="es">Autocompletado IntelliSense con documentación de API integrada</caption>
+      <caption xml:lang="fr">Complétion de code IntelliSense avec documentation d'API intégrée</caption>
+      <caption xml:lang="ja">インライン API ドキュメント付きの IntelliSense コード補完</caption>
+      <caption xml:lang="zh-Hans">带内联 API 文档的 IntelliSense 智能代码补全</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.visualstudio.code/screenshots/03-notebooks.png</image>
+      <caption>Interactive Python Jupyter notebook with inline plots and variable inspector</caption>
+      <caption xml:lang="de">Interaktives Python-Jupyter-Notebook mit eingebetteten Diagrammen und Variableninspektor</caption>
+      <caption xml:lang="es">Cuaderno interactivo de Python con gráficos integrados e inspector de variables</caption>
+      <caption xml:lang="fr">Notebook Python Jupyter interactif avec graphiques intégrés et inspecteur de variables</caption>
+      <caption xml:lang="ja">グラフ表示と変数インスペクターを備えた対話型 Python Jupyter ノートブック</caption>
+      <caption xml:lang="zh-Hans">带有内嵌图表和变量检查器的交互式 Python Jupyter Notebook</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="1.151.1" date="2026-12-19">
+      <url type="details">https://code.visualstudio.com/updates/v1_151</url>
+      <description>
+        <p>Visual Studio Code 1.151.1 includes stability fixes on top of the 1.151 release.</p>
+        <ul>
+          <li>Enabled the faster Rust-based WebAssembly diff algorithm by default</li>
+          <li>Added Markdown gutter actions and improved link opening in side or modal editors</li>
+          <li>Expanded cloud agent sessions, GitHub Environments, and scheduled automations</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access,secret-service-keyring,documents-folder-access,proprietary-extra-data</value>
+  </custom>
+</component>

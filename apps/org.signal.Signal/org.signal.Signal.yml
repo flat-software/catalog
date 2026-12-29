@@ -1,0 +1,81 @@
+app-id: org.signal.Signal
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: signal-desktop
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.kde.kwalletd6
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: signal-desktop
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/Signal
+      - bsdtar -xOf signal-desktop.deb 'data.tar*' | bsdtar --no-same-owner -xf - --strip-components=3 -C /app/Signal ./opt/Signal
+      - test -x /app/Signal/signal-desktop
+      - rm -f /app/Signal/resources/app-update.yml /app/Signal/resources/apparmor-profile /app/Signal/resources/*.policy
+      - chmod -R u+w,a+rX,a-s /app/Signal
+      - |
+        if command -v patch-electron-desktop-filename >/dev/null 2>&1 && [ -f /app/Signal/resources/app.asar ]; then
+          patch-electron-desktop-filename /app/Signal/resources/app.asar || true
+        fi
+      - install -Dm755 signal-desktop.sh /app/bin/signal-desktop
+      - install -Dm644 org.signal.Signal.desktop /app/share/applications/org.signal.Signal.desktop
+      - install -Dm644 org.signal.Signal.metainfo.xml /app/share/metainfo/org.signal.Signal.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.signal.Signal.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.signal.Signal.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/org.signal.Signal.svg
+    sources:
+      - type: file
+        dest-filename: signal-desktop.deb
+        only-arches:
+          - x86_64
+        url: https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_8.39.3_amd64.deb
+        sha256: 83b99e062dc5259871dacd692a069c8f426822845981dab10d0540e0bc32d2a1
+        x-checker-data:
+          type: debian-repo
+          package-name: signal-desktop
+          update-group: signal-desktop
+          root: https://updates.signal.org/desktop/apt
+          dist: xenial
+          component: main
+      - type: file
+        dest-filename: signal-desktop.deb
+        only-arches:
+          - aarch64
+        url: https://updates.signal.org/desktop/apt-arm64/pool/s/signal-desktop/signal-desktop_8.39.3_arm64.deb
+        sha256: 61e0d4cac8c5598a2cbc9a9df3c34475a6d57facf920e7c44584b67703614f42
+        x-checker-data:
+          type: debian-repo
+          package-name: signal-desktop
+          update-group: signal-desktop
+          root: https://updates.signal.org/desktop/apt-arm64
+          dist: stable
+          component: main
+      - type: file
+        path: signal-desktop.sh
+      - type: file
+        path: org.signal.Signal.desktop
+      - type: file
+        path: org.signal.Signal.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

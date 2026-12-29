@@ -1,0 +1,131 @@
+app-id: dev.zed.Zed
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: zed-wrapper
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --socket=gpg-agent
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.Notifications
+  - --env=ZED_UPDATE_EXPLANATION=Please use Flatport or flatpak update to update Zed
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: zed
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/zed /app/bin/zed
+      - install -Dm755 lib/* -t /app/libzed
+      - install -Dm755 libexec/zed-editor /app/libexec/zed-editor
+      - install -Dm755 zed-wrapper.sh /app/bin/zed-wrapper
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+    sources:
+      - type: archive
+        url: https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-x86_64.tar.gz
+        sha256: 6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/zed-industries/zed/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name=="zed-linux-x86_64.tar.gz") | .browser_download_url
+          is-main-source: true
+
+      - type: archive
+        url: https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-aarch64.tar.gz
+        sha256: c5070589df922cdad12f247d2da66229a79baf648961171fcf6bd4e5b463158f
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/zed-industries/zed/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name=="zed-linux-aarch64.tar.gz") | .browser_download_url
+          is-main-source: true
+
+      - type: file
+        path: zed-wrapper.sh
+
+      - type: file
+        path: dev.zed.Zed.desktop
+
+      - type: file
+        path: dev.zed.Zed.metainfo.xml
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png
+
+  - name: host-spawn
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 host-spawn /app/bin/host-spawn
+    sources:
+      - type: file
+        url: https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64
+        sha256: 077bc09a087292447ba17cfe2156a93f71bf56c4c6be8e38d3abe65c1240f34c
+        dest-filename: host-spawn
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/1player/host-spawn/releases/latest
+          tag-query: .tag_name
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '[.assets[] | select(.name|test(".+x86_64$"))][0] | .browser_download_url'
+
+      - type: file
+        url: https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-aarch64
+        sha256: 8b30215b0b6b66c8c34a3e22d372dd39020295cd0904608bc2c5f5ecff829e5f
+        dest-filename: host-spawn
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/1player/host-spawn/releases/latest
+          tag-query: .tag_name
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '[.assets[] | select(.name|test(".+aarch64$"))][0] | .browser_download_url'
+
+  - name: patch-zed
+    buildsystem: simple
+    ensure-writable:
+      - /libexec/zed-editor
+    build-commands:
+      - |
+        MULTIARCH="$(gcc -dumpmachine)"
+        ./bin/patchelf --force-rpath --set-rpath "\$ORIGIN/../libzed:/usr/lib/${MULTIARCH}" /app/libexec/zed-editor
+    sources:
+      - type: archive
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.0/patchelf-0.19.0-x86_64.tar.gz
+        sha256: a493df96abeecee55d539071e9bace94d32458a3baf54d9495da94f44c647d86
+        strip-components: 0
+        only-arches:
+          - x86_64
+
+      - type: archive
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.0/patchelf-0.19.0-aarch64.tar.gz
+        sha256: ef0868f7f6e932c1ba974850ab68e893b3206b581442e734258dea66cbc0ebea
+        strip-components: 0
+        only-arches:
+          - aarch64

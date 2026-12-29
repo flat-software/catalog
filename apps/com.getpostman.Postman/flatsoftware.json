@@ -1,0 +1,37 @@
+{
+  "id": "com.getpostman.Postman",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.getpostman.Postman.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with crisp display scaling and automatic updates alongside your other apps. Keeps your personal folders private by only accessing the files you choose to open or export.",
+    "why_flatport_i18n": {
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un affichage net sur écran haute densité et des mises à jour automatiques avec vos autres applications. Vos dossiers personnels restent privés : l'application n'accède qu'aux fichiers que vous choisissez d'ouvrir ou d'exporter.",
+      "de": "Für Intel-, AMD- und ARM-Computer mit scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Hält deine persönlichen Ordner privat und greift nur auf Dateien zu, die du gezielt öffnest oder exportierst.",
+      "es": "Disponible para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas junto con el resto de tus apps. Mantiene privadas tus carpetas personales y solo accede a los archivos que eliges abrir o exportar.",
+      "ja": "Intel・AMD・ARM に対応し、高精細ディスプレイでの鮮明な表示と他のアプリと一体化した自動アップデートを備えています。開く・書き出す操作で選択したファイルにのみアクセスし、個人フォルダのプライバシーを守ります。",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在高分屏上显示锐利，并与其他应用一同自动更新。仅访问你主动选择打开或导出的文件，保护个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}

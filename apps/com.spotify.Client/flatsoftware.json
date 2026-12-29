@@ -1,0 +1,36 @@
+{
+  "id": "com.spotify.Client",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.spotify.Client.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ships Spotify's latest desktop release built on up-to-date system libraries with smooth, crisp scaling on modern displays, native desktop media controls, and private folder isolation that never reads your music or photo libraries.",
+    "why_flatport_i18n": {
+      "de": "Liefert die neueste Spotify-Desktop-Version auf aktuellen Systembibliotheken mit scharfer Darstellung auf modernen Displays, nativen Mediensteuerungen und konsequentem Datenschutz ohne Zugriff auf deine Musik- oder Fotoordner.",
+      "es": "Incluye la versión más reciente de Spotify sobre bibliotecas de sistema al día, con escalado nítido en pantallas modernas, controles multimedia integrados y privacidad sin acceso permanente a tus carpetas de música o fotos.",
+      "fr": "Propose la dernière version de bureau de Spotify sur des bibliothèques système à jour, avec un affichage net sur les écrans modernes, les commandes multimédias intégrées et aucun accès permanent à vos dossiers de musique ou de photos.",
+      "ja": "最新のシステムライブラリ上で動作するSpotifyの最新デスクトップ版を提供し、高精細ディスプレイでもくっきり表示。デスクトップのメディア操作に対応しつつ、音楽や写真フォルダへの常時アクセスを行いません。",
+      "zh-Hans": "提供基于最新系统库运行的 Spotify 桌面新版，在现代显示器上呈现清晰流畅的界面，支持系统媒体控制，且不会常驻访问你的音乐或照片文件夹。"
+    },
+    "screenshots": [
+      "screenshots/01-artist.png",
+      "screenshots/02-playlist.png",
+      "screenshots/03-podcast.png"
+    ]
+  }
+}

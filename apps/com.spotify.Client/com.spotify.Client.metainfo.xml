@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.spotify.Client</id>
+  <launchable type="desktop-id">com.spotify.Client.desktop</launchable>
+  <name>Spotify</name>
+  <summary>Stream music, playlists, podcasts, and audiobooks</summary>
+  <summary xml:lang="de">Musik, Playlists, Podcasts und Hörbücher streamen</summary>
+  <summary xml:lang="es">Escucha música, listas, pódcasts y audiolibros en streaming</summary>
+  <summary xml:lang="fr">Écoutez musique, playlists, podcasts et livres audio en continu</summary>
+  <summary xml:lang="ja">音楽・プレイリスト・ポッドキャスト・オーディオブックをストリーミング再生</summary>
+  <summary xml:lang="zh-Hans">在线畅听音乐、歌单、播客与有声书</summary>
+  <developer id="com.spotify">
+    <name>Spotify AB</name>
+  </developer>
+  <url type="homepage">https://www.spotify.com/</url>
+  <url type="help">https://community.spotify.com/t5/Desktop-Linux/bd-p/desktop_linux</url>
+  <project_license>LicenseRef-proprietary=https://www.spotify.com/legal/end-user-agreement/</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Spotify gives you instant access to millions of songs, curated playlists, podcasts, and audiobooks from artists and creators around the world. Build your personal library, follow your favorite artists, and pick up playback seamlessly across your desktop, phone, and speakers.</p>
+    <p>Discover new releases with personalized mixes like Discover Weekly and Release Radar, collaborate on shared playlists with friends, and control playback effortlessly from your desktop media keys and notification center.</p>
+    <p xml:lang="de">Mit Spotify hast du sofortigen Zugriff auf Millionen von Songs, kuratierten Playlists, Podcasts und Hörbüchern von Künstlerinnen, Künstlern und Creators weltweit. Stelle deine eigene Mediathek zusammen, folge deinen Favoriten und setze die Wiedergabe nahtlos auf Desktop, Smartphone und Lautsprechern fort.</p>
+    <p xml:lang="de">Entdecke Neuerscheinungen mit personalisierten Mixes wie dem Mix der Woche und dem Release Radar, erstelle gemeinsame Playlists mit Freunden und steuere die Wiedergabe bequem über deine Medientasten und die Benachrichtigungszentrale.</p>
+    <p xml:lang="es">Spotify te da acceso inmediato a millones de canciones, listas seleccionadas, pódcasts y audiolibros de artistas y creadores de todo el mundo. Crea tu propia biblioteca, sigue a tus artistas favoritos y continúa la reproducción sin interrupciones entre tu ordenador, teléfono y altavoces.</p>
+    <p xml:lang="es">Descubre novedades con mezclas personalizadas como Descubrimiento Semanal y Radar de Novedades, colabora en listas compartidas con amigos y controla la reproducción fácilmente desde las teclas multimedia y el centro de notificaciones.</p>
+    <p xml:lang="fr">Spotify vous donne un accès immédiat à des millions de titres, playlists sélectionnées, podcasts et livres audio d'artistes et de créateurs du monde entier. Constituez votre bibliothèque personnelle, suivez vos artistes favoris et reprenez la lecture en toute fluidité sur votre ordinateur, votre téléphone et vos enceintes.</p>
+    <p xml:lang="fr">Découvrez de nouvelles sorties grâce aux sélections personnalisées comme Découvertes de la semaine et Radar des sorties, créez des playlists collaboratives avec vos amis et contrôlez la lecture depuis vos touches multimédias et le centre de notifications.</p>
+    <p xml:lang="ja">Spotifyでは、世界中のアーティストやクリエイターによる数千万曲の音楽、プレイリスト、ポッドキャスト、オーディオブックをすぐに楽しめます。自分だけのライブラリを作り、お気に入りのアーティストをフォローして、パソコン・スマートフォン・スピーカー間でシームレスに再生を引き継げます。</p>
+    <p xml:lang="ja">Discover WeeklyやRelease Radarなどのパーソナライズされたミックスで新しい音楽に出会い、友だちと共同プレイリストを作成し、デスクトップのメディアキーや通知センターから快適に再生を操作できます。</p>
+    <p xml:lang="zh-Hans">Spotify 让你随时畅听来自全球音乐人与创作者的数千万首歌曲、精选歌单、播客和有声书。打造你的个人音乐库，关注喜爱的艺人，并在桌面电脑、手机与音箱之间无缝接力播放。</p>
+    <p xml:lang="zh-Hans">通过每周发现和雷达新歌等个性化歌单发掘新鲜好音乐，与好友协作编辑共享歌单，还能直接通过桌面媒体键与通知中心轻松控制播放。</p>
+  </description>
+  <categories>
+    <category>Audio</category>
+    <category>Music</category>
+    <category>Player</category>
+    <category>AudioVideo</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#E6FAEE</color>
+    <color type="primary" scheme_preference="dark">#0E3B20</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.spotify.Client/screenshots/01-artist.png</image>
+      <caption>Artist page with popular tracks, discography, and playback controls</caption>
+      <caption xml:lang="de">Künstlerseite mit beliebten Titeln, Diskografie und Wiedergabesteuerung</caption>
+      <caption xml:lang="es">Página de artista con canciones populares, discografía y controles de reproducción</caption>
+      <caption xml:lang="fr">Page d'artiste avec titres populaires, discographie et commandes de lecture</caption>
+      <caption xml:lang="ja">人気曲・ディスコグラフィ・再生コントロールを備えたアーティストページ</caption>
+      <caption xml:lang="zh-Hans">包含热门曲目、专辑列表与播放控制的艺人页面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.spotify.Client/screenshots/02-playlist.png</image>
+      <caption>Discover Weekly playlist view with album details and queue controls</caption>
+      <caption xml:lang="de">Playlist-Ansicht „Discover Weekly“ mit Albumdetails und Warteschlange</caption>
+      <caption xml:lang="es">Vista de la lista Discover Weekly con detalles del álbum y cola de reproducción</caption>
+      <caption xml:lang="fr">Vue de la playlist Discover Weekly avec détails d'album et file d'attente</caption>
+      <caption xml:lang="ja">アルバム詳細と再生キューを表示するDiscover Weeklyプレイリスト画面</caption>
+      <caption xml:lang="zh-Hans">展示专辑信息与播放队列的“每周发现”歌单视图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.spotify.Client/screenshots/03-podcast.png</image>
+      <caption>Podcast show page with episode list and playback progress</caption>
+      <caption xml:lang="de">Podcast-Seite mit Episodenliste und Wiedergabefortschritt</caption>
+      <caption xml:lang="es">Página de pódcast con lista de episodios y progreso de escucha</caption>
+      <caption xml:lang="fr">Page de podcast avec liste des épisodes et progression de lecture</caption>
+      <caption xml:lang="ja">エピソード一覧と再生進捗を確認できるポッドキャスト番組ページ</caption>
+      <caption xml:lang="zh-Hans">带有剧集列表与收听进度的播客节目页面</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">moderate</content_attribute>
+  </content_rating>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <provides>
+    <mediatype>x-scheme-handler/spotify</mediatype>
+  </provides>
+  <releases>
+    <release version="1.3.4.258.gc60b10b0946a" date="2026-10-12">
+      <description>
+        <ul>
+          <li>Updated to Spotify Desktop 1.3.4 from Spotify's official Linux repository.</li>
+          <li>Improved compatibility with modern system media codecs and desktop notification indicators.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>af</lang>
+    <lang>am</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>bg</lang>
+    <lang>bho</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>en_GB</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>fr_CA</lang>
+    <lang>gl</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mk</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>nb</lang>
+    <lang>ne</lang>
+    <lang>nl</lang>
+    <lang>or</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>sw</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+    <lang>zu</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">proprietary-extra-data</value>
+  </custom>
+</component>

@@ -1,0 +1,35 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Sublime Text
+GenericName=Text Editor
+Comment=Sophisticated, fast text editor for code, markup, and prose
+Exec=subl %F
+Terminal=false
+MimeType=text/plain;inode/directory;
+Icon=com.sublimehq.SublimeText
+Categories=TextEditor;Development;
+Keywords=development;programming;editor;code;sublime;text;
+StartupNotify=true
+StartupWMClass=sublime_text
+Actions=new-window;new-file;
+
+[Desktop Action new-window]
+Name=New Window
+Name[de]=Neues Fenster
+Name[es]=Nueva ventana
+Name[fr]=Nouvelle fenêtre
+Name[ja]=新しいウィンドウ
+Name[zh_CN]=新建窗口
+Exec=subl --launch-or-new-window
+Icon=com.sublimehq.SublimeText
+
+[Desktop Action new-file]
+Name=New File
+Name[de]=Neue Datei
+Name[es]=Nuevo archivo
+Name[fr]=Nouveau fichier
+Name[ja]=新規ファイル
+Name[zh_CN]=新建文件
+Exec=subl --command new_file
+Icon=com.sublimehq.SublimeText

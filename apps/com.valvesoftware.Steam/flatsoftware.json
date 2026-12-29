@@ -1,0 +1,38 @@
+{
+  "id": "com.valvesoftware.Steam",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.valvesoftware.Steam.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "gpu-hardware-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch with built-in 32-bit gaming and graphics support, gamepad access, and external library drive support. Keeps your personal folders private while verifying the official Valve installer during setup.",
+    "why_flatport_i18n": {
+      "fr": "Prêt à jouer avec la prise en charge 32 bits, l'accélération graphique, les manettes et les disques de bibliothèque externes. Vos dossiers personnels restent privés tandis que l'installateur officiel de Valve est vérifié à l'installation.",
+      "de": "Sofort spielbereit mit integrierter 32-Bit-Grafikunterstützung, Gamepad-Erkennung und Zugriff auf externe Spielelaufwerke. Hält persönliche Ordner privat und prüft den offiziellen Valve-Installer bei der Einrichtung.",
+      "es": "Listo para jugar con compatibilidad de 32 bits, aceleración gráfica, mandos y discos externos para tu biblioteca. Mantiene privadas tus carpetas personales y verifica el instalador oficial de Valve al instalar.",
+      "ja": "32ビットゲームやグラフィックス、ゲームパッド、外付けライブラリドライブに標準対応し、すぐにプレイできます。個人フォルダを保護しながら、インストール時にValve公式インストーラーを検証します。",
+      "zh-Hans": "内置 32 位游戏与图形支持、手柄识别以及外置游戏库硬盘访问，安装即可畅玩。在安装时校验 Valve 官方安装程序的同时，保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Zed
+GenericName=Code Editor
+Comment=High-performance, multiplayer code editor
+Exec=zed-wrapper %U
+Icon=dev.zed.Zed
+Terminal=false
+StartupNotify=true
+StartupWMClass=dev.zed.Zed
+Categories=Development;IDE;TextEditor;Utility;
+Keywords=zed;code;editor;ide;rust;git;
+MimeType=text/plain;application/x-zerosize;x-scheme-handler/zed;
+Actions=NewWorkspace;
+
+[Desktop Action NewWorkspace]
+Name=New Window
+Exec=zed-wrapper --new %U

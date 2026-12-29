@@ -1,0 +1,85 @@
+app-id: com.getpostman.Postman
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: postman
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: postman
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 postman.sh /app/bin/postman
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+
+    sources:
+      - type: extra-data
+        filename: Postman.tar.gz
+        only-arches:
+          - x86_64
+        url: https://dl.pstmn.io/download/version/12.42.3/linux64
+        sha256: 3bd63d88a725eef8aa7a9ffde339da18a3af4905ae675eed4eb34deb20d94534
+        size: 212692829
+        x-checker-data:
+          type: json
+          url: https://dl.pstmn.io/api/version/latest?platform=linux64&channel=stable
+          version-query: .version
+          url-query: '"https://dl.pstmn.io/download/version/\($version)/linux64"'
+          is-main-source: true
+
+      - type: extra-data
+        filename: Postman.tar.gz
+        only-arches:
+          - aarch64
+        url: https://dl.pstmn.io/download/version/12.42.3/linuxarm64
+        sha256: 8c2baf68c5ef5fb23ded6d5156af22bb3ec586b984637d7e539b780cfb9431de
+        size: 210736200
+        x-checker-data:
+          type: json
+          url: https://dl.pstmn.io/api/version/latest?platform=linuxarm64&channel=stable
+          version-query: .version
+          url-query: '"https://dl.pstmn.io/download/version/\($version)/linuxarm64"'
+          is-main-source: true
+
+      - type: file
+        path: apply_extra.sh
+
+      - type: file
+        path: postman.sh
+
+      - type: file
+        path: com.getpostman.Postman.desktop
+
+      - type: file
+        path: com.getpostman.Postman.metainfo.xml
+
+      - type: file
+        path: icons/icon.svg
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png

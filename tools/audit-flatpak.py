@@ -82,7 +82,7 @@ SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = 
     ),
     (
         re.compile(r"^--device=all$"),
-        {"direct-camera-v4l2", "usb-license-dongle"},
+        {"direct-camera-v4l2", "usb-license-dongle", "gpu-hardware-access"},
         "broad device access (--device=all)",
     ),
     (

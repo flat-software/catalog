@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Google Chrome
+GenericName=Web Browser
+Comment=Fast, secure web browser built by Google
+Exec=chrome %U
+Icon=com.google.Chrome
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;chrome;google;chromium;
+MimeType=application/pdf;application/rdf+xml;application/rss+xml;application/xhtml+xml;application/xhtml_xml;application/xml;image/gif;image/jpeg;image/png;image/webp;text/html;text/xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=google-chrome
+Actions=NewWindow;NewIncognitoWindow;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=chrome --new-window
+
+[Desktop Action NewIncognitoWindow]
+Name=New Incognito Window
+Exec=chrome --incognito

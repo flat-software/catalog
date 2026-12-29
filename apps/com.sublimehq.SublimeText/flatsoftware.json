@@ -1,0 +1,37 @@
+{
+  "id": "com.sublimehq.SublimeText",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.sublimehq.SublimeText.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Runs cleanly on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps. Keeps your personal folders private by only accessing the files and projects you explicitly open.",
+    "why_flatport_i18n": {
+      "de": "Läuft sauber auf Intel-, AMD- und ARM-Computern mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Deine persönlichen Ordner bleiben privat, weil nur gezielt geöffnete Dateien und Projekte zugänglich sind.",
+      "es": "Funciona de forma fluida en equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps. Mantiene privadas tus carpetas personales al acceder solo a los archivos y proyectos que abres.",
+      "fr": "Fonctionne avec fluidité sur les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps. Vos dossiers personnels restent privés : seuls les fichiers et projets que vous ouvrez sont accessibles.",
+      "ja": "Intel・AMD・ARM の各パソコンで軽快に動作し、モダンなディスプレイでの高精細表示と他のアプリと一緒の自動更新に対応。明示的に開いたファイルやプロジェクトだけにアクセスし、個人フォルダのプライバシーを守ります。",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上流畅运行，支持现代显示器清晰缩放并随其他应用自动更新。仅访问你主动打开的文件与项目，妥善守护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-themes.png",
+      "screenshots/02-workspace.png",
+      "screenshots/03-command-palette.png"
+    ]
+  }
+}

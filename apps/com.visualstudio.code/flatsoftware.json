@@ -1,0 +1,40 @@
+{
+  "id": "com.visualstudio.code",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.visualstudio.code.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access",
+      "secret-service-keyring",
+      "documents-folder-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps. Keeps your broader home directory private instead of requesting full filesystem access.",
+    "why_flatport_i18n": {
+      "de": "Für Intel-, AMD- und ARM-Computer mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Schützt dein Benutzerverzeichnis, statt vollen Dateisystemzugriff anzufordern.",
+      "es": "Disponible para equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps. Mantiene privada tu carpeta personal en lugar de pedir acceso total al sistema de archivos.",
+      "fr": "Pensé pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps. Préserve votre dossier personnel au lieu de demander un accès complet au disque.",
+      "ja": "Intel・AMD・ARM に対応し、モダンなディスプレイでのくっきりした表示と他のアプリと一緒の自動更新を実現しています。システム全体へのファイル権限を求めず、個人フォルダのプライバシーを守ります。",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在现代显示器上清晰锐利，并随其他应用自动更新。无需请求整个文件系统的访问权限，更好保护你的个人目录隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-workspace.png",
+      "screenshots/02-intellisense.png",
+      "screenshots/03-notebooks.png"
+    ]
+  }
+}
