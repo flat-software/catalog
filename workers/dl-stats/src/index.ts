@@ -165,6 +165,7 @@ const COMMIT_MAP_NEGATIVE_TTL_MS = 30 * 1000;
 const WINDOW_DAYS = 30;
 const DEFAULT_BACKFILL_DAYS = 7;
 const MAX_ANALYTICS_RETENTION_DAYS = 89;
+const FINALIZATION_GRACE_MS = 5 * 60 * 1000;
 
 /**
  * Known cloud, CI, and hosting provider ASNs excluded from download counts
@@ -700,11 +701,13 @@ export function computeDaysToRollup(
 
   for (let d = startDay; d <= today; d = addUtcDays(d, 1)) {
     const nextDay = addUtcDays(d, 1);
-    const finalized = d < today;
+    const dayEndMs = Date.parse(`${nextDay}T00:00:00Z`);
+    const isPastDay = d < today;
+    const finalized = isPastDay && now.getTime() >= dayEndMs + FINALIZATION_GRACE_MS;
     windows.push({
       day: d,
       windowStart: `${d}T00:00:00Z`,
-      windowEnd: finalized ? `${nextDay}T00:00:00Z` : nowIso,
+      windowEnd: isPastDay ? `${nextDay}T00:00:00Z` : nowIso,
       finalized,
     });
   }
