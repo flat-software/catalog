@@ -100,7 +100,14 @@ jobs:
         run: |
           export PATH="/usr/local/bin:$PATH"
           if ! command -v syft >/dev/null 2>&1; then
-            curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+            for attempt in 1 2 3 4 5; do
+              if curl -sSfL --retry 3 --retry-all-errors https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin; then
+                break
+              fi
+              echo "::warning::syft install attempt $attempt failed; retrying..."
+              sleep $((attempt * 3))
+            done
+            command -v syft >/dev/null 2>&1
           fi
           rm -rf /tmp/sbom-files
           trap 'rm -rf /tmp/sbom-files' EXIT
@@ -219,7 +226,14 @@ jobs:
         run: |
           export PATH="/usr/local/bin:$PATH"
           if ! command -v syft >/dev/null 2>&1; then
-            curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+            for attempt in 1 2 3 4 5; do
+              if curl -sSfL --retry 3 --retry-all-errors https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin; then
+                break
+              fi
+              echo "::warning::syft install attempt $attempt failed; retrying..."
+              sleep $((attempt * 3))
+            done
+            command -v syft >/dev/null 2>&1
           fi
           rm -rf /hostfs/mnt/sbom-files
           trap 'rm -rf /hostfs/mnt/sbom-files' EXIT
