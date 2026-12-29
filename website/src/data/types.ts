@@ -268,6 +268,14 @@ export function formatStarCount(stars: number): string {
   return String(stars);
 }
 
+export const MIN_DISPLAY_INSTALLS = 100;
+
+export function hasDisplayableInstalls(
+  count: number | null | undefined,
+): count is number {
+  return count != null && count >= MIN_DISPLAY_INSTALLS;
+}
+
 export function formatInstallCount(count: number): string {
   if (count >= 1_000_000) {
     return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;

@@ -1,5 +1,5 @@
 import {Trans, useLingui} from "@lingui/react/macro";
-import {Link} from "@tanstack/react-router";
+import {Link, useLocation} from "@tanstack/react-router";
 import {Download, Globe, Moon, Search, Sun} from "lucide-react";
 import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
@@ -164,6 +164,11 @@ export const Header: FC<HeaderProps> = ({apps}) => {
   const {t} = useLingui();
   const {resolved, cycle} = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
+  const {pathname} = useLocation();
+  const isCatalogRoute =
+    pathname === "/" ||
+    pathname.startsWith("/categories/") ||
+    /^\/tiers\/(gold|silver|compatible)\/?$/.test(pathname);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -206,13 +211,17 @@ export const Header: FC<HeaderProps> = ({apps}) => {
           </BrandLink>
 
           <Nav aria-label="Primary">
-            <NavLink to="/" activeOptions={{exact: true}}>
+            <NavLink
+              to="/"
+              activeOptions={{exact: true}}
+              className={isCatalogRoute ? "active" : undefined}
+            >
               <Trans>Catalog</Trans>
             </NavLink>
             <NavLink to="/publishers">
               <Trans>Publishers</Trans>
             </NavLink>
-            <NavLink to="/tiers">
+            <NavLink to="/tiers" activeOptions={{exact: true}}>
               <Trans>Tiers</Trans>
             </NavLink>
             <NavLink to="/setup">

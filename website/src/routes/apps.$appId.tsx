@@ -24,7 +24,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
@@ -50,13 +50,17 @@ import {
 } from "../components/ui/Dialog";
 import {
   appSupportsLocale,
+  type CatalogApp,
+  type CatalogAppSummary,
   formatByteSize,
   formatInstallCount,
   formatLanguageDisplay,
   formatStarCount,
   getPrimaryCategory,
+  hasDisplayableInstalls,
   SITE_ORIGIN,
 } from "../data/types";
+import {isCatalogTier, toCategorySlug} from "../lib/catalogRoutes";
 import {formatShortVersion} from "../lib/version";
 import {
   CATEGORY_LABELS,
@@ -684,8 +688,24 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
   },
 };
 
+interface AppDetailContentProps {
+  readonly app: CatalogApp;
+  readonly publisherSlug: string;
+  readonly siblingApps: CatalogAppSummary[];
+  readonly similarApps: CatalogAppSummary[];
+}
+
 function AppDetailPage() {
-  const {app, publisherSlug, siblingApps, similarApps} = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  return <AppDetailContent key={data.app.id} {...data} />;
+}
+
+function AppDetailContent({
+  app,
+  publisherSlug,
+  siblingApps,
+  similarApps,
+}: AppDetailContentProps) {
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
@@ -693,14 +713,6 @@ function AppDetailPage() {
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
   const [buildReportOpen, setBuildReportOpen] = useState(false);
-
-  useEffect(() => {
-    setShowOlderReleases(false);
-    setLicenseModalOpen(false);
-    setLanguagesModalOpen(false);
-    setBadgeModalOpen(false);
-    setBuildReportOpen(false);
-  }, [app.id]);
 
   const latestRelease = app.releases[0];
   const olderReleases = app.releases.slice(1);
@@ -745,14 +757,12 @@ function AppDetailPage() {
   const includedCount = app.included_apps.length;
   const languagesCount = app.languages.length;
   const developerName = app.developer || app.id;
-  const installsCompact =
-    app.installs_30d != null && app.installs_30d > 0
-      ? formatInstallCount(app.installs_30d)
-      : null;
-  const installsFormatted =
-    app.installs_30d != null && app.installs_30d > 0
-      ? app.installs_30d.toLocaleString()
-      : null;
+  const installsCompact = hasDisplayableInstalls(app.installs_30d)
+    ? formatInstallCount(app.installs_30d)
+    : null;
+  const installsFormatted = hasDisplayableInstalls(app.installs_30d)
+    ? app.installs_30d.toLocaleString()
+    : null;
   const installSizeFormatted = formatByteSize(app.installed_size ?? app.download_size);
   const downloadSizeFormatted = formatByteSize(app.download_size);
   const installSizeTitle =
@@ -781,7 +791,17 @@ function AppDetailPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2.5">
                 <AppName>{app.name}</AppName>
-                <TierBadge tier={app.validation.badge} size="md" />
+                {isCatalogTier(app.validation.badge) ? (
+                  <Link
+                    to="/tiers/$tier"
+                    params={{tier: app.validation.badge}}
+                    className="inline-flex rounded-full hover:opacity-85 transition-opacity"
+                  >
+                    <TierBadge tier={app.validation.badge} size="md" />
+                  </Link>
+                ) : (
+                  <TierBadge tier={app.validation.badge} size="md" />
+                )}
                 {developerApproved ? (
                   <DeveloperApprovedLink
                     href={developerApproved.proof_url}
@@ -821,7 +841,13 @@ function AppDetailPage() {
               </p>
               <AppSummary>{activeSummary}</AppSummary>
               <BadgesRow>
-                <MetaChip>{localizedCategory}</MetaChip>
+                <Link
+                  to="/categories/$category"
+                  params={{category: toCategorySlug(categoryKey)}}
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 hover:bg-stone-200/80 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors"
+                >
+                  {localizedCategory}
+                </Link>
                 {includedCount > 0 ? (
                   <BundleChipLink href="#included-apps">
                     <Layers size={12} />
@@ -899,6 +925,7 @@ function AppDetailPage() {
         <div className="space-y-6 min-w-0">
           <ScreenshotGallery
             key={app.id}
+            appId={app.id}
             appName={app.name}
             screenshots={app.screenshots}
             videos={app.videos}

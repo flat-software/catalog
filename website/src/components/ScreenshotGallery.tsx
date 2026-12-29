@@ -9,6 +9,7 @@ import {ButtonBase} from "./ui/Button";
 import {BareDialog, DialogClose} from "./ui/Dialog";
 
 interface ScreenshotGalleryProps {
+  appId?: string;
   appName: string;
   screenshots: CatalogScreenshot[];
   videos?: CatalogVideo[];
@@ -582,10 +583,12 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
 };
 
 export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
+  appId,
   appName,
   screenshots,
   videos = [],
 }) => {
+  const scrollId = (appId ?? appName).replace(/["\\]/g, "");
   const {locale} = useLocale();
   const {t} = useLingui();
   const {resolved} = useTheme();
@@ -944,6 +947,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         <StageFrame>
           <ScrollTrack
             ref={trackRef}
+            data-scroll-restoration-id={`gallery-track:${scrollId}`}
             onScroll={hasMultiple ? handleTrackScroll : undefined}
             onPointerDown={handleManualScrollIntent}
             onWheel={handleManualScrollIntent}
@@ -1018,7 +1022,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       </Stage>
 
       {hasMultiple ? (
-        <ThumbStrip>
+        <ThumbStrip data-scroll-restoration-id={`gallery-thumbs:${scrollId}`}>
           {galleryItems.map((item, i) => {
             if (item.kind === "video") {
               const dur = formatVideoDuration(item.video.duration);
@@ -1120,6 +1124,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
 
         <LightboxTrack
           ref={lightboxTrackRef}
+          data-scroll-restoration-id={`gallery-lightbox:${scrollId}`}
           onScroll={hasMultiple ? handleLightboxScroll : undefined}
           onPointerDown={handleManualScrollIntent}
           onWheel={handleManualScrollIntent}

@@ -9,9 +9,9 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:223
+#: src/components/AppCard.tsx:227
 #: src/components/SearchModal.tsx:733
-#: src/routes/publishers.$slug.tsx:281
+#: src/routes/publishers.$slug.tsx:279
 #: src/routes/publishers.index.tsx:182
 msgid "{0, plural, one {# app} other {# apps}}"
 msgstr "{0, plural, other {#本のアプリ}}"
@@ -22,53 +22,53 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {#件の結果}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1042
+#: src/routes/apps.$appId.tsx:1069
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {過去のリリース # 件を表示}}"
 
-#: src/routes/apps.$appId.tsx:1408
+#: src/routes/apps.$appId.tsx:1435
 msgid "{appName} Languages"
 msgstr "{appName} の対応言語"
 
-#: src/routes/apps.$appId.tsx:1473
+#: src/routes/apps.$appId.tsx:1500
 msgid "{appName} License"
 msgstr "{appName} のライセンス"
 
-#: src/components/ScreenshotGallery.tsx:921
+#: src/components/ScreenshotGallery.tsx:924
 msgid "{appName} trailer"
 msgstr "{appName} のトレーラー"
 
-#: src/routes/apps.$appId.tsx:765
+#: src/routes/apps.$appId.tsx:775
 msgid "{downloadSizeFormatted} download"
 msgstr "ダウンロード: {downloadSizeFormatted}"
 
-#: src/routes/apps.$appId.tsx:829
+#: src/routes/apps.$appId.tsx:855
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, other {#本のアプリを収録}}"
 
-#: src/routes/apps.$appId.tsx:863
+#: src/routes/apps.$appId.tsx:889
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} 導入 / 30日"
 
-#: src/components/AppCard.tsx:230
-#: src/routes/apps.$appId.tsx:860
+#: src/components/AppCard.tsx:234
+#: src/routes/apps.$appId.tsx:886
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "過去30日間に {installsFormatted} 件インストール"
 
-#: src/routes/apps.$appId.tsx:1255
+#: src/routes/apps.$appId.tsx:1282
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 言語}}"
 
-#: src/routes/tiers.tsx:243
+#: src/routes/tiers.index.tsx:243
 msgid "{tierCount} apps currently {tier}"
 msgstr "現在 {tierCount} 本が {tier}"
 
-#: src/routes/index.tsx:533
-#: src/routes/index.tsx:928
+#: src/components/CatalogView.tsx:530
+#: src/components/CatalogView.tsx:936
 msgid "A–Z"
 msgstr "名前順 (A–Z)"
 
-#: src/routes/apps.$appId.tsx:964
+#: src/routes/apps.$appId.tsx:991
 msgid "About {appName}"
 msgstr "{appName} について"
 
@@ -80,13 +80,13 @@ msgstr "{targetName} の README や公式サイトに公式 Flatport バッジ�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Flatport を一度追加するだけで、{totalCount} 本の検証済みアプリをソフトウェアセンターや端末から Flathub と並べてインストール・自動更新できます。"
 
-#: src/routes/index.tsx:647
+#: src/components/CatalogView.tsx:651
 msgid "Add Flatport Repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/components/Header.tsx:275
-#: src/components/Header.tsx:276
-#: src/components/Header.tsx:281
+#: src/components/Header.tsx:284
+#: src/components/Header.tsx:285
+#: src/components/Header.tsx:290
 msgid "Add Repo"
 msgstr "リポジトリ追加"
 
@@ -94,7 +94,7 @@ msgstr "リポジトリ追加"
 msgid "Add the Flatport repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/routes/index.tsx:736
+#: src/components/CatalogView.tsx:740
 msgid "All"
 msgstr "すべて"
 
@@ -102,11 +102,11 @@ msgstr "すべて"
 msgid "All automated checks passed"
 msgstr "すべての自動チェックに合格しました"
 
-#: src/routes/index.tsx:786
+#: src/components/CatalogView.tsx:795
 msgid "All Categories"
 msgstr "すべてのカテゴリ"
 
-#: src/routes/publishers.$slug.tsx:260
+#: src/routes/publishers.$slug.tsx:258
 msgid "All Publishers"
 msgstr "すべてのパブリッシャー"
 
@@ -114,7 +114,7 @@ msgstr "すべてのパブリッシャー"
 msgid "Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt."
 msgstr "アプリが標準のシステムカメラ確認に対応するまでの間、ビデオ通話や撮影のためにウェブカメラへの直接アクセスを許可します。"
 
-#: src/routes/apps.$appId.tsx:1191
+#: src/routes/apps.$appId.tsx:1218
 msgid "App ID"
 msgstr "App ID"
 
@@ -122,11 +122,11 @@ msgstr "App ID"
 msgid "App ID copied"
 msgstr "App IDをコピーしました"
 
-#: src/routes/apps.$appId.tsx:1421
+#: src/routes/apps.$appId.tsx:1448
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "このインストールに含まれるアプリの表示言語（{languagesCount} 言語）。"
 
-#: src/routes/apps.$appId.tsx:1125
+#: src/routes/apps.$appId.tsx:1152
 msgid "Approved by the app's developer"
 msgstr "アプリ開発者による公式承認済み"
 
@@ -134,15 +134,15 @@ msgstr "アプリ開発者による公式承認済み"
 msgid "Apps"
 msgstr "アプリ"
 
-#: src/routes/publishers.$slug.tsx:351
+#: src/routes/publishers.$slug.tsx:349
 msgid "Apps by {pubName}"
 msgstr "{pubName} のアプリ"
 
-#: src/routes/tiers.tsx:401
+#: src/routes/tiers.index.tsx:401
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "アプリはPC全体やホームフォルダへの無制限アクセスなしに安全に隔離されます。開発者コマンドの実行など追加の権限が必要な場合は、アプリページに明記されます。"
 
-#: src/routes/apps.$appId.tsx:1217
+#: src/routes/apps.$appId.tsx:1244
 msgid "Architectures"
 msgstr "対応アーキテクチャ"
 
@@ -158,23 +158,23 @@ msgstr "{appName} の自動ビルド検査と SBOM は、次回の公開ビル�
 msgid "Automated build verification, SBOM, and provenance details for {appName}."
 msgstr "{appName} の自動ビルド検証・SBOM・プロビナンス情報。"
 
-#: src/routes/tiers.tsx:429
+#: src/routes/tiers.index.tsx:429
 msgid "Automatic, unified updates"
 msgstr "まとめて自動更新"
 
-#: src/routes/apps.$appId.tsx:773
+#: src/routes/apps.$appId.tsx:783
 msgid "Back to Catalog"
 msgstr "カタログへ戻る"
 
-#: src/routes/tiers.tsx:385
+#: src/routes/tiers.index.tsx:385
 msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 msgstr "ゴールド、シルバー、または互換バッジが付与される前に、すべてのアプリは自動化されたセキュリティ・品質チェックを通過します。"
 
-#: src/routes/tiers.tsx:459
+#: src/routes/tiers.index.tsx:459
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
 
-#: src/routes/apps.$appId.tsx:1378
+#: src/routes/apps.$appId.tsx:1405
 msgid "Browse full catalog →"
 msgstr "カタログ全体を見る →"
 
@@ -183,7 +183,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Flatportでアプリを公開している独立開発者、オープンソースチーム、企業の一覧です。"
 
 #: src/components/BuildReportModal.tsx:297
-#: src/routes/apps.$appId.tsx:1328
+#: src/routes/apps.$appId.tsx:1355
 msgid "Build & security report"
 msgstr "ビルド・セキュリティレポート"
 
@@ -199,11 +199,11 @@ msgstr "ソースからビルド"
 msgid "Built transparently from public open-source code"
 msgstr "公開オープンソースコードから透明にビルド"
 
-#: src/routes/tiers.tsx:382
+#: src/routes/tiers.index.tsx:382
 msgid "Built-in safety standards across all tiers"
 msgstr "すべてのレベルで守られる安全基準"
 
-#: src/routes/apps.$appId.tsx:805
+#: src/routes/apps.$appId.tsx:825
 msgid "by"
 msgstr "開発:"
 
@@ -212,7 +212,7 @@ msgid "Can run commands and developer tools outside its sandbox—such as local 
 msgstr "ローカルのコンパイラ、Git、ターミナルなど、隔離環境の外にあるコマンドや開発ツールを実行できます。"
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:210
+#: src/components/Header.tsx:219
 msgid "Catalog"
 msgstr "カタログ"
 
@@ -220,8 +220,8 @@ msgstr "カタログ"
 msgid "Catalog JSON:"
 msgstr "カタログJSON:"
 
+#: src/components/CatalogView.tsx:730
 #: src/components/SearchModal.tsx:595
-#: src/routes/index.tsx:726
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -233,16 +233,16 @@ msgstr "検索をクリア"
 #: src/components/InstallSplitButton.tsx:400
 #: src/components/SearchModal.tsx:600
 #: src/components/SearchModal.tsx:769
-#: src/routes/apps.$appId.tsx:1412
-#: src/routes/apps.$appId.tsx:1458
-#: src/routes/apps.$appId.tsx:1477
-#: src/routes/apps.$appId.tsx:1582
-#: src/routes/publishers.$slug.tsx:378
-#: src/routes/publishers.$slug.tsx:447
+#: src/routes/apps.$appId.tsx:1439
+#: src/routes/apps.$appId.tsx:1485
+#: src/routes/apps.$appId.tsx:1504
+#: src/routes/apps.$appId.tsx:1609
+#: src/routes/publishers.$slug.tsx:376
+#: src/routes/publishers.$slug.tsx:445
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/ScreenshotGallery.tsx:1090
+#: src/components/ScreenshotGallery.tsx:1094
 msgid "Close fullscreen preview"
 msgstr "全画面プレビューを閉じる"
 
@@ -258,7 +258,7 @@ msgstr "X11互換表示モード"
 msgid "Compatible"
 msgstr "Compatible"
 
-#: src/routes/tiers.tsx:349
+#: src/routes/tiers.index.tsx:349
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "互換ランクのアプリは、モダンな Linux ディスプレイへの完全対応が進められている間、従来の表示互換モード（XWayland）または専用ハードウェアアクセスを使用します。"
 
@@ -296,7 +296,7 @@ msgid "Copy run command"
 msgstr "起動コマンドをコピー"
 
 #: src/components/InstallSplitButton.tsx:354
-#: src/routes/publishers.$slug.tsx:401
+#: src/routes/publishers.$slug.tsx:399
 msgid "Current user only (--user)"
 msgstr "現在のユーザーのみ (--user)"
 
@@ -316,12 +316,12 @@ msgstr "デスクトップ"
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "USB接続された物理ライセンスキーを認識してプロ機能を有効にします。"
 
-#: src/components/AppCard.tsx:200
-#: src/components/AppCard.tsx:201
-#: src/routes/apps.$appId.tsx:792
-#: src/routes/apps.$appId.tsx:793
-#: src/routes/apps.$appId.tsx:798
-#: src/routes/index.tsx:848
+#: src/components/AppCard.tsx:204
+#: src/components/AppCard.tsx:205
+#: src/components/CatalogView.tsx:861
+#: src/routes/apps.$appId.tsx:812
+#: src/routes/apps.$appId.tsx:813
+#: src/routes/apps.$appId.tsx:818
 msgid "Developer Approved"
 msgstr "開発者公認"
 
@@ -357,12 +357,12 @@ msgstr "インストール時に公式アプリをダウンロードし暗号検
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "インストール時に開発元から公式アプリをダウンロードし、改ざんされていないことをデジタル指紋で検証します。"
 
-#: src/routes/apps.$appId.tsx:1337
-#: src/routes/publishers.$slug.tsx:343
+#: src/routes/apps.$appId.tsx:1364
+#: src/routes/publishers.$slug.tsx:341
 msgid "Embed badge"
 msgstr "バッジを埋め込む"
 
-#: src/routes/apps.$appId.tsx:1253
+#: src/routes/apps.$appId.tsx:1280
 msgid "English only"
 msgstr "英語のみ"
 
@@ -375,19 +375,19 @@ msgstr "サポート終了"
 msgid "Errors"
 msgstr "エラー"
 
-#: src/routes/tiers.tsx:417
+#: src/routes/tiers.index.tsx:417
 msgid "Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch."
 msgstr "すべてのアプリとアップデートはデジタル署名と改ざん検証済み。初回起動時の未検証ダウンロードは一切ありません。"
 
-#: src/routes/tiers.tsx:254
+#: src/routes/tiers.index.tsx:254
 msgid "Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs."
 msgstr "Flatport のすべてのアプリは Linux 実機でテストされ、動作の快適さと必要な権限が一目でわかるシンプルなランクが付与されています。"
 
-#: src/routes/tiers.tsx:433
+#: src/routes/tiers.index.tsx:433
 msgid "Every app updates together cleanly in one place, without separate pop-up updaters running in the background."
 msgstr "すべてのアプリが 1 か所でまとめてきれいに更新され、バックグラウンドで個別の更新通知が飛び出すことはありません。"
 
-#: src/routes/tiers.tsx:324
+#: src/routes/tiers.index.tsx:324
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "追加の権限はすべて Flatport が審査し、アプリページ上で分かりやすく説明しています。"
 
@@ -395,7 +395,7 @@ msgstr "追加の権限はすべて Flatport が審査し、アプリページ�
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Flatport のすべてのリリースとカタログ更新は、無停止の鍵ローテーションのため 2 つの独立した鍵で署名されています。両方の公開鍵は <0>repo.flatpakrepo</0> に含まれています。"
 
-#: src/routes/tiers.tsx:449
+#: src/routes/tiers.index.tsx:449
 msgid "Every tier badge is backed by hands-on testing on real Linux computers, never self-declared."
 msgstr "すべてのランクバッジは実際の Linux パソコンでの実機テストに基づいており、自己申告ではありません。"
 
@@ -403,8 +403,8 @@ msgstr "すべてのランクバッジは実際の Linux パソコンでの実�
 msgid "Example: install Helium Browser"
 msgstr "例：Helium Browserをインストール"
 
-#: src/routes/index.tsx:529
-#: src/routes/index.tsx:914
+#: src/components/CatalogView.tsx:526
+#: src/components/CatalogView.tsx:922
 msgid "Featured"
 msgstr "おすすめ順"
 
@@ -413,11 +413,11 @@ msgid "Featured Apps"
 msgstr "おすすめアプリ"
 
 #: src/components/InstallSplitButton.tsx:374
-#: src/routes/publishers.$slug.tsx:421
+#: src/routes/publishers.$slug.tsx:419
 msgid "First time? Add Flatport remote"
 msgstr "はじめての方：Flatportリポジトリを追加"
 
-#: src/routes/apps.$appId.tsx:1203
+#: src/routes/apps.$appId.tsx:1230
 msgid "Flatport Hosted"
 msgstr "Flatportホスト"
 
@@ -438,7 +438,7 @@ msgstr "GitHub アテステーション"
 msgid "Gold"
 msgstr "Gold"
 
-#: src/routes/tiers.tsx:269
+#: src/routes/tiers.index.tsx:269
 msgid "Gold apps feel right at home on modern Linux displays with sharp scaling and need no extra folder, keychain, or device permissions."
 msgstr "ゴールドアプリはモダンな Linux ディスプレイで高精細に美しく表示され、追加のフォルダ・キーチェーン・デバイス権限を一切必要としません。"
 
@@ -446,15 +446,15 @@ msgstr "ゴールドアプリはモダンな Linux ディスプレイで高精�
 msgid "GPU Hardware Access"
 msgstr "GPUハードウェアアクセス"
 
-#: src/routes/apps.$appId.tsx:1077
+#: src/routes/apps.$appId.tsx:1104
 msgid "Hardware-tested by Flatport"
 msgstr "Flatportで実機検証済み"
 
-#: src/routes/apps.$appId.tsx:1040
+#: src/routes/apps.$appId.tsx:1067
 msgid "Hide older releases"
 msgstr "過去のリリースを閉じる"
 
-#: src/routes/index.tsx:656
+#: src/components/CatalogView.tsx:660
 msgid "How tiers work"
 msgstr "信頼レベルを見る"
 
@@ -462,11 +462,11 @@ msgstr "信頼レベルを見る"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/routes/apps.$appId.tsx:925
+#: src/routes/apps.$appId.tsx:952
 msgid "Included in this package"
 msgstr "収録アプリ"
 
-#: src/routes/tiers.tsx:378
+#: src/routes/tiers.index.tsx:378
 msgid "Included with every app"
 msgstr "全アプリ共通"
 
@@ -478,11 +478,11 @@ msgstr "インストール"
 msgid "Install {appName} via Terminal"
 msgstr "{appName} をターミナルでインストール"
 
-#: src/routes/publishers.$slug.tsx:320
+#: src/routes/publishers.$slug.tsx:318
 msgid "Install all {appsCount}"
 msgstr "{appsCount}本すべて導入"
 
-#: src/routes/publishers.$slug.tsx:372
+#: src/routes/publishers.$slug.tsx:370
 msgid "Install all {appsCount} apps by {pubName}"
 msgstr "{pubName} の全{appsCount}アプリをインストール"
 
@@ -494,7 +494,7 @@ msgstr "アプリの導入と更新"
 msgid "Install any app from the catalog, and get fast, verified updates automatically whenever you update your system."
 msgstr "カタログから好きなアプリをインストールするだけで、システム更新時に高速で検証済みのアップデートを自動で受け取れます。"
 
-#: src/routes/publishers.$slug.tsx:395
+#: src/routes/publishers.$slug.tsx:393
 msgid "Install command ({appsCount} apps)"
 msgstr "インストールコマンド（{appsCount}本）"
 
@@ -507,20 +507,20 @@ msgid "Install Flatport"
 msgstr "Flatportをセットアップ"
 
 #: src/components/InstallSplitButton.tsx:357
-#: src/routes/publishers.$slug.tsx:404
+#: src/routes/publishers.$slug.tsx:402
 msgid "Install for your account without administrator privileges."
 msgstr "管理者権限なしで自分のアカウントにのみ導入します。"
 
 #: src/components/BuildReportModal.tsx:429
-#: src/routes/apps.$appId.tsx:1232
+#: src/routes/apps.$appId.tsx:1259
 msgid "Install size"
 msgstr "インストールサイズ"
 
-#: src/routes/apps.$appId.tsx:933
+#: src/routes/apps.$appId.tsx:960
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "{appName} をインストールすると、以下の {includedCount} 本のアプリがランチャーに追加されます。"
 
-#: src/routes/apps.$appId.tsx:931
+#: src/routes/apps.$appId.tsx:958
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "{appName} をインストールすると、このアプリがランチャーに追加されます。"
 
@@ -532,19 +532,19 @@ msgstr "インターネット・メール"
 msgid "Issues"
 msgstr "問題あり"
 
-#: src/components/Header.tsx:241
+#: src/components/Header.tsx:250
 msgid "Language"
 msgstr "言語"
 
-#: src/routes/apps.$appId.tsx:1242
+#: src/routes/apps.$appId.tsx:1269
 msgid "Languages"
 msgstr "対応言語"
 
-#: src/routes/index.tsx:811
+#: src/components/CatalogView.tsx:824
 msgid "Latest verified releases across Flatport"
 msgstr "Flatportで新しく検証されたリリース"
 
-#: src/routes/apps.$appId.tsx:1179
+#: src/routes/apps.$appId.tsx:1206
 msgid "Learn how Gold, Silver & Compatible tiers work →"
 msgstr "Gold / Silver / Compatible について →"
 
@@ -568,7 +568,7 @@ msgstr "ビデオフォルダ内の動画を直接開いたり書き出したり
 msgid "Lets you open, save, and organize projects directly inside your Documents folder."
 msgstr "ドキュメントフォルダ内のプロジェクトを直接開いて保存・管理するために必要です。"
 
-#: src/routes/apps.$appId.tsx:1269
+#: src/routes/apps.$appId.tsx:1296
 msgid "License"
 msgstr "ライセンス"
 
@@ -588,7 +588,7 @@ msgstr "メディア・オーディオ"
 msgid "Media Folders"
 msgstr "メディアフォルダ"
 
-#: src/routes/apps.$appId.tsx:1350
+#: src/routes/apps.$appId.tsx:1377
 msgid "More by {developerName}"
 msgstr "{developerName} のほかのアプリ"
 
@@ -597,13 +597,13 @@ msgstr "{developerName} のほかのアプリ"
 msgid "More install options"
 msgstr "その他のインストール方法"
 
-#: src/routes/index.tsx:531
-#: src/routes/index.tsx:921
+#: src/components/CatalogView.tsx:528
+#: src/components/CatalogView.tsx:929
 msgid "Most installed"
 msgstr "インストール数順"
 
-#: src/routes/index.tsx:532
-#: src/routes/index.tsx:925
+#: src/components/CatalogView.tsx:529
+#: src/components/CatalogView.tsx:933
 msgid "Most Starred"
 msgstr "スター数順"
 
@@ -619,12 +619,12 @@ msgstr "選択"
 msgid "Newly packaged; awaiting hands-on verification."
 msgstr "パッケージ化済み。実機での動作検証待ちです。"
 
-#: src/components/ScreenshotGallery.tsx:994
-#: src/components/ScreenshotGallery.tsx:1114
+#: src/components/ScreenshotGallery.tsx:998
+#: src/components/ScreenshotGallery.tsx:1118
 msgid "Next item"
 msgstr "次の項目"
 
-#: src/routes/index.tsx:943
+#: src/components/CatalogView.tsx:951
 msgid "No apps match those filters."
 msgstr "条件に合うアプリが見つかりません。"
 
@@ -636,11 +636,11 @@ msgstr "該当する結果がありません"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "開発元の公式リリースを Flatport がパッケージ化・署名"
 
-#: src/routes/apps.$appId.tsx:1570
+#: src/routes/apps.$appId.tsx:1597
 msgid "Official license & terms"
 msgstr "公式ライセンスを開く"
 
-#: src/routes/index.tsx:701
+#: src/components/CatalogView.tsx:705
 msgid "on ARM"
 msgstr "ARM対応"
 
@@ -656,11 +656,11 @@ msgstr "OSTree コミット"
 msgid "OSTree Remote:"
 msgstr "OSTreeリモート:"
 
-#: src/routes/apps.$appId.tsx:1186
+#: src/routes/apps.$appId.tsx:1213
 msgid "Package Details"
 msgstr "パッケージ詳細"
 
-#: src/routes/apps.$appId.tsx:1197
+#: src/routes/apps.$appId.tsx:1224
 msgid "Packaging"
 msgstr "配布方式"
 
@@ -676,7 +676,7 @@ msgstr "検証待ち"
 msgid "Pictures Folder"
 msgstr "ピクチャフォルダ"
 
-#: src/components/ScreenshotGallery.tsx:575
+#: src/components/ScreenshotGallery.tsx:576
 msgid "Play trailer"
 msgstr "トレーラーを再生"
 
@@ -684,16 +684,16 @@ msgstr "トレーラーを再生"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/components/ScreenshotGallery.tsx:991
-#: src/components/ScreenshotGallery.tsx:1104
+#: src/components/ScreenshotGallery.tsx:995
+#: src/components/ScreenshotGallery.tsx:1108
 msgid "Previous item"
 msgstr "前の項目"
 
-#: src/routes/apps.$appId.tsx:1103
+#: src/routes/apps.$appId.tsx:1130
 msgid "Privacy protected, with the reviewed permissions listed below"
 msgstr "プライバシー保護済み（審査済みの権限は下記に記載）"
 
-#: src/routes/tiers.tsx:397
+#: src/routes/tiers.index.tsx:397
 msgid "Private by default"
 msgstr "標準でプライバシー保護"
 
@@ -701,29 +701,29 @@ msgstr "標準でプライバシー保護"
 msgid "Productivity"
 msgstr "仕事効率化"
 
-#: src/routes/apps.$appId.tsx:1289
+#: src/routes/apps.$appId.tsx:1316
 msgid "Project Website"
 msgstr "公式サイト"
 
-#: src/routes/tiers.tsx:332
+#: src/routes/tiers.index.tsx:332
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "アプリが追加権限を必要としなくなると、自動的にゴールドへ昇格します。"
 
-#: src/routes/apps.$appId.tsx:708
-#: src/routes/apps.$appId.tsx:1554
+#: src/routes/apps.$appId.tsx:720
+#: src/routes/apps.$appId.tsx:1581
 msgid "Proprietary"
 msgstr "プロプライエタリ"
 
-#: src/routes/apps.$appId.tsx:1209
+#: src/routes/apps.$appId.tsx:1236
 msgid "Provenance"
 msgstr "ビルド元"
 
-#: src/routes/publishers.$slug.tsx:331
+#: src/routes/publishers.$slug.tsx:329
 msgid "Publisher Website"
 msgstr "公式サイト"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:213
+#: src/components/Header.tsx:222
 #: src/components/SearchModal.tsx:672
 #: src/routes/publishers.index.tsx:150
 msgid "Publishers"
@@ -733,21 +733,21 @@ msgstr "パブリッシャー"
 msgid "Reading & Notes"
 msgstr "読書・ノート"
 
-#: src/routes/index.tsx:633
+#: src/components/CatalogView.tsx:637
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "すぐにインストールでき、自動で最新に保たれ、明確なプライバシー保護を備えたアプリを Intel・AMD・ARM のパソコンへ。"
 
-#: src/routes/index.tsx:530
-#: src/routes/index.tsx:917
+#: src/components/CatalogView.tsx:527
+#: src/components/CatalogView.tsx:925
 msgid "Recently updated"
 msgstr "最近の更新順"
 
-#: src/routes/index.tsx:803
-#: src/routes/index.tsx:808
+#: src/components/CatalogView.tsx:816
+#: src/components/CatalogView.tsx:821
 msgid "Recently Updated"
 msgstr "最近のアップデート"
 
-#: src/routes/apps.$appId.tsx:976
+#: src/routes/apps.$appId.tsx:1003
 msgid "Release Notes"
 msgstr "リリースノート"
 
@@ -759,19 +759,19 @@ msgstr "公式リリース"
 msgid "Repo Manifest:"
 msgstr "リポジトリ定義:"
 
-#: src/routes/apps.$appId.tsx:1297
+#: src/routes/apps.$appId.tsx:1324
 msgid "Report an Issue"
 msgstr "問題を報告"
 
-#: src/routes/apps.$appId.tsx:1318
+#: src/routes/apps.$appId.tsx:1345
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
-#: src/routes/index.tsx:899
+#: src/components/CatalogView.tsx:907
 msgid "Reset filters"
 msgstr "条件をリセット"
 
-#: src/routes/apps.$appId.tsx:1153
+#: src/routes/apps.$appId.tsx:1180
 msgid "Reviewed Permissions & Notes"
 msgstr "審査済みの権限"
 
@@ -783,15 +783,15 @@ msgstr "起動コマンドをコピーしました"
 msgid "Run this command in your terminal to install directly from the Flatport repository."
 msgstr "ターミナルで以下のコマンドを実行すると、Flatportから直接インストールできます。"
 
-#: src/routes/publishers.$slug.tsx:388
+#: src/routes/publishers.$slug.tsx:386
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "ターミナルで以下のコマンドを実行すると、{pubName} の全{appsCount}アプリをまとめて導入できます。"
 
-#: src/routes/apps.$appId.tsx:1090
+#: src/routes/apps.$appId.tsx:1117
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "表示互換モード（XWayland）で動作"
 
-#: src/routes/apps.$appId.tsx:1088
+#: src/routes/apps.$appId.tsx:1115
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "モダンな Linux ディスプレイ（Wayland）で滑らかに動作"
 
@@ -800,7 +800,7 @@ msgid "Runs using legacy display compatibility (XWayland) while full support for
 msgstr "モダンな Linux ディスプレイへの完全対応が進められている間、従来の表示互換モード（XWayland）で動作します。"
 
 #: src/components/BuildReportModal.tsx:396
-#: src/routes/apps.$appId.tsx:1225
+#: src/routes/apps.$appId.tsx:1252
 msgid "Runtime"
 msgstr "ランタイム"
 
@@ -808,17 +808,17 @@ msgstr "ランタイム"
 msgid "SBOM (CycloneDX)"
 msgstr "SBOM (CycloneDX)"
 
-#: src/components/ScreenshotGallery.tsx:1068
+#: src/components/ScreenshotGallery.tsx:1072
 msgid "Screenshot {shotNum}"
 msgstr "スクリーンショット {shotNum}"
 
-#: src/components/Header.tsx:227
-#: src/components/Header.tsx:229
+#: src/components/Header.tsx:236
+#: src/components/Header.tsx:238
 #: src/components/SearchModal.tsx:561
 msgid "Search apps and publishers"
 msgstr "アプリとパブリッシャーを検索"
 
-#: src/routes/index.tsx:615
+#: src/components/CatalogView.tsx:612
 msgid "Search apps, developers, or App IDs..."
 msgstr "アプリ名・開発元・App IDで検索…"
 
@@ -826,21 +826,21 @@ msgstr "アプリ名・開発元・App IDで検索…"
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "アプリ名・パブリッシャー・カテゴリ・App IDで検索…"
 
-#: src/components/Header.tsx:233
+#: src/components/Header.tsx:242
 msgid "Search…"
 msgstr "検索…"
 
 #: src/components/Footer.tsx:98
-#: src/components/Header.tsx:219
+#: src/components/Header.tsx:228
 msgid "Setup"
 msgstr "セットアップ"
 
 #: src/components/InstallSplitButton.tsx:388
-#: src/routes/publishers.$slug.tsx:435
+#: src/routes/publishers.$slug.tsx:433
 msgid "Setup Guide"
 msgstr "セットアップガイド"
 
-#: src/routes/index.tsx:883
+#: src/components/CatalogView.tsx:896
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{totalCount}件中 {shownCount}件を表示"
 
@@ -856,27 +856,27 @@ msgstr "署名鍵 2:"
 msgid "Silver"
 msgstr "Silver"
 
-#: src/routes/tiers.tsx:310
+#: src/routes/tiers.index.tsx:310
 msgid "Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam."
 msgstr "シルバーアプリはゴールドと同様に快適に動作しますが、システムキーチェーンへのログイン保存、ドキュメントやピクチャフォルダの利用、ウェブカメラの使用など特定の権限を必要とします。"
 
-#: src/routes/apps.$appId.tsx:1372
+#: src/routes/apps.$appId.tsx:1399
 msgid "Similar apps"
 msgstr "関連アプリ"
 
-#: src/routes/tiers.tsx:365
+#: src/routes/tiers.index.tsx:365
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "高解像度ディスプレイでのスケーリングやクリップボード共有など、細かな挙動が一部異なる場合があります。"
 
-#: src/routes/index.tsx:907
+#: src/components/CatalogView.tsx:915
 msgid "Sort apps"
 msgstr "並び替え"
 
-#: src/routes/index.tsx:817
+#: src/components/CatalogView.tsx:830
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
-#: src/routes/tiers.tsx:293
+#: src/routes/tiers.index.tsx:293
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "他のアプリと一緒に自動で最新に保たれ、余計な更新ポップアップは出ません。"
 
@@ -884,11 +884,11 @@ msgstr "他のアプリと一緒に自動で最新に保たれ、余計な更新
 msgid "Stores your sign-in details securely in your system keychain instead of plain text."
 msgstr "ログイン情報を平文ではなくシステムキーチェーンに安全に保存します。"
 
-#: src/routes/apps.$appId.tsx:1101
+#: src/routes/apps.$appId.tsx:1128
 msgid "Strongest privacy protection—only accesses files you choose to open"
 msgstr "最高レベルのプライバシー保護 — 開いたファイルのみにアクセス"
 
-#: src/routes/tiers.tsx:285
+#: src/routes/tiers.index.tsx:285
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "最高レベルのプライバシー保護：システムファイル選択ダイアログで選んだファイルにのみアクセスします。"
 
@@ -897,8 +897,8 @@ msgstr "最高レベルのプライバシー保護：システムファイル選
 msgid "Supported"
 msgstr "サポート中"
 
-#: src/routes/apps.$appId.tsx:841
-#: src/routes/index.tsx:772
+#: src/components/CatalogView.tsx:782
+#: src/routes/apps.$appId.tsx:867
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName}対応"
 
@@ -918,54 +918,54 @@ msgstr "端末コマンド"
 msgid "Terminal install instructions…"
 msgstr "ターミナルでの導入手順…"
 
-#: src/routes/index.tsx:668
+#: src/components/CatalogView.tsx:672
 msgid "Terminal setup"
 msgstr "ターミナルで設定"
 
 #: src/lib/i18n.tsx:48
-#: src/routes/tiers.tsx:347
+#: src/routes/tiers.index.tsx:347
 msgid "Tested and works reliably using compatibility mode."
 msgstr "互換モードで安定動作することを実機で確認済みです。"
 
-#: src/routes/tiers.tsx:277
+#: src/routes/tiers.index.tsx:277
 msgid "Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland)."
 msgstr "モダンな Linux デスクトップ（Wayland）での滑らかで鮮明な表示を実機でテスト済み。"
 
-#: src/routes/tiers.tsx:318
+#: src/routes/tiers.index.tsx:318
 msgid "Tested on real hardware on modern Linux displays (Wayland)."
 msgstr "モダンな Linux ディスプレイ（Wayland）上で実機テスト済み。"
 
-#: src/routes/tiers.tsx:357
+#: src/routes/tiers.index.tsx:357
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "インストールから起動まで確実に動作することをテスト済み。"
 
-#: src/routes/apps.$appId.tsx:1558
+#: src/routes/apps.$appId.tsx:1585
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "このアプリは開発元の公式ライセンスと利用規約のもと提供されるプロプライエタリソフトウェアです。ソースコードはオープンソースとして公開されていません。"
 
 #: src/components/Footer.tsx:95
-#: src/components/Header.tsx:216
+#: src/components/Header.tsx:225
 msgid "Tiers"
 msgstr "信頼レベル"
 
-#: src/components/Header.tsx:264
-#: src/components/Header.tsx:265
+#: src/components/Header.tsx:273
+#: src/components/Header.tsx:274
 msgid "Toggle dark mode"
 msgstr "テーマ切替"
 
-#: src/components/ScreenshotGallery.tsx:563
+#: src/components/ScreenshotGallery.tsx:564
 msgid "Trailer"
 msgstr "トレーラー"
 
-#: src/components/ScreenshotGallery.tsx:1035
+#: src/components/ScreenshotGallery.tsx:1039
 msgid "Trailer {trailerNum}"
 msgstr "トレーラー {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1062
+#: src/routes/apps.$appId.tsx:1089
 msgid "Trust & Verification"
 msgstr "信頼性と安全性"
 
-#: src/routes/index.tsx:626
+#: src/components/CatalogView.tsx:630
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 
@@ -977,7 +977,7 @@ msgstr "実機テスト済みの信頼できる Linux デスクトップアプ�
 msgid "Try another name, category, or App ID."
 msgstr "別のキーワードやカテゴリ、App IDでお試しください。"
 
-#: src/routes/index.tsx:946
+#: src/components/CatalogView.tsx:954
 msgid "Try clearing your search or switching tiers."
 msgstr "検索語をクリアするか、別の条件をお試しください。"
 
@@ -997,7 +997,7 @@ msgstr "グラフィックス、動画処理、ローカル AI 処理のハー�
 msgid "Utilities"
 msgstr "ユーティリティ"
 
-#: src/routes/tiers.tsx:251
+#: src/routes/tiers.index.tsx:251
 msgid "Validation Tiers"
 msgstr "信頼レベル"
 
@@ -1009,20 +1009,20 @@ msgstr "公式バイナリ (SHA-256)"
 msgid "Verified {verifiedDate}"
 msgstr "{verifiedDate} に検証"
 
-#: src/routes/tiers.tsx:413
+#: src/routes/tiers.index.tsx:413
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
-#: src/routes/index.tsx:678
+#: src/components/CatalogView.tsx:682
 msgid "verified apps"
 msgstr "検証済みアプリ"
 
-#: src/routes/tiers.tsx:445
+#: src/routes/tiers.index.tsx:445
 msgid "Verified on real hardware"
 msgstr "Linux実機での検証"
 
 #: src/lib/i18n.tsx:106
-#: src/routes/apps.$appId.tsx:1201
+#: src/routes/apps.$appId.tsx:1228
 msgid "Verified Vendor Download"
 msgstr "公式バイナリ検証取得"
 
@@ -1030,29 +1030,29 @@ msgstr "公式バイナリ検証取得"
 msgid "Videos Folder"
 msgstr "ビデオフォルダ"
 
-#: src/routes/apps.$appId.tsx:1534
+#: src/routes/apps.$appId.tsx:1561
 msgid "View full SPDX license text"
 msgstr "SPDXライセンス全文を見る"
 
-#: src/routes/apps.$appId.tsx:882
-#: src/routes/apps.$appId.tsx:1275
+#: src/routes/apps.$appId.tsx:908
+#: src/routes/apps.$appId.tsx:1302
 msgid "View license"
 msgstr "ライセンスを見る"
 
 #: src/components/BuildReportModal.tsx:552
-#: src/routes/apps.$appId.tsx:1308
+#: src/routes/apps.$appId.tsx:1335
 msgid "View Manifest on GitHub"
 msgstr "GitHubでマニフェストを見る"
 
-#: src/routes/apps.$appId.tsx:1357
+#: src/routes/apps.$appId.tsx:1384
 msgid "View publisher page →"
 msgstr "パブリッシャーを見る →"
 
-#: src/routes/apps.$appId.tsx:1248
+#: src/routes/apps.$appId.tsx:1275
 msgid "View supported languages"
 msgstr "対応言語を見る"
 
-#: src/routes/apps.$appId.tsx:1134
+#: src/routes/apps.$appId.tsx:1161
 msgid "View verification"
 msgstr "確認リンク"
 
@@ -1065,30 +1065,30 @@ msgstr "警告"
 msgid "Webcam Access"
 msgstr "Webカメラアクセス"
 
-#: src/routes/apps.$appId.tsx:912
+#: src/routes/apps.$appId.tsx:939
 msgid "Why Flatport"
 msgstr "Flatport 版の特長"
 
 #: src/components/SearchModal.tsx:445
-#: src/routes/apps.$appId.tsx:849
+#: src/routes/apps.$appId.tsx:875
 msgid "Works offline"
 msgstr "オフライン対応"
 
-#: src/routes/apps.$appId.tsx:1114
+#: src/routes/apps.$appId.tsx:1141
 msgid "Works offline—no internet access required or granted"
 msgstr "オフライン動作 — インターネット接続は不要・未許可"
 
 #: src/lib/i18n.tsx:46
-#: src/routes/tiers.tsx:267
+#: src/routes/tiers.index.tsx:267
 msgid "Works seamlessly out of the box with our strongest privacy protection."
 msgstr "最高レベルのプライバシー保護で、インストール直後から快適に動作します。"
 
 #: src/lib/i18n.tsx:47
-#: src/routes/tiers.tsx:308
+#: src/routes/tiers.index.tsx:308
 msgid "Works smoothly on modern Linux desktops, with specific reviewed permissions."
 msgstr "モダンな Linux デスクトップで快適に動作し、必要な権限も審査済みです。"
 
-#: src/components/ScreenshotGallery.tsx:982
 #: src/components/ScreenshotGallery.tsx:986
+#: src/components/ScreenshotGallery.tsx:990
 msgid "Zoom"
 msgstr "拡大"

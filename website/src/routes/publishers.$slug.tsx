@@ -12,7 +12,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import {useEffect, useId, useState} from "react";
+import {useId, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
@@ -34,7 +34,7 @@ import {
   DialogTitle,
 } from "../components/ui/Dialog";
 import {Switch} from "../components/ui/Switch";
-import {SITE_ORIGIN} from "../data/types";
+import {type PublisherDetail, SITE_ORIGIN} from "../data/types";
 import {
   formatFlatpakInstallCommand,
   formatFlatpakRemoteAddCommand,
@@ -230,6 +230,10 @@ const DrawerTrigger = tiwi(CollapsibleTrigger)`
 
 function PublisherDetailPage() {
   const pub = Route.useLoaderData();
+  return <PublisherDetailContent key={pub.slug} pub={pub} />;
+}
+
+function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
   const {i18n, t} = useLingui();
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
   const [installAllOpen, setInstallAllOpen] = useState(false);
@@ -245,12 +249,6 @@ function PublisherDetailPage() {
     userOnly,
   );
   const remoteAddCommand = formatFlatpakRemoteAddCommand(userOnly);
-
-  useEffect(() => {
-    setBadgeModalOpen(false);
-    setInstallAllOpen(false);
-    setRemoteDrawerOpen(false);
-  }, [pub.slug]);
 
   return (
     <Page>
