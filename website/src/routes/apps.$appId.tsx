@@ -885,7 +885,7 @@ function AppDetailPage() {
               <div className="flex items-center gap-2">
                 <Sparkles size={15} className="shrink-0 text-coral-600 dark:text-coral-400" />
                 <h2 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  <Trans>Why Flatport&apos;s build</Trans>
+                  <Trans>Why Flatport</Trans>
                 </h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
@@ -1061,9 +1061,9 @@ function AppDetailPage() {
                 </TrustIcon>
                 <span>
                   {app.validation.wayland === "native" ? (
-                    <Trans>Native desktop display support (Wayland)</Trans>
+                    <Trans>Runs smoothly on modern Linux displays (Wayland)</Trans>
                   ) : (
-                    <Trans>Runs via X11 compatibility mode</Trans>
+                    <Trans>Runs in display compatibility mode (XWayland)</Trans>
                   )}
                 </span>
               </TrustItem>
@@ -1074,9 +1074,9 @@ function AppDetailPage() {
                 </TrustIcon>
                 <span>
                   {app.validation.sandbox === "strict" ? (
-                    <Trans>Tightest privacy sandbox (no extra host permissions)</Trans>
+                    <Trans>Strongest privacy protection—only accesses files you choose to open</Trans>
                   ) : (
-                    <Trans>Reviewed sandbox with specific permissions below</Trans>
+                    <Trans>Privacy protected, with the reviewed permissions listed below</Trans>
                   )}
                 </span>
               </TrustItem>
@@ -1087,7 +1087,7 @@ function AppDetailPage() {
                     <WifiOff size={16} />
                   </TrustIcon>
                   <span>
-                    <Trans>Works offline — no internet access granted in sandbox</Trans>
+                    <Trans>Works offline—no internet access required or granted</Trans>
                   </span>
                 </TrustItem>
               ) : null}
@@ -1098,7 +1098,7 @@ function AppDetailPage() {
                     <BadgeCheck size={16} />
                   </TrustIcon>
                   <span>
-                    <Trans>Approved by the upstream developer</Trans>
+                    <Trans>Approved by the app&apos;s developer</Trans>
                     {developerApproved.date ? ` (${developerApproved.date})` : ""}
                     {" · "}
                     <a
@@ -1385,7 +1385,7 @@ function AppDetailPage() {
             <div className="space-y-4">
               <DialogDescription>
                 <Trans>
-                  Verified UI translations included in this package ({languagesCount}).
+                  App interface languages included in this install ({languagesCount}).
                 </Trans>
               </DialogDescription>
               <LanguageGrid>

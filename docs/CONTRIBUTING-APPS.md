@@ -86,7 +86,7 @@ python3 tools/verify-upstream-sig.py cosign \
 
 Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and Linux software centers display rich, accurate store pages:
 
-- **Identity & core copy:** Matching `<id>` and `<launchable type="desktop-id">`, `<name>`, concise `<summary>`, multi-paragraph `<description>`, `<metadata_license>CC0-1.0</metadata_license>`, `<content_rating type="oars-1.1">`, and `<requires>`.
+- **Identity & core copy:** Matching `<id>` and `<launchable type="desktop-id">`, `<name>`, concise `<summary>`, multi-paragraph `<description>`, `<metadata_license>CC0-1.0</metadata_license>`, `<content_rating type="oars-1.1">`, and `<requires>`. Keep user-facing descriptions focused on what the app does in plain language—see **[docs/COPYWRITING.md](COPYWRITING.md)**.
 - **Developer:** Use the AppStream 1.0 `<developer id="..."><name>...</name></developer>` block.
 - **Verified URLs & GitHub stars:**
   - Verify every `<url>` (`homepage`, `bugtracker`, `help`, `vcs-browser`) returns a live, official destination (never leave legacy domains or broken links).
@@ -101,7 +101,7 @@ Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and 
 - **Real `<releases>` notes:**
   - Include `<release version="..." date="YYYY-MM-DD">` entries with factual upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items, plus optional `<url>` to the upstream release). Never use empty or placeholder notes.
 - **Optional storefront highlights & upstream endorsement (`flatsoftware.json`):**
-  - `store.why_flatport` (optional non-empty string, `<= 320` characters): A concise, plain-language note explaining concrete packaging advantages on Flatport (for example, native Wayland by default, dual-arch Intel and ARM64 builds, a current runtime, or a tighter sandbox). Every claim must match the shipped manifest and launcher scripts.
+  - `store.why_flatport` (optional non-empty string, `<= 320` characters): A concise, plain-language note explaining concrete user benefits on Flatport (ready to launch, crisp scaling on modern displays, Intel/AMD/ARM support, automatic updates, or stronger privacy)—never raw runtime numbers or packaging jargon. Follow **[docs/COPYWRITING.md](COPYWRITING.md)** and ensure every claim matches the shipped manifest and launcher scripts.
   - `validation.developer_approved` (optional object): Marks packages explicitly endorsed by the upstream developer. Requires `proof_url` (an `https://` URL pointing to public maintainer confirmation, README link, or release workflow) and accepts an optional `date` (`YYYY-MM-DD`). See **[docs/developer-release-trigger.md](developer-release-trigger.md)** for details on developer approval and secretless release notifications.
 - **6-locale storefront localization (`translations/*.json`):**
   - Keep the English base copy directly in `<app-id>.metainfo.xml` and provide 5 translation JSON files under `apps/<app-id>/translations/`:

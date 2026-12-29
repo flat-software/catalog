@@ -18,11 +18,11 @@ export const Route = createRootRoute({
     meta: [
       {charSet: "utf-8"},
       {name: "viewport", content: "width=device-width, initial-scale=1"},
-      {title: "Flatport — Curated, Hardware-Verified Linux Apps"},
+      {title: "Flatport — Verified Linux Desktop Apps"},
       {
         name: "description",
         content:
-          "Curated, patched, and hardware-verified Flatpak desktop apps with strict sandboxes, Retina screenshots, and ARM64 builds.",
+          "Trusted, hardware-tested Linux desktop apps that are ready to install, stay up to date automatically, and come with clear privacy safeguards.",
       },
     ],
     links: [

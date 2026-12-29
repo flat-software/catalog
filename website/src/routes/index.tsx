@@ -479,14 +479,14 @@ function HomePage() {
         <div className="relative">
           <HeroTitle>
             <Trans>
-              Curated Linux desktop apps,{" "}
-              <span className="text-coral-600 dark:text-coral-400">hardware-verified.</span>
+              Trusted Linux desktop apps,{" "}
+              <span className="text-coral-600 dark:text-coral-400">tested on real hardware.</span>
             </Trans>
           </HeroTitle>
 
           <HeroSubtitle>
             <Trans>
-              Real Flatpak packages with tight sandboxes, native Wayland testing, ARM64 builds, and transparent Gold, Silver, and Compatible trust tiers.
+              Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers.
             </Trans>
           </HeroSubtitle>
 
@@ -551,7 +551,9 @@ function HomePage() {
             <StatItem>
               <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
               <StatValue>{stats.arm64}</StatValue>
-              <span>ARM64 + x86_64</span>
+              <span>
+                <Trans>Intel &amp; ARM</Trans>
+              </span>
             </StatItem>
           </StatsRow>
         </div>
