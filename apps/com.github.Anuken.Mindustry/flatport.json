@@ -11,10 +11,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "160.9",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to play with its bundled Java runtime and hardware graphics acceleration. Stays up to date automatically alongside your other apps while keeping your personal folders private.",

@@ -31,6 +31,8 @@ modules:
     build-commands:
       - install -Dm644 Mindustry.jar /app/bin/Mindustry.jar
       - install -Dm755 mindustry.sh /app/bin/mindustry
+      - install -d /app/lib
+      - gcc -O2 -shared -fPIC -Wall -Wextra wayland-glew-shim.c -ldl -o /app/lib/libwayland-glew-shim.so
       - install -Dm644 com.github.Anuken.Mindustry.desktop /app/share/applications/com.github.Anuken.Mindustry.desktop
       - install -Dm644 com.github.Anuken.Mindustry.metainfo.xml /app/share/metainfo/com.github.Anuken.Mindustry.metainfo.xml
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.github.Anuken.Mindustry.png
@@ -47,6 +49,8 @@ modules:
           url-query: .assets[] | select(.name=="Mindustry.jar") | .browser_download_url
       - type: file
         path: mindustry.sh
+      - type: file
+        path: wayland-glew-shim.c
       - type: file
         path: com.github.Anuken.Mindustry.desktop
       - type: file
