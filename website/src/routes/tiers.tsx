@@ -1,3 +1,4 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link} from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -11,7 +12,7 @@ import {
 import tiwi from "tiwi";
 import {TierBadge} from "../components/TierBadge";
 import {Button} from "../components/ui/Button";
-import {useLocale} from "../lib/i18n";
+import {TIER_LABELS} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/tiers")({
@@ -224,74 +225,146 @@ const BaselineFooter = tiwi.div`
   justify-end
 `;
 
-const SAFETY_ICONS = [Lock, KeyRound, RefreshCw, MonitorCheck] as const;
-
 function TiersPage() {
   const {stats} = Route.useLoaderData();
-  const {t} = useLocale();
+  const {i18n} = useLingui();
+
+  const goldLabel = i18n._(TIER_LABELS.gold);
+  const silverLabel = i18n._(TIER_LABELS.silver);
+  const compatibleLabel = i18n._(TIER_LABELS.compatible);
+  const count = stats.gold;
+  const silverCount = stats.silver;
+  const compatibleCount = stats.compatible;
+  const totalCount = stats.total;
+
+  const renderTierCount = (tierCount: number, tier: string) => (
+    <Trans>
+      {tierCount} apps currently {tier}
+    </Trans>
+  );
 
   return (
     <Page>
-      <Title>{t.tiersPage.title}</Title>
-      <Lead>{t.tiersPage.lead}</Lead>
+      <Title>
+        <Trans>Validation Tiers</Trans>
+      </Title>
+      <Lead>
+        <Trans>
+          Every app on Flatport is packaged, verified on real Linux hardware, and assigned a simple tier so you know at a glance how cleanly it runs and what permissions it asks for.
+        </Trans>
+      </Lead>
 
       <TierGrid>
         <TierCard $tier="gold">
           <TierTop>
             <TierBadge tier="gold" size="md" />
-            <CountPill>{t.tiersPage.currentlyCount(stats.gold, t.tiers.gold.label)}</CountPill>
+            <CountPill>{renderTierCount(count, goldLabel)}</CountPill>
           </TierTop>
           <TierDesc>
-            <strong className="text-zinc-950 dark:text-zinc-50">{t.tiersPage.goldIntro}</strong>{" "}
-            {t.tiersPage.goldBody}
+            <strong className="text-zinc-950 dark:text-zinc-50">
+              <Trans>Works seamlessly out of the box with our tightest privacy sandbox.</Trans>
+            </strong>{" "}
+            <Trans>
+              Gold apps run natively on modern Linux desktops with crisp HiDPI scaling and require no extra host folder, keychain, or raw device permissions.
+            </Trans>
           </TierDesc>
           <BulletList>
-            {t.tiersPage.goldBullets.map((line) => (
-              <li key={line} className="flex items-start gap-2">
-                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
-                <span>{line}</span>
-              </li>
-            ))}
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <span>
+                <Trans>
+                  Hardware-tested on native Wayland with smooth scaling and desktop integration.
+                </Trans>
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <span>
+                <Trans>
+                  Strict sandbox: files are accessed only through system file pickers you approve.
+                </Trans>
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <span>
+                <Trans>
+                  Clean automated updates via Flatpak with upstream auto-updaters disabled.
+                </Trans>
+              </span>
+            </li>
           </BulletList>
         </TierCard>
 
         <TierCard $tier="silver">
           <TierTop>
             <TierBadge tier="silver" size="md" />
-            <CountPill>{t.tiersPage.currentlyCount(stats.silver, t.tiers.silver.label)}</CountPill>
+            <CountPill>{renderTierCount(silverCount, silverLabel)}</CountPill>
           </TierTop>
           <TierDesc>
-            <strong className="text-zinc-950 dark:text-zinc-50">{t.tiersPage.silverIntro}</strong>{" "}
-            {t.tiersPage.silverBody}
+            <strong className="text-zinc-950 dark:text-zinc-50">
+              <Trans>Works great natively, with specific reviewed system permissions.</Trans>
+            </strong>{" "}
+            <Trans>
+              Silver apps run natively just like Gold, but need one or more narrow permissions—such as saving login tokens in your system keychain, reading a dedicated Documents or Pictures folder, or accessing your webcam directly.
+            </Trans>
           </TierDesc>
           <BulletList>
-            {t.tiersPage.silverBullets.map((line) => (
-              <li key={line} className="flex items-start gap-2">
-                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
-                <span>{line}</span>
-              </li>
-            ))}
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <span>
+                <Trans>Hardware-tested on native Wayland.</Trans>
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <span>
+                <Trans>
+                  Every extra permission is audited by Flatport and explained in plain English on the app page.
+                </Trans>
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <span>
+                <Trans>
+                  Upgraded to Gold automatically whenever upstream adopts stricter portals.
+                </Trans>
+              </span>
+            </li>
           </BulletList>
         </TierCard>
 
         <TierCard $tier="compatible">
           <TierTop>
             <TierBadge tier="compatible" size="md" />
-            <CountPill>
-              {t.tiersPage.currentlyCount(stats.compatible, t.tiers.compatible.label)}
-            </CountPill>
+            <CountPill>{renderTierCount(compatibleCount, compatibleLabel)}</CountPill>
           </TierTop>
           <TierDesc>
-            <strong className="text-zinc-950 dark:text-zinc-50">{t.tiersPage.compatIntro}</strong>{" "}
-            {t.tiersPage.compatBody}
+            <strong className="text-zinc-950 dark:text-zinc-50">
+              <Trans>Tested and works reliably using compatibility mode.</Trans>
+            </strong>{" "}
+            <Trans>
+              Compatible apps rely on legacy display compatibility (XWayland) or specialized hardware access because upstream does not yet offer native Wayland support.
+            </Trans>
           </TierDesc>
           <BulletList>
-            {t.tiersPage.compatBullets.map((line) => (
-              <li key={line} className="flex items-start gap-2">
-                <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
-                <span>{line}</span>
-              </li>
-            ))}
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
+              <span>
+                <Trans>
+                  Packaged and verified to install and launch cleanly through Flatpak.
+                </Trans>
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
+              <span>
+                <Trans>
+                  Minor quirks like fractional HiDPI scaling or clipboard sharing may differ from native apps.
+                </Trans>
+              </span>
+            </li>
           </BulletList>
         </TierCard>
       </TierGrid>
@@ -299,31 +372,90 @@ function TiersPage() {
       <BaselineCard>
         <BaselineEyebrow>
           <ShieldCheck size={13} />
-          <span>{t.tiersPage.baselineEyebrow}</span>
+          <span>
+            <Trans>Included with every app</Trans>
+          </span>
         </BaselineEyebrow>
-        <BaselineTitle>{t.tiersPage.baselineHeading}</BaselineTitle>
-        <BaselineSubtitle>{t.tiersPage.baselineSubtitle}</BaselineSubtitle>
+        <BaselineTitle>
+          <Trans>Built-in safety standards across all tiers</Trans>
+        </BaselineTitle>
+        <BaselineSubtitle>
+          <Trans>
+            Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and packaging checks.
+          </Trans>
+        </BaselineSubtitle>
 
         <SafetyGrid>
-          {t.tiersPage.baselineItems.map((item, idx) => {
-            const Icon = SAFETY_ICONS[idx] ?? ShieldCheck;
-            return (
-              <SafetyTile key={item.title}>
-                <SafetyTileHeader>
-                  <SafetyIconBox>
-                    <Icon size={16} />
-                  </SafetyIconBox>
-                  <SafetyTileTitle>{item.title}</SafetyTileTitle>
-                </SafetyTileHeader>
-                <SafetyTileDesc>{item.desc}</SafetyTileDesc>
-              </SafetyTile>
-            );
-          })}
+          <SafetyTile>
+            <SafetyTileHeader>
+              <SafetyIconBox>
+                <Lock size={16} />
+              </SafetyIconBox>
+              <SafetyTileTitle>
+                <Trans>Sandboxed by default</Trans>
+              </SafetyTileTitle>
+            </SafetyTileHeader>
+            <SafetyTileDesc>
+              <Trans>
+                Apps stay isolated in their container and can never run commands on your host or silently browse your home folder.
+              </Trans>
+            </SafetyTileDesc>
+          </SafetyTile>
+
+          <SafetyTile>
+            <SafetyTileHeader>
+              <SafetyIconBox>
+                <KeyRound size={16} />
+              </SafetyIconBox>
+              <SafetyTileTitle>
+                <Trans>Cryptographically signed</Trans>
+              </SafetyTileTitle>
+            </SafetyTileHeader>
+            <SafetyTileDesc>
+              <Trans>
+                Every release and update is signed with dual keys and checksum-verified—never unverified first-launch installers.
+              </Trans>
+            </SafetyTileDesc>
+          </SafetyTile>
+
+          <SafetyTile>
+            <SafetyTileHeader>
+              <SafetyIconBox>
+                <RefreshCw size={16} />
+              </SafetyIconBox>
+              <SafetyTileTitle>
+                <Trans>One clean update stream</Trans>
+              </SafetyTileTitle>
+            </SafetyTileHeader>
+            <SafetyTileDesc>
+              <Trans>
+                Built-in auto-updaters are disabled so every app stays up to date cleanly and predictably through Flatpak.
+              </Trans>
+            </SafetyTileDesc>
+          </SafetyTile>
+
+          <SafetyTile>
+            <SafetyTileHeader>
+              <SafetyIconBox>
+                <MonitorCheck size={16} />
+              </SafetyIconBox>
+              <SafetyTileTitle>
+                <Trans>Verified on real hardware</Trans>
+              </SafetyTileTitle>
+            </SafetyTileHeader>
+            <SafetyTileDesc>
+              <Trans>
+                Badges are backed by recorded launch verification on real Linux desktops—never self-declared by upstream.
+              </Trans>
+            </SafetyTileDesc>
+          </SafetyTile>
         </SafetyGrid>
 
         <BaselineFooter>
           <Button variant="solid" size="md" render={<Link to="/" />}>
-            <span>{t.tiersPage.browseAll(stats.total)}</span>
+            <span>
+              <Trans>Browse all {totalCount} apps</Trans>
+            </span>
             <ArrowRight size={14} />
           </Button>
         </BaselineFooter>

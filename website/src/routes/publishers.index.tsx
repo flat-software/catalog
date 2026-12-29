@@ -1,8 +1,9 @@
+import {Plural, Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link} from "@tanstack/react-router";
 import {Cpu} from "lucide-react";
 import tiwi from "tiwi";
 import {AppIcon} from "../components/AppIcon";
-import {useLocale} from "../lib/i18n";
+import {CATEGORY_LABELS, TIER_LABELS} from "../lib/i18n";
 import {getCatalogPublishers} from "../server/catalogFns";
 
 export const Route = createFileRoute("/publishers/")({
@@ -138,13 +139,19 @@ const FooterRow = tiwi.div`
 
 function PublishersPage() {
   const publishers = Route.useLoaderData();
-  const {t} = useLocale();
+  const {i18n} = useLingui();
 
   return (
     <Page>
       <HeaderBlock>
-        <Title>{t.publishersPage.title}</Title>
-        <Lead>{t.publishersPage.lead}</Lead>
+        <Title>
+          <Trans>Publishers</Trans>
+        </Title>
+        <Lead>
+          <Trans>
+            Browse the independent developers, open-source teams, and companies behind the apps in Flatport.
+          </Trans>
+        </Lead>
       </HeaderBlock>
 
       <Grid>
@@ -170,13 +177,15 @@ function PublishersPage() {
                     ))}
                   </AvatarStack>
                   <CountBadge $multi={pub.appCount > 1} $single={pub.appCount === 1}>
-                    {t.publishersPage.appCount(pub.appCount)}
+                    <Plural value={pub.appCount} one="# app" other="# apps" />
                   </CountBadge>
                 </Top>
 
                 <PubName>{pub.name}</PubName>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 truncate">
-                  {pub.categories.map((c) => t.categories[c] ?? c).join(" · ")}
+                  {pub.categories
+                    .map((c) => (CATEGORY_LABELS[c] ? i18n._(CATEGORY_LABELS[c]) : c))
+                    .join(" · ")}
                 </p>
               </div>
 
@@ -184,19 +193,19 @@ function PublishersPage() {
                 {pub.goldCount > 0 ? (
                   <span className="inline-flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-amber-400" />
-                    {pub.goldCount} {t.tiers.gold.label}
+                    {pub.goldCount} {i18n._(TIER_LABELS.gold)}
                   </span>
                 ) : null}
                 {pub.silverCount > 0 ? (
                   <span className="inline-flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-zinc-400" />
-                    {pub.silverCount} {t.tiers.silver.label}
+                    {pub.silverCount} {i18n._(TIER_LABELS.silver)}
                   </span>
                 ) : null}
                 {pub.compatibleCount > 0 ? (
                   <span className="inline-flex items-center gap-1">
                     <span className="size-1.5 rounded-full bg-sky-500" />
-                    {pub.compatibleCount} {t.tiers.compatible.label}
+                    {pub.compatibleCount} {i18n._(TIER_LABELS.compatible)}
                   </span>
                 ) : null}
                 {pub.arm64Count > 0 ? (

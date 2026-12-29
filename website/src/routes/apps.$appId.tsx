@@ -1,3 +1,4 @@
+import {Plural, Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -9,6 +10,7 @@ import {
   Cpu,
   Download,
   ExternalLink,
+  FileCheck2,
   Info,
   Languages,
   Layers,
@@ -26,6 +28,7 @@ import {useEffect, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
+import {BuildReportModal} from "../components/BuildReportModal";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {InstallSplitButton} from "../components/InstallSplitButton";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
@@ -53,7 +56,15 @@ import {
   getPrimaryCategory,
   SITE_ORIGIN,
 } from "../data/types";
-import {LOCALE_LABELS, useLocale} from "../lib/i18n";
+import {
+  CATEGORY_LABELS,
+  DISCLOSURE_DETAILS,
+  LOCALE_LABELS,
+  PROVENANCE_LABELS,
+  PROVENANCE_TRUST,
+  TIER_SUMMARIES,
+  useLocale,
+} from "../lib/i18n";
 import {getCatalogApp} from "../server/catalogFns";
 
 export const Route = createFileRoute("/apps/$appId")({
@@ -669,24 +680,28 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
 
 function AppDetailPage() {
   const {app, publisherSlug, siblingApps, similarApps} = Route.useLoaderData();
-  const {locale, t} = useLocale();
+  const {locale} = useLocale();
+  const {i18n, t} = useLingui();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
+  const [buildReportOpen, setBuildReportOpen] = useState(false);
 
   useEffect(() => {
     setShowOlderReleases(false);
     setLicenseModalOpen(false);
     setLanguagesModalOpen(false);
     setBadgeModalOpen(false);
+    setBuildReportOpen(false);
   }, [app.id]);
 
   const latestRelease = app.releases[0];
   const olderReleases = app.releases.slice(1);
   const licenseInfo = app.license_info;
+  const proprietaryLabel = t`Proprietary`;
   const licenseLabel = licenseInfo.label
-    ? licenseInfo.label.replace(/\bProprietary\b/g, t.app.proprietary)
+    ? licenseInfo.label.replace(/\bProprietary\b/g, proprietaryLabel)
     : "";
   const spdxLicenseIds = licenseInfo.label
     ? licenseInfo.label
@@ -698,30 +713,48 @@ function AppDetailPage() {
   const activeSummary = app.summaries[locale] ?? app.summary;
   const activeDescription = app.descriptions[locale] ?? app.description;
   const categoryKey = getPrimaryCategory(app.categories);
-  const localizedCategory = t.categories[categoryKey] ?? categoryKey;
-  const localizedTierSummary = t.tiers[app.validation.badge]?.summary ?? app.validation.tier_summary;
+  const localizedCategory = CATEGORY_LABELS[categoryKey]
+    ? i18n._(CATEGORY_LABELS[categoryKey])
+    : categoryKey;
+  const localizedTierSummary = TIER_SUMMARIES[app.validation.badge]
+    ? i18n._(TIER_SUMMARIES[app.validation.badge])
+    : app.validation.tier_summary;
   const localizedDisclosures = (app.validation.disclosures ?? []).map(
     (code, idx) => {
-      const detail = t.disclosureDetails[code];
+      const detail = DISCLOSURE_DETAILS[code];
       if (detail) {
-        return {code, title: detail.title, reason: detail.reason};
+        return {code, title: i18n._(detail.title), reason: i18n._(detail.reason)};
       }
       const fallbackTitle = code
         .split("-")
         .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
         .join(" ");
-      const fallbackReason =
-        t.disclosures[code] ?? app.validation.disclosure_notes[idx] ?? fallbackTitle;
+      const fallbackReason = app.validation.disclosure_notes[idx] ?? fallbackTitle;
       return {code, title: fallbackTitle, reason: fallbackReason};
     }
   );
   const developerApproved = app.validation.developer_approved ?? null;
+  const currentLangName = LOCALE_LABELS[locale];
+  const appName = app.name;
+  const includedCount = app.included_apps.length;
+  const languagesCount = app.languages.length;
+  const developerName = app.developer || app.id;
+  const installsCompact =
+    app.installs_30d != null && app.installs_30d > 0
+      ? formatInstallCount(app.installs_30d)
+      : null;
+  const installsFormatted =
+    app.installs_30d != null && app.installs_30d > 0
+      ? app.installs_30d.toLocaleString()
+      : null;
 
   return (
     <Page>
       <BackLink to="/">
         <ArrowLeft size={15} />
-        <span>{t.app.backToCatalog}</span>
+        <span>
+          <Trans>Back to Catalog</Trans>
+        </span>
       </BackLink>
 
       <HeaderCard>
@@ -739,24 +772,26 @@ function AppDetailPage() {
                     rel="noreferrer"
                     title={
                       developerApproved.date
-                        ? `${t.app.developerApproved} (${developerApproved.date})`
-                        : t.app.developerApproved
+                        ? `${t`Developer Approved`} (${developerApproved.date})`
+                        : t`Developer Approved`
                     }
                   >
                     <BadgeCheck size={15} strokeWidth={2.25} />
-                    <span>{t.app.developerApproved}</span>
+                    <span>
+                      <Trans>Developer Approved</Trans>
+                    </span>
                     <ExternalLink size={12} className="opacity-70" />
                   </DeveloperApprovedLink>
                 ) : null}
               </div>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                {t.app.by}{" "}
+                <Trans>by</Trans>{" "}
                 <Link
                   to="/publishers/$slug"
                   params={{slug: publisherSlug}}
                   className="font-medium text-zinc-800 hover:text-coral-600 underline decoration-stone-300 underline-offset-3 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-coral-400 transition-colors"
                 >
-                  {app.developer || app.id}
+                  {developerName}
                 </Link>
                 {app.latest_release?.version ? (
                   <>
@@ -768,22 +803,32 @@ function AppDetailPage() {
               <AppSummary>{activeSummary}</AppSummary>
               <BadgesRow>
                 <MetaChip>{localizedCategory}</MetaChip>
-                {app.included_apps.length > 0 ? (
+                {includedCount > 0 ? (
                   <BundleChipLink href="#included-apps">
                     <Layers size={12} />
-                    <span>{t.app.includesAppsChip(app.included_apps.length)}</span>
+                    <span>
+                      <Plural
+                        value={includedCount}
+                        one="Includes # app"
+                        other="Includes # apps"
+                      />
+                    </span>
                   </BundleChipLink>
                 ) : null}
                 {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
                   <OfflineChip>
                     <Languages size={12} />
-                    <span>{t.app.supportsCurrentLanguage(LOCALE_LABELS[locale])}</span>
+                    <span>
+                      <Trans>Supports {currentLangName}</Trans>
+                    </span>
                   </OfflineChip>
                 ) : null}
                 {!app.network_access ? (
                   <OfflineChip>
                     <WifiOff size={12} />
-                    <span>{t.app.worksOffline}</span>
+                    <span>
+                      <Trans>Works offline</Trans>
+                    </span>
                   </OfflineChip>
                 ) : null}
                 {app.arches.map((arch) => (
@@ -792,11 +837,11 @@ function AppDetailPage() {
                     <span>{arch === "aarch64" ? "ARM64" : arch}</span>
                   </MetaChip>
                 ))}
-                {app.installs_30d != null && app.installs_30d > 0 ? (
-                  <MetaChip title={t.app.installsLast30Days(app.installs_30d)}>
+                {installsCompact && installsFormatted ? (
+                  <MetaChip title={t`${installsFormatted} installs in the last 30 days`}>
                     <Download size={12} />
                     <span className="font-mono">
-                      {t.app.installs30dChip(formatInstallCount(app.installs_30d))}
+                      <Trans>{installsCompact} installs / 30d</Trans>
                     </span>
                   </MetaChip>
                 ) : null}
@@ -815,7 +860,7 @@ function AppDetailPage() {
                   <LicenseChipBtn
                     type="button"
                     onClick={() => setLicenseModalOpen(true)}
-                    title={t.app.viewLicense}
+                    title={t`View license`}
                   >
                     <Scale size={12} />
                     <span>{licenseLabel}</span>
@@ -840,7 +885,7 @@ function AppDetailPage() {
               <div className="flex items-center gap-2">
                 <Sparkles size={15} className="shrink-0 text-coral-600 dark:text-coral-400" />
                 <h2 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  {t.app.whyFlatportTitle}
+                  <Trans>Why Flatport&apos;s build</Trans>
                 </h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
@@ -849,14 +894,22 @@ function AppDetailPage() {
             </WhyFlatportCard>
           ) : null}
 
-          {app.included_apps.length > 0 ? (
+          {includedCount > 0 ? (
             <SectionCard id="included-apps" className="scroll-mt-24">
               <IncludedAppsHeader>
-                <SectionTitle>{t.app.includedAppsTitle}</SectionTitle>
-                <IncludedAppsCount>{app.included_apps.length}</IncludedAppsCount>
+                <SectionTitle>
+                  <Trans>Included in this package</Trans>
+                </SectionTitle>
+                <IncludedAppsCount>{includedCount}</IncludedAppsCount>
               </IncludedAppsHeader>
               <IncludedAppsSubtitle>
-                {t.app.includedAppsSubtitle(app.name, app.included_apps.length)}
+                {includedCount === 1 ? (
+                  <Trans>Installing {appName} adds this app to your launcher.</Trans>
+                ) : (
+                  <Trans>
+                    Installing {appName} adds these {includedCount} apps to your launcher.
+                  </Trans>
+                )}
               </IncludedAppsSubtitle>
               <IncludedAppsGrid>
                 {app.included_apps.map((subApp) => {
@@ -883,7 +936,9 @@ function AppDetailPage() {
           ) : null}
 
           <SectionCard>
-            <SectionTitle>{t.app.about(app.name)}</SectionTitle>
+            <SectionTitle>
+              <Trans>About {appName}</Trans>
+            </SectionTitle>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
               {activeDescription.map((para, i) => (
                 <p key={i}>{para}</p>
@@ -893,7 +948,9 @@ function AppDetailPage() {
 
           {latestRelease ? (
             <SectionCard>
-              <SectionTitle>{t.app.releaseNotes}</SectionTitle>
+              <SectionTitle>
+                <Trans>Release Notes</Trans>
+              </SectionTitle>
               <div className="mt-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50">
@@ -955,9 +1012,15 @@ function AppDetailPage() {
                   <div className="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800">
                     <CollapsibleTrigger>
                       <span>
-                        {showOlderReleases
-                          ? t.app.hideOlderReleases
-                          : t.app.showOlderReleases(olderReleases.length)}
+                        {showOlderReleases ? (
+                          <Trans>Hide older releases</Trans>
+                        ) : (
+                          <Plural
+                            value={olderReleases.length}
+                            one="Show # older release"
+                            other="Show # older releases"
+                          />
+                        )}
                       </span>
                       {showOlderReleases ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                     </CollapsibleTrigger>
@@ -971,7 +1034,9 @@ function AppDetailPage() {
         <aside className="space-y-6 min-w-0">
           <SectionCard>
             <div className="flex items-center justify-between gap-2">
-              <SectionTitle>{t.app.trustTitle}</SectionTitle>
+              <SectionTitle>
+                <Trans>Trust &amp; Verification</Trans>
+              </SectionTitle>
               <TierBadge tier={app.validation.badge} size="sm" />
             </div>
 
@@ -985,7 +1050,7 @@ function AppDetailPage() {
                   <ShieldCheck size={16} />
                 </TrustIcon>
                 <span>
-                  {t.app.hardwareTested}
+                  <Trans>Hardware-tested by Flatport</Trans>
                   {app.validation.tested?.date ? ` (${app.validation.tested.date})` : ""}
                 </span>
               </TrustItem>
@@ -995,7 +1060,11 @@ function AppDetailPage() {
                   <Monitor size={16} />
                 </TrustIcon>
                 <span>
-                  {app.validation.wayland === "native" ? t.app.nativeWayland : t.app.x11Compat}
+                  {app.validation.wayland === "native" ? (
+                    <Trans>Native desktop display support (Wayland)</Trans>
+                  ) : (
+                    <Trans>Runs via X11 compatibility mode</Trans>
+                  )}
                 </span>
               </TrustItem>
 
@@ -1004,9 +1073,11 @@ function AppDetailPage() {
                   <Lock size={16} />
                 </TrustIcon>
                 <span>
-                  {app.validation.sandbox === "strict"
-                    ? t.app.strictSandbox
-                    : t.app.disclosedSandbox}
+                  {app.validation.sandbox === "strict" ? (
+                    <Trans>Tightest privacy sandbox (no extra host permissions)</Trans>
+                  ) : (
+                    <Trans>Reviewed sandbox with specific permissions below</Trans>
+                  )}
                 </span>
               </TrustItem>
 
@@ -1015,7 +1086,9 @@ function AppDetailPage() {
                   <TrustIcon $tone="good">
                     <WifiOff size={16} />
                   </TrustIcon>
-                  <span>{t.app.worksOfflineTrust}</span>
+                  <span>
+                    <Trans>Works offline — no internet access granted in sandbox</Trans>
+                  </span>
                 </TrustItem>
               ) : null}
 
@@ -1025,7 +1098,7 @@ function AppDetailPage() {
                     <BadgeCheck size={16} />
                   </TrustIcon>
                   <span>
-                    {t.app.developerApprovedTrust}
+                    <Trans>Approved by the upstream developer</Trans>
                     {developerApproved.date ? ` (${developerApproved.date})` : ""}
                     {" · "}
                     <a
@@ -1034,7 +1107,7 @@ function AppDetailPage() {
                       rel="noreferrer"
                       className="font-medium text-blue-600 hover:text-blue-700 underline decoration-blue-500/35 underline-offset-2 dark:text-blue-400 dark:hover:text-blue-300"
                     >
-                      {t.app.viewApprovalProof}
+                      <Trans>View verification</Trans>
                     </a>
                   </span>
                 </TrustItem>
@@ -1044,7 +1117,7 @@ function AppDetailPage() {
                 <TrustIcon $tone="good">
                   <Package size={16} />
                 </TrustIcon>
-                <span>{t.app.provenanceTrust[app.provenance]}</span>
+                <span>{i18n._(PROVENANCE_TRUST[app.provenance])}</span>
               </TrustItem>
             </ul>
 
@@ -1052,7 +1125,9 @@ function AppDetailPage() {
               <DisclosureBox>
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                   <Info size={13} className="text-zinc-500 dark:text-zinc-400" />
-                  <span>{t.app.reviewedPermissions}</span>
+                  <span>
+                    <Trans>Reviewed Permissions &amp; Notes</Trans>
+                  </span>
                 </div>
                 <ul className="mt-3 divide-y divide-stone-200/70 dark:divide-zinc-800/90">
                   {localizedDisclosures.map((item) => (
@@ -1077,54 +1152,78 @@ function AppDetailPage() {
                 to="/tiers"
                 className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
               >
-                {t.app.learnTiers}
+                <Trans>Learn how Gold, Silver &amp; Compatible tiers work →</Trans>
               </Link>
             </div>
           </SectionCard>
 
           <SectionCard>
-            <SectionTitle>{t.app.packageDetails}</SectionTitle>
+            <SectionTitle>
+              <Trans>Package Details</Trans>
+            </SectionTitle>
             <DetailList>
               <DetailRow>
-                <DetailTerm>{t.app.appId}</DetailTerm>
+                <DetailTerm>
+                  <Trans>App ID</Trans>
+                </DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.id}</DetailVal>
               </DetailRow>
               <DetailRow>
-                <DetailTerm>{t.app.packaging}</DetailTerm>
+                <DetailTerm>
+                  <Trans>Packaging</Trans>
+                </DetailTerm>
                 <DetailVal>
-                  {app.packaging === "extra-data" ? t.app.packagingVendor : t.app.packagingHosted}
+                  {app.packaging === "extra-data" ? (
+                    <Trans>Verified Vendor Download</Trans>
+                  ) : (
+                    <Trans>Flatport Hosted</Trans>
+                  )}
                 </DetailVal>
               </DetailRow>
               <DetailRow>
-                <DetailTerm>{t.app.provenance}</DetailTerm>
-                <DetailVal title={t.app.provenanceTrust[app.provenance]}>
-                  {t.app.provenanceLabel[app.provenance]}
+                <DetailTerm>
+                  <Trans>Provenance</Trans>
+                </DetailTerm>
+                <DetailVal title={i18n._(PROVENANCE_TRUST[app.provenance])}>
+                  {i18n._(PROVENANCE_LABELS[app.provenance])}
                 </DetailVal>
               </DetailRow>
               <DetailRow>
-                <DetailTerm>{t.app.architectures}</DetailTerm>
+                <DetailTerm>
+                  <Trans>Architectures</Trans>
+                </DetailTerm>
                 <DetailVal>
                   {app.arches.map((a) => (a === "aarch64" ? "ARM64" : a)).join(", ")}
                 </DetailVal>
               </DetailRow>
               <DetailRow>
-                <DetailTerm>{t.app.runtime}</DetailTerm>
+                <DetailTerm>
+                  <Trans>Runtime</Trans>
+                </DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
-              {app.languages.length > 0 ? (
+              {languagesCount > 0 ? (
                 <DetailRow>
-                  <DetailTerm>{t.app.languages}</DetailTerm>
+                  <DetailTerm>
+                    <Trans>Languages</Trans>
+                  </DetailTerm>
                   <DetailVal>
                     <LicenseDetailBtn
                       type="button"
                       onClick={() => setLanguagesModalOpen(true)}
-                      title={t.app.viewLanguages}
+                      title={t`View supported languages`}
                     >
                       <Languages size={13} className="shrink-0" />
                       <span className="truncate">
-                        {app.languages.length === 1 && app.languages[0] === "en"
-                          ? t.app.englishOnly
-                          : t.app.languageCount(app.languages.length)}
+                        {languagesCount === 1 && app.languages[0] === "en" ? (
+                          <Trans>English only</Trans>
+                        ) : (
+                          <Plural
+                            value={languagesCount}
+                            one="# language"
+                            other="# languages"
+                          />
+                        )}
                       </span>
                     </LicenseDetailBtn>
                   </DetailVal>
@@ -1132,12 +1231,14 @@ function AppDetailPage() {
               ) : null}
               {licenseLabel ? (
                 <DetailRow>
-                  <DetailTerm>{t.app.license}</DetailTerm>
+                  <DetailTerm>
+                    <Trans>License</Trans>
+                  </DetailTerm>
                   <DetailVal>
                     <LicenseDetailBtn
                       type="button"
                       onClick={() => setLicenseModalOpen(true)}
-                      title={t.app.viewLicense}
+                      title={t`View license`}
                     >
                       <Scale size={13} className="shrink-0" />
                       <span className="truncate">{licenseLabel}</span>
@@ -1150,13 +1251,17 @@ function AppDetailPage() {
             <div className="mt-5 space-y-2">
               {app.urls.homepage ? (
                 <ExtLinkBtn href={app.urls.homepage} target="_blank" rel="noreferrer">
-                  <span>{t.app.projectWebsite}</span>
+                  <span>
+                    <Trans>Project Website</Trans>
+                  </span>
                   <ExternalLink size={14} className="text-zinc-400" />
                 </ExtLinkBtn>
               ) : null}
               {app.urls.bugtracker ? (
                 <ExtLinkBtn href={app.urls.bugtracker} target="_blank" rel="noreferrer">
-                  <span>{t.app.reportIssue}</span>
+                  <span>
+                    <Trans>Report an Issue</Trans>
+                  </span>
                   <ExternalLink size={14} className="text-zinc-400" />
                 </ExtLinkBtn>
               ) : null}
@@ -1165,7 +1270,9 @@ function AppDetailPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <span>{t.app.viewManifest}</span>
+                <span>
+                  <Trans>View Manifest on GitHub</Trans>
+                </span>
                 <ExternalLink size={14} className="text-zinc-400" />
               </ExtLinkBtn>
               <ExtLinkBtn
@@ -1173,22 +1280,28 @@ function AppDetailPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <span>{t.app.reportPackagingIssue}</span>
-                <ExternalLink size={14} className="text-zinc-400" />
-              </ExtLinkBtn>
-              <ExtLinkBtn
-                href="https://github.com/flatport/catalog/actions/workflows/build.yml"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>{t.app.buildProvenanceCi}</span>
+                <span>
+                  <Trans>Report packaging issue</Trans>
+                </span>
                 <ExternalLink size={14} className="text-zinc-400" />
               </ExtLinkBtn>
               <ActionLinkBtn
                 type="button"
+                data-testid="build-report-trigger"
+                onClick={() => setBuildReportOpen(true)}
+              >
+                <span>
+                  <Trans>Build &amp; security report</Trans>
+                </span>
+                <FileCheck2 size={14} className="text-zinc-400" />
+              </ActionLinkBtn>
+              <ActionLinkBtn
+                type="button"
                 onClick={() => setBadgeModalOpen(true)}
               >
-                <span>{t.badge.embedButton}</span>
+                <span>
+                  <Trans>Embed badge</Trans>
+                </span>
                 <Code2 size={14} className="text-zinc-400" />
               </ActionLinkBtn>
             </div>
@@ -1200,14 +1313,14 @@ function AppDetailPage() {
         <section className="mt-12">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-              {t.app.moreBy(app.developer || app.id)}
+              <Trans>More by {developerName}</Trans>
             </h2>
             <Link
               to="/publishers/$slug"
               params={{slug: publisherSlug}}
               className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
             >
-              {t.app.viewAllBy}
+              <Trans>View publisher page →</Trans>
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1222,13 +1335,13 @@ function AppDetailPage() {
         <section className="mt-12">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-              {t.app.similarApps}
+              <Trans>Similar apps</Trans>
             </h2>
             <Link
               to="/"
               className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
             >
-              {t.app.browseCatalog}
+              <Trans>Browse full catalog →</Trans>
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1238,6 +1351,13 @@ function AppDetailPage() {
           </div>
         </section>
       ) : null}
+
+      <BuildReportModal
+        app={app}
+        open={buildReportOpen}
+        onOpenChange={setBuildReportOpen}
+      />
+
       <EmbedBadgeModal
         open={badgeModalOpen}
         onOpenChange={setBadgeModalOpen}
@@ -1245,15 +1365,17 @@ function AppDetailPage() {
         targetName={app.name}
       />
 
-      {app.languages.length > 0 ? (
+      {languagesCount > 0 ? (
         <Dialog open={languagesModalOpen} onOpenChange={setLanguagesModalOpen}>
           <DialogHeader>
             <div className="flex items-center gap-2.5 min-w-0">
               <Languages size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
-              <DialogTitle>{t.app.languagesModalTitle(app.name)}</DialogTitle>
+              <DialogTitle>
+                <Trans>{appName} Languages</Trans>
+              </DialogTitle>
             </div>
             <DialogClose
-              aria-label={t.app.close}
+              aria-label={t`Close`}
               render={<Button variant="ghost" size="iconSm" shape="rounded" />}
             >
               <X size={18} />
@@ -1262,7 +1384,9 @@ function AppDetailPage() {
           <DialogBody>
             <div className="space-y-4">
               <DialogDescription>
-                {t.app.languagesModalSubtitle(app.languages.length)}
+                <Trans>
+                  Verified UI translations included in this package ({languagesCount}).
+                </Trans>
               </DialogDescription>
               <LanguageGrid>
                 {app.languages.map((code) => {
@@ -1296,7 +1420,9 @@ function AppDetailPage() {
             </div>
           </DialogBody>
           <DialogFooter>
-            <DialogClose>{t.app.close}</DialogClose>
+            <DialogClose>
+              <Trans>Close</Trans>
+            </DialogClose>
           </DialogFooter>
         </Dialog>
       ) : null}
@@ -1309,10 +1435,12 @@ function AppDetailPage() {
           <DialogHeader>
             <div className="flex items-center gap-2.5 min-w-0">
               <Scale size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
-              <DialogTitle>{t.app.licenseModalTitle(app.name)}</DialogTitle>
+              <DialogTitle>
+                <Trans>{appName} License</Trans>
+              </DialogTitle>
             </div>
             <DialogClose
-              aria-label={t.app.close}
+              aria-label={t`Close`}
               render={<Button variant="ghost" size="iconSm" shape="rounded" />}
             >
               <X size={18} />
@@ -1368,7 +1496,9 @@ function AppDetailPage() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
                       >
-                        <span>{t.app.spdxReference}</span>
+                        <span>
+                          <Trans>View full SPDX license text</Trans>
+                        </span>
                         <ExternalLink size={12} />
                       </a>
                     </div>
@@ -1387,11 +1517,13 @@ function AppDetailPage() {
                   <div className="flex items-center gap-2">
                     <Lock size={15} className="shrink-0 text-amber-600 dark:text-amber-400" />
                     <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                      {t.app.proprietary}
+                      <Trans>Proprietary</Trans>
                     </h3>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-                    {t.app.proprietaryNotice}
+                    <Trans>
+                      This application is proprietary software distributed under the vendor&apos;s official terms and license agreement. Source code is not publicly licensed for modification or redistribution.
+                    </Trans>
                   </p>
                   {licenseInfo.url ? (
                     <div className="mt-4">
@@ -1400,7 +1532,9 @@ function AppDetailPage() {
                         size="sm"
                         render={<a href={licenseInfo.url} target="_blank" rel="noreferrer" />}
                       >
-                        <span>{t.app.openVendorTerms}</span>
+                        <span>
+                          <Trans>Official license &amp; terms</Trans>
+                        </span>
                         <ExternalLink size={14} />
                       </Button>
                     </div>
@@ -1410,7 +1544,9 @@ function AppDetailPage() {
             </div>
           </DialogBody>
           <DialogFooter>
-            <DialogClose>{t.app.close}</DialogClose>
+            <DialogClose>
+              <Trans>Close</Trans>
+            </DialogClose>
           </DialogFooter>
         </Dialog>
       ) : null}

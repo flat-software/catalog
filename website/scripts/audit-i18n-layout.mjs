@@ -599,6 +599,21 @@ async function auditInteractiveOverlays(page, route, viewport, locale) {
       }
     }
 
+    // Open Build & security report modal
+    const buildReportBtn = page.locator('aside [data-testid="build-report-trigger"]');
+    if ((await buildReportBtn.count()) > 0 && (await buildReportBtn.first().isVisible())) {
+      await buildReportBtn.first().click();
+      await waitForVisible('[role="dialog"]');
+      await page.waitForTimeout(180);
+      const reportIssues = await page.evaluate(auditCurrentDom, {
+        contextLabel: "BuildReportModal",
+        scopeSelector: '[role="dialog"]',
+      });
+      issues.push(...reportIssues);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(180);
+    }
+
     // Open Embed Badge modal (last button inside <aside>)
     const embedBtn = page.locator("aside button").last();
     if ((await embedBtn.count()) > 0 && (await embedBtn.isVisible())) {

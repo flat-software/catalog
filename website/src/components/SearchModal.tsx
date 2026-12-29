@@ -1,4 +1,5 @@
 import {Dialog as BaseDialog} from "@base-ui/react/dialog";
+import {Plural, Trans, useLingui} from "@lingui/react/macro";
 import {useNavigate} from "@tanstack/react-router";
 import {Building2, CornerDownLeft, Search, X} from "lucide-react";
 import {
@@ -12,7 +13,7 @@ import {
 } from "react";
 import tiwi from "tiwi";
 import type {CatalogAppSummary, TierBadgeId} from "../data/types";
-import {useLocale} from "../lib/i18n";
+import {CATEGORY_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
 import {ButtonBase} from "./ui/Button";
@@ -386,7 +387,8 @@ function scorePublisherMatch(
 }
 
 export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) => {
-  const {locale, t} = useLocale();
+  const {locale} = useLocale();
+  const {i18n, t} = useLingui();
   const navigate = useNavigate();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -440,18 +442,21 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
     }
 
     const tokens = trimmed.split(/\s+/).filter(Boolean);
+    const offlineLabel = t`Works offline`;
     const matchedApps = apps
       .map((app) => {
         const localizedSummary = app.summaries[locale] ?? app.summary;
-        const localizedCategory = t.categories[app.category] ?? app.category;
-        const localizedTier = t.tiers[app.badge].label;
+        const localizedCategory = CATEGORY_LABELS[app.category]
+          ? i18n._(CATEGORY_LABELS[app.category])
+          : app.category;
+        const localizedTier = i18n._(TIER_LABELS[app.badge]);
         const score = scoreAppMatch(
           app,
           tokens,
           localizedSummary,
           localizedCategory,
           localizedTier,
-          t.app.worksOffline
+          offlineLabel
         );
         return {app, score};
       })
@@ -462,7 +467,10 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
     const matchedPublishers = publishers
       .map((pub) => {
         const localizedCats = pub.categories
-          .map((cat) => `${cat.toLowerCase()} ${(t.categories[cat] ?? cat).toLowerCase()}`)
+          .map((cat) => {
+            const loc = CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat;
+            return `${cat.toLowerCase()} ${loc.toLowerCase()}`;
+          })
           .join(" ");
         const score = scorePublisherMatch(pub, tokens, localizedCats);
         return {pub, score};
@@ -476,7 +484,7 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
       appResults: matchedApps,
       publisherResults: matchedPublishers,
     };
-  }, [apps, publishers, query, locale, t.categories, t.tiers, t.app.worksOffline]);
+  }, [apps, publishers, query, locale, i18n]);
 
   const flatItems = useMemo<SearchResultItem[]>(() => {
     return [
@@ -550,12 +558,15 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
   const hasQuery = query.trim().length > 0;
   const pubOffset = appResults.length;
 
+  const triggerLabel = t`Search apps and publishers`;
+  const searchPlaceholder = t`Search apps, publishers, categories, or App IDs…`;
+
   return (
     <BaseDialog.Root open={open} onOpenChange={onOpenChange}>
       <BaseDialog.Portal>
         <Backdrop />
         <Popup initialFocus={inputRef}>
-          <BaseDialog.Title className="sr-only">{t.search.triggerLabel}</BaseDialog.Title>
+          <BaseDialog.Title className="sr-only">{triggerLabel}</BaseDialog.Title>
 
           <InputRow>
             <Search size={17} className="shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -565,8 +576,8 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
-              placeholder={t.search.placeholder}
-              aria-label={t.search.placeholder}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
               role="combobox"
               aria-expanded={open}
               aria-controls={listboxId}
@@ -581,22 +592,22 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                aria-label={t.search.clearSearch}
+                aria-label={t`Clear search`}
               >
                 <X size={14} />
               </ClearBtn>
             ) : null}
-            <EscBtn aria-label={t.app.close}>ESC</EscBtn>
+            <EscBtn aria-label={t`Close`}>ESC</EscBtn>
           </InputRow>
 
-          <ResultsBody id={listboxId} role="listbox" aria-label={t.search.triggerLabel}>
+          <ResultsBody id={listboxId} role="listbox" aria-label={triggerLabel}>
             {flatItems.length === 0 ? (
               <EmptyBox>
                 <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  {t.search.emptyTitle}
+                  <Trans>No matching apps or publishers</Trans>
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {t.search.emptySubtitle}
+                  <Trans>Try another name, category, or App ID.</Trans>
                 </p>
               </EmptyBox>
             ) : (
@@ -604,7 +615,11 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                 {appResults.length > 0 ? (
                   <div>
                     <GroupHeading>
-                      {hasQuery ? t.search.appsHeading : t.search.featuredAppsHeading}
+                      {hasQuery ? (
+                        <Trans>Apps</Trans>
+                      ) : (
+                        <Trans>Featured Apps</Trans>
+                      )}
                     </GroupHeading>
                     {appResults.map((app, index) => {
                       const itemKey = `app:${app.id}`;
@@ -653,13 +668,17 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
 
                 {publisherResults.length > 0 ? (
                   <div>
-                    <GroupHeading>{t.search.publishersHeading}</GroupHeading>
+                    <GroupHeading>
+                      <Trans>Publishers</Trans>
+                    </GroupHeading>
                     {publisherResults.map((pub, idx) => {
                       const globalIndex = pubOffset + idx;
                       const itemKey = `pub:${pub.slug}`;
                       const isActive = globalIndex === activeIndex;
                       const localizedCats = pub.categories
-                        .map((cat) => t.categories[cat] ?? cat)
+                        .map((cat) =>
+                          CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat
+                        )
                         .join(" · ");
                       const isMulti = pub.icons.length > 1;
 
@@ -710,7 +729,9 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                             </ResultText>
                           </ResultMain>
                           <ResultMeta>
-                            <CountPill>{t.publishersPage.appCount(pub.appCount)}</CountPill>
+                            <CountPill>
+                              <Plural value={pub.appCount} one="# app" other="# apps" />
+                            </CountPill>
                             {isActive ? (
                               <CornerDownLeft
                                 size={13}
@@ -732,19 +753,27 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
               <HintItem>
                 <Kbd>↑</Kbd>
                 <Kbd>↓</Kbd>
-                <span>{t.search.navigateHint}</span>
+                <span>
+                  <Trans>Navigate</Trans>
+                </span>
               </HintItem>
               <HintItem>
                 <Kbd>↵</Kbd>
-                <span>{t.search.openHint}</span>
+                <span>
+                  <Trans>Open</Trans>
+                </span>
               </HintItem>
               <HintItem className="hidden sm:inline-flex">
                 <Kbd>Esc</Kbd>
-                <span>{t.search.closeHint}</span>
+                <span>
+                  <Trans>Close</Trans>
+                </span>
               </HintItem>
             </HintGroup>
             {hasQuery ? (
-              <span className="tabular-nums">{t.search.resultsCount(flatItems.length)}</span>
+              <span className="tabular-nums">
+                <Plural value={flatItems.length} one="# result" other="# results" />
+              </span>
             ) : null}
           </FooterBar>
         </Popup>

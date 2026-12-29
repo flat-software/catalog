@@ -20,6 +20,8 @@ MEDIA_DIR = PUBLIC_DIR / "media"
 FLATPAKREFS_DIR = PUBLIC_DIR / "apps"
 REPO_MANIFEST_PATH = PUBLIC_DIR / "repo.flatpakrepo"
 GITHUB_STARS_PATH = PUBLIC_DIR / "github-stars.json"
+PROVENANCE_PATH = DATA_DIR / "provenance.json"
+ARCH_ORDER = ("x86_64", "aarch64")
 SITE_ORIGIN = "https://flatport.org"
 REPO_URL = "https://dl.flatport.org/repo/"
 RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo"
@@ -465,6 +467,30 @@ def read_github_stars() -> dict[str, dict]:
         return {}
 
 
+def read_provenance() -> dict[str, dict]:
+    if not PROVENANCE_PATH.is_file():
+        return {}
+    try:
+        parsed = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+        apps = parsed.get("apps")
+        return apps if isinstance(apps, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def ordered_build_reports(app_provenance: object) -> list[dict]:
+    if not isinstance(app_provenance, dict):
+        return []
+    ordered_arches = [a for a in ARCH_ORDER if a in app_provenance]
+    ordered_arches.extend(sorted(a for a in app_provenance if a not in ARCH_ORDER))
+    reports: list[dict] = []
+    for arch in ordered_arches:
+        entry = app_provenance.get(arch)
+        if isinstance(entry, dict):
+            reports.append(entry)
+    return reports
+
+
 def parse_metainfo(metainfo_path: Path) -> dict:
     tree = ET.parse(metainfo_path)
     root = tree.getroot()
@@ -752,6 +778,7 @@ def build_llms_txt(apps: list[dict]) -> str:
 def main() -> int:
     gpg_key = read_repo_gpg_key()
     github_stars_map = read_github_stars()
+    provenance_map = read_provenance()
     if MEDIA_DIR.exists():
         shutil.rmtree(MEDIA_DIR)
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
@@ -859,6 +886,7 @@ def main() -> int:
         star_entry = github_stars_map.get(app_id) or {}
         github_stars = star_entry.get("stars") if isinstance(star_entry.get("stars"), int) else None
         github_repo = star_entry.get("repo") if isinstance(star_entry.get("repo"), str) else None
+        build_reports = ordered_build_reports(provenance_map.get(app_id))
 
         catalog_apps.append({
             "id": app_id,
@@ -885,6 +913,7 @@ def main() -> int:
             "why_flatport": why_flatport,
             "why_flatport_i18n": why_flatport_i18n,
             "validation": val,
+            "build_reports": build_reports,
             "icon": icon_url,
             "icon_path": icon_path,
             "flatpakref_path": flatpakref_path,

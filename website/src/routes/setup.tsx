@@ -1,9 +1,9 @@
+import {Trans} from "@lingui/react/macro";
 import {createFileRoute} from "@tanstack/react-router";
 import {Download, KeyRound} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
 import {Button} from "../components/ui/Button";
-import {useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/setup")({
@@ -114,33 +114,43 @@ const KeyBox = tiwi.div`
 
 function SetupPage() {
   const {stats, repo_url, repo_manifest_url} = Route.useLoaderData();
-  const {t} = useLocale();
+  const totalCount = stats.total;
 
   return (
     <Page>
-      <Title>{t.setupPage.title}</Title>
-      <Lead>{t.setupPage.lead(stats.total)}</Lead>
+      <Title>
+        <Trans>Install Flatport</Trans>
+      </Title>
+      <Lead>
+        <Trans>
+          Flatport is a standard signed Flatpak OSTree repository. Add it once to install and update all {totalCount} verified apps alongside Flathub.
+        </Trans>
+      </Lead>
 
       <Card>
         <StepHeading>
           <StepBadge>1</StepBadge>
-          <span>{t.setupPage.step1Title}</span>
+          <span>
+            <Trans>Add the Flatport repository</Trans>
+          </span>
         </StepHeading>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-          {t.setupPage.step1BodyPrefix}
-          <a
-            href="/repo.flatpakrepo"
-            download="flatport.flatpakrepo"
-            className="font-medium text-coral-600 underline decoration-coral-300 underline-offset-2 hover:text-coral-700 dark:text-coral-400 dark:decoration-coral-500/50"
-          >
-            flatport.flatpakrepo
-          </a>
-          {t.setupPage.step1BodySuffix}
+          <Trans>
+            Run this command in your terminal, or download the{" "}
+            <a
+              href="/repo.flatpakrepo"
+              download="flatport.flatpakrepo"
+              className="font-medium text-coral-600 underline decoration-coral-300 underline-offset-2 hover:text-coral-700 dark:text-coral-400 dark:decoration-coral-500/50"
+            >
+              flatport.flatpakrepo
+            </a>{" "}
+            manifest and open it with your software center.
+          </Trans>
         </p>
 
         <div className="mt-4 space-y-1.5">
           <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            {t.setupPage.step1CmdLabel}
+            <Trans>Add system-wide or user remote</Trans>
           </div>
           <CommandRow>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
@@ -151,7 +161,9 @@ function SetupPage() {
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
             >
               <Download size={15} />
-              <span>{t.setupPage.downloadManifest}</span>
+              <span>
+                <Trans>Download repo.flatpakrepo</Trans>
+              </span>
             </Button>
           </CommandRow>
         </div>
@@ -160,17 +172,23 @@ function SetupPage() {
       <Card>
         <StepHeading>
           <StepBadge>2</StepBadge>
-          <span>{t.setupPage.step2Title}</span>
+          <span>
+            <Trans>Install and keep apps updated</Trans>
+          </span>
         </StepHeading>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{t.setupPage.step2Body}</p>
+        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <Trans>
+            Install any app by its ID, and receive signed binary delta updates automatically with standard Flatpak updates.
+          </Trans>
+        </p>
 
         <div className="mt-4 space-y-3">
           <CopyCommand
-            label={t.setupPage.step2ExampleLabel}
+            label={<Trans>Example: install Helium Browser</Trans>}
             command="flatpak install flatport net.imput.helium"
           />
           <CopyCommand
-            label={t.setupPage.step2UpdateLabel}
+            label={<Trans>Update all installed apps</Trans>}
             command="flatpak update"
             tone="light"
           />
@@ -180,35 +198,49 @@ function SetupPage() {
       <Card>
         <div className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50">
           <KeyRound size={16} className="text-coral-600 dark:text-coral-400" />
-          <span>{t.setupPage.endpointsTitle}</span>
+          <span>
+            <Trans>Repository Endpoints &amp; Dual-Key GPG Signing</Trans>
+          </span>
         </div>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-          {t.setupPage.endpointsBodyPrefix}
-          <a href="/repo.flatpakrepo" className="text-coral-600 hover:underline dark:text-coral-400">
-            repo.flatpakrepo
-          </a>
-          {t.setupPage.endpointsBodySuffix}
+          <Trans>
+            Every commit, AppStream catalog, and OSTree summary on Flatport is signed with two independent RSA-4096 keys for zero-downtime key rotation. Both public keys are embedded in{" "}
+            <a href="/repo.flatpakrepo" className="text-coral-600 hover:underline dark:text-coral-400">
+              repo.flatpakrepo
+            </a>
+            .
+          </Trans>
         </p>
 
         <KeyBox>
           <div>
-            <span className="text-zinc-400 dark:text-zinc-500">{t.setupPage.ostreeRemote} </span>
+            <span className="text-zinc-400 dark:text-zinc-500">
+              <Trans>OSTree Remote:</Trans>{" "}
+            </span>
             <span>{repo_url}</span>
           </div>
           <div>
-            <span className="text-zinc-400 dark:text-zinc-500">{t.setupPage.repoManifest} </span>
+            <span className="text-zinc-400 dark:text-zinc-500">
+              <Trans>Repo Manifest:</Trans>{" "}
+            </span>
             <span>{repo_manifest_url}</span>
           </div>
           <div>
-            <span className="text-zinc-400 dark:text-zinc-500">{t.setupPage.catalogJson} </span>
+            <span className="text-zinc-400 dark:text-zinc-500">
+              <Trans>Catalog JSON:</Trans>{" "}
+            </span>
             <span>https://flatport.org/catalog.json</span>
           </div>
           <div className="pt-2 border-t border-stone-200 dark:border-zinc-800">
-            <span className="text-zinc-400 dark:text-zinc-500">{t.setupPage.signingKey1} </span>
+            <span className="text-zinc-400 dark:text-zinc-500">
+              <Trans>Signing Key 1:</Trans>{" "}
+            </span>
             <span>063A D7F4 36CD 9766 1C14 999D 4BEA F183 2682 9ECE</span>
           </div>
           <div>
-            <span className="text-zinc-400 dark:text-zinc-500">{t.setupPage.signingKey2} </span>
+            <span className="text-zinc-400 dark:text-zinc-500">
+              <Trans>Signing Key 2:</Trans>{" "}
+            </span>
             <span>5EF1 C77C F421 BDF8 BC50 5952 A8B8 1074 D21A ECA6</span>
           </div>
         </KeyBox>

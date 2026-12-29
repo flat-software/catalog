@@ -1,9 +1,10 @@
+import {Plural, useLingui} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
 import {BadgeCheck, Download, Layers, Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
-import {useLocale} from "../lib/i18n";
+import {CATEGORY_LABELS, useLocale} from "../lib/i18n";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
 
@@ -166,11 +167,18 @@ const Version = tiwi.span`
 `;
 
 export const AppCard: FC<AppCardProps> = ({app}) => {
-  const {locale, t} = useLocale();
+  const {locale} = useLocale();
+  const {i18n, t} = useLingui();
   const hasArm64 = app.arches.includes("aarch64");
   const localizedName = app.names?.[locale] ?? app.name;
   const localizedSummary = app.summaries[locale] ?? app.summary;
-  const localizedCategory = t.categories[app.category] ?? app.category;
+  const localizedCategory = CATEGORY_LABELS[app.category]
+    ? i18n._(CATEGORY_LABELS[app.category])
+    : app.category;
+  const installsFormatted =
+    app.installs_30d != null && app.installs_30d > 0
+      ? app.installs_30d.toLocaleString()
+      : null;
 
   return (
     <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full">
@@ -186,8 +194,8 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
                   {app.developer_approved ? (
                     <span
                       className="inline-flex shrink-0 text-blue-600 dark:text-blue-400"
-                      title={t.app.developerApproved}
-                      aria-label={t.app.developerApproved}
+                      title={t`Developer Approved`}
+                      aria-label={t`Developer Approved`}
                     >
                       <BadgeCheck size={13} />
                     </span>
@@ -208,13 +216,15 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
             {app.included_apps_count > 0 ? (
               <BundleTag>
                 <Layers size={11} />
-                <span>{t.app.bundleCountBadge(app.included_apps_count)}</span>
+                <span>
+                  <Plural value={app.included_apps_count} one="# app" other="# apps" />
+                </span>
               </BundleTag>
             ) : null}
           </MetaTags>
           <RightMeta>
-            {app.installs_30d != null && app.installs_30d > 0 ? (
-              <StarBadge title={t.app.installsLast30Days(app.installs_30d)}>
+            {installsFormatted && app.installs_30d != null ? (
+              <StarBadge title={t`${installsFormatted} installs in the last 30 days`}>
                 <Download size={11} className="text-zinc-400 dark:text-zinc-500" />
                 <span>{formatInstallCount(app.installs_30d)}</span>
               </StarBadge>

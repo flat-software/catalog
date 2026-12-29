@@ -1,8 +1,9 @@
+import {useLingui} from "@lingui/react/macro";
 import {Award, CheckCircle2, Layers} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import type {TierBadgeId} from "../data/types";
-import {useLocale} from "../lib/i18n";
+import {TIER_LABELS} from "../lib/i18n";
 
 interface TierBadgeProps {
   tier: TierBadgeId;
@@ -47,7 +48,7 @@ const Dot = tiwi.span`
 `;
 
 export const TierBadge: FC<TierBadgeProps> = ({tier, size = "sm"}) => {
-  const {t} = useLocale();
+  const {i18n} = useLingui();
   const iconSize = size === "md" ? 15 : 13;
   return (
     <Pill $tier={tier} $size={size}>
@@ -60,7 +61,7 @@ export const TierBadge: FC<TierBadgeProps> = ({tier, size = "sm"}) => {
           <Layers size={iconSize} strokeWidth={2.25} />
         )}
       </Dot>
-      <span>{t.tiers[tier].label}</span>
+      <span>{i18n._(TIER_LABELS[tier])}</span>
     </Pill>
   );
 };

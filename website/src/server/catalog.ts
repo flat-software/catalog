@@ -2,6 +2,7 @@ import {XMLParser} from "fast-xml-parser";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  type AppBuildReport,
   type AppProvenance,
   type CatalogApp,
   type CatalogAppSummary,
@@ -799,6 +800,69 @@ function readInstallStats(publicDir: string): Record<string, InstallStatsEntry> 
   }
 }
 
+const ARCH_ORDER: Record<string, number> = {
+  x86_64: 0,
+  aarch64: 1,
+};
+
+function readBuildReports(websiteRoot: string): Record<string, AppBuildReport[]> {
+  const provenancePath = path.join(websiteRoot, "src", "data", "provenance.json");
+  if (!fs.existsSync(provenancePath)) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(provenancePath, "utf-8")) as
+      | {apps?: Record<string, unknown>}
+      | Record<string, unknown>;
+    const rawApps =
+      parsed &&
+      typeof parsed === "object" &&
+      "apps" in parsed &&
+      parsed.apps &&
+      typeof parsed.apps === "object"
+        ? (parsed.apps as Record<string, unknown>)
+        : (parsed as Record<string, unknown>);
+    const out: Record<string, AppBuildReport[]> = {};
+    for (const [appId, entry] of Object.entries(rawApps)) {
+      let reports: AppBuildReport[] = [];
+      if (Array.isArray(entry)) {
+        reports = entry.filter((r): r is AppBuildReport => Boolean(r && typeof r === "object"));
+      } else if (entry && typeof entry === "object") {
+        const obj = entry as Record<string, unknown>;
+        if (Array.isArray(obj.reports)) {
+          reports = obj.reports.filter((r): r is AppBuildReport => Boolean(r && typeof r === "object"));
+        } else if (Array.isArray(obj.build_reports)) {
+          reports = obj.build_reports.filter((r): r is AppBuildReport =>
+            Boolean(r && typeof r === "object")
+          );
+        } else {
+          const container =
+            obj.arches && typeof obj.arches === "object" && !Array.isArray(obj.arches)
+              ? (obj.arches as Record<string, unknown>)
+              : obj;
+          for (const [archKey, val] of Object.entries(container)) {
+            if (val && typeof val === "object" && "ostree_commit" in val) {
+              const rep = val as AppBuildReport;
+              reports.push({...rep, arch: rep.arch || archKey});
+            }
+          }
+        }
+      }
+      if (reports.length > 0) {
+        reports.sort(
+          (a, b) =>
+            (ARCH_ORDER[a.arch] ?? 99) - (ARCH_ORDER[b.arch] ?? 99) ||
+            a.arch.localeCompare(b.arch)
+        );
+        out[appId] = reports;
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -1018,6 +1082,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const flatpakRefsDir = path.join(publicDir, "apps");
   const githubStarsMap = readGithubStars(publicDir);
   const installStatsMap = readInstallStats(publicDir);
+  const buildReportsMap = readBuildReports(websiteRoot);
   let gpgKey = "";
 
   if (copyMedia) {
@@ -1185,6 +1250,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         ? Math.floor(rawInstalls30d)
         : null;
 
+    const buildReports = buildReportsMap[meta.id] ?? [];
+
     apps.push({
       id: meta.id,
       slug,
@@ -1219,6 +1286,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,
+      ...(buildReports.length > 0 ? {build_reports: buildReports} : {}),
     });
   }
 

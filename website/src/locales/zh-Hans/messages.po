@@ -1,0 +1,1031 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-28 21:55-0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-Hans\n"
+
+#. placeholder {0}: app.included_apps_count
+#. placeholder {0}: pub.appCount
+#: src/components/AppCard.tsx:220
+#: src/components/SearchModal.tsx:733
+#: src/routes/publishers.$slug.tsx:272
+#: src/routes/publishers.index.tsx:180
+msgid "{0, plural, one {# app} other {# apps}}"
+msgstr "{0, plural, other {# 款应用}}"
+
+#. placeholder {0}: flatItems.length
+#: src/components/SearchModal.tsx:775
+msgid "{0, plural, one {# result} other {# results}}"
+msgstr "{0, plural, other {共 # 条结果}}"
+
+#. placeholder {0}: olderReleases.length
+#: src/routes/apps.$appId.tsx:1018
+msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
+msgstr "{0, plural, other {查看 # 个历史版本}}"
+
+#: src/routes/apps.$appId.tsx:1374
+msgid "{appName} Languages"
+msgstr "{appName} 支持的语言"
+
+#: src/routes/apps.$appId.tsx:1439
+msgid "{appName} License"
+msgstr "{appName} 许可证"
+
+#: src/routes/apps.$appId.tsx:810
+msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
+msgstr "{includedCount, plural, other {包含 # 款应用}}"
+
+#: src/routes/apps.$appId.tsx:844
+msgid "{installsCompact} installs / 30d"
+msgstr "{installsCompact} 次安装 / 30天"
+
+#: src/components/AppCard.tsx:227
+#: src/routes/apps.$appId.tsx:841
+msgid "{installsFormatted} installs in the last 30 days"
+msgstr "近 30 天安装 {installsFormatted} 次"
+
+#: src/routes/apps.$appId.tsx:1221
+msgid "{languagesCount, plural, one {# language} other {# languages}}"
+msgstr "{languagesCount, plural, other {# 种语言}}"
+
+#: src/routes/tiers.tsx:241
+msgid "{tierCount} apps currently {tier}"
+msgstr "当前 {tierCount} 款{tier}应用"
+
+#: src/routes/index.tsx:388
+#: src/routes/index.tsx:775
+msgid "A–Z"
+msgstr "名称 (A–Z)"
+
+#: src/routes/apps.$appId.tsx:940
+msgid "About {appName}"
+msgstr "关于 {appName}"
+
+#: src/components/EmbedBadgeModal.tsx:171
+msgid "Add an official Flatport badge to {targetName}'s README or website."
+msgstr "将官方 Flatport 徽章添加到 {targetName} 的 README 或官网。"
+
+#: src/routes/index.tsx:502
+msgid "Add Flatport Repository"
+msgstr "添加 Flatport 软件源"
+
+#: src/components/Header.tsx:275
+#: src/components/Header.tsx:276
+#: src/components/Header.tsx:281
+msgid "Add Repo"
+msgstr "添加软件源"
+
+#: src/routes/setup.tsx:153
+msgid "Add system-wide or user remote"
+msgstr "添加软件源"
+
+#: src/routes/setup.tsx:134
+msgid "Add the Flatport repository"
+msgstr "添加 Flatport 软件源"
+
+#: src/routes/index.tsx:587
+msgid "All"
+msgstr "全部"
+
+#: src/components/BuildReportModal.tsx:429
+msgid "All automated checks passed"
+msgstr "所有自动化检查均已通过"
+
+#: src/routes/index.tsx:637
+msgid "All Categories"
+msgstr "全部分类"
+
+#: src/routes/publishers.$slug.tsx:251
+msgid "All Publishers"
+msgstr "所有发布者"
+
+#: src/routes/apps.$appId.tsx:1167
+msgid "App ID"
+msgstr "应用 ID"
+
+#: src/components/InstallSplitButton.tsx:220
+msgid "App ID copied"
+msgstr "已复制 App ID"
+
+#: src/routes/apps.$appId.tsx:1101
+msgid "Approved by the upstream developer"
+msgstr "已获官方开发者认可"
+
+#: src/components/SearchModal.tsx:619
+msgid "Apps"
+msgstr "应用"
+
+#: src/routes/publishers.$slug.tsx:342
+msgid "Apps by {pubName}"
+msgstr "{pubName} 的应用"
+
+#: src/routes/tiers.tsx:399
+msgid "Apps stay isolated in their container and can never run commands on your host or silently browse your home folder."
+msgstr "应用运行在独立容器中，无法执行宿主机命令，也无法擅自读取你的主目录。"
+
+#: src/routes/apps.$appId.tsx:1193
+msgid "Architectures"
+msgstr "支持架构"
+
+#: src/components/BuildReportModal.tsx:469
+msgid "Audit report (JSON)"
+msgstr "审计报告 (JSON)"
+
+#: src/components/BuildReportModal.tsx:507
+msgid "Automated build checks and SBOM artifacts for {appName} will appear here after the next published build."
+msgstr "{appName} 的自动化构建检查与 SBOM 文件将在下次正式构建发布后显示于此。"
+
+#: src/components/BuildReportModal.tsx:311
+msgid "Automated build verification, SBOM, and provenance details for {appName}."
+msgstr "{appName} 的自动化构建验证、SBOM 与来源证明详情。"
+
+#: src/routes/apps.$appId.tsx:756
+msgid "Back to Catalog"
+msgstr "返回目录"
+
+#: src/routes/tiers.tsx:447
+msgid "Badges are backed by recorded launch verification on real Linux desktops—never self-declared by upstream."
+msgstr "每个认证等级均基于真实 Linux 桌面上的启动与运行记录。"
+
+#: src/routes/tiers.tsx:383
+msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and packaging checks."
+msgstr "在获得金牌、银牌或兼容徽章前，每款软件包都必须通过我们的自动化安全与打包检查。"
+
+#: src/routes/tiers.tsx:457
+msgid "Browse all {totalCount} apps"
+msgstr "浏览全部 {totalCount} 款应用"
+
+#: src/routes/apps.$appId.tsx:1344
+msgid "Browse full catalog →"
+msgstr "浏览完整目录 →"
+
+#: src/routes/publishers.index.tsx:151
+msgid "Browse the independent developers, open-source teams, and companies behind the apps in Flatport."
+msgstr "探索 Flatport 应用背后的独立开发者、开源社区与软件团队。"
+
+#: src/components/BuildReportModal.tsx:297
+#: src/routes/apps.$appId.tsx:1294
+msgid "Build & security report"
+msgstr "构建与安全报告"
+
+#: src/components/BuildReportModal.tsx:503
+msgid "Build report pending"
+msgstr "构建报告待生成"
+
+#: src/lib/i18n.tsx:121
+msgid "Built from public source code in transparent CI"
+msgstr "由公开源码经透明 CI 自动构建"
+
+#: src/lib/i18n.tsx:115
+msgid "Built from source"
+msgstr "源码构建"
+
+#: src/routes/tiers.tsx:431
+msgid "Built-in auto-updaters are disabled so every app stays up to date cleanly and predictably through Flatpak."
+msgstr "禁用各应用内置更新器，所有软件通过 Flatpak 统一获取更新。"
+
+#: src/routes/tiers.tsx:380
+msgid "Built-in safety standards across all tiers"
+msgstr "覆盖所有等级的安全底线"
+
+#: src/routes/apps.$appId.tsx:788
+msgid "by"
+msgstr "开发者："
+
+#: src/components/Footer.tsx:89
+#: src/components/Header.tsx:210
+msgid "Catalog"
+msgstr "应用目录"
+
+#: src/routes/setup.tsx:230
+msgid "Catalog JSON:"
+msgstr "目录 JSON："
+
+#: src/routes/tiers.tsx:291
+msgid "Clean automated updates via Flatpak with upstream auto-updaters disabled."
+msgstr "禁用应用内置更新器，通过 Flatpak 统一安全更新。"
+
+#: src/components/SearchModal.tsx:595
+#: src/routes/index.tsx:577
+msgid "Clear search"
+msgstr "清除搜索"
+
+#: src/components/BuildReportModal.tsx:301
+#: src/components/BuildReportModal.tsx:540
+#: src/components/EmbedBadgeModal.tsx:161
+#: src/components/EmbedBadgeModal.tsx:256
+#: src/components/InstallSplitButton.tsx:334
+#: src/components/InstallSplitButton.tsx:400
+#: src/components/SearchModal.tsx:600
+#: src/components/SearchModal.tsx:769
+#: src/routes/apps.$appId.tsx:1378
+#: src/routes/apps.$appId.tsx:1424
+#: src/routes/apps.$appId.tsx:1443
+#: src/routes/apps.$appId.tsx:1548
+#: src/routes/publishers.$slug.tsx:369
+#: src/routes/publishers.$slug.tsx:438
+msgid "Close"
+msgstr "关闭"
+
+#: src/lib/i18n.tsx:58
+msgid "Communication"
+msgstr "即时通讯"
+
+#: src/lib/i18n.tsx:101
+msgid "Compatibility Display Mode"
+msgstr "X11 兼容显示"
+
+#: src/lib/i18n.tsx:41
+msgid "Compatible"
+msgstr "兼容"
+
+#: src/routes/tiers.tsx:347
+msgid "Compatible apps rely on legacy display compatibility (XWayland) or specialized hardware access because upstream does not yet offer native Wayland support."
+msgstr "兼容应用因上游暂未提供原生 Wayland 支持，需要借助 XWayland 兼容层或专用硬件访问运行。"
+
+#: src/components/BuildReportModal.tsx:387
+#: src/components/CopyCommand.tsx:105
+#: src/components/EmbedBadgeModal.tsx:224
+#: src/components/EmbedBadgeModal.tsx:246
+msgid "Copied"
+msgstr "已复制"
+
+#: src/components/BuildReportModal.tsx:387
+#: src/components/CopyCommand.tsx:102
+#: src/components/CopyCommand.tsx:105
+#: src/components/EmbedBadgeModal.tsx:220
+#: src/components/EmbedBadgeModal.tsx:224
+#: src/components/EmbedBadgeModal.tsx:242
+#: src/components/EmbedBadgeModal.tsx:246
+msgid "Copy"
+msgstr "复制"
+
+#: src/components/InstallSplitButton.tsx:299
+msgid "Copy App ID"
+msgstr "复制 App ID"
+
+#: src/components/BuildReportModal.tsx:383
+msgid "Copy commit hash"
+msgstr "复制提交哈希"
+
+#: src/components/InstallSplitButton.tsx:269
+msgid "Copy install command"
+msgstr "复制安装命令"
+
+#: src/components/InstallSplitButton.tsx:284
+msgid "Copy run command"
+msgstr "复制启动命令"
+
+#: src/routes/tiers.tsx:411
+msgid "Cryptographically signed"
+msgstr "双重加密签名"
+
+#: src/routes/index.tsx:481
+msgid "Curated Linux desktop apps, <0>hardware-verified.</0>"
+msgstr "精选 Linux 桌面应用，<0>真机实测验证。</0>"
+
+#: src/components/Footer.tsx:83
+msgid "Curated, patched, and hardware-verified Flatpak catalog"
+msgstr "精选且经真机实测的 Flatpak 应用目录"
+
+#: src/components/InstallSplitButton.tsx:354
+#: src/routes/publishers.$slug.tsx:392
+msgid "Current user only (--user)"
+msgstr "仅当前用户 (--user)"
+
+#: src/components/EmbedBadgeModal.tsx:202
+msgid "Dark background"
+msgstr "深色背景"
+
+#: src/lib/i18n.tsx:54
+msgid "Design & Photo"
+msgstr "设计与图像"
+
+#: src/lib/i18n.tsx:61
+msgid "Desktop Apps"
+msgstr "桌面应用"
+
+#: src/lib/i18n.tsx:98
+msgid "Detects your physical hardware license key connected over USB to unlock pro features."
+msgstr "检测通过 USB 连接的物理许可密钥，以解锁专业功能。"
+
+#: src/components/AppCard.tsx:197
+#: src/components/AppCard.tsx:198
+#: src/routes/apps.$appId.tsx:775
+#: src/routes/apps.$appId.tsx:776
+#: src/routes/apps.$appId.tsx:781
+#: src/routes/index.tsx:699
+msgid "Developer Approved"
+msgstr "开发者认可"
+
+#: src/lib/i18n.tsx:55
+msgid "Developer Tools"
+msgstr "开发工具"
+
+#: src/lib/i18n.tsx:102
+msgid "Displays windows via X11 compatibility mode because the app does not yet support native Wayland."
+msgstr "因上游暂未原生支持 Wayland，通过 XWayland 兼容层显示窗口。"
+
+#: src/lib/i18n.tsx:73
+msgid "Documents Folder"
+msgstr "文档文件夹"
+
+#: src/routes/setup.tsx:165
+msgid "Download repo.flatpakrepo"
+msgstr "下载 repo.flatpakrepo"
+
+#: src/lib/i18n.tsx:123
+msgid "Downloads official vendor binary at install time with SHA-256 verification"
+msgstr "安装时拉取官方发行包并校验 SHA-256 哈希"
+
+#: src/routes/apps.$appId.tsx:1303
+#: src/routes/publishers.$slug.tsx:334
+msgid "Embed badge"
+msgstr "嵌入徽章"
+
+#: src/routes/apps.$appId.tsx:1219
+msgid "English only"
+msgstr "仅英文"
+
+#: src/components/BuildReportModal.tsx:400
+#: src/components/BuildReportModal.tsx:415
+msgid "EOL"
+msgstr "已停更"
+
+#: src/components/BuildReportModal.tsx:437
+msgid "Errors"
+msgstr "错误"
+
+#: src/routes/tiers.tsx:252
+msgid "Every app on Flatport is packaged, verified on real Linux hardware, and assigned a simple tier so you know at a glance how cleanly it runs and what permissions it asks for."
+msgstr "Flatport 上的每款应用都经过真机实测并清晰分级，让你在安装前就能一眼看清它的运行表现与所需权限。"
+
+#: src/routes/setup.tsx:206
+msgid "Every commit, AppStream catalog, and OSTree summary on Flatport is signed with two independent RSA-4096 keys for zero-downtime key rotation. Both public keys are embedded in <0>repo.flatpakrepo</0>."
+msgstr "Flatport 上的所有提交与元数据均使用两枚独立 RSA-4096 密钥签名，支持零停机轮换。两枚公钥已内嵌于 <0>repo.flatpakrepo</0> 中。"
+
+#: src/routes/tiers.tsx:322
+msgid "Every extra permission is audited by Flatport and explained in plain English on the app page."
+msgstr "每项额外权限均经审核，并在应用页用通俗语言说明。"
+
+#: src/routes/tiers.tsx:415
+msgid "Every release and update is signed with dual keys and checksum-verified—never unverified first-launch installers."
+msgstr "每次发布与更新均采用双密钥签名并校验哈希，绝不使用未经验证的在线安装壳。"
+
+#: src/routes/setup.tsx:187
+msgid "Example: install Helium Browser"
+msgstr "示例：安装 Helium 浏览器"
+
+#: src/routes/index.tsx:384
+#: src/routes/index.tsx:761
+msgid "Featured"
+msgstr "精选推荐"
+
+#: src/components/SearchModal.tsx:621
+msgid "Featured Apps"
+msgstr "精选应用"
+
+#: src/lib/i18n.tsx:106
+msgid "Fetches the official vendor package during installation and verifies its SHA-256 checksum to respect its license."
+msgstr "遵循软件许可要求，在安装时拉取官方发行包并校验 SHA-256 哈希。"
+
+#: src/components/InstallSplitButton.tsx:374
+#: src/routes/publishers.$slug.tsx:412
+msgid "First time? Add Flatport remote"
+msgstr "首次使用？添加 Flatport 软件源"
+
+#: src/routes/apps.$appId.tsx:1179
+msgid "Flatport Hosted"
+msgstr "Flatport 托管"
+
+#: src/routes/setup.tsx:125
+msgid "Flatport is a standard signed Flatpak OSTree repository. Add it once to install and update all {totalCount} verified apps alongside Flathub."
+msgstr "Flatport 是标准的签名 Flatpak 软件源。只需添加一次，即可与 Flathub 并行安装和更新全部 {totalCount} 款已验证应用。"
+
+#: src/components/EmbedBadgeModal.tsx:157
+msgid "Get it on Flatport Badge"
+msgstr "Get it on Flatport 徽章"
+
+#: src/components/BuildReportModal.tsx:489
+#: src/components/BuildReportModal.tsx:518
+msgid "GitHub Attestations"
+msgstr "GitHub 证明"
+
+#: src/lib/i18n.tsx:39
+msgid "Gold"
+msgstr "金牌"
+
+#: src/routes/tiers.tsx:267
+msgid "Gold apps run natively on modern Linux desktops with crisp HiDPI scaling and require no extra host folder, keychain, or raw device permissions."
+msgstr "金牌应用在现代 Linux 桌面上原生运行，高分屏显示清晰，且无需额外目录、钥匙串或设备权限。"
+
+#: src/lib/i18n.tsx:109
+msgid "GPU Hardware Access"
+msgstr "GPU 硬件访问"
+
+#: src/routes/apps.$appId.tsx:1053
+msgid "Hardware-tested by Flatport"
+msgstr "已通过 Flatport 真机测试"
+
+#: src/routes/tiers.tsx:275
+msgid "Hardware-tested on native Wayland with smooth scaling and desktop integration."
+msgstr "已在原生 Wayland 真机环境完成实测。"
+
+#: src/routes/tiers.tsx:316
+msgid "Hardware-tested on native Wayland."
+msgstr "已在原生 Wayland 真机环境完成实测。"
+
+#: src/routes/apps.$appId.tsx:1016
+msgid "Hide older releases"
+msgstr "收起历史版本"
+
+#: src/routes/index.tsx:511
+msgid "How tiers work"
+msgstr "了解认证等级"
+
+#: src/components/EmbedBadgeModal.tsx:233
+msgid "HTML"
+msgstr "HTML"
+
+#: src/routes/apps.$appId.tsx:901
+msgid "Included in this package"
+msgstr "包含的应用"
+
+#: src/routes/tiers.tsx:376
+msgid "Included with every app"
+msgstr "全站标配"
+
+#: src/components/InstallSplitButton.tsx:237
+msgid "Install"
+msgstr "安装"
+
+#: src/components/InstallSplitButton.tsx:330
+msgid "Install {appName} via Terminal"
+msgstr "在终端中安装 {appName}"
+
+#: src/routes/publishers.$slug.tsx:311
+msgid "Install all {appsCount}"
+msgstr "全部安装 ({appsCount})"
+
+#: src/routes/publishers.$slug.tsx:363
+msgid "Install all {appsCount} apps by {pubName}"
+msgstr "安装 {pubName} 的全部 {appsCount} 款应用"
+
+#: src/routes/setup.tsx:176
+msgid "Install and keep apps updated"
+msgstr "安装并保持应用最新"
+
+#: src/routes/setup.tsx:180
+msgid "Install any app by its ID, and receive signed binary delta updates automatically with standard Flatpak updates."
+msgstr "通过应用 ID 安装任意应用，之后即可随常规 Flatpak 更新自动获取签名更新。"
+
+#: src/routes/publishers.$slug.tsx:386
+msgid "Install command ({appsCount} apps)"
+msgstr "安装命令（共 {appsCount} 款应用）"
+
+#: src/components/InstallSplitButton.tsx:216
+msgid "Install command copied"
+msgstr "已复制安装命令"
+
+#: src/routes/setup.tsx:122
+msgid "Install Flatport"
+msgstr "安装 Flatport"
+
+#: src/components/InstallSplitButton.tsx:357
+#: src/routes/publishers.$slug.tsx:395
+msgid "Install for your account without administrator privileges."
+msgstr "仅安装到当前账户，无需管理员权限。"
+
+#: src/routes/apps.$appId.tsx:909
+msgid "Installing {appName} adds these {includedCount} apps to your launcher."
+msgstr "安装 {appName} 后，会将以下 {includedCount} 款应用添加到你的应用启动器。"
+
+#: src/routes/apps.$appId.tsx:907
+msgid "Installing {appName} adds this app to your launcher."
+msgstr "安装 {appName} 后，会将这款应用添加到你的应用启动器。"
+
+#: src/lib/i18n.tsx:57
+msgid "Internet & Mail"
+msgstr "网络与邮件"
+
+#: src/components/BuildReportModal.tsx:354
+msgid "Issues"
+msgstr "存在问题"
+
+#: src/components/Header.tsx:241
+msgid "Language"
+msgstr "语言"
+
+#: src/routes/apps.$appId.tsx:1208
+msgid "Languages"
+msgstr "支持语言"
+
+#: src/routes/index.tsx:662
+msgid "Latest verified releases across Flatport"
+msgstr "Flatport 最新实测发布的版本"
+
+#: src/routes/apps.$appId.tsx:1155
+msgid "Learn how Gold, Silver & Compatible tiers work →"
+msgstr "了解金牌、银牌与兼容等级 →"
+
+#: src/lib/i18n.tsx:86
+msgid "Lets the app scan and play your local audio library inside your Music folder."
+msgstr "用于扫描和播放保存在“音乐”文件夹中的本地音频库。"
+
+#: src/lib/i18n.tsx:78
+msgid "Lets you browse, import, and export images directly from your Pictures folder."
+msgstr "用于直接从“图片”文件夹浏览、导入和导出图像。"
+
+#: src/lib/i18n.tsx:90
+msgid "Lets you import and save assets across your Documents, Pictures, Videos, and Music folders."
+msgstr "用于在文档、图片、视频和音乐文件夹中导入和保存素材。"
+
+#: src/lib/i18n.tsx:82
+msgid "Lets you open and export video files directly in your Videos folder."
+msgstr "用于在“视频”文件夹中直接打开和导出视频文件。"
+
+#: src/lib/i18n.tsx:74
+msgid "Lets you open, save, and organize projects directly inside your Documents folder."
+msgstr "用于在“文档”文件夹中直接打开、保存和整理项目文件。"
+
+#: src/routes/apps.$appId.tsx:1235
+msgid "License"
+msgstr "许可证"
+
+#: src/components/EmbedBadgeModal.tsx:190
+msgid "Light background"
+msgstr "浅色背景"
+
+#: src/components/EmbedBadgeModal.tsx:211
+msgid "Markdown (GitHub README)"
+msgstr "Markdown（GitHub README）"
+
+#: src/lib/i18n.tsx:53
+msgid "Media & Audio"
+msgstr "影音媒体"
+
+#: src/lib/i18n.tsx:89
+msgid "Media Folders"
+msgstr "媒体文件夹"
+
+#: src/routes/tiers.tsx:363
+msgid "Minor quirks like fractional HiDPI scaling or clipboard sharing may differ from native apps."
+msgstr "分数缩放或剪贴板行为可能与原生应用略有差异。"
+
+#: src/routes/apps.$appId.tsx:1316
+msgid "More by {developerName}"
+msgstr "{developerName} 的更多应用"
+
+#: src/components/InstallSplitButton.tsx:247
+#: src/components/InstallSplitButton.tsx:248
+msgid "More install options"
+msgstr "更多安装选项"
+
+#: src/routes/index.tsx:386
+#: src/routes/index.tsx:768
+msgid "Most installed"
+msgstr "最多安装"
+
+#: src/routes/index.tsx:387
+#: src/routes/index.tsx:772
+msgid "Most Starred"
+msgstr "最多星标"
+
+#: src/lib/i18n.tsx:85
+msgid "Music Folder"
+msgstr "音乐文件夹"
+
+#: src/routes/apps.$appId.tsx:1064
+msgid "Native desktop display support (Wayland)"
+msgstr "原生支持 Wayland"
+
+#: src/components/SearchModal.tsx:757
+msgid "Navigate"
+msgstr "选择"
+
+#: src/lib/i18n.tsx:94
+msgid "Needed for video calls and camera capture until the app adopts the standard desktop camera portal."
+msgstr "在上游适配标准桌面摄像头 Portal 前，用于视频通话和画面采集。"
+
+#: src/lib/i18n.tsx:49
+msgid "Newly packaged; awaiting hands-on verification."
+msgstr "已完成打包，正在等待真机测试。"
+
+#: src/routes/index.tsx:790
+msgid "No apps match those filters."
+msgstr "未找到匹配的应用。"
+
+#: src/components/SearchModal.tsx:607
+msgid "No matching apps or publishers"
+msgstr "未找到相关结果"
+
+#: src/routes/apps.$appId.tsx:1536
+msgid "Official license & terms"
+msgstr "查看官方许可协议"
+
+#: src/lib/i18n.tsx:122
+msgid "Official upstream release repackaged & signed by Flatport"
+msgstr "基于官方发行版由 Flatport 打包并签名"
+
+#: src/routes/tiers.tsx:427
+msgid "One clean update stream"
+msgstr "统一干净的更新"
+
+#: src/components/SearchModal.tsx:763
+msgid "Open"
+msgstr "打开"
+
+#: src/components/BuildReportModal.tsx:370
+msgid "OSTree commit"
+msgstr "OSTree 提交"
+
+#: src/routes/setup.tsx:218
+msgid "OSTree Remote:"
+msgstr "OSTree 地址："
+
+#: src/routes/apps.$appId.tsx:1162
+msgid "Package Details"
+msgstr "软件包详情"
+
+#: src/routes/tiers.tsx:355
+msgid "Packaged and verified to install and launch cleanly through Flatpak."
+msgstr "已确认可通过 Flatpak 正常安装与启动。"
+
+#: src/routes/apps.$appId.tsx:1173
+msgid "Packaging"
+msgstr "分发方式"
+
+#: src/components/BuildReportModal.tsx:340
+msgid "Passed"
+msgstr "已通过"
+
+#: src/lib/i18n.tsx:42
+msgid "Pending"
+msgstr "待验证"
+
+#: src/lib/i18n.tsx:77
+msgid "Pictures Folder"
+msgstr "图片文件夹"
+
+#: src/components/EmbedBadgeModal.tsx:178
+msgid "Preview"
+msgstr "预览"
+
+#: src/lib/i18n.tsx:56
+msgid "Productivity"
+msgstr "效率办公"
+
+#: src/routes/apps.$appId.tsx:1255
+msgid "Project Website"
+msgstr "官方网站"
+
+#: src/routes/apps.$appId.tsx:702
+#: src/routes/apps.$appId.tsx:1520
+msgid "Proprietary"
+msgstr "专有软件"
+
+#: src/routes/apps.$appId.tsx:1185
+msgid "Provenance"
+msgstr "构建来源"
+
+#: src/routes/publishers.$slug.tsx:322
+msgid "Publisher Website"
+msgstr "发布者官网"
+
+#: src/components/Footer.tsx:92
+#: src/components/Header.tsx:213
+#: src/components/SearchModal.tsx:672
+#: src/routes/publishers.index.tsx:148
+msgid "Publishers"
+msgstr "发布者"
+
+#: src/lib/i18n.tsx:60
+msgid "Reading & Notes"
+msgstr "阅读与笔记"
+
+#: src/routes/index.tsx:488
+msgid "Real Flatpak packages with tight sandboxes, native Wayland testing, ARM64 builds, and transparent Gold, Silver, and Compatible trust tiers."
+msgstr "原生 Flatpak 打包，具备严格沙盒隔离、Wayland 原生适配、ARM64 支持，以及清晰透明的金牌、银牌与兼容三级认证。"
+
+#: src/routes/index.tsx:385
+#: src/routes/index.tsx:764
+msgid "Recently updated"
+msgstr "最近更新"
+
+#: src/routes/index.tsx:654
+#: src/routes/index.tsx:659
+msgid "Recently Updated"
+msgstr "最近更新"
+
+#: src/routes/apps.$appId.tsx:952
+msgid "Release Notes"
+msgstr "更新日志"
+
+#: src/lib/i18n.tsx:116
+msgid "Repackaged upstream"
+msgstr "官方发行版"
+
+#: src/routes/setup.tsx:224
+msgid "Repo Manifest:"
+msgstr "软件源清单："
+
+#: src/routes/apps.$appId.tsx:1263
+msgid "Report an Issue"
+msgstr "反馈问题"
+
+#: src/routes/apps.$appId.tsx:1284
+msgid "Report packaging issue"
+msgstr "反馈打包问题"
+
+#: src/routes/setup.tsx:202
+msgid "Repository Endpoints & Dual-Key GPG Signing"
+msgstr "仓库地址与双密钥 GPG 签名"
+
+#: src/routes/index.tsx:746
+msgid "Reset filters"
+msgstr "重置筛选"
+
+#: src/routes/apps.$appId.tsx:1129
+msgid "Reviewed Permissions & Notes"
+msgstr "已审核的权限"
+
+#: src/routes/apps.$appId.tsx:1079
+msgid "Reviewed sandbox with specific permissions below"
+msgstr "已审核沙盒，仅含下方列明权限"
+
+#: src/components/InstallSplitButton.tsx:218
+msgid "Run command copied"
+msgstr "已复制启动命令"
+
+#: src/components/InstallSplitButton.tsx:344
+msgid "Run this command in your terminal to install directly from the Flatport repository."
+msgstr "在终端中运行以下命令，即可直接从 Flatport 软件源安装。"
+
+#: src/routes/setup.tsx:138
+msgid "Run this command in your terminal, or download the <0>flatport.flatpakrepo</0> manifest and open it with your software center."
+msgstr "在终端运行以下命令，或下载 <0>flatport.flatpakrepo</0> 并用软件中心打开。"
+
+#: src/routes/publishers.$slug.tsx:379
+msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
+msgstr "在终端中运行以下命令，即可一次性从 Flatport 安装 {pubName} 的全部 {appsCount} 款应用。"
+
+#: src/routes/apps.$appId.tsx:1066
+msgid "Runs via X11 compatibility mode"
+msgstr "通过 X11 兼容模式运行"
+
+#: src/components/BuildReportModal.tsx:394
+#: src/routes/apps.$appId.tsx:1201
+msgid "Runtime"
+msgstr "运行环境"
+
+#: src/routes/tiers.tsx:395
+msgid "Sandboxed by default"
+msgstr "默认沙盒隔离"
+
+#: src/lib/i18n.tsx:70
+msgid "Saves sign-in sessions and API tokens encrypted in your desktop keychain instead of plain text."
+msgstr "将登录会话与令牌加密保存在桌面钥匙串中，避免明文存储。"
+
+#: src/components/BuildReportModal.tsx:477
+msgid "SBOM (CycloneDX)"
+msgstr "SBOM (CycloneDX)"
+
+#: src/components/Header.tsx:227
+#: src/components/Header.tsx:229
+#: src/components/SearchModal.tsx:561
+msgid "Search apps and publishers"
+msgstr "搜索应用与发布者"
+
+#: src/routes/index.tsx:470
+msgid "Search apps, developers, or App IDs..."
+msgstr "搜索应用、发布者或 App ID…"
+
+#: src/components/SearchModal.tsx:562
+msgid "Search apps, publishers, categories, or App IDs…"
+msgstr "搜索应用、发布者、分类或 App ID…"
+
+#: src/components/Header.tsx:233
+msgid "Search…"
+msgstr "搜索…"
+
+#: src/components/Footer.tsx:98
+#: src/components/Header.tsx:219
+msgid "Setup"
+msgstr "安装指南"
+
+#: src/components/InstallSplitButton.tsx:388
+#: src/routes/publishers.$slug.tsx:426
+msgid "Setup Guide"
+msgstr "安装指南"
+
+#: src/routes/index.tsx:732
+msgid "Showing {shownCount} of {totalCount} apps"
+msgstr "显示 {shownCount} / {totalCount} 款应用"
+
+#: src/routes/setup.tsx:236
+msgid "Signing Key 1:"
+msgstr "签名密钥 1："
+
+#: src/routes/setup.tsx:242
+msgid "Signing Key 2:"
+msgstr "签名密钥 2："
+
+#: src/lib/i18n.tsx:40
+msgid "Silver"
+msgstr "银牌"
+
+#: src/routes/tiers.tsx:308
+msgid "Silver apps run natively just like Gold, but need one or more narrow permissions—such as saving login tokens in your system keychain, reading a dedicated Documents or Pictures folder, or accessing your webcam directly."
+msgstr "银牌应用同样原生运行，但会按需申请少量明确范围的权限，例如系统钥匙串、文档目录或直接访问摄像头。"
+
+#: src/routes/apps.$appId.tsx:1338
+msgid "Similar apps"
+msgstr "相似应用"
+
+#: src/routes/index.tsx:754
+msgid "Sort apps"
+msgstr "排序方式"
+
+#: src/routes/index.tsx:668
+msgid "Sort by recent"
+msgstr "按更新时间看"
+
+#: src/routes/tiers.tsx:283
+msgid "Strict sandbox: files are accessed only through system file pickers you approve."
+msgstr "严格沙盒：仅通过你确认的系统文件选择器访问文件。"
+
+#: src/components/BuildReportModal.tsx:402
+#: src/components/BuildReportModal.tsx:417
+msgid "Supported"
+msgstr "受支持"
+
+#: src/routes/apps.$appId.tsx:822
+#: src/routes/index.tsx:623
+msgid "Supports {currentLangName}"
+msgstr "支持{currentLangName}"
+
+#: src/lib/i18n.tsx:69
+msgid "System Keychain"
+msgstr "系统钥匙串"
+
+#: src/components/InstallSplitButton.tsx:308
+msgid "Terminal install instructions…"
+msgstr "终端安装说明…"
+
+#: src/routes/index.tsx:523
+msgid "Terminal setup"
+msgstr "终端安装"
+
+#: src/lib/i18n.tsx:48
+#: src/routes/tiers.tsx:345
+msgid "Tested and works reliably using compatibility mode."
+msgstr "已在兼容模式下通过真机稳定性测试。"
+
+#: src/routes/apps.$appId.tsx:1524
+msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
+msgstr "此应用为专有软件，按开发商官方许可协议分发，源代码未以开源协议开放修改或再分发。"
+
+#: src/components/Footer.tsx:95
+#: src/components/Header.tsx:216
+msgid "Tiers"
+msgstr "认证等级"
+
+#: src/routes/apps.$appId.tsx:1077
+msgid "Tightest privacy sandbox (no extra host permissions)"
+msgstr "最高级别隐私沙盒（无额外系统权限）"
+
+#: src/components/Header.tsx:264
+#: src/components/Header.tsx:265
+msgid "Toggle dark mode"
+msgstr "切换主题"
+
+#: src/routes/apps.$appId.tsx:1038
+msgid "Trust & Verification"
+msgstr "信任与安全"
+
+#: src/components/SearchModal.tsx:610
+msgid "Try another name, category, or App ID."
+msgstr "试试其他名称、分类或 App ID。"
+
+#: src/routes/index.tsx:793
+msgid "Try clearing your search or switching tiers."
+msgstr "试试清除搜索关键词或切换其他筛选条件。"
+
+#: src/routes/setup.tsx:191
+msgid "Update all installed apps"
+msgstr "更新所有已安装应用"
+
+#: src/routes/tiers.tsx:330
+msgid "Upgraded to Gold automatically whenever upstream adopts stricter portals."
+msgstr "待上游适配更严格的 Portal 后，将自动升级为金牌。"
+
+#: src/lib/i18n.tsx:97
+msgid "USB License Dongle"
+msgstr "USB 硬件加密狗"
+
+#: src/lib/i18n.tsx:110
+msgid "Uses your graphics card directly for hardware-accelerated rendering, encoding, or local compute."
+msgstr "直接调用显卡进行硬件加速渲染、视频编解码或本地计算。"
+
+#: src/lib/i18n.tsx:59
+msgid "Utilities"
+msgstr "实用工具"
+
+#: src/routes/tiers.tsx:249
+msgid "Validation Tiers"
+msgstr "认证等级"
+
+#: src/lib/i18n.tsx:117
+msgid "Vendor binary (SHA-256)"
+msgstr "官方发行包 (SHA-256)"
+
+#: src/components/BuildReportModal.tsx:362
+msgid "Verified {verifiedDate}"
+msgstr "验证于 {verifiedDate}"
+
+#: src/routes/index.tsx:533
+msgid "verified apps"
+msgstr "款已验证应用"
+
+#: src/routes/tiers.tsx:443
+msgid "Verified on real hardware"
+msgstr "真实硬件实测"
+
+#: src/routes/apps.$appId.tsx:1387
+msgid "Verified UI translations included in this package ({languagesCount})."
+msgstr "此软件包内置的已验证界面翻译（共 {languagesCount} 种语言）。"
+
+#: src/lib/i18n.tsx:105
+#: src/routes/apps.$appId.tsx:1177
+msgid "Verified Vendor Download"
+msgstr "官方校验下载"
+
+#: src/lib/i18n.tsx:81
+msgid "Videos Folder"
+msgstr "视频文件夹"
+
+#: src/routes/apps.$appId.tsx:1500
+msgid "View full SPDX license text"
+msgstr "查看完整 SPDX 许可文本"
+
+#: src/routes/apps.$appId.tsx:863
+#: src/routes/apps.$appId.tsx:1241
+msgid "View license"
+msgstr "查看许可证"
+
+#: src/components/BuildReportModal.tsx:528
+#: src/routes/apps.$appId.tsx:1274
+msgid "View Manifest on GitHub"
+msgstr "在 GitHub 查看清单"
+
+#: src/routes/apps.$appId.tsx:1323
+msgid "View publisher page →"
+msgstr "查看发布者 →"
+
+#: src/routes/apps.$appId.tsx:1214
+msgid "View supported languages"
+msgstr "查看支持的语言"
+
+#: src/routes/apps.$appId.tsx:1110
+msgid "View verification"
+msgstr "查看证明"
+
+#: src/components/BuildReportModal.tsx:347
+#: src/components/BuildReportModal.tsx:450
+msgid "Warnings"
+msgstr "警告"
+
+#: src/lib/i18n.tsx:93
+msgid "Webcam Access"
+msgstr "摄像头访问"
+
+#: src/routes/apps.$appId.tsx:888
+msgid "Why Flatport's build"
+msgstr "Flatport 版本的优势"
+
+#: src/lib/i18n.tsx:47
+#: src/routes/tiers.tsx:306
+msgid "Works great natively, with specific reviewed system permissions."
+msgstr "原生运行，仅申请经审核的必要系统权限。"
+
+#: src/components/SearchModal.tsx:445
+#: src/routes/apps.$appId.tsx:830
+msgid "Works offline"
+msgstr "支持离线"
+
+#: src/routes/apps.$appId.tsx:1090
+msgid "Works offline — no internet access granted in sandbox"
+msgstr "支持离线 — 沙盒未授予网络访问权限"
+
+#: src/lib/i18n.tsx:46
+#: src/routes/tiers.tsx:265
+msgid "Works seamlessly out of the box with our tightest privacy sandbox."
+msgstr "开箱即用，采用最高级别的隐私隔离。"
+
+#: src/components/ScreenshotGallery.tsx:560
+#: src/components/ScreenshotGallery.tsx:564
+msgid "Zoom"
+msgstr "查看大图"
