@@ -11,14 +11,22 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "compatible",
     "wayland": "xwayland-required",
     "sandbox": "disclosed",
     "disclosures": [
       "xwayland-required",
       "gpu-hardware-access",
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "7.3.0",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Downloads the official HoYoPlay launcher during install, verifies its digital fingerprint, and runs unmodified with hardware GPU and gamepad support while keeping your personal folders private.",

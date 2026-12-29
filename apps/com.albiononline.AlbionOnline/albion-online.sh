@@ -13,6 +13,7 @@ if [ ! -f "${USER_LAUNCHER}/version.txt" ] || ! cmp -s "${EXTRA_LAUNCHER}/versio
     rm -rf "$USER_LAUNCHER"
     cp -a "$EXTRA_LAUNCHER" "$USER_LAUNCHER"
 fi
+chmod +x "${USER_LAUNCHER}/Albion-Online" 2>/dev/null || true
 
 cd "$DATA_DIR"
 export LD_LIBRARY_PATH="${USER_LAUNCHER}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
