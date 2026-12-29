@@ -702,7 +702,7 @@ def run_self_test() -> int:
         tree = tmp / "tree"
         (tree / "files").mkdir(parents=True)
         (tree / "files" / "hello.txt").write_text("hello\n", encoding="utf-8")
-        (tree / "export" / "share" / "app-info" / "xmls").mkdir(parents=True)
+        (tree / "files" / "share" / "app-info" / "xmls").mkdir(parents=True)
         # Inject spoofed flathub::* keys in BOTH <custom> and legacy <metadata> to prove the
         # publisher strips every single one before the signed AppStream list is finalized.
         spoofed_appstream = (
@@ -724,7 +724,7 @@ def run_self_test() -> int:
             '  </component>\n'
             '</components>\n'
         ).encode("utf-8")
-        (tree / "export" / "share" / "app-info" / "xmls" / "org.example.Test.xml.gz").write_bytes(
+        (tree / "files" / "share" / "app-info" / "xmls" / "org.example.Test.xml.gz").write_bytes(
             gzip.compress(spoofed_appstream, mtime=0)
         )
         (tree / "metadata").write_text("[Application]\nname=org.example.Test\n", encoding="utf-8")

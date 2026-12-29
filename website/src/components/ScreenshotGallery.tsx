@@ -101,7 +101,7 @@ const VideoPlayBtn = tiwi(ButtonBase)`
   bg-black/55
   text-white
   backdrop-blur-sm
-  hover:bg-black/80
+  hover:bg-coral-600/90
   hover:scale-105
   transition-[transform,background-color]
   duration-150
