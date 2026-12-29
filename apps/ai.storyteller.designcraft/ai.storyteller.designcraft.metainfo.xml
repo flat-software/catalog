@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.designcraft</id>
+  <launchable type="desktop-id">ai.storyteller.designcraft.desktop</launchable>
+  <name>DesignCraft</name>
+  <summary>Open-source desktop publishing and page layout studio written in Rust</summary>
+  <summary xml:lang="de">Quelloffenes Desktop-Publishing- und Seitenlayout-Studio in Rust</summary>
+  <summary xml:lang="es">Estudio de autoedición y maquetación de páginas de código abierto en Rust</summary>
+  <summary xml:lang="fr">Studio de PAO et de mise en page open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソースDTP・ページレイアウトスタジオ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源桌面出版与页面排版工作室</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/designcraft</url>
+  <url type="bugtracker">https://github.com/storytold/designcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/designcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>DesignCraft is a fast, open-source desktop publishing and page layout application written from scratch in pure Rust with facing spreads, parent pages, threaded text frames, Knuth–Plass paragraph composition, optical margin alignment, and text wrap.</p>
+    <p>Import and export IDML packages, open INDD files, and publish print-ready PDF/X-4, PDF/A-2b, EPUB, PNG, and editable PPTX documents locally with an included CLI and zero network permissions required.</p>
+    <p xml:lang="de">DesignCraft ist eine schnelle, quelloffene Desktop-Publishing- und Seitenlayout-Anwendung in reinem Rust mit Doppelseiten, Musterseiten, verketteten Textrahmen, Knuth-Plass-Absatzsetzer, optischem Randausgleich und Textumfluss.</p>
+    <p xml:lang="de">Importieren und exportieren Sie IDML-Pakete, öffnen Sie INDD-Dateien und erstellen Sie druckfertige PDF/X-4-, PDF/A-2b-, EPUB-, PNG- und bearbeitbare PPTX-Dokumente lokal mit integrierter CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">DesignCraft es una aplicación rápida y de código abierto de autoedición y diseño editorial escrita desde cero en Rust puro, con pliegos encarados, páginas maestras, marcos de texto enlazados, compositor de párrafos Knuth-Plass, alineación óptica de márgenes y ceñido de texto.</p>
+    <p xml:lang="es">Importa y exporta paquetes IDML, abre archivos INDD y publica documentos listos para imprenta en PDF/X-4, PDF/A-2b, EPUB, PNG y PPTX editables de forma local, con CLI incluida y sin requerir permisos de red.</p>
+    <p xml:lang="fr">DesignCraft est une application rapide et open source de publication assistée par ordinateur et de mise en page écrite entièrement en Rust, avec doubles pages, gabarits, blocs de texte chaînés, compositeur de paragraphes Knuth-Plass, alignement optique des marges et habillage de texte.</p>
+    <p xml:lang="fr">Importez et exportez des paquets IDML, ouvrez des fichiers INDD et publiez des documents prêts pour l'impression en PDF/X-4, PDF/A-2b, EPUB, PNG et PPTX modifiables en local, avec CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">DesignCraftは、見開きページ、親ページ、連結テキストフレーム、Knuth–Plass段落コンポーザー、光学的マージン揃え、テキスト回り込みを備えた純粋なRust製の高速オープンソースDTPアプリです。</p>
+    <p xml:lang="ja">IDMLパッケージの入出力やINDDファイルの読み込みに対応し、印刷向けPDF/X-4・PDF/A-2b・EPUB・PNG・編集可能なPPTXを内蔵CLIとともにローカルで出力でき、ネットワーク権限を必要としません。</p>
+    <p xml:lang="zh-Hans">DesignCraft 是一款用纯 Rust 从零编写的高速开源桌面出版与页面排版工具，支持对页跨页、主页模板、串接文本框、Knuth–Plass 段落排版器、光学边距对齐与图文绕排。</p>
+    <p xml:lang="zh-Hans">支持导入导出 IDML 文档、打开 INDD 文件，并在本地直接输出印刷级 PDF/X-4、PDF/A-2b、EPUB、PNG 与可编辑 PPTX，内置命令行工具且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.designcraft/screenshots/magazine-spread.png</image>
+      <caption>Magazine spread with threaded three-column text frames, wrapped pull quote, and Properties panel</caption>
+      <caption xml:lang="de">Magazin-Doppelseite mit verketteten dreispaltigen Textrahmen, umflossenem Zitat und Eigenschaften-Bedienfeld</caption>
+      <caption xml:lang="es">Pliego de revista con marcos de texto enlazados en tres columnas, cita destacada con ceñido de texto y panel Propiedades</caption>
+      <caption xml:lang="fr">Double page de magazine avec blocs de texte chaînés sur trois colonnes, citation habillée et panneau Propriétés</caption>
+      <caption xml:lang="ja">3段組の連結テキストフレーム、回り込み付き引用枠、プロパティパネルを表示した雑誌の見開きレイアウト</caption>
+      <caption xml:lang="zh-Hans">包含三栏串接文本框、绕排引文框与属性面板的杂志跨页排版工作区</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#d5ebb5</color>
+    <color type="primary" scheme_preference="dark">#4d7a0a</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>Publishing</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>designcraft</binary>
+    <binary>designcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.23.0" date="2026-12-20">
+      <url>https://github.com/storytold/designcraft/releases/tag/v0.23.0</url>
+      <description>
+        <p>DesignCraft v0.23.0 adds multiple tables of contents with saved TOC styles, a special-character picker for Find and Change, keyboard shortcuts for leading and Indent to Here, and improved caret visibility while typing.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hu</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,pictures-folder-access</value>
+  </custom>
+</component>

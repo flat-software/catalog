@@ -1,0 +1,71 @@
+app-id: ai.storyteller.texturecraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: texturecraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: texturecraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/texturecraft /app/libexec/texturecraft
+      - |
+        if [ -f bin/texturecraft-cli ]; then
+          install -Dm755 bin/texturecraft-cli /app/bin/texturecraft-cli
+        fi
+      - |
+        if [ -d share/doc/texturecraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/texturecraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.texturecraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.texturecraft.xml /app/share/mime/packages/ai.storyteller.texturecraft.xml
+        fi
+      - install -Dm755 texturecraft.sh /app/bin/texturecraft
+      - install -Dm644 ai.storyteller.texturecraft.desktop /app/share/applications/ai.storyteller.texturecraft.desktop
+      - install -Dm644 ai.storyteller.texturecraft.metainfo.xml /app/share/metainfo/ai.storyteller.texturecraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.texturecraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-x86_64.tar.gz
+        sha256: 7a7c7bfdb5acd432bf98ef8059b958700e5aa5fa6860a226ac2902127f46c332
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/texturecraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^texturecraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/texturecraft/releases/download/v0.7.4/texturecraft-0.7.4-linux-aarch64.tar.gz
+        sha256: 7ea8ce28136213ab987050ad8879cf0d2f4cbd2a21988ab89429288d61185cef
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/texturecraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^texturecraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: texturecraft.sh
+      - type: file
+        path: ai.storyteller.texturecraft.desktop
+      - type: file
+        path: ai.storyteller.texturecraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

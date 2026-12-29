@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.soundcraft</id>
+  <launchable type="desktop-id">ai.storyteller.soundcraft.desktop</launchable>
+  <name>SoundCraft</name>
+  <summary>Open-source digital audio workstation for recording, editing, and mixing in Rust</summary>
+  <summary xml:lang="de">Quelloffene Digital Audio Workstation zum Aufnehmen, Bearbeiten und Mischen in Rust</summary>
+  <summary xml:lang="es">Estación de trabajo de audio digital de código abierto para grabar, editar y mezclar en Rust</summary>
+  <summary xml:lang="fr">Station de travail audio numérique open source pour enregistrer, éditer et mixer en Rust</summary>
+  <summary xml:lang="ja">録音・編集・ミキシングに対応したRust製のオープンソースDAW</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源数字音频工作站，支持录音、剪辑与混音</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/soundcraft</url>
+  <url type="bugtracker">https://github.com/storytold/soundcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/soundcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>SoundCraft is a fast, open-source digital audio workstation written from scratch in pure Rust for recording, editing, and mixing multitrack audio and MIDI locally on your desktop.</p>
+    <p>Work across dedicated Mix, Edit, and MIDI piano-roll views with non-destructive clips, sends, buses, automation, built-in EQ and effects, VST3/CLAP plugin hosting, an included headless CLI, and zero network permissions required.</p>
+    <p xml:lang="de">SoundCraft ist eine schnelle, quelloffene Digital Audio Workstation in reinem Rust zum lokalen Aufnehmen, Bearbeiten und Mischen von Mehrspur-Audio und MIDI auf Ihrem Desktop.</p>
+    <p xml:lang="de">Arbeiten Sie in eigenen Mix-, Edit- und MIDI-Pianorollen-Ansichten mit nicht-destruktiven Clips, Sends, Bussen, Automation, integriertem EQ und Effekten, VST3-/CLAP-Plugin-Hosting, einer integrierten CLI und komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">SoundCraft es una estación de trabajo de audio digital rápida y de código abierto escrita desde cero en Rust puro para grabar, editar y mezclar audio multipista y MIDI de forma local.</p>
+    <p xml:lang="es">Trabaja en vistas dedicadas de Mezcla, Edición y piano roll MIDI con clips no destructivos, envíos, buses, automatización, ecualizador y efectos integrados, soporte de plugins VST3/CLAP, CLI incluida y sin requerir permisos de red.</p>
+    <p xml:lang="fr">SoundCraft est une station de travail audio numérique rapide et open source écrite entièrement en Rust pour enregistrer, éditer et mixer de l'audio multipiste et du MIDI localement sur votre bureau.</p>
+    <p xml:lang="fr">Travaillez dans des vues dédiées Mixage, Édition et piano-roll MIDI avec des clips non destructifs, des départs, des bus, l'automatisation, un égaliseur et des effets intégrés, la prise en charge des greffons VST3/CLAP, une CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">SoundCraftは、純粋なRustでゼロから書かれた高速なオープンソースのデジタル・オーディオ・ワークステーション（DAW）です。マルチトラック音声やMIDIの録音・編集・ミキシングをローカルで完結できます。</p>
+    <p xml:lang="ja">専用のミックス、エディット、MIDIピアノロール画面に加え、非破壊クリップ編集、センド・バス、オートメーション、内蔵EQ・エフェクト、VST3/CLAPプラグイン対応、ヘッドレスCLIを備え、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">SoundCraft 是一款用纯 Rust 从零编写的高速开源数字音频工作站（DAW），支持在本地桌面完成多轨音频与 MIDI 的录制、剪辑与混音。</p>
+    <p xml:lang="zh-Hans">提供专用的混音、剪辑与 MIDI 钢琴卷帘视图，支持无损片段编辑、发送总线、自动化包络、内置均衡器与效果器、VST3/CLAP 插件加载以及无头命令行工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.soundcraft/screenshots/mix.png</image>
+      <caption>Mixer window with channel strips, inserts, sends, faders, and 7-band EQ</caption>
+      <caption xml:lang="de">Mixer-Fenster mit Kanalzügen, Inserts, Sends, Fadern und 7-Band-Equalizer</caption>
+      <caption xml:lang="es">Ventana de mezcla con canales, inserciones, envíos, faders y ecualizador de 7 bandas</caption>
+      <caption xml:lang="fr">Fenêtre de mixage avec tranches de console, inserts, départs, faders et égaliseur 7 bandes</caption>
+      <caption xml:lang="ja">チャンネルストリップ、インサート、センド、フェーダー、7バンドEQを備えたミキサー画面</caption>
+      <caption xml:lang="zh-Hans">包含通道条、插入效果、发送总线、推子与七段均衡器的混音器窗口</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.soundcraft/screenshots/edit.png</image>
+      <caption>Multitrack Edit timeline with audio waveforms, MIDI tracks, markers, and clip list</caption>
+      <caption xml:lang="de">Mehrspur-Edit-Zeitleiste mit Audiowellenformen, MIDI-Spuren, Markern und Clip-Liste</caption>
+      <caption xml:lang="es">Línea de tiempo multipista con formas de onda de audio, pistas MIDI, marcadores y lista de clips</caption>
+      <caption xml:lang="fr">Timeline d'édition multipiste avec formes d'onde audio, pistes MIDI, marqueurs et liste de clips</caption>
+      <caption xml:lang="ja">音声波形、MIDIトラック、マーカー、クリップ一覧を表示するマルチトラック編集タイムライン</caption>
+      <caption xml:lang="zh-Hans">展示音频波形、MIDI 轨道、标记点与片段列表的多轨剪辑时间轴</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.soundcraft/screenshots/midi.png</image>
+      <caption>Docked MIDI piano-roll editor with velocity lane below the multitrack arrangement</caption>
+      <caption xml:lang="de">Angedockter MIDI-Pianorollen-Editor mit Velocity-Spur unter dem Mehrspur-Arrangement</caption>
+      <caption xml:lang="es">Editor MIDI piano roll acoplado con carril de velocidad debajo del arreglo multipista</caption>
+      <caption xml:lang="fr">Éditeur MIDI piano-roll ancré avec piste de vélocité sous l'arrangement multipiste</caption>
+      <caption xml:lang="ja">マルチトラック構成の下部にベロシティレーン付きで表示されたMIDIピアノロールエディター</caption>
+      <caption xml:lang="zh-Hans">停靠在多轨编曲下方的 MIDI 钢琴卷帘编辑器及力度轨道</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8fd9e6</color>
+    <color type="primary" scheme_preference="dark">#0b7385</color>
+  </branding>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>soundcraft</binary>
+    <binary>soundcraft-cli</binary>
+    <mediatype>application/x-soundcraft-session</mediatype>
+  </provides>
+  <releases>
+    <release version="0.21.0" date="2026-11-29">
+      <url>https://github.com/storytold/soundcraft/releases/tag/v0.21.0</url>
+      <description>
+        <p>SoundCraft v0.21.0 improves MIDI playback reliability across seeks and clip boundaries, adds bus-send pan and mute automation, refines audio callback underrun tracking and metering, and adds French, Spanish, and Simplified Chinese interface translations.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>pt_BR</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">music-folder-access</value>
+  </custom>
+</component>

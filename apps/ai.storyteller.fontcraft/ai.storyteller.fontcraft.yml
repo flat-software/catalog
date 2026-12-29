@@ -1,0 +1,64 @@
+app-id: ai.storyteller.fontcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: fontcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-data/craft-fonts:create
+  - --filesystem=xdg-data/fonts:create
+  - --filesystem=~/.fonts:create
+
+modules:
+  - name: fontcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/fontcraft /app/libexec/fontcraft
+      - |
+        if [ -d share/doc/fontcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/fontcraft /app/share/doc/
+        fi
+      - install -Dm755 fontcraft.sh /app/bin/fontcraft
+      - install -Dm644 ai.storyteller.fontcraft.desktop /app/share/applications/ai.storyteller.fontcraft.desktop
+      - install -Dm644 ai.storyteller.fontcraft.metainfo.xml /app/share/metainfo/ai.storyteller.fontcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.fontcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/fontcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-x86_64.tar.gz
+        sha256: 820c902b9871452b1be17a6a06d1e2d3583a92e8f73bd497683cd37bc7cac2f4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/fontcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^fontcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/fontcraft/releases/download/v0.2.0/fontcraft-0.2.0-linux-aarch64.tar.gz
+        sha256: 50adf5c00989d4f4b0b8be805c2085125568f8434a19db5110e36dd391ab78ee
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/fontcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^fontcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: fontcraft.sh
+      - type: file
+        path: ai.storyteller.fontcraft.desktop
+      - type: file
+        path: ai.storyteller.fontcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.materialcraft</id>
+  <launchable type="desktop-id">ai.storyteller.materialcraft.desktop</launchable>
+  <name>MaterialCraft</name>
+  <summary>Open-source node-based procedural PBR material designer written in Rust</summary>
+  <summary xml:lang="de">Quelloffener knotenbasierter Editor für prozedurale PBR-Materialien in Rust</summary>
+  <summary xml:lang="es">Diseñador procedural de materiales PBR basado en nodos de código abierto en Rust</summary>
+  <summary xml:lang="fr">Concepteur nodal de matériaux PBR procéduraux open source écrit en Rust</summary>
+  <summary xml:lang="ja">ノードグラフでPBRマテリアルを作成するRust製のオープンソース・プロシージャル設計ツール</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源节点式程序化 PBR 材质设计器</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/materialcraft</url>
+  <url type="bugtracker">https://github.com/storytold/materialcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/materialcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>MaterialCraft is a fast, open-source procedural material designer written from scratch in pure Rust for authoring tileable PBR materials with a live node graph and synchronized 2D and 3D previews.</p>
+    <p>Combine noises, patterns, warps, filters, histograms, and height-to-normal nodes to export base color, normal, roughness, metallic, height, emissive, and ambient occlusion maps as PNG, EXR, TGA, JPEG, or TIFF with an included CLI and zero network permissions required.</p>
+    <p xml:lang="de">MaterialCraft ist ein schneller, quelloffener Designer für prozedurale Materialien in reinem Rust, mit dem Sie kachelbare PBR-Materialien im Node-Graphen erstellen und live in 2D und 3D betrachten können.</p>
+    <p xml:lang="de">Kombinieren Sie Rauschen, Muster, Verzerrungen, Filter, Histogramme und Normal-Map-Knoten, um Basisfarbe, Normalen, Rauheit, Metallizität, Höhe, Emission und Ambient Occlusion als PNG, EXR, TGA, JPEG oder TIFF zu exportieren – inklusive CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">MaterialCraft es un diseñador rápido y de código abierto de materiales procedurales escrito desde cero en Rust puro para crear materiales PBR repetibles mediante un grafo de nodos con vistas previas sincronizadas en 2D y 3D.</p>
+    <p xml:lang="es">Combina ruidos, patrones, deformaciones, filtros, histogramas y nodos de altura a normales para exportar mapas de color base, normal, rugosidad, metalicidad, altura, emisión y oclusión ambiental en PNG, EXR, TGA, JPEG o TIFF, con CLI integrada y sin permisos de red.</p>
+    <p xml:lang="fr">MaterialCraft est un concepteur rapide et open source de matériaux procéduraux écrit entièrement en Rust pour créer des matériaux PBR répétables à l'aide d'un graphe nodal avec aperçus 2D et 3D synchronisés en direct.</p>
+    <p xml:lang="fr">Combinez bruits, motifs, déformations, filtres, histogrammes et nœuds de hauteur vers normales pour exporter vos cartes de couleur de base, normales, rugosité, métallique, hauteur, émission et occlusion ambiante en PNG, EXR, TGA, JPEG ou TIFF, avec CLI incluse et sans permission réseau.</p>
+    <p xml:lang="ja">MaterialCraftは、純粋なRustでゼロから書かれた高速なオープンソースのプロシージャルマテリアルデザイナーです。ノードグラフと同期した2D・3DリアルタイムプレビューでシームレスなPBRマテリアルを構築できます。</p>
+    <p xml:lang="ja">ノイズ、パターン、ワープ、フィルター、ヒストグラム、ハイト・法線変換ノードを組み合わせてベースカラー、法線、ラフネス、メタリック、ハイト、エミッシブ、AOマップをPNG・EXR・TGA・JPEG・TIFFで書き出せ、内蔵CLI付きでネットワーク権限も不要です。</p>
+    <p xml:lang="zh-Hans">MaterialCraft 是一款用纯 Rust 从零编写的高速开源程序化材质设计工具，通过可视化节点图与同步 2D/3D 实时预览创作可无缝平铺的 PBR 材质。</p>
+    <p xml:lang="zh-Hans">自由组合噪波、图案、扭曲、滤镜、直方图与高度转法线节点，将基础色、法线、粗糙度、金属度、高度、自发光与环境光遮蔽贴图导出为 PNG、EXR、TGA、JPEG 或 TIFF，内置命令行工具且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.materialcraft/screenshots/node-graph-brick.png</image>
+      <caption>Procedural brick wall node graph with live 3D PBR preview, 2D texture view, and histogram</caption>
+      <caption xml:lang="de">Prozeduraler Ziegelwand-Node-Graph mit Live-3D-PBR-Vorschau, 2D-Texturansicht und Histogramm</caption>
+      <caption xml:lang="es">Grafo de nodos procedural de pared de ladrillo con vista previa 3D PBR en vivo, vista 2D e histograma</caption>
+      <caption xml:lang="fr">Graphe nodal procédural de mur de briques avec aperçu 3D PBR en direct, vue 2D et histogramme</caption>
+      <caption xml:lang="ja">ライブ3D PBRプレビュー、2Dテクスチャ表示、ヒストグラムを備えたレンガ壁のノードグラフ</caption>
+      <caption xml:lang="zh-Hans">程序化砖墙节点图，同步展示实时 3D PBR 预览、2D 贴图视图与直方图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.materialcraft/screenshots/lava-emissive.png</image>
+      <caption>Emissive lava rock material graph with glowing cracks rendered on a 3D rounded cube</caption>
+      <caption xml:lang="de">Emissiver Lavagestein-Materialgraph mit glühenden Rissen auf einem abgerundeten 3D-Würfel</caption>
+      <caption xml:lang="es">Material procedural de roca volcánica emisiva con grietas incandescentes sobre un cubo 3D redondeado</caption>
+      <caption xml:lang="fr">Graphe de roche volcanique émissive aux fissures incandescentes sur un cube 3D arrondi</caption>
+      <caption xml:lang="ja">丸角3Dキューブ上で発光する亀裂を描画したエミッシブ溶岩マテリアルグラフ</caption>
+      <caption xml:lang="zh-Hans">在 3D 圆角立方体上渲染炽热裂缝的自发光熔岩材质节点图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.materialcraft/screenshots/mossy-ground.png</image>
+      <caption>Mossy cobblestone ground material showing multi-output PBR channels and graph parameters</caption>
+      <caption xml:lang="de">Moosiges Kopfsteinpflaster-Material mit mehreren PBR-Ausgangskanälen und Graph-Parametern</caption>
+      <caption xml:lang="es">Material de adoquines con musgo mostrando múltiples canales PBR de salida y parámetros del grafo</caption>
+      <caption xml:lang="fr">Matériau de pavés moussus illustrant les sorties PBR multicanaux et les paramètres du graphe</caption>
+      <caption xml:lang="ja">マルチ出力PBRチャンネルとグラフパラメータを表示する苔むした石畳マテリアル</caption>
+      <caption xml:lang="zh-Hans">展示多通道 PBR 输出与节点图参数的苔藓石板地面材质</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#a8e3ef</color>
+    <color type="primary" scheme_preference="dark">#0e5f72</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>tablet</control>
+  </supports>
+  <provides>
+    <binary>materialcraft</binary>
+    <binary>materialcraft-cli</binary>
+    <mediatype>application/x-materialcraft</mediatype>
+  </provides>
+  <releases>
+    <release version="0.5.0" date="2026-12-07">
+      <url>https://github.com/storytold/materialcraft/releases/tag/v0.5.0</url>
+      <description>
+        <p>MaterialCraft v0.5.0 adds 3D viewport alpha transparency, wire selection, swapping, and rerouting, a Levels histogram editor with range handles, explorer context-menu output export, and complete Arabic UI localization.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,pictures-folder-access</value>
+  </custom>
+</component>

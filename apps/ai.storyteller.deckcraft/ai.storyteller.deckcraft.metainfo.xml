@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.deckcraft</id>
+  <launchable type="desktop-id">ai.storyteller.deckcraft.desktop</launchable>
+  <name>DeckCraft</name>
+  <summary>Open-source presentation and slide deck studio written in Rust</summary>
+  <summary xml:lang="de">Quelloffenes Präsentations- und Foliendeck-Studio in Rust</summary>
+  <summary xml:lang="es">Estudio de presentaciones y diapositivas de código abierto en Rust</summary>
+  <summary xml:lang="fr">Studio de présentation et de diaporamas open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース・プレゼンテーション作成スタジオ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源演示文稿与幻灯片工作室</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/deckcraft</url>
+  <url type="bugtracker">https://github.com/storytold/deckcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/deckcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>DeckCraft is a fast, open-source presentation and slide show studio written from scratch in pure Rust featuring slide masters, themes, shapes, charts, tables, Morph transitions, animations, and a full-screen presenter view.</p>
+    <p>Open and save PowerPoint .pptx decks, import legacy .ppt files, and export selectable-text PDFs, images, or animated GIFs locally with an included CLI and zero network permissions required.</p>
+    <p xml:lang="de">DeckCraft ist ein schnelles, quelloffenes Präsentations- und Diashow-Studio in reinem Rust mit Folienmastern, Designs, Formen, Diagrammen, Tabellen, Morphen-Übergängen, Animationen und einer Vollbild-Referentenansicht.</p>
+    <p xml:lang="de">Öffnen und speichern Sie PowerPoint-Dateien (.pptx), importieren Sie klassische .ppt-Dateien und exportieren Sie durchsuchbare PDFs, Bilder oder animierte GIFs lokal mit integrierter CLI und ganz ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">DeckCraft es un estudio rápido y de código abierto de presentaciones escrito desde cero en Rust puro, con patrones de diapositivas, temas, formas, gráficos, tablas, transiciones de transformación, animaciones y vista del moderador a pantalla completa.</p>
+    <p xml:lang="es">Abre y guarda presentaciones de PowerPoint (.pptx), importa archivos .ppt heredados y exporta PDF con texto seleccionable, imágenes o GIF animados de forma local con CLI incluida y sin permisos de red.</p>
+    <p xml:lang="fr">DeckCraft est un studio de présentation rapide et open source écrit entièrement en Rust, proposant des masques de diapositives, des thèmes, des formes, des graphiques, des tableaux, des transitions Morphose, des animations et un mode présentateur plein écran.</p>
+    <p xml:lang="fr">Ouvrez et enregistrez des présentations PowerPoint (.pptx), importez d'anciens fichiers .ppt et exportez des PDF à texte sélectionnable, des images ou des GIF animés en local avec la CLI incluse et sans aucune permission réseau.</p>
+    <p xml:lang="ja">DeckCraftは、スライドマスター、テーマ、図形、グラフ、表、変形トランジション、アニメーション、全画面発表者ビューを備えた純粋なRust製の高速オープンソース・プレゼンテーション作成ツールです。</p>
+    <p xml:lang="ja">PowerPoint形式（.pptx）の開閉や旧.pptファイルの読み込みに対応し、テキスト選択可能なPDF、画像、アニメーションGIFを内蔵CLIとともにローカルで書き出せ、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">DeckCraft 是一款用纯 Rust 从零编写的高速开源演示文稿工作室，内置幻灯片母版、主题、形状、图表、表格、平滑切换、动画效果以及全屏演讲者视图。</p>
+    <p xml:lang="zh-Hans">支持直接打开与保存 PowerPoint .pptx 文件、导入旧版 .ppt 演示文稿，并在本地导出可选中文字的 PDF、图片或动态 GIF，附带命令行工具且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.deckcraft/screenshots/editor-light.png</image>
+      <caption>Light mode slide editor with ribbon toolbar, section thumbnails, process diagram, and speaker notes</caption>
+      <caption xml:lang="de">Heller Folieneditor mit Menüband, Abschnitts-Miniaturen, Prozessdiagramm und Referentennotizen</caption>
+      <caption xml:lang="es">Editor de diapositivas en modo claro con cinta de herramientas, miniaturas por sección, diagrama de proceso y notas</caption>
+      <caption xml:lang="fr">Éditeur de diapositives en thème clair avec ruban, miniatures par section, diagramme de processus et notes</caption>
+      <caption xml:lang="ja">リボンツールバー、セクション別サムネイル、プロセス図、スピーカーノートを備えたライトモードの編集画面</caption>
+      <caption xml:lang="zh-Hans">浅色模式幻灯片编辑器，包含功能区工具栏、分节缩略图、流程图与演讲者备注</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.deckcraft/screenshots/editor-dark.png</image>
+      <caption>Dark mode slide workspace displaying a native grouped bar chart</caption>
+      <caption xml:lang="de">Dunkler Arbeitsbereich beim Bearbeiten einer Folie mit nativem Balkendiagramm</caption>
+      <caption xml:lang="es">Espacio de trabajo en modo oscuro mostrando una diapositiva con gráfico de barras nativo</caption>
+      <caption xml:lang="fr">Espace de travail en mode sombre affichant une diapositive avec graphique en barres natif</caption>
+      <caption xml:lang="ja">ネイティブの集合縦棒グラフを表示するダークモードのスライド編集画面</caption>
+      <caption xml:lang="zh-Hans">深色模式下展示原生分组柱状图的幻灯片编辑界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.deckcraft/screenshots/slide-sorter.png</image>
+      <caption>Slide Sorter grid displaying slide thumbnails alongside per-slide transition labels</caption>
+      <caption xml:lang="de">Foliensortierungsansicht mit Folienminiaturen und Übergangsbezeichnungen pro Folie</caption>
+      <caption xml:lang="es">Vista Clasificador de diapositivas con miniaturas y etiquetas de transición en cada diapositiva</caption>
+      <caption xml:lang="fr">Vue Trieuse de diapositives présentant les miniatures et les transitions de chaque diapositive</caption>
+      <caption xml:lang="ja">各スライドのサムネイルとトランジション種別を一覧表示するスライド一覧ビュー</caption>
+      <caption xml:lang="zh-Hans">集中展示幻灯片缩略图与各页切换效果标签的幻灯片浏览视图</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffc9a8</color>
+    <color type="primary" scheme_preference="dark">#b8471f</color>
+  </branding>
+  <categories>
+    <category>Office</category>
+    <category>Presentation</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>deckcraft</binary>
+    <binary>deckcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.21.0" date="2026-12-26">
+      <url>https://github.com/storytold/deckcraft/releases/tag/v0.21.0</url>
+      <description>
+        <p>DeckCraft v0.21.0 adds German, French, and Spanish interface translations via craft-i18n, ports the interface onto craft-ui, introduces non-blocking file dialogs, configurable PDF export resolution, and hardened Flatpak sandboxing.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access</value>
+  </custom>
+</component>

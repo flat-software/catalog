@@ -1,0 +1,71 @@
+app-id: ai.storyteller.materialcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: materialcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: materialcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/materialcraft /app/libexec/materialcraft
+      - |
+        if [ -f bin/materialcraft-cli ]; then
+          install -Dm755 bin/materialcraft-cli /app/bin/materialcraft-cli
+        fi
+      - |
+        if [ -d share/doc/materialcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/materialcraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.materialcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.materialcraft.xml /app/share/mime/packages/ai.storyteller.materialcraft.xml
+        fi
+      - install -Dm755 materialcraft.sh /app/bin/materialcraft
+      - install -Dm644 ai.storyteller.materialcraft.desktop /app/share/applications/ai.storyteller.materialcraft.desktop
+      - install -Dm644 ai.storyteller.materialcraft.metainfo.xml /app/share/metainfo/ai.storyteller.materialcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.materialcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-linux-x86_64.tar.gz
+        sha256: f7a3edc749fb650e0504d7256019d9f54fb9f626b420f29c94b8f8225ff03f39
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/materialcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^materialcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-linux-aarch64.tar.gz
+        sha256: a6daeec6a49d4b31d91c974101f95a0f7531962b55bf3b9b89a0db6100a60faf
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/materialcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^materialcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: materialcraft.sh
+      - type: file
+        path: ai.storyteller.materialcraft.desktop
+      - type: file
+        path: ai.storyteller.materialcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

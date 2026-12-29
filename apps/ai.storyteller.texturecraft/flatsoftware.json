@@ -1,0 +1,29 @@
+{
+  "id": "ai.storyteller.texturecraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.texturecraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access",
+      "pictures-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/workspace-dark.png",
+      "screenshots/workspace-light.png",
+      "screenshots/bake-mesh-maps.png"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+app-id: ai.storyteller.artcraft
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: artcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-download
+
+modules:
+  - name: artcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/artcraft /app/libexec/artcraft
+      - install -Dm755 artcraft.sh /app/bin/artcraft
+      - install -Dm644 ai.storyteller.artcraft.desktop /app/share/applications/ai.storyteller.artcraft.desktop
+      - install -Dm644 ai.storyteller.artcraft.metainfo.xml /app/share/metainfo/ai.storyteller.artcraft.metainfo.xml
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/ai.storyteller.artcraft.svg
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.artcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/artcraft/releases/download/artcraft-v0.41.1/artcraft-0.41.1-linux-x86_64.tar.gz
+        sha256: 149f9748ea33553177c021e1ade47a195fad25b881129d4178fe5bd922a94eb4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/artcraft/releases/latest
+          version-query: .tag_name | ltrimstr("artcraft-v") | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^artcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/artcraft/releases/download/artcraft-v0.41.1/artcraft-0.41.1-linux-aarch64.tar.gz
+        sha256: cb780e02e87234927d339c87dee03b224e1641320758be813d31d442d9a691ae
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/artcraft/releases/latest
+          version-query: .tag_name | ltrimstr("artcraft-v") | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^artcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: artcraft.sh
+      - type: file
+        path: ai.storyteller.artcraft.desktop
+      - type: file
+        path: ai.storyteller.artcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

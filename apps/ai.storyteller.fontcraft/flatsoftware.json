@@ -1,0 +1,26 @@
+{
+  "id": "ai.storyteller.fontcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.fontcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/library-light.png",
+      "screenshots/details-dark.png",
+      "screenshots/google-fonts-light.png"
+    ]
+  }
+}

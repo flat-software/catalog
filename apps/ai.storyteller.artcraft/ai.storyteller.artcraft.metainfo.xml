@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.artcraft</id>
+  <launchable type="desktop-id">ai.storyteller.artcraft.desktop</launchable>
+  <name>ArtCraft</name>
+  <summary>Open-source 2D canvas and 3D scene studio for AI image and video creation</summary>
+  <summary xml:lang="de">Quelloffenes 2D-Leinwand- und 3D-Szenenstudio für KI-Bilder und -Videos</summary>
+  <summary xml:lang="es">Estudio open source de lienzo 2D y escenas 3D para creación de imágenes y video con IA</summary>
+  <summary xml:lang="fr">Studio open source de canevas 2D et de scènes 3D pour la création d'images et de vidéos IA</summary>
+  <summary xml:lang="ja">AI画像・動画制作のためのオープンソース2Dキャンバス＆3Dシーンスタジオ</summary>
+  <summary xml:lang="zh-Hans">开源 2D 画布与 3D 场景 AI 图像和视频创作工作室</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com</url>
+  <url type="bugtracker">https://github.com/storytold/artcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/artcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>ArtCraft is an open-source desktop studio for interactive AI image, video, audio, and 3D creation. Compose layered scenes on a 2D canvas with drawing, masking, and background removal, or stage props, cameras, and posed characters in a real-time 3D viewport before generating.</p>
+    <p>Connect across leading image, video, music, 3D mesh, and Gaussian splat world providers from one workspace for precise, repeatable visual direction.</p>
+    <p xml:lang="de">ArtCraft ist ein quelloffenes Desktop-Studio für interaktive KI-Bild-, Video-, Audio- und 3D-Erstellung. Gestalten Sie Ebenen auf einer 2D-Leinwand mit Zeichen-, Masken- und Freistellwerkzeugen oder inszenieren Sie Requisiten, Kameras und posierte Figuren in einem Echtzeit-3D-Viewport.</p>
+    <p xml:lang="de">Verbinden Sie führende Anbieter für Bilder, Videos, Musik, 3D-Meshes und Gaussian-Splat-Welten in einem gemeinsamen Arbeitsbereich für präzise und reproduzierbare Ergebnisse.</p>
+    <p xml:lang="es">ArtCraft es un estudio de escritorio de código abierto para la creación interactiva de imágenes, video, audio y 3D con IA. Compón capas en un lienzo 2D con dibujo, máscaras y eliminación de fondo, o monta escenarios, cámaras y personajes articulados en un visor 3D en tiempo real antes de generar.</p>
+    <p xml:lang="es">Conecta los principales proveedores de generación de imágenes, video, música, mallas 3D y mundos con Gaussian splats en un solo espacio de trabajo para obtener resultados precisos y repetibles.</p>
+    <p xml:lang="fr">ArtCraft est un studio de bureau open source pour la création interactive d'images, de vidéos, d'audio et de 3D par IA. Composez sur un canevas 2D avec dessin, masques et détourage, ou mettez en scène décors, caméras et personnages articulés dans une vue 3D temps réel avant de générer.</p>
+    <p xml:lang="fr">Connectez les principaux fournisseurs d'images, de vidéos, de musique, de maillages 3D et de mondes Gaussian splats dans un espace unique pour un contrôle visuel précis et reproductible.</p>
+    <p xml:lang="ja">ArtCraftは、インタラクティブなAI画像・動画・音声・3D制作のためのオープンソースデスクトップスタジオです。描画・マスク・背景切り抜きを備えた2Dキャンバスでの合成や、リアルタイム3Dビューポートでのカメラ配置・キャラクターポージングを生成前に行えます。</p>
+    <p xml:lang="ja">主要な画像・動画・音楽・3Dメッシュ・Gaussian Splatワールド生成プロバイダをひとつのワークスペースから使い分け、正確で再現性の高いビジュアル制作を実現します。</p>
+    <p xml:lang="zh-Hans">ArtCraft 是一款用于交互式 AI 图像、视频、音频与 3D 创作的开源桌面工作室。你可以在 2D 画布上通过绘图、蒙版和抠图进行图层合成，也可以在实时 3D 视口中布置道具、机位与角色姿态后再进行生成。</p>
+    <p xml:lang="zh-Hans">在单一工作区中统一调用主流图像、视频、音乐、3D 网格与高斯泼溅世界生成服务，实现精准且可复现的视觉创作控制。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.artcraft/screenshots/scene-3d.jpg</image>
+      <caption>Interactive 3D scene staging workspace with character posing, transform inspector, and prompt bar</caption>
+      <caption xml:lang="de">Interaktiver 3D-Szeneneditor mit Figuren-Posing, Transformations-Inspektor und Prompt-Leiste</caption>
+      <caption xml:lang="es">Espacio interactivo de puesta en escena 3D con posado de personajes, inspector de transformaciones y barra de prompts</caption>
+      <caption xml:lang="fr">Espace de mise en scène 3D interactif avec pose de personnage, inspecteur de transformation et barre de prompt</caption>
+      <caption xml:lang="ja">キャラクターのポージング、トランスフォームインスペクタ、プロンプトバーを備えたインタラクティブ3Dシーン編集画面</caption>
+      <caption xml:lang="zh-Hans">交互式 3D 场景搭建工作区：角色摆姿、变换属性面板与提示词栏</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.artcraft/screenshots/canvas-2d.jpg</image>
+      <caption>2D image compositing canvas with layered scenes and guided AI generation</caption>
+      <caption xml:lang="de">2D-Bildkompositionsfläche mit Ebenen und gezielter KI-Generierung</caption>
+      <caption xml:lang="es">Lienzo 2D de composición de imágenes con capas y generación asistida por IA</caption>
+      <caption xml:lang="fr">Canevas de compositing d'images 2D avec calques et génération IA guidée</caption>
+      <caption xml:lang="ja">レイヤー合成とガイド付きAI生成を行う2Dイメージキャンバス</caption>
+      <caption xml:lang="zh-Hans">支持多图层构图与引导式 AI 生成的 2D 图像合成画布</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.artcraft/screenshots/canvas-sketch.jpg</image>
+      <caption>Freehand brush sketching and product compositing on the 2D canvas</caption>
+      <caption xml:lang="de">Freihand-Skizzieren mit dem Pinsel und Produktkomposition auf der 2D-Leinwand</caption>
+      <caption xml:lang="es">Bocetado a mano alzada con pincel y composición de producto sobre el lienzo 2D</caption>
+      <caption xml:lang="fr">Esquisse au pinceau à main levée et compositing produit sur le canevas 2D</caption>
+      <caption xml:lang="ja">2Dキャンバス上でのフリーハンドブラシスケッチとプロダクト合成</caption>
+      <caption xml:lang="zh-Hans">在 2D 画布上进行手绘画笔草图与产品合成</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#c9d8fe</color>
+    <color type="primary" scheme_preference="dark">#243e8a</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>AudioVideo</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+    <internet>always</internet>
+  </requires>
+  <provides>
+    <binary>artcraft</binary>
+  </provides>
+  <releases>
+    <release version="0.41.1" date="2026-11-07">
+      <url>https://github.com/storytold/artcraft/releases/tag/artcraft-v0.41.1</url>
+      <description>
+        <p>ArtCraft v0.41.1 desktop release with native dual-arch Linux packages, interactive 2D canvas and 3D scene compositing, and multi-provider image, video, audio, and 3D generation workflows.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">media-folders-access</value>
+  </custom>
+</component>

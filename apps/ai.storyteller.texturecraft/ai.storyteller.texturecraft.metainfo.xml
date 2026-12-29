@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.texturecraft</id>
+  <launchable type="desktop-id">ai.storyteller.texturecraft.desktop</launchable>
+  <name>TextureCraft</name>
+  <summary>Open-source 3D PBR texture painting studio written in Rust</summary>
+  <summary xml:lang="de">Quelloffenes 3D-PBR-Texturmalprogramm in reinem Rust</summary>
+  <summary xml:lang="es">Estudio de pintura de texturas 3D PBR de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Studio de peinture de textures 3D PBR open source écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース3D PBRテクスチャペイントスタジオ</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 3D PBR 纹理绘制工作室</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/texturecraft</url>
+  <url type="bugtracker">https://github.com/storytold/texturecraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/texturecraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>TextureCraft is a fast, open-source 3D texture painter written from scratch in pure Rust with split 3D and 2D UV viewports, layered PBR material stacks, masks, fills, and mesh map baking.</p>
+    <p>Open glTF/GLB, FBX, COLLADA, USD, Alembic, OBJ, PLY, and STL meshes, paint base color, roughness, metallic, normal, and height channels simultaneously, export PNG, EXR, TGA, JPEG, or TIFF texture sets, and automate workflows via the included CLI with zero network permissions required.</p>
+    <p xml:lang="de">TextureCraft ist ein schnelles, quelloffenes 3D-Texturmalprogramm in reinem Rust mit geteilter 3D- und 2D-UV-Ansicht, geschichteten PBR-Materialien, Masken, Füllungen und Mesh-Map-Baking.</p>
+    <p xml:lang="de">Öffnen Sie glTF/GLB-, FBX-, COLLADA-, USD-, Alembic-, OBJ-, PLY- und STL-Modelle, malen Sie Basisfarbe, Rauheit, Metallizität, Normalen und Höhe gleichzeitig, exportieren Sie PNG-, EXR-, TGA-, JPEG- oder TIFF-Textursätze und automatisieren Sie Abläufe per CLI komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">TextureCraft es una aplicación rápida y de código abierto para pintar texturas 3D escrita desde cero en Rust puro, con vistas divididas 3D y UV 2D, capas PBR, máscaras, rellenos y horneado de mapas de malla.</p>
+    <p xml:lang="es">Abre mallas glTF/GLB, FBX, COLLADA, USD, Alembic, OBJ, PLY y STL, pinta color base, rugosidad, metalicidad, normales y altura a la vez, exporta conjuntos de texturas en PNG, EXR, TGA, JPEG o TIFF y automatiza tareas mediante CLI sin requerir permisos de red.</p>
+    <p xml:lang="fr">TextureCraft est un logiciel rapide et open source de peinture de textures 3D écrit entièrement en Rust, offrant des vues 3D et UV 2D côte à côte, des couches PBR, des masques, des remplissages et le baking de cartes de maillage.</p>
+    <p xml:lang="fr">Ouvrez vos modèles glTF/GLB, FBX, COLLADA, USD, Alembic, OBJ, PLY et STL, peignez simultanément couleur de base, rugosité, métallique, normales et hauteur, exportez vos textures en PNG, EXR, TGA, JPEG ou TIFF et scriptez vos flux via la CLI incluse sans aucune permission réseau.</p>
+    <p xml:lang="ja">TextureCraftは、純粋なRustでゼロから書かれた高速なオープンソース3Dテクスチャペイントソフトです。3D・2D UV分割ビューポート、PBRレイヤー構成、マスク、塗りつぶし、メッシュマップベイクを備えています。</p>
+    <p xml:lang="ja">glTF/GLB、FBX、COLLADA、USD、Alembic、OBJ、PLY、STLモデルを開き、ベースカラー・ラフネス・メタリック・法線・ハイトを同時にペイント可能。PNG、EXR、TGA、JPEG、TIFF出力と内蔵CLIに対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">TextureCraft 是一款用纯 Rust 从零编写的高速开源 3D 纹理绘制工具，提供 3D 与 2D UV 双视口、分层 PBR 材质堆栈、蒙版、填充与网格贴图烘焙功能。</p>
+    <p xml:lang="zh-Hans">支持打开 glTF/GLB、FBX、COLLADA、USD、Alembic、OBJ、PLY 与 STL 模型，同步绘制基础色、粗糙度、金属度、法线与高度通道，支持导出 PNG、EXR、TGA、JPEG 与 TIFF 贴图集并内置命令行工具，完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.texturecraft/screenshots/workspace-dark.png</image>
+      <caption>Dark mode 3D and 2D UV painting workspace with PBR material library and layer stack</caption>
+      <caption xml:lang="de">Dunkler 3D- und 2D-UV-Arbeitsbereich mit PBR-Materialbibliothek und Ebenenstapel</caption>
+      <caption xml:lang="es">Espacio de trabajo 3D y UV 2D en modo oscuro con biblioteca de materiales PBR y pila de capas</caption>
+      <caption xml:lang="fr">Espace de peinture 3D et UV 2D en mode sombre avec bibliothèque de matériaux PBR et pile de calques</caption>
+      <caption xml:lang="ja">PBRマテリアルライブラリとレイヤー構成を備えたダークモードの3D・2D UVペイント画面</caption>
+      <caption xml:lang="zh-Hans">深色模式下的 3D 与 2D UV 绘制工作区，包含 PBR 材质库与图层面板</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.texturecraft/screenshots/workspace-light.png</image>
+      <caption>Light mode painting workspace showing a vintage television mesh with layered PBR materials</caption>
+      <caption xml:lang="de">Heller Arbeitsbereich mit einem Vintage-Fernseher-Modell und geschichteten PBR-Materialien</caption>
+      <caption xml:lang="es">Espacio de trabajo en modo claro mostrando una televisión retro con materiales PBR por capas</caption>
+      <caption xml:lang="fr">Espace de peinture en mode clair présentant un téléviseur rétro avec matériaux PBR en couches</caption>
+      <caption xml:lang="ja">レトロなテレビモデルにPBRマテリアルを重ねたライトモードのペイント画面</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的绘制工作区，展示复古电视机模型与分层 PBR 材质效果</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.texturecraft/screenshots/bake-mesh-maps.png</image>
+      <caption>Mesh map baking workspace for normal, ambient occlusion, curvature, and thickness maps</caption>
+      <caption xml:lang="de">Mesh-Map-Baking-Ansicht für Normal-, Ambient-Occlusion-, Krümmungs- und Dickenkarten</caption>
+      <caption xml:lang="es">Vista de horneado de mapas de malla para normales, oclusión ambiental, curvatura y grosor</caption>
+      <caption xml:lang="fr">Mode de baking de cartes de maillage pour normales, occlusion ambiante, courbure et épaisseur</caption>
+      <caption xml:lang="ja">法線・アンビエントオクルージョン・曲率・厚みマップを生成するメッシュマップベイク画面</caption>
+      <caption xml:lang="zh-Hans">用于烘焙法线、环境光遮蔽、曲率与厚度贴图的网格贴图烘焙界面</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f0c39c</color>
+    <color type="primary" scheme_preference="dark">#8f4416</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>tablet</control>
+  </supports>
+  <provides>
+    <binary>texturecraft</binary>
+    <binary>texturecraft-cli</binary>
+    <mediatype>application/x-texturecraft</mediatype>
+    <mediatype>model/gltf-binary</mediatype>
+    <mediatype>model/gltf+json</mediatype>
+    <mediatype>model/x-fbx</mediatype>
+    <mediatype>model/vnd.collada+xml</mediatype>
+    <mediatype>model/x-usd</mediatype>
+    <mediatype>model/vnd.usda</mediatype>
+    <mediatype>model/vnd.usdz+zip</mediatype>
+    <mediatype>model/x-alembic</mediatype>
+    <mediatype>model/obj</mediatype>
+    <mediatype>model/x-ply</mediatype>
+    <mediatype>model/stl</mediatype>
+  </provides>
+  <releases>
+    <release version="0.7.4" date="2026-12-18">
+      <url>https://github.com/storytold/texturecraft/releases/tag/v0.7.4</url>
+      <description>
+        <p>TextureCraft v0.7.4 adds individual autosave copy recovery, multi-set bake settings editing, drag-and-drop resource import, customizable viewport zoom and shortcuts, and faster GPU-accelerated packed glTF ORM export.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>pt_BR</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,pictures-folder-access</value>
+  </custom>
+</component>

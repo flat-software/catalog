@@ -1,0 +1,28 @@
+{
+  "id": "ai.storyteller.effectcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.effectcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "media-folders-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/composition-workspace.png",
+      "screenshots/graph-editor.png",
+      "screenshots/classic-3d.png"
+    ]
+  }
+}

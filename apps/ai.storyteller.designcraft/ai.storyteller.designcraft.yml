@@ -1,0 +1,72 @@
+app-id: ai.storyteller.designcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: designcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-data/craft-fonts:ro
+
+modules:
+  - name: designcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/designcraft /app/libexec/designcraft
+      - |
+        if [ -f bin/designcraft-cli ]; then
+          install -Dm755 bin/designcraft-cli /app/bin/designcraft-cli
+        fi
+      - |
+        if [ -d share/doc/designcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/designcraft /app/share/doc/
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.designcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.designcraft.xml /app/share/mime/packages/ai.storyteller.designcraft.xml
+        fi
+      - install -Dm755 designcraft.sh /app/bin/designcraft
+      - install -Dm644 ai.storyteller.designcraft.desktop /app/share/applications/ai.storyteller.designcraft.desktop
+      - install -Dm644 ai.storyteller.designcraft.metainfo.xml /app/share/metainfo/ai.storyteller.designcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.designcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-linux-x86_64.tar.gz
+        sha256: 571fbaac477cabaf8f4d65a9a03e00d14fd355dbaccbd54107c9c56ded4f5c14
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/designcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^designcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/designcraft/releases/download/v0.23.0/designcraft-0.23.0-linux-aarch64.tar.gz
+        sha256: 39d7a6bdb8f9835b8eda9e8c1fa27167c4622efc8104265ad9f3bf9d41fdc6d5
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/designcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^designcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: designcraft.sh
+      - type: file
+        path: ai.storyteller.designcraft.desktop
+      - type: file
+        path: ai.storyteller.designcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

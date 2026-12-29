@@ -1,0 +1,27 @@
+{
+  "id": "ai.storyteller.designcraft",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.storyteller.designcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access",
+      "pictures-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/magazine-spread.png"
+    ]
+  }
+}

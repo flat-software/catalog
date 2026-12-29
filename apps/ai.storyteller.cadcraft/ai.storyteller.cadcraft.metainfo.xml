@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.storyteller.cadcraft</id>
+  <launchable type="desktop-id">ai.storyteller.cadcraft.desktop</launchable>
+  <name>CADCraft</name>
+  <summary>Open-source 2D and 3D CAD drafting application written in Rust</summary>
+  <summary xml:lang="de">Quelloffene 2D- und 3D-CAD-Zeichenanwendung in Rust</summary>
+  <summary xml:lang="es">Aplicación de dibujo y diseño CAD 2D y 3D de código abierto en Rust</summary>
+  <summary xml:lang="fr">Application de dessin et CAO 2D et 3D open source écrite en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース2D・3D CAD製図アプリケーション</summary>
+  <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 2D 与 3D CAD 制图软件</summary>
+  <developer id="ai.storyteller">
+    <name>Storytold</name>
+  </developer>
+  <url type="homepage">https://getartcraft.com/apps/cadcraft</url>
+  <url type="bugtracker">https://github.com/storytold/cadcraft/issues</url>
+  <url type="vcs-browser">https://github.com/storytold/cadcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>CADCraft is a fast, open-source computer-aided design and drafting application written from scratch in pure Rust with a familiar command line, object snaps, layers, dimensions, hatches, tables, and blocks.</p>
+    <p>Open and save DXF and DWG drawings, compose paper-space layouts with scaled viewports for plotting to PDF, SVG, or PNG, and automate workflows via the included CLI with zero network permissions required.</p>
+    <p xml:lang="de">CADCraft ist eine schnelle, quelloffene CAD- und Zeichenanwendung in reinem Rust mit vertrauter Befehlszeile, Objektfängen, Layern, Bemaßungen, Schraffuren, Tabellen und Blöcken.</p>
+    <p xml:lang="de">Öffnen und speichern Sie DXF- und DWG-Zeichnungen, erstellen Sie Papierbereich-Layouts mit skalierten Ansichtsfenstern für den PDF-, SVG- oder PNG-Plot und automatisieren Sie Abläufe per CLI – komplett ohne Netzwerkzugriff.</p>
+    <p xml:lang="es">CADCraft es una aplicación rápida y de código abierto de diseño y dibujo asistido por ordenador escrita desde cero en Rust puro, con línea de comandos familiar, referencias a objetos, capas, cotas, sombreados, tablas y bloques.</p>
+    <p xml:lang="es">Abre y guarda planos DXF y DWG, compone presentaciones en espacio papel con ventanas gráficas a escala para trazar a PDF, SVG o PNG y automatiza tareas mediante la CLI incluida sin requerir permisos de red.</p>
+    <p xml:lang="fr">CADCraft est une application de conception et de dessin assistés par ordinateur rapide et open source, écrite entièrement en Rust avec une ligne de commande familière, des accrochages aux objets, des calques, des cotes, des hachures, des tableaux et des blocs.</p>
+    <p xml:lang="fr">Ouvrez et enregistrez des plans DXF et DWG, composez des mises en page en espace papier avec des fenêtres à l'échelle pour tracer en PDF, SVG ou PNG et automatisez vos flux avec la CLI incluse, sans aucune permission réseau.</p>
+    <p xml:lang="ja">CADCraftは、使い慣れたコマンドライン、オブジェクトスナップ、レイヤー、寸法、ハッチング、表、ブロックを備えた純粋なRust製の高速オープンソースCAD製図ツールです。</p>
+    <p xml:lang="ja">DXFおよびDWG図面を開いて保存し、縮尺付きビューポートを備えたペーパー空間レイアウトからPDF・SVG・PNGへ出力できます。内蔵CLIによる自動化に対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="zh-Hans">CADCraft 是一款用纯 Rust 从零编写的高速开源计算机辅助设计与制图应用，提供熟悉的命令行、对象捕捉、图层、尺寸标注、图案填充、表格与图块功能。</p>
+    <p xml:lang="zh-Hans">支持打开与保存 DXF 和 DWG 图纸，在图纸空间排布带比例视口的打印布局并导出 PDF、SVG 或 PNG，内置命令行自动化工具，且完全无需网络权限。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.cadcraft/screenshots/apartment-plan.png</image>
+      <caption>Apartment floor plan with hatched walls, room schedule table, dimensions, and Layers panel</caption>
+      <caption xml:lang="de">Wohnungsgrundriss mit schraffierten Wänden, Raumtabelle, Bemaßungen und Layer-Bedienfeld</caption>
+      <caption xml:lang="es">Plano de apartamento con muros sombreados, tabla de superficies, cotas y panel de capas</caption>
+      <caption xml:lang="fr">Plan d'appartement avec murs hachurés, tableau des surfaces, cotes et panneau Calques</caption>
+      <caption xml:lang="ja">壁ハッチング、部屋面積表、寸法線、レイヤーパネルを備えた集合住宅の平面図</caption>
+      <caption xml:lang="zh-Hans">带墙体填充、房间面积表、建筑标注与图层面板的公寓平面图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.cadcraft/screenshots/mounting-bracket.png</image>
+      <caption>Mechanical mounting bracket drawing with front view, hatched section view, and title block</caption>
+      <caption xml:lang="de">Mechanische Konstruktionszeichnung einer Halterung mit Vorderansicht, schraffierter Schnittansicht und Schriftfeld</caption>
+      <caption xml:lang="es">Plano mecánico de soporte de montaje con vista frontal, sección sombreada y cajetín</caption>
+      <caption xml:lang="fr">Plan mécanique d'un support de fixation avec vue de face, coupe hachurée et cartouche</caption>
+      <caption xml:lang="ja">正面図、ハッチング付き断面図、表題欄を含む機械部品ブラケットの図面</caption>
+      <caption xml:lang="zh-Hans">包含主视图、剖面填充视图与标题栏的机械安装支架零件图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.storyteller.cadcraft/screenshots/paper-layout.png</image>
+      <caption>Paper-space A1 layout sheet with a scaled viewport prepared for plotting to PDF</caption>
+      <caption xml:lang="de">Papierbereich-A1-Layoutbogen mit skaliertem Ansichtsfenster für den PDF-Plot</caption>
+      <caption xml:lang="es">Hoja de presentación A1 en espacio papel con ventana gráfica a escala lista para trazar a PDF</caption>
+      <caption xml:lang="fr">Feuille de mise en page A1 en espace papier avec fenêtre à l'échelle prête à tracer en PDF</caption>
+      <caption xml:lang="ja">PDF出力向けに縮尺ビューポートを配置したペーパー空間のA1レイアウト用紙</caption>
+      <caption xml:lang="zh-Hans">配备比例视口、可直接导出打印为 PDF 的图纸空间 A1 布局</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#9ee3f2</color>
+    <color type="primary" scheme_preference="dark">#0b6f88</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>Engineering</category>
+    <category>VectorGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>cadcraft</binary>
+    <binary>cadcraft-cli</binary>
+  </provides>
+  <releases>
+    <release version="0.22.1" date="2026-12-17">
+      <url>https://github.com/storytold/cadcraft/releases/tag/v0.22.1</url>
+      <description>
+        <p>CADCraft v0.22.1 adds in-place xref editing (REFEDIT), polyline FILLET/CHAMFER and OFFSETGAPTYPE corner handling, drawing locks and WHOHAS, JIS and Japanese plot paper sizes, SCALE Reference with copy, and responsive Linux file dialogs.</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hu</lang>
+    <lang>it</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,pictures-folder-access</value>
+  </custom>
+</component>

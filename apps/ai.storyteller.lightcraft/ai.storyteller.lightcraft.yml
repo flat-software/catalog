@@ -1,0 +1,71 @@
+app-id: ai.storyteller.lightcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: lightcraft
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.a11y.Bus
+  - --env=XCURSOR_PATH=~/.icons:/run/host/user-share/icons:/run/host/share/icons:/app/share/icons:/usr/share/icons:/usr/share/runtime/share/icons:~/.cursors
+  - --filesystem=xdg-pictures
+
+modules:
+  - name: lightcraft
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/lightcraft /app/libexec/lightcraft
+      - |
+        if [ -f bin/lightcraft-cli ]; then
+          install -Dm755 bin/lightcraft-cli /app/bin/lightcraft-cli
+        fi
+      - |
+        if [ -f share/mime/packages/ai.storyteller.lightcraft.xml ]; then
+          install -Dm644 share/mime/packages/ai.storyteller.lightcraft.xml /app/share/mime/packages/ai.storyteller.lightcraft.xml
+        fi
+      - |
+        if [ -d share/doc/lightcraft ]; then
+          mkdir -p /app/share/doc
+          cp -a share/doc/lightcraft /app/share/doc/
+        fi
+      - install -Dm755 lightcraft.sh /app/bin/lightcraft
+      - install -Dm644 ai.storyteller.lightcraft.desktop /app/share/applications/ai.storyteller.lightcraft.desktop
+      - install -Dm644 ai.storyteller.lightcraft.metainfo.xml /app/share/metainfo/ai.storyteller.lightcraft.metainfo.xml
+      - |
+        for s in 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.lightcraft.png"
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/storytold/lightcraft/releases/download/v0.24.0/lightcraft-0.24.0-linux-x86_64.tar.gz
+        sha256: d350154b80d9f28b03f3f7df3d3d252c425a5934005fcee23aed6d1609739f87
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/lightcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^lightcraft-[0-9].*-linux-x86_64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/storytold/lightcraft/releases/download/v0.24.0/lightcraft-0.24.0-linux-aarch64.tar.gz
+        sha256: 74c41413b6868378f25ba60af743db70a5c0ebb4d58be9f97b0e8441b02e0cc9
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/storytold/lightcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^lightcraft-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: lightcraft.sh
+      - type: file
+        path: ai.storyteller.lightcraft.desktop
+      - type: file
+        path: ai.storyteller.lightcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
