@@ -135,8 +135,8 @@ msgid "Apps by {pubName}"
 msgstr "{pubName} 的应用"
 
 #: src/routes/tiers.tsx:401
-msgid "Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders."
-msgstr "应用始终保持安全隔离，绝不能在你的电脑上执行系统命令，也无法暗中翻阅你的个人文件夹。"
+msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
+msgstr "应用保持安全隔离，不会获取整台电脑或主目录的广泛权限；如需要开发者命令等额外权限，都会在应用详情页明确标出。"
 
 #: src/routes/apps.$appId.tsx:1209
 msgid "Architectures"
@@ -187,11 +187,11 @@ msgstr "构建与安全报告"
 msgid "Build report pending"
 msgstr "构建报告待生成"
 
-#: src/lib/i18n.tsx:115
+#: src/lib/i18n.tsx:119
 msgid "Built from source"
 msgstr "源码构建"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:125
 msgid "Built transparently from public open-source code"
 msgstr "基于公开开源代码透明构建"
 
@@ -202,6 +202,10 @@ msgstr "覆盖所有等级的安全底线"
 #: src/routes/apps.$appId.tsx:804
 msgid "by"
 msgstr "开发者："
+
+#: src/lib/i18n.tsx:114
+msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
+msgstr "可在隔离环境之外运行命令和开发工具，例如本地编译器、Git 或终端。"
 
 #: src/components/Footer.tsx:89
 #: src/components/Header.tsx:210
@@ -313,6 +317,10 @@ msgstr "检测通过 USB 连接的物理许可密钥，以解锁专业功能。"
 msgid "Developer Approved"
 msgstr "开发者认可"
 
+#: src/lib/i18n.tsx:113
+msgid "Developer Command Access"
+msgstr "开发者命令权限"
+
 #: src/lib/i18n.tsx:55
 msgid "Developer Tools"
 msgstr "开发工具"
@@ -333,7 +341,7 @@ msgstr "下载 repo.flatpakrepo"
 msgid "Download size"
 msgstr "下载大小"
 
-#: src/lib/i18n.tsx:123
+#: src/lib/i18n.tsx:127
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "安装时下载官方应用并进行加密校验"
 
@@ -611,7 +619,7 @@ msgstr "未找到匹配的应用。"
 msgid "No matching apps or publishers"
 msgstr "未找到相关结果"
 
-#: src/lib/i18n.tsx:122
+#: src/lib/i18n.tsx:126
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "官方开发者版本，由 Flatport 打包并签名"
 
@@ -717,7 +725,7 @@ msgstr "最近更新"
 msgid "Release Notes"
 msgstr "更新日志"
 
-#: src/lib/i18n.tsx:116
+#: src/lib/i18n.tsx:120
 msgid "Repackaged upstream"
 msgstr "官方发行版"
 
@@ -955,7 +963,7 @@ msgstr "实用工具"
 msgid "Validation Tiers"
 msgstr "认证等级"
 
-#: src/lib/i18n.tsx:117
+#: src/lib/i18n.tsx:121
 msgid "Vendor binary (SHA-256)"
 msgstr "官方发行包 (SHA-256)"
 

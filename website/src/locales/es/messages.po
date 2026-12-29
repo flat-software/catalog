@@ -135,8 +135,8 @@ msgid "Apps by {pubName}"
 msgstr "Apps de {pubName}"
 
 #: src/routes/tiers.tsx:401
-msgid "Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders."
-msgstr "Las apps permanecen aisladas de forma segura y nunca pueden ejecutar comandos en tu equipo ni explorar en silencio tus carpetas personales."
+msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
+msgstr "Las apps se mantienen aisladas sin acceso general a tu equipo ni a tu carpeta personal; cualquier permiso adicional, como ejecutar comandos de desarrollo, se indica claramente en la ficha de la app."
 
 #: src/routes/apps.$appId.tsx:1209
 msgid "Architectures"
@@ -187,11 +187,11 @@ msgstr "Informe de build y seguridad"
 msgid "Build report pending"
 msgstr "Informe de build pendiente"
 
-#: src/lib/i18n.tsx:115
+#: src/lib/i18n.tsx:119
 msgid "Built from source"
 msgstr "Desde código fuente"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:125
 msgid "Built transparently from public open-source code"
 msgstr "Compilada de forma transparente desde código abierto público"
 
@@ -202,6 +202,10 @@ msgstr "Seguridad garantizada en todos los niveles"
 #: src/routes/apps.$appId.tsx:804
 msgid "by"
 msgstr "por"
+
+#: src/lib/i18n.tsx:114
+msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
+msgstr "Puede ejecutar comandos y herramientas de desarrollo fuera de su aislamiento, como compiladores locales, Git o terminales."
 
 #: src/components/Footer.tsx:89
 #: src/components/Header.tsx:210
@@ -313,6 +317,10 @@ msgstr "Detecta tu llave física conectada por USB para activar las funciones pr
 msgid "Developer Approved"
 msgstr "Aprobada por el autor"
 
+#: src/lib/i18n.tsx:113
+msgid "Developer Command Access"
+msgstr "Acceso a comandos de desarrollo"
+
 #: src/lib/i18n.tsx:55
 msgid "Developer Tools"
 msgstr "Desarrollo"
@@ -333,7 +341,7 @@ msgstr "Descargar repo.flatpakrepo"
 msgid "Download size"
 msgstr "Tamaño de descarga"
 
-#: src/lib/i18n.tsx:123
+#: src/lib/i18n.tsx:127
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "Descarga la app oficial durante la instalación con verificación criptográfica"
 
@@ -611,7 +619,7 @@ msgstr "No hay apps que coincidan."
 msgid "No matching apps or publishers"
 msgstr "Sin resultados"
 
-#: src/lib/i18n.tsx:122
+#: src/lib/i18n.tsx:126
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "Versión oficial del desarrollador, empaquetada y firmada por Flatport"
 
@@ -717,7 +725,7 @@ msgstr "Recién actualizadas"
 msgid "Release Notes"
 msgstr "Notas de la versión"
 
-#: src/lib/i18n.tsx:116
+#: src/lib/i18n.tsx:120
 msgid "Repackaged upstream"
 msgstr "Release oficial"
 
@@ -955,7 +963,7 @@ msgstr "Utilidades"
 msgid "Validation Tiers"
 msgstr "Niveles de confianza"
 
-#: src/lib/i18n.tsx:117
+#: src/lib/i18n.tsx:121
 msgid "Vendor binary (SHA-256)"
 msgstr "Binario oficial (SHA-256)"
 

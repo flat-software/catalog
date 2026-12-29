@@ -399,7 +399,7 @@ function TiersPage() {
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders.
+                Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>

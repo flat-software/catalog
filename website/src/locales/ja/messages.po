@@ -135,8 +135,8 @@ msgid "Apps by {pubName}"
 msgstr "{pubName} のアプリ"
 
 #: src/routes/tiers.tsx:401
-msgid "Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders."
-msgstr "アプリは安全に隔離されており、パソコン上でコマンドを実行したり、個人フォルダを無断で覗き見たりすることはできません。"
+msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
+msgstr "アプリはPC全体やホームフォルダへの無制限アクセスなしに安全に隔離されます。開発者コマンドの実行など追加の権限が必要な場合は、アプリページに明記されます。"
 
 #: src/routes/apps.$appId.tsx:1209
 msgid "Architectures"
@@ -187,11 +187,11 @@ msgstr "ビルド・セキュリティレポート"
 msgid "Build report pending"
 msgstr "ビルドレポート準備中"
 
-#: src/lib/i18n.tsx:115
+#: src/lib/i18n.tsx:119
 msgid "Built from source"
 msgstr "ソースからビルド"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:125
 msgid "Built transparently from public open-source code"
 msgstr "公開オープンソースコードから透明にビルド"
 
@@ -202,6 +202,10 @@ msgstr "すべてのレベルで守られる安全基準"
 #: src/routes/apps.$appId.tsx:804
 msgid "by"
 msgstr "開発:"
+
+#: src/lib/i18n.tsx:114
+msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
+msgstr "ローカルのコンパイラ、Git、ターミナルなど、隔離環境の外にあるコマンドや開発ツールを実行できます。"
 
 #: src/components/Footer.tsx:89
 #: src/components/Header.tsx:210
@@ -313,6 +317,10 @@ msgstr "USB接続された物理ライセンスキーを認識してプロ機能
 msgid "Developer Approved"
 msgstr "開発者公認"
 
+#: src/lib/i18n.tsx:113
+msgid "Developer Command Access"
+msgstr "開発者コマンドの実行"
+
 #: src/lib/i18n.tsx:55
 msgid "Developer Tools"
 msgstr "開発ツール"
@@ -333,7 +341,7 @@ msgstr "repo.flatpakrepo をダウンロード"
 msgid "Download size"
 msgstr "ダウンロードサイズ"
 
-#: src/lib/i18n.tsx:123
+#: src/lib/i18n.tsx:127
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "インストール時に公式アプリをダウンロードし暗号検証"
 
@@ -611,7 +619,7 @@ msgstr "条件に合うアプリが見つかりません。"
 msgid "No matching apps or publishers"
 msgstr "該当する結果がありません"
 
-#: src/lib/i18n.tsx:122
+#: src/lib/i18n.tsx:126
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "開発元の公式リリースを Flatport がパッケージ化・署名"
 
@@ -717,7 +725,7 @@ msgstr "最近のアップデート"
 msgid "Release Notes"
 msgstr "リリースノート"
 
-#: src/lib/i18n.tsx:116
+#: src/lib/i18n.tsx:120
 msgid "Repackaged upstream"
 msgstr "公式リリース"
 
@@ -955,7 +963,7 @@ msgstr "ユーティリティ"
 msgid "Validation Tiers"
 msgstr "信頼レベル"
 
-#: src/lib/i18n.tsx:117
+#: src/lib/i18n.tsx:121
 msgid "Vendor binary (SHA-256)"
 msgstr "公式バイナリ (SHA-256)"
 

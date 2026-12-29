@@ -32,12 +32,13 @@ apps/<app-id>/
   - The Flatpak must ship a complete, working application at install time (hosted or `extra-data`). Never ship a thin launcher that downloads the application binary on first run.
 - **Hard sandbox rules (enforced statically and on compiled OSTree `/metadata`):**
   - **Forbidden permissions:**
-    - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` / host command execution)
     - `--filesystem=host` (including `:ro`, `:rw`, `:create`)
     - `--filesystem=home` (including `:ro`, `:rw`, `:create`)
     - `--own-name=org.mpris.MediaPlayer2.*` (wildcard MPRIS; declare a single bus name)
     - `--own-name=org.kde.*` (wildcard KDE bus ownership)
     - `--socket=session-bus` and `--socket=system-bus` (unrestricted D-Bus access)
+  - **Disclosed elevated permissions (capped at Silver / Compatible, never Gold):**
+    - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` for developer tools/IDEs) — **must** set `validation.sandbox: "disclosed"` and include `"host-command-access"` in `validation.disclosures` so it is prominently flagged on the app's page.
   - **Native Wayland first:** Prefer `--socket=wayland` paired with `--socket=fallback-x11`. Never grant unconditional `--socket=x11` on an app marked `validation.wayland: "native"`.
 - **Supported (non-EOL) runtimes only:**
   - Use an actively supported runtime branch enforced by `tools/audit-flatpak.py` (prefer the latest branch):

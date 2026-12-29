@@ -109,6 +109,10 @@ export const DISCLOSURE_DETAILS: Record<
     title: msg`GPU Hardware Access`,
     reason: msg`Uses your graphics card directly for hardware-accelerated graphics, video, or local AI tasks.`,
   },
+  "host-command-access": {
+    title: msg`Developer Command Access`,
+    reason: msg`Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals.`,
+  },
 };
 
 export const PROVENANCE_LABELS: Record<AppProvenance, MessageDescriptor> = {

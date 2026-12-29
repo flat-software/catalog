@@ -135,8 +135,8 @@ msgid "Apps by {pubName}"
 msgstr "Apps by {pubName}"
 
 #: src/routes/tiers.tsx:401
-msgid "Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders."
-msgstr "Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders."
+msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
+msgstr "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 
 #: src/routes/apps.$appId.tsx:1209
 msgid "Architectures"
@@ -187,11 +187,11 @@ msgstr "Build & security report"
 msgid "Build report pending"
 msgstr "Build report pending"
 
-#: src/lib/i18n.tsx:115
+#: src/lib/i18n.tsx:119
 msgid "Built from source"
 msgstr "Built from source"
 
-#: src/lib/i18n.tsx:121
+#: src/lib/i18n.tsx:125
 msgid "Built transparently from public open-source code"
 msgstr "Built transparently from public open-source code"
 
@@ -202,6 +202,10 @@ msgstr "Built-in safety standards across all tiers"
 #: src/routes/apps.$appId.tsx:804
 msgid "by"
 msgstr "by"
+
+#: src/lib/i18n.tsx:114
+msgid "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
+msgstr "Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals."
 
 #: src/components/Footer.tsx:89
 #: src/components/Header.tsx:210
@@ -313,6 +317,10 @@ msgstr "Detects your physical hardware license key connected over USB to unlock 
 msgid "Developer Approved"
 msgstr "Developer Approved"
 
+#: src/lib/i18n.tsx:113
+msgid "Developer Command Access"
+msgstr "Developer Command Access"
+
 #: src/lib/i18n.tsx:55
 msgid "Developer Tools"
 msgstr "Developer Tools"
@@ -333,7 +341,7 @@ msgstr "Download repo.flatpakrepo"
 msgid "Download size"
 msgstr "Download size"
 
-#: src/lib/i18n.tsx:123
+#: src/lib/i18n.tsx:127
 msgid "Downloads the official app during install with cryptographic verification"
 msgstr "Downloads the official app during install with cryptographic verification"
 
@@ -611,7 +619,7 @@ msgstr "No apps match those filters."
 msgid "No matching apps or publishers"
 msgstr "No matching apps or publishers"
 
-#: src/lib/i18n.tsx:122
+#: src/lib/i18n.tsx:126
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "Official developer release, packaged and signed by Flatport"
 
@@ -717,7 +725,7 @@ msgstr "Recently Updated"
 msgid "Release Notes"
 msgstr "Release Notes"
 
-#: src/lib/i18n.tsx:116
+#: src/lib/i18n.tsx:120
 msgid "Repackaged upstream"
 msgstr "Repackaged upstream"
 
@@ -955,7 +963,7 @@ msgstr "Utilities"
 msgid "Validation Tiers"
 msgstr "Validation Tiers"
 
-#: src/lib/i18n.tsx:117
+#: src/lib/i18n.tsx:121
 msgid "Vendor binary (SHA-256)"
 msgstr "Vendor binary (SHA-256)"
 
