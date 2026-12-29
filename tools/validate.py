@@ -692,6 +692,66 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
     return errors
 
 
+# Standard open protocols that multiple competing apps may legitimately handle.
+SHARED_URI_SCHEMES: frozenset[str] = frozenset({
+    "http", "https", "mailto", "ftp", "ftps", "sftp", "smb", "ssh",
+    "tel", "callto", "sms", "geo", "magnet", "irc", "ircs",
+    "news", "nntp", "feed", "rss", "atom", "webcal", "webcals",
+    "mid", "cid", "rtsp", "mms", "dav", "davs", "file",
+    "about", "unknown", "xdg-open",
+})
+
+# Explicitly reviewed custom URI schemes shared with an approved third-party client.
+# Any duplicate custom scheme outside this allowlist fails CI to prevent scheme hijacking.
+ALLOWED_SHARED_CUSTOM_SCHEMES: dict[str, frozenset[str]] = {
+    "spotify": frozenset({"com.spotify.Client", "rocks.spotifast.Spotifast"}),
+}
+
+SCHEME_HANDLER_RE = re.compile(r"x-scheme-handler/([A-Za-z0-9+.-]+)", re.IGNORECASE)
+
+
+def extract_app_uri_schemes(app_dir: Path) -> set[str]:
+    """Return lowercase custom/standard URI schemes declared by an app."""
+    schemes: set[str] = set()
+    for p in app_dir.iterdir():
+        if not p.is_file():
+            continue
+        if p.suffix in (".desktop", ".xml") or p.name == "xdg-settings":
+            try:
+                text = p.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for m in SCHEME_HANDLER_RE.findall(text):
+                schemes.add(m.lower())
+    return schemes
+
+
+def validate_uri_scheme_collisions(target_ids: set[str]) -> list[str]:
+    """Reject duplicate custom x-scheme-handler/* claims across the catalog."""
+    errors: list[str] = []
+    scheme_owners: dict[str, list[str]] = {}
+    for app_dir in sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        for scheme in sorted(extract_app_uri_schemes(app_dir)):
+            if scheme in SHARED_URI_SCHEMES:
+                continue
+            scheme_owners.setdefault(scheme, []).append(app_dir.name)
+
+    for scheme, owners in sorted(scheme_owners.items()):
+        if len(owners) <= 1:
+            continue
+        if not (set(owners) & target_ids):
+            continue
+        allowed = ALLOWED_SHARED_CUSTOM_SCHEMES.get(scheme)
+        if allowed and set(owners).issubset(allowed):
+            continue
+        errors.append(
+            f"Duplicate custom URI scheme 'x-scheme-handler/{scheme}' claimed by multiple apps: "
+            f"{', '.join(owners)}. Custom app URI schemes must be unique to prevent scheme hijacking "
+            f"(unless explicitly allowlisted in tools/validate.py)."
+        )
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate FlatPort catalog apps")
     parser.add_argument("paths", nargs="*", help="Optional app ID(s) or paths to app directories")
@@ -726,6 +786,8 @@ def main() -> int:
             print(f"FAIL {app_dir.name} ({len(errs)} error(s))")
         else:
             print(f"PASS {app_dir.name}")
+
+    all_errors.extend(validate_uri_scheme_collisions({p.name for p in targets}))
 
     if all_errors:
         print("\nValidation errors:", file=sys.stderr)
