@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Writer
+GenericName=Word Processor
+GenericName[de]=Textverarbeitung
+GenericName[es]=Procesador de textos
+GenericName[fr]=Traitement de texte
+GenericName[ja]=ワードプロセッサ
+GenericName[zh_CN]=文字处理器
+Comment=Create and edit text documents, reports, letters, and books
+Comment[de]=Erstellen und bearbeiten Sie Textdokumente, Berichte, Briefe und Bücher
+Comment[es]=Cree y edite documentos de texto, informes, cartas y libros
+Comment[fr]=Créez et modifiez des documents texte, rapports, lettres et livres
+Comment[ja]=文書、レポート、手紙、書籍などのテキストドキュメントを作成・編集します
+Comment[zh_CN]=创建和编辑文本文档、报告、信函与书籍
+Exec=libreoffice --writer %U
+Icon=org.libreoffice.LibreOffice.writer
+Terminal=false
+Categories=Office;WordProcessor;
+Keywords=writer;word;document;text;docx;doc;odt;rtf;epub;letter;report;office;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.text-template;application/vnd.oasis.opendocument.text-web;application/vnd.oasis.opendocument.text-master;application/vnd.oasis.opendocument.text-master-template;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/msword;application/vnd.ms-word.document.macroEnabled.12;application/vnd.ms-word.template.macroEnabled.12;application/rtf;text/rtf;application/vnd.wordperfect;application/epub+zip;text/plain;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Document
+Exec=libreoffice --writer

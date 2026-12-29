@@ -41,6 +41,7 @@ modules:
       - install -Dm644 io.github.pear_devs.pear_desktop.desktop /app/share/applications/io.github.pear_devs.pear_desktop.desktop
       - install -Dm644 io.github.pear_devs.pear_desktop.metainfo.xml /app/share/metainfo/io.github.pear_devs.pear_desktop.metainfo.xml
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.pear_devs.pear_desktop.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.pear_devs.pear_desktop.svg
       - rm -rf stage
     sources:
       - type: file

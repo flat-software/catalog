@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22A7F0"/>
+      <stop offset="0.55" stop-color="#0E77C9"/>
+      <stop offset="1" stop-color="#085496"/>
+    </linearGradient>
+    <mask id="writer-doc-mask">
+      <rect width="1024" height="1024" fill="#000000"/>
+      <!-- Main document page with chamfered top-right corner -->
+      <path fill="#FFFFFF" d="M 324 228 H 566 L 744 406 V 752 A 44 44 0 0 1 700 796 H 324 A 44 44 0 0 1 280 752 V 272 A 44 44 0 0 1 324 228 Z"/>
+      <!-- Detached LibreOffice signature corner triangle -->
+      <path fill="#FFFFFF" d="M 620 228 H 728 A 16 16 0 0 1 744 244 V 352 Z"/>
+      <!-- Cutout header accent block + title/subtitle lines -->
+      <rect x="342" y="308" width="108" height="102" rx="20" fill="#000000"/>
+      <rect x="480" y="318" width="132" height="34" rx="17" fill="#000000"/>
+      <rect x="480" y="372" width="96" height="32" rx="16" fill="#000000"/>
+      <!-- Cutout body text lines -->
+      <rect x="342" y="468" width="340" height="34" rx="17" fill="#000000"/>
+      <rect x="342" y="540" width="340" height="34" rx="17" fill="#000000"/>
+      <rect x="342" y="612" width="340" height="34" rx="17" fill="#000000"/>
+      <rect x="342" y="684" width="224" height="34" rx="17" fill="#000000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <rect x="240" y="200" width="544" height="624" fill="#FFFFFF" mask="url(#writer-doc-mask)"/>
+  </g>
+</svg>

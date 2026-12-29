@@ -2,16 +2,26 @@
 Type=Application
 Name=LibreOffice
 GenericName=Office Suite
-Comment=Create and edit documents, spreadsheets, presentations, and drawings
+GenericName[de]=Office-Suite
+GenericName[es]=Suite ofimática
+GenericName[fr]=Suite bureautique
+GenericName[ja]=オフィススイート
+GenericName[zh_CN]=办公套件
+Comment=Create and edit documents, spreadsheets, presentations, drawings, databases, and formulas
+Comment[de]=Erstellen und bearbeiten Sie Dokumente, Tabellen, Präsentationen, Zeichnungen, Datenbanken und Formeln
+Comment[es]=Cree y edite documentos, hojas de cálculo, presentaciones, dibujos, bases de datos y fórmulas
+Comment[fr]=Créez et modifiez des documents, feuilles de calcul, présentations, dessins, bases de données et formules
+Comment[ja]=文書、表計算、プレゼンテーション、図形描画、データベース、数式を作成・編集します
+Comment[zh_CN]=创建和编辑文档、电子表格、演示文稿、图形、数据库与公式
 Exec=libreoffice %U
 Icon=org.libreoffice.LibreOffice
 Terminal=false
 Categories=Office;WordProcessor;Spreadsheet;Presentation;
-Keywords=office;writer;calc;impress;draw;document;spreadsheet;presentation;docx;xlsx;pptx;odt;ods;odp;pdf;
-MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.graphics;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/msword;application/vnd.ms-excel;application/vnd.ms-powerpoint;application/rtf;text/csv;
+Keywords=office;writer;calc;impress;draw;base;math;document;spreadsheet;presentation;docx;xlsx;pptx;odt;ods;odp;pdf;
+MimeType=application/vnd.oasis.opendocument.text;application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.graphics;application/vnd.oasis.opendocument.database;application/vnd.oasis.opendocument.formula;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/msword;application/vnd.ms-excel;application/vnd.ms-powerpoint;application/rtf;text/csv;
 StartupNotify=true
 StartupWMClass=soffice.bin
-Actions=Writer;Calc;Impress;Draw;
+Actions=Writer;Calc;Impress;Draw;Base;Math;
 
 [Desktop Action Writer]
 Name=New Text Document (Writer)
@@ -28,3 +38,11 @@ Exec=libreoffice --impress
 [Desktop Action Draw]
 Name=New Drawing (Draw)
 Exec=libreoffice --draw
+
+[Desktop Action Base]
+Name=New Database (Base)
+Exec=libreoffice --base
+
+[Desktop Action Math]
+Name=New Formula (Math)
+Exec=libreoffice --math

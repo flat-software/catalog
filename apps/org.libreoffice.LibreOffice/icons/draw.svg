@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFC226"/>
+      <stop offset="0.55" stop-color="#E09100"/>
+      <stop offset="1" stop-color="#B86B00"/>
+    </linearGradient>
+    <mask id="draw-circle-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <!-- Uniform 22px knockout around foreground triangle -->
+      <path d="M 488 446 L 664 740 H 312 Z" fill="#000000" stroke="#000000" stroke-width="96" stroke-linejoin="round"/>
+    </mask>
+    <mask id="draw-square-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <!-- Uniform 22px knockout around circle & foreground triangle -->
+      <circle cx="634" cy="396" r="160" fill="#000000"/>
+      <path d="M 488 446 L 664 740 H 312 Z" fill="#000000" stroke="#000000" stroke-width="96" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <!-- Back-left: rounded square (pure crisp white) -->
+    <g mask="url(#draw-square-mask)">
+      <rect x="252" y="256" width="268" height="268" rx="46" fill="#FFFFFF"/>
+    </g>
+    <!-- Back-right: bold vector circle ring -->
+    <g mask="url(#draw-circle-mask)">
+      <circle cx="634" cy="396" r="115" fill="none" stroke="#FFFFFF" stroke-width="46"/>
+    </g>
+    <!-- Front-bottom: crisp rounded triangle -->
+    <path d="M 488 446 L 664 740 H 312 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="52" stroke-linejoin="round"/>
+  </g>
+</svg>

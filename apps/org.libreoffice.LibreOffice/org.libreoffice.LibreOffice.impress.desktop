@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Impress
+GenericName=Presentation
+GenericName[de]=Präsentation
+GenericName[es]=Presentación
+GenericName[fr]=Présentation
+GenericName[ja]=プレゼンテーション
+GenericName[zh_CN]=演示文稿
+Comment=Create and edit presentations for slideshows, meetings, and webpages
+Comment[de]=Erstellen und bearbeiten Sie Präsentationen für Vorträge, Meetings und Webseiten
+Comment[es]=Cree y edite presentaciones para diapositivas, reuniones y páginas web
+Comment[fr]=Créez et modifiez des présentations pour diaporamas, réunions et pages web
+Comment[ja]=スライドショー、会議、Webページ向けのプレゼンテーションを作成・編集します
+Comment[zh_CN]=创建和编辑用于幻灯片放映、会议与网页的演示文稿
+Exec=libreoffice --impress %U
+Icon=org.libreoffice.LibreOffice.impress
+Terminal=false
+Categories=Office;Presentation;
+Keywords=impress;presentation;slideshow;slides;deck;pptx;ppt;odp;keynote;office;
+MimeType=application/vnd.oasis.opendocument.presentation;application/vnd.oasis.opendocument.presentation-template;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.ms-powerpoint.slideshow.macroEnabled.12;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Presentation
+Exec=libreoffice --impress

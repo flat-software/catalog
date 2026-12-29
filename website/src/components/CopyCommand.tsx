@@ -13,6 +13,8 @@ interface CopyCommandProps {
 const Container = tiwi.div`
   flex
   h-11
+  min-w-0
+  max-w-full
   items-center
   gap-2.5
   rounded-xl
@@ -110,7 +112,7 @@ export const CopyCommand: FC<CopyCommandProps> = ({
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className="min-w-0 w-full space-y-1.5">
       <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</div>
       {box}
     </div>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C24AE0"/>
+      <stop offset="0.55" stop-color="#8F24AD"/>
+      <stop offset="1" stop-color="#681380"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <!-- Top cylinder cap -->
+    <ellipse cx="512" cy="332" rx="224" ry="70" fill="#FFFFFF"/>
+    <!-- Upper tier (90px tall, 30px curved gap) -->
+    <path fill="#FFFFFF" d="M 288 362 A 224 70 0 0 0 736 362 V 452 A 224 70 0 0 1 288 452 Z"/>
+    <!-- Middle tier (90px tall, 30px curved gap) -->
+    <path fill="#FFFFFF" d="M 288 482 A 224 70 0 0 0 736 482 V 572 A 224 70 0 0 1 288 572 Z"/>
+    <!-- Bottom tier (90px tall, 30px curved gap) -->
+    <path fill="#FFFFFF" d="M 288 602 A 224 70 0 0 0 736 602 V 692 A 224 70 0 0 1 288 692 Z"/>
+  </g>
+</svg>

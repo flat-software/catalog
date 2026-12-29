@@ -1,5 +1,5 @@
 import {createFileRoute} from "@tanstack/react-router";
-import {Download, KeyRound, Server} from "lucide-react";
+import {Download, KeyRound} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
 import {Button} from "../components/ui/Button";
@@ -89,6 +89,7 @@ const StepHeading = tiwi.h2`
 
 const CommandRow = tiwi.div`
   grid
+  grid-cols-1
   gap-3
   sm:grid-cols-[minmax(0,1fr)_auto]
   sm:items-center
@@ -211,11 +212,6 @@ function SetupPage() {
             <span>5EF1 C77C F421 BDF8 BC50 5952 A8B8 1074 D21A ECA6</span>
           </div>
         </KeyBox>
-
-        <div className="mt-4 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-          <Server size={13} />
-          <span>{t.setupPage.r2Footer}</span>
-        </div>
       </Card>
     </Page>
   );

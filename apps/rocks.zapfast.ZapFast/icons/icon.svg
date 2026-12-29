@@ -11,15 +11,17 @@
       <stop offset="0.5" stop-color="#6FE3C8" stop-opacity="0.1"/>
       <stop offset="1" stop-color="#004D40" stop-opacity="0.45"/>
     </linearGradient>
-    <filter id="fp-glyph-sh" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="fp-glyph-sh" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
       <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#00382C" flood-opacity="0.28"/>
     </filter>
   </defs>
   <g clip-path="url(#fp-tile-clip)">
     <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
     <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-rim)" stroke-width="10"/>
-    <g transform="translate(512 512) scale(23.5) translate(-12 -12)" fill="none" stroke="#0B0E0C" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" filter="url(#fp-glyph-sh)">
-      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+    <g filter="url(#fp-glyph-sh)">
+      <g transform="translate(512 512) scale(23.5) translate(-12 -12)" fill="none" stroke="#0B0E0C" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+      </g>
     </g>
 
   </g>

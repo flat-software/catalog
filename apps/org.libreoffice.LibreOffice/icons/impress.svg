@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7833"/>
+      <stop offset="0.55" stop-color="#DF4B14"/>
+      <stop offset="1" stop-color="#B23308"/>
+    </linearGradient>
+    <mask id="impress-slide-mask">
+      <rect width="1024" height="1024" fill="#000000"/>
+      <!-- Top projection screen rail -->
+      <rect x="224" y="256" width="576" height="44" rx="22" fill="#FFFFFF"/>
+      <!-- Main widescreen presentation slide -->
+      <path fill="#FFFFFF" d="M 256 292 H 768 V 632 A 40 40 0 0 1 728 672 H 296 A 40 40 0 0 1 256 632 Z"/>
+      <!-- Pedestal stand stem & base -->
+      <rect x="490" y="664" width="44" height="72" fill="#FFFFFF"/>
+      <rect x="388" y="726" width="248" height="42" rx="21" fill="#FFFFFF"/>
+      <!-- Cutout slide headline bar -->
+      <rect x="312" y="348" width="308" height="36" rx="18" fill="#000000"/>
+      <!-- Cutout pie chart circle on left -->
+      <circle cx="398" cy="524" r="88" fill="#000000"/>
+      <!-- Crisp quarter-circle white pie wedge -->
+      <path fill="#FFFFFF" d="M 412 510 L 412 436 A 74 74 0 0 1 486 510 Z"/>
+      <!-- Cutout content bullets on right -->
+      <rect x="526" y="452" width="186" height="32" rx="16" fill="#000000"/>
+      <rect x="526" y="510" width="148" height="32" rx="16" fill="#000000"/>
+      <rect x="526" y="568" width="172" height="32" rx="16" fill="#000000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <rect x="200" y="230" width="624" height="560" fill="#FFFFFF" mask="url(#impress-slide-mask)"/>
+  </g>
+</svg>

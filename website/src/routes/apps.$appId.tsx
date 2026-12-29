@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Info,
   Languages,
+  Layers,
   Lock,
   Monitor,
   Package,
@@ -163,8 +164,10 @@ const BadgesRow = tiwi.div`
 
 const MetaChip = tiwi.span`
   inline-flex
+  shrink-0
   items-center
   gap-1
+  whitespace-nowrap
   rounded-full
   bg-stone-100
   px-2.5
@@ -177,7 +180,9 @@ const MetaChip = tiwi.span`
 `;
 
 const LicenseChipBtn = tiwi(ButtonBase)`
+  shrink-0
   gap-1
+  whitespace-nowrap
   rounded-full
   bg-stone-100
   px-2.5
@@ -195,8 +200,10 @@ const LicenseChipBtn = tiwi(ButtonBase)`
 
 const OfflineChip = tiwi.span`
   inline-flex
+  shrink-0
   items-center
   gap-1
+  whitespace-nowrap
   rounded-full
   bg-emerald-50
   px-2.5
@@ -212,10 +219,36 @@ const OfflineChip = tiwi.span`
   dark:ring-emerald-400/30
 `;
 
-const StarChipLink = tiwi.a`
+const BundleChipLink = tiwi.a`
   inline-flex
+  shrink-0
   items-center
   gap-1
+  whitespace-nowrap
+  rounded-full
+  bg-indigo-50
+  px-2.5
+  py-0.5
+  text-xs
+  font-medium
+  text-indigo-800
+  ring-1
+  ring-inset
+  ring-indigo-600/20
+  hover:bg-indigo-100/80
+  dark:bg-indigo-500/15
+  dark:text-indigo-300
+  dark:ring-indigo-400/30
+  dark:hover:bg-indigo-500/25
+  transition-colors
+`;
+
+const StarChipLink = tiwi.a`
+  inline-flex
+  shrink-0
+  items-center
+  gap-1
+  whitespace-nowrap
   rounded-full
   bg-amber-50
   px-2.5
@@ -294,12 +327,14 @@ const WhyFlatportCard = tiwi.section`
 const MainLayout = tiwi.div`
   mt-8
   grid
+  grid-cols-1
   gap-8
   lg:grid-cols-[minmax(0,1fr)_340px]
   lg:items-start
 `;
 
 const SectionCard = tiwi.section`
+  min-w-0
   rounded-2xl
   border
   border-stone-200/90
@@ -316,6 +351,78 @@ const SectionTitle = tiwi.h2`
   tracking-tight
   text-zinc-950
   dark:text-zinc-50
+`;
+
+const IncludedAppsHeader = tiwi.div`
+  flex
+  items-center
+  gap-2
+`;
+
+const IncludedAppsCount = tiwi.span`
+  inline-flex
+  items-center
+  justify-center
+  rounded-full
+  bg-indigo-50
+  px-2
+  py-0.5
+  font-mono
+  text-xs
+  font-semibold
+  text-indigo-700
+  ring-1
+  ring-inset
+  ring-indigo-600/15
+  dark:bg-indigo-500/15
+  dark:text-indigo-300
+  dark:ring-indigo-400/25
+`;
+
+const IncludedAppsSubtitle = tiwi.p`
+  mt-1.5
+  text-sm
+  text-zinc-600
+  dark:text-zinc-400
+`;
+
+const IncludedAppsGrid = tiwi.div`
+  mt-4
+  grid
+  grid-cols-1
+  gap-3
+  sm:grid-cols-2
+`;
+
+const IncludedAppTile = tiwi.div`
+  flex
+  items-start
+  gap-3.5
+  rounded-xl
+  border
+  border-stone-200/85
+  bg-stone-50/70
+  p-3.5
+  dark:border-zinc-800/90
+  dark:bg-zinc-950/50
+`;
+
+const IncludedAppName = tiwi.h3`
+  truncate
+  text-sm
+  font-semibold
+  tracking-tight
+  text-zinc-950
+  dark:text-zinc-50
+`;
+
+const IncludedAppSummary = tiwi.p`
+  mt-0.5
+  line-clamp-2
+  text-xs
+  leading-relaxed
+  text-zinc-600
+  dark:text-zinc-400
 `;
 
 const TrustItem = tiwi.li`
@@ -368,11 +475,13 @@ const DetailRow = tiwi.div`
 `;
 
 const DetailTerm = tiwi.dt`
+  shrink-0
   text-zinc-500
   dark:text-zinc-400
 `;
 
 const DetailVal = tiwi.dd`
+  min-w-0
   font-medium
   text-zinc-900
   dark:text-zinc-100
@@ -384,7 +493,9 @@ const ExtLinkBtn = tiwi.a`
   inline-flex
   items-center
   justify-between
+  gap-2
   w-full
+  whitespace-nowrap
   rounded-xl
   border
   border-stone-200
@@ -398,11 +509,14 @@ const ExtLinkBtn = tiwi.a`
   dark:text-zinc-200
   dark:hover:bg-zinc-800/70
   transition-colors
+  [&_svg]:shrink-0
 `;
 
 const ActionLinkBtn = tiwi(ButtonBase)`
   justify-between
+  gap-2
   w-full
+  whitespace-nowrap
   rounded-xl
   border
   border-stone-200
@@ -415,6 +529,7 @@ const ActionLinkBtn = tiwi(ButtonBase)`
   dark:border-zinc-800
   dark:text-zinc-200
   dark:hover:bg-zinc-800/70
+  [&_svg]:shrink-0
 `;
 
 const LicenseDetailBtn = tiwi(ButtonBase)`
@@ -653,6 +768,12 @@ function AppDetailPage() {
               <AppSummary>{activeSummary}</AppSummary>
               <BadgesRow>
                 <MetaChip>{localizedCategory}</MetaChip>
+                {app.included_apps.length > 0 ? (
+                  <BundleChipLink href="#included-apps">
+                    <Layers size={12} />
+                    <span>{t.app.includesAppsChip(app.included_apps.length)}</span>
+                  </BundleChipLink>
+                ) : null}
                 {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
                   <OfflineChip>
                     <Languages size={12} />
@@ -723,9 +844,42 @@ function AppDetailPage() {
                 </h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
-                {app.why_flatport}
+                {app.why_flatport_i18n?.[locale] ?? app.why_flatport}
               </p>
             </WhyFlatportCard>
+          ) : null}
+
+          {app.included_apps.length > 0 ? (
+            <SectionCard id="included-apps" className="scroll-mt-24">
+              <IncludedAppsHeader>
+                <SectionTitle>{t.app.includedAppsTitle}</SectionTitle>
+                <IncludedAppsCount>{app.included_apps.length}</IncludedAppsCount>
+              </IncludedAppsHeader>
+              <IncludedAppsSubtitle>
+                {t.app.includedAppsSubtitle(app.name, app.included_apps.length)}
+              </IncludedAppsSubtitle>
+              <IncludedAppsGrid>
+                {app.included_apps.map((subApp) => {
+                  const subName = subApp.names[locale] ?? subApp.name;
+                  const subSummary = subApp.summaries[locale] ?? subApp.summary;
+                  return (
+                    <IncludedAppTile key={subApp.id}>
+                      <AppIcon
+                        src={subApp.icon_path || app.icon_path}
+                        name={subName}
+                        size="sm"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <IncludedAppName>{subName}</IncludedAppName>
+                        {subSummary ? (
+                          <IncludedAppSummary>{subSummary}</IncludedAppSummary>
+                        ) : null}
+                      </div>
+                    </IncludedAppTile>
+                  );
+                })}
+              </IncludedAppsGrid>
+            </SectionCard>
           ) : null}
 
           <SectionCard>
@@ -814,7 +968,7 @@ function AppDetailPage() {
           ) : null}
         </div>
 
-        <aside className="space-y-6">
+        <aside className="space-y-6 min-w-0">
           <SectionCard>
             <div className="flex items-center justify-between gap-2">
               <SectionTitle>{t.app.trustTitle}</SectionTitle>
@@ -945,12 +1099,6 @@ function AppDetailPage() {
                 <DetailTerm>{t.app.provenance}</DetailTerm>
                 <DetailVal title={t.app.provenanceTrust[app.provenance]}>
                   {t.app.provenanceLabel[app.provenance]}
-                </DetailVal>
-              </DetailRow>
-              <DetailRow>
-                <DetailTerm>{t.app.autoUpdaters}</DetailTerm>
-                <DetailVal title={t.app.autoUpdatersValue}>
-                  {t.app.autoUpdatersValue}
                 </DetailVal>
               </DetailRow>
               <DetailRow>

@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Calc
+GenericName=Spreadsheet
+GenericName[de]=Tabellenkalkulation
+GenericName[es]=Hoja de cálculo
+GenericName[fr]=Tableur
+GenericName[ja]=表計算
+GenericName[zh_CN]=电子表格
+Comment=Perform calculations, analyze data, and manage lists in spreadsheets
+Comment[de]=Führen Sie Berechnungen durch, analysieren Sie Daten und verwalten Sie Tabellen
+Comment[es]=Realice cálculos, analice datos y gestione listas en hojas de cálculo
+Comment[fr]=Effectuez des calculs, analysez des données et gérez des listes dans des feuilles de calcul
+Comment[ja]=スプレッドシートで計算、データ分析、リスト管理を行います
+Comment[zh_CN]=在电子表格中执行计算、分析数据和管理列表
+Exec=libreoffice --calc %U
+Icon=org.libreoffice.LibreOffice.calc
+Terminal=false
+Categories=Office;Spreadsheet;
+Keywords=calc;spreadsheet;table;chart;formula;xlsx;xls;ods;csv;numbers;office;
+MimeType=application/vnd.oasis.opendocument.spreadsheet;application/vnd.oasis.opendocument.spreadsheet-template;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.spreadsheetml.template;application/vnd.ms-excel;application/vnd.ms-excel.sheet.macroEnabled.12;application/vnd.ms-excel.template.macroEnabled.12;application/vnd.ms-excel.sheet.binary.macroEnabled.12;text/csv;application/csv;application/x-dbf;text/spreadsheet;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Spreadsheet
+Exec=libreoffice --calc
