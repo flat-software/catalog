@@ -65,6 +65,8 @@ Per-app catalog content falls back cleanly to English when a translation is abse
 
 ## 4. Native Editorial Quality & Concise UI Copy Guidelines
 
+All localized copy should follow our **[Wide-Audience Copywriting Guidelines](COPYWRITING.md)**—clear, benefit-first language for everyday users rather than packaging jargon.
+
 ### Editorial Localization Bar (No Literal Calques)
 
 Flatport targets **native editorial software copy** (Apple / Linear / Stripe quality), never word-for-word machine translations:

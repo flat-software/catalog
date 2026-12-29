@@ -80,7 +80,7 @@ export const Footer: FC = () => {
             <span>Flatport</span>
           </BrandRow>
           <SubText>
-            <Trans>Curated, patched, and hardware-verified Flatpak catalog</Trans>
+            <Trans>Trusted Linux desktop apps, tested on real hardware</Trans>
           </SubText>
         </BrandCol>
 

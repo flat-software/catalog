@@ -123,7 +123,7 @@ function SetupPage() {
       </Title>
       <Lead>
         <Trans>
-          Flatport is a standard signed Flatpak OSTree repository. Add it once to install and update all {totalCount} verified apps alongside Flathub.
+          Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub.
         </Trans>
       </Lead>
 
@@ -136,7 +136,7 @@ function SetupPage() {
         </StepHeading>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
           <Trans>
-            Run this command in your terminal, or download the{" "}
+            Download{" "}
             <a
               href="/repo.flatpakrepo"
               download="flatport.flatpakrepo"
@@ -144,13 +144,13 @@ function SetupPage() {
             >
               flatport.flatpakrepo
             </a>{" "}
-            manifest and open it with your software center.
+            and open it with your software center, or run this single command in your terminal.
           </Trans>
         </p>
 
         <div className="mt-4 space-y-1.5">
           <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            <Trans>Add system-wide or user remote</Trans>
+            <Trans>Terminal command</Trans>
           </div>
           <CommandRow>
             <CopyCommand command="flatpak remote-add --if-not-exists flatport https://flatport.org/repo.flatpakrepo" />
@@ -178,7 +178,7 @@ function SetupPage() {
         </StepHeading>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
           <Trans>
-            Install any app by its ID, and receive signed binary delta updates automatically with standard Flatpak updates.
+            Install any app from the catalog, and get fast, verified updates automatically whenever you update your system.
           </Trans>
         </p>
 
@@ -199,12 +199,12 @@ function SetupPage() {
         <div className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50">
           <KeyRound size={16} className="text-coral-600 dark:text-coral-400" />
           <span>
-            <Trans>Repository Endpoints &amp; Dual-Key GPG Signing</Trans>
+            <Trans>Technical Details &amp; Signing Keys</Trans>
           </span>
         </div>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
           <Trans>
-            Every commit, AppStream catalog, and OSTree summary on Flatport is signed with two independent RSA-4096 keys for zero-downtime key rotation. Both public keys are embedded in{" "}
+            Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in{" "}
             <a href="/repo.flatpakrepo" className="text-coral-600 hover:underline dark:text-coral-400">
               repo.flatpakrepo
             </a>

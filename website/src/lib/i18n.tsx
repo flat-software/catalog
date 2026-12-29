@@ -43,8 +43,8 @@ export const TIER_LABELS: Record<TierBadgeId, MessageDescriptor> = {
 };
 
 export const TIER_SUMMARIES: Record<TierBadgeId, MessageDescriptor> = {
-  gold: msg`Works seamlessly out of the box with our tightest privacy sandbox.`,
-  silver: msg`Works great natively, with specific reviewed system permissions.`,
+  gold: msg`Works seamlessly out of the box with our strongest privacy protection.`,
+  silver: msg`Works smoothly on modern Linux desktops, with specific reviewed permissions.`,
   compatible: msg`Tested and works reliably using compatibility mode.`,
   pending: msg`Newly packaged; awaiting hands-on verification.`,
 };
@@ -67,7 +67,7 @@ export const DISCLOSURE_DETAILS: Record<
 > = {
   "secret-service-keyring": {
     title: msg`System Keychain`,
-    reason: msg`Saves sign-in sessions and API tokens encrypted in your desktop keychain instead of plain text.`,
+    reason: msg`Stores your sign-in details securely in your system keychain instead of plain text.`,
   },
   "documents-folder-access": {
     title: msg`Documents Folder`,
@@ -91,7 +91,7 @@ export const DISCLOSURE_DETAILS: Record<
   },
   "direct-camera-v4l2": {
     title: msg`Webcam Access`,
-    reason: msg`Needed for video calls and camera capture until the app adopts the standard desktop camera portal.`,
+    reason: msg`Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt.`,
   },
   "usb-license-dongle": {
     title: msg`USB License Dongle`,
@@ -99,15 +99,15 @@ export const DISCLOSURE_DETAILS: Record<
   },
   "xwayland-required": {
     title: msg`Compatibility Display Mode`,
-    reason: msg`Displays windows via X11 compatibility mode because the app does not yet support native Wayland.`,
+    reason: msg`Runs using legacy display compatibility (XWayland) while full support for modern Linux displays is still in progress.`,
   },
   "proprietary-extra-data": {
     title: msg`Verified Vendor Download`,
-    reason: msg`Fetches the official vendor package during installation and verifies its SHA-256 checksum to respect its license.`,
+    reason: msg`Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered.`,
   },
   "gpu-hardware-access": {
     title: msg`GPU Hardware Access`,
-    reason: msg`Uses your graphics card directly for hardware-accelerated rendering, encoding, or local compute.`,
+    reason: msg`Uses your graphics card directly for hardware-accelerated graphics, video, or local AI tasks.`,
   },
 };
 
@@ -118,9 +118,9 @@ export const PROVENANCE_LABELS: Record<AppProvenance, MessageDescriptor> = {
 };
 
 export const PROVENANCE_TRUST: Record<AppProvenance, MessageDescriptor> = {
-  source: msg`Built from public source code in transparent CI`,
-  repackaged: msg`Official upstream release repackaged & signed by Flatport`,
-  "extra-data": msg`Downloads official vendor binary at install time with SHA-256 verification`,
+  source: msg`Built transparently from public open-source code`,
+  repackaged: msg`Official developer release, packaged and signed by Flatport`,
+  "extra-data": msg`Downloads the official app during install with cryptographic verification`,
 };
 
 // Synchronously load & activate English so SSR prerender and initial hydration

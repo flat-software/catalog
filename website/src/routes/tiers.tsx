@@ -250,7 +250,7 @@ function TiersPage() {
       </Title>
       <Lead>
         <Trans>
-          Every app on Flatport is packaged, verified on real Linux hardware, and assigned a simple tier so you know at a glance how cleanly it runs and what permissions it asks for.
+          Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs.
         </Trans>
       </Lead>
 
@@ -262,10 +262,10 @@ function TiersPage() {
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
-              <Trans>Works seamlessly out of the box with our tightest privacy sandbox.</Trans>
+              <Trans>Works seamlessly out of the box with our strongest privacy protection.</Trans>
             </strong>{" "}
             <Trans>
-              Gold apps run natively on modern Linux desktops with crisp HiDPI scaling and require no extra host folder, keychain, or raw device permissions.
+              Gold apps feel right at home on modern Linux displays with sharp scaling and need no extra folder, keychain, or device permissions.
             </Trans>
           </TierDesc>
           <BulletList>
@@ -273,7 +273,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
               <span>
                 <Trans>
-                  Hardware-tested on native Wayland with smooth scaling and desktop integration.
+                  Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland).
                 </Trans>
               </span>
             </li>
@@ -281,7 +281,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
               <span>
                 <Trans>
-                  Strict sandbox: files are accessed only through system file pickers you approve.
+                  Strongest privacy: only accesses files you explicitly choose through the system file picker.
                 </Trans>
               </span>
             </li>
@@ -289,7 +289,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
               <span>
                 <Trans>
-                  Clean automated updates via Flatpak with upstream auto-updaters disabled.
+                  Stays up to date automatically alongside your other apps—no extra update popups.
                 </Trans>
               </span>
             </li>
@@ -303,24 +303,24 @@ function TiersPage() {
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
-              <Trans>Works great natively, with specific reviewed system permissions.</Trans>
+              <Trans>Works smoothly on modern Linux desktops, with specific reviewed permissions.</Trans>
             </strong>{" "}
             <Trans>
-              Silver apps run natively just like Gold, but need one or more narrow permissions—such as saving login tokens in your system keychain, reading a dedicated Documents or Pictures folder, or accessing your webcam directly.
+              Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam.
             </Trans>
           </TierDesc>
           <BulletList>
             <li className="flex items-start gap-2">
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
               <span>
-                <Trans>Hardware-tested on native Wayland.</Trans>
+                <Trans>Tested on real hardware on modern Linux displays (Wayland).</Trans>
               </span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
               <span>
                 <Trans>
-                  Every extra permission is audited by Flatport and explained in plain English on the app page.
+                  Every extra permission is reviewed by Flatport and explained in plain language on the app page.
                 </Trans>
               </span>
             </li>
@@ -328,7 +328,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
               <span>
                 <Trans>
-                  Upgraded to Gold automatically whenever upstream adopts stricter portals.
+                  Promoted to Gold automatically once the app no longer needs extra permissions.
                 </Trans>
               </span>
             </li>
@@ -345,7 +345,7 @@ function TiersPage() {
               <Trans>Tested and works reliably using compatibility mode.</Trans>
             </strong>{" "}
             <Trans>
-              Compatible apps rely on legacy display compatibility (XWayland) or specialized hardware access because upstream does not yet offer native Wayland support.
+              Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress.
             </Trans>
           </TierDesc>
           <BulletList>
@@ -353,7 +353,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
               <span>
                 <Trans>
-                  Packaged and verified to install and launch cleanly through Flatpak.
+                  Tested to install and launch reliably right out of the box.
                 </Trans>
               </span>
             </li>
@@ -361,7 +361,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
               <span>
                 <Trans>
-                  Minor quirks like fractional HiDPI scaling or clipboard sharing may differ from native apps.
+                  Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently.
                 </Trans>
               </span>
             </li>
@@ -381,7 +381,7 @@ function TiersPage() {
         </BaselineTitle>
         <BaselineSubtitle>
           <Trans>
-            Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and packaging checks.
+            Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks.
           </Trans>
         </BaselineSubtitle>
 
@@ -392,12 +392,12 @@ function TiersPage() {
                 <Lock size={16} />
               </SafetyIconBox>
               <SafetyTileTitle>
-                <Trans>Sandboxed by default</Trans>
+                <Trans>Private by default</Trans>
               </SafetyTileTitle>
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Apps stay isolated in their container and can never run commands on your host or silently browse your home folder.
+                Apps stay safely isolated and can never run commands on your computer or silently browse your personal folders.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>
@@ -408,12 +408,12 @@ function TiersPage() {
                 <KeyRound size={16} />
               </SafetyIconBox>
               <SafetyTileTitle>
-                <Trans>Cryptographically signed</Trans>
+                <Trans>Verified &amp; signed</Trans>
               </SafetyTileTitle>
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Every release and update is signed with dual keys and checksum-verified—never unverified first-launch installers.
+                Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>
@@ -424,12 +424,12 @@ function TiersPage() {
                 <RefreshCw size={16} />
               </SafetyIconBox>
               <SafetyTileTitle>
-                <Trans>One clean update stream</Trans>
+                <Trans>Automatic, unified updates</Trans>
               </SafetyTileTitle>
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Built-in auto-updaters are disabled so every app stays up to date cleanly and predictably through Flatpak.
+                Every app updates together cleanly in one place, without separate pop-up updaters running in the background.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>
@@ -445,7 +445,7 @@ function TiersPage() {
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Badges are backed by recorded launch verification on real Linux desktops—never self-declared by upstream.
+                Every tier badge is backed by hands-on testing on real Linux computers, never self-declared.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>
