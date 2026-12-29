@@ -50,6 +50,7 @@ const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
 
 const DISCLOSURE_LABELS: Record<string, string> = {
   "secret-service-keyring": "Saves login credentials in your system keychain",
+  "host-command-access": "Can run commands and developer tools outside its sandbox",
   "documents-folder-access": "Can access your Documents folder",
   "pictures-folder-access": "Can access your Pictures folder",
   "videos-folder-access": "Can access your Videos folder",

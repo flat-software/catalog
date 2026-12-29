@@ -40,7 +40,6 @@ SUPPORTED_RUNTIMES: dict[str, set[str]] = {
 DEFAULT_MIN_ELECTRON_MAJOR = 37
 
 FORBIDDEN_PERMISSIONS = [
-    (re.compile(r"^--talk-name=org\.freedesktop\.Flatpak$"), "host command execution (flatpak-spawn) is forbidden"),
     (re.compile(r"^--filesystem=host(?::(?:ro|rw|create))?$"), "--filesystem=host is forbidden"),
     (re.compile(r"^--filesystem=home(?::(?:ro|rw|create))?$"), "--filesystem=home is forbidden"),
     (re.compile(r"^--own-name=org\.mpris\.MediaPlayer2\.\*$"), "wildcard MPRIS ownership is forbidden"),
@@ -51,6 +50,11 @@ FORBIDDEN_PERMISSIONS = [
 
 # Mapping from sensitive finish-arg patterns to expected disclosure codes in flatsoftware.json.
 SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = [
+    (
+        re.compile(r"^--talk-name=org\.freedesktop\.Flatpak$"),
+        {"host-command-access"},
+        "host command access (org.freedesktop.Flatpak / flatpak-spawn)",
+    ),
     (
         re.compile(r"^--talk-name=org\.freedesktop\.secrets$"),
         {"secret-service-keyring"},
@@ -696,11 +700,16 @@ org.freedesktop.Flatpak=talk
     assert any("filesystem=host" in e for e in errs)
     assert any("flatpak-spawn" in e for e in errs)
 
-    # 3. Undisclosed keyring permission rejected, disclosed accepted
+    # 3. Undisclosed sensitive permissions rejected, disclosed accepted
     keyring_only = ["--talk-name=org.freedesktop.secrets"]
     assert check_permissions_against_policy("org.example.Test", keyring_only, fake_app_meta)
     disclosed_meta = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["secret-service-keyring"]}}
     assert not check_permissions_against_policy("org.example.Test", keyring_only, disclosed_meta)
+
+    host_cmd_only = ["--talk-name=org.freedesktop.Flatpak"]
+    assert check_permissions_against_policy("org.example.Test", host_cmd_only, fake_app_meta)
+    disclosed_host_cmd = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["host-command-access"]}}
+    assert not check_permissions_against_policy("org.example.Test", host_cmd_only, disclosed_host_cmd)
 
     # 4. OSTree listing parsing & Electron candidate selection (e.g., org.flatport.Select layout)
     sample_ls_lines = [

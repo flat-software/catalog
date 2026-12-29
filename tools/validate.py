@@ -54,7 +54,6 @@ def expected_flatport_custom(meta: dict) -> dict[str, str]:
     return out
 
 FORBIDDEN_FINISH_ARGS = [
-    (re.compile(r"--talk-name=org\.freedesktop\.Flatpak\b"), "host command execution (flatpak-spawn) is not allowed"),
     (re.compile(r"--filesystem=host(?::(?:ro|rw|create))?$"), "--filesystem=host is not allowed"),
     (re.compile(r"--filesystem=home(?::(?:ro|rw|create))?$"), "--filesystem=home is not allowed"),
     (re.compile(r"--own-name=org\.mpris\.MediaPlayer2\.\*$"), "wildcard MPRIS ownership is not allowed; declare a single bus name"),
@@ -288,6 +287,14 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             for pattern, reason in FORBIDDEN_FINISH_ARGS:
                 if pattern.search(token):
                     errors.append(f"{app_id}: forbidden finish-arg {token!r} ({reason})")
+            if re.search(r"--talk-name=org\.freedesktop\.Flatpak\b", token):
+                if isinstance(val, dict):
+                    discs = set(val.get("disclosures") or [])
+                    if "host-command-access" not in discs or val.get("sandbox") != "disclosed":
+                        errors.append(
+                            f"{app_id}: --talk-name=org.freedesktop.Flatpak must be flagged with "
+                            f"validation.sandbox='disclosed' and 'host-command-access' in disclosures"
+                        )
         # Electron apps shipping app.asar must strip app-update.yml to disable electron-updater
         combined_build_text = manifest_text
         apply_extra_path = app_dir / "apply_extra.sh"

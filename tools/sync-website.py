@@ -53,6 +53,7 @@ TIER_INFO = {
 
 DISCLOSURE_LABELS = {
     "secret-service-keyring": "Saves login credentials in your system keychain",
+    "host-command-access": "Can run commands and developer tools outside its sandbox",
     "documents-folder-access": "Can access your Documents folder",
     "pictures-folder-access": "Can access your Pictures folder",
     "videos-folder-access": "Can access your Videos folder",
