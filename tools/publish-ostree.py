@@ -738,21 +738,27 @@ def run_self_test() -> int:
         rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
         update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
-        # Verify published signed appstream2/x86_64 has ZERO flathub::* keys and kept FlatPort::tier
+        # Verify published signed appstream/x86_64 (appstream.xml.gz) and appstream2/x86_64 (appstream.xml)
+        # have ZERO flathub::* keys and kept FlatPort::tier
         as_refs = [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]
         assert as_refs, "expected flatpak build-update-repo to generate appstream branch(es)"
+        checked_xml_count = 0
         for as_ref in as_refs:
-            cat = subprocess.run(
-                ["ostree", f"--repo={repo}", "cat", as_ref, "/appstream.xml.gz"],
-                capture_output=True,
-                check=True,
-            )
-            pub_xml = gzip.decompress(cat.stdout)
-            assert verify_no_untrusted_flathub_keys_in_xml(pub_xml) == [], (
-                f"flathub::* key leaked into published {as_ref}"
-            )
-            assert b"flathub::" not in pub_xml.lower(), f"raw flathub:: token leaked into {as_ref}"
-            assert b"FlatPort::tier" in pub_xml, f"expected FlatPort::tier preserved in {as_ref}"
+            for rel_name, is_gzip in (("appstream.xml.gz", True), ("appstream.xml", False)):
+                cat = subprocess.run(
+                    ["ostree", f"--repo={repo}", "cat", as_ref, f"/{rel_name}"],
+                    capture_output=True,
+                )
+                if cat.returncode != 0:
+                    continue
+                pub_xml = gzip.decompress(cat.stdout) if is_gzip else cat.stdout
+                assert verify_no_untrusted_flathub_keys_in_xml(pub_xml) == [], (
+                    f"flathub::* key leaked into published {as_ref}/{rel_name}"
+                )
+                assert b"flathub::" not in pub_xml.lower(), f"raw flathub:: token leaked into {as_ref}/{rel_name}"
+                assert b"FlatPort::tier" in pub_xml, f"expected FlatPort::tier preserved in {as_ref}/{rel_name}"
+                checked_xml_count += 1
+        assert checked_xml_count >= 2, f"expected both appstream and appstream2 XMLs checked, got {checked_xml_count}"
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
         cmap_path = repo / COMMIT_MAP_FILENAME
