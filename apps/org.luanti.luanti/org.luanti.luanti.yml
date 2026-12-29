@@ -81,7 +81,6 @@ modules:
       - install -Dm644 org.luanti.luanti.metainfo.xml /app/share/metainfo/org.luanti.luanti.metainfo.xml
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/org.luanti.luanti.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/org.luanti.luanti.png
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/org.luanti.luanti.svg
       - install -Dm644 app-data.json /app/share/app-data/app-data.json
     sources:
       - type: git
@@ -102,7 +101,5 @@ modules:
         path: icons/icon256.png
       - type: file
         path: icons/icon512.png
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: app-data.json

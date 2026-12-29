@@ -28,6 +28,7 @@ modules:
       - install -Dm755 wealthfolio.sh /app/bin/wealthfolio
       - install -Dm644 com.teymz.wealthfolio.desktop /app/share/applications/com.teymz.wealthfolio.desktop
       - install -Dm644 com.teymz.wealthfolio.metainfo.xml /app/share/metainfo/com.teymz.wealthfolio.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.teymz.wealthfolio.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.teymz.wealthfolio.png
       - rm -rf stage
     sources:

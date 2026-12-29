@@ -33,7 +33,8 @@ modules:
       - install -Dm755 vesktop.sh /app/bin/vesktop
       - install -Dm644 dev.vencord.Vesktop.desktop /app/share/applications/dev.vencord.Vesktop.desktop
       - install -Dm644 dev.vencord.Vesktop.metainfo.xml /app/share/metainfo/dev.vencord.Vesktop.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/dev.vencord.Vesktop.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.vencord.Vesktop.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.vencord.Vesktop.png
     sources:
       - type: file
         dest-filename: vesktop.tar.gz

@@ -29,7 +29,7 @@ modules:
       - install -Dm755 flectar-mail.sh /app/bin/flectar-mail
       - install -Dm644 com.flectar.mail.desktop /app/share/applications/com.flectar.mail.desktop
       - install -Dm644 com.flectar.mail.metainfo.xml /app/share/metainfo/com.flectar.mail.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.flectar.mail.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.flectar.mail.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.flectar.mail.png
       - rm -rf stage
     sources:

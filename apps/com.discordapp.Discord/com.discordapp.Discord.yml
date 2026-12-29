@@ -99,7 +99,6 @@ modules:
       - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
 
     sources:
       - type: extra-data
@@ -247,9 +246,6 @@ modules:
 
       - type: file
         path: com.discordapp.Discord.metainfo.xml
-
-      - type: file
-        path: icons/icon.svg
 
       - type: file
         path: icons/icon256.png

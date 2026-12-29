@@ -106,7 +106,6 @@ modules:
       - install -Dm644 dotnet48-filemap.tsv /app/share/affinity/dotnet48-filemap.tsv
       - install -Dm644 com.canva.Affinity.desktop /app/share/applications/com.canva.Affinity.desktop
       - install -Dm644 com.canva.Affinity.metainfo.xml /app/share/metainfo/com.canva.Affinity.metainfo.xml
-      - install -Dm644 icon.svg /app/share/icons/hicolor/scalable/apps/com.canva.Affinity.svg
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.canva.Affinity.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.canva.Affinity.png
     sources:
@@ -118,8 +117,6 @@ modules:
         path: com.canva.Affinity.desktop
       - type: file
         path: com.canva.Affinity.metainfo.xml
-      - type: file
-        path: icons/icon.svg
       - type: file
         path: icons/icon256.png
       - type: file

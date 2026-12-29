@@ -32,7 +32,6 @@ modules:
       - install -Dm755 gridcraft.sh /app/bin/gridcraft
       - install -Dm644 ai.storyteller.gridcraft.desktop /app/share/applications/ai.storyteller.gridcraft.desktop
       - install -Dm644 ai.storyteller.gridcraft.metainfo.xml /app/share/metainfo/ai.storyteller.gridcraft.metainfo.xml
-      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/ai.storyteller.gridcraft.svg
       - |
         for s in 64 128 256 512; do
           install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/ai.storyteller.gridcraft.png"
