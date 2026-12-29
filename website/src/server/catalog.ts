@@ -11,6 +11,7 @@ import {
   type AppProvenance,
   type CatalogApp,
   type CatalogAppSummary,
+  type CatalogContentRating,
   type CatalogIndexPayload,
   type CatalogLicenseInfo,
   type CatalogPricing,
@@ -19,11 +20,13 @@ import {
   type CatalogRelease,
   type CatalogScreenshot,
   type CatalogStats,
+  type CatalogSystemRequirements,
   type CatalogValidation,
   type CatalogVideo,
   type DeveloperApproval,
   getPrimaryCategory,
   type IncludedApp,
+  type OarsIntensity,
   type PricingModel,
   type PricingPeriod,
   type PublisherDetail,
@@ -32,8 +35,11 @@ import {
   REPO_URL,
   SITE_ORIGIN,
   slugifyPublisher,
+  type SystemRequirementTier,
   type TierBadgeId,
 } from "../data/types.ts";
+
+import {computeOarsMinAge} from "../lib/oars.ts";
 
 const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
   gold: {
@@ -616,6 +622,8 @@ function parseMetainfo(filePath: string) {
   const captionsByIndex: Array<Record<string, string>> = [];
   const themesByIndex: Array<"light" | "dark" | null> = [];
   const metainfoVideos: CatalogVideo[] = [];
+  const oarsAttributes: Record<string, OarsIntensity> = {};
+  let hasContentRating = false;
   let license = "";
   let developer = "";
 
@@ -732,6 +740,16 @@ function parseMetainfo(filePath: string) {
         themesByIndex.push(theme);
         captionsByIndex.push(caps);
       }
+    } else if (tag === "content_rating") {
+      hasContentRating = true;
+      for (const ck of kids) {
+        if (nodeTag(ck) !== "content_attribute") continue;
+        const attrId = (nodeAttrs(ck)["@_id"] ?? "").trim();
+        const val = nodeText(nodeChildren(ck, "content_attribute")).toLowerCase();
+        if (attrId && (val === "mild" || val === "moderate" || val === "intense")) {
+          oarsAttributes[attrId] = val;
+        }
+      }
     } else if (tag === "releases") {
       for (const rk of kids) {
         if (nodeTag(rk) !== "release") continue;
@@ -784,6 +802,13 @@ function parseMetainfo(filePath: string) {
     captions: captionsByIndex,
     themes: themesByIndex,
     videos: metainfoVideos,
+    content_rating: hasContentRating
+      ? ({
+          type: "oars-1.1",
+          age: computeOarsMinAge(oarsAttributes),
+          attributes: oarsAttributes,
+        } satisfies CatalogContentRating)
+      : null,
   };
 }
 
@@ -1207,6 +1232,34 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
           }>;
           url?: string | null;
         } | null;
+        system_requirements?: {
+          minimum?: {
+            cpu?: string | null;
+            cpu_cores?: number | null;
+            ram?: string | null;
+            ram_gb?: number | null;
+            gpu?: string | null;
+            vram_gb?: number | null;
+            vulkan?: string | null;
+            opengl?: string | null;
+            storage?: string | null;
+            storage_gb?: number | null;
+          } | null;
+          recommended?: {
+            cpu?: string | null;
+            cpu_cores?: number | null;
+            ram?: string | null;
+            ram_gb?: number | null;
+            gpu?: string | null;
+            vram_gb?: number | null;
+            vulkan?: string | null;
+            opengl?: string | null;
+            storage?: string | null;
+            storage_gb?: number | null;
+          } | null;
+          note?: string | null;
+          note_i18n?: Record<string, string>;
+        } | null;
       };
     };
 
@@ -1437,6 +1490,71 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       };
     }
 
+    const parseReqTier = (
+      raw:
+        | {
+            cpu?: string | null;
+            cpu_cores?: number | null;
+            ram?: string | null;
+            ram_gb?: number | null;
+            gpu?: string | null;
+            vram_gb?: number | null;
+            vulkan?: string | null;
+            opengl?: string | null;
+            storage?: string | null;
+            storage_gb?: number | null;
+          }
+        | null
+        | undefined,
+    ): SystemRequirementTier | null => {
+      if (!raw || typeof raw !== "object") return null;
+      const tier: SystemRequirementTier = {};
+      if (typeof raw.cpu === "string" && raw.cpu.trim()) tier.cpu = raw.cpu.trim();
+      if (typeof raw.cpu_cores === "number" && Number.isFinite(raw.cpu_cores) && raw.cpu_cores > 0) {
+        tier.cpu_cores = raw.cpu_cores;
+      }
+      if (typeof raw.ram === "string" && raw.ram.trim()) tier.ram = raw.ram.trim();
+      if (typeof raw.ram_gb === "number" && Number.isFinite(raw.ram_gb) && raw.ram_gb > 0) {
+        tier.ram_gb = raw.ram_gb;
+      }
+      if (typeof raw.gpu === "string" && raw.gpu.trim()) tier.gpu = raw.gpu.trim();
+      if (typeof raw.vram_gb === "number" && Number.isFinite(raw.vram_gb) && raw.vram_gb > 0) {
+        tier.vram_gb = raw.vram_gb;
+      }
+      if (typeof raw.vulkan === "string" && raw.vulkan.trim()) tier.vulkan = raw.vulkan.trim();
+      if (typeof raw.opengl === "string" && raw.opengl.trim()) tier.opengl = raw.opengl.trim();
+      if (typeof raw.storage === "string" && raw.storage.trim()) tier.storage = raw.storage.trim();
+      if (typeof raw.storage_gb === "number" && Number.isFinite(raw.storage_gb) && raw.storage_gb > 0) {
+        tier.storage_gb = raw.storage_gb;
+      }
+      return Object.keys(tier).length > 0 ? tier : null;
+    };
+
+    const rawSysReq = meta.store?.system_requirements;
+    let systemRequirements: CatalogSystemRequirements | null = null;
+    if (rawSysReq && typeof rawSysReq === "object") {
+      const minimum = parseReqTier(rawSysReq.minimum);
+      const recommended = parseReqTier(rawSysReq.recommended);
+      if (minimum || recommended) {
+        const noteI18n: Record<string, string> = {};
+        if (rawSysReq.note_i18n && typeof rawSysReq.note_i18n === "object") {
+          for (const [loc, val] of Object.entries(rawSysReq.note_i18n)) {
+            if (typeof val === "string" && val.trim()) {
+              noteI18n[loc] = val.trim();
+            }
+          }
+        }
+        systemRequirements = {
+          ...(minimum ? {minimum} : {}),
+          ...(recommended ? {recommended} : {}),
+          ...(typeof rawSysReq.note === "string" && rawSysReq.note.trim()
+            ? {note: rawSysReq.note.trim()}
+            : {}),
+          ...(Object.keys(noteI18n).length > 0 ? {note_i18n: noteI18n} : {}),
+        };
+      }
+    }
+
     const validation: CatalogValidation = {
       ...meta.validation,
       disclosures,
@@ -1517,6 +1635,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       why_flatport: whyFlatport,
       ...(Object.keys(whyFlatportI18n).length > 0 ? {why_flatport_i18n: whyFlatportI18n} : {}),
       ...(pricing ? {pricing} : {}),
+      ...(systemRequirements ? {system_requirements: systemRequirements} : {}),
+      ...(info.content_rating ? {content_rating: info.content_rating} : {}),
       validation,
       icon: iconUrl,
       icon_path: iconPath,

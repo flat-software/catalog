@@ -119,21 +119,46 @@ export function useLocalCurrency(uiLocale: Locale): CurrencyCode {
   return currency;
 }
 
+const CURRENCY_ZERO: Record<CurrencyCode, string> = {
+  USD: "$0",
+  EUR: "€0",
+  GBP: "£0",
+  JPY: "¥0",
+  KRW: "₩0",
+  CNY: "¥0",
+};
+
+const EUR_TRAILING_LOCALES = new Set(["fr", "de", "es"]);
+
 export function formatZeroCurrency(
   currency: CurrencyCode,
-  displayLocale: string,
+  displayLocale?: string,
 ): string {
-  try {
-    return new Intl.NumberFormat(displayLocale, {
-      style: "currency",
-      currency,
-      currencyDisplay: "narrowSymbol",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(0);
-  } catch {
-    return "$0";
+  if (currency === "EUR" && displayLocale && EUR_TRAILING_LOCALES.has(displayLocale)) {
+    return "0 €";
   }
+  return CURRENCY_ZERO[currency] ?? "$0";
+}
+
+/**
+ * Format an official EUR price string using local European conventions in fr/de/es
+ * (e.g. "€9.99" -> "9,99 €", "€255" -> "255 €"), while keeping USD/GBP/JPY/KRW/CNY
+ * symbol-first (e.g. "$9.99", "¥1,050", "₩9,800").
+ */
+export function formatDisplayPrice(
+  raw: string,
+  displayLocale?: string,
+): string {
+  const trimmed = raw.trim();
+  if (
+    displayLocale &&
+    EUR_TRAILING_LOCALES.has(displayLocale) &&
+    trimmed.startsWith("€")
+  ) {
+    const numPart = trimmed.slice(1).trim().replace(".", ",");
+    return `${numPart} €`;
+  }
+  return trimmed;
 }
 
 export function inferCurrencyFromPrice(raw: string | null | undefined): CurrencyCode {

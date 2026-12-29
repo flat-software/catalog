@@ -8,6 +8,7 @@ import type {
 } from "../data/types";
 import {
   type CurrencyCode,
+  formatDisplayPrice,
   formatZeroCurrency,
   inferCurrencyFromPrice,
 } from "./currency";
@@ -104,7 +105,7 @@ export function formatPlanPrimaryPrice(
   }
   return {
     prefix: isFromPeriod(plan.period) ? i18n._(msg`From`) : null,
-    amount: resolvedAmount,
+    amount: formatDisplayPrice(resolvedAmount, displayLocale),
     suffix: formatPeriodSuffix(i18n, plan.period),
   };
 }

@@ -570,6 +570,15 @@ def parse_metainfo(metainfo_path: Path) -> dict:
                 seen_langs.add(norm)
                 languages.append(norm)
 
+    oars_attrs: dict[str, str] = {}
+    cr_el = root.find("content_rating")
+    if cr_el is not None:
+        for attr_el in cr_el.findall("content_attribute"):
+            attr_id = (attr_el.attrib.get("id") or "").strip()
+            attr_val = (attr_el.text or "").strip().lower()
+            if attr_id and attr_val in ("mild", "moderate", "intense"):
+                oars_attrs[attr_id] = attr_val
+
     releases = []
     for rel in root.findall("./releases/release")[:10]:
         notes_by_lang: dict[str, list[str]] = {}
@@ -648,6 +657,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         "captions": captions_by_index,
         "themes": themes_by_index,
         "videos": metainfo_videos,
+        "content_rating": {"type": "oars-1.1", "attributes": oars_attrs} if cr_el is not None else None,
     }
 
 
@@ -985,6 +995,12 @@ def main() -> int:
         )
         raw_pricing = (meta.get("store") or {}).get("pricing")
         pricing_out = raw_pricing if isinstance(raw_pricing, dict) and raw_pricing.get("model") else None
+        raw_sysreq = (meta.get("store") or {}).get("system_requirements")
+        sysreq_out = (
+            raw_sysreq
+            if isinstance(raw_sysreq, dict) and (raw_sysreq.get("minimum") or raw_sysreq.get("recommended"))
+            else None
+        )
 
         slug = app_id.lower()
         flatpakref_path = f"/apps/{slug}.flatpakref"
@@ -1025,6 +1041,8 @@ def main() -> int:
             "why_flatport": why_flatport,
             "why_flatport_i18n": why_flatport_i18n,
             **({"pricing": pricing_out} if pricing_out else {}),
+            **({"system_requirements": sysreq_out} if sysreq_out else {}),
+            **({"content_rating": info["content_rating"]} if info.get("content_rating") else {}),
             "validation": val,
             "installed_size": installed_size,
             "download_size": download_size,
