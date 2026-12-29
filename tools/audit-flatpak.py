@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import BinaryIO
@@ -609,6 +610,23 @@ def run_manifest_check(base: str, head: str) -> int:
     return 0
 
 
+def find_forbidden_flathub_keys_in_metainfo_xml(xml_text: str) -> list[str]:
+    """Return any flathub::* keys declared in <custom> or legacy <metadata> of AppStream XML."""
+    found: list[str] = []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        for m in re.finditer(r'key\s*=\s*["\'](flathub::[^"\']+)["\']', xml_text, re.IGNORECASE):
+            found.append(m.group(1))
+        return sorted(set(found))
+    for container_tag in ("custom", "metadata"):
+        for el in root.findall(f".//{container_tag}/value"):
+            key = (el.get("key") or "").strip()
+            if key.lower().startswith("flathub::"):
+                found.append(f"<{container_tag}>:{key}")
+    return sorted(set(found))
+
+
 def run_ostree_audit(
     repo_dir: Path,
     app_id: str,
@@ -656,7 +674,7 @@ def run_ostree_audit(
             f"(export PNG icons only): {', '.join(exported_scalable_svgs)}"
         )
 
-    # Defense in depth: reject spoofed flathub::verification::* keys in compiled AppStream XML
+    # Defense in depth: reject EVERY flathub::* key in <custom> or <metadata> of compiled AppStream XML
     for mi_rel in (
         f"/export/share/metainfo/{app_id}.metainfo.xml",
         f"/export/share/appdata/{app_id}.appdata.xml",
@@ -667,10 +685,13 @@ def run_ostree_audit(
             capture_output=True,
             text=True,
         )
-        if mi_cat.returncode == 0 and "flathub::verification::" in mi_cat.stdout:
-            errors.append(
-                f"{app_id} ({arch}): compiled {mi_rel} must not contain flathub::verification::* keys"
-            )
+        if mi_cat.returncode == 0:
+            bad_keys = find_forbidden_flathub_keys_in_metainfo_xml(mi_cat.stdout)
+            if bad_keys:
+                errors.append(
+                    f"{app_id} ({arch}): compiled {mi_rel} contains forbidden flathub::* key(s): "
+                    f"{', '.join(bad_keys)}"
+                )
 
     electron_ver = detect_electron_version_from_ostree(repo_dir, ref)
     electron_eol = False
@@ -818,6 +839,33 @@ org.freedesktop.Flatpak=talk
         "/export/share/icons/hicolor/scalable/apps/org.example.Test.svg",
         "/export/share/icons/hicolor/scalable/apps/org.example.Link.svg",
     ]
+
+    # 7. Reject flathub::* keys in both <custom> and legacy <metadata>
+    spoofed_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.Test</id>
+  <custom>
+    <value key="FlatPort::tier">gold</value>
+    <value key="flathub::verification::verified">true</value>
+  </custom>
+  <metadata>
+    <value key="flathub::verification::website">evil.example</value>
+    <value key="Flathub::other">1</value>
+  </metadata>
+</component>
+"""
+    assert find_forbidden_flathub_keys_in_metainfo_xml(spoofed_xml) == [
+        "<custom>:flathub::verification::verified",
+        "<metadata>:Flathub::other",
+        "<metadata>:flathub::verification::website",
+    ]
+    clean_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.example.Test</id>
+  <custom><value key="FlatPort::tier">gold</value></custom>
+</component>
+"""
+    assert find_forbidden_flathub_keys_in_metainfo_xml(clean_xml) == []
 
     print("audit-flatpak.py self-test passed.")
     return 0

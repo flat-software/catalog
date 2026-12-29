@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import gzip
 import json
 import os
 import re
@@ -21,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 COMMIT_MAP_FILENAME = "flatport-commit-map.json"
@@ -304,6 +306,135 @@ def snapshot_metadata_on_r2(state_repo: Path, r2_uri: str, endpoint_url: str) ->
         run(["aws", "s3", "sync", str(state_repo / "refs"), f"{snap_uri}/refs", "--endpoint-url", endpoint_url], env=env)
 
 
+def sanitize_appstream_xml(xml_bytes: bytes) -> tuple[bytes, list[str]]:
+    """Strip EVERY package-supplied flathub::* key from <custom> and <metadata> in AppStream XML.
+
+    Flatport does not currently grant publisher verification to any catalog app;
+    when Flatport governance grants publisher verification in the future, it must
+    be injected solely after this sanitization pass from a trusted governance file.
+    """
+    root = ET.fromstring(xml_bytes)
+    stripped: list[str] = []
+
+    for comp in root.findall(".//component"):
+        comp_id = (comp.findtext("id") or "<unknown>").strip()
+        for container_tag in ("custom", "metadata"):
+            for container in list(comp.findall(container_tag)):
+                for val_el in list(container.findall("value")):
+                    key = (val_el.get("key") or "").strip()
+                    if key.lower().startswith("flathub::"):
+                        stripped.append(f"{comp_id}:<{container_tag}>:{key}")
+                        container.remove(val_el)
+                if len(container) == 0:
+                    comp.remove(container)
+
+    if not stripped:
+        return xml_bytes, []
+
+    out = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    if not out.endswith(b"\n"):
+        out += b"\n"
+    return out, stripped
+
+
+def verify_no_untrusted_flathub_keys_in_xml(xml_bytes: bytes) -> list[str]:
+    """Return any flathub::* keys remaining in <custom> or <metadata> of AppStream XML."""
+    root = ET.fromstring(xml_bytes)
+    remaining: list[str] = []
+    for comp in root.findall(".//component"):
+        comp_id = (comp.findtext("id") or "<unknown>").strip()
+        for container_tag in ("custom", "metadata"):
+            for val_el in comp.findall(f"{container_tag}/value"):
+                key = (val_el.get("key") or "").strip()
+                if key.lower().startswith("flathub::"):
+                    remaining.append(f"{comp_id}:<{container_tag}>:{key}")
+    return remaining
+
+
+def sanitize_appstream_branches(
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    title: str,
+) -> list[str]:
+    """Strip EVERY flathub::* key from all appstream/* and appstream2/* OSTree branches."""
+    appstream_refs = [
+        r for r in list_refs(state_repo) if r.startswith(("appstream/", "appstream2/"))
+    ]
+    all_stripped: list[str] = []
+    any_modified = False
+
+    for ref in appstream_refs:
+        with tempfile.TemporaryDirectory(prefix="flatport-appstream-sanitize-") as td:
+            checkout_dir = Path(td) / "tree"
+            run(["ostree", f"--repo={state_repo}", "checkout", "-U", ref, str(checkout_dir)])
+            ref_modified = False
+
+            for rel_name, is_gzip in (("appstream.xml.gz", True), ("appstream.xml", False)):
+                target = checkout_dir / rel_name
+                if not target.is_file():
+                    continue
+                raw = gzip.decompress(target.read_bytes()) if is_gzip else target.read_bytes()
+                cleaned, stripped = sanitize_appstream_xml(raw)
+                if stripped:
+                    all_stripped.extend(f"{ref}:{item}" for item in stripped)
+                    ref_modified = True
+                    if is_gzip:
+                        target.write_bytes(gzip.compress(cleaned, mtime=0))
+                    else:
+                        target.write_bytes(cleaned)
+
+            if ref_modified:
+                any_modified = True
+                commit_cmd = [
+                    "ostree",
+                    f"--repo={state_repo}",
+                    "commit",
+                    f"--branch={ref}",
+                    "--canonical-permissions",
+                    "--subject=Sanitize AppStream metadata (strip untrusted flathub::* keys)",
+                ]
+                for key in gpg_keys:
+                    commit_cmd.append(f"--gpg-sign={key}")
+                if gpg_homedir:
+                    commit_cmd.append(f"--gpg-homedir={gpg_homedir}")
+                commit_cmd.append(str(checkout_dir))
+                run(commit_cmd)
+
+        # Post-condition: read back the published branch from OSTree and assert 0 flathub::* keys remain.
+        for rel_name, is_gzip in (("appstream.xml.gz", True), ("appstream.xml", False)):
+            cat = subprocess.run(
+                ["ostree", f"--repo={state_repo}", "cat", ref, f"/{rel_name}"],
+                capture_output=True,
+            )
+            if cat.returncode != 0:
+                continue
+            raw = gzip.decompress(cat.stdout) if is_gzip else cat.stdout
+            leftover = verify_no_untrusted_flathub_keys_in_xml(raw)
+            if leftover:
+                raise RuntimeError(
+                    f"Refusing to publish {ref}/{rel_name}: untrusted flathub::* keys remain: {leftover}"
+                )
+
+    if any_modified:
+        print(f"Stripped {len(all_stripped)} untrusted flathub::* key(s) from AppStream branches: {all_stripped}", flush=True)
+        # Re-sign summary & indexed summaries without overwriting our sanitized appstream branches
+        summary_cmd = [
+            "flatpak",
+            "build-update-repo",
+            "--no-update-appstream",
+            f"--title={title}",
+        ]
+        for key in gpg_keys:
+            summary_cmd.append(f"--gpg-sign={key}")
+        if gpg_homedir:
+            summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
+        summary_cmd.append(str(state_repo))
+        run(summary_cmd)
+
+    return all_stripped
+
+
 def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str | None, prune_depth: int, title: str, pub_keyring: Path | None = None) -> None:
     cmd = [
         "flatpak",
@@ -319,6 +450,7 @@ def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str
         cmd.append(f"--gpg-homedir={gpg_homedir}")
     cmd.append(str(state_repo))
     run(cmd)
+    sanitize_appstream_branches(state_repo, gpg_keys, gpg_homedir, title)
     verify_repo_integrity(state_repo, pub_keyring)
     write_commit_map(state_repo)
 
@@ -570,6 +702,31 @@ def run_self_test() -> int:
         tree = tmp / "tree"
         (tree / "files").mkdir(parents=True)
         (tree / "files" / "hello.txt").write_text("hello\n", encoding="utf-8")
+        (tree / "export" / "share" / "app-info" / "xmls").mkdir(parents=True)
+        # Inject spoofed flathub::* keys in BOTH <custom> and legacy <metadata> to prove the
+        # publisher strips every single one before the signed AppStream list is finalized.
+        spoofed_appstream = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<components version="0.8" origin="flatpak">\n'
+            '  <component type="desktop-application">\n'
+            '    <id>org.example.Test.desktop</id>\n'
+            '    <name>Test App</name>\n'
+            '    <summary>Test summary</summary>\n'
+            '    <custom>\n'
+            '      <value key="FlatPort::tier">gold</value>\n'
+            '      <value key="flathub::verification::verified">true</value>\n'
+            '      <value key="flathub::verification::website">spoofed.example</value>\n'
+            '    </custom>\n'
+            '    <metadata>\n'
+            '      <value key="flathub::verification::login_name">spoofed</value>\n'
+            '      <value key="Flathub::arbitrary">bad</value>\n'
+            '    </metadata>\n'
+            '  </component>\n'
+            '</components>\n'
+        ).encode("utf-8")
+        (tree / "export" / "share" / "app-info" / "xmls" / "org.example.Test.xml.gz").write_bytes(
+            gzip.compress(spoofed_appstream, mtime=0)
+        )
         (tree / "metadata").write_text("[Application]\nname=org.example.Test\n", encoding="utf-8")
         ref = "app/org.example.Test/x86_64/stable"
         run(["ostree", f"--repo={src_repo}", "commit", "-b", ref, str(tree)])
@@ -581,6 +738,21 @@ def run_self_test() -> int:
         rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
         update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
+        # Verify published signed appstream2/x86_64 has ZERO flathub::* keys and kept FlatPort::tier
+        as_refs = [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]
+        assert as_refs, "expected flatpak build-update-repo to generate appstream branch(es)"
+        for as_ref in as_refs:
+            cat = subprocess.run(
+                ["ostree", f"--repo={repo}", "cat", as_ref, "/appstream.xml.gz"],
+                capture_output=True,
+                check=True,
+            )
+            pub_xml = gzip.decompress(cat.stdout)
+            assert verify_no_untrusted_flathub_keys_in_xml(pub_xml) == [], (
+                f"flathub::* key leaked into published {as_ref}"
+            )
+            assert b"flathub::" not in pub_xml.lower(), f"raw flathub:: token leaked into {as_ref}"
+            assert b"FlatPort::tier" in pub_xml, f"expected FlatPort::tier preserved in {as_ref}"
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
         assert (repo / "summary.sig").is_file()
         cmap_path = repo / COMMIT_MAP_FILENAME
