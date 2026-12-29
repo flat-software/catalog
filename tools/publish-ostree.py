@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import gzip
+import importlib.util
 import json
 import os
 import re
@@ -310,8 +311,35 @@ def snapshot_metadata_on_r2(state_repo: Path, r2_uri: str, endpoint_url: str) ->
         run(["aws", "s3", "sync", str(state_repo / "refs"), f"{snap_uri}/refs", "--endpoint-url", endpoint_url], env=env)
 
 
-def sanitize_appstream_xml(xml_bytes: bytes) -> tuple[bytes, list[str]]:
-    """Strip EVERY package-supplied flathub::* key from <custom> and <metadata> in AppStream XML.
+def load_catalog_flatport_custom(apps_dir: Path | None) -> dict[str, dict[str, str]]:
+    """Load authoritative FlatPort::* <custom> values for every catalog app from apps/*/flatport.json."""
+    if not apps_dir or not apps_dir.is_dir():
+        return {}
+    helper_path = Path(__file__).resolve().parent / "sync-metainfo-custom.py"
+    if not helper_path.is_file():
+        return {}
+    spec = importlib.util.spec_from_file_location("_sync_metainfo_custom", helper_path)
+    if spec is None or spec.loader is None:
+        return {}
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    expected_fn = getattr(mod, "expected_custom_values")
+    out: dict[str, dict[str, str]] = {}
+    for app_dir in sorted(apps_dir.iterdir()):
+        meta_path = app_dir / "flatport.json"
+        if not app_dir.is_dir() or not meta_path.is_file():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        out[app_dir.name] = expected_fn(meta)
+    return out
+
+
+def sanitize_appstream_xml(
+    xml_bytes: bytes,
+    catalog_custom: dict[str, dict[str, str]] | None = None,
+) -> tuple[bytes, list[str], int]:
+    """Strip EVERY package-supplied flathub::* key from <custom> and <metadata> in AppStream XML,
+    and synchronize authoritative FlatPort::* <custom> keys from catalog flatport.json when provided.
 
     Flatport does not currently grant publisher verification to any catalog app;
     when Flatport governance grants publisher verification in the future, it must
@@ -319,6 +347,7 @@ def sanitize_appstream_xml(xml_bytes: bytes) -> tuple[bytes, list[str]]:
     """
     root = ET.fromstring(xml_bytes)
     stripped: list[str] = []
+    synced_components = 0
 
     for comp in root.findall(".//component"):
         comp_id = (comp.findtext("id") or "<unknown>").strip()
@@ -332,13 +361,38 @@ def sanitize_appstream_xml(xml_bytes: bytes) -> tuple[bytes, list[str]]:
                 if len(container) == 0:
                     comp.remove(container)
 
-    if not stripped:
-        return xml_bytes, []
+        if catalog_custom:
+            app_key = comp_id if comp_id in catalog_custom else comp_id.removesuffix(".desktop")
+            expected = catalog_custom.get(app_key)
+            if expected is not None:
+                custom_el = comp.find("custom")
+                current_fp: dict[str, str] = {}
+                if custom_el is not None:
+                    for val_el in custom_el.findall("value"):
+                        k = (val_el.get("key") or "").strip()
+                        if k.startswith("FlatPort::"):
+                            current_fp[k] = (val_el.text or "").strip()
+                if current_fp != expected:
+                    if custom_el is None:
+                        custom_el = ET.SubElement(comp, "custom")
+                    for val_el in list(custom_el.findall("value")):
+                        k = (val_el.get("key") or "").strip()
+                        if k.startswith("FlatPort::"):
+                            custom_el.remove(val_el)
+                    for k, v in expected.items():
+                        new_el = ET.SubElement(custom_el, "value", {"key": k})
+                        new_el.text = v
+                    if len(custom_el) == 0:
+                        comp.remove(custom_el)
+                    synced_components += 1
+
+    if not stripped and synced_components == 0:
+        return xml_bytes, [], 0
 
     out = ET.tostring(root, encoding="utf-8", xml_declaration=True)
     if not out.endswith(b"\n"):
         out += b"\n"
-    return out, stripped
+    return out, stripped, synced_components
 
 
 def verify_no_untrusted_flathub_keys_in_xml(xml_bytes: bytes) -> list[str]:
@@ -360,12 +414,14 @@ def sanitize_appstream_branches(
     gpg_keys: list[str],
     gpg_homedir: str | None,
     title: str,
+    catalog_custom: dict[str, dict[str, str]] | None = None,
 ) -> list[str]:
-    """Strip EVERY flathub::* key from all appstream/* and appstream2/* OSTree branches."""
+    """Strip EVERY flathub::* key and sync authoritative FlatPort::* keys across all appstream/* and appstream2/* branches."""
     appstream_refs = [
         r for r in list_refs(state_repo) if r.startswith(("appstream/", "appstream2/"))
     ]
     all_stripped: list[str] = []
+    total_synced = 0
     any_modified = False
 
     for ref in appstream_refs:
@@ -379,9 +435,10 @@ def sanitize_appstream_branches(
                 if not target.is_file():
                     continue
                 raw = gzip.decompress(target.read_bytes()) if is_gzip else target.read_bytes()
-                cleaned, stripped = sanitize_appstream_xml(raw)
-                if stripped:
+                cleaned, stripped, synced = sanitize_appstream_xml(raw, catalog_custom=catalog_custom)
+                if stripped or synced > 0:
                     all_stripped.extend(f"{ref}:{item}" for item in stripped)
+                    total_synced += synced
                     ref_modified = True
                     if is_gzip:
                         target.write_bytes(gzip.compress(cleaned, mtime=0))
@@ -396,7 +453,7 @@ def sanitize_appstream_branches(
                     "commit",
                     f"--branch={ref}",
                     "--canonical-permissions",
-                    "--subject=Sanitize AppStream metadata (strip untrusted flathub::* keys)",
+                    "--subject=Sanitize and sync FlatPort AppStream metadata",
                 ]
                 for key in gpg_keys:
                     commit_cmd.append(f"--gpg-sign={key}")
@@ -421,7 +478,10 @@ def sanitize_appstream_branches(
                 )
 
     if any_modified:
-        print(f"Stripped {len(all_stripped)} untrusted flathub::* key(s) from AppStream branches: {all_stripped}", flush=True)
+        if all_stripped:
+            print(f"Stripped {len(all_stripped)} untrusted flathub::* key(s) from AppStream branches: {all_stripped}", flush=True)
+        if total_synced:
+            print(f"Synchronized FlatPort::* custom metadata for {total_synced} AppStream component entry(ies).", flush=True)
         # Re-sign summary & indexed summaries without overwriting our sanitized appstream branches
         summary_cmd = [
             "flatpak",
@@ -439,7 +499,15 @@ def sanitize_appstream_branches(
     return all_stripped
 
 
-def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str | None, prune_depth: int, title: str, pub_keyring: Path | None = None) -> None:
+def update_repo_metadata(
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    prune_depth: int,
+    title: str,
+    pub_keyring: Path | None = None,
+    catalog_custom: dict[str, dict[str, str]] | None = None,
+) -> None:
     cmd = [
         "flatpak",
         "build-update-repo",
@@ -454,7 +522,7 @@ def update_repo_metadata(state_repo: Path, gpg_keys: list[str], gpg_homedir: str
         cmd.append(f"--gpg-homedir={gpg_homedir}")
     cmd.append(str(state_repo))
     run(cmd)
-    sanitize_appstream_branches(state_repo, gpg_keys, gpg_homedir, title)
+    sanitize_appstream_branches(state_repo, gpg_keys, gpg_homedir, title, catalog_custom=catalog_custom)
     verify_repo_integrity(state_repo, pub_keyring)
     write_commit_map(state_repo)
 
@@ -724,7 +792,7 @@ def run_self_test() -> int:
             '    <name>Test App</name>\n'
             '    <summary>Test summary</summary>\n'
             '    <custom>\n'
-            '      <value key="FlatPort::tier">gold</value>\n'
+            '      <value key="FlatPort::tier">pending</value>\n'
             '      <value key="flathub::verification::verified">true</value>\n'
             '      <value key="flathub::verification::website">spoofed.example</value>\n'
             '    </custom>\n'
@@ -748,9 +816,16 @@ def run_self_test() -> int:
         assert second_count == 0, f"expected no-op re-import count 0, got {second_count}"
         rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
-        update_repo_metadata(repo, [fpr], str(gnupg), prune_depth=4, title="flat test")
+        update_repo_metadata(
+            repo,
+            [fpr],
+            str(gnupg),
+            prune_depth=4,
+            title="flat test",
+            catalog_custom={"org.example.Test": {"FlatPort::tier": "gold", "FlatPort::sandbox": "strict"}},
+        )
         # Verify published signed appstream/x86_64 (appstream.xml.gz) and appstream2/x86_64 (appstream.xml)
-        # have ZERO flathub::* keys and kept FlatPort::tier
+        # have ZERO flathub::* keys and synced FlatPort::tier from pending -> gold
         as_refs = [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]
         assert as_refs, "expected flatpak build-update-repo to generate appstream branch(es)"
         checked_xml_count = 0
@@ -767,7 +842,12 @@ def run_self_test() -> int:
                     f"flathub::* key leaked into published {as_ref}/{rel_name}"
                 )
                 assert b"flathub::" not in pub_xml.lower(), f"raw flathub:: token leaked into {as_ref}/{rel_name}"
-                assert b"FlatPort::tier" in pub_xml, f"expected FlatPort::tier preserved in {as_ref}/{rel_name}"
+                assert b'<value key="FlatPort::tier">gold</value>' in pub_xml, (
+                    f"expected FlatPort::tier synced to gold in {as_ref}/{rel_name}"
+                )
+                assert b'<value key="FlatPort::sandbox">strict</value>' in pub_xml, (
+                    f"expected FlatPort::sandbox synced to strict in {as_ref}/{rel_name}"
+                )
                 checked_xml_count += 1
         assert checked_xml_count >= 2, f"expected both appstream and appstream2 XMLs checked, got {checked_xml_count}"
         assert (repo / "summary.idx").is_file() or (repo / "summary").is_file()
@@ -898,7 +978,16 @@ def main() -> int:
         print("All built refs are unchanged; skipping metadata update and R2 upload.")
         return 0
 
-    update_repo_metadata(args.state_dir, gpg_keys, args.gpg_homedir, args.prune_depth, args.title, pub_keyring)
+    catalog_custom = load_catalog_flatport_custom(Path(__file__).resolve().parent.parent / "apps")
+    update_repo_metadata(
+        args.state_dir,
+        gpg_keys,
+        args.gpg_homedir,
+        args.prune_depth,
+        args.title,
+        pub_keyring,
+        catalog_custom=catalog_custom,
+    )
 
     if args.r2_uri and args.r2_endpoint:
         upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
