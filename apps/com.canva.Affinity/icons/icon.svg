@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Flatport shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Official Affinity by Canva Sulu lime full-bleed background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="#a7f175"/>
+
+    <!-- 2. Official Affinity 3 lowercase serif 'a' logomark optically centered inside 96..928 safe zone -->
+    <g transform="translate(72 72) scale(3.6666667)">
+      <path d="M112.908,165.979c-10.413,0 -17.037,-6.317 -17.037,-14.329c0,-34.287 90.164,-41.151 90.164,-77.563c0,-22.213 -25.731,-31.787 -58.577,-31.787c-19.98,0 -42.571,3.698 -63.552,10.315l0,43.438c30.919,-22.52 65.272,-32.16 87.4,-32.16c13.914,0 23.355,3.882 23.355,10.838c0,28.658 -124.353,24.117 -124.353,86.042c0,23.736 16.321,37.335 39.283,37.335c34.732,0 61.003,-33.753 80.657,-74.897l3.982,1.43c-10.351,25.143 -31.771,52.712 -35.943,70.434l44.715,0l0,-91.685l-10.327,0c-14.99,32.574 -36.957,62.59 -59.767,62.59" fill="#0e1318" fill-rule="nonzero"/>
+    </g>
+
+    <!-- 3. Subtle outer-boundary hairline on 72..952 (3.5px inner stroke; cropped cleanly at 96..928) -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="#000000" stroke-opacity="0.06" stroke-width="7"/>
+  </g>
+</svg>
