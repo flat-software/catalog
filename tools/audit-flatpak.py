@@ -622,6 +622,22 @@ def run_ostree_audit(
     if updaters:
         errors.append(f"{app_id} ({arch}): unstripped auto-updater config(s) in built Flatpak: {', '.join(updaters)}")
 
+    # Defense in depth: reject spoofed flathub::verification::* keys in compiled AppStream XML
+    for mi_rel in (
+        f"/export/share/metainfo/{app_id}.metainfo.xml",
+        f"/export/share/appdata/{app_id}.appdata.xml",
+        f"/files/share/metainfo/{app_id}.metainfo.xml",
+    ):
+        mi_cat = subprocess.run(
+            ["ostree", f"--repo={repo_dir}", "cat", ref, mi_rel],
+            capture_output=True,
+            text=True,
+        )
+        if mi_cat.returncode == 0 and "flathub::verification::" in mi_cat.stdout:
+            errors.append(
+                f"{app_id} ({arch}): compiled {mi_rel} must not contain flathub::verification::* keys"
+            )
+
     electron_ver = detect_electron_version_from_ostree(repo_dir, ref)
     electron_eol = False
     if electron_ver:
