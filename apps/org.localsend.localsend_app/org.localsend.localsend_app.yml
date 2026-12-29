@@ -6,10 +6,8 @@ command: localsend
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --filesystem=xdg-download
   - --system-talk-name=org.freedesktop.NetworkManager

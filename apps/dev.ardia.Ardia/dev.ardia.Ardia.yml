@@ -8,10 +8,8 @@ command: ardia
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --socket=pulseaudio
   - --socket=cups
   - --socket=pcsc

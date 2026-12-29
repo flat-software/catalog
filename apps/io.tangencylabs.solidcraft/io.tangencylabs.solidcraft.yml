@@ -6,9 +6,7 @@ command: solidcraft
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --filesystem=/run/spnav.sock
 

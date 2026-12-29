@@ -6,9 +6,7 @@ command: lightcraft
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --talk-name=org.a11y.Bus
   - --env=XCURSOR_PATH=~/.icons:/run/host/user-share/icons:/run/host/share/icons:/app/share/icons:/usr/share/icons:/usr/share/runtime/share/icons:~/.cursors

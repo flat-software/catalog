@@ -6,9 +6,7 @@ command: materialcraft
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --filesystem=xdg-data/craft-fonts:ro
 

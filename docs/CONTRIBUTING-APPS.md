@@ -39,7 +39,7 @@ apps/<app-id>/
     - `--socket=session-bus` and `--socket=system-bus` (unrestricted D-Bus access)
   - **Disclosed elevated permissions (capped at Silver / Compatible, never Gold):**
     - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` for developer tools/IDEs) — **must** set `validation.sandbox: "disclosed"` and include `"host-command-access"` in `validation.disclosures` so it is prominently flagged on the app's page.
-  - **Native Wayland first:** Prefer `--socket=wayland` paired with `--socket=fallback-x11`. Never grant unconditional `--socket=x11` on an app marked `validation.wayland: "native"`.
+  - **Wayland-only for Wayland-native apps:** Grant only `--socket=wayland` (never `--socket=fallback-x11`, `--socket=x11`, or `--share=ipc`) on apps marked `validation.wayland: "native"`. Reserve `--socket=x11` + `--share=ipc` strictly for `validation.wayland: "xwayland-required"` apps.
 - **Supported (non-EOL) runtimes only:**
   - Use an actively supported runtime branch enforced by `tools/audit-flatpak.py` (prefer the latest branch):
     - `org.freedesktop.Platform`: `25.08`, **`26.08`**

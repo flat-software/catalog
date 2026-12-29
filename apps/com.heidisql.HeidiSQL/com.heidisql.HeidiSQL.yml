@@ -6,10 +6,8 @@ command: heidisql
 separate-locales: false
 
 finish-args:
-  - --share=ipc
   - --share=network
   - --socket=wayland
-  - --socket=fallback-x11
   - --device=dri
   - --env=MARIADB_PLUGIN_DIR=/app/lib/mariadb/plugin
 

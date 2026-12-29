@@ -1,0 +1,46 @@
+app-id: io.github.exo273.HelionSheets
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: helion-sheets
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/helion-sheets/cargo
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: helion-sheets
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked --offline
+      - install -Dm755 target/release/helion-sheets /app/bin/helion-sheets
+      - install -Dm644 io.github.exo273.HelionSheets.desktop /app/share/applications/io.github.exo273.HelionSheets.desktop
+      - install -Dm644 io.github.exo273.HelionSheets.metainfo.xml /app/share/metainfo/io.github.exo273.HelionSheets.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.exo273.HelionSheets.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionSheets.png
+    sources:
+      - type: archive
+        url: https://github.com/exo273/helion-sheets/archive/refs/tags/v1.0.0-rc.23.3.tar.gz
+        sha256: 6d35933b71a070001c645ee8e621efe05149245ef98f982d40c19d2124908841
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/exo273/helion-sheets/releases
+          version-query: .[0].tag_name | ltrimstr("v")
+          url-query: '"https://github.com/exo273/helion-sheets/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: io.github.exo273.HelionSheets.desktop
+      - type: file
+        path: io.github.exo273.HelionSheets.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

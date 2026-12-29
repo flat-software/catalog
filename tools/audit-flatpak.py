@@ -210,13 +210,18 @@ def check_permissions_against_policy(
             if pat.search(perm):
                 errors.append(f"{app_id}: forbidden permission {perm!r} ({reason})")
 
+        if wayland == "native" and perm in ("--socket=fallback-x11", "--share=ipc"):
+            errors.append(
+                f"{app_id}: compiled metadata grants {perm!r} but validation.wayland is 'native' (Wayland-native apps must be Wayland-only without X11 fallback or shared SysV IPC)"
+            )
+
         if strict_disclosures:
             for pat, required_codes, desc in SENSITIVE_PERMISSION_DISCLOSURES:
                 if pat.search(perm):
-                    # Allow --socket=x11 only when wayland is xwayland-required, or fallback-x11
+                    # Allow --socket=x11 only when wayland is xwayland-required
                     if perm == "--socket=x11" and wayland == "native":
                         errors.append(
-                            f"{app_id}: compiled metadata grants {perm!r} but validation.wayland is 'native' (use fallback-x11 or mark xwayland-required)"
+                            f"{app_id}: compiled metadata grants {perm!r} but validation.wayland is 'native' (drop --socket=x11 or mark xwayland-required)"
                         )
                     elif not (disclosures & required_codes):
                         errors.append(
@@ -771,6 +776,9 @@ org.freedesktop.Flatpak=talk
     errs = check_permissions_against_policy("org.example.Test", parsed["permissions"], fake_app_meta)
     assert any("filesystem=host" in e for e in errs)
     assert any("flatpak-spawn" in e for e in errs)
+    assert any("fallback-x11" in e for e in errs)
+    assert any("share=ipc" in e for e in errs)
+    assert not check_permissions_against_policy("org.example.Test", ["--socket=wayland", "--device=dri"], fake_app_meta)
 
     # 3. Undisclosed sensitive permissions rejected, disclosed accepted
     keyring_only = ["--talk-name=org.freedesktop.secrets"]

@@ -1,0 +1,52 @@
+app-id: io.github.exo273.HelionNotes
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: helion-notes
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/helion-notes/cargo
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - name: helion-notes
+    buildsystem: simple
+    build-commands:
+      - mkdir -p .flatpak-lib
+      - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
+      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline
+      - install -Dm755 target/release/helion-notes /app/bin/helion-notes
+      - install -Dm644 io.github.exo273.HelionNotes.desktop /app/share/applications/io.github.exo273.HelionNotes.desktop
+      - install -Dm644 io.github.exo273.HelionNotes.metainfo.xml /app/share/metainfo/io.github.exo273.HelionNotes.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.exo273.HelionNotes.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionNotes.png
+      - mkdir -p /app/bin/engines
+      - cp -a engines/assets engines/licenses /app/bin/engines/
+      - install -Dm644 icons/LICENSE-Lucide /app/share/licenses/io.github.exo273.HelionNotes/Lucide
+    sources:
+      - type: archive
+        url: https://github.com/exo273/helion-notes/archive/refs/tags/v1.0.0-rc.2.tar.gz
+        sha256: f105729f672686b4e055d431e55ea5519d775c099fd8cd75469565da0137923e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/exo273/helion-notes/releases
+          version-query: .[0].tag_name | ltrimstr("v")
+          url-query: '"https://github.com/exo273/helion-notes/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: io.github.exo273.HelionNotes.desktop
+      - type: file
+        path: io.github.exo273.HelionNotes.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
