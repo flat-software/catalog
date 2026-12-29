@@ -1,5 +1,5 @@
 import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
-import {type FC, useEffect, useMemo, useState} from "react";
+import {type FC, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogScreenshot} from "../data/types";
 import {useLocale} from "../lib/i18n";
@@ -34,12 +34,59 @@ const StageFrame = tiwi.div`
   to-zinc-950
 `;
 
+const ScrollTrack = tiwi.div`
+  flex
+  size-full
+  overflow-x-auto
+  overflow-y-hidden
+  snap-x
+  snap-mandatory
+  overscroll-x-contain
+  [scrollbar-width:none]
+  [&::-webkit-scrollbar]:hidden
+`;
+
+const Slide = tiwi.div`
+  relative
+  size-full
+  shrink-0
+  basis-full
+  snap-center
+  snap-always
+`;
+
 const StageImage = tiwi.img`
-  absolute
-  inset-0
   size-full
   object-contain
   cursor-zoom-in
+  select-none
+`;
+
+const LightboxTrack = tiwi.div`
+  pointer-events-auto
+  flex
+  size-full
+  overflow-x-auto
+  overflow-y-hidden
+  snap-x
+  snap-mandatory
+  overscroll-x-contain
+  [scrollbar-width:none]
+  [&::-webkit-scrollbar]:hidden
+`;
+
+const LightboxSlide = tiwi.div`
+  flex
+  size-full
+  shrink-0
+  basis-full
+  snap-center
+  snap-always
+  items-center
+  justify-center
+  px-4
+  py-16
+  sm:px-14
 `;
 
 const NavArrow = tiwi(ButtonBase)`
@@ -231,11 +278,99 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const lightboxTrackRef = useRef<HTMLDivElement | null>(null);
+  const thumbRefs = useRef<(HTMLElement | null)[]>([]);
+  const scrollRafRef = useRef<number | null>(null);
+  const lightboxRafRef = useRef<number | null>(null);
+  const indexRef = useRef(index);
+  indexRef.current = index;
+
   const hasMultiple = orderedScreenshots.length > 1;
+  const count = orderedScreenshots.length;
+
+  const scrollTrackTo = useCallback(
+    (el: HTMLDivElement | null, target: number, behavior: ScrollBehavior) => {
+      if (!el) {
+        return;
+      }
+      const width = el.clientWidth;
+      if (width <= 0) {
+        return;
+      }
+      el.scrollTo({left: target * width, behavior});
+    },
+    []
+  );
+
+  const goTo = useCallback(
+    (target: number, behavior: ScrollBehavior = "smooth") => {
+      if (count === 0) {
+        return;
+      }
+      const normalized = ((target % count) + count) % count;
+      setIndex(normalized);
+      scrollTrackTo(trackRef.current, normalized, behavior);
+      if (lightboxOpen) {
+        scrollTrackTo(lightboxTrackRef.current, normalized, behavior);
+      }
+    },
+    [count, lightboxOpen, scrollTrackTo]
+  );
 
   useEffect(() => {
     setIndex(0);
+    if (trackRef.current) {
+      trackRef.current.scrollLeft = 0;
+    }
+    if (lightboxTrackRef.current) {
+      lightboxTrackRef.current.scrollLeft = 0;
+    }
   }, [resolved, screenshots]);
+
+  // Keep active slide aligned if the viewport resizes
+  useEffect(() => {
+    const onResize = () => {
+      scrollTrackTo(trackRef.current, indexRef.current, "instant");
+      if (lightboxOpen) {
+        scrollTrackTo(lightboxTrackRef.current, indexRef.current, "instant");
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+    };
+  }, [lightboxOpen, scrollTrackTo]);
+
+  // Initialize lightbox scroll position to the currently active slide on open
+  useEffect(() => {
+    if (!lightboxOpen) {
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => {
+      scrollTrackTo(lightboxTrackRef.current, indexRef.current, "instant");
+    });
+    return () => {
+      window.cancelAnimationFrame(raf);
+    };
+  }, [lightboxOpen, scrollTrackTo]);
+
+  // Keep the active thumbnail visible in the strip
+  useEffect(() => {
+    const btn = thumbRefs.current[index];
+    btn?.scrollIntoView({block: "nearest", inline: "nearest", behavior: "smooth"});
+  }, [index]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+      if (lightboxRafRef.current !== null) {
+        window.cancelAnimationFrame(lightboxRafRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!lightboxOpen || !hasMultiple) {
@@ -245,10 +380,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setIndex((i) => (i - 1 + orderedScreenshots.length) % orderedScreenshots.length);
+        goTo(indexRef.current - 1);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        setIndex((i) => (i + 1) % orderedScreenshots.length);
+        goTo(indexRef.current + 1);
       }
     };
 
@@ -256,29 +391,86 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     return () => {
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxOpen, hasMultiple, orderedScreenshots.length]);
+  }, [lightboxOpen, hasMultiple, goTo]);
+
+  const handleTrackScroll = () => {
+    if (scrollRafRef.current !== null) {
+      return;
+    }
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = trackRef.current;
+      if (!el || el.clientWidth <= 0) {
+        return;
+      }
+      const nextIdx = Math.max(
+        0,
+        Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth))
+      );
+      if (nextIdx !== indexRef.current) {
+        setIndex(nextIdx);
+      }
+    });
+  };
+
+  const handleLightboxScroll = () => {
+    if (lightboxRafRef.current !== null) {
+      return;
+    }
+    lightboxRafRef.current = window.requestAnimationFrame(() => {
+      lightboxRafRef.current = null;
+      const el = lightboxTrackRef.current;
+      if (!el || el.clientWidth <= 0) {
+        return;
+      }
+      const nextIdx = Math.max(
+        0,
+        Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth))
+      );
+      if (nextIdx !== indexRef.current) {
+        setIndex(nextIdx);
+        scrollTrackTo(trackRef.current, nextIdx, "instant");
+      }
+    });
+  };
 
   if (orderedScreenshots.length === 0) {
     return null;
   }
 
-  const current = orderedScreenshots[index] ?? orderedScreenshots[0];
-  const caption =
-    current.captions[locale] ?? current.captions.en ?? `${appName} screenshot ${index + 1}`;
+  const getCaption = (shot: CatalogScreenshot, i: number) =>
+    shot.captions[locale] ?? shot.captions.en ?? `${appName} screenshot ${i + 1}`;
 
-  const prev = () =>
-    setIndex((i) => (i - 1 + orderedScreenshots.length) % orderedScreenshots.length);
-  const next = () => setIndex((i) => (i + 1) % orderedScreenshots.length);
+  const current = orderedScreenshots[index] ?? orderedScreenshots[0];
+  const caption = getCaption(current, index);
+
+  const prev = () => goTo(index - 1);
+  const next = () => goTo(index + 1);
 
   return (
     <div>
       <Stage>
         <StageFrame>
-          <StageImage
-            src={current.path}
-            alt={caption}
-            onClick={() => setLightboxOpen(true)}
-          />
+          <ScrollTrack
+            ref={trackRef}
+            onScroll={hasMultiple ? handleTrackScroll : undefined}
+            aria-label={`${appName} screenshots`}
+          >
+            {orderedScreenshots.map((shot, i) => {
+              const shotCaption = getCaption(shot, i);
+              return (
+                <Slide key={shot.path}>
+                  <StageImage
+                    src={shot.path}
+                    alt={shotCaption}
+                    draggable={false}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    onClick={() => setLightboxOpen(true)}
+                  />
+                </Slide>
+              );
+            })}
+          </ScrollTrack>
           <ExpandButton
             onClick={() => setLightboxOpen(true)}
             aria-label={t.app.zoom}
@@ -299,11 +491,18 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         </StageFrame>
         <CaptionBar>
           <span className="truncate">{caption}</span>
-          {current.width && current.height ? (
-            <ResolutionPill>
-              {current.width}×{current.height}
-            </ResolutionPill>
-          ) : null}
+          <div className="flex items-center gap-2 shrink-0">
+            {hasMultiple ? (
+              <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                {index + 1} / {orderedScreenshots.length}
+              </span>
+            ) : null}
+            {current.width && current.height ? (
+              <ResolutionPill>
+                {current.width}×{current.height}
+              </ResolutionPill>
+            ) : null}
+          </div>
         </CaptionBar>
       </Stage>
 
@@ -312,7 +511,10 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           {orderedScreenshots.map((shot, i) => (
             <ThumbButton
               key={shot.path}
-              onClick={() => setIndex(i)}
+              ref={(el) => {
+                thumbRefs.current[i] = el;
+              }}
+              onClick={() => goTo(i)}
               $active={i === index}
               $inactive={i !== index}
               aria-label={`Screenshot ${i + 1}`}
@@ -322,6 +524,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
                 src={shot.path}
                 alt=""
                 loading="lazy"
+                draggable={false}
                 className="size-full object-cover"
               />
             </ThumbButton>
@@ -366,11 +569,25 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           </>
         ) : null}
 
-        <img
-          src={current.path}
-          alt={caption}
-          className="pointer-events-auto max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl object-contain shadow-2xl"
-        />
+        <LightboxTrack
+          ref={lightboxTrackRef}
+          onScroll={hasMultiple ? handleLightboxScroll : undefined}
+        >
+          {orderedScreenshots.map((shot, i) => (
+            <LightboxSlide
+              key={shot.path}
+              onClick={() => setLightboxOpen(false)}
+            >
+              <img
+                src={shot.path}
+                alt={getCaption(shot, i)}
+                draggable={false}
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl object-contain shadow-2xl select-none"
+              />
+            </LightboxSlide>
+          ))}
+        </LightboxTrack>
 
         <LightboxCaption onClick={(e) => e.stopPropagation()}>
           <span className="truncate">{caption}</span>
