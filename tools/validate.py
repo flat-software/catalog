@@ -471,20 +471,22 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             mi_raw = metainfo_path.read_text(encoding="utf-8", errors="ignore")
             if "flat-software" in mi_raw or "flat.software" in mi_raw:
                 errors.append(f"{app_id}: metainfo still references legacy flat-software/flat.software domain")
-            # Enforce FlatPort::* <custom> keys strictly match flatport.json and reject spoofed
-            # flathub::verification::* keys (only Flatport catalog governance may grant verification).
+            # Enforce FlatPort::* <custom> keys strictly match flatport.json and reject EVERY
+            # flathub::* key in both <custom> and legacy <metadata> (only Flatport repo
+            # publishing may ever emit verification keys from a trusted governance list).
             actual_fp_custom: dict[str, str] = {}
-            for el in root.findall("./custom/value"):
-                k = el.get("key") or ""
-                if k.startswith("flathub::verification::"):
-                    errors.append(
-                        f"{app_id}: package metainfo must not set {k!r} directly "
-                        f"(publisher verification is controlled exclusively by Flatport governance)"
-                    )
-                if k.startswith("FlatPort::"):
-                    if k in actual_fp_custom:
-                        errors.append(f"{app_id}: duplicate AppStream <custom> key {k!r}")
-                    actual_fp_custom[k] = (el.text or "").strip()
+            for container_tag in ("custom", "metadata"):
+                for el in root.findall(f"./{container_tag}/value"):
+                    k = (el.get("key") or "").strip()
+                    if k.lower().startswith("flathub::"):
+                        errors.append(
+                            f"{app_id}: package metainfo must not set {k!r} in <{container_tag}> "
+                            f"(flathub::* keys are reserved and stripped during catalog publishing)"
+                        )
+                    if container_tag == "custom" and k.startswith("FlatPort::"):
+                        if k in actual_fp_custom:
+                            errors.append(f"{app_id}: duplicate AppStream <custom> key {k!r}")
+                        actual_fp_custom[k] = (el.text or "").strip()
             expected_fp_custom = expected_flatport_custom(meta)
             if actual_fp_custom != expected_fp_custom:
                 errors.append(
