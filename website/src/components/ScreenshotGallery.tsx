@@ -98,17 +98,13 @@ const VideoPlayBtn = tiwi(ButtonBase)`
   size-16
   sm:size-18
   rounded-full
-  bg-black/60
+  bg-black/55
   text-white
-  ring-1
-  ring-white/25
-  shadow-xl
-  backdrop-blur-md
-  transition-all
-  duration-150
+  backdrop-blur-sm
+  hover:bg-black/80
   hover:scale-105
-  hover:bg-coral-600/90
-  hover:ring-white/40
+  transition-[transform,background-color]
+  duration-150
 `;
 
 const TrailerBadge = tiwi.div`
@@ -146,11 +142,9 @@ const ThumbPlayDot = tiwi.span`
   items-center
   justify-center
   rounded-full
-  bg-black/65
+  bg-black/55
   text-white
-  ring-1
-  ring-white/30
-  backdrop-blur-xs
+  backdrop-blur-sm
 `;
 
 const ThumbDurationChip = tiwi.span`
