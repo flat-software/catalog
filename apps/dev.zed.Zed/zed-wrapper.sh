@@ -6,4 +6,4 @@ mkdir -p "$TMPDIR"
 
 export ZED_UPDATE_EXPLANATION="${ZED_UPDATE_EXPLANATION:-Please use Flatport or flatpak update to update Zed}"
 
-exec /app/bin/zed "$@"
+exec /app/libexec/zed-editor "$@"

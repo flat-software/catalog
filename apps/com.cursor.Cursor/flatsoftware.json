@@ -12,7 +12,7 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
@@ -20,7 +20,15 @@
       "secret-service-keyring",
       "documents-folder-access",
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "3.36.19",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Install Cursor cleanly on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps—keeping your broader home directory private instead of granting full filesystem access.",
