@@ -724,7 +724,7 @@ function renderSiteCard({brandIconUri, showcaseIcons, totalApps, arm64Apps}) {
                 color: "#059669",
               },
             },
-            `${arm64Apps} Intel & ARM`
+            `${arm64Apps} on ARM`
           )
         )
       )

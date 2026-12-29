@@ -21,6 +21,7 @@ import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
 import {Select, SelectItem} from "../components/ui/Select";
 import {appSupportsLocale, SITE_ORIGIN, type TierBadgeId} from "../data/types";
+import {useIsArmClient} from "../lib/arch";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
@@ -370,6 +371,7 @@ function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
+  const isArmClient = useIsArmClient();
 
   const [query, setQuery] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
@@ -559,13 +561,15 @@ function HomePage() {
               <StatValue>{stats.compatible}</StatValue>
               <span>{i18n._(TIER_LABELS.compatible)}</span>
             </StatItem>
-            <StatItem>
-              <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
-              <StatValue>{stats.arm64}</StatValue>
-              <span>
-                <Trans>Intel &amp; ARM</Trans>
-              </span>
-            </StatItem>
+            {isArmClient ? (
+              <StatItem>
+                <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
+                <StatValue>{stats.arm64}</StatValue>
+                <span>
+                  <Trans>on ARM</Trans>
+                </span>
+              </StatItem>
+            ) : null}
           </StatsRow>
         </div>
       </Hero>

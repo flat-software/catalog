@@ -59,8 +59,8 @@ msgstr "{languagesCount, plural, other {# 言語}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "現在 {tierCount} 本が {tier}"
 
-#: src/routes/index.tsx:399
-#: src/routes/index.tsx:788
+#: src/routes/index.tsx:401
+#: src/routes/index.tsx:792
 msgid "A–Z"
 msgstr "名前順 (A–Z)"
 
@@ -76,7 +76,7 @@ msgstr "{targetName} の README や公式サイトに公式 Flatport バッジ�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Flatport を一度追加するだけで、{totalCount} 本の検証済みアプリをソフトウェアセンターや端末から Flathub と並べてインストール・自動更新できます。"
 
-#: src/routes/index.tsx:513
+#: src/routes/index.tsx:515
 msgid "Add Flatport Repository"
 msgstr "Flatportリポジトリを追加"
 
@@ -90,7 +90,7 @@ msgstr "リポジトリ追加"
 msgid "Add the Flatport repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/routes/index.tsx:600
+#: src/routes/index.tsx:604
 msgid "All"
 msgstr "すべて"
 
@@ -98,7 +98,7 @@ msgstr "すべて"
 msgid "All automated checks passed"
 msgstr "すべての自動チェックに合格しました"
 
-#: src/routes/index.tsx:650
+#: src/routes/index.tsx:654
 msgid "All Categories"
 msgstr "すべてのカテゴリ"
 
@@ -217,7 +217,7 @@ msgid "Catalog JSON:"
 msgstr "カタログJSON:"
 
 #: src/components/SearchModal.tsx:595
-#: src/routes/index.tsx:590
+#: src/routes/index.tsx:594
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -313,7 +313,7 @@ msgstr "USB接続された物理ライセンスキーを認識してプロ機能
 #: src/routes/apps.$appId.tsx:791
 #: src/routes/apps.$appId.tsx:792
 #: src/routes/apps.$appId.tsx:797
-#: src/routes/index.tsx:712
+#: src/routes/index.tsx:716
 msgid "Developer Approved"
 msgstr "開発者公認"
 
@@ -395,8 +395,8 @@ msgstr "すべてのランクバッジは実際の Linux パソコンでの実�
 msgid "Example: install Helium Browser"
 msgstr "例：Helium Browserをインストール"
 
-#: src/routes/index.tsx:395
-#: src/routes/index.tsx:774
+#: src/routes/index.tsx:397
+#: src/routes/index.tsx:778
 msgid "Featured"
 msgstr "おすすめ順"
 
@@ -442,7 +442,7 @@ msgstr "Flatportで実機検証済み"
 msgid "Hide older releases"
 msgstr "過去のリリースを閉じる"
 
-#: src/routes/index.tsx:522
+#: src/routes/index.tsx:524
 msgid "How tiers work"
 msgstr "信頼レベルを見る"
 
@@ -512,10 +512,6 @@ msgstr "{appName} をインストールすると、以下の {includedCount} 本
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "{appName} をインストールすると、このアプリがランチャーに追加されます。"
 
-#: src/routes/index.tsx:566
-msgid "Intel & ARM"
-msgstr "Intel・ARM"
-
 #: src/lib/i18n.tsx:57
 msgid "Internet & Mail"
 msgstr "インターネット・メール"
@@ -532,7 +528,7 @@ msgstr "言語"
 msgid "Languages"
 msgstr "対応言語"
 
-#: src/routes/index.tsx:675
+#: src/routes/index.tsx:679
 msgid "Latest verified releases across Flatport"
 msgstr "Flatportで新しく検証されたリリース"
 
@@ -589,13 +585,13 @@ msgstr "{developerName} のほかのアプリ"
 msgid "More install options"
 msgstr "その他のインストール方法"
 
-#: src/routes/index.tsx:397
-#: src/routes/index.tsx:781
+#: src/routes/index.tsx:399
+#: src/routes/index.tsx:785
 msgid "Most installed"
 msgstr "インストール数順"
 
-#: src/routes/index.tsx:398
-#: src/routes/index.tsx:785
+#: src/routes/index.tsx:400
+#: src/routes/index.tsx:789
 msgid "Most Starred"
 msgstr "スター数順"
 
@@ -611,7 +607,7 @@ msgstr "選択"
 msgid "Newly packaged; awaiting hands-on verification."
 msgstr "パッケージ化済み。実機での動作検証待ちです。"
 
-#: src/routes/index.tsx:803
+#: src/routes/index.tsx:807
 msgid "No apps match those filters."
 msgstr "条件に合うアプリが見つかりません。"
 
@@ -626,6 +622,10 @@ msgstr "開発元の公式リリースを Flatport がパッケージ化・署�
 #: src/routes/apps.$appId.tsx:1562
 msgid "Official license & terms"
 msgstr "公式ライセンスを開く"
+
+#: src/routes/index.tsx:569
+msgid "on ARM"
+msgstr "ARM対応"
 
 #: src/components/SearchModal.tsx:763
 msgid "Open"
@@ -707,17 +707,17 @@ msgstr "パブリッシャー"
 msgid "Reading & Notes"
 msgstr "読書・ノート"
 
-#: src/routes/index.tsx:499
+#: src/routes/index.tsx:501
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "すぐにインストールでき、自動で最新に保たれ、明確なプライバシー保護を備えたアプリを Intel・AMD・ARM のパソコンへ。"
 
-#: src/routes/index.tsx:396
-#: src/routes/index.tsx:777
+#: src/routes/index.tsx:398
+#: src/routes/index.tsx:781
 msgid "Recently updated"
 msgstr "最近の更新順"
 
-#: src/routes/index.tsx:667
-#: src/routes/index.tsx:672
+#: src/routes/index.tsx:671
+#: src/routes/index.tsx:676
 msgid "Recently Updated"
 msgstr "最近のアップデート"
 
@@ -741,7 +741,7 @@ msgstr "問題を報告"
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
-#: src/routes/index.tsx:759
+#: src/routes/index.tsx:763
 msgid "Reset filters"
 msgstr "条件をリセット"
 
@@ -788,7 +788,7 @@ msgstr "SBOM (CycloneDX)"
 msgid "Search apps and publishers"
 msgstr "アプリとパブリッシャーを検索"
 
-#: src/routes/index.tsx:481
+#: src/routes/index.tsx:483
 msgid "Search apps, developers, or App IDs..."
 msgstr "アプリ名・開発元・App IDで検索…"
 
@@ -810,7 +810,7 @@ msgstr "セットアップ"
 msgid "Setup Guide"
 msgstr "セットアップガイド"
 
-#: src/routes/index.tsx:745
+#: src/routes/index.tsx:749
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{totalCount}件中 {shownCount}件を表示"
 
@@ -838,11 +838,11 @@ msgstr "関連アプリ"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "高解像度ディスプレイでのスケーリングやクリップボード共有など、細かな挙動が一部異なる場合があります。"
 
-#: src/routes/index.tsx:767
+#: src/routes/index.tsx:771
 msgid "Sort apps"
 msgstr "並び替え"
 
-#: src/routes/index.tsx:681
+#: src/routes/index.tsx:685
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
@@ -868,7 +868,7 @@ msgid "Supported"
 msgstr "サポート中"
 
 #: src/routes/apps.$appId.tsx:838
-#: src/routes/index.tsx:636
+#: src/routes/index.tsx:640
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName}対応"
 
@@ -888,7 +888,7 @@ msgstr "端末コマンド"
 msgid "Terminal install instructions…"
 msgstr "ターミナルでの導入手順…"
 
-#: src/routes/index.tsx:534
+#: src/routes/index.tsx:536
 msgid "Terminal setup"
 msgstr "ターミナルで設定"
 
@@ -927,7 +927,7 @@ msgstr "テーマ切替"
 msgid "Trust & Verification"
 msgstr "信頼性と安全性"
 
-#: src/routes/index.tsx:492
+#: src/routes/index.tsx:494
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 
@@ -939,7 +939,7 @@ msgstr "実機テスト済みの信頼できる Linux デスクトップアプ�
 msgid "Try another name, category, or App ID."
 msgstr "別のキーワードやカテゴリ、App IDでお試しください。"
 
-#: src/routes/index.tsx:806
+#: src/routes/index.tsx:810
 msgid "Try clearing your search or switching tiers."
 msgstr "検索語をクリアするか、別の条件をお試しください。"
 
@@ -975,7 +975,7 @@ msgstr "{verifiedDate} に検証"
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
-#: src/routes/index.tsx:544
+#: src/routes/index.tsx:546
 msgid "verified apps"
 msgstr "検証済みアプリ"
 
