@@ -57,6 +57,7 @@ import {
   getPrimaryCategory,
   SITE_ORIGIN,
 } from "../data/types";
+import {formatShortVersion} from "../lib/version";
 import {
   CATEGORY_LABELS,
   DISCLOSURE_DETAILS,
@@ -812,7 +813,9 @@ function AppDetailPage() {
                 {app.latest_release?.version ? (
                   <>
                     {" · "}
-                    <span className="font-mono text-xs">v{app.latest_release.version}</span>
+                    <span className="font-mono text-xs" title={`v${app.latest_release.version}`}>
+                      v{formatShortVersion(app.latest_release.version)}
+                    </span>
                   </>
                 ) : null}
               </p>

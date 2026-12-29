@@ -23,6 +23,7 @@ import {Select, SelectItem} from "../components/ui/Select";
 import {appSupportsLocale, SITE_ORIGIN, type TierBadgeId} from "../data/types";
 import {useIsArmClient} from "../lib/arch";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
+import {formatShortVersion} from "../lib/version";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
@@ -732,7 +733,9 @@ function HomePage() {
                     </div>
 
                     <div className="mt-3 pt-2.5 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                      <span>{app.latest_version ? `v${app.latest_version}` : ""}</span>
+                      <span title={app.latest_version ? `v${app.latest_version}` : undefined}>
+                        {app.latest_version ? `v${formatShortVersion(app.latest_version)}` : ""}
+                      </span>
                       <span>{app.latest_release_date ?? ""}</span>
                     </div>
                   </DiscoveryCard>

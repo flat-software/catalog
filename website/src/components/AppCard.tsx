@@ -5,6 +5,7 @@ import type {FC} from "react";
 import tiwi from "tiwi";
 import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
 import {CATEGORY_LABELS, useLocale} from "../lib/i18n";
+import {formatShortVersion} from "../lib/version";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
 
@@ -160,6 +161,8 @@ const StarBadge = tiwi.span`
 
 const Version = tiwi.span`
   shrink-0
+  max-w-[7.5rem]
+  truncate
   font-mono
   text-[11px]
   text-zinc-400
@@ -236,7 +239,9 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
               </StarBadge>
             ) : null}
             {app.latest_version ? (
-              <Version>v{app.latest_version}</Version>
+              <Version title={`v${app.latest_version}`}>
+                v{formatShortVersion(app.latest_version)}
+              </Version>
             ) : null}
           </RightMeta>
         </FooterRow>
