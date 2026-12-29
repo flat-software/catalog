@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
-import type {CatalogApp} from "../data/types";
+import {type CatalogApp, formatByteSize} from "../data/types";
 import {useLocale} from "../lib/i18n";
 import {Button, ButtonBase} from "./ui/Button";
 import {
@@ -323,6 +323,8 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                 report.warnings.length > 0 || report.unstripped_updaters.length > 0;
               const statusTone = hasErrors ? "fail" : hasWarnings ? "warn" : "pass";
               const isCopied = copiedCommit === report.ostree_commit;
+              const reportInstallSize = formatByteSize(report.installed_size);
+              const reportDownloadSize = formatByteSize(report.download_size);
 
               return (
                 <ArchCard key={`${report.arch}-${report.ostree_commit}`}>
@@ -417,6 +419,28 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                               <Trans>Supported</Trans>
                             )}
                           </EolChip>
+                        </MetaVal>
+                      </MetaRow>
+                    ) : null}
+
+                    {reportInstallSize ? (
+                      <MetaRow>
+                        <MetaTerm>
+                          <Trans>Install size</Trans>
+                        </MetaTerm>
+                        <MetaVal>
+                          <span className="font-mono text-xs">{reportInstallSize}</span>
+                        </MetaVal>
+                      </MetaRow>
+                    ) : null}
+
+                    {reportDownloadSize ? (
+                      <MetaRow>
+                        <MetaTerm>
+                          <Trans>Download size</Trans>
+                        </MetaTerm>
+                        <MetaVal>
+                          <span className="font-mono text-xs">{reportDownloadSize}</span>
                         </MetaVal>
                       </MetaRow>
                     ) : null}

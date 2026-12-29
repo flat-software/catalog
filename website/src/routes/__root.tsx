@@ -7,7 +7,9 @@ import {
 import type {ReactNode} from "react";
 import {Footer} from "../components/Footer";
 import {Header} from "../components/Header";
+import {SITE_ORIGIN} from "../data/types";
 import {LocaleProvider} from "../lib/i18n";
+import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {THEME_INIT_SCRIPT, ThemeProvider} from "../lib/theme";
 import {getCatalogIndex} from "../server/catalogFns";
 import appCss from "../styles/app.css?url";
@@ -18,12 +20,14 @@ export const Route = createRootRoute({
     meta: [
       {charSet: "utf-8"},
       {name: "viewport", content: "width=device-width, initial-scale=1"},
-      {title: "Flatport — Verified Linux Desktop Apps"},
-      {
-        name: "description",
-        content:
+      ...buildOgMeta({
+        title: "Flatport — Verified Linux Desktop Apps",
+        description:
           "Trusted, hardware-tested Linux desktop apps that are ready to install, stay up to date automatically, and come with clear privacy safeguards.",
-      },
+        url: `${SITE_ORIGIN}/`,
+        imageUrl: getSiteOgImageUrl(),
+        imageAlt: "Flatport — Trusted Linux desktop apps, tested on real hardware.",
+      }),
     ],
     links: [
       {rel: "stylesheet", href: appCss},

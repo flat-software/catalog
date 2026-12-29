@@ -12,20 +12,22 @@ import {
 import tiwi from "tiwi";
 import {TierBadge} from "../components/TierBadge";
 import {Button} from "../components/ui/Button";
+import {SITE_ORIGIN} from "../data/types";
 import {TIER_LABELS} from "../lib/i18n";
+import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/tiers")({
   loader: () => getCatalogIndex(),
   head: () => ({
-    meta: [
-      {title: "Validation Tiers — Flatport"},
-      {
-        name: "description",
-        content:
-          "How Flatport's Gold, Silver, and Compatible trust tiers work so you know what to expect before installing.",
-      },
-    ],
+    meta: buildOgMeta({
+      title: "Validation Tiers — Flatport",
+      description:
+        "How Flatport's Gold, Silver, and Compatible trust tiers work so you know what to expect before installing.",
+      url: `${SITE_ORIGIN}/tiers`,
+      imageUrl: getSiteOgImageUrl(),
+      imageAlt: "Flatport Validation Tiers",
+    }),
   }),
   component: TiersPage,
 });

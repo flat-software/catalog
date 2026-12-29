@@ -20,12 +20,23 @@ import {AppIcon} from "../components/AppIcon";
 import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
 import {Select, SelectItem} from "../components/ui/Select";
-import {appSupportsLocale, type TierBadgeId} from "../data/types";
+import {appSupportsLocale, SITE_ORIGIN, type TierBadgeId} from "../data/types";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
+import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/")({
   loader: () => getCatalogIndex(),
+  head: () => ({
+    meta: buildOgMeta({
+      title: "Flatport — Verified Linux Desktop Apps",
+      description:
+        "Trusted, hardware-tested Linux desktop apps that are ready to install, stay up to date automatically, and come with clear privacy safeguards.",
+      url: `${SITE_ORIGIN}/`,
+      imageUrl: getSiteOgImageUrl(),
+      imageAlt: "Flatport — Trusted Linux desktop apps, tested on real hardware.",
+    }),
+  }),
   component: HomePage,
 });
 

@@ -50,6 +50,7 @@ import {
 } from "../components/ui/Dialog";
 import {
   appSupportsLocale,
+  formatByteSize,
   formatInstallCount,
   formatLanguageDisplay,
   formatStarCount,
@@ -65,6 +66,7 @@ import {
   TIER_SUMMARIES,
   useLocale,
 } from "../lib/i18n";
+import {buildOgMeta, getAppOgImageUrl, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogApp} from "../server/catalogFns";
 
 export const Route = createFileRoute("/apps/$appId")({
@@ -75,19 +77,22 @@ export const Route = createFileRoute("/apps/$appId")({
     }
     return result;
   },
-  head: ({loaderData}) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `${loaderData.app.name} — Flatport`
-          : "App Not Found — Flatport",
-      },
-      {
-        name: "description",
-        content: loaderData?.app.summary ?? "Flatport verified Flatpak app",
-      },
-    ],
-  }),
+  head: ({loaderData}) => {
+    const app = loaderData?.app;
+    const title = app ? `${app.name} — Flatport` : "App Not Found — Flatport";
+    const description = app?.summary || "Flatport verified Flatpak app";
+    const url = app ? `${SITE_ORIGIN}/apps/${app.slug}` : SITE_ORIGIN;
+    const imageUrl = app ? getAppOgImageUrl(app.slug) : getSiteOgImageUrl();
+    return {
+      meta: buildOgMeta({
+        title,
+        description,
+        url,
+        imageUrl,
+        imageAlt: app ? `${app.name} on Flatport` : "Flatport",
+      }),
+    };
+  },
   component: AppDetailPage,
 });
 
@@ -747,6 +752,17 @@ function AppDetailPage() {
     app.installs_30d != null && app.installs_30d > 0
       ? app.installs_30d.toLocaleString()
       : null;
+  const installSizeFormatted = formatByteSize(app.installed_size ?? app.download_size);
+  const downloadSizeFormatted = formatByteSize(app.download_size);
+  const installSizeTitle =
+    app.installed_size != null &&
+    app.download_size != null &&
+    downloadSizeFormatted &&
+    installSizeFormatted &&
+    downloadSizeFormatted !== installSizeFormatted &&
+    Math.abs(app.installed_size - app.download_size) / app.installed_size > 0.05
+      ? t`${downloadSizeFormatted} download`
+      : undefined;
 
   return (
     <Page>
@@ -1202,6 +1218,16 @@ function AppDetailPage() {
                 </DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
+              {installSizeFormatted ? (
+                <DetailRow>
+                  <DetailTerm>
+                    <Trans>Install size</Trans>
+                  </DetailTerm>
+                  <DetailVal className="font-mono text-xs" title={installSizeTitle}>
+                    {installSizeFormatted}
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
               {languagesCount > 0 ? (
                 <DetailRow>
                   <DetailTerm>
