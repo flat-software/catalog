@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import test from "node:test";
+import type { AnyD1Database } from "drizzle-orm/d1";
 import worker, {
+  buildDailyStatsDocument,
   buildTotalsDocument,
+  buildTotalsFromDailyDocs,
   cacheControlForPath,
+  computeDaysToRollup,
   decodeOstreeDeltaB64ToHex,
   encodeHexToOstreeDeltaB64,
   parseByteRangeHeader,
   parseOstreeTelemetryPath,
+  refreshTotalsInR2,
   resetCommitMapCache,
   type Env,
   type IncomingRequest,
@@ -220,6 +228,14 @@ function createMockBucket(files: Record<string, Uint8Array>): R2BucketLike {
       files[key] = bytes;
       return makeObject(key, bytes);
     },
+    async list(options?: { prefix?: string }) {
+      const prefix = options?.prefix ?? "";
+      const objects = Object.keys(files)
+        .filter((k) => k.startsWith(prefix))
+        .sort()
+        .map((key) => ({ key }));
+      return { objects, truncated: false };
+    },
   };
 }
 
@@ -343,4 +359,201 @@ test("worker serves /media/ trailer assets with immutable caching, MIME types, a
   assert.equal(segRes.headers.get("content-type"), "video/mp4");
   assert.equal(segRes.headers.get("access-control-allow-origin"), "*");
   assert.equal(await segRes.text(), "0123");
+});
+
+test("computeDaysToRollup picks up after last finalized day with exact UTC ranges", () => {
+  const now = new Date("2026-12-29T09:30:00Z");
+
+  // First run (no watermark): backfills 7 UTC days ending today
+  const initial = computeDaysToRollup(now, null);
+  assert.equal(initial.length, 7);
+  assert.equal(initial[0].day, "2026-12-23");
+  assert.equal(initial[0].finalized, true);
+  assert.equal(initial[0].windowStart, "2026-12-23T00:00:00Z");
+  assert.equal(initial[0].windowEnd, "2026-12-24T00:00:00Z");
+  assert.equal(initial[6].day, "2026-12-29");
+  assert.equal(initial[6].finalized, false);
+  assert.equal(initial[6].windowStart, "2026-12-29T00:00:00Z");
+  assert.equal(initial[6].windowEnd, "2026-12-29T09:30:00Z");
+
+  // Subsequent run after 2026-12-27 finalized -> picks up at 2026-12-28 (finalized) + 2026-12-29 (partial)
+  const resume = computeDaysToRollup(now, "2026-12-27");
+  assert.deepEqual(
+    resume.map((w) => [w.day, w.finalized]),
+    [
+      ["2026-12-28", true],
+      ["2026-12-29", false],
+    ],
+  );
+});
+
+function createSqliteD1Adapter(sqlite: DatabaseSync): AnyD1Database {
+  const makeStmt = (query: string, params: SQLInputValue[] = []) => {
+    const stmt = {
+      bind(...values: SQLInputValue[]) {
+        return makeStmt(query, values);
+      },
+      async all() {
+        const rows = sqlite.prepare(query).all(...params);
+        return { success: true, results: rows, meta: {} };
+      },
+      async first() {
+        const row = sqlite.prepare(query).get(...params);
+        return row ?? null;
+      },
+      async raw() {
+        const rows = sqlite.prepare(query).all(...params) as Array<Record<string, unknown>>;
+        return rows.map((r) => Object.values(r));
+      },
+      async run() {
+        sqlite.prepare(query).run(...params);
+        return { success: true, results: [], meta: {} };
+      },
+    };
+    return stmt;
+  };
+
+  return {
+    prepare(query: string) {
+      return makeStmt(query);
+    },
+    async batch(statements: Array<{ run(): Promise<unknown> }>) {
+      const results = [];
+      for (const s of statements) {
+        results.push(await s.run());
+      }
+      return results;
+    },
+  } as unknown as AnyD1Database;
+}
+
+function applyDrizzleMigrations(sqlite: DatabaseSync): void {
+  const drizzleDir = path.resolve(import.meta.dirname, "../drizzle");
+  const entries = readdirSync(drizzleDir, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name)
+    .sort();
+  assert.ok(entries.length > 0, "expected at least one generated Drizzle v1 migration folder");
+  for (const dir of entries) {
+    const sqlText = readFileSync(path.join(drizzleDir, dir, "migration.sql"), "utf8");
+    for (const chunk of sqlText.split("--> statement-breakpoint")) {
+      const trimmed = chunk.trim();
+      if (trimmed) {
+        sqlite.exec(trimmed);
+      }
+    }
+  }
+}
+
+test("refreshTotalsInR2 writes watermarked daily rows via Drizzle to D1, daily JSON backups to R2, and durable totals to R2", async () => {
+  const files: Record<string, Uint8Array> = {};
+  const bucket = createMockBucket(files);
+
+  const sqlite = new DatabaseSync(":memory:");
+  applyDrizzleMigrations(sqlite);
+
+  // Pre-seed an old day (>30 days ago) in D1 to verify true all-time durability beyond 30d/90d
+  sqlite
+    .prepare(
+      `INSERT INTO daily_stats (day, app_id, installs, updates, window_start, window_end, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      "2026-08-01",
+      "org.flatport.Alpha",
+      250,
+      60,
+      "2026-08-01T00:00:00Z",
+      "2026-08-02T00:00:00Z",
+      "2026-08-02T00:00:00Z",
+    );
+  sqlite
+    .prepare(
+      `INSERT INTO rollup_watermarks (day, window_start, window_end, finalized, updated_at)
+       VALUES (?, ?, ?, ?, ?)`,
+    )
+    .run(
+      "2026-12-27",
+      "2026-12-27T00:00:00Z",
+      "2026-12-28T00:00:00Z",
+      1,
+      "2026-12-28T00:00:00Z",
+    );
+
+  const env: Env = {
+    R2_CATALOG: bucket,
+    STATS_DB: createSqliteD1Adapter(sqlite),
+    CF_ACCOUNT_ID: "acct-test",
+    CF_ANALYTICS_API_TOKEN: "tok-test",
+  };
+
+  const queriedSql: string[] = [];
+  const totals = await refreshTotalsInR2(env, new Date("2026-12-29T09:30:00Z"), async (_a, _t, sql) => {
+    queriedSql.push(sql);
+    if (sql.includes("2026-12-28 00:00:00")) {
+      return [
+        { app_id: "org.flatport.Alpha", kind: "install", total: 15 },
+        { app_id: "org.flatport.Alpha", kind: "update", total: 4 },
+      ];
+    }
+    return [{ app_id: "org.flatport.Alpha", kind: "install", total: 7 }];
+  });
+
+  assert.equal(queriedSql.length, 2);
+  assert.ok(files["stats/daily/2026-12-28.json"], "finalized daily R2 backup written");
+  assert.ok(files["stats/daily/2026-12-29.json"], "in-progress daily R2 backup written");
+  assert.ok(files["stats/totals.json"], "R2 totals written");
+
+  const r2Day28 = JSON.parse(new TextDecoder().decode(files["stats/daily/2026-12-28.json"]));
+  assert.equal(r2Day28.finalized, true);
+  assert.equal(r2Day28.window_start, "2026-12-28T00:00:00Z");
+  assert.equal(r2Day28.window_end, "2026-12-29T00:00:00Z");
+  assert.deepEqual(r2Day28.apps["org.flatport.Alpha"], { installs: 15, updates: 4 });
+
+  const wm28 = sqlite
+    .prepare("SELECT finalized, window_end FROM rollup_watermarks WHERE day = ?")
+    .get("2026-12-28") as { finalized: number; window_end: string };
+  const wm29 = sqlite
+    .prepare("SELECT finalized, window_end FROM rollup_watermarks WHERE day = ?")
+    .get("2026-12-29") as { finalized: number; window_end: string };
+  assert.equal(wm28.finalized, 1);
+  assert.equal(wm29.finalized, 0);
+
+  assert.deepEqual(totals?.apps["org.flatport.Alpha"], {
+    installs_30d: 22,
+    updates_30d: 4,
+    installs_total: 272,
+    updates_total: 64,
+  });
+
+  // Running again later on the same day picks up ONLY 2026-12-29 and upserts cleanly without double-counting
+  const queriedSecondRun: string[] = [];
+  const totals2 = await refreshTotalsInR2(env, new Date("2026-12-29T11:00:00Z"), async (_a, _t, sql) => {
+    queriedSecondRun.push(sql);
+    return [{ app_id: "org.flatport.Alpha", kind: "install", total: 10 }];
+  });
+  assert.equal(queriedSecondRun.length, 1);
+  assert.deepEqual(totals2?.apps["org.flatport.Alpha"], {
+    installs_30d: 25,
+    updates_30d: 4,
+    installs_total: 275,
+    updates_total: 64,
+  });
+
+  sqlite.close();
+
+  // Also verify buildDailyStatsDocument + buildTotalsFromDailyDocs helper directly
+  const d1 = buildDailyStatsDocument("2026-10-01", "2026-10-01T00:00:00Z", "2026-10-02T00:00:00Z", true, [
+    { app_id: "org.flatport.Beta", kind: "commit", total: 10 },
+  ]);
+  const d2 = buildDailyStatsDocument("2026-12-29", "2026-12-29T00:00:00Z", "2026-12-29T09:30:00Z", false, [
+    { app_id: "org.flatport.Beta", kind: "install", total: 3 },
+  ]);
+  const r2OnlyTotals = buildTotalsFromDailyDocs([d1, d2], new Date("2026-12-29T09:30:00Z"));
+  assert.deepEqual(r2OnlyTotals.apps["org.flatport.Beta"], {
+    installs_30d: 3,
+    updates_30d: 0,
+    installs_total: 13,
+    updates_total: 0,
+  });
 });

@@ -21,6 +21,14 @@
       "dataset": "flatport_downloads"
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "STATS_DB",
+      "database_name": "flatport-stats",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "drizzle"
+    }
+  ],
   "triggers": {
     "crons": ["0 * * * *"]
   }

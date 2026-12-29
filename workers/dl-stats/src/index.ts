@@ -14,6 +14,10 @@
  *     indexes: [app_id]
  */
 
+import { asc, eq, max, sql } from "drizzle-orm";
+import { drizzle, type AnyD1Database } from "drizzle-orm/d1";
+import { dailyStats, rollupWatermarks } from "./db/schema.ts";
+
 export type TelemetryKind = "install" | "update" | "commit";
 
 export interface ParsedTelemetryEvent {
@@ -43,6 +47,20 @@ export interface StatsTotalsDocument {
   generated_at: string;
   window_days: number;
   apps: Record<string, AppTotalsEntry>;
+}
+
+export interface DailyAppCounts {
+  installs: number;
+  updates: number;
+}
+
+export interface DailyStatsDocument {
+  day: string;
+  window_start: string;
+  window_end: string;
+  finalized: boolean;
+  generated_at: string;
+  apps: Record<string, DailyAppCounts>;
 }
 
 export interface R2HttpMetadata {
@@ -75,6 +93,12 @@ export interface R2ObjectBodyLike extends R2ObjectLike {
   json<T = unknown>(): Promise<T>;
 }
 
+export interface R2ListResultLike {
+  objects: Array<{ key: string }>;
+  truncated: boolean;
+  cursor?: string;
+}
+
 export interface R2BucketLike {
   head(key: string): Promise<R2ObjectLike | null>;
   get(
@@ -91,6 +115,11 @@ export interface R2BucketLike {
       httpMetadata?: R2HttpMetadata;
     },
   ): Promise<R2ObjectLike | null>;
+  list?(options?: {
+    prefix?: string;
+    cursor?: string;
+    limit?: number;
+  }): Promise<R2ListResultLike>;
 }
 
 export interface AnalyticsEngineDatasetLike {
@@ -122,16 +151,20 @@ export type IncomingRequest = Request & {
 export interface Env {
   R2_CATALOG: R2BucketLike;
   FLATPORT_STATS?: AnalyticsEngineDatasetLike;
+  STATS_DB?: AnyD1Database;
   CF_ACCOUNT_ID?: string;
   CF_ANALYTICS_API_TOKEN?: string;
 }
 
 const COMMIT_MAP_KEY = "repo/flatport-commit-map.json";
 const TOTALS_KEY = "stats/totals.json";
+const DAILY_PREFIX = "stats/daily/";
 const ANALYTICS_DATASET = "flatport_downloads";
 const COMMIT_MAP_TTL_MS = 5 * 60 * 1000;
 const COMMIT_MAP_NEGATIVE_TTL_MS = 30 * 1000;
 const WINDOW_DAYS = 30;
+const DEFAULT_BACKFILL_DAYS = 7;
+const MAX_ANALYTICS_RETENTION_DAYS = 89;
 
 /**
  * Known cloud, CI, and hosting provider ASNs excluded from download counts
@@ -416,6 +449,7 @@ function applyCommonHeaders(
   }
   if (
     pathname === "/stats/totals.json" ||
+    pathname.startsWith("/stats/daily/") ||
     pathname === "/repo/flatport-commit-map.json" ||
     pathname.startsWith("/media/")
   ) {
@@ -618,7 +652,343 @@ export function buildTotalsDocument(
   };
 }
 
-export async function refreshTotalsInR2(env: Env): Promise<StatsTotalsDocument | null> {
+function formatUtcDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+function addUtcDays(day: string, delta: number): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + delta);
+  return formatUtcDay(d);
+}
+
+function toSqlTimestamp(iso: string): string {
+  return iso.replace("T", " ").replace(/\.\d+Z$/, "").replace(/Z$/, "");
+}
+
+/**
+ * Compute exact UTC day windows `[window_start, window_end)` that need rollup
+ * from Analytics Engine, picking up cleanly right after `lastFinalizedDay`.
+ */
+export function computeDaysToRollup(
+  now: Date,
+  lastFinalizedDay: string | null,
+): Array<{ day: string; windowStart: string; windowEnd: string; finalized: boolean }> {
+  const today = formatUtcDay(now);
+  const earliestAllowed = addUtcDays(today, -MAX_ANALYTICS_RETENTION_DAYS);
+
+  let startDay: string;
+  if (lastFinalizedDay && /^\d{4}-\d{2}-\d{2}$/.test(lastFinalizedDay)) {
+    startDay = addUtcDays(lastFinalizedDay, 1);
+  } else {
+    startDay = addUtcDays(today, -(DEFAULT_BACKFILL_DAYS - 1));
+  }
+  if (startDay < earliestAllowed) {
+    startDay = earliestAllowed;
+  }
+  if (startDay > today) {
+    startDay = today;
+  }
+
+  const nowIso = now.toISOString().replace(/\.\d{3}Z$/, "Z");
+  const windows: Array<{
+    day: string;
+    windowStart: string;
+    windowEnd: string;
+    finalized: boolean;
+  }> = [];
+
+  for (let d = startDay; d <= today; d = addUtcDays(d, 1)) {
+    const nextDay = addUtcDays(d, 1);
+    const finalized = d < today;
+    windows.push({
+      day: d,
+      windowStart: `${d}T00:00:00Z`,
+      windowEnd: finalized ? `${nextDay}T00:00:00Z` : nowIso,
+      finalized,
+    });
+  }
+  return windows;
+}
+
+/**
+ * Convert raw Analytics Engine SQL rows for a single UTC day window into a
+ * normalized `DailyStatsDocument` (uses static delta events primarily, falling
+ * back to `.commit` only when an app has zero delta events).
+ */
+export function buildDailyStatsDocument(
+  day: string,
+  windowStart: string,
+  windowEnd: string,
+  finalized: boolean,
+  rows: AnalyticsSqlRow[],
+  generatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+): DailyStatsDocument {
+  const acc = new Map<string, { install: number; update: number; commit: number }>();
+  for (const row of rows) {
+    const appId = typeof row.app_id === "string" ? row.app_id.trim() : "";
+    const kind = typeof row.kind === "string" ? row.kind.trim() : "";
+    const count = Math.max(0, Math.round(Number(row.total) || 0));
+    if (!appId || count === 0) continue;
+    let bucket = acc.get(appId);
+    if (!bucket) {
+      bucket = { install: 0, update: 0, commit: 0 };
+      acc.set(appId, bucket);
+    }
+    if (kind === "install") bucket.install += count;
+    else if (kind === "update") bucket.update += count;
+    else if (kind === "commit") bucket.commit += count;
+  }
+
+  const apps: Record<string, DailyAppCounts> = {};
+  for (const appId of [...acc.keys()].sort()) {
+    const c = acc.get(appId)!;
+    const installs = c.install > 0 || c.update > 0 ? c.install : c.commit;
+    const updates = c.update;
+    if (installs + updates > 0) {
+      apps[appId] = { installs, updates };
+    }
+  }
+
+  return {
+    day,
+    window_start: windowStart,
+    window_end: windowEnd,
+    finalized,
+    generated_at: generatedAt,
+    apps,
+  };
+}
+
+/**
+ * Aggregate durable daily snapshots into `stats/totals.json` (both 30-day rolling
+ * and true permanent all-time totals).
+ */
+export function buildTotalsFromDailyDocs(
+  dailyDocs: DailyStatsDocument[],
+  now = new Date(),
+): StatsTotalsDocument {
+  const generatedAt = now.toISOString().replace(/\.\d{3}Z$/, "Z");
+  const today = formatUtcDay(now);
+  const cutoff30d = addUtcDays(today, -(WINDOW_DAYS - 1));
+  const totals = new Map<string, AppTotalsEntry>();
+
+  for (const doc of dailyDocs) {
+    const in30d = doc.day >= cutoff30d && doc.day <= today;
+    for (const [appId, counts] of Object.entries(doc.apps || {})) {
+      const installs = Math.max(0, Math.round(Number(counts.installs) || 0));
+      const updates = Math.max(0, Math.round(Number(counts.updates) || 0));
+      if (installs + updates === 0) continue;
+      let entry = totals.get(appId);
+      if (!entry) {
+        entry = {
+          installs_30d: 0,
+          updates_30d: 0,
+          installs_total: 0,
+          updates_total: 0,
+        };
+        totals.set(appId, entry);
+      }
+      entry.installs_total += installs;
+      entry.updates_total += updates;
+      if (in30d) {
+        entry.installs_30d += installs;
+        entry.updates_30d += updates;
+      }
+    }
+  }
+
+  const apps: Record<string, AppTotalsEntry> = {};
+  for (const appId of [...totals.keys()].sort()) {
+    apps[appId] = totals.get(appId)!;
+  }
+
+  return {
+    generated_at: generatedAt,
+    window_days: WINDOW_DAYS,
+    apps,
+  };
+}
+
+async function getLastFinalizedDay(
+  env: Env,
+): Promise<string | null> {
+  if (env.STATS_DB) {
+    const db = drizzle(env.STATS_DB);
+    const [row] = await db
+      .select({ lastDay: max(rollupWatermarks.day) })
+      .from(rollupWatermarks)
+      .where(eq(rollupWatermarks.finalized, 1));
+    if (row?.lastDay) {
+      return row.lastDay;
+    }
+  }
+
+  if (env.R2_CATALOG.list) {
+    let cursor: string | undefined;
+    let latestDay: string | null = null;
+    do {
+      const page = await env.R2_CATALOG.list({ prefix: DAILY_PREFIX, cursor });
+      for (const obj of page.objects) {
+        const m = /^stats\/daily\/(\d{4}-\d{2}-\d{2})\.json$/.exec(obj.key);
+        if (m && (!latestDay || m[1] > latestDay)) {
+          latestDay = m[1];
+        }
+      }
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor);
+
+    if (latestDay) {
+      const obj = await env.R2_CATALOG.get(`${DAILY_PREFIX}${latestDay}.json`);
+      if (obj && isR2ObjectBody(obj)) {
+        const parsed = (await obj.json()) as Partial<DailyStatsDocument>;
+        if (parsed.finalized) {
+          return latestDay;
+        }
+        return addUtcDays(latestDay, -1);
+      }
+    }
+  }
+  return null;
+}
+
+async function persistDailyToD1(
+  d1: AnyD1Database,
+  doc: DailyStatsDocument,
+): Promise<void> {
+  const db = drizzle(d1);
+  type BatchQuery = Parameters<typeof db.batch>[0][number];
+  const queries: BatchQuery[] = [];
+
+  for (const [appId, counts] of Object.entries(doc.apps)) {
+    queries.push(
+      db
+        .insert(dailyStats)
+        .values({
+          day: doc.day,
+          appId,
+          installs: counts.installs,
+          updates: counts.updates,
+          windowStart: doc.window_start,
+          windowEnd: doc.window_end,
+          updatedAt: doc.generated_at,
+        })
+        .onConflictDoUpdate({
+          target: [dailyStats.day, dailyStats.appId],
+          set: {
+            installs: counts.installs,
+            updates: counts.updates,
+            windowStart: doc.window_start,
+            windowEnd: doc.window_end,
+            updatedAt: doc.generated_at,
+          },
+        }),
+    );
+  }
+
+  queries.push(
+    db
+      .insert(rollupWatermarks)
+      .values({
+        day: doc.day,
+        windowStart: doc.window_start,
+        windowEnd: doc.window_end,
+        finalized: doc.finalized ? 1 : 0,
+        updatedAt: doc.generated_at,
+      })
+      .onConflictDoUpdate({
+        target: rollupWatermarks.day,
+        set: {
+          windowStart: doc.window_start,
+          windowEnd: doc.window_end,
+          finalized: doc.finalized ? 1 : 0,
+          updatedAt: doc.generated_at,
+        },
+      }),
+  );
+
+  await db.batch(queries as [BatchQuery, ...BatchQuery[]]);
+}
+
+async function queryTotalsFromD1(
+  d1: AnyD1Database,
+  now: Date,
+): Promise<StatsTotalsDocument> {
+  const generatedAt = now.toISOString().replace(/\.\d{3}Z$/, "Z");
+  const today = formatUtcDay(now);
+  const cutoff30d = addUtcDays(today, -(WINDOW_DAYS - 1));
+  const db = drizzle(d1);
+
+  const results = await db
+    .select({
+      appId: dailyStats.appId,
+      installs30d: sql<number>`coalesce(sum(case when ${dailyStats.day} >= ${cutoff30d} then ${dailyStats.installs} else 0 end), 0)`,
+      updates30d: sql<number>`coalesce(sum(case when ${dailyStats.day} >= ${cutoff30d} then ${dailyStats.updates} else 0 end), 0)`,
+      installsTotal: sql<number>`coalesce(sum(${dailyStats.installs}), 0)`,
+      updatesTotal: sql<number>`coalesce(sum(${dailyStats.updates}), 0)`,
+    })
+    .from(dailyStats)
+    .groupBy(dailyStats.appId)
+    .orderBy(asc(dailyStats.appId));
+
+  const apps: Record<string, AppTotalsEntry> = {};
+  for (const row of results) {
+    const installs30d = Math.max(0, Math.round(Number(row.installs30d) || 0));
+    const updates30d = Math.max(0, Math.round(Number(row.updates30d) || 0));
+    const installsTotal = Math.max(0, Math.round(Number(row.installsTotal) || 0));
+    const updatesTotal = Math.max(0, Math.round(Number(row.updatesTotal) || 0));
+    if (installs30d + updates30d + installsTotal + updatesTotal > 0) {
+      apps[row.appId] = {
+        installs_30d: installs30d,
+        updates_30d: updates30d,
+        installs_total: installsTotal,
+        updates_total: updatesTotal,
+      };
+    }
+  }
+
+  return {
+    generated_at: generatedAt,
+    window_days: WINDOW_DAYS,
+    apps,
+  };
+}
+
+async function loadAllDailyDocsFromR2(
+  bucket: R2BucketLike,
+): Promise<DailyStatsDocument[]> {
+  if (!bucket.list) return [];
+  const keys: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await bucket.list({ prefix: DAILY_PREFIX, cursor });
+    for (const obj of page.objects) {
+      if (/^stats\/daily\/\d{4}-\d{2}-\d{2}\.json$/.test(obj.key)) {
+        keys.push(obj.key);
+      }
+    }
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+
+  const docs: DailyStatsDocument[] = [];
+  for (const key of keys.sort()) {
+    const obj = await bucket.get(key);
+    if (obj && isR2ObjectBody(obj)) {
+      docs.push((await obj.json()) as DailyStatsDocument);
+    }
+  }
+  return docs;
+}
+
+export async function refreshTotalsInR2(
+  env: Env,
+  now = new Date(),
+  sqlQueryFn: (
+    accountId: string,
+    apiToken: string,
+    sql: string,
+  ) => Promise<AnalyticsSqlRow[]> = queryAnalyticsSql,
+): Promise<StatsTotalsDocument | null> {
   const accountId = env.CF_ACCOUNT_ID?.trim();
   const apiToken = env.CF_ANALYTICS_API_TOKEN?.trim();
   if (!accountId || !apiToken) {
@@ -628,37 +998,64 @@ export async function refreshTotalsInR2(env: Env): Promise<StatsTotalsDocument |
     return null;
   }
 
-  const sql30d = `
-    SELECT
-      blob1 AS app_id,
-      blob3 AS kind,
-      SUM(_sample_interval * double1) AS total
-    FROM ${ANALYTICS_DATASET}
-    WHERE timestamp >= NOW() - INTERVAL '${WINDOW_DAYS}' DAY
-    GROUP BY app_id, kind
-  `;
-  const sqlAll = `
-    SELECT
-      blob1 AS app_id,
-      blob3 AS kind,
-      SUM(_sample_interval * double1) AS total
-    FROM ${ANALYTICS_DATASET}
-    GROUP BY app_id, kind
-  `;
+  const lastFinalizedDay = await getLastFinalizedDay(env);
+  const windows = computeDaysToRollup(now, lastFinalizedDay);
+  const generatedAt = now.toISOString().replace(/\.\d{3}Z$/, "Z");
 
-  const [rows30d, rowsAll] = await Promise.all([
-    queryAnalyticsSql(accountId, apiToken, sql30d),
-    queryAnalyticsSql(accountId, apiToken, sqlAll),
-  ]);
+  for (const w of windows) {
+    const sqlDay = `
+      SELECT
+        blob1 AS app_id,
+        blob3 AS kind,
+        SUM(_sample_interval * double1) AS total
+      FROM ${ANALYTICS_DATASET}
+      WHERE timestamp >= toDateTime('${toSqlTimestamp(w.windowStart)}')
+        AND timestamp < toDateTime('${toSqlTimestamp(w.windowEnd)}')
+      GROUP BY app_id, kind
+    `;
+    const rows = await sqlQueryFn(accountId, apiToken, sqlDay);
+    const dailyDoc = buildDailyStatsDocument(
+      w.day,
+      w.windowStart,
+      w.windowEnd,
+      w.finalized,
+      rows,
+      generatedAt,
+    );
 
-  const doc = buildTotalsDocument(rows30d, rowsAll);
-  await env.R2_CATALOG.put(TOTALS_KEY, `${JSON.stringify(doc, null, 2)}\n`, {
+    if (env.STATS_DB) {
+      await persistDailyToD1(env.STATS_DB, dailyDoc);
+    }
+
+    await env.R2_CATALOG.put(
+      `${DAILY_PREFIX}${w.day}.json`,
+      `${JSON.stringify(dailyDoc, null, 2)}\n`,
+      {
+        httpMetadata: {
+          contentType: "application/json; charset=utf-8",
+          cacheControl: w.finalized
+            ? "public, max-age=86400"
+            : "public, max-age=300",
+        },
+      },
+    );
+  }
+
+  let totalsDoc: StatsTotalsDocument;
+  if (env.STATS_DB) {
+    totalsDoc = await queryTotalsFromD1(env.STATS_DB, now);
+  } else {
+    const dailyDocs = await loadAllDailyDocsFromR2(env.R2_CATALOG);
+    totalsDoc = buildTotalsFromDailyDocs(dailyDocs, now);
+  }
+
+  await env.R2_CATALOG.put(TOTALS_KEY, `${JSON.stringify(totalsDoc, null, 2)}\n`, {
     httpMetadata: {
       contentType: "application/json; charset=utf-8",
       cacheControl: "public, max-age=300",
     },
   });
-  return doc;
+  return totalsDoc;
 }
 
 const worker = {

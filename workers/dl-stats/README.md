@@ -2,9 +2,9 @@
 
 Thin Cloudflare Worker fronting the Flatport OSTree R2 bucket (`catalog`) on `dl.flatport.org` to provide:
 
-- Direct R2 object serving (`GET` / `HEAD`) with `ETag`, `304 Not Modified`, HTTP `Range` (`206 Partial Content` / `416`), and per-path `Cache-Control` headers.
+- Direct R2 object serving (`GET` / `HEAD`) with `ETag`, `304 Not Modified`, HTTP `Range` (`206 Partial Content` / `416`), CORS for `/media/*` trailers and `/stats/*`, and per-path `Cache-Control` headers.
 - Privacy-preserving install & update telemetry via Cloudflare Workers Analytics Engine (`flatport_downloads` dataset).
-- Hourly aggregation (`0 * * * *`) writing public rollup totals to `https://dl.flatport.org/stats/totals.json`.
+- Hourly watermarked UTC daily rollups (`0 * * * *`) stored in **Cloudflare D1** (`daily_stats` + `rollup_watermarks`, managed by **Drizzle ORM v1**), mirrored as daily JSON backups in R2 (`stats/daily/YYYY-MM-DD.json`), and summarized into durable 30-day + all-time totals in R2 (`stats/totals.json`).
 
 ## Privacy Model
 
@@ -35,7 +35,25 @@ npm test
 npm run typecheck
 ```
 
-### 2. Switch `dl.flatport.org` from R2 Custom Domain to this Worker
+### 2. Create the D1 database & apply Drizzle migrations
+
+Schema lives in `src/db/schema.ts` and versioned SQL migrations live in `drizzle/` (managed by **Drizzle ORM / Drizzle Kit v1**).
+
+```bash
+# Create the D1 database and copy its database_id into wrangler.jsonc
+npx wrangler d1 create flatport-stats
+
+# Apply migrations to D1 via drizzle-kit's d1-http driver
+CLOUDFLARE_ACCOUNT_ID=... \
+CLOUDFLARE_D1_DATABASE_ID=... \
+CLOUDFLARE_D1_TOKEN=... \
+npm run db:migrate
+
+# When editing src/db/schema.ts, generate a new migration:
+npm run db:generate
+```
+
+### 3. Switch `dl.flatport.org` from R2 Custom Domain to this Worker
 
 If `dl.flatport.org` is currently attached directly to the R2 bucket as an R2 Custom Domain:
 
