@@ -1,5 +1,5 @@
 import {Trans, useLingui} from "@lingui/react/macro";
-import {createFileRoute, Link} from "@tanstack/react-router";
+import {createFileRoute, Link, useNavigate} from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpDown,
@@ -13,7 +13,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import {useEffect, useMemo, useState} from "react";
+import {useCallback, useEffect, useMemo} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
@@ -27,7 +27,81 @@ import {formatShortVersion} from "../lib/version";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
+type SortOption = "featured" | "updated" | "installed" | "stars" | "az";
+
+export interface HomeSearchParams {
+  tier?: TierBadgeId;
+  category?: string;
+  q?: string;
+  arm?: boolean;
+  lang?: boolean;
+  sort?: Exclude<SortOption, "featured">;
+}
+
+const VALID_TIERS = new Set<TierBadgeId>(["gold", "silver", "compatible", "pending"]);
+const VALID_SORTS = new Set<Exclude<SortOption, "featured">>([
+  "updated",
+  "installed",
+  "stars",
+  "az",
+]);
+
+function toCategorySlug(cat: string): string {
+  return cat
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function parseBoolParam(val: unknown): boolean | undefined {
+  if (val === true || val === 1 || val === "1" || val === "true") {
+    return true;
+  }
+  return undefined;
+}
+
+function validateHomeSearch(raw: Record<string, unknown>): HomeSearchParams {
+  const out: HomeSearchParams = {};
+
+  if (typeof raw.tier === "string") {
+    const normalized = raw.tier.trim().toLowerCase() as TierBadgeId;
+    if (VALID_TIERS.has(normalized)) {
+      out.tier = normalized;
+    }
+  }
+
+  if (typeof raw.category === "string") {
+    const slug = toCategorySlug(raw.category.trim());
+    if (slug && slug !== "all") {
+      out.category = slug;
+    }
+  }
+
+  if (typeof raw.q === "string" && raw.q.length > 0) {
+    out.q = raw.q;
+  }
+
+  if (parseBoolParam(raw.arm)) {
+    out.arm = true;
+  }
+
+  if (parseBoolParam(raw.lang)) {
+    out.lang = true;
+  }
+
+  if (typeof raw.sort === "string") {
+    const normalized = raw.sort.trim().toLowerCase() as Exclude<SortOption, "featured">;
+    if (VALID_SORTS.has(normalized)) {
+      out.sort = normalized;
+    }
+  }
+
+  return out;
+}
+
 export const Route = createFileRoute("/")({
+  validateSearch: validateHomeSearch,
   loader: () => getCatalogIndex(),
   head: () => ({
     meta: buildOgMeta({
@@ -366,20 +440,77 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
-type SortOption = "featured" | "updated" | "installed" | "stars" | "az";
-
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
+  const search = Route.useSearch();
+  const navigate = useNavigate({from: Route.fullPath});
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
   const isArmClient = useIsArmClient();
 
-  const [query, setQuery] = useState("");
-  const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
-  const [armOnly, setArmOnly] = useState(false);
-  const [localeOnly, setLocaleOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const categoryBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const cat of categories) {
+      map.set(toCategorySlug(cat), cat);
+    }
+    return map;
+  }, [categories]);
+
+  const query = search.q ?? "";
+  const tierFilter: "all" | TierBadgeId = search.tier ?? "all";
+  const categoryFilter: string =
+    (search.category ? categoryBySlug.get(search.category) : undefined) ?? "all";
+  const armOnly = Boolean(search.arm);
+  const localeOnly = locale !== "en" && Boolean(search.lang);
+  const sortBy: SortOption = search.sort ?? "featured";
+
+  const updateSearch = useCallback(
+    (patch: Partial<HomeSearchParams>, options?: {replace?: boolean}) => {
+      void navigate({
+        search: (prev) => {
+          const next: HomeSearchParams = {...prev, ...patch};
+          if (!next.tier) delete next.tier;
+          if (!next.category) delete next.category;
+          if (!next.q) delete next.q;
+          if (!next.arm) delete next.arm;
+          if (!next.lang) delete next.lang;
+          if (!next.sort) delete next.sort;
+          return next;
+        },
+        replace: options?.replace ?? false,
+        resetScroll: false,
+      });
+    },
+    [navigate],
+  );
+
+  const setQuery = useCallback(
+    (value: string) => updateSearch({q: value || undefined}, {replace: true}),
+    [updateSearch],
+  );
+  const setTierFilter = useCallback(
+    (value: "all" | TierBadgeId) =>
+      updateSearch({tier: value === "all" ? undefined : value}),
+    [updateSearch],
+  );
+  const setCategoryFilter = useCallback(
+    (value: string) =>
+      updateSearch({category: value === "all" ? undefined : toCategorySlug(value)}),
+    [updateSearch],
+  );
+  const toggleArmOnly = useCallback(
+    () => updateSearch({arm: armOnly ? undefined : true}),
+    [updateSearch, armOnly],
+  );
+  const toggleLocaleOnly = useCallback(
+    () => updateSearch({lang: localeOnly ? undefined : true}),
+    [updateSearch, localeOnly],
+  );
+  const setSortBy = useCallback(
+    (value: SortOption) =>
+      updateSearch({sort: value === "featured" ? undefined : value}),
+    [updateSearch],
+  );
 
   const hasInstallStats = useMemo(
     () => apps.some((app) => (app.installs_30d ?? 0) > 0),
@@ -389,10 +520,10 @@ function HomePage() {
     sortBy === "installed" && !hasInstallStats ? "featured" : sortBy;
 
   useEffect(() => {
-    if (locale === "en") {
-      setLocaleOnly(false);
+    if (locale === "en" && search.lang) {
+      updateSearch({lang: undefined}, {replace: true});
     }
-  }, [locale]);
+  }, [locale, search.lang, updateSearch]);
 
   const sortLabels: Record<SortOption, string> = {
     featured: t`Featured`,
@@ -430,7 +561,7 @@ function HomePage() {
         if (armOnly && !app.arches.includes("aarch64")) {
           return false;
         }
-        if (localeOnly && locale !== "en" && !appSupportsLocale(app.languages, locale)) {
+        if (localeOnly && !appSupportsLocale(app.languages, locale)) {
           return false;
         }
         if (!q) {
@@ -620,7 +751,7 @@ function HomePage() {
             ))}
 
             <FilterPill
-              onClick={() => setArmOnly((v) => !v)}
+              onClick={toggleArmOnly}
               $active={armOnly}
               $inactive={!armOnly}
               aria-pressed={armOnly}
@@ -631,7 +762,7 @@ function HomePage() {
 
             {locale !== "en" ? (
               <FilterPill
-                onClick={() => setLocaleOnly((v) => !v)}
+                onClick={toggleLocaleOnly}
                 $active={localeOnly}
                 $inactive={!localeOnly}
                 aria-pressed={localeOnly}
@@ -755,13 +886,15 @@ function HomePage() {
           </span>
           {hasFilters ? (
             <ResetFiltersBtn
-              onClick={() => {
-                setQuery("");
-                setTierFilter("all");
-                setCategoryFilter("all");
-                setArmOnly(false);
-                setLocaleOnly(false);
-              }}
+              onClick={() =>
+                updateSearch({
+                  q: undefined,
+                  tier: undefined,
+                  category: undefined,
+                  arm: undefined,
+                  lang: undefined,
+                })
+              }
             >
               <Trans>Reset filters</Trans>
             </ResetFiltersBtn>
