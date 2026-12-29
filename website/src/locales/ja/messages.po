@@ -26,15 +26,15 @@ msgstr "{0, plural, other {#件の結果}}"
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {過去のリリース # 件を表示}}"
 
-#: src/routes/apps.$appId.tsx:1927
+#: src/routes/apps.$appId.tsx:1959
 msgid "{appName} Age Rating"
 msgstr "{appName} の対象年齢"
 
-#: src/routes/apps.$appId.tsx:1865
+#: src/routes/apps.$appId.tsx:1897
 msgid "{appName} Languages"
 msgstr "{appName} の対応言語"
 
-#: src/routes/apps.$appId.tsx:1996
+#: src/routes/apps.$appId.tsx:2028
 msgid "{appName} License"
 msgstr "{appName} のライセンス"
 
@@ -67,7 +67,7 @@ msgstr "{installsCompact} 導入 / 30日"
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "過去30日間に {installsFormatted} 件インストール"
 
-#: src/routes/apps.$appId.tsx:1695
+#: src/routes/apps.$appId.tsx:1727
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 言語}}"
 
@@ -75,11 +75,11 @@ msgstr "{languagesCount, plural, other {# 言語}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "現在 {tierCount} 本が {tier}"
 
-#: src/lib/pricing.ts:46
+#: src/lib/pricing.ts:47
 msgid "/mo"
 msgstr "/月"
 
-#: src/lib/pricing.ts:49
+#: src/lib/pricing.ts:50
 msgid "/yr"
 msgstr "/年"
 
@@ -114,7 +114,8 @@ msgstr "リポジトリ追加"
 msgid "Add the Flatport repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/routes/apps.$appId.tsx:1709
+#: src/routes/apps.$appId.tsx:1628
+#: src/routes/apps.$appId.tsx:1741
 msgid "Age rating"
 msgstr "対象年齢"
 
@@ -142,7 +143,7 @@ msgstr "すべてのパブリッシャー"
 msgid "Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt."
 msgstr "アプリが標準のシステムカメラ確認に対応するまでの間、ビデオ通話や撮影のためにウェブカメラへの直接アクセスを許可します。"
 
-#: src/routes/apps.$appId.tsx:1631
+#: src/routes/apps.$appId.tsx:1663
 msgid "App ID"
 msgstr "App ID"
 
@@ -150,7 +151,7 @@ msgstr "App ID"
 msgid "App ID copied"
 msgstr "App IDをコピーしました"
 
-#: src/routes/apps.$appId.tsx:1878
+#: src/routes/apps.$appId.tsx:1910
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "このインストールに含まれるアプリの表示言語（{languagesCount} 言語）。"
 
@@ -170,7 +171,7 @@ msgstr "{pubName} のアプリ"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "アプリはPC全体やホームフォルダへの無制限アクセスなしに安全に隔離されます。開発者コマンドの実行など追加の権限が必要な場合は、アプリページに明記されます。"
 
-#: src/routes/apps.$appId.tsx:1657
+#: src/routes/apps.$appId.tsx:1689
 msgid "Architectures"
 msgstr "対応アーキテクチャ"
 
@@ -194,7 +195,7 @@ msgstr "まとめて自動更新"
 msgid "Back to Catalog"
 msgstr "カタログへ戻る"
 
-#: src/routes/apps.$appId.tsx:1973
+#: src/routes/apps.$appId.tsx:2005
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Linux のペアレンタルコントロールで使われる標準の OARS 1.1 メタデータに基づいています。"
 
@@ -210,7 +211,7 @@ msgstr "出血および戦闘による負傷描写"
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
 
-#: src/routes/apps.$appId.tsx:1835
+#: src/routes/apps.$appId.tsx:1867
 msgid "Browse full catalog →"
 msgstr "カタログ全体を見る →"
 
@@ -219,7 +220,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Flatportでアプリを公開している独立開発者、オープンソースチーム、企業の一覧です。"
 
 #: src/components/BuildReportModal.tsx:297
-#: src/routes/apps.$appId.tsx:1785
+#: src/routes/apps.$appId.tsx:1817
 msgid "Build & security report"
 msgstr "ビルド・セキュリティレポート"
 
@@ -273,12 +274,12 @@ msgstr "検索をクリア"
 #: src/components/InstallSplitButton.tsx:400
 #: src/components/SearchModal.tsx:600
 #: src/components/SearchModal.tsx:769
-#: src/routes/apps.$appId.tsx:1869
-#: src/routes/apps.$appId.tsx:1915
-#: src/routes/apps.$appId.tsx:1931
-#: src/routes/apps.$appId.tsx:1981
-#: src/routes/apps.$appId.tsx:2000
-#: src/routes/apps.$appId.tsx:2105
+#: src/routes/apps.$appId.tsx:1901
+#: src/routes/apps.$appId.tsx:1947
+#: src/routes/apps.$appId.tsx:1963
+#: src/routes/apps.$appId.tsx:2013
+#: src/routes/apps.$appId.tsx:2032
+#: src/routes/apps.$appId.tsx:2137
 #: src/routes/publishers.$slug.tsx:376
 #: src/routes/publishers.$slug.tsx:445
 msgid "Close"
@@ -304,7 +305,7 @@ msgstr "Compatible"
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "互換ランクのアプリは、モダンな Linux ディスプレイへの完全対応が進められている間、従来の表示互換モード（XWayland）または専用ハードウェアアクセスを使用します。"
 
-#: src/routes/apps.$appId.tsx:1953
+#: src/routes/apps.$appId.tsx:1985
 msgid "Content advisories"
 msgstr "コンテンツに関する注意"
 
@@ -366,6 +367,10 @@ msgstr "デザイン・写真"
 msgid "Desktop Apps"
 msgstr "デスクトップ"
 
+#: src/routes/apps.$appId.tsx:1636
+msgid "Details"
+msgstr "詳細"
+
 #: src/lib/i18n.tsx:101
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "USB接続された物理ライセンスキーを認識してプロ機能を有効にします。"
@@ -411,12 +416,12 @@ msgstr "インストール時に公式アプリをダウンロードし暗号検
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "インストール時に開発元から公式アプリをダウンロードし、改ざんされていないことをデジタル指紋で検証します。"
 
-#: src/routes/apps.$appId.tsx:1794
+#: src/routes/apps.$appId.tsx:1826
 #: src/routes/publishers.$slug.tsx:341
 msgid "Embed badge"
 msgstr "バッジを埋め込む"
 
-#: src/routes/apps.$appId.tsx:1693
+#: src/routes/apps.$appId.tsx:1725
 msgid "English only"
 msgstr "英語のみ"
 
@@ -479,7 +484,7 @@ msgstr "おすすめアプリ"
 msgid "First time? Add Flatport remote"
 msgstr "はじめての方：Flatportリポジトリを追加"
 
-#: src/routes/apps.$appId.tsx:1643
+#: src/routes/apps.$appId.tsx:1675
 msgid "Flatport Hosted"
 msgstr "Flatportホスト"
 
@@ -495,7 +500,7 @@ msgstr "無料"
 msgid "Frequent cartoon violence"
 msgstr "頻繁なアニメ調の暴力表現"
 
-#: src/lib/pricing.ts:106
+#: src/lib/pricing.ts:107
 msgid "From"
 msgstr "最低"
 
@@ -568,9 +573,9 @@ msgstr "信頼レベルを見る"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/lib/pricing.ts:18
 #: src/lib/pricing.ts:19
-#: src/lib/pricing.ts:36
+#: src/lib/pricing.ts:20
+#: src/lib/pricing.ts:37
 msgid "In-app purchases"
 msgstr "アプリ内課金"
 
@@ -628,7 +633,7 @@ msgid "Install for your account without administrator privileges."
 msgstr "管理者権限なしで自分のアカウントにのみ導入します。"
 
 #: src/components/BuildReportModal.tsx:429
-#: src/routes/apps.$appId.tsx:1672
+#: src/routes/apps.$appId.tsx:1704
 msgid "Install size"
 msgstr "インストールサイズ"
 
@@ -672,7 +677,7 @@ msgstr "問題あり"
 msgid "Language"
 msgstr "言語"
 
-#: src/routes/apps.$appId.tsx:1682
+#: src/routes/apps.$appId.tsx:1714
 msgid "Languages"
 msgstr "対応言語"
 
@@ -704,7 +709,7 @@ msgstr "ビデオフォルダ内の動画を直接開いたり書き出したり
 msgid "Lets you open, save, and organize projects directly inside your Documents folder."
 msgstr "ドキュメントフォルダ内のプロジェクトを直接開いて保存・管理するために必要です。"
 
-#: src/routes/apps.$appId.tsx:1726
+#: src/routes/apps.$appId.tsx:1758
 msgid "License"
 msgstr "ライセンス"
 
@@ -768,7 +773,7 @@ msgstr "中程度の暴言・卑語"
 msgid "Moderated online chat"
 msgstr "モデレーション付きオンラインチャット"
 
-#: src/routes/apps.$appId.tsx:1807
+#: src/routes/apps.$appId.tsx:1839
 msgid "More by {developerName}"
 msgstr "{developerName} のほかのアプリ"
 
@@ -812,7 +817,7 @@ msgstr "条件に合うアプリが見つかりません。"
 msgid "No matching apps or publishers"
 msgstr "該当する結果がありません"
 
-#: src/routes/apps.$appId.tsx:1968
+#: src/routes/apps.$appId.tsx:2000
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "暴力表現、成人向けテーマ、オンラインチャット、アプリ内課金は申告されていません。"
 
@@ -820,7 +825,7 @@ msgstr "暴力表現、成人向けテーマ、オンラインチャット、ア
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "開発元の公式リリースを Flatport がパッケージ化・署名"
 
-#: src/routes/apps.$appId.tsx:2093
+#: src/routes/apps.$appId.tsx:2125
 msgid "Official license & terms"
 msgstr "公式ライセンスを開く"
 
@@ -836,7 +841,7 @@ msgstr "公式料金ページ"
 msgid "on ARM"
 msgstr "ARM対応"
 
-#: src/lib/pricing.ts:52
+#: src/lib/pricing.ts:53
 msgid "one-time"
 msgstr "買い切り"
 
@@ -864,19 +869,19 @@ msgstr "OSTree コミット"
 msgid "OSTree Remote:"
 msgstr "OSTreeリモート:"
 
-#: src/routes/apps.$appId.tsx:1626
+#: src/routes/apps.$appId.tsx:1658
 msgid "Package Details"
 msgstr "パッケージ詳細"
 
-#: src/routes/apps.$appId.tsx:1637
+#: src/routes/apps.$appId.tsx:1669
 msgid "Packaging"
 msgstr "配布方式"
 
-#: src/lib/pricing.ts:34
+#: src/lib/pricing.ts:35
 msgid "Paid"
 msgstr "有料"
 
-#: src/lib/pricing.ts:16
+#: src/lib/pricing.ts:17
 msgid "Paid license"
 msgstr "有料ライセンス"
 
@@ -933,7 +938,7 @@ msgstr "プロセッサ"
 msgid "Productivity"
 msgstr "仕事効率化"
 
-#: src/routes/apps.$appId.tsx:1746
+#: src/routes/apps.$appId.tsx:1778
 msgid "Project Website"
 msgstr "公式サイト"
 
@@ -942,11 +947,11 @@ msgid "Promoted to Gold automatically once the app no longer needs extra permiss
 msgstr "アプリが追加権限を必要としなくなると、自動的にゴールドへ昇格します。"
 
 #: src/routes/apps.$appId.tsx:941
-#: src/routes/apps.$appId.tsx:2077
+#: src/routes/apps.$appId.tsx:2109
 msgid "Proprietary"
 msgstr "プロプライエタリ"
 
-#: src/routes/apps.$appId.tsx:1649
+#: src/routes/apps.$appId.tsx:1681
 msgid "Provenance"
 msgstr "ビルド元"
 
@@ -1011,11 +1016,11 @@ msgstr "公式リリース"
 msgid "Repo Manifest:"
 msgstr "リポジトリ定義:"
 
-#: src/routes/apps.$appId.tsx:1754
+#: src/routes/apps.$appId.tsx:1786
 msgid "Report an Issue"
 msgstr "問題を報告"
 
-#: src/routes/apps.$appId.tsx:1775
+#: src/routes/apps.$appId.tsx:1807
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
@@ -1052,7 +1057,7 @@ msgid "Runs using legacy display compatibility (XWayland) while full support for
 msgstr "モダンな Linux ディスプレイへの完全対応が進められている間、従来の表示互換モード（XWayland）で動作します。"
 
 #: src/components/BuildReportModal.tsx:396
-#: src/routes/apps.$appId.tsx:1665
+#: src/routes/apps.$appId.tsx:1697
 msgid "Runtime"
 msgstr "ランタイム"
 
@@ -1124,7 +1129,7 @@ msgstr "Silver"
 msgid "Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam."
 msgstr "シルバーアプリはゴールドと同様に快適に動作しますが、システムキーチェーンへのログイン保存、ドキュメントやピクチャフォルダの利用、ウェブカメラの使用など特定の権限を必要とします。"
 
-#: src/routes/apps.$appId.tsx:1829
+#: src/routes/apps.$appId.tsx:1861
 msgid "Similar apps"
 msgstr "関連アプリ"
 
@@ -1168,7 +1173,7 @@ msgstr "最高レベルのプライバシー保護 — 開いたファイルの�
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "最高レベルのプライバシー保護：システムファイル選択ダイアログで選んだファイルにのみアクセスします。"
 
-#: src/lib/pricing.ts:17
+#: src/lib/pricing.ts:18
 msgid "Subscription required"
 msgstr "サブスクリプション必須"
 
@@ -1239,7 +1244,7 @@ msgstr "モダンな Linux ディスプレイ（Wayland）上で実機テスト�
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "インストールから起動まで確実に動作することをテスト済み。"
 
-#: src/routes/apps.$appId.tsx:2081
+#: src/routes/apps.$appId.tsx:2113
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "このアプリは開発元の公式ライセンスと利用規約のもと提供されるプロプライエタリソフトウェアです。ソースコードはオープンソースとして公開されていません。"
 
@@ -1309,7 +1314,7 @@ msgstr "ユーティリティ"
 msgid "Validation Tiers"
 msgstr "信頼レベル"
 
-#: src/lib/pricing.ts:103
+#: src/lib/pricing.ts:104
 msgid "Varies"
 msgstr "変動あり"
 
@@ -1334,7 +1339,7 @@ msgid "Verified on real hardware"
 msgstr "Linux実機での検証"
 
 #: src/lib/i18n.tsx:108
-#: src/routes/apps.$appId.tsx:1641
+#: src/routes/apps.$appId.tsx:1673
 msgid "Verified Vendor Download"
 msgstr "公式バイナリ検証取得"
 
@@ -1343,29 +1348,29 @@ msgid "Videos Folder"
 msgstr "ビデオフォルダ"
 
 #: src/routes/apps.$appId.tsx:1102
-#: src/routes/apps.$appId.tsx:1715
+#: src/routes/apps.$appId.tsx:1747
 msgid "View age rating details"
 msgstr "対象年齢の詳細を見る"
 
-#: src/routes/apps.$appId.tsx:2057
+#: src/routes/apps.$appId.tsx:2089
 msgid "View full SPDX license text"
 msgstr "SPDXライセンス全文を見る"
 
 #: src/routes/apps.$appId.tsx:1152
-#: src/routes/apps.$appId.tsx:1732
+#: src/routes/apps.$appId.tsx:1764
 msgid "View license"
 msgstr "ライセンスを見る"
 
 #: src/components/BuildReportModal.tsx:552
-#: src/routes/apps.$appId.tsx:1765
+#: src/routes/apps.$appId.tsx:1797
 msgid "View Manifest on GitHub"
 msgstr "GitHubでマニフェストを見る"
 
-#: src/routes/apps.$appId.tsx:1814
+#: src/routes/apps.$appId.tsx:1846
 msgid "View publisher page →"
 msgstr "パブリッシャーを見る →"
 
-#: src/routes/apps.$appId.tsx:1688
+#: src/routes/apps.$appId.tsx:1720
 msgid "View supported languages"
 msgstr "対応言語を見る"
 

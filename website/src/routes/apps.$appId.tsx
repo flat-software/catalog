@@ -1621,6 +1621,38 @@ function AppDetailContent({
             </div>
           </SectionCard>
 
+          {isGameApp && ageRating && ageBracketLabel ? (
+            <SectionCard>
+              <div className="flex items-center justify-between gap-2">
+                <SectionTitle>
+                  <Trans>Age rating</Trans>
+                </SectionTitle>
+                {ageDescriptors.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setAgeRatingModalOpen(true)}
+                    className="cursor-pointer text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+                  >
+                    <Trans>Details</Trans>
+                  </button>
+                ) : null}
+              </div>
+              <div className="mt-3 flex items-center gap-3.5">
+                <span className="inline-flex h-12 min-w-14 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 px-2.5 font-mono text-lg font-bold tracking-tight text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50">
+                  {ageBracketLabel}
+                </span>
+                <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                  {getAgeBracketSummary(i18n, ageRating.age)}
+                </p>
+              </div>
+              {ageDescriptors.length > 0 ? (
+                <p className="mt-3 border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                  {ageDescriptors.map((d) => d.label).join(" · ")}
+                </p>
+              ) : null}
+            </SectionCard>
+          ) : null}
+
           <SectionCard>
             <SectionTitle>
               <Trans>Package Details</Trans>
