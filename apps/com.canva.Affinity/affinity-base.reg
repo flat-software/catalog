@@ -1,0 +1,128 @@
+Windows Registry Editor Version 5.00
+
+; Affinity 3.3.4+: Disable in-app update checks cleanly (verified via IL disassembly + live A/B test)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Serif\Affinity\Affinity]
+"No Update Check"=dword:00000001
+
+; Windows 11 OS version reporting (matches winecfg -v win11)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion]
+"CSDVersion"=""
+"CurrentBuild"="22000"
+"CurrentBuildNumber"="22000"
+"CurrentMajorVersionNumber"=dword:0000000a
+"CurrentMinorVersionNumber"=dword:00000000
+"CurrentVersion"="6.3"
+"ProductName"="Windows 11 Pro"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion]
+"CSDVersion"=""
+"CurrentBuild"="22000"
+"CurrentBuildNumber"="22000"
+"CurrentMajorVersionNumber"=dword:0000000a
+"CurrentMinorVersionNumber"=dword:00000000
+"CurrentVersion"="6.3"
+"ProductName"="Windows 11 Pro"
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\ProductOptions]
+"ProductType"="WinNT"
+
+; Register affinity:// protocol inside Wine for OAuth handoff
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\affinity]
+@="URL:Affinity Protocol"
+"URL Protocol"=""
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Classes\affinity\shell\open\command]
+@="\"C:\\Program Files\\Affinity\\Affinity\\Affinity.exe\" \"%1\""
+
+; .NET 4.8 strong TLS & latest CLR
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework]
+"OnlyUseLatestCLR"=dword:00000001
+"SchUseStrongCrypto"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\.NETFramework]
+"OnlyUseLatestCLR"=dword:00000001
+"SchUseStrongCrypto"=dword:00000001
+
+; Wine graphics: prefer X11 (XWayland) when DISPLAY is set, fall back to Wayland otherwise
+[HKEY_CURRENT_USER\Software\Wine\Drivers]
+"Graphics"="x11,wayland"
+
+[HKEY_CURRENT_USER\Software\Wine\Direct3D]
+"renderer"="vulkan"
+
+[HKEY_CURRENT_USER\Software\Wine\X11 Driver]
+"Decorated"="Y"
+"Managed"="Y"
+
+; DLL overrides: native .NET 4.8 shim, vkd3d-proton D3D12, VC++ runtime preference
+[HKEY_CURRENT_USER\Software\Wine\DllOverrides]
+"*mscoree"="native"
+"d3d12"="native,builtin"
+"d3d12core"="native,builtin"
+"concrt140"="native,builtin"
+"msvcp140"="native,builtin"
+"msvcp140_1"="native,builtin"
+"msvcp140_2"="native,builtin"
+"msvcp140_atomic_wait"="native,builtin"
+"msvcp140_codecvt_ids"="native,builtin"
+"vccorlib140"="native,builtin"
+"vcruntime140"="native,builtin"
+"vcruntime140_1"="native,builtin"
+"vcruntime140_threads"="native,builtin"
+
+; WPF & DirectWrite clean font replacements (host Liberation/Carlito fonts via fontconfig)
+[HKEY_CURRENT_USER\Software\Wine\Fonts\Replacements]
+"Arial"="Liberation Sans"
+"Segoe UI"="Liberation Sans"
+"Tahoma"="Liberation Sans"
+"Verdana"="Liberation Sans"
+"Microsoft Sans Serif"="Liberation Sans"
+"MS Shell Dlg"="Liberation Sans"
+"MS Shell Dlg 2"="Liberation Sans"
+"Calibri"="Carlito"
+"Cambria"="Caladea"
+"Times New Roman"="Liberation Serif"
+"Courier New"="Liberation Mono"
+"Georgia"="Liberation Serif"
+"Trebuchet MS"="Liberation Sans"
+
+; Smooth font rendering + default 96 DPI
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"FontSmoothing"="2"
+"FontSmoothingOrientation"=dword:00000001
+"FontSmoothingType"=dword:00000002
+"LogPixels"=dword:00000060
+
+; Dark Win32 palette matching Affinity Studio dark UI
+[HKEY_CURRENT_USER\Control Panel\Colors]
+"ActiveBorder"="49 54 59"
+"ActiveTitle"="49 54 59"
+"AppWorkSpace"="35 38 41"
+"Background"="35 38 41"
+"ButtonAlternateFace"="49 54 59"
+"ButtonDkShadow"="25 28 31"
+"ButtonFace"="49 54 59"
+"ButtonHilight"="77 84 91"
+"ButtonLight"="62 68 74"
+"ButtonShadow"="35 38 41"
+"ButtonText"="239 240 241"
+"GradientActiveTitle"="49 54 59"
+"GradientInactiveTitle"="35 38 41"
+"GrayText"="127 140 141"
+"Hilight"="61 174 233"
+"HilightText"="252 252 252"
+"HotTrackingColor"="61 174 233"
+"InactiveBorder"="35 38 41"
+"InactiveTitle"="35 38 41"
+"InactiveTitleText"="189 195 199"
+"InfoText"="239 240 241"
+"InfoWindow"="49 54 59"
+"Menu"="49 54 59"
+"MenuBar"="49 54 59"
+"MenuHilight"="61 174 233"
+"MenuText"="239 240 241"
+"Scrollbar"="35 38 41"
+"TitleText"="239 240 241"
+"Window"="35 38 41"
+"WindowFrame"="49 54 59"
+"WindowText"="239 240 241"

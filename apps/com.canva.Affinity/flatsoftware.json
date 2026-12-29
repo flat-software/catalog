@@ -1,0 +1,38 @@
+{
+  "id": "com.canva.Affinity",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.canva.Affinity.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "secret-service-keyring",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Zero-launcher install with static .NET 4.8 unpacking, a 177-patch Wine 12 + vkd3d-proton 3.1 GPU stack, in-app auto-updater disabled cleanly, and strict portal-only file access with zero permanent folder permissions.",
+    "why_flatport_i18n": {
+      "fr": "Installation directe sans lanceur intermédiaire avec .NET 4.8 extrait statiquement, Wine 12 (177 correctifs) + vkd3d-proton 3.1, mise à jour intégrée désactivée et accès aux fichiers strictement par portails sans aucun dossier permanent.",
+      "de": "Direktstart ohne Zwischen-Launcher mit statisch entpacktem .NET 4.8, 177-Patch-Wine 12 + vkd3d-proton 3.1, deaktiviertem Auto-Updater und striktem Dateizugriff nur über Portale — ganz ohne dauerhafte Ordnerfreigaben.",
+      "es": "Instalación directa sin lanzador intermedio con .NET 4.8 empaquetado estáticamente, Wine 12 con 177 parches + vkd3d-proton 3.1, actualizador integrado desactivado y acceso a archivos solo mediante portales sin carpetas permanentes.",
+      "ja": "中間ランチャー不要の即時起動設計。.NET 4.8 の静的展開、177 パッチ適用済み Wine 12 + vkd3d-proton 3.1 GPU スタック、アプリ内自動更新の無効化、常時フォルダ権限なしのポータル専用ファイル隔離を備えています。",
+      "zh-Hans": "零启动器直接运行：静态解包 .NET 4.8、集成 177 项补丁的 Wine 12 与 vkd3d-proton 3.1 图形栈、彻底禁用应用内自动更新，并采用严格的纯门户文件访问，无需任何常驻文件夹权限。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}
