@@ -26,15 +26,15 @@ msgstr "{0, plural, other {共 # 条结果}}"
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {查看 # 个历史版本}}"
 
-#: src/routes/apps.$appId.tsx:1927
+#: src/routes/apps.$appId.tsx:1959
 msgid "{appName} Age Rating"
 msgstr "{appName} 年龄分级"
 
-#: src/routes/apps.$appId.tsx:1865
+#: src/routes/apps.$appId.tsx:1897
 msgid "{appName} Languages"
 msgstr "{appName} 支持的语言"
 
-#: src/routes/apps.$appId.tsx:1996
+#: src/routes/apps.$appId.tsx:2028
 msgid "{appName} License"
 msgstr "{appName} 许可证"
 
@@ -67,7 +67,7 @@ msgstr "{installsCompact} 次安装 / 30天"
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "近 30 天安装 {installsFormatted} 次"
 
-#: src/routes/apps.$appId.tsx:1695
+#: src/routes/apps.$appId.tsx:1727
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 种语言}}"
 
@@ -75,11 +75,11 @@ msgstr "{languagesCount, plural, other {# 种语言}}"
 msgid "{tierCount} apps currently {tier}"
 msgstr "当前 {tierCount} 款{tier}应用"
 
-#: src/lib/pricing.ts:46
+#: src/lib/pricing.ts:47
 msgid "/mo"
 msgstr "/月"
 
-#: src/lib/pricing.ts:49
+#: src/lib/pricing.ts:50
 msgid "/yr"
 msgstr "/年"
 
@@ -114,7 +114,8 @@ msgstr "添加软件源"
 msgid "Add the Flatport repository"
 msgstr "添加 Flatport 软件源"
 
-#: src/routes/apps.$appId.tsx:1709
+#: src/routes/apps.$appId.tsx:1628
+#: src/routes/apps.$appId.tsx:1741
 msgid "Age rating"
 msgstr "年龄分级"
 
@@ -142,7 +143,7 @@ msgstr "所有发布者"
 msgid "Allows direct webcam access for video calls and camera capture until the app supports the standard system camera prompt."
 msgstr "在应用支持标准系统摄像头授权提示之前，允许直接访问摄像头以进行视频通话和拍摄。"
 
-#: src/routes/apps.$appId.tsx:1631
+#: src/routes/apps.$appId.tsx:1663
 msgid "App ID"
 msgstr "应用 ID"
 
@@ -150,7 +151,7 @@ msgstr "应用 ID"
 msgid "App ID copied"
 msgstr "已复制 App ID"
 
-#: src/routes/apps.$appId.tsx:1878
+#: src/routes/apps.$appId.tsx:1910
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "此安装包内含的应用界面语言（共 {languagesCount} 种）。"
 
@@ -170,7 +171,7 @@ msgstr "{pubName} 的应用"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "应用保持安全隔离，不会获取整台电脑或主目录的广泛权限；如需要开发者命令等额外权限，都会在应用详情页明确标出。"
 
-#: src/routes/apps.$appId.tsx:1657
+#: src/routes/apps.$appId.tsx:1689
 msgid "Architectures"
 msgstr "支持架构"
 
@@ -194,7 +195,7 @@ msgstr "统一自动更新"
 msgid "Back to Catalog"
 msgstr "返回目录"
 
-#: src/routes/apps.$appId.tsx:1973
+#: src/routes/apps.$appId.tsx:2005
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "基于 Linux 家长控制所使用的标准 OARS 1.1 元数据。"
 
@@ -210,7 +211,7 @@ msgstr "出血与战斗受伤画面"
 msgid "Browse all {totalCount} apps"
 msgstr "浏览全部 {totalCount} 款应用"
 
-#: src/routes/apps.$appId.tsx:1835
+#: src/routes/apps.$appId.tsx:1867
 msgid "Browse full catalog →"
 msgstr "浏览完整目录 →"
 
@@ -219,7 +220,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "探索 Flatport 应用背后的独立开发者、开源社区与软件团队。"
 
 #: src/components/BuildReportModal.tsx:297
-#: src/routes/apps.$appId.tsx:1785
+#: src/routes/apps.$appId.tsx:1817
 msgid "Build & security report"
 msgstr "构建与安全报告"
 
@@ -273,12 +274,12 @@ msgstr "清除搜索"
 #: src/components/InstallSplitButton.tsx:400
 #: src/components/SearchModal.tsx:600
 #: src/components/SearchModal.tsx:769
-#: src/routes/apps.$appId.tsx:1869
-#: src/routes/apps.$appId.tsx:1915
-#: src/routes/apps.$appId.tsx:1931
-#: src/routes/apps.$appId.tsx:1981
-#: src/routes/apps.$appId.tsx:2000
-#: src/routes/apps.$appId.tsx:2105
+#: src/routes/apps.$appId.tsx:1901
+#: src/routes/apps.$appId.tsx:1947
+#: src/routes/apps.$appId.tsx:1963
+#: src/routes/apps.$appId.tsx:2013
+#: src/routes/apps.$appId.tsx:2032
+#: src/routes/apps.$appId.tsx:2137
 #: src/routes/publishers.$slug.tsx:376
 #: src/routes/publishers.$slug.tsx:445
 msgid "Close"
@@ -304,7 +305,7 @@ msgstr "兼容"
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "在完全适配现代 Linux 显示之前，兼容级应用会使用传统显示兼容模式（XWayland）或特定的硬件访问。"
 
-#: src/routes/apps.$appId.tsx:1953
+#: src/routes/apps.$appId.tsx:1985
 msgid "Content advisories"
 msgstr "内容提示"
 
@@ -366,6 +367,10 @@ msgstr "设计与图像"
 msgid "Desktop Apps"
 msgstr "桌面应用"
 
+#: src/routes/apps.$appId.tsx:1636
+msgid "Details"
+msgstr "详情"
+
 #: src/lib/i18n.tsx:101
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "检测通过 USB 连接的物理许可密钥，以解锁专业功能。"
@@ -411,12 +416,12 @@ msgstr "安装时下载官方应用并进行加密校验"
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "安装时从开发者处下载官方应用，并核对其数字指纹以确保文件未经篡改。"
 
-#: src/routes/apps.$appId.tsx:1794
+#: src/routes/apps.$appId.tsx:1826
 #: src/routes/publishers.$slug.tsx:341
 msgid "Embed badge"
 msgstr "嵌入徽章"
 
-#: src/routes/apps.$appId.tsx:1693
+#: src/routes/apps.$appId.tsx:1725
 msgid "English only"
 msgstr "仅英文"
 
@@ -479,7 +484,7 @@ msgstr "精选应用"
 msgid "First time? Add Flatport remote"
 msgstr "首次使用？添加 Flatport 软件源"
 
-#: src/routes/apps.$appId.tsx:1643
+#: src/routes/apps.$appId.tsx:1675
 msgid "Flatport Hosted"
 msgstr "Flatport 托管"
 
@@ -495,7 +500,7 @@ msgstr "免费"
 msgid "Frequent cartoon violence"
 msgstr "频繁卡通暴力"
 
-#: src/lib/pricing.ts:106
+#: src/lib/pricing.ts:107
 msgid "From"
 msgstr "起"
 
@@ -568,9 +573,9 @@ msgstr "了解认证等级"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/lib/pricing.ts:18
 #: src/lib/pricing.ts:19
-#: src/lib/pricing.ts:36
+#: src/lib/pricing.ts:20
+#: src/lib/pricing.ts:37
 msgid "In-app purchases"
 msgstr "应用内购买"
 
@@ -628,7 +633,7 @@ msgid "Install for your account without administrator privileges."
 msgstr "仅安装到当前账户，无需管理员权限。"
 
 #: src/components/BuildReportModal.tsx:429
-#: src/routes/apps.$appId.tsx:1672
+#: src/routes/apps.$appId.tsx:1704
 msgid "Install size"
 msgstr "安装大小"
 
@@ -672,7 +677,7 @@ msgstr "存在问题"
 msgid "Language"
 msgstr "语言"
 
-#: src/routes/apps.$appId.tsx:1682
+#: src/routes/apps.$appId.tsx:1714
 msgid "Languages"
 msgstr "支持语言"
 
@@ -704,7 +709,7 @@ msgstr "用于在“视频”文件夹中直接打开和导出视频文件。"
 msgid "Lets you open, save, and organize projects directly inside your Documents folder."
 msgstr "用于在“文档”文件夹中直接打开、保存和整理项目文件。"
 
-#: src/routes/apps.$appId.tsx:1726
+#: src/routes/apps.$appId.tsx:1758
 msgid "License"
 msgstr "许可证"
 
@@ -768,7 +773,7 @@ msgstr "中度粗口与脏话"
 msgid "Moderated online chat"
 msgstr "受监管的在线聊天"
 
-#: src/routes/apps.$appId.tsx:1807
+#: src/routes/apps.$appId.tsx:1839
 msgid "More by {developerName}"
 msgstr "{developerName} 的更多应用"
 
@@ -812,7 +817,7 @@ msgstr "未找到匹配的应用。"
 msgid "No matching apps or publishers"
 msgstr "未找到相关结果"
 
-#: src/routes/apps.$appId.tsx:1968
+#: src/routes/apps.$appId.tsx:2000
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "未声明包含暴力、成人主题、在线聊天或应用内购买内容。"
 
@@ -820,7 +825,7 @@ msgstr "未声明包含暴力、成人主题、在线聊天或应用内购买内
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "官方开发者版本，由 Flatport 打包并签名"
 
-#: src/routes/apps.$appId.tsx:2093
+#: src/routes/apps.$appId.tsx:2125
 msgid "Official license & terms"
 msgstr "查看官方许可协议"
 
@@ -836,7 +841,7 @@ msgstr "官方定价"
 msgid "on ARM"
 msgstr "款支持 ARM"
 
-#: src/lib/pricing.ts:52
+#: src/lib/pricing.ts:53
 msgid "one-time"
 msgstr "买断"
 
@@ -864,19 +869,19 @@ msgstr "OSTree 提交"
 msgid "OSTree Remote:"
 msgstr "OSTree 地址："
 
-#: src/routes/apps.$appId.tsx:1626
+#: src/routes/apps.$appId.tsx:1658
 msgid "Package Details"
 msgstr "软件包详情"
 
-#: src/routes/apps.$appId.tsx:1637
+#: src/routes/apps.$appId.tsx:1669
 msgid "Packaging"
 msgstr "分发方式"
 
-#: src/lib/pricing.ts:34
+#: src/lib/pricing.ts:35
 msgid "Paid"
 msgstr "付费"
 
-#: src/lib/pricing.ts:16
+#: src/lib/pricing.ts:17
 msgid "Paid license"
 msgstr "付费许可证"
 
@@ -933,7 +938,7 @@ msgstr "处理器"
 msgid "Productivity"
 msgstr "效率办公"
 
-#: src/routes/apps.$appId.tsx:1746
+#: src/routes/apps.$appId.tsx:1778
 msgid "Project Website"
 msgstr "官方网站"
 
@@ -942,11 +947,11 @@ msgid "Promoted to Gold automatically once the app no longer needs extra permiss
 msgstr "一旦应用不再需要额外权限，即会自动升级为金牌。"
 
 #: src/routes/apps.$appId.tsx:941
-#: src/routes/apps.$appId.tsx:2077
+#: src/routes/apps.$appId.tsx:2109
 msgid "Proprietary"
 msgstr "专有软件"
 
-#: src/routes/apps.$appId.tsx:1649
+#: src/routes/apps.$appId.tsx:1681
 msgid "Provenance"
 msgstr "构建来源"
 
@@ -1011,11 +1016,11 @@ msgstr "官方发行版"
 msgid "Repo Manifest:"
 msgstr "软件源清单："
 
-#: src/routes/apps.$appId.tsx:1754
+#: src/routes/apps.$appId.tsx:1786
 msgid "Report an Issue"
 msgstr "反馈问题"
 
-#: src/routes/apps.$appId.tsx:1775
+#: src/routes/apps.$appId.tsx:1807
 msgid "Report packaging issue"
 msgstr "反馈打包问题"
 
@@ -1052,7 +1057,7 @@ msgid "Runs using legacy display compatibility (XWayland) while full support for
 msgstr "在完全适配现代 Linux 显示之前，暂时通过传统显示兼容模式（XWayland）运行。"
 
 #: src/components/BuildReportModal.tsx:396
-#: src/routes/apps.$appId.tsx:1665
+#: src/routes/apps.$appId.tsx:1697
 msgid "Runtime"
 msgstr "运行环境"
 
@@ -1124,7 +1129,7 @@ msgstr "银牌"
 msgid "Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam."
 msgstr "银牌应用的运行流畅度与金牌无异，但需要某项特定权限才能发挥功能——例如在系统密钥环中保存登录信息、打开“文档”或“图片”文件夹，或调用摄像头。"
 
-#: src/routes/apps.$appId.tsx:1829
+#: src/routes/apps.$appId.tsx:1861
 msgid "Similar apps"
 msgstr "相似应用"
 
@@ -1168,7 +1173,7 @@ msgstr "最高级别隐私保护——仅访问你主动打开的文件"
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "最高级别隐私保护：仅访问你通过系统文件选择器明确指定的文件。"
 
-#: src/lib/pricing.ts:17
+#: src/lib/pricing.ts:18
 msgid "Subscription required"
 msgstr "需要订阅"
 
@@ -1239,7 +1244,7 @@ msgstr "已在现代 Linux 显示器（Wayland）上完成实机测试。"
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "经测试开箱即可可靠安装并顺畅启动。"
 
-#: src/routes/apps.$appId.tsx:2081
+#: src/routes/apps.$appId.tsx:2113
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "此应用为专有软件，按开发商官方许可协议分发，源代码未以开源协议开放修改或再分发。"
 
@@ -1309,7 +1314,7 @@ msgstr "实用工具"
 msgid "Validation Tiers"
 msgstr "认证等级"
 
-#: src/lib/pricing.ts:103
+#: src/lib/pricing.ts:104
 msgid "Varies"
 msgstr "视情况而定"
 
@@ -1334,7 +1339,7 @@ msgid "Verified on real hardware"
 msgstr "真实硬件实测"
 
 #: src/lib/i18n.tsx:108
-#: src/routes/apps.$appId.tsx:1641
+#: src/routes/apps.$appId.tsx:1673
 msgid "Verified Vendor Download"
 msgstr "官方校验下载"
 
@@ -1343,29 +1348,29 @@ msgid "Videos Folder"
 msgstr "视频文件夹"
 
 #: src/routes/apps.$appId.tsx:1102
-#: src/routes/apps.$appId.tsx:1715
+#: src/routes/apps.$appId.tsx:1747
 msgid "View age rating details"
 msgstr "查看年龄分级详情"
 
-#: src/routes/apps.$appId.tsx:2057
+#: src/routes/apps.$appId.tsx:2089
 msgid "View full SPDX license text"
 msgstr "查看完整 SPDX 许可文本"
 
 #: src/routes/apps.$appId.tsx:1152
-#: src/routes/apps.$appId.tsx:1732
+#: src/routes/apps.$appId.tsx:1764
 msgid "View license"
 msgstr "查看许可证"
 
 #: src/components/BuildReportModal.tsx:552
-#: src/routes/apps.$appId.tsx:1765
+#: src/routes/apps.$appId.tsx:1797
 msgid "View Manifest on GitHub"
 msgstr "在 GitHub 查看清单"
 
-#: src/routes/apps.$appId.tsx:1814
+#: src/routes/apps.$appId.tsx:1846
 msgid "View publisher page →"
 msgstr "查看发布者 →"
 
-#: src/routes/apps.$appId.tsx:1688
+#: src/routes/apps.$appId.tsx:1720
 msgid "View supported languages"
 msgstr "查看支持的语言"
 
