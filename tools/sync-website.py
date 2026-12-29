@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -484,6 +485,27 @@ def read_provenance() -> dict[str, dict]:
         return {}
 
 
+def read_published_apps() -> dict[str, list[str]] | None:
+    if os.environ.get("FLATPORT_INCLUDE_UNPUBLISHED") == "1":
+        return None
+    if not PROVENANCE_PATH.is_file():
+        return None
+    try:
+        parsed = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+        raw = parsed.get("published_apps")
+        if not isinstance(raw, dict):
+            return None
+        out: dict[str, list[str]] = {}
+        for app_id, arches in raw.items():
+            if isinstance(app_id, str) and isinstance(arches, list):
+                clean = [a for a in arches if isinstance(a, str) and a.strip()]
+                if clean:
+                    out[app_id] = clean
+        return out or None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
 def _size_bytes_or_none(raw: object) -> int | None:
     if isinstance(raw, int) and not isinstance(raw, bool) and raw > 0:
         return raw
@@ -855,6 +877,8 @@ def main() -> int:
     gpg_key = read_repo_gpg_key()
     github_stars_map = read_github_stars()
     provenance_map = read_provenance()
+    published_apps_map = read_published_apps()
+    skipped_unpublished: list[str] = []
     if MEDIA_DIR.exists():
         shutil.rmtree(MEDIA_DIR)
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
@@ -871,6 +895,17 @@ def main() -> int:
 
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         app_id = meta["id"]
+        effective_arches = meta["arches"]
+        if published_apps_map is not None:
+            published_arches = published_apps_map.get(app_id)
+            if not published_arches:
+                skipped_unpublished.append(app_id)
+                continue
+            published_set = set(published_arches)
+            effective_arches = [a for a in meta["arches"] if a in published_set]
+            if not effective_arches:
+                skipped_unpublished.append(app_id)
+                continue
         manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
         network_access = manifest_has_network_access(app_dir / manifest_name)
         provenance = resolve_provenance(meta.get("provenance"), meta["packaging"])
@@ -1033,7 +1068,7 @@ def main() -> int:
             "packaging": meta["packaging"],
             "provenance": provenance,
             "network_access": network_access,
-            "arches": meta["arches"],
+            "arches": effective_arches,
             "runtime": meta["runtime"],
             "languages": info["languages"],
             "github_stars": github_stars,
@@ -1076,6 +1111,11 @@ def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     data_file = DATA_DIR / "catalog.json"
     data_file.write_text(serialized, encoding="utf-8")
+    if skipped_unpublished:
+        print(
+            f"Skipped {len(skipped_unpublished)} unpublished app(s) not yet in OSTree repo: "
+            f"{', '.join(skipped_unpublished)}"
+        )
     print(
         f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + "
         f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref + feed.xml + updates.xml + llms.txt"

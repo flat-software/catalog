@@ -271,12 +271,17 @@ def _extra_data_unaccounted_installed_bytes(metadata_ini: str) -> int:
 
 def parse_ostree_summary_sizes(
     summary_bytes: bytes,
-) -> tuple[dict[str, tuple[int | None, int | None]], dict[tuple[str, str], tuple[int | None, int | None]]]:
-    """Extract (installed_size, download_size) maps from an OSTree `summary` GVariant.
+) -> tuple[
+    dict[str, tuple[int | None, int | None]],
+    dict[tuple[str, str], tuple[int | None, int | None]],
+    dict[str, list[str]],
+]:
+    """Extract (installed_size, download_size) maps and live published app arches from OSTree `summary`.
 
     Returns:
       - by_commit: commit_hash -> (installed_size, download_size)
       - by_app_arch: (app_id, arch) -> (installed_size, download_size) for `app/<id>/<arch>/stable`
+      - published_apps: app_id -> sorted list of published arches for `app/<id>/<arch>/stable`
     """
     decoded = decode_gvariant(_OSTREE_SUMMARY_SIG, summary_bytes)
     if not isinstance(decoded, tuple) or len(decoded) != 2:
@@ -286,6 +291,7 @@ def parse_ostree_summary_sizes(
         raise ValueError("Missing refs or metadata in OSTree summary")
 
     ref_to_commit: dict[str, str] = {}
+    published_sets: dict[str, set[str]] = {}
     for entry in refs:
         if not isinstance(entry, tuple) or len(entry) != 2:
             continue
@@ -294,6 +300,16 @@ def parse_ostree_summary_sizes(
             csum = ref_val[1]
             if isinstance(csum, (bytes, bytearray)) and len(csum) == 32:
                 ref_to_commit[ref_name] = bytes(csum).hex()
+            parts = ref_name.split("/")
+            if len(parts) == 4 and parts[0] == "app" and parts[3] == "stable":
+                published_sets.setdefault(parts[1], set()).add(parts[2])
+
+    published_apps: dict[str, list[str]] = {}
+    for app_id in sorted(published_sets):
+        arch_set = published_sets[app_id]
+        ordered = [a for a in ARCH_ORDER if a in arch_set]
+        ordered.extend(sorted(a for a in arch_set if a not in ARCH_ORDER))
+        published_apps[app_id] = ordered
 
     xa_cache = meta.get("xa.cache")
     if not isinstance(xa_cache, dict):
@@ -323,7 +339,7 @@ def parse_ostree_summary_sizes(
         if len(parts) == 4 and parts[0] == "app" and parts[3] == "stable":
             by_app_arch[(parts[1], parts[2])] = sizes
 
-    return by_commit, by_app_arch
+    return by_commit, by_app_arch, published_apps
 
 
 def parse_ostree_commit_sizes(commit_bytes: bytes) -> tuple[int | None, int | None]:
@@ -654,21 +670,29 @@ def main() -> int:
 
     summary_by_commit: dict[str, tuple[int | None, int | None]] = {}
     summary_by_app_arch: dict[tuple[str, str], tuple[int | None, int | None]] = {}
+    published_apps: dict[str, list[str]] = {}
     summary_url = f"{args.repo_base_url.rstrip('/')}/summary"
     summary_bytes, _, summary_err = fetch_bytes(summary_url, timeout=args.timeout)
     if summary_err is not None or summary_bytes is None:
         print(
-            f"WARN: {summary_err or f'Empty summary from {summary_url}'}; will fall back to per-commit .commit objects",
+            f"ERROR: {summary_err or f'Empty summary from {summary_url}'}; aborting without overwriting output.",
             file=sys.stderr,
         )
-    else:
-        try:
-            summary_by_commit, summary_by_app_arch = parse_ostree_summary_sizes(summary_bytes)
-        except ValueError as exc:
-            print(
-                f"WARN: Failed to decode OSTree summary ({exc}); will fall back to per-commit .commit objects",
-                file=sys.stderr,
-            )
+        return 1
+    try:
+        summary_by_commit, summary_by_app_arch, published_apps = parse_ostree_summary_sizes(summary_bytes)
+    except ValueError as exc:
+        print(
+            f"ERROR: Failed to decode OSTree summary ({exc}); aborting without overwriting output.",
+            file=sys.stderr,
+        )
+        return 1
+    if not published_apps:
+        print(
+            f"ERROR: OSTree summary at {summary_url} contains 0 published app refs; aborting.",
+            file=sys.stderr,
+        )
+        return 1
 
     apps_out: dict[str, dict[str, dict]] = {}
     total_arch_reports = 0
@@ -720,6 +744,7 @@ def main() -> int:
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "published_apps": published_apps,
         "apps": apps_out,
     }
     serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
@@ -731,8 +756,8 @@ def main() -> int:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(serialized, encoding="utf-8")
         print(
-            f"Wrote provenance for {len(apps_out)} app(s) ({total_arch_reports} per-arch report(s), "
-            f"{sized_reports}/{total_arch_reports} sized; "
+            f"Wrote provenance for {len(apps_out)} app(s) ({len(published_apps)} live in OSTree repo, "
+            f"{total_arch_reports} per-arch report(s), {sized_reports}/{total_arch_reports} sized; "
             f"{succeeded_commits}/{len(commit_items)} commit(s) fetched, {skipped_commits} skipped) -> {out_path}",
             file=sys.stderr,
         )

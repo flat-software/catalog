@@ -1348,7 +1348,35 @@ async function renderToPng(element, fonts) {
   return resvg.render().asPng();
 }
 
+function readPublishedApps() {
+  if (process.env.FLATPORT_INCLUDE_UNPUBLISHED === "1") {
+    return null;
+  }
+  const provenancePath = path.join(WEBSITE_DIR, "src", "data", "provenance.json");
+  if (!fs.existsSync(provenancePath)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(provenancePath, "utf-8"));
+    const raw = parsed?.published_apps;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return null;
+    }
+    const out = {};
+    for (const [appId, arches] of Object.entries(raw)) {
+      if (Array.isArray(arches)) {
+        const clean = arches.filter((a) => typeof a === "string" && a.trim().length > 0);
+        if (clean.length > 0) out[appId] = clean;
+      }
+    }
+    return Object.keys(out).length > 0 ? out : null;
+  } catch {
+    return null;
+  }
+}
+
 function loadAppsFromSource() {
+  const publishedAppsMap = readPublishedApps();
   const dirs = fs
     .readdirSync(APPS_DIR, {withFileTypes: true})
     .filter((d) => d.isDirectory() && !d.name.startsWith("."))
@@ -1363,6 +1391,14 @@ function loadAppsFromSource() {
     if (!fs.existsSync(metaPath) || !fs.existsSync(metainfoPath)) continue;
 
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+    let effectiveArches = Array.isArray(meta.arches) ? meta.arches : [];
+    if (publishedAppsMap) {
+      const publishedArches = publishedAppsMap[meta.id];
+      if (!publishedArches || publishedArches.length === 0) continue;
+      const publishedSet = new Set(publishedArches);
+      effectiveArches = effectiveArches.filter((arch) => publishedSet.has(arch));
+      if (effectiveArches.length === 0) continue;
+    }
     const info = parseMetainfo(metainfoPath);
     const iconFile = pickBestIcon(appDir, appId);
     const storeShots = meta.store?.screenshots ?? [];
@@ -1384,7 +1420,7 @@ function loadAppsFromSource() {
       publisherSlug: slugifyPublisher(info.developer || meta.id),
       primaryCategory: getPrimaryCategory(info.categories),
       badge: meta.validation?.badge ?? "pending",
-      arches: Array.isArray(meta.arches) ? meta.arches : [],
+      arches: effectiveArches,
       iconFile,
       primaryScreenshot,
     });

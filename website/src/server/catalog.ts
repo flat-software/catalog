@@ -936,6 +936,37 @@ function readBuildReports(websiteRoot: string): Record<string, AppBuildReport[]>
   }
 }
 
+function readPublishedApps(websiteRoot: string): Record<string, string[]> | null {
+  if (process.env.FLATPORT_INCLUDE_UNPUBLISHED === "1") {
+    return null;
+  }
+  const provenancePath = path.join(websiteRoot, "src", "data", "provenance.json");
+  if (!fs.existsSync(provenancePath)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(provenancePath, "utf-8")) as {
+      published_apps?: unknown;
+    };
+    const raw = parsed?.published_apps;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return null;
+    }
+    const out: Record<string, string[]> = {};
+    for (const [appId, arches] of Object.entries(raw as Record<string, unknown>)) {
+      if (Array.isArray(arches)) {
+        const clean = arches.filter((a): a is string => typeof a === "string" && a.trim().length > 0);
+        if (clean.length > 0) {
+          out[appId] = clean;
+        }
+      }
+    }
+    return Object.keys(out).length > 0 ? out : null;
+  } catch {
+    return null;
+  }
+}
+
 function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -1156,6 +1187,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const githubStarsMap = readGithubStars(publicDir);
   const installStatsMap = readInstallStats(publicDir);
   const buildReportsMap = readBuildReports(websiteRoot);
+  const publishedAppsMap = readPublishedApps(websiteRoot);
+  const skippedUnpublished: string[] = [];
   let gpgKey = "";
 
   if (copyMedia) {
@@ -1262,6 +1295,21 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         } | null;
       };
     };
+
+    let effectiveArches = meta.arches;
+    if (publishedAppsMap) {
+      const publishedArches = publishedAppsMap[meta.id];
+      if (!publishedArches || publishedArches.length === 0) {
+        skippedUnpublished.push(meta.id);
+        continue;
+      }
+      const publishedSet = new Set(publishedArches);
+      effectiveArches = meta.arches.filter((arch) => publishedSet.has(arch));
+      if (effectiveArches.length === 0) {
+        skippedUnpublished.push(meta.id);
+        continue;
+      }
+    }
 
     const manifestName = meta.build?.manifest ?? `${appId}.yml`;
     const networkAccess = manifestHasNetworkAccess(path.join(appDir, manifestName));
@@ -1626,7 +1674,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       packaging: meta.packaging,
       provenance,
       network_access: networkAccess,
-      arches: meta.arches,
+      arches: effectiveArches,
       runtime: meta.runtime,
       languages: info.languages,
       github_stars: githubStars,
@@ -1655,6 +1703,12 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
 
   cachedApps = apps;
   cachedAt = Date.now();
+
+  if (copyMedia && skippedUnpublished.length > 0) {
+    console.log(
+      `[flatport] Skipped ${skippedUnpublished.length} unpublished app(s) not yet in OSTree repo: ${skippedUnpublished.join(", ")}`
+    );
+  }
 
   if (copyMedia) {
     const generatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
