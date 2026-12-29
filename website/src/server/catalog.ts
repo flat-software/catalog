@@ -11,6 +11,7 @@ import {
   type CatalogScreenshot,
   type CatalogStats,
   type CatalogValidation,
+  type DeveloperApproval,
   getPrimaryCategory,
   type PublisherDetail,
   type PublisherSummary,
@@ -55,6 +56,8 @@ const DISCLOSURE_LABELS: Record<string, string> = {
     "Runs via compatibility mode (upstream does not yet support native Wayland)",
   "proprietary-extra-data":
     "Downloads the official vendor binary at install time and verifies its checksum",
+  "gpu-hardware-access":
+    "Direct GPU hardware access for graphics acceleration or compute",
 };
 
 const VALID_PROVENANCE = new Set<AppProvenance>(["source", "repackaged", "extra-data"]);
@@ -589,7 +592,80 @@ function buildAtomFeed(apps: CatalogApp[], generatedAt: string): string {
     "  <title>Flatport Catalog</title>",
     "  <subtitle>Curated, patched, and hardware-verified Flatpak desktop apps</subtitle>",
     `  <id>${SITE_ORIGIN}/feed.xml</id>`,
+    `  <icon>${SITE_ORIGIN}/repo.svg</icon>`,
     `  <link href="${SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml"/>`,
+    `  <link href="${SITE_ORIGIN}/" rel="alternate" type="text/html"/>`,
+    `  <updated>${escapeXml(generatedAt)}</updated>`,
+    ...entries,
+    "</feed>",
+    "",
+  ].join("\n");
+}
+
+function buildUpdatesAtomFeed(apps: CatalogApp[], generatedAt: string): string {
+  const sorted = [...apps]
+    .sort((a, b) => {
+      const da = a.latest_release?.date ?? "";
+      const db = b.latest_release?.date ?? "";
+      if (da !== db) return db.localeCompare(da);
+      return b.name.toLowerCase().localeCompare(a.name.toLowerCase());
+    })
+    .slice(0, 30);
+
+  const entries = sorted.map((app) => {
+    const slug = app.slug.toLowerCase();
+    const pageUrl = `${SITE_ORIGIN}/apps/${slug}`;
+    const version = (app.latest_release?.version ?? "").trim();
+    const updated = releaseIsoDate(app.latest_release?.date, generatedAt);
+    const entryId = version ? `${pageUrl}#v${version}` : pageUrl;
+    const versionSuffix = version ? ` v${version}` : "";
+    const title = `${app.name}${versionSuffix}`;
+    const summary = app.summary || `${app.name} on Flatport`;
+    const notes = app.latest_release?.notes ?? [];
+
+    const htmlParts: string[] = [];
+    if (app.icon) {
+      htmlParts.push(
+        `<p><img src="${escapeXml(app.icon)}" alt="${escapeXml(app.name)}" width="48" height="48" /></p>`
+      );
+    }
+    htmlParts.push(`<p>${escapeXml(summary)}</p>`);
+    const listItems = notes
+      .map((line) => line.replace(/^•\s*/, "").trim())
+      .filter(Boolean)
+      .map((line) => `<li>${escapeXml(line)}</li>`)
+      .join("");
+    if (listItems) {
+      htmlParts.push(`<ul>${listItems}</ul>`);
+    }
+    const contentHtml = htmlParts.join("");
+
+    return [
+      "  <entry>",
+      `    <id>${escapeXml(entryId)}</id>`,
+      `    <title>${escapeXml(title)}</title>`,
+      `    <link href="${escapeXml(pageUrl)}" rel="alternate" type="text/html"/>`,
+      app.icon ? `    <link href="${escapeXml(app.icon)}" rel="icon"/>` : null,
+      `    <updated>${escapeXml(updated)}</updated>`,
+      app.developer
+        ? `    <author><name>${escapeXml(app.developer)}</name></author>`
+        : null,
+      `    <summary>${escapeXml(summary)}</summary>`,
+      `    <content type="html">${escapeXml(contentHtml)}</content>`,
+      "  </entry>",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  });
+
+  return [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    '<feed xmlns="http://www.w3.org/2005/Atom">',
+    "  <title>Flatport App Updates</title>",
+    "  <subtitle>Latest 30 verified Flatpak app releases on Flatport</subtitle>",
+    `  <id>${SITE_ORIGIN}/updates.xml</id>`,
+    `  <icon>${SITE_ORIGIN}/repo.svg</icon>`,
+    `  <link href="${SITE_ORIGIN}/updates.xml" rel="self" type="application/atom+xml"/>`,
     `  <link href="${SITE_ORIGIN}/" rel="alternate" type="text/html"/>`,
     `  <updated>${escapeXml(generatedAt)}</updated>`,
     ...entries,
@@ -615,6 +691,7 @@ function buildLlmsTxt(apps: CatalogApp[]): string {
     `- Repo Manifest (.flatpakrepo): ${REPO_MANIFEST_URL}`,
     `- Catalog JSON: ${SITE_ORIGIN}/catalog.json`,
     `- Atom Feed: ${SITE_ORIGIN}/feed.xml`,
+    `- App Updates Feed: ${SITE_ORIGIN}/updates.xml`,
     `- Setup Command: flatpak remote-add --if-not-exists flatport ${REPO_MANIFEST_URL}`,
     "",
     "## Validation Tiers",
@@ -714,9 +791,10 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         wayland: "native" | "xwayland-required";
         sandbox: "strict" | "disclosed";
         disclosures?: string[];
+        developer_approved?: {proof_url?: string; date?: string} | null;
         tested?: {version?: string; date?: string; environment?: string};
       };
-      store?: {screenshots?: string[]};
+      store?: {screenshots?: string[]; why_flatport?: string};
     };
 
     const manifestName = meta.build?.manifest ?? `${appId}.yml`;
@@ -770,9 +848,27 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const badge = meta.validation.badge ?? "pending";
     const tierMeta = TIER_INFO[badge] ?? TIER_INFO.pending;
     const disclosures = meta.validation.disclosures ?? [];
+    const rawDevApproved = meta.validation.developer_approved;
+    const developerApproved: DeveloperApproval | null =
+      rawDevApproved &&
+      typeof rawDevApproved.proof_url === "string" &&
+      rawDevApproved.proof_url.trim()
+        ? {
+            proof_url: rawDevApproved.proof_url.trim(),
+            ...(typeof rawDevApproved.date === "string" && rawDevApproved.date.trim()
+              ? {date: rawDevApproved.date.trim()}
+              : {}),
+          }
+        : null;
+    const whyFlatport =
+      typeof meta.store?.why_flatport === "string" && meta.store.why_flatport.trim()
+        ? meta.store.why_flatport.trim()
+        : null;
+
     const validation: CatalogValidation = {
       ...meta.validation,
       disclosures,
+      developer_approved: developerApproved,
       tier_label: tierMeta.label,
       tier_summary: tierMeta.summary,
       disclosure_notes: disclosures.map(
@@ -826,6 +922,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       github_stars: githubStars,
       github_repo: githubRepo,
       installs_30d: installs30d,
+      why_flatport: whyFlatport,
       validation,
       icon: iconUrl,
       icon_path: iconPath,
@@ -857,6 +954,11 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     fs.writeFileSync(
       path.join(publicDir, "feed.xml"),
       buildAtomFeed(apps, generatedAt),
+      "utf-8"
+    );
+    fs.writeFileSync(
+      path.join(publicDir, "updates.xml"),
+      buildUpdatesAtomFeed(apps, generatedAt),
       "utf-8"
     );
     fs.writeFileSync(
@@ -893,6 +995,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       id: app.id,
       slug: app.slug,
       name: app.name,
+      names: app.names,
       summary: app.summary,
       summaries: app.summaries,
       developer: devName,
@@ -904,10 +1007,12 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       github_repo: app.github_repo,
       installs_30d: app.installs_30d ?? null,
       badge: app.validation.badge,
+      developer_approved: Boolean(app.validation.developer_approved),
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
       latest_version: app.latest_release?.version ?? null,
+      latest_release_date: app.latest_release?.date || null,
     };
   });
 
@@ -949,6 +1054,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     id: app.id,
     slug: app.slug,
     name: app.name,
+    names: app.names,
     summary: app.summary,
     summaries: app.summaries,
     developer: devName,
@@ -958,11 +1064,14 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     languages: app.languages,
     github_stars: app.github_stars,
     github_repo: app.github_repo,
+    installs_30d: app.installs_30d ?? null,
     badge: app.validation.badge,
+    developer_approved: Boolean(app.validation.developer_approved),
     provenance: app.provenance,
     network_access: app.network_access,
     icon_path: app.icon_path,
     latest_version: app.latest_release?.version ?? null,
+    latest_release_date: app.latest_release?.date || null,
   };
 }
 
@@ -1055,6 +1164,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       id: app.id,
       slug: app.slug,
       name: app.name,
+      names: app.names,
       summary: app.summary,
       summaries: app.summaries,
       developer: app.developer || app.id,
@@ -1066,10 +1176,12 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       github_repo: app.github_repo,
       installs_30d: app.installs_30d ?? null,
       badge: app.validation.badge,
+      developer_approved: Boolean(app.validation.developer_approved),
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
       latest_version: app.latest_release?.version ?? null,
+      latest_release_date: app.latest_release?.date || null,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 

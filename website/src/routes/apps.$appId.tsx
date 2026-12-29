@@ -1,6 +1,7 @@
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
 import {
   ArrowLeft,
+  BadgeCheck,
   Check,
   ChevronDown,
   ChevronUp,
@@ -15,8 +16,8 @@ import {
   Package,
   Scale,
   ShieldCheck,
+  Sparkles,
   Star,
-  Terminal,
   WifiOff,
   X,
 } from "lucide-react";
@@ -24,8 +25,8 @@ import {useEffect, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
-import {CopyCommand} from "../components/CopyCommand";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
+import {InstallSplitButton} from "../components/InstallSplitButton";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
@@ -250,6 +251,41 @@ const LanguageTile = tiwi.div`
   }}
 `;
 
+const DeveloperApprovedLink = tiwi.a`
+  inline-flex
+  items-center
+  gap-1.5
+  rounded-full
+  bg-blue-50
+  px-3
+  py-1
+  text-sm
+  font-semibold
+  tracking-tight
+  text-blue-700
+  ring-1
+  ring-inset
+  ring-blue-500/30
+  hover:bg-blue-100/80
+  dark:bg-blue-500/15
+  dark:text-blue-300
+  dark:ring-blue-400/35
+  dark:hover:bg-blue-500/25
+  transition-colors
+  whitespace-nowrap
+`;
+
+const WhyFlatportCard = tiwi.section`
+  rounded-2xl
+  border
+  border-coral-500/20
+  bg-coral-50/55
+  p-5
+  sm:p-6
+  dark:border-coral-400/20
+  dark:bg-coral-500/[0.07]
+`;
+
 const InstallSection = tiwi.div`
   mt-6
   pt-6
@@ -309,6 +345,7 @@ const TrustIcon = tiwi.span`
       good: `text-emerald-600 dark:text-emerald-400`,
       note: `text-amber-600 dark:text-amber-400`,
       info: `text-sky-600 dark:text-sky-400`,
+      approved: `text-blue-600 dark:text-blue-400`,
     },
   }}
 `;
@@ -530,14 +567,12 @@ function AppDetailPage() {
   const {locale, t} = useLocale();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
-  const [terminalModalOpen, setTerminalModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
 
   useEffect(() => {
     setShowOlderReleases(false);
     setLicenseModalOpen(false);
-    setTerminalModalOpen(false);
     setLanguagesModalOpen(false);
     setBadgeModalOpen(false);
   }, [app.id]);
@@ -561,11 +596,21 @@ function AppDetailPage() {
   const localizedCategory = t.categories[categoryKey] ?? categoryKey;
   const localizedTierSummary = t.tiers[app.validation.badge]?.summary ?? app.validation.tier_summary;
   const localizedDisclosures = (app.validation.disclosures ?? []).map(
-    (code, idx) =>
-      t.disclosures[code] ??
-      app.validation.disclosure_notes[idx] ??
-      code.replaceAll("-", " ")
+    (code, idx) => {
+      const detail = t.disclosureDetails[code];
+      if (detail) {
+        return {code, title: detail.title, reason: detail.reason};
+      }
+      const fallbackTitle = code
+        .split("-")
+        .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
+        .join(" ");
+      const fallbackReason =
+        t.disclosures[code] ?? app.validation.disclosure_notes[idx] ?? fallbackTitle;
+      return {code, title: fallbackTitle, reason: fallbackReason};
+    }
   );
+  const developerApproved = app.validation.developer_approved ?? null;
 
   return (
     <Page>
@@ -579,9 +624,25 @@ function AppDetailPage() {
           <AppIdentity>
             <AppIcon src={app.icon_path} name={app.name} size="lg" />
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <AppName>{app.name}</AppName>
                 <TierBadge tier={app.validation.badge} size="md" />
+                {developerApproved ? (
+                  <DeveloperApprovedLink
+                    href={developerApproved.proof_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={
+                      developerApproved.date
+                        ? `${t.app.developerApproved} (${developerApproved.date})`
+                        : t.app.developerApproved
+                    }
+                  >
+                    <BadgeCheck size={15} strokeWidth={2.25} />
+                    <span>{t.app.developerApproved}</span>
+                    <ExternalLink size={12} className="opacity-70" />
+                  </DeveloperApprovedLink>
+                ) : null}
               </div>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
                 {t.app.by}{" "}
@@ -656,24 +717,7 @@ function AppDetailPage() {
 
         <InstallSection>
           <InstallActions>
-            <Button
-              variant="primary"
-              size="lg"
-              className="gap-2"
-              render={<a href={app.flatpakref_path} download={`${app.slug}.flatpakref`} />}
-            >
-              <Download size={15} />
-              <span>{t.app.installApp}</span>
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              className="gap-2"
-              onClick={() => setTerminalModalOpen(true)}
-            >
-              <Terminal size={15} />
-              <span>{t.app.installViaTerminal}</span>
-            </Button>
+            <InstallSplitButton app={app} />
           </InstallActions>
         </InstallSection>
       </HeaderCard>
@@ -681,6 +725,20 @@ function AppDetailPage() {
       <MainLayout>
         <div className="space-y-6 min-w-0">
           <ScreenshotGallery key={app.id} appName={app.name} screenshots={app.screenshots} />
+
+          {app.why_flatport ? (
+            <WhyFlatportCard>
+              <div className="flex items-center gap-2">
+                <Sparkles size={15} className="shrink-0 text-coral-600 dark:text-coral-400" />
+                <h2 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {t.app.whyFlatportTitle}
+                </h2>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
+                {app.why_flatport}
+              </p>
+            </WhyFlatportCard>
+          ) : null}
 
           <SectionCard>
             <SectionTitle>{t.app.about(app.name)}</SectionTitle>
@@ -819,6 +877,27 @@ function AppDetailPage() {
                 </TrustItem>
               ) : null}
 
+              {developerApproved ? (
+                <TrustItem>
+                  <TrustIcon $tone="approved">
+                    <BadgeCheck size={16} />
+                  </TrustIcon>
+                  <span>
+                    {t.app.developerApprovedTrust}
+                    {developerApproved.date ? ` (${developerApproved.date})` : ""}
+                    {" · "}
+                    <a
+                      href={developerApproved.proof_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-blue-600 hover:text-blue-700 underline decoration-blue-500/35 underline-offset-2 dark:text-blue-400 dark:hover:text-blue-300"
+                    >
+                      {t.app.viewApprovalProof}
+                    </a>
+                  </span>
+                </TrustItem>
+              ) : null}
+
               <TrustItem>
                 <TrustIcon $tone="good">
                   <Package size={16} />
@@ -833,14 +912,18 @@ function AppDetailPage() {
                   <Info size={13} className="text-zinc-500 dark:text-zinc-400" />
                   <span>{t.app.reviewedPermissions}</span>
                 </div>
-                <ul className="mt-2 space-y-1.5">
-                  {localizedDisclosures.map((note) => (
+                <ul className="mt-3 divide-y divide-stone-200/70 dark:divide-zinc-800/90">
+                  {localizedDisclosures.map((item) => (
                     <li
-                      key={note}
-                      className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-300"
+                      key={item.code}
+                      className="py-2.5 first:pt-0 last:pb-0"
                     >
-                      <Check size={13} className="mt-0.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
-                      <span>{note}</span>
+                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        {item.title}
+                      </div>
+                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        {item.reason}
+                      </p>
                     </li>
                   ))}
                 </ul>
@@ -892,14 +975,7 @@ function AppDetailPage() {
                 <DetailTerm>{t.app.runtime}</DetailTerm>
                 <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
-              <EmbedBadgeModal
-        open={badgeModalOpen}
-        onOpenChange={setBadgeModalOpen}
-        targetUrl={`${SITE_ORIGIN}/apps/${app.slug.toLowerCase()}`}
-        targetName={app.name}
-      />
-
-      {app.languages.length > 0 ? (
+              {app.languages.length > 0 ? (
                 <DetailRow>
                   <DetailTerm>{t.app.languages}</DetailTerm>
                   <DetailVal>
@@ -1026,42 +1102,6 @@ function AppDetailPage() {
           </div>
         </section>
       ) : null}
-      <Dialog open={terminalModalOpen} onOpenChange={setTerminalModalOpen}>
-        <DialogHeader>
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
-            <DialogTitle>{t.app.terminalDialogTitle(app.name)}</DialogTitle>
-          </div>
-          <DialogClose
-            aria-label={t.app.close}
-            render={<Button variant="ghost" size="iconSm" shape="rounded" />}
-          >
-            <X size={18} />
-          </DialogClose>
-        </DialogHeader>
-        <DialogBody>
-          <div className="space-y-4">
-            <DialogDescription>{t.app.terminalDialogSubtitle}</DialogDescription>
-            <CopyCommand command={`flatpak install flatport ${app.id}`} />
-            <ModalCard className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-zinc-600 dark:text-zinc-300">
-                {t.app.terminalDialogRemoteNote}
-              </span>
-              <Link
-                to="/setup"
-                onClick={() => setTerminalModalOpen(false)}
-                className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
-              >
-                {t.app.setupGuideBtn} →
-              </Link>
-            </ModalCard>
-          </div>
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose>{t.app.close}</DialogClose>
-        </DialogFooter>
-      </Dialog>
-
       <EmbedBadgeModal
         open={badgeModalOpen}
         onOpenChange={setBadgeModalOpen}

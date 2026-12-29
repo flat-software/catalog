@@ -28,6 +28,18 @@ export const Route = createRootRoute({
     links: [
       {rel: "stylesheet", href: appCss},
       {rel: "icon", type: "image/svg+xml", href: "/repo.svg"},
+      {
+        rel: "alternate",
+        type: "application/atom+xml",
+        title: "Flatport Catalog",
+        href: "/feed.xml",
+      },
+      {
+        rel: "alternate",
+        type: "application/atom+xml",
+        title: "Flatport App Updates",
+        href: "/updates.xml",
+      },
     ],
   }),
   shellComponent: RootDocument,

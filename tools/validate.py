@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import re
 import shutil
@@ -23,6 +24,8 @@ VALID_SANDBOX = {"strict", "disclosed"}
 HARDWARE_VERIFIED_ENVS = {"wayland-hardware-verified", "wayland-nvidia"}
 MAX_SCREENSHOT_WIDTH = 2560
 MAX_SCREENSHOT_HEIGHT = 1800
+MAX_WHY_FLATPORT_LEN = 320
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def expected_flatport_custom(meta: dict) -> dict[str, str]:
@@ -150,6 +153,34 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         errors.append(f"{app_id}: silver badge requires wayland=native")
     if val.get("sandbox") == "disclosed" and not (val.get("disclosures") or []):
         errors.append(f"{app_id}: sandbox=disclosed must list at least one entry in validation.disclosures")
+    if "developer_approved" in val and val["developer_approved"] is not None:
+        dev_approved = val["developer_approved"]
+        if not isinstance(dev_approved, dict):
+            errors.append(f"{app_id}: validation.developer_approved must be an object")
+        else:
+            proof_url = dev_approved.get("proof_url")
+            if (
+                not isinstance(proof_url, str)
+                or not proof_url.startswith("https://")
+                or len(proof_url) <= len("https://")
+                or any(ch.isspace() for ch in proof_url)
+            ):
+                errors.append(
+                    f"{app_id}: validation.developer_approved.proof_url must be a valid https:// URL"
+                )
+            if "date" in dev_approved and dev_approved["date"] is not None:
+                approved_date = dev_approved["date"]
+                valid_date = False
+                if isinstance(approved_date, str) and ISO_DATE_RE.match(approved_date):
+                    try:
+                        datetime.date.fromisoformat(approved_date)
+                        valid_date = True
+                    except ValueError:
+                        valid_date = False
+                if not valid_date:
+                    errors.append(
+                        f"{app_id}: validation.developer_approved.date must be a valid YYYY-MM-DD date"
+                    )
 
     manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
     manifest_path = app_dir / manifest_name
@@ -241,6 +272,14 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
 
     # Store screenshots check (Retina/HiDPI quality gate: >= 1600px wide unless explicitly exempted)
     store_cfg = meta.get("store") or {}
+    if "why_flatport" in store_cfg and store_cfg["why_flatport"] is not None:
+        why_flatport = store_cfg["why_flatport"]
+        if not isinstance(why_flatport, str) or not why_flatport.strip():
+            errors.append(f"{app_id}: store.why_flatport must be a non-empty string")
+        elif len(why_flatport) > MAX_WHY_FLATPORT_LEN:
+            errors.append(
+                f"{app_id}: store.why_flatport exceeds {MAX_WHY_FLATPORT_LEN} characters ({len(why_flatport)})"
+            )
     store_shots = store_cfg.get("screenshots") or []
     compact_exempt = set(store_cfg.get("compact_screenshots") or [])
     legacy_lowres = bool(store_cfg.get("screenshot_upgrade_pending", False))

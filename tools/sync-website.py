@@ -55,6 +55,7 @@ DISCLOSURE_LABELS = {
     "usb-license-dongle": "USB device access for hardware license dongles",
     "xwayland-required": "Runs via compatibility mode (upstream does not yet support native Wayland)",
     "proprietary-extra-data": "Downloads the official vendor binary at install time and verifies its checksum",
+    "gpu-hardware-access": "Direct GPU hardware access for graphics acceleration or compute",
 }
 
 
@@ -413,7 +414,79 @@ def build_atom_feed(apps: list[dict], generated_at: str) -> str:
         "  <title>Flatport Catalog</title>",
         "  <subtitle>Curated, patched, and hardware-verified Flatpak desktop apps</subtitle>",
         f"  <id>{SITE_ORIGIN}/feed.xml</id>",
+        f"  <icon>{SITE_ORIGIN}/repo.svg</icon>",
         f'  <link href="{SITE_ORIGIN}/feed.xml" rel="self" type="application/atom+xml"/>',
+        f'  <link href="{SITE_ORIGIN}/" rel="alternate" type="text/html"/>',
+        f"  <updated>{xml_escape(generated_at)}</updated>",
+        *entries,
+        "</feed>",
+        "",
+    ])
+
+
+def build_updates_atom_feed(apps: list[dict], generated_at: str) -> str:
+    ordered = sorted(
+        apps,
+        key=lambda a: (
+            (a.get("latest_release") or {}).get("date") or "",
+            (a.get("name") or "").lower(),
+        ),
+        reverse=True,
+    )[:30]
+    entries = []
+    for app in ordered:
+        slug = app["slug"].lower()
+        page_url = f"{SITE_ORIGIN}/apps/{slug}"
+        latest = app.get("latest_release") or {}
+        version = (latest.get("version") or "").strip()
+        updated = release_iso_date(latest.get("date"), generated_at)
+        entry_id = f"{page_url}#v{version}" if version else page_url
+        version_suffix = f" v{version}" if version else ""
+        title = f"{app['name']}{version_suffix}"
+        summary = app.get("summary") or f"{app['name']} on Flatport"
+        icon_url = app.get("icon")
+        notes = latest.get("notes") or []
+
+        html_parts = []
+        if icon_url:
+            html_parts.append(
+                f'<p><img src="{xml_escape(icon_url)}" alt="{xml_escape(app["name"])}" width="48" height="48" /></p>'
+            )
+        html_parts.append(f"<p>{xml_escape(summary)}</p>")
+        if notes:
+            items = "".join(
+                f"<li>{xml_escape(line.lstrip('•').strip())}</li>"
+                for line in notes
+                if line.strip()
+            )
+            if items:
+                html_parts.append(f"<ul>{items}</ul>")
+        content_html = "".join(html_parts)
+
+        entry_lines = [
+            "  <entry>",
+            f"    <id>{xml_escape(entry_id)}</id>",
+            f"    <title>{xml_escape(title)}</title>",
+            f'    <link href="{xml_escape(page_url)}" rel="alternate" type="text/html"/>',
+        ]
+        if icon_url:
+            entry_lines.append(f'    <link href="{xml_escape(icon_url)}" rel="icon"/>')
+        entry_lines.append(f"    <updated>{xml_escape(updated)}</updated>")
+        if app.get("developer"):
+            entry_lines.append(f"    <author><name>{xml_escape(app['developer'])}</name></author>")
+        entry_lines.append(f"    <summary>{xml_escape(summary)}</summary>")
+        entry_lines.append(f'    <content type="html">{xml_escape(content_html)}</content>')
+        entry_lines.append("  </entry>")
+        entries.append("\n".join(entry_lines))
+
+    return "\n".join([
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        "  <title>Flatport App Updates</title>",
+        "  <subtitle>Latest 30 verified Flatpak app releases on Flatport</subtitle>",
+        f"  <id>{SITE_ORIGIN}/updates.xml</id>",
+        f"  <icon>{SITE_ORIGIN}/repo.svg</icon>",
+        f'  <link href="{SITE_ORIGIN}/updates.xml" rel="self" type="application/atom+xml"/>',
         f'  <link href="{SITE_ORIGIN}/" rel="alternate" type="text/html"/>',
         f"  <updated>{xml_escape(generated_at)}</updated>",
         *entries,
@@ -438,6 +511,7 @@ def build_llms_txt(apps: list[dict]) -> str:
         f"- Repo Manifest (.flatpakrepo): {SITE_ORIGIN}/repo.flatpakrepo",
         f"- Catalog JSON: {SITE_ORIGIN}/catalog.json",
         f"- Atom Feed: {SITE_ORIGIN}/feed.xml",
+        f"- App Updates Feed: {SITE_ORIGIN}/updates.xml",
         f"- Setup Command: flatpak remote-add --if-not-exists flatport {SITE_ORIGIN}/repo.flatpakrepo",
         "",
         "## Validation Tiers",
@@ -530,6 +604,21 @@ def main() -> int:
             DISCLOSURE_LABELS.get(code, code.replace("-", " ").capitalize())
             for code in (val.get("disclosures") or [])
         ]
+        raw_dev_approved = val.get("developer_approved")
+        if (
+            isinstance(raw_dev_approved, dict)
+            and isinstance(raw_dev_approved.get("proof_url"), str)
+            and raw_dev_approved["proof_url"].strip()
+        ):
+            dev_approved: dict | None = {"proof_url": raw_dev_approved["proof_url"].strip()}
+            if isinstance(raw_dev_approved.get("date"), str) and raw_dev_approved["date"].strip():
+                dev_approved["date"] = raw_dev_approved["date"].strip()
+            val["developer_approved"] = dev_approved
+        else:
+            val["developer_approved"] = None
+
+        raw_why = (meta.get("store") or {}).get("why_flatport")
+        why_flatport = raw_why.strip() if isinstance(raw_why, str) and raw_why.strip() else None
 
         slug = app_id.lower()
         flatpakref_path = f"/apps/{slug}.flatpakref"
@@ -565,6 +654,7 @@ def main() -> int:
             "languages": info["languages"],
             "github_stars": github_stars,
             "github_repo": github_repo,
+            "why_flatport": why_flatport,
             "validation": val,
             "icon": icon_url,
             "icon_path": icon_path,
@@ -572,6 +662,7 @@ def main() -> int:
             "flatpakref_url": flatpakref_url,
             "screenshots": shots_out,
             "latest_release": info["releases"][0] if info["releases"] else None,
+            "latest_release_date": (info["releases"][0].get("date") or None) if info["releases"] else None,
             "releases": info["releases"],
         })
 
@@ -587,13 +678,14 @@ def main() -> int:
     out_file = PUBLIC_DIR / "catalog.json"
     out_file.write_text(serialized, encoding="utf-8")
     (PUBLIC_DIR / "feed.xml").write_text(build_atom_feed(catalog_apps, generated_at), encoding="utf-8")
+    (PUBLIC_DIR / "updates.xml").write_text(build_updates_atom_feed(catalog_apps, generated_at), encoding="utf-8")
     (PUBLIC_DIR / "llms.txt").write_text(build_llms_txt(catalog_apps), encoding="utf-8")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     data_file = DATA_DIR / "catalog.json"
     data_file.write_text(serialized, encoding="utf-8")
     print(
         f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + "
-        f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref + feed.xml + llms.txt"
+        f"{data_file.relative_to(ROOT)} + media/ + apps/*.flatpakref + feed.xml + updates.xml + llms.txt"
     )
     return 0
 

@@ -100,6 +100,9 @@ Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and 
   - For proprietary apps, use `LicenseRef-proprietary=https://<official-eula-url>` (or point to a bundled license text file in the app directory at `https://raw.githubusercontent.com/flatport/catalog/main/apps/<app-id>/<license.txt>`, which `tools/sync-website.py` renders inline).
 - **Real `<releases>` notes:**
   - Include `<release version="..." date="YYYY-MM-DD">` entries with factual upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items, plus optional `<url>` to the upstream release). Never use empty or placeholder notes.
+- **Optional storefront highlights & upstream endorsement (`flatsoftware.json`):**
+  - `store.why_flatport` (optional non-empty string, `<= 320` characters): A concise, plain-language note explaining concrete packaging advantages on Flatport (for example, native Wayland by default, dual-arch Intel and ARM64 builds, a current runtime, or a tighter sandbox). Every claim must match the shipped manifest and launcher scripts.
+  - `validation.developer_approved` (optional object): Marks packages explicitly endorsed by the upstream developer. Requires `proof_url` (an `https://` URL pointing to public maintainer confirmation, README link, or release workflow) and accepts an optional `date` (`YYYY-MM-DD`). See **[docs/developer-release-trigger.md](developer-release-trigger.md)** for details on developer approval and secretless release notifications.
 - **6-locale storefront localization (`translations/*.json`):**
   - Keep the English base copy directly in `<app-id>.metainfo.xml` and provide 5 translation JSON files under `apps/<app-id>/translations/`:
     - `de.json`, `es.json`, `fr.json`, `ja.json`, `zh-Hans.json` (6 total storefront locales with English).
@@ -215,7 +218,7 @@ python3 tools/sync-website.py && \
 
 ## 2. Updating an App (Routine vs. Major New Version)
 
-Nightly automation (`.github/workflows/check-updates.yml`) opens `update/<app-id>` PRs via `flatpak-external-data-checker` when new upstream releases appear, or maintainers can bump versions manually. Match the scope of review to the size of the release:
+Nightly automation (`.github/workflows/check-updates.yml`) opens `update/<app-id>` PRs via `flatpak-external-data-checker` when new upstream releases appear, upstream maintainers can also trigger immediate update checks without tokens via **[docs/developer-release-trigger.md](developer-release-trigger.md)** (`.github/workflows/upstream-release-check.yml`), or maintainers can bump versions manually. Match the scope of review to the size of the release:
 
 | Check | Routine / Patch & Minor Bump | Major New Version / UI Redesign |
 | --- | --- | --- |
