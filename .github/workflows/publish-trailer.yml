@@ -35,7 +35,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   publish-trailer:
@@ -142,8 +142,14 @@ jobs:
           mkdir -p /tmp/trailer-src
           if [ -n "$RELEASE_TAG" ] && [ -n "$RELEASE_ASSET" ]; then
             echo "Downloading source asset $RELEASE_ASSET from release $RELEASE_TAG..."
-            gh release download "$RELEASE_TAG" --pattern "$RELEASE_ASSET" --dir /tmp/trailer-src
+            ASSET_ID="$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate \
+              --jq ".[] | select(.tag_name == \"${RELEASE_TAG}\") | .assets[] | select(.name == \"${RELEASE_ASSET}\") | .id" | head -n 1)"
+            if [ -z "$ASSET_ID" ]; then
+              echo "::error::Could not find asset ${RELEASE_ASSET} in release ${RELEASE_TAG}"
+              exit 1
+            fi
             SRC_FILE="/tmp/trailer-src/$RELEASE_ASSET"
+            gh api -H "Accept: application/octet-stream" "repos/${GITHUB_REPOSITORY}/releases/assets/${ASSET_ID}" > "$SRC_FILE"
           else
             URL_NO_QUERY="${SOURCE_URL%%\?*}"
             URL_LOWER="$(echo "$URL_NO_QUERY" | tr '[:upper:]' '[:lower:]')"
