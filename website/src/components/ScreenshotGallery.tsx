@@ -555,7 +555,7 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
           onClick={startPlayback}
           aria-label={t`Play trailer`}
         >
-          <Play size={28} className="translate-x-0.5 fill-current" />
+          <Play size={28} className="fill-current" />
         </VideoPlayBtn>
       </div>
     </VideoPosterSurface>
