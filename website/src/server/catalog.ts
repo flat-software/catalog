@@ -1,6 +1,11 @@
 import {XMLParser} from "fast-xml-parser";
+import {createHash} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+
+function shortFileHash(filePath: string): string {
+  return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 10);
+}
 import {
   type AppBuildReport,
   type AppProvenance,
@@ -518,7 +523,8 @@ function parseIncludedApps(
     const srcIcon = pickSubAppIcon(appDir, appId, suffix, iconKey);
     if (srcIcon) {
       const ext = path.extname(srcIcon).toLowerCase();
-      const destName = `${suffix}${ext}`;
+      const hash = shortFileHash(srcIcon);
+      const destName = `${suffix}.${hash}${ext}`;
       subIconPath = `/media/${appId}/apps/${destName}`;
       if (copyMedia) {
         const appsMediaDir = path.join(appMediaDir, "apps");
@@ -1144,7 +1150,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const bestIcon = pickBestIcon(appDir, appId);
     if (bestIcon) {
       const ext = path.extname(bestIcon).toLowerCase();
-      const destName = `icon${ext}`;
+      const hash = shortFileHash(bestIcon);
+      const destName = `icon.${hash}${ext}`;
       iconPath = `/media/${appId}/${destName}`;
       iconUrl = `${SITE_ORIGIN}${iconPath}`;
       if (copyMedia) {
@@ -1167,12 +1174,15 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       const relShot = storeShots[i];
       const src = path.join(appDir, relShot);
       if (!fs.existsSync(src)) continue;
-      const baseName = path.basename(src);
-      const shotPath = `/media/${appId}/screenshots/${baseName}`;
+      const ext = path.extname(src).toLowerCase();
+      const stem = path.basename(src, path.extname(src));
+      const hash = shortFileHash(src);
+      const hashedName = `${stem}.${hash}${ext}`;
+      const shotPath = `/media/${appId}/screenshots/${hashedName}`;
       if (copyMedia) {
         const shotsDir = path.join(appMediaDir, "screenshots");
         fs.mkdirSync(shotsDir, {recursive: true});
-        fs.copyFileSync(src, path.join(shotsDir, baseName));
+        fs.copyFileSync(src, path.join(shotsDir, hashedName));
       }
       const dims = readImageDimensions(src);
       const [w, h] = dims ?? [null, null];
