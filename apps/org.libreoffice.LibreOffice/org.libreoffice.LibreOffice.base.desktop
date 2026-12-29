@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Base
+GenericName=Database Development
+GenericName[de]=Datenbankentwicklung
+GenericName[es]=Desarrollo de bases de datos
+GenericName[fr]=Développement de bases de données
+GenericName[ja]=データベース開発
+GenericName[zh_CN]=数据库开发
+Comment=Manage databases, create queries and reports to track and manage information
+Comment[de]=Verwalten Sie Datenbanken und erstellen Sie Abfragen und Berichte zur Informationsverwaltung
+Comment[es]=Gestione bases de datos y cree consultas e informes para organizar su información
+Comment[fr]=Gérez des bases de données et créez des requêtes et rapports pour organiser vos informations
+Comment[ja]=データベースを管理し、クエリやレポートを作成して情報を追跡・整理します
+Comment[zh_CN]=管理数据库并创建查询与报表以跟踪和管理信息
+Exec=libreoffice --base %U
+Icon=org.libreoffice.LibreOffice.base
+Terminal=false
+Categories=Office;Database;
+Keywords=base;database;sql;forms;reports;queries;odb;tables;office;
+MimeType=application/vnd.oasis.opendocument.database;application/vnd.sun.xml.base;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Database
+Exec=libreoffice --base

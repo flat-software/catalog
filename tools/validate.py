@@ -120,6 +120,92 @@ def png_dimensions(path: Path) -> tuple[int, int] | None:
     return image_dimensions(path)
 
 
+def validate_desktop_file(app_id: str, desktop_path: Path, icons_dir: Path) -> list[str]:
+    """Validate a primary or sub-app (<app-id>.<suffix>.desktop) file offline."""
+    errors: list[str] = []
+    fname = desktop_path.name
+    expected_main = f"{app_id}.desktop"
+    suffix: str | None = None
+    if fname != expected_main:
+        prefix = f"{app_id}."
+        if not (fname.startswith(prefix) and fname.endswith(".desktop")):
+            errors.append(
+                f"{app_id}: unexpected desktop filename {fname!r} "
+                f"(must be {expected_main!r} or '{app_id}.<suffix>.desktop')"
+            )
+            return errors
+        suffix = fname[len(prefix) : -len(".desktop")]
+        if not suffix or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", suffix):
+            errors.append(f"{app_id}: invalid sub-app desktop suffix in {fname!r}")
+            return errors
+
+    groups: dict[str, dict[str, str]] = {}
+    current_group: str | None = None
+    for lineno, raw_line in enumerate(desktop_path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            current_group = line[1:-1]
+            groups.setdefault(current_group, {})
+            continue
+        if current_group is None or "=" not in line:
+            errors.append(f"{app_id}: {fname}:{lineno}: invalid desktop entry syntax")
+            continue
+        key, _, val = line.partition("=")
+        key = key.strip()
+        if not key:
+            errors.append(f"{app_id}: {fname}:{lineno}: empty key in desktop entry")
+            continue
+        groups[current_group][key] = val.strip()
+
+    entry = groups.get("Desktop Entry")
+    if entry is None:
+        errors.append(f"{app_id}: {fname} missing [Desktop Entry] group")
+        return errors
+
+    if entry.get("Type") != "Application":
+        errors.append(f"{app_id}: {fname} must set Type=Application (got {entry.get('Type')!r})")
+    for req_key in ("Name", "Exec", "Icon"):
+        if not entry.get(req_key):
+            errors.append(f"{app_id}: {fname} missing required key {req_key}=")
+
+    icon_val = entry.get("Icon") or ""
+    if suffix is None:
+        if icon_val and icon_val != app_id:
+            errors.append(f"{app_id}: {fname} Icon={icon_val!r} must match {app_id!r}")
+    else:
+        expected_sub_icon = f"{app_id}.{suffix}"
+        if icon_val not in (expected_sub_icon, app_id):
+            errors.append(
+                f"{app_id}: {fname} Icon={icon_val!r} must match {expected_sub_icon!r} (or {app_id!r})"
+            )
+        if icon_val == expected_sub_icon and icons_dir.is_dir():
+            sub_icon_candidates = [
+                icons_dir / f"{suffix}.svg",
+                icons_dir / f"{suffix}256.png",
+                icons_dir / f"{suffix}512.png",
+                icons_dir / f"{expected_sub_icon}.svg",
+                icons_dir / f"{expected_sub_icon}.png",
+            ]
+            if not any(c.is_file() for c in sub_icon_candidates):
+                errors.append(
+                    f"{app_id}: {fname} declares Icon={expected_sub_icon!r} but no matching icon "
+                    f"({suffix}.svg / {suffix}256.png / {suffix}512.png) found in icons/"
+                )
+
+    actions_raw = entry.get("Actions") or ""
+    for act in [a.strip() for a in actions_raw.split(";") if a.strip()]:
+        act_group = groups.get(f"Desktop Action {act}")
+        if act_group is None:
+            errors.append(f"{app_id}: {fname} lists Action {act!r} without [Desktop Action {act}]")
+        else:
+            if not act_group.get("Name") or not act_group.get("Exec"):
+                errors.append(f"{app_id}: {fname} [Desktop Action {act}] must define Name= and Exec=")
+
+    return errors
+
+
 def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
     errors: list[str] = []
     app_id = app_dir.name
@@ -335,6 +421,11 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
     if not has_hires_icon:
         errors.append(f"{app_id}: icons/ must contain an SVG or at least a 256x256 PNG icon")
 
+    # Validate primary and any sub-app (<app-id>.*.desktop) desktop files
+    desktop_files = sorted(p for p in app_dir.glob("*.desktop") if p.is_file())
+    for dp in desktop_files:
+        errors.extend(validate_desktop_file(app_id, dp, icons_dir))
+
     # Shell script syntax check
     for sh in app_dir.rglob("*.sh"):
         res = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
@@ -354,10 +445,11 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
 
     # System Flatpak/AppStream validators when available (Linux / CI container)
     if run_system_tools:
-        if desktop_path.is_file() and shutil.which("desktop-file-validate"):
-            res = subprocess.run(["desktop-file-validate", str(desktop_path)], capture_output=True, text=True)
-            if res.returncode != 0:
-                errors.append(f"{app_id}: desktop-file-validate failed:\n{res.stdout}{res.stderr}".strip())
+        if shutil.which("desktop-file-validate"):
+            for dp in desktop_files:
+                res = subprocess.run(["desktop-file-validate", str(dp)], capture_output=True, text=True)
+                if res.returncode != 0:
+                    errors.append(f"{app_id}: desktop-file-validate failed on {dp.name}:\n{res.stdout}{res.stderr}".strip())
         if metainfo_path.is_file() and shutil.which("appstreamcli"):
             res = subprocess.run(["appstreamcli", "validate", "--no-net", str(metainfo_path)], capture_output=True, text=True)
             if res.returncode != 0:
@@ -368,12 +460,23 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate FlatPort catalog apps")
+    parser.add_argument("paths", nargs="*", help="Optional app ID(s) or paths to app directories")
     parser.add_argument("--app", action="append", help="Specific app ID(s) to validate (default: all)")
     parser.add_argument("--no-system-tools", action="store_true", help="Skip desktop-file-validate and appstreamcli")
     args = parser.parse_args()
 
-    if args.app:
-        targets = [APPS_DIR / a for a in args.app]
+    selected: list[Path] = []
+    for raw in (args.app or []) + (args.paths or []):
+        p = Path(raw)
+        if p.is_dir():
+            selected.append(p.resolve())
+        elif (ROOT / raw).is_dir():
+            selected.append((ROOT / raw).resolve())
+        else:
+            selected.append(APPS_DIR / p.name)
+
+    if selected:
+        targets = selected
     else:
         targets = sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
 

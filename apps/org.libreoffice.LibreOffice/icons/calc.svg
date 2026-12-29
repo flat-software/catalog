@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34C759"/>
+      <stop offset="0.55" stop-color="#1E9B3B"/>
+      <stop offset="1" stop-color="#127328"/>
+    </linearGradient>
+    <mask id="calc-grid-mask">
+      <rect width="1024" height="1024" fill="#000000"/>
+      <!-- Rounded white spreadsheet card -->
+      <rect x="240" y="268" width="544" height="488" rx="56" fill="#FFFFFF"/>
+      <!-- Top column header pill cutouts -->
+      <rect x="292" y="306" width="104" height="26" rx="13" fill="#000000"/>
+      <rect x="460" y="306" width="104" height="26" rx="13" fill="#000000"/>
+      <rect x="628" y="306" width="104" height="26" rx="13" fill="#000000"/>
+      <!-- Row 1 cells (uniform 96px height) -->
+      <rect x="274" y="370" width="142" height="96" rx="18" fill="#000000"/>
+      <rect x="441" y="370" width="142" height="96" rx="18" fill="#000000"/>
+      <rect x="608" y="370" width="142" height="96" rx="18" fill="#000000"/>
+      <!-- Left column rows 2 & 3 (uniform 96px height, 26px gap) -->
+      <rect x="274" y="492" width="142" height="96" rx="18" fill="#000000"/>
+      <rect x="274" y="614" width="142" height="96" rx="18" fill="#000000"/>
+      <!-- Merged bottom-right chart inset -->
+      <rect x="441" y="492" width="309" height="218" rx="22" fill="#000000"/>
+      <!-- Ascending mini bar chart inside inset (white bars restored) -->
+      <rect x="484" y="614" width="54" height="70" rx="14" fill="#FFFFFF"/>
+      <rect x="568" y="570" width="54" height="114" rx="14" fill="#FFFFFF"/>
+      <rect x="652" y="524" width="54" height="160" rx="14" fill="#FFFFFF"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <rect x="220" y="240" width="584" height="544" fill="#FFFFFF" mask="url(#calc-grid-mask)"/>
+  </g>
+</svg>

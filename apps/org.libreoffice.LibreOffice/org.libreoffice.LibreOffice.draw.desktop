@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Draw
+GenericName=Drawing Program
+GenericName[de]=Zeichenprogramm
+GenericName[es]=Programa de dibujo
+GenericName[fr]=Programme de dessin
+GenericName[ja]=図形描画
+GenericName[zh_CN]=绘图程序
+Comment=Create and edit vector drawings, flowcharts, diagrams, and logos
+Comment[de]=Erstellen und bearbeiten Sie Vektorzeichnungen, Flussdiagramme, Diagramme und Logos
+Comment[es]=Cree y edite dibujos vectoriales, diagramas de flujo, esquemas y logotipos
+Comment[fr]=Créez et modifiez des dessins vectoriels, organigrammes, diagrammes et logos
+Comment[ja]=ベクター図面、フローチャート、図表、ロゴを作成・編集します
+Comment[zh_CN]=创建和编辑矢量图形、流程图、图表与徽标
+Exec=libreoffice --draw %U
+Icon=org.libreoffice.LibreOffice.draw
+Terminal=false
+Categories=Graphics;VectorGraphics;FlowChart;Office;
+Keywords=draw;vector;diagram;flowchart;illustration;odg;svg;visio;graphics;office;
+MimeType=application/vnd.oasis.opendocument.graphics;application/vnd.oasis.opendocument.graphics-template;application/vnd.visio;application/vnd.ms-visio.drawing;application/vnd.ms-visio.stencil;application/vnd.ms-visio.template;application/vnd.corel-draw;image/svg+xml;application/pdf;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Drawing
+Exec=libreoffice --draw

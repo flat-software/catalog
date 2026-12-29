@@ -25,6 +25,7 @@ Curated, patched, and hardware-validated Flatpak packages and storefront for [Fl
 - **[App Contributor & Maintainer Playbook](docs/CONTRIBUTING-APPS.md)** — End-to-end checklist for adding new apps, updating existing releases (routine vs. major), running the local validation chain, and understanding what CI enforces automatically.
 - **[Icon Specification & Visual Guidelines](docs/icons.md)** — Standardized two-zone `72..952` bleed tile and `96..928` superellipse safe zone geometry for SVGs and PNGs.
 - **[Screenshot Capture & Store Guidelines](docs/screenshots.md)** — Full-bleed 2× HiDPI capture rules, `1600px`–`2560×1800` resolution bounds, and AppStream light/dark theme tagging.
+- **[Adding a Storefront Language](docs/ADDING-A-LANGUAGE.md)** — Checklist for registering a new website locale, UI copy character budgets, and running the mandatory Playwright multi-locale layout audit (`yarn audit:i18n`).
 
 ## Local Commands
 

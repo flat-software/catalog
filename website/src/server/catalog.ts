@@ -13,6 +13,7 @@ import {
   type CatalogValidation,
   type DeveloperApproval,
   getPrimaryCategory,
+  type IncludedApp,
   type PublisherDetail,
   type PublisherSummary,
   REPO_MANIFEST_URL,
@@ -256,27 +257,291 @@ function walkFiles(dir: string): string[] {
   return results.sort();
 }
 
-function pickBestIcon(appDir: string): string | null {
-  const files = walkFiles(path.join(appDir, "icons"));
-  const svgs = files.filter(
-    (f) => f.toLowerCase().endsWith(".svg") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
-  if (svgs.length > 0) return svgs[0];
-  const pngs = files.filter(
-    (f) => f.toLowerCase().endsWith(".png") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
+const SUPPORTED_STORE_LOCALES = ["en", "fr", "de", "es", "ja", "zh-Hans"] as const;
+const PRIMARY_PNG_RE = /^(?:icon)?\d+\.png$/i;
+const DESKTOP_KEY_LOCALE_RE = /^([A-Za-z0-9-]+)\[([^\]]+)\]$/;
+
+function isPrimaryIcon(filePath: string, appId: string): boolean {
+  const name = path.basename(filePath).toLowerCase();
+  if (name.includes("symbolic")) return false;
+  const appIdLower = appId.toLowerCase();
+  if (name.endsWith(".svg")) {
+    return name === "icon.svg" || name === "scalable.svg" || name === `${appIdLower}.svg`;
+  }
+  if (name.endsWith(".png")) {
+    return PRIMARY_PNG_RE.test(name) || name === `${appIdLower}.png`;
+  }
+  return false;
+}
+
+function pickLargestPng(pngs: string[]): string | null {
   if (pngs.length === 0) return null;
   let best = pngs[0];
-  let bestScore = 0;
+  let bestScore = -1;
   for (const p of pngs) {
     const dims = readImageDimensions(p);
     const score = dims ? Math.min(dims[0], dims[1]) : 0;
-    if (score >= bestScore) {
+    if (score > bestScore) {
       bestScore = score;
       best = p;
     }
   }
   return best;
+}
+
+function pickBestIcon(appDir: string, appId?: string): string | null {
+  const resolvedAppId = appId ?? path.basename(appDir);
+  const files = walkFiles(path.join(appDir, "icons"));
+  const allSvgs = files.filter(
+    (f) => f.toLowerCase().endsWith(".svg") && !path.basename(f).toLowerCase().includes("symbolic")
+  );
+  const allPngs = files.filter(
+    (f) => f.toLowerCase().endsWith(".png") && !path.basename(f).toLowerCase().includes("symbolic")
+  );
+
+  const primarySvgs = allSvgs.filter((f) => isPrimaryIcon(f, resolvedAppId));
+  if (primarySvgs.length > 0) return primarySvgs[0];
+  const primaryPngs = allPngs.filter((f) => isPrimaryIcon(f, resolvedAppId));
+  if (primaryPngs.length > 0) return pickLargestPng(primaryPngs);
+
+  if (allSvgs.length > 0) return allSvgs[0];
+  return pickLargestPng(allPngs);
+}
+
+function normalizeDesktopLocale(raw: string): [string, number] | null {
+  const cleaned = raw.trim().split("@")[0].split(".")[0].replace(/_/g, "-");
+  if (!cleaned) return null;
+  const lower = cleaned.toLowerCase();
+  if (lower === "zh-cn" || lower === "zh-hans" || lower === "zh-hans-cn") {
+    return ["zh-Hans", 2];
+  }
+  if (lower === "zh-sg" || lower === "zh-hans-sg" || lower === "zh") {
+    return ["zh-Hans", 1];
+  }
+  if (lower.startsWith("zh-")) {
+    return null;
+  }
+  if (lower === "en" || lower === "fr" || lower === "de" || lower === "es" || lower === "ja") {
+    return [lower, 2];
+  }
+  const base = lower.split("-")[0];
+  if (base === "en" || base === "fr" || base === "de" || base === "es" || base === "ja") {
+    return [base, 1];
+  }
+  return null;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function pickSubAppIcon(
+  appDir: string,
+  appId: string,
+  suffix: string,
+  iconKey: string
+): string | null {
+  const files = walkFiles(path.join(appDir, "icons")).filter(
+    (f) => !path.basename(f).toLowerCase().includes("symbolic")
+  );
+  if (files.length === 0) return null;
+
+  const byLowerName = new Map<string, string>();
+  for (const f of files) {
+    const key = path.basename(f).toLowerCase();
+    if (!byLowerName.has(key)) {
+      byLowerName.set(key, f);
+    }
+  }
+
+  const stems: string[] = [];
+  const addStem = (value: string) => {
+    let cleaned = value.trim();
+    if (!cleaned) return;
+    const lower = cleaned.toLowerCase();
+    if (lower.endsWith(".png") || lower.endsWith(".svg")) {
+      cleaned = cleaned.slice(0, -4);
+    }
+    if (cleaned && !stems.some((s) => s.toLowerCase() === cleaned.toLowerCase())) {
+      stems.push(cleaned);
+    }
+  };
+
+  addStem(suffix);
+  if (iconKey) {
+    const prefix = `${appId}.`;
+    if (iconKey.startsWith(prefix)) {
+      addStem(iconKey.slice(prefix.length));
+    }
+    addStem(iconKey);
+  }
+
+  for (const stem of stems) {
+    const s = stem.toLowerCase();
+    for (const candidate of [`${s}512.png`, `${s}-512.png`, `${s}_512.png`]) {
+      const hit = byLowerName.get(candidate);
+      if (hit) return hit;
+    }
+    for (const candidate of [`${s}256.png`, `${s}-256.png`, `${s}_256.png`]) {
+      const hit = byLowerName.get(candidate);
+      if (hit) return hit;
+    }
+    const svgHit = byLowerName.get(`${s}.svg`);
+    if (svgHit) return svgHit;
+
+    const pngPattern = new RegExp(`^${escapeRegExp(s)}(?:[-_]?\\d+)?\\.png$`, "i");
+    const otherPngs = files.filter((f) => pngPattern.test(path.basename(f)));
+    if (otherPngs.length > 0) {
+      return pickLargestPng(otherPngs);
+    }
+  }
+  return null;
+}
+
+function parseIncludedApps(
+  appDir: string,
+  appId: string,
+  appMediaDir: string,
+  fallbackIconPath: string | null,
+  copyMedia: boolean
+): IncludedApp[] {
+  const primaryFilename = `${appId}.desktop`;
+  const prefix = `${appId}.`;
+  const desktopFiles = fs
+    .readdirSync(appDir, {withFileTypes: true})
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".desktop"))
+    .map((entry) => entry.name)
+    .sort();
+
+  const included: IncludedApp[] = [];
+
+  for (const fname of desktopFiles) {
+    if (fname === primaryFilename || !fname.startsWith(prefix)) continue;
+    const suffix = fname.slice(prefix.length, -".desktop".length);
+    if (!suffix) continue;
+
+    const raw = fs.readFileSync(path.join(appDir, fname), "utf-8");
+    let inEntry = false;
+    let entryType = "";
+    let noDisplay = false;
+    let hidden = false;
+    let iconKey = "";
+    let baseName = "";
+    let baseComment = "";
+    let baseGeneric = "";
+    const localizedNames = new Map<string, [number, string]>();
+    const localizedComments = new Map<string, [number, string]>();
+    const localizedGenerics = new Map<string, [number, string]>();
+
+    for (const rawLine of raw.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      if (line.startsWith("[") && line.endsWith("]")) {
+        if (line === "[Desktop Entry]") {
+          inEntry = true;
+          continue;
+        }
+        if (inEntry) break;
+        continue;
+      }
+      if (!inEntry) continue;
+      const eqIdx = line.indexOf("=");
+      if (eqIdx < 0) continue;
+
+      const key = line.slice(0, eqIdx).trim();
+      const val = line.slice(eqIdx + 1).trim();
+      if (!val) continue;
+
+      if (key === "Type") {
+        entryType = val;
+      } else if (key === "NoDisplay") {
+        noDisplay = val.toLowerCase() === "true";
+      } else if (key === "Hidden") {
+        hidden = val.toLowerCase() === "true";
+      } else if (key === "Icon") {
+        iconKey = val;
+      } else if (key === "Name") {
+        baseName = val;
+      } else if (key === "Comment") {
+        baseComment = val;
+      } else if (key === "GenericName") {
+        baseGeneric = val;
+      } else {
+        const match = DESKTOP_KEY_LOCALE_RE.exec(key);
+        if (match) {
+          const [, field, rawLoc] = match;
+          const norm = normalizeDesktopLocale(rawLoc);
+          if (!norm) continue;
+          const [loc, prio] = norm;
+          if (field === "Name") {
+            const existing = localizedNames.get(loc);
+            if (!existing || prio > existing[0]) {
+              localizedNames.set(loc, [prio, val]);
+            }
+          } else if (field === "Comment") {
+            const existing = localizedComments.get(loc);
+            if (!existing || prio > existing[0]) {
+              localizedComments.set(loc, [prio, val]);
+            }
+          } else if (field === "GenericName") {
+            const existing = localizedGenerics.get(loc);
+            if (!existing || prio > existing[0]) {
+              localizedGenerics.set(loc, [prio, val]);
+            }
+          }
+        }
+      }
+    }
+
+    if (entryType !== "Application" || noDisplay || hidden || !baseName) {
+      continue;
+    }
+
+    const names: Record<string, string> = {en: baseName};
+    for (const loc of SUPPORTED_STORE_LOCALES) {
+      if (loc === "en") continue;
+      const hit = localizedNames.get(loc);
+      if (hit) names[loc] = hit[1];
+    }
+
+    const summary = baseComment || baseGeneric;
+    const summaries: Record<string, string> = {};
+    if (summary) summaries.en = summary;
+    for (const loc of SUPPORTED_STORE_LOCALES) {
+      if (loc === "en") continue;
+      const hit = localizedComments.get(loc) ?? localizedGenerics.get(loc);
+      if (hit) summaries[loc] = hit[1];
+    }
+
+    let subIconPath = fallbackIconPath ?? "";
+    const srcIcon = pickSubAppIcon(appDir, appId, suffix, iconKey);
+    if (srcIcon) {
+      const ext = path.extname(srcIcon).toLowerCase();
+      const destName = `${suffix}${ext}`;
+      subIconPath = `/media/${appId}/apps/${destName}`;
+      if (copyMedia) {
+        const appsMediaDir = path.join(appMediaDir, "apps");
+        fs.mkdirSync(appsMediaDir, {recursive: true});
+        fs.copyFileSync(srcIcon, path.join(appsMediaDir, destName));
+      }
+    }
+
+    included.push({
+      id: `${appId}.${suffix}`,
+      name: baseName,
+      names,
+      summary,
+      summaries,
+      icon_path: subIconPath,
+    });
+  }
+
+  included.sort(
+    (a, b) =>
+      a.name.toLowerCase().localeCompare(b.name.toLowerCase()) ||
+      a.id.toLowerCase().localeCompare(b.id.toLowerCase())
+  );
+  return included;
 }
 
 type OrderedNode = Record<string, unknown>;
@@ -794,7 +1059,11 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         developer_approved?: {proof_url?: string; date?: string} | null;
         tested?: {version?: string; date?: string; environment?: string};
       };
-      store?: {screenshots?: string[]; why_flatport?: string};
+      store?: {
+        screenshots?: string[];
+        why_flatport?: string;
+        why_flatport_i18n?: Record<string, string>;
+      };
     };
 
     const manifestName = meta.build?.manifest ?? `${appId}.yml`;
@@ -807,7 +1076,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
 
     let iconPath: string | null = null;
     let iconUrl: string | null = null;
-    const bestIcon = pickBestIcon(appDir);
+    const bestIcon = pickBestIcon(appDir, appId);
     if (bestIcon) {
       const ext = path.extname(bestIcon).toLowerCase();
       const destName = `icon${ext}`;
@@ -818,6 +1087,14 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         fs.copyFileSync(bestIcon, path.join(appMediaDir, destName));
       }
     }
+
+    const includedApps = parseIncludedApps(
+      appDir,
+      meta.id,
+      appMediaDir,
+      iconPath,
+      copyMedia
+    );
 
     const shotsOut: CatalogScreenshot[] = [];
     const storeShots = meta.store?.screenshots ?? [];
@@ -864,6 +1141,15 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       typeof meta.store?.why_flatport === "string" && meta.store.why_flatport.trim()
         ? meta.store.why_flatport.trim()
         : null;
+    const rawWhyI18n = meta.store?.why_flatport_i18n;
+    const whyFlatportI18n: Record<string, string> = {};
+    if (rawWhyI18n && typeof rawWhyI18n === "object") {
+      for (const [loc, val] of Object.entries(rawWhyI18n)) {
+        if (typeof val === "string" && val.trim()) {
+          whyFlatportI18n[loc] = val.trim();
+        }
+      }
+    }
 
     const validation: CatalogValidation = {
       ...meta.validation,
@@ -923,12 +1209,14 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       github_repo: githubRepo,
       installs_30d: installs30d,
       why_flatport: whyFlatport,
+      ...(Object.keys(whyFlatportI18n).length > 0 ? {why_flatport_i18n: whyFlatportI18n} : {}),
       validation,
       icon: iconUrl,
       icon_path: iconPath,
       flatpakref_path: flatpakrefPath,
       flatpakref_url: flatpakrefUrl,
       screenshots: shotsOut,
+      included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,
     });
@@ -1011,6 +1299,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
+      included_apps_count: app.included_apps.length,
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
     };
@@ -1070,6 +1359,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     provenance: app.provenance,
     network_access: app.network_access,
     icon_path: app.icon_path,
+    included_apps_count: app.included_apps.length,
     latest_version: app.latest_release?.version ?? null,
     latest_release_date: app.latest_release?.date || null,
   };
@@ -1180,6 +1470,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
+      included_apps_count: app.included_apps.length,
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
     }))

@@ -208,17 +208,233 @@ def png_size(path: Path) -> int:
     return min(dims) if dims else 0
 
 
-def pick_best_icon(app_dir: Path) -> Path | None:
+SUPPORTED_STORE_LOCALES = ("en", "fr", "de", "es", "ja", "zh-Hans")
+PRIMARY_PNG_RE = re.compile(r"^(?:icon)?\d+\.png$", re.IGNORECASE)
+DESKTOP_KEY_LOCALE_RE = re.compile(r"^([A-Za-z0-9-]+)\[([^\]]+)\]$")
+
+
+def is_primary_icon(path: Path, app_id: str) -> bool:
+    name = path.name.lower()
+    if "symbolic" in name:
+        return False
+    app_id_lower = app_id.lower()
+    if name.endswith(".svg"):
+        return name in ("icon.svg", "scalable.svg", f"{app_id_lower}.svg")
+    if name.endswith(".png"):
+        return bool(PRIMARY_PNG_RE.match(name)) or name == f"{app_id_lower}.png"
+    return False
+
+
+def pick_best_icon(app_dir: Path, app_id: str | None = None) -> Path | None:
     icons_dir = app_dir / "icons"
     if not icons_dir.is_dir():
         return None
-    svgs = [p for p in sorted(icons_dir.rglob("*.svg")) if "symbolic" not in p.name.lower()]
-    if svgs:
-        return svgs[0]
-    pngs = [p for p in sorted(icons_dir.rglob("*.png")) if "symbolic" not in p.name.lower()]
-    if not pngs:
+    resolved_app_id = app_id or app_dir.name
+    all_svgs = [p for p in sorted(icons_dir.rglob("*.svg")) if "symbolic" not in p.name.lower()]
+    all_pngs = [p for p in sorted(icons_dir.rglob("*.png")) if "symbolic" not in p.name.lower()]
+
+    primary_svgs = [p for p in all_svgs if is_primary_icon(p, resolved_app_id)]
+    if primary_svgs:
+        return primary_svgs[0]
+    primary_pngs = [p for p in all_pngs if is_primary_icon(p, resolved_app_id)]
+    if primary_pngs:
+        return max(primary_pngs, key=png_size)
+
+    if all_svgs:
+        return all_svgs[0]
+    if all_pngs:
+        return max(all_pngs, key=png_size)
+    return None
+
+
+def normalize_desktop_locale(raw: str) -> tuple[str, int] | None:
+    """Normalize a .desktop locale tag to a supported storefront locale with match priority."""
+    cleaned = raw.strip().split("@", 1)[0].split(".", 1)[0].replace("_", "-")
+    if not cleaned:
         return None
-    return max(pngs, key=png_size)
+    lower = cleaned.lower()
+    if lower in ("zh-cn", "zh-hans", "zh-hans-cn"):
+        return ("zh-Hans", 2)
+    if lower in ("zh-sg", "zh-hans-sg", "zh"):
+        return ("zh-Hans", 1)
+    if lower.startswith("zh-"):
+        return None
+    if lower in ("en", "fr", "de", "es", "ja"):
+        return (lower, 2)
+    base = lower.split("-", 1)[0]
+    if base in ("en", "fr", "de", "es", "ja"):
+        return (base, 1)
+    return None
+
+
+def pick_sub_app_icon(app_dir: Path, app_id: str, suffix: str, icon_key: str) -> Path | None:
+    icons_dir = app_dir / "icons"
+    if not icons_dir.is_dir():
+        return None
+    files = [p for p in sorted(icons_dir.rglob("*")) if p.is_file() and "symbolic" not in p.name.lower()]
+    by_lower_name = {p.name.lower(): p for p in files}
+
+    stems: list[str] = []
+    def _add_stem(value: str) -> None:
+        cleaned = value.strip()
+        if cleaned:
+            lower = cleaned.lower()
+            for ext in (".png", ".svg"):
+                if lower.endswith(ext):
+                    cleaned = cleaned[: -len(ext)]
+                    break
+            if cleaned and cleaned.lower() not in [s.lower() for s in stems]:
+                stems.append(cleaned)
+
+    _add_stem(suffix)
+    if icon_key:
+        prefix = f"{app_id}."
+        if icon_key.startswith(prefix):
+            _add_stem(icon_key[len(prefix) :])
+        _add_stem(icon_key)
+
+    for stem in stems:
+        s = stem.lower()
+        for candidate in (f"{s}512.png", f"{s}-512.png", f"{s}_512.png"):
+            if candidate in by_lower_name:
+                return by_lower_name[candidate]
+        for candidate in (f"{s}256.png", f"{s}-256.png", f"{s}_256.png"):
+            if candidate in by_lower_name:
+                return by_lower_name[candidate]
+        svg_candidate = f"{s}.svg"
+        if svg_candidate in by_lower_name:
+            return by_lower_name[svg_candidate]
+        png_pattern = re.compile(rf"^{re.escape(s)}(?:[-_]?\d+)?\.png$", re.IGNORECASE)
+        other_pngs = [p for p in files if png_pattern.match(p.name)]
+        if other_pngs:
+            return max(other_pngs, key=png_size)
+    return None
+
+
+def parse_included_apps(
+    app_dir: Path,
+    app_id: str,
+    app_media: Path,
+    fallback_icon_path: str | None,
+) -> list[dict]:
+    primary_filename = f"{app_id}.desktop"
+    prefix = f"{app_id}."
+    included: list[dict] = []
+
+    for desktop_path in sorted(app_dir.glob("*.desktop")):
+        fname = desktop_path.name
+        if fname == primary_filename or not fname.startswith(prefix):
+            continue
+        suffix = fname[len(prefix) : -len(".desktop")]
+        if not suffix:
+            continue
+
+        in_entry = False
+        entry_type = ""
+        no_display = False
+        hidden = False
+        icon_key = ""
+        base_name = ""
+        base_comment = ""
+        base_generic = ""
+        localized_names: dict[str, tuple[int, str]] = {}
+        localized_comments: dict[str, tuple[int, str]] = {}
+        localized_generics: dict[str, tuple[int, str]] = {}
+
+        for raw_line in desktop_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                if line == "[Desktop Entry]":
+                    in_entry = True
+                    continue
+                if in_entry:
+                    break
+                continue
+            if not in_entry or "=" not in line:
+                continue
+
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if not val:
+                continue
+
+            if key == "Type":
+                entry_type = val
+            elif key == "NoDisplay":
+                no_display = val.lower() == "true"
+            elif key == "Hidden":
+                hidden = val.lower() == "true"
+            elif key == "Icon":
+                icon_key = val
+            elif key == "Name":
+                base_name = val
+            elif key == "Comment":
+                base_comment = val
+            elif key == "GenericName":
+                base_generic = val
+            else:
+                match = DESKTOP_KEY_LOCALE_RE.match(key)
+                if match:
+                    field, raw_loc = match.group(1), match.group(2)
+                    norm = normalize_desktop_locale(raw_loc)
+                    if not norm:
+                        continue
+                    loc, prio = norm
+                    if field == "Name":
+                        if loc not in localized_names or prio > localized_names[loc][0]:
+                            localized_names[loc] = (prio, val)
+                    elif field == "Comment":
+                        if loc not in localized_comments or prio > localized_comments[loc][0]:
+                            localized_comments[loc] = (prio, val)
+                    elif field == "GenericName":
+                        if loc not in localized_generics or prio > localized_generics[loc][0]:
+                            localized_generics[loc] = (prio, val)
+
+        if entry_type != "Application" or no_display or hidden or not base_name:
+            continue
+
+        names: dict[str, str] = {"en": base_name}
+        for loc in SUPPORTED_STORE_LOCALES:
+            if loc == "en":
+                continue
+            if loc in localized_names:
+                names[loc] = localized_names[loc][1]
+
+        summary = base_comment or base_generic
+        summaries: dict[str, str] = {}
+        if summary:
+            summaries["en"] = summary
+        for loc in SUPPORTED_STORE_LOCALES:
+            if loc == "en":
+                continue
+            if loc in localized_comments:
+                summaries[loc] = localized_comments[loc][1]
+            elif loc in localized_generics:
+                summaries[loc] = localized_generics[loc][1]
+
+        sub_icon_path = fallback_icon_path or ""
+        src_icon = pick_sub_app_icon(app_dir, app_id, suffix, icon_key)
+        if src_icon is not None:
+            apps_media_dir = app_media / "apps"
+            apps_media_dir.mkdir(parents=True, exist_ok=True)
+            dest_name = f"{suffix}{src_icon.suffix.lower()}"
+            shutil.copy2(src_icon, apps_media_dir / dest_name)
+            sub_icon_path = f"/media/{app_id}/apps/{dest_name}"
+
+        included.append({
+            "id": f"{app_id}.{suffix}",
+            "name": base_name,
+            "names": names,
+            "summary": summary,
+            "summaries": summaries,
+            "icon_path": sub_icon_path,
+        })
+
+    included.sort(key=lambda item: (item["name"].lower(), item["id"].lower()))
+    return included
 
 
 def normalize_appstream_language(raw: str) -> str:
@@ -563,12 +779,14 @@ def main() -> int:
 
         icon_url = None
         icon_path = None
-        best_icon = pick_best_icon(app_dir)
+        best_icon = pick_best_icon(app_dir, app_id)
         if best_icon:
             dest_icon = app_media / f"icon{best_icon.suffix.lower()}"
             shutil.copy2(best_icon, dest_icon)
             icon_path = f"/media/{app_id}/{dest_icon.name}"
             icon_url = f"{SITE_ORIGIN}{icon_path}"
+
+        included_apps = parse_included_apps(app_dir, app_id, app_media, icon_path)
 
         shots_out = []
         store_shots = (meta.get("store") or {}).get("screenshots") or []
@@ -619,6 +837,16 @@ def main() -> int:
 
         raw_why = (meta.get("store") or {}).get("why_flatport")
         why_flatport = raw_why.strip() if isinstance(raw_why, str) and raw_why.strip() else None
+        raw_why_i18n = (meta.get("store") or {}).get("why_flatport_i18n")
+        why_flatport_i18n = (
+            {
+                str(k): str(v).strip()
+                for k, v in raw_why_i18n.items()
+                if isinstance(k, str) and isinstance(v, str) and v.strip()
+            }
+            if isinstance(raw_why_i18n, dict)
+            else {}
+        )
 
         slug = app_id.lower()
         flatpakref_path = f"/apps/{slug}.flatpakref"
@@ -655,12 +883,14 @@ def main() -> int:
             "github_stars": github_stars,
             "github_repo": github_repo,
             "why_flatport": why_flatport,
+            "why_flatport_i18n": why_flatport_i18n,
             "validation": val,
             "icon": icon_url,
             "icon_path": icon_path,
             "flatpakref_path": flatpakref_path,
             "flatpakref_url": flatpakref_url,
             "screenshots": shots_out,
+            "included_apps": included_apps,
             "latest_release": info["releases"][0] if info["releases"] else None,
             "latest_release_date": (info["releases"][0].get("date") or None) if info["releases"] else None,
             "releases": info["releases"],

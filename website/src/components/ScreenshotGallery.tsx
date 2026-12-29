@@ -37,6 +37,7 @@ const StageFrame = tiwi.div`
 const ScrollTrack = tiwi.div`
   flex
   size-full
+  gap-4
   overflow-x-auto
   overflow-y-hidden
   snap-x
@@ -66,6 +67,7 @@ const LightboxTrack = tiwi.div`
   pointer-events-auto
   flex
   size-full
+  gap-4
   overflow-x-auto
   overflow-y-hidden
   snap-x
@@ -283,22 +285,43 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const thumbRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollRafRef = useRef<number | null>(null);
   const lightboxRafRef = useRef<number | null>(null);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef<number | null>(null);
   const indexRef = useRef(index);
   indexRef.current = index;
 
   const hasMultiple = orderedScreenshots.length > 1;
   const count = orderedScreenshots.length;
 
+  const getSlideOffset = (el: HTMLDivElement, target: number): number => {
+    const child = el.children[target] as HTMLElement | undefined;
+    if (child) {
+      return child.offsetLeft;
+    }
+    return target * el.clientWidth;
+  };
+
+  const getNearestSlideIndex = (el: HTMLDivElement): number => {
+    const scrollLeft = el.scrollLeft;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < el.children.length; i += 1) {
+      const child = el.children[i] as HTMLElement;
+      const dist = Math.abs(child.offsetLeft - scrollLeft);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    return Math.max(0, Math.min(count - 1, bestIdx));
+  };
+
   const scrollTrackTo = useCallback(
     (el: HTMLDivElement | null, target: number, behavior: ScrollBehavior) => {
-      if (!el) {
+      if (!el || el.clientWidth <= 0) {
         return;
       }
-      const width = el.clientWidth;
-      if (width <= 0) {
-        return;
-      }
-      el.scrollTo({left: target * width, behavior});
+      el.scrollTo({left: getSlideOffset(el, target), behavior});
     },
     []
   );
@@ -309,10 +332,23 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         return;
       }
       const normalized = ((target % count) + count) % count;
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+        programmaticTimerRef.current = null;
+      }
+      programmaticTargetRef.current = normalized;
+      programmaticTimerRef.current = window.setTimeout(() => {
+        programmaticTargetRef.current = null;
+        programmaticTimerRef.current = null;
+      }, 600);
+
+      indexRef.current = normalized;
       setIndex(normalized);
-      scrollTrackTo(trackRef.current, normalized, behavior);
       if (lightboxOpen) {
         scrollTrackTo(lightboxTrackRef.current, normalized, behavior);
+        scrollTrackTo(trackRef.current, normalized, "instant");
+      } else {
+        scrollTrackTo(trackRef.current, normalized, behavior);
       }
     },
     [count, lightboxOpen, scrollTrackTo]
@@ -369,15 +405,35 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       if (lightboxRafRef.current !== null) {
         window.cancelAnimationFrame(lightboxRafRef.current);
       }
+      if (programmaticTimerRef.current !== null) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
     };
   }, []);
 
   useEffect(() => {
-    if (!lightboxOpen || !hasMultiple) {
+    if (!hasMultiple) {
       return;
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      // If another modal dialog (e.g. Search, License, Embed) is open, let it own keyboard input
+      if (!lightboxOpen && document.querySelector('[role="dialog"]')) {
+        return;
+      }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         goTo(indexRef.current - 1);
@@ -387,14 +443,22 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, true);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown, true);
     };
   }, [lightboxOpen, hasMultiple, goTo]);
 
+  const clearProgrammatic = () => {
+    programmaticTargetRef.current = null;
+    if (programmaticTimerRef.current !== null) {
+      window.clearTimeout(programmaticTimerRef.current);
+      programmaticTimerRef.current = null;
+    }
+  };
+
   const handleTrackScroll = () => {
-    if (scrollRafRef.current !== null) {
+    if (lightboxOpen || scrollRafRef.current !== null) {
       return;
     }
     scrollRafRef.current = window.requestAnimationFrame(() => {
@@ -403,10 +467,18 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       if (!el || el.clientWidth <= 0) {
         return;
       }
-      const nextIdx = Math.max(
-        0,
-        Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth))
-      );
+      if (programmaticTargetRef.current !== null) {
+        const targetOffset = getSlideOffset(el, programmaticTargetRef.current);
+        if (Math.abs(el.scrollLeft - targetOffset) <= 2) {
+          programmaticTargetRef.current = null;
+          if (programmaticTimerRef.current !== null) {
+            window.clearTimeout(programmaticTimerRef.current);
+            programmaticTimerRef.current = null;
+          }
+        }
+        return;
+      }
+      const nextIdx = getNearestSlideIndex(el);
       if (nextIdx !== indexRef.current) {
         setIndex(nextIdx);
       }
@@ -414,7 +486,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   };
 
   const handleLightboxScroll = () => {
-    if (lightboxRafRef.current !== null) {
+    if (!lightboxOpen || lightboxRafRef.current !== null) {
       return;
     }
     lightboxRafRef.current = window.requestAnimationFrame(() => {
@@ -423,10 +495,18 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
       if (!el || el.clientWidth <= 0) {
         return;
       }
-      const nextIdx = Math.max(
-        0,
-        Math.min(count - 1, Math.round(el.scrollLeft / el.clientWidth))
-      );
+      if (programmaticTargetRef.current !== null) {
+        const targetOffset = getSlideOffset(el, programmaticTargetRef.current);
+        if (Math.abs(el.scrollLeft - targetOffset) <= 2) {
+          programmaticTargetRef.current = null;
+          if (programmaticTimerRef.current !== null) {
+            window.clearTimeout(programmaticTimerRef.current);
+            programmaticTimerRef.current = null;
+          }
+        }
+        return;
+      }
+      const nextIdx = getNearestSlideIndex(el);
       if (nextIdx !== indexRef.current) {
         setIndex(nextIdx);
         scrollTrackTo(trackRef.current, nextIdx, "instant");
@@ -454,6 +534,8 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           <ScrollTrack
             ref={trackRef}
             onScroll={hasMultiple ? handleTrackScroll : undefined}
+            onWheel={clearProgrammatic}
+            onTouchStart={clearProgrammatic}
             aria-label={`${appName} screenshots`}
           >
             {orderedScreenshots.map((shot, i) => {
@@ -572,6 +654,8 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         <LightboxTrack
           ref={lightboxTrackRef}
           onScroll={hasMultiple ? handleLightboxScroll : undefined}
+          onWheel={clearProgrammatic}
+          onTouchStart={clearProgrammatic}
         >
           {orderedScreenshots.map((shot, i) => (
             <LightboxSlide

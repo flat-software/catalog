@@ -32,6 +32,7 @@ modules:
       - install -Dm644 com.dbxio.dbx.desktop /app/share/applications/com.dbxio.dbx.desktop
       - install -Dm644 com.dbxio.dbx.metainfo.xml /app/share/metainfo/com.dbxio.dbx.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.dbxio.dbx.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.dbxio.dbx.png
       - rm -rf stage
     sources:
       - type: file

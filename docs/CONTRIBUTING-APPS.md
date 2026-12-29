@@ -105,7 +105,7 @@ Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and 
   - `validation.developer_approved` (optional object): Marks packages explicitly endorsed by the upstream developer. Requires `proof_url` (an `https://` URL pointing to public maintainer confirmation, README link, or release workflow) and accepts an optional `date` (`YYYY-MM-DD`). See **[docs/developer-release-trigger.md](developer-release-trigger.md)** for details on developer approval and secretless release notifications.
 - **6-locale storefront localization (`translations/*.json`):**
   - Keep the English base copy directly in `<app-id>.metainfo.xml` and provide 5 translation JSON files under `apps/<app-id>/translations/`:
-    - `de.json`, `es.json`, `fr.json`, `ja.json`, `zh-Hans.json` (6 total storefront locales with English).
+    - `de.json`, `es.json`, `fr.json`, `ja.json`, `zh-Hans.json` (6 total storefront locales with English). (To add a brand-new storefront language to Flatport itself, see **[docs/ADDING-A-LANGUAGE.md](ADDING-A-LANGUAGE.md)**.)
   - Each JSON file has the structure:
     ```json
     {
@@ -135,6 +135,7 @@ Follow the full specification in **[docs/icons.md](icons.md)**. Key requirements
 - **100% solid bleed & clean exterior:** Every pixel inside `96..928` must be **100% opaque** (`alpha = 255`) so squircle-cropped surfaces never show corner slivers or fringe; every pixel outside `72..952` must be fully transparent (`alpha = 0`).
 - **Zero baked outer drop shadows:** Never bake outer shadows or ambient glows. On white or very light tiles, add the subtle outer-boundary inner hairline (`stroke="#000000" stroke-opacity="0.08"`, `3.5px` inner width on `1024`).
 - **Formats:** Prefer pure vector `icons/icon.svg`. When shipping raster icons, cap PNGs at **`≤ 512×512`** (maximum accepted by `flatpak-builder` for hicolor; CI requires an SVG or a square PNG `≥ 256×256`), keep all installed sizes synchronized from the same master, and leave `*symbolic*` monochrome icons un-tiled.
+- **Multi-app packages (`.desktop` suites):** Packages that export multiple launcher apps (such as LibreOffice) may include additional visible desktop files named `<app-id>.<suffix>.desktop` (with `Type=Application` and without `NoDisplay=true` or `Hidden=true`) alongside dedicated icons `icons/<suffix>512.png`, `icons/<suffix>256.png`, or `icons/<suffix>.svg`. Both `tools/sync-website.py` and `website/src/server/catalog.ts` automatically detect them, normalize localized `Name[...]` / `Comment[...]` entries, copy sub-app icons to `website/public/media/<app-id>/apps/`, and render an **Included in this package** section on the storefront.
 
 ---
 

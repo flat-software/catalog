@@ -31,6 +31,8 @@ modules:
       - install -Dm644 com.brave.Browser.desktop /app/share/applications/com.brave.Browser.desktop
       - install -Dm644 com.brave.Browser.metainfo.xml /app/share/metainfo/com.brave.Browser.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.brave.Browser.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.brave.Browser.png
+      - install -Dm644 icons/icon.svg /app/share/icons/hicolor/scalable/apps/com.brave.Browser.svg
     sources:
       - type: file
         dest-filename: brave.zip

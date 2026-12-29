@@ -72,8 +72,10 @@ const HeroGlow = tiwi.div`
 
 const Eyebrow = tiwi.div`
   inline-flex
+  max-w-full
   items-center
   gap-1.5
+  whitespace-nowrap
   rounded-full
   bg-coral-50
   px-3
@@ -86,6 +88,7 @@ const Eyebrow = tiwi.div`
   dark:bg-coral-500/15
   dark:text-coral-400
   dark:ring-coral-500/30
+  [&_svg]:shrink-0
 `;
 
 const HeroTitle = tiwi.h1`
@@ -210,7 +213,9 @@ const FilterGroup = tiwi.div`
 `;
 
 const FilterPill = tiwi(ButtonBase)`
+  shrink-0
   gap-1.5
+  whitespace-nowrap
   rounded-full
   px-3.5
   py-1.5
@@ -310,7 +315,9 @@ const DiscoverySubtitle = tiwi.span`
 `;
 
 const DiscoveryActionBtn = tiwi(ButtonBase)`
+  shrink-0
   gap-1
+  whitespace-nowrap
   rounded-md
   text-xs
   font-medium

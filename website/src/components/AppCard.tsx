@@ -1,5 +1,5 @@
 import {Link} from "@tanstack/react-router";
-import {BadgeCheck, Download, Star} from "lucide-react";
+import {BadgeCheck, Download, Layers, Star} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import {type CatalogAppSummary, formatInstallCount, formatStarCount} from "../data/types";
@@ -124,6 +124,21 @@ const Tag = tiwi.span`
   }}
 `;
 
+const BundleTag = tiwi.span`
+  inline-flex
+  items-center
+  gap-1
+  rounded-md
+  bg-indigo-50
+  px-2
+  py-0.5
+  text-[11px]
+  font-medium
+  text-indigo-700
+  dark:bg-indigo-500/15
+  dark:text-indigo-300
+`;
+
 const RightMeta = tiwi.div`
   flex
   shrink-0
@@ -190,6 +205,12 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
           <MetaTags>
             <Tag>{localizedCategory}</Tag>
             {hasArm64 ? <Tag $accent>ARM64</Tag> : <Tag>x86_64</Tag>}
+            {app.included_apps_count > 0 ? (
+              <BundleTag>
+                <Layers size={11} />
+                <span>{t.app.bundleCountBadge(app.included_apps_count)}</span>
+              </BundleTag>
+            ) : null}
           </MetaTags>
           <RightMeta>
             {app.installs_30d != null && app.installs_30d > 0 ? (

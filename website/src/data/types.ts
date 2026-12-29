@@ -47,6 +47,15 @@ export interface CatalogValidation {
   disclosure_notes: string[];
 }
 
+export interface IncludedApp {
+  id: string;
+  name: string;
+  names: Record<string, string>;
+  summary: string;
+  summaries: Record<string, string>;
+  icon_path: string;
+}
+
 export interface CatalogApp {
   id: string;
   slug: string;
@@ -71,12 +80,14 @@ export interface CatalogApp {
   github_repo: string | null;
   installs_30d?: number | null;
   why_flatport?: string | null;
+  why_flatport_i18n?: Record<string, string>;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
   flatpakref_path: string;
   flatpakref_url: string;
   screenshots: CatalogScreenshot[];
+  included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
 }
@@ -101,6 +112,7 @@ export interface CatalogAppSummary {
   provenance: AppProvenance;
   network_access: boolean;
   icon_path: string | null;
+  included_apps_count: number;
   latest_version: string | null;
   latest_release_date?: string | null;
 }
@@ -230,6 +242,16 @@ export function appSupportsLocale(languages: string[], locale: string): boolean 
   return languages.some((code) => code.startsWith(`${locale}-`));
 }
 
+function capitalizeFirst(value: string, loc: string): string {
+  if (!value) return value;
+  const first = value.charAt(0);
+  try {
+    return first.toLocaleUpperCase(loc) + value.slice(1);
+  } catch {
+    return first.toUpperCase() + value.slice(1);
+  }
+}
+
 export function formatLanguageDisplay(
   code: string,
   displayLocale: string
@@ -238,13 +260,13 @@ export function formatLanguageDisplay(
   let native = code;
   try {
     const locNames = new Intl.DisplayNames([displayLocale], {type: "language"});
-    localized = locNames.of(code) ?? code;
+    localized = capitalizeFirst(locNames.of(code) ?? code, displayLocale);
   } catch {
     localized = code;
   }
   try {
     const natNames = new Intl.DisplayNames([code], {type: "language"});
-    native = natNames.of(code) ?? localized;
+    native = capitalizeFirst(natNames.of(code) ?? localized, code);
   } catch {
     native = localized;
   }

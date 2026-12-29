@@ -5,6 +5,7 @@ import tiwi from "tiwi";
 import type {CatalogAppSummary} from "../data/types";
 import {
   LOCALE_LABELS,
+  LOCALE_SHORT,
   type Locale,
   SUPPORTED_LOCALES,
   useLocale,
@@ -37,15 +38,19 @@ const Inner = tiwi.div`
   max-w-6xl
   items-center
   justify-between
-  gap-4
+  gap-2
+  sm:gap-3
+  lg:gap-4
   px-4
   sm:px-6
 `;
 
 const BrandLink = tiwi(Link)`
   inline-flex
+  shrink-0
   items-center
   gap-2.5
+  whitespace-nowrap
   text-zinc-950
   dark:text-zinc-50
   hover:opacity-90
@@ -61,13 +66,18 @@ const BrandWordmark = tiwi.span`
 const Nav = tiwi.nav`
   hidden
   md:flex
+  min-w-0
   items-center
-  gap-1
+  gap-0.5
+  lg:gap-1
 `;
 
 const NavLink = tiwi(Link)`
+  shrink-0
+  whitespace-nowrap
   rounded-lg
-  px-3
+  px-2.5
+  lg:px-3
   py-1.5
   text-sm
   font-medium
@@ -86,21 +96,25 @@ const NavLink = tiwi(Link)`
 
 const Actions = tiwi.div`
   flex
+  shrink-0
   items-center
-  gap-2
+  gap-1.5
+  sm:gap-2
 `;
 
 const SearchTrigger = tiwi(ButtonBase)`
   h-9
+  shrink-0
+  whitespace-nowrap
   gap-2
   rounded-full
   border
   border-stone-200
   bg-white
   px-2.5
-  sm:px-3
+  lg:px-3
   text-xs
-  sm:text-sm
+  lg:text-sm
   font-medium
   text-zinc-500
   hover:border-stone-300
@@ -116,7 +130,7 @@ const SearchTrigger = tiwi(ButtonBase)`
 
 const SearchKbd = tiwi.kbd`
   hidden
-  sm:inline-flex
+  lg:inline-flex
   h-5
   min-w-5
   items-center
@@ -207,7 +221,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               title={`${t.search.triggerLabel} (/)`}
             >
               <Search size={14} className="shrink-0" />
-              <span className="hidden sm:inline">{t.search.trigger}</span>
+              <span className="hidden lg:inline">{t.search.trigger}</span>
               <SearchKbd>/</SearchKbd>
             </SearchTrigger>
 
@@ -215,7 +229,12 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               value={locale}
               onValueChange={setLocale}
               label={t.nav.languageLabel}
-              selectedLabel={LOCALE_LABELS[locale]}
+              selectedLabel={
+                <>
+                  <span className="lg:hidden">{LOCALE_SHORT[locale]}</span>
+                  <span className="hidden lg:inline">{LOCALE_LABELS[locale]}</span>
+                </>
+              }
               leadingIcon={
                 <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
               }
@@ -242,10 +261,13 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               variant="solid"
               size="sm"
               shape="pill"
+              className="px-2.5 lg:px-3.5"
+              aria-label={t.nav.addRepo}
+              title={t.nav.addRepo}
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
             >
               <Download size={14} />
-              <span className="hidden sm:inline">{t.nav.addRepo}</span>
+              <span className="hidden lg:inline">{t.nav.addRepo}</span>
             </Button>
           </Actions>
         </Inner>

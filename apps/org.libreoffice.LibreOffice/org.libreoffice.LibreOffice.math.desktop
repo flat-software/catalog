@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=LibreOffice Math
+GenericName=Formula Editor
+GenericName[de]=Formeleditor
+GenericName[es]=Editor de fórmulas
+GenericName[fr]=Éditeur de formules
+GenericName[ja]=数式エディター
+GenericName[zh_CN]=公式编辑器
+Comment=Create and edit scientific formulas and mathematical equations
+Comment[de]=Erstellen und bearbeiten Sie wissenschaftliche Formeln und mathematische Gleichungen
+Comment[es]=Cree y edite fórmulas científicas y ecuaciones matemáticas
+Comment[fr]=Créez et modifiez des formules scientifiques et des équations mathématiques
+Comment[ja]=科学的な数式や数学の方程式を作成・編集します
+Comment[zh_CN]=创建和编辑科学公式与数学方程
+Exec=libreoffice --math %U
+Icon=org.libreoffice.LibreOffice.math
+Terminal=false
+Categories=Office;Science;Math;
+Keywords=math;formula;equation;latex;mathml;odf;science;office;
+MimeType=application/vnd.oasis.opendocument.formula;application/vnd.oasis.opendocument.formula-template;application/mathml+xml;application/vnd.sun.xml.math;
+StartupNotify=true
+StartupWMClass=soffice.bin
+Actions=NewDocument;
+
+[Desktop Action NewDocument]
+Name=New Formula
+Exec=libreoffice --math
