@@ -56,6 +56,24 @@ export interface IncludedApp {
   icon_path: string;
 }
 
+export interface AppBuildReport {
+  arch: string; // "x86_64" | "aarch64"
+  ostree_commit: string;
+  checked_at: string;
+  runtime: string;
+  runtime_eol: boolean;
+  electron_version: string | null;
+  electron_eol: boolean;
+  network_access: boolean;
+  unstripped_updaters: string[];
+  warnings: string[];
+  errors: string[];
+  passed: boolean;
+  audit_url: string;
+  sbom_url: string;
+  attestations_url: string;
+}
+
 export interface CatalogApp {
   id: string;
   slug: string;
@@ -90,6 +108,7 @@ export interface CatalogApp {
   included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
+  build_reports?: AppBuildReport[];
 }
 
 export interface CatalogAppSummary {

@@ -1,3 +1,4 @@
+import {Plural, Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -39,7 +40,7 @@ import {
   formatFlatpakRemoteAddCommand,
   useUserInstallMode,
 } from "../lib/installPreference";
-import {useLocale} from "../lib/i18n";
+import {TIER_LABELS} from "../lib/i18n";
 import {getCatalogPublisher} from "../server/catalogFns";
 
 export const Route = createFileRoute("/publishers/$slug")({
@@ -220,7 +221,7 @@ const DrawerTrigger = tiwi(CollapsibleTrigger)`
 
 function PublisherDetailPage() {
   const pub = Route.useLoaderData();
-  const {t} = useLocale();
+  const {i18n, t} = useLingui();
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
   const [installAllOpen, setInstallAllOpen] = useState(false);
   const [remoteDrawerOpen, setRemoteDrawerOpen] = useState(false);
@@ -228,6 +229,8 @@ function PublisherDetailPage() {
   const toggleId = useId();
   const isMulti = pub.icons.length > 1;
   const hasMultipleApps = pub.apps.length >= 2;
+  const appsCount = pub.apps.length;
+  const pubName = pub.name;
   const installAllCommand = formatFlatpakInstallCommand(
     pub.apps.map((app) => app.id),
     userOnly,
@@ -244,7 +247,9 @@ function PublisherDetailPage() {
     <Page>
       <BackLink to="/publishers">
         <ArrowLeft size={15} />
-        <span>{t.publishersPage.backToPublishers}</span>
+        <span>
+          <Trans>All Publishers</Trans>
+        </span>
       </BackLink>
 
       <HeroCard>
@@ -264,24 +269,24 @@ function PublisherDetailPage() {
               <StatsBar>
                 <span className="inline-flex items-center gap-1.5 font-medium text-zinc-900 dark:text-zinc-100">
                   <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
-                  {t.publishersPage.appCount(pub.appCount)}
+                  <Plural value={pub.appCount} one="# app" other="# apps" />
                 </span>
                 {pub.goldCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-amber-400" />
-                    {pub.goldCount} {t.tiers.gold.label}
+                    {pub.goldCount} {i18n._(TIER_LABELS.gold)}
                   </span>
                 ) : null}
                 {pub.silverCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-zinc-400" />
-                    {pub.silverCount} {t.tiers.silver.label}
+                    {pub.silverCount} {i18n._(TIER_LABELS.silver)}
                   </span>
                 ) : null}
                 {pub.compatibleCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-sky-500" />
-                    {pub.compatibleCount} {t.tiers.compatible.label}
+                    {pub.compatibleCount} {i18n._(TIER_LABELS.compatible)}
                   </span>
                 ) : null}
                 {pub.arm64Count > 0 ? (
@@ -302,7 +307,9 @@ function PublisherDetailPage() {
                 onClick={() => setInstallAllOpen(true)}
               >
                 <Download size={14} />
-                <span>{t.publishersPage.installAllButton(pub.apps.length)}</span>
+                <span>
+                  <Trans>Install all {appsCount}</Trans>
+                </span>
               </Button>
             ) : null}
             {pub.website ? (
@@ -311,7 +318,9 @@ function PublisherDetailPage() {
                 size="md"
                 render={<a href={pub.website} target="_blank" rel="noreferrer" />}
               >
-                <span>{t.publishersPage.website}</span>
+                <span>
+                  <Trans>Publisher Website</Trans>
+                </span>
                 <ExternalLink size={14} className="text-zinc-400" />
               </Button>
             ) : null}
@@ -321,13 +330,17 @@ function PublisherDetailPage() {
               onClick={() => setBadgeModalOpen(true)}
             >
               <Code2 size={14} className="text-zinc-400" />
-              <span>{t.badge.embedButton}</span>
+              <span>
+                <Trans>Embed badge</Trans>
+              </span>
             </Button>
           </HeroActions>
         </HeroRow>
       </HeroCard>
 
-      <SectionHeading>{t.publishersPage.appsBy(pub.name)}</SectionHeading>
+      <SectionHeading>
+        <Trans>Apps by {pubName}</Trans>
+      </SectionHeading>
       <AppGrid>
         {pub.apps.map((app) => (
           <AppCard key={app.id} app={app} />
@@ -347,11 +360,13 @@ function PublisherDetailPage() {
             <div className="flex items-center gap-2.5 min-w-0">
               <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
               <DialogTitle>
-                {t.publishersPage.installAllDialogTitle(pub.apps.length, pub.name)}
+                <Trans>
+                  Install all {appsCount} apps by {pubName}
+                </Trans>
               </DialogTitle>
             </div>
             <DialogClose
-              aria-label={t.app.close}
+              aria-label={t`Close`}
               render={<Button variant="ghost" size="iconSm" shape="rounded" />}
             >
               <X size={18} />
@@ -361,21 +376,23 @@ function PublisherDetailPage() {
           <DialogBody>
             <div className="space-y-4">
               <DialogDescription>
-                {t.publishersPage.installAllDialogSubtitle(pub.apps.length, pub.name)}
+                <Trans>
+                  Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport.
+                </Trans>
               </DialogDescription>
 
               <CopyCommand
                 command={installAllCommand}
-                label={t.publishersPage.installAllCommandLabel(pub.apps.length)}
+                label={<Trans>Install command ({appsCount} apps)</Trans>}
               />
 
               <ToggleRow>
                 <label htmlFor={toggleId} className="cursor-pointer min-w-0">
                   <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                    {t.app.userInstallToggleLabel}
+                    <Trans>Current user only (--user)</Trans>
                   </div>
                   <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                    {t.app.userInstallToggleHint}
+                    <Trans>Install for your account without administrator privileges.</Trans>
                   </div>
                 </label>
                 <Switch
@@ -391,7 +408,9 @@ function PublisherDetailPage() {
                   onOpenChange={setRemoteDrawerOpen}
                 >
                   <DrawerTrigger>
-                    <span>{t.app.firstTimeRemoteDrawer}</span>
+                    <span>
+                      <Trans>First time? Add Flatport remote</Trans>
+                    </span>
                     {remoteDrawerOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                   </DrawerTrigger>
 
@@ -404,7 +423,7 @@ function PublisherDetailPage() {
                           onClick={() => setInstallAllOpen(false)}
                           className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
                         >
-                          {t.app.setupGuideBtn} →
+                          <Trans>Setup Guide</Trans> →
                         </Link>
                       </div>
                     </div>
@@ -415,7 +434,9 @@ function PublisherDetailPage() {
           </DialogBody>
 
           <DialogFooter>
-            <DialogClose>{t.app.close}</DialogClose>
+            <DialogClose>
+              <Trans>Close</Trans>
+            </DialogClose>
           </DialogFooter>
         </Dialog>
       ) : null}

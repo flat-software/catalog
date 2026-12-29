@@ -1,3 +1,4 @@
+import {lingui} from "@lingui/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
@@ -28,6 +29,7 @@ export default defineConfig({
   },
   plugins: [
     flatportCatalogPlugin(),
+    lingui({macroTransform: true}),
     tanstackStart({
       prerender: {
         enabled: true,

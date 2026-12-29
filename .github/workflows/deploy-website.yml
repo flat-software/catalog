@@ -36,6 +36,9 @@ jobs:
       - name: Fetch live install stats
         run: python3 tools/fetch-install-stats.py --out website/public/install-stats.json
 
+      - name: Fetch live build provenance
+        run: python3 tools/fetch-provenance.py --out website/src/data/provenance.json || true
+
       - name: Build static site and deploy to Cloudflare
         working-directory: website
         env:

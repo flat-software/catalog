@@ -1,8 +1,8 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {Check, Code2, Copy, X} from "lucide-react";
 import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
 import {SITE_ORIGIN} from "../data/types";
-import {useLocale} from "../lib/i18n";
 import {Button, ButtonBase} from "./ui/Button";
 import {
   Dialog,
@@ -124,7 +124,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
   targetUrl,
   targetName,
 }) => {
-  const {t} = useLocale();
+  const {t} = useLingui();
   const [copiedKey, setCopiedKey] = useState<"markdown" | "html" | null>(null);
 
   useEffect(() => {
@@ -153,10 +153,12 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
       <DialogHeader>
         <div className="flex items-center gap-2.5 min-w-0">
           <Code2 size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
-          <DialogTitle>{t.badge.dialogTitle}</DialogTitle>
+          <DialogTitle>
+            <Trans>Get it on Flatport Badge</Trans>
+          </DialogTitle>
         </div>
         <DialogClose
-          aria-label={t.app.close}
+          aria-label={t`Close`}
           render={<Button variant="ghost" size="iconSm" shape="rounded" />}
         >
           <X size={18} />
@@ -165,10 +167,16 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
 
       <DialogBody>
         <div className="space-y-4">
-          <DialogDescription>{t.badge.dialogSubtitle(targetName)}</DialogDescription>
+          <DialogDescription>
+            <Trans>
+              Add an official Flatport badge to {targetName}&apos;s README or website.
+            </Trans>
+          </DialogDescription>
 
           <div className="space-y-1.5">
-            <SnippetLabel>{t.badge.previewLabel}</SnippetLabel>
+            <SnippetLabel>
+              <Trans>Preview</Trans>
+            </SnippetLabel>
             <PreviewGrid>
               <PreviewSwatch $surface="light">
                 <img
@@ -178,7 +186,9 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
                   height={56}
                   className="h-14 w-auto"
                 />
-                <SwatchLabel $surface="light">{t.badge.lightSurface}</SwatchLabel>
+                <SwatchLabel $surface="light">
+                  <Trans>Light background</Trans>
+                </SwatchLabel>
               </PreviewSwatch>
               <PreviewSwatch $surface="dark">
                 <img
@@ -188,14 +198,18 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
                   height={56}
                   className="h-14 w-auto"
                 />
-                <SwatchLabel $surface="dark">{t.badge.darkSurface}</SwatchLabel>
+                <SwatchLabel $surface="dark">
+                  <Trans>Dark background</Trans>
+                </SwatchLabel>
               </PreviewSwatch>
             </PreviewGrid>
           </div>
 
           <SnippetCard>
             <SnippetHeader>
-              <SnippetLabel>{t.badge.markdownLabel}</SnippetLabel>
+              <SnippetLabel>
+                <Trans>Markdown (GitHub README)</Trans>
+              </SnippetLabel>
             </SnippetHeader>
             <SnippetBox>
               <SnippetCode>{markdownSnippet}</SnippetCode>
@@ -203,17 +217,21 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
                 type="button"
                 onClick={() => handleCopy("markdown", markdownSnippet)}
                 $copied={copiedKey === "markdown"}
-                aria-label={t.copy.copy}
+                aria-label={t`Copy`}
               >
                 {copiedKey === "markdown" ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedKey === "markdown" ? t.copy.copied : t.copy.copy}</span>
+                <span>
+                  {copiedKey === "markdown" ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
+                </span>
               </CopySnippetBtn>
             </SnippetBox>
           </SnippetCard>
 
           <SnippetCard>
             <SnippetHeader>
-              <SnippetLabel>{t.badge.htmlLabel}</SnippetLabel>
+              <SnippetLabel>
+                <Trans>HTML</Trans>
+              </SnippetLabel>
             </SnippetHeader>
             <SnippetBox>
               <SnippetCode>{htmlSnippet}</SnippetCode>
@@ -221,10 +239,12 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
                 type="button"
                 onClick={() => handleCopy("html", htmlSnippet)}
                 $copied={copiedKey === "html"}
-                aria-label={t.copy.copy}
+                aria-label={t`Copy`}
               >
                 {copiedKey === "html" ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copiedKey === "html" ? t.copy.copied : t.copy.copy}</span>
+                <span>
+                  {copiedKey === "html" ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}
+                </span>
               </CopySnippetBtn>
             </SnippetBox>
           </SnippetCard>
@@ -232,7 +252,9 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
       </DialogBody>
 
       <DialogFooter>
-        <DialogClose>{t.app.close}</DialogClose>
+        <DialogClose>
+          <Trans>Close</Trans>
+        </DialogClose>
       </DialogFooter>
     </Dialog>
   );

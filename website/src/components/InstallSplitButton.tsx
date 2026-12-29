@@ -1,3 +1,4 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
 import {
   Check,
@@ -16,7 +17,6 @@ import {
   formatFlatpakRemoteAddCommand,
   useUserInstallMode,
 } from "../lib/installPreference";
-import {useLocale} from "../lib/i18n";
 import {CopyCommand} from "./CopyCommand";
 import {Button, ButtonBase} from "./ui/Button";
 import {
@@ -169,7 +169,7 @@ const DrawerTrigger = tiwi(CollapsibleTrigger)`
 `;
 
 export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
-  const {t} = useLocale();
+  const {t} = useLingui();
   const [userOnly, setUserOnly] = useUserInstallMode();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [remoteDrawerOpen, setRemoteDrawerOpen] = useState(false);
@@ -191,6 +191,7 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
     };
   }, []);
 
+  const appName = app.name;
   const installCommand = formatFlatpakInstallCommand(app.id, userOnly);
   const runCommand = `flatpak run ${app.id}`;
   const remoteAddCommand = formatFlatpakRemoteAddCommand(userOnly);
@@ -212,11 +213,11 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
 
   const feedbackText =
     copiedKind === "install"
-      ? t.app.copiedInstallCommand
+      ? t`Install command copied`
       : copiedKind === "run"
-        ? t.app.copiedRunCommand
+        ? t`Run command copied`
         : copiedKind === "id"
-          ? t.app.copiedAppId
+          ? t`App ID copied`
           : null;
 
   return (
@@ -232,7 +233,9 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
             }
           >
             <Download size={15} />
-            <span>{t.app.installApp}</span>
+            <span>
+              <Trans>Install</Trans>
+            </span>
           </PrimaryHalf>
 
           <SplitDivider aria-hidden="true" />
@@ -241,8 +244,8 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
             <MenuTrigger
               render={
                 <ChevronHalf
-                  aria-label={t.app.moreInstallOptions}
-                  title={t.app.moreInstallOptions}
+                  aria-label={t`More install options`}
+                  title={t`More install options`}
                 />
               }
             >
@@ -262,7 +265,9 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                     ) : (
                       <Terminal size={14} className="text-zinc-400 dark:text-zinc-500" />
                     )}
-                    <span>{t.app.copyInstallCommand}</span>
+                    <span>
+                      <Trans>Copy install command</Trans>
+                    </span>
                   </MenuItem>
 
                   <MenuItem
@@ -275,7 +280,9 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                     ) : (
                       <Play size={14} className="text-zinc-400 dark:text-zinc-500" />
                     )}
-                    <span>{t.app.copyRunCommand}</span>
+                    <span>
+                      <Trans>Copy run command</Trans>
+                    </span>
                   </MenuItem>
 
                   <MenuItem
@@ -288,14 +295,18 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                     ) : (
                       <Copy size={14} className="text-zinc-400 dark:text-zinc-500" />
                     )}
-                    <span>{t.app.copyAppId}</span>
+                    <span>
+                      <Trans>Copy App ID</Trans>
+                    </span>
                   </MenuItem>
 
                   <MenuSeparator />
 
                   <MenuItem onClick={() => setDialogOpen(true)}>
                     <Terminal size={14} className="text-coral-600 dark:text-coral-400" />
-                    <span>{t.app.terminalInstructions}</span>
+                    <span>
+                      <Trans>Terminal install instructions…</Trans>
+                    </span>
                   </MenuItem>
                 </MenuPopup>
               </MenuPositioner>
@@ -315,10 +326,12 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
         <DialogHeader>
           <div className="flex items-center gap-2.5 min-w-0">
             <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
-            <DialogTitle>{t.app.terminalDialogTitle(app.name)}</DialogTitle>
+            <DialogTitle>
+              <Trans>Install {appName} via Terminal</Trans>
+            </DialogTitle>
           </div>
           <DialogClose
-            aria-label={t.app.close}
+            aria-label={t`Close`}
             render={<Button variant="ghost" size="iconSm" shape="rounded" />}
           >
             <X size={18} />
@@ -327,17 +340,21 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
 
         <DialogBody>
           <div className="space-y-4">
-            <DialogDescription>{t.app.terminalDialogSubtitle}</DialogDescription>
+            <DialogDescription>
+              <Trans>
+                Run this command in your terminal to install directly from the Flatport repository.
+              </Trans>
+            </DialogDescription>
 
             <CopyCommand command={installCommand} />
 
             <ToggleRow>
               <label htmlFor={toggleId} className="cursor-pointer min-w-0">
                 <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  {t.app.userInstallToggleLabel}
+                  <Trans>Current user only (--user)</Trans>
                 </div>
                 <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  {t.app.userInstallToggleHint}
+                  <Trans>Install for your account without administrator privileges.</Trans>
                 </div>
               </label>
               <Switch
@@ -353,7 +370,9 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                 onOpenChange={setRemoteDrawerOpen}
               >
                 <DrawerTrigger>
-                  <span>{t.app.firstTimeRemoteDrawer}</span>
+                  <span>
+                    <Trans>First time? Add Flatport remote</Trans>
+                  </span>
                   {remoteDrawerOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                 </DrawerTrigger>
 
@@ -366,7 +385,7 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                         onClick={() => setDialogOpen(false)}
                         className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
                       >
-                        {t.app.setupGuideBtn} →
+                        <Trans>Setup Guide</Trans> →
                       </Link>
                     </div>
                   </div>
@@ -377,7 +396,9 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
         </DialogBody>
 
         <DialogFooter>
-          <DialogClose>{t.app.close}</DialogClose>
+          <DialogClose>
+            <Trans>Close</Trans>
+          </DialogClose>
         </DialogFooter>
       </Dialog>
     </>

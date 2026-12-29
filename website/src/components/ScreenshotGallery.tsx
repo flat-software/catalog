@@ -1,3 +1,4 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {ChevronLeft, ChevronRight, Maximize2, X} from "lucide-react";
 import {type FC, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import tiwi from "tiwi";
@@ -271,7 +272,8 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   appName,
   screenshots,
 }) => {
-  const {locale, t} = useLocale();
+  const {locale} = useLocale();
+  const {t} = useLingui();
   const {resolved} = useTheme();
   const orderedScreenshots = useMemo(
     () => orderScreenshotsByTheme(screenshots, resolved),
@@ -555,10 +557,12 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           </ScrollTrack>
           <ExpandButton
             onClick={() => setLightboxOpen(true)}
-            aria-label={t.app.zoom}
+            aria-label={t`Zoom`}
           >
             <Maximize2 size={13} />
-            <span>{t.app.zoom}</span>
+            <span>
+              <Trans>Zoom</Trans>
+            </span>
           </ExpandButton>
           {hasMultiple ? (
             <>

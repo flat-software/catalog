@@ -1,12 +1,12 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {Check, Copy, Terminal} from "lucide-react";
-import {type FC, useState} from "react";
+import {type FC, type ReactNode, useState} from "react";
 import tiwi from "tiwi";
-import {useLocale} from "../lib/i18n";
 import {ButtonBase} from "./ui/Button";
 
 interface CopyCommandProps {
   command: string;
-  label?: string;
+  label?: ReactNode;
   tone?: "dark" | "light";
 }
 
@@ -75,7 +75,7 @@ export const CopyCommand: FC<CopyCommandProps> = ({
   label,
   tone = "dark",
 }) => {
-  const {t} = useLocale();
+  const {t} = useLingui();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -99,10 +99,10 @@ export const CopyCommand: FC<CopyCommandProps> = ({
         onClick={handleCopy}
         $tone={tone}
         $copied={copied}
-        aria-label={t.copy.copy}
+        aria-label={t`Copy`}
       >
         {copied ? <Check size={13} /> : <Copy size={13} />}
-        <span>{copied ? t.copy.copied : t.copy.copy}</span>
+        <span>{copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}</span>
       </CopyButton>
     </Container>
   );

@@ -1,7 +1,7 @@
+import {Trans} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
 import type {FC} from "react";
 import tiwi from "tiwi";
-import {useLocale} from "../lib/i18n";
 
 const FooterShell = tiwi.footer`
   mt-20
@@ -71,8 +71,6 @@ const ExternalLink = tiwi.a`
 `;
 
 export const Footer: FC = () => {
-  const {t} = useLocale();
-
   return (
     <FooterShell>
       <Inner>
@@ -81,14 +79,24 @@ export const Footer: FC = () => {
             <img src="/repo.svg" alt="" width={18} height={18} className="size-4.5" />
             <span>Flatport</span>
           </BrandRow>
-          <SubText>{t.footer.tagline}</SubText>
+          <SubText>
+            <Trans>Curated, patched, and hardware-verified Flatpak catalog</Trans>
+          </SubText>
         </BrandCol>
 
         <LinksRow>
-          <FooterLink to="/">{t.nav.catalog}</FooterLink>
-          <FooterLink to="/publishers">{t.nav.publishers}</FooterLink>
-          <FooterLink to="/tiers">{t.nav.tiers}</FooterLink>
-          <FooterLink to="/setup">{t.nav.setup}</FooterLink>
+          <FooterLink to="/">
+            <Trans>Catalog</Trans>
+          </FooterLink>
+          <FooterLink to="/publishers">
+            <Trans>Publishers</Trans>
+          </FooterLink>
+          <FooterLink to="/tiers">
+            <Trans>Tiers</Trans>
+          </FooterLink>
+          <FooterLink to="/setup">
+            <Trans>Setup</Trans>
+          </FooterLink>
           <ExternalLink href="/repo.flatpakrepo">repo.flatpakrepo</ExternalLink>
           <ExternalLink href="/catalog.json">catalog.json</ExternalLink>
           <ExternalLink

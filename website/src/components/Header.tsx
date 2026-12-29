@@ -1,3 +1,4 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
 import {Download, Globe, Moon, Search, Sun} from "lucide-react";
 import {type FC, useEffect, useState} from "react";
@@ -159,7 +160,8 @@ function isEditableElement(target: EventTarget | null): boolean {
 }
 
 export const Header: FC<HeaderProps> = ({apps}) => {
-  const {locale, setLocale, t} = useLocale();
+  const {locale, setLocale} = useLocale();
+  const {t} = useLingui();
   const {resolved, cycle} = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -205,30 +207,38 @@ export const Header: FC<HeaderProps> = ({apps}) => {
 
           <Nav aria-label="Primary">
             <NavLink to="/" activeOptions={{exact: true}}>
-              {t.nav.catalog}
+              <Trans>Catalog</Trans>
             </NavLink>
-            <NavLink to="/publishers">{t.nav.publishers}</NavLink>
-            <NavLink to="/tiers">{t.nav.tiers}</NavLink>
-            <NavLink to="/setup">{t.nav.setup}</NavLink>
+            <NavLink to="/publishers">
+              <Trans>Publishers</Trans>
+            </NavLink>
+            <NavLink to="/tiers">
+              <Trans>Tiers</Trans>
+            </NavLink>
+            <NavLink to="/setup">
+              <Trans>Setup</Trans>
+            </NavLink>
           </Nav>
 
           <Actions>
             <SearchTrigger
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label={t.search.triggerLabel}
+              aria-label={t`Search apps and publishers`}
               aria-keyshortcuts="/ Control+K Meta+K"
-              title={`${t.search.triggerLabel} (/)`}
+              title={`${t`Search apps and publishers`} (/)`}
             >
               <Search size={14} className="shrink-0" />
-              <span className="hidden lg:inline">{t.search.trigger}</span>
+              <span className="hidden lg:inline">
+                <Trans>Search…</Trans>
+              </span>
               <SearchKbd>/</SearchKbd>
             </SearchTrigger>
 
             <Select<Locale>
               value={locale}
               onValueChange={setLocale}
-              label={t.nav.languageLabel}
+              label={t`Language`}
               selectedLabel={
                 <>
                   <span className="lg:hidden">{LOCALE_SHORT[locale]}</span>
@@ -251,8 +261,8 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               size="icon"
               shape="pill"
               onClick={cycle}
-              aria-label={t.nav.themeLabel}
-              title={t.nav.themeLabel}
+              aria-label={t`Toggle dark mode`}
+              title={t`Toggle dark mode`}
             >
               {resolved === "dark" ? <Sun size={15} /> : <Moon size={15} />}
             </Button>
@@ -262,12 +272,14 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               size="sm"
               shape="pill"
               className="px-2.5 lg:px-3.5"
-              aria-label={t.nav.addRepo}
-              title={t.nav.addRepo}
+              aria-label={t`Add Repo`}
+              title={t`Add Repo`}
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
             >
               <Download size={14} />
-              <span className="hidden lg:inline">{t.nav.addRepo}</span>
+              <span className="hidden lg:inline">
+                <Trans>Add Repo</Trans>
+              </span>
             </Button>
           </Actions>
         </Inner>

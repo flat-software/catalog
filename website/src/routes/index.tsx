@@ -1,3 +1,4 @@
+import {Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link} from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -9,7 +10,6 @@ import {
   Languages,
   Search,
   ShieldCheck,
-  Sparkles,
   Terminal,
   X,
 } from "lucide-react";
@@ -21,7 +21,7 @@ import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
 import {Select, SelectItem} from "../components/ui/Select";
 import {appSupportsLocale, type TierBadgeId} from "../data/types";
-import {LOCALE_LABELS, useLocale} from "../lib/i18n";
+import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
 import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/")({
@@ -70,29 +70,7 @@ const HeroGlow = tiwi.div`
   dark:to-transparent
 `;
 
-const Eyebrow = tiwi.div`
-  inline-flex
-  max-w-full
-  items-center
-  gap-1.5
-  whitespace-nowrap
-  rounded-full
-  bg-coral-50
-  px-3
-  py-1
-  text-xs
-  font-semibold
-  text-coral-700
-  ring-1
-  ring-coral-500/20
-  dark:bg-coral-500/15
-  dark:text-coral-400
-  dark:ring-coral-500/30
-  [&_svg]:shrink-0
-`;
-
 const HeroTitle = tiwi.h1`
-  mt-4
   max-w-3xl
   text-3xl
   sm:text-5xl
@@ -379,7 +357,8 @@ type SortOption = "featured" | "updated" | "installed" | "stars" | "az";
 
 function HomePage() {
   const {apps, stats, categories} = Route.useLoaderData();
-  const {locale, t} = useLocale();
+  const {locale} = useLocale();
+  const {i18n, t} = useLingui();
 
   const [query, setQuery] = useState("");
   const [tierFilter, setTierFilter] = useState<"all" | TierBadgeId>("all");
@@ -402,11 +381,11 @@ function HomePage() {
   }, [locale]);
 
   const sortLabels: Record<SortOption, string> = {
-    featured: t.home.sortFeatured,
-    updated: t.home.sortRecentlyUpdated,
-    installed: t.home.sortMostInstalled,
-    stars: t.home.sortMostStarred,
-    az: t.home.sortAZ,
+    featured: t`Featured`,
+    updated: t`Recently updated`,
+    installed: t`Most installed`,
+    stars: t`Most Starred`,
+    az: t`A–Z`,
   };
 
   const recentlyUpdatedApps = useMemo(() => {
@@ -444,7 +423,9 @@ function HomePage() {
           return true;
         }
         const locSummary = (app.summaries[locale] ?? app.summary).toLowerCase();
-        const locCategory = (t.categories[app.category] ?? app.category).toLowerCase();
+        const locCategory = (
+          CATEGORY_LABELS[app.category] ? i18n._(CATEGORY_LABELS[app.category]) : app.category
+        ).toLowerCase();
         return (
           app.name.toLowerCase().includes(q) ||
           app.id.toLowerCase().includes(q) ||
@@ -477,7 +458,7 @@ function HomePage() {
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [apps, query, tierFilter, categoryFilter, armOnly, localeOnly, effectiveSortBy, locale, t.categories]);
+  }, [apps, query, tierFilter, categoryFilter, armOnly, localeOnly, effectiveSortBy, locale, i18n]);
 
   const hasFilters =
     query.trim().length > 0 ||
@@ -486,22 +467,28 @@ function HomePage() {
     armOnly ||
     localeOnly;
 
+  const searchPlaceholder = t`Search apps, developers, or App IDs...`;
+  const currentLangName = LOCALE_LABELS[locale];
+  const shownCount = filteredApps.length;
+  const totalCount = stats.total;
+
   return (
     <Page>
       <Hero>
         <HeroGlow />
         <div className="relative">
-          <Eyebrow>
-            <Sparkles size={13} />
-            <span>{t.home.eyebrow}</span>
-          </Eyebrow>
-
           <HeroTitle>
-            {t.home.titleLead}{" "}
-            <span className="text-coral-600 dark:text-coral-400">{t.home.titleAccent}</span>
+            <Trans>
+              Curated Linux desktop apps,{" "}
+              <span className="text-coral-600 dark:text-coral-400">hardware-verified.</span>
+            </Trans>
           </HeroTitle>
 
-          <HeroSubtitle>{t.home.subtitle}</HeroSubtitle>
+          <HeroSubtitle>
+            <Trans>
+              Real Flatpak packages with tight sandboxes, native Wayland testing, ARM64 builds, and transparent Gold, Silver, and Compatible trust tiers.
+            </Trans>
+          </HeroSubtitle>
 
           <HeroActions>
             <Button
@@ -511,14 +498,18 @@ function HomePage() {
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
             >
               <Download size={15} />
-              <span>{t.home.addRepoCta}</span>
+              <span>
+                <Trans>Add Flatport Repository</Trans>
+              </span>
             </Button>
             <Button
               variant="secondary"
               size="lg"
               render={<Link to="/tiers" />}
             >
-              <span>{t.home.howTiersWork}</span>
+              <span>
+                <Trans>How tiers work</Trans>
+              </span>
               <ArrowRight size={14} />
             </Button>
             <Button
@@ -528,7 +519,9 @@ function HomePage() {
               render={<Link to="/setup" />}
             >
               <Terminal size={15} />
-              <span>{t.home.terminalSetup}</span>
+              <span>
+                <Trans>Terminal setup</Trans>
+              </span>
             </Button>
           </HeroActions>
 
@@ -536,22 +529,24 @@ function HomePage() {
             <StatItem>
               <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
               <StatValue>{stats.total}</StatValue>
-              <span>{t.home.verifiedApps}</span>
+              <span>
+                <Trans>verified apps</Trans>
+              </span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-amber-400" />
               <StatValue>{stats.gold}</StatValue>
-              <span>{t.tiers.gold.label}</span>
+              <span>{i18n._(TIER_LABELS.gold)}</span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-zinc-400" />
               <StatValue>{stats.silver}</StatValue>
-              <span>{t.tiers.silver.label}</span>
+              <span>{i18n._(TIER_LABELS.silver)}</span>
             </StatItem>
             <StatItem>
               <span className="size-2 rounded-full bg-sky-500" />
               <StatValue>{stats.compatible}</StatValue>
-              <span>{t.tiers.compatible.label}</span>
+              <span>{i18n._(TIER_LABELS.compatible)}</span>
             </StatItem>
             <StatItem>
               <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
@@ -573,13 +568,13 @@ function HomePage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.home.searchPlaceholder}
-              aria-label={t.home.searchPlaceholder}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
             />
             {query ? (
               <ClearSearch
                 onClick={() => setQuery("")}
-                aria-label="Clear search"
+                aria-label={t`Clear search`}
               >
                 <X size={14} />
               </ClearSearch>
@@ -589,10 +584,10 @@ function HomePage() {
           <FilterGroup>
             {(
               [
-                ["all", `${t.home.all} (${stats.total})`],
-                ["gold", `${t.tiers.gold.label} (${stats.gold})`],
-                ["silver", `${t.tiers.silver.label} (${stats.silver})`],
-                ["compatible", `${t.tiers.compatible.label} (${stats.compatible})`],
+                ["all", `${t`All`} (${stats.total})`],
+                ["gold", `${i18n._(TIER_LABELS.gold)} (${stats.gold})`],
+                ["silver", `${i18n._(TIER_LABELS.silver)} (${stats.silver})`],
+                ["compatible", `${i18n._(TIER_LABELS.compatible)} (${stats.compatible})`],
               ] as const
             ).map(([key, label]) => (
               <FilterPill
@@ -624,7 +619,9 @@ function HomePage() {
                 aria-pressed={localeOnly}
               >
                 <Languages size={13} />
-                <span>{t.home.supportsLocaleFilter(LOCALE_LABELS[locale])}</span>
+                <span>
+                  <Trans>Supports {currentLangName}</Trans>
+                </span>
               </FilterPill>
             ) : null}
           </FilterGroup>
@@ -637,7 +634,7 @@ function HomePage() {
             $inactive={categoryFilter !== "all"}
             aria-pressed={categoryFilter === "all"}
           >
-            {t.home.allCategories}
+            <Trans>All Categories</Trans>
           </FilterPill>
           {categories.map((cat) => (
             <FilterPill
@@ -647,23 +644,29 @@ function HomePage() {
               $inactive={categoryFilter !== cat}
               aria-pressed={categoryFilter === cat}
             >
-              {t.categories[cat] ?? cat}
+              {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
             </FilterPill>
           ))}
         </CategoryBar>
       </ControlsSection>
 
       {!hasFilters && recentlyUpdatedApps.length > 0 ? (
-        <DiscoverySection aria-label={t.home.recentlyUpdatedTitle}>
+        <DiscoverySection aria-label={t`Recently Updated`}>
           <DiscoveryHeader>
             <DiscoveryTitleRow>
               <Clock size={14} className="text-coral-600 dark:text-coral-400" />
-              <DiscoveryHeading>{t.home.recentlyUpdatedTitle}</DiscoveryHeading>
-              <DiscoverySubtitle>· {t.home.recentlyUpdatedSubtitle}</DiscoverySubtitle>
+              <DiscoveryHeading>
+                <Trans>Recently Updated</Trans>
+              </DiscoveryHeading>
+              <DiscoverySubtitle>
+                · <Trans>Latest verified releases across Flatport</Trans>
+              </DiscoverySubtitle>
             </DiscoveryTitleRow>
             {effectiveSortBy !== "updated" ? (
               <DiscoveryActionBtn onClick={() => setSortBy("updated")}>
-                <span>{t.home.recentlyUpdatedAction}</span>
+                <span>
+                  <Trans>Sort by recent</Trans>
+                </span>
                 <ArrowRight size={12} />
               </DiscoveryActionBtn>
             ) : null}
@@ -693,7 +696,7 @@ function HomePage() {
                               {app.developer_approved ? (
                                 <span
                                   className="inline-flex shrink-0 text-blue-600 dark:text-blue-400"
-                                  title={t.app.developerApproved}
+                                  title={t`Developer Approved`}
                                 >
                                   <BadgeCheck size={13} />
                                 </span>
@@ -725,7 +728,11 @@ function HomePage() {
 
       <ResultsHeader>
         <div className="flex items-center gap-3">
-          <span>{t.home.showing(filteredApps.length, stats.total)}</span>
+          <span>
+            <Trans>
+              Showing {shownCount} of {totalCount} apps
+            </Trans>
+          </span>
           {hasFilters ? (
             <ResetFiltersBtn
               onClick={() => {
@@ -736,7 +743,7 @@ function HomePage() {
                 setLocaleOnly(false);
               }}
             >
-              {t.home.resetFilters}
+              <Trans>Reset filters</Trans>
             </ResetFiltersBtn>
           ) : null}
         </div>
@@ -744,19 +751,29 @@ function HomePage() {
           <Select<SortOption>
             value={effectiveSortBy}
             onValueChange={setSortBy}
-            label={t.home.sortLabel}
+            label={t`Sort apps`}
             selectedLabel={sortLabels[effectiveSortBy]}
             leadingIcon={
               <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
             }
           >
-            <SelectItem value="featured">{t.home.sortFeatured}</SelectItem>
-            <SelectItem value="updated">{t.home.sortRecentlyUpdated}</SelectItem>
+            <SelectItem value="featured">
+              <Trans>Featured</Trans>
+            </SelectItem>
+            <SelectItem value="updated">
+              <Trans>Recently updated</Trans>
+            </SelectItem>
             {hasInstallStats ? (
-              <SelectItem value="installed">{t.home.sortMostInstalled}</SelectItem>
+              <SelectItem value="installed">
+                <Trans>Most installed</Trans>
+              </SelectItem>
             ) : null}
-            <SelectItem value="stars">{t.home.sortMostStarred}</SelectItem>
-            <SelectItem value="az">{t.home.sortAZ}</SelectItem>
+            <SelectItem value="stars">
+              <Trans>Most Starred</Trans>
+            </SelectItem>
+            <SelectItem value="az">
+              <Trans>A–Z</Trans>
+            </SelectItem>
           </Select>
         </ResultsActions>
       </ResultsHeader>
@@ -769,8 +786,12 @@ function HomePage() {
         </AppGrid>
       ) : (
         <EmptyState>
-          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t.home.emptyTitle}</p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{t.home.emptySubtitle}</p>
+          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            <Trans>No apps match those filters.</Trans>
+          </p>
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            <Trans>Try clearing your search or switching tiers.</Trans>
+          </p>
         </EmptyState>
       )}
     </Page>

@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Curated, patched, and hardware-verified Flatpak desktop apps with strict sandboxes, Retina screenshots, ARM64 builds, and dual-key GPG signing.",
+          "Curated, patched, and hardware-verified Flatpak desktop apps with strict sandboxes, Retina screenshots, and ARM64 builds.",
       },
     ],
     links: [
