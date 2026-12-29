@@ -4,12 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       app_id:
-        description: "Flatpak App ID (e.g. com.example.App)"
-        required: true
+        description: "Flatpak App ID (e.g. com.example.App; optional when using release_tag)"
+        required: false
+        default: ""
         type: string
       source_url:
-        description: "Direct video URL or yt-dlp-supported official URL (YouTube, Vimeo, PeerTube, etc.)"
-        required: true
+        description: "Direct video URL, yt-dlp URL, or empty when syncing a pre-built release_tag bundle"
+        required: false
+        default: ""
+        type: string
+      release_tag:
+        description: "Optional GitHub Release tag (may be a draft release) containing pre-built trailer bundle tarball(s) to sync to R2"
+        required: false
+        default: ""
         type: string
       start_sec:
         description: "Start offset in seconds"
@@ -36,9 +43,14 @@ jobs:
         env:
           APP_ID: ${{ inputs.app_id }}
           SOURCE_URL: ${{ inputs.source_url }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
           START_SEC: ${{ inputs.start_sec }}
           DURATION_SEC: ${{ inputs.duration_sec }}
         run: |
+          if [ -n "$RELEASE_TAG" ]; then
+            echo "Mode: sync pre-built trailer bundle(s) from release $RELEASE_TAG"
+            exit 0
+          fi
           if [[ ! "$APP_ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || [[ "$APP_ID" == *".."* ]]; then
             echo "::error::Invalid app_id: $APP_ID"
             exit 1
@@ -58,7 +70,59 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Sync pre-built trailer bundle(s) from GitHub Release to R2
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$R2_OSTREE_URI" ] || [ -z "$R2_ENDPOINT_URL" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Missing R2 credentials/variables."
+            exit 1
+          fi
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+            unzip -q /tmp/awscliv2.zip -d /tmp
+            sudo /tmp/aws/install
+          fi
+          mkdir -p /tmp/release-bundles /tmp/media-stage
+          gh release download "$RELEASE_TAG" --dir /tmp/release-bundles --pattern "*.tar.gz"
+          for tb in /tmp/release-bundles/*.tar.gz; do
+            echo "Extracting $(basename "$tb")..."
+            tar -xzf "$tb" -C /tmp/media-stage
+          done
+          R2_OSTREE_URI_CLEAN="${R2_OSTREE_URI%/}"
+          R2_MEDIA_URI="${R2_OSTREE_URI_CLEAN%/repo}/media"
+          if [[ "$R2_MEDIA_URI" != s3://*/media ]]; then
+            echo "::error::Refusing to upload to unexpected R2 URI: $R2_MEDIA_URI"
+            exit 1
+          fi
+          CACHE_HEADER="public, max-age=31536000, immutable"
+          sync_ext() {
+            local pattern="$1"
+            local content_type="$2"
+            AWS_DEFAULT_REGION=auto aws s3 sync /tmp/media-stage/ "$R2_MEDIA_URI/" \
+              --endpoint-url "$R2_ENDPOINT_URL" \
+              --no-progress \
+              --exclude "*" \
+              --include "$pattern" \
+              --cache-control "$CACHE_HEADER" \
+              --content-type "$content_type"
+          }
+          sync_ext "*.m3u8" "application/vnd.apple.mpegurl"
+          sync_ext "*.m4s" "video/mp4"
+          sync_ext "*.mp4" "video/mp4"
+          sync_ext "*.webm" "video/webm"
+          sync_ext "*.webp" "image/webp"
+          echo "Synced all pre-built trailer bundles to $R2_MEDIA_URI/"
+
       - name: Install ffmpeg (and yt-dlp when needed)
+        if: ${{ inputs.release_tag == '' }}
         id: fetch
         env:
           SOURCE_URL: ${{ inputs.source_url }}
@@ -97,6 +161,7 @@ jobs:
           echo "source_file=$SRC_FILE" >> "$GITHUB_OUTPUT"
 
       - name: Transcode adaptive HLS + VP9 WebM fallback + WebP poster
+        if: ${{ inputs.release_tag == '' }}
         id: prepare
         env:
           APP_ID: ${{ inputs.app_id }}
@@ -120,6 +185,7 @@ jobs:
           echo "bundle_dir=trailer-out/$HASH10" >> "$GITHUB_OUTPUT"
 
       - name: Sync trailer bundle to Cloudflare R2
+        if: ${{ inputs.release_tag == '' }}
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -170,6 +236,7 @@ jobs:
           echo "Synced trailer bundle to $R2_TRAILER_URI/"
 
       - name: Write copy-paste snippets to Step Summary
+        if: ${{ inputs.release_tag == '' }}
         env:
           APP_ID: ${{ inputs.app_id }}
           HASH10: ${{ steps.prepare.outputs.hash }}
@@ -233,6 +300,7 @@ jobs:
           PY
 
       - name: Upload trailer-meta.json artifact
+        if: ${{ inputs.release_tag == '' }}
         uses: actions/upload-artifact@v7
         with:
           name: trailer-meta-${{ inputs.app_id }}-${{ steps.prepare.outputs.hash }}

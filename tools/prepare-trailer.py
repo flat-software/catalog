@@ -220,9 +220,12 @@ def probe_video(ffprobe: str, path: Path) -> ProbeInfo:
     )
 
 
-def select_renditions(src_height: int) -> list[HlsRendition]:
-    """Select HLS renditions capped at source height so we never upscale."""
-    chosen = [r for r in RENDITION_LADDER if r.max_height <= src_height]
+def select_renditions(src_width: int, src_height: int) -> list[HlsRendition]:
+    """Select HLS renditions capped at source dimensions so we never upscale (handles 21:9 ultrawide 4K)."""
+    chosen = [
+        r for r in RENDITION_LADDER
+        if r.max_height <= src_height or r.max_width <= src_width
+    ]
     if not chosen:
         # Source is smaller than 480p; keep a single rendition at source height
         even_h = max(2, (src_height // 2) * 2)
@@ -616,7 +619,7 @@ def prepare_trailer(
         if not quiet and (eff_fade_in > 0 or eff_fade_out > 0):
             print(f"[audio] Applying audio fade (in={eff_fade_in:.2f}s, out={eff_fade_out:.2f}s)")
 
-        renditions = select_renditions(src_info.height)
+        renditions = select_renditions(src_info.width, src_info.height)
         stage_dir = out_dir / f".staging-{os.getpid()}"
         if stage_dir.exists():
             shutil.rmtree(stage_dir)
