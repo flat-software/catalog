@@ -12,13 +12,21 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "secret-service-keyring",
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "159.0.8154.112",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Downloads the official Google Chrome build during install for Intel, AMD, and ARM computers. Runs smoothly on modern displays and keeps your Documents, Photos, Music, and Videos private until you choose to share a file.",

@@ -11,12 +11,20 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "1.3.4.258.gc60b10b0946a",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-29",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ships Spotify's latest desktop release built on up-to-date system libraries with smooth, crisp scaling on modern displays, native desktop media controls, and private folder isolation that never reads your music or photo libraries.",
