@@ -128,6 +128,7 @@
     <content_attribute id="violence-fantasy">moderate</content_attribute>
     <content_attribute id="social-chat">moderate</content_attribute>
     <content_attribute id="money-purchasing">intense</content_attribute>
+    <content_attribute id="money-gambling">moderate</content_attribute>
   </content_rating>
   <supports>
     <control>keyboard</control>
@@ -197,5 +198,6 @@
     <value key="FlatPort::wayland">xwayland-required</value>
     <value key="FlatPort::sandbox">disclosed</value>
     <value key="FlatPort::disclosures">xwayland-required,gpu-hardware-access,proprietary-extra-data</value>
+    <value key="FlatPort::system-requirements">{"minimum":{"cpu":"6th Gen Intel Core i5 / AMD Ryzen series","cpu_cores":4,"ram":"8 GB","ram_gb":8,"gpu":"Vulkan 1.3 GPU (GTX 1050 / Intel Iris Xe)","vram_gb":2,"vulkan":"1.3","storage":"110 GB (~130–150 GB installed)","storage_gb":110},"recommended":{"cpu":"7th Gen Intel Core i7 / AMD Ryzen 5000 series","cpu_cores":6,"ram":"16 GB","ram_gb":16,"gpu":"Vulkan 1.3 GPU, 6 GB VRAM (GTX 1060 6 GB+)","vram_gb":6,"vulkan":"1.3","storage":"150 GB SSD (with update headroom)","storage_gb":150},"note":"Broadband internet, Vulkan 1.3 driver, and SSD strongly recommended; install size grows with updates and voice packs."}</value>
   </custom>
 </component>

@@ -35,6 +35,38 @@
       "screenshots/screenshot6.jpg",
       "screenshots/screenshot7.jpg",
       "screenshots/screenshot8.jpg"
-    ]
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit multi-core CPU",
+        "cpu_cores": 2,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "Vulkan-capable GPU",
+        "vulkan": "1.2",
+        "storage": "2 GB",
+        "storage_gb": 2
+      },
+      "recommended": {
+        "cpu": "Modern multi-core CPU",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Dedicated Vulkan GPU (2 GB+ VRAM)",
+        "vram_gb": 2,
+        "vulkan": "1.3",
+        "storage": "4 GB SSD",
+        "storage_gb": 4
+      },
+      "note": "Stronger multi-core CPUs improve view distance and world generation.",
+      "note_i18n": {
+        "de": "Stärkere Mehrkern-CPUs verbessern Sichtweite und Weltgenerierung.",
+        "es": "Un procesador multinúcleo potente mejora la distancia de visión y la generación del mundo.",
+        "fr": "Un processeur multicœur performant améliore la distance d'affichage et la génération du monde.",
+        "ja": "高性能なマルチコア CPU ほど描画距離とワールド生成が快適になります。",
+        "ko": "성능 좋은 멀티코어 CPU일수록 시야 거리와 월드 생성 속도가 향상됩니다.",
+        "zh-Hans": "更强的多核处理器可显著提升视距与世界生成速度。"
+      }
+    }
   }
 }

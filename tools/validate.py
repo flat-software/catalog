@@ -81,6 +81,33 @@ def normalize_custom_videos(raw_videos: object) -> list[dict]:
     return out
 
 
+def normalize_system_requirements(raw: object) -> dict | None:
+    if not isinstance(raw, dict):
+        return None
+    out: dict = {}
+    str_keys = ("cpu", "ram", "gpu", "vulkan", "opengl", "storage")
+    num_keys = ("cpu_cores", "ram_gb", "vram_gb", "storage_gb")
+    for tier_key in ("minimum", "recommended"):
+        tier_raw = raw.get(tier_key)
+        if not isinstance(tier_raw, dict):
+            continue
+        tier_out: dict = {}
+        for k in ("cpu", "cpu_cores", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
+            val = tier_raw.get(k)
+            if k in str_keys and isinstance(val, str) and val.strip():
+                tier_out[k] = val.strip()
+            elif k in num_keys and isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0:
+                tier_out[k] = val
+        if tier_out:
+            out[tier_key] = tier_out
+    if not out:
+        return None
+    note = raw.get("note")
+    if isinstance(note, str) and note.strip():
+        out["note"] = note.strip()
+    return out
+
+
 def expected_flatport_custom(meta: dict) -> dict[str, str]:
     val = meta.get("validation") or {}
     out: dict[str, str] = {}
@@ -107,6 +134,9 @@ def expected_flatport_custom(meta: dict) -> dict[str, str]:
     store_videos = normalize_custom_videos((meta.get("store") or {}).get("videos"))
     if store_videos:
         out["FlatPort::videos"] = json.dumps(store_videos, ensure_ascii=False, separators=(",", ":"))
+    sys_req = normalize_system_requirements((meta.get("store") or {}).get("system_requirements"))
+    if sys_req:
+        out["FlatPort::system-requirements"] = json.dumps(sys_req, ensure_ascii=False, separators=(",", ":"))
     return out
 
 FORBIDDEN_FINISH_ARGS = [
@@ -441,6 +471,18 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                     f"{app_id}: metainfo <custom> FlatPort::* keys out of sync with flatport.json "
                     f"(run python3 tools/sync-metainfo-custom.py)"
                 )
+            if (meta.get("store") or {}).get("pricing"):
+                cr_el = root.find("content_rating")
+                mp_val = ""
+                if cr_el is not None:
+                    for attr_el in cr_el.findall("content_attribute"):
+                        if (attr_el.attrib.get("id") or "").strip() == "money-purchasing":
+                            mp_val = (attr_el.text or "").strip().lower()
+                if mp_val not in ("mild", "intense"):
+                    errors.append(
+                        f"{app_id}: app declares store.pricing but metainfo <content_rating> "
+                        f"is missing <content_attribute id=\"money-purchasing\">mild|intense</content_attribute>"
+                    )
         except ET.ParseError as e:
             errors.append(f"{app_id}: invalid XML in {metainfo_path.name}: {e}")
 
@@ -496,6 +538,30 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                                     errors.append(f"{p_prefix}.prices has invalid currency key {curr!r}")
                                 elif not isinstance(val, str) or not val.strip():
                                     errors.append(f"{p_prefix}.prices[{curr!r}] must be a non-empty string")
+    if "system_requirements" in store_cfg and store_cfg["system_requirements"] is not None:
+        sysreq_cfg = store_cfg["system_requirements"]
+        if not isinstance(sysreq_cfg, dict):
+            errors.append(f"{app_id}: store.system_requirements must be an object")
+        else:
+            has_any_tier = False
+            for tier_key in ("minimum", "recommended"):
+                if tier_key in sysreq_cfg and sysreq_cfg[tier_key] is not None:
+                    tier_obj = sysreq_cfg[tier_key]
+                    if not isinstance(tier_obj, dict):
+                        errors.append(f"{app_id}: store.system_requirements.{tier_key} must be an object")
+                        continue
+                    has_any_tier = True
+                    for spec_k, spec_v in tier_obj.items():
+                        if spec_k in ("cpu", "ram", "gpu", "vulkan", "opengl", "storage"):
+                            if not isinstance(spec_v, str) or not spec_v.strip():
+                                errors.append(f"{app_id}: store.system_requirements.{tier_key}.{spec_k} must be a non-empty string")
+                        elif spec_k in ("cpu_cores", "ram_gb", "vram_gb", "storage_gb"):
+                            if not isinstance(spec_v, (int, float)) or isinstance(spec_v, bool) or spec_v <= 0:
+                                errors.append(f"{app_id}: store.system_requirements.{tier_key}.{spec_k} must be a positive number")
+                        else:
+                            errors.append(f"{app_id}: store.system_requirements.{tier_key} has unknown key {spec_k!r}")
+            if not has_any_tier:
+                errors.append(f"{app_id}: store.system_requirements must define minimum and/or recommended")
     if "videos" in store_cfg and store_cfg["videos"] is not None:
         store_videos = store_cfg["videos"]
         if not isinstance(store_videos, list):

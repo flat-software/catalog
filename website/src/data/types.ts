@@ -122,6 +122,34 @@ export interface AppBuildReport {
   download_size?: number | null;
 }
 
+export interface SystemRequirementTier {
+  cpu?: string | null;
+  cpu_cores?: number | null;
+  ram?: string | null;
+  ram_gb?: number | null;
+  gpu?: string | null;
+  vram_gb?: number | null;
+  vulkan?: string | null;
+  opengl?: string | null;
+  storage?: string | null;
+  storage_gb?: number | null;
+}
+
+export interface CatalogSystemRequirements {
+  minimum?: SystemRequirementTier | null;
+  recommended?: SystemRequirementTier | null;
+  note?: string | null;
+  note_i18n?: Record<string, string>;
+}
+
+export type OarsIntensity = "mild" | "moderate" | "intense";
+
+export interface CatalogContentRating {
+  type: "oars-1.1";
+  age: number;
+  attributes: Record<string, OarsIntensity>;
+}
+
 export interface CatalogApp {
   id: string;
   slug: string;
@@ -148,6 +176,8 @@ export interface CatalogApp {
   why_flatport?: string | null;
   why_flatport_i18n?: Record<string, string>;
   pricing?: CatalogPricing | null;
+  system_requirements?: CatalogSystemRequirements | null;
+  content_rating?: CatalogContentRating | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;

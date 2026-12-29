@@ -59,6 +59,7 @@ const BrandLink = tiwi(Link)`
 `;
 
 const BrandWordmark = tiwi.span`
+  -translate-y-px
   text-[17px]
   font-semibold
   tracking-tight

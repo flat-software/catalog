@@ -114,6 +114,7 @@
   <content_rating type="oars-1.1">
     <content_attribute id="social-chat">intense</content_attribute>
     <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="money-purchasing">intense</content_attribute>
   </content_rating>
   <supports>
     <control>pointing</control>
@@ -226,5 +227,6 @@
     <value key="FlatPort::tier">pending</value>
     <value key="FlatPort::wayland">native</value>
     <value key="FlatPort::sandbox">strict</value>
+    <value key="FlatPort::system-requirements">{"minimum":{"cpu":"64-bit dual-core (1.5 GHz+)","cpu_cores":2,"ram":"2 GB","ram_gb":2,"gpu":"OpenGL 3.3 or Vulkan GPU","opengl":"3.3","storage":"1 GB (plus beatmaps)","storage_gb":1},"recommended":{"cpu":"Quad-core (Intel Core i3/i5 or AMD Ryzen 3+)","cpu_cores":4,"ram":"8 GB","ram_gb":8,"gpu":"Modern Vulkan/OpenGL GPU","vulkan":"1.2","storage":"4 GB SSD (plus beatmap library)","storage_gb":4},"note":"SSD and high-refresh monitor recommended for minimal input latency."}</value>
   </custom>
 </component>

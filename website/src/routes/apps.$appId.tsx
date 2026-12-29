@@ -66,6 +66,12 @@ import {
   SITE_ORIGIN,
 } from "../data/types";
 import {isCatalogTier, toCategorySlug} from "../lib/catalogRoutes";
+import {
+  describeOarsAttributes,
+  formatAgeBracket,
+  getAgeBracketSummary,
+  toAgeBracket,
+} from "../lib/contentRating";
 import {useLocalCurrency} from "../lib/currency";
 import {
   formatPlanPrimaryPrice,
@@ -601,6 +607,64 @@ const PricingPlanSummary = tiwi.p`
   dark:text-zinc-400
 `;
 
+const SpecsGrid = tiwi.div`
+  mt-4
+  grid
+  grid-cols-1
+  gap-3
+  sm:grid-cols-2
+`;
+
+const SpecCard = tiwi.div`
+  flex
+  h-full
+  flex-col
+  rounded-xl
+  border
+  border-stone-200/90
+  bg-stone-50/70
+  p-4
+  dark:border-zinc-800/90
+  dark:bg-zinc-950/50
+`;
+
+const SpecCardTitle = tiwi.h3`
+  text-sm
+  font-semibold
+  tracking-tight
+  text-zinc-950
+  dark:text-zinc-50
+`;
+
+const SpecList = tiwi.dl`
+  mt-3
+  space-y-2.5
+  border-t
+  border-stone-200/80
+  pt-3
+  dark:border-zinc-800/80
+`;
+
+const SpecItem = tiwi.div`
+  space-y-0.5
+`;
+
+const SpecLabel = tiwi.dt`
+  text-[11px]
+  font-medium
+  uppercase
+  tracking-wider
+  text-zinc-500
+  dark:text-zinc-400
+`;
+
+const SpecValue = tiwi.dd`
+  text-xs
+  leading-relaxed
+  text-zinc-800
+  dark:text-zinc-200
+`;
+
 const TrustItem = tiwi.li`
   flex
   items-start
@@ -867,6 +931,7 @@ function AppDetailContent({
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
+  const [ageRatingModalOpen, setAgeRatingModalOpen] = useState(false);
   const [badgeModalOpen, setBadgeModalOpen] = useState(false);
   const [buildReportOpen, setBuildReportOpen] = useState(false);
 
@@ -930,6 +995,13 @@ function AppDetailContent({
     Math.abs(app.installed_size - app.download_size) / app.installed_size > 0.05
       ? t`${downloadSizeFormatted} download`
       : undefined;
+
+  const ageRating = app.content_rating ?? null;
+  const ageBracketLabel = ageRating ? formatAgeBracket(i18n, ageRating.age) : null;
+  const ageBracket = ageRating ? toAgeBracket(ageRating.age) : 0;
+  const ageDescriptors = describeOarsAttributes(i18n, ageRating);
+  const isGameApp = categoryKey === "Games";
+  const showHeaderAgeChip = Boolean(ageBracketLabel && (isGameApp || ageBracket >= 12));
 
   return (
     <Page>
@@ -1021,6 +1093,16 @@ function AppDetailContent({
                     <Tag size={12} />
                     <span>{getPricingTagLabel(i18n, app.pricing)}</span>
                   </PricingChipLink>
+                ) : null}
+                {showHeaderAgeChip && ageBracketLabel ? (
+                  <button
+                    type="button"
+                    onClick={() => setAgeRatingModalOpen(true)}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-zinc-700 hover:bg-stone-200/80 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors"
+                    title={t`View age rating details`}
+                  >
+                    {ageBracketLabel}
+                  </button>
                 ) : null}
                 {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
                   <OfflineChip>
@@ -1244,6 +1326,77 @@ function AppDetailContent({
               ))}
             </div>
           </SectionCard>
+
+          {app.system_requirements &&
+          (app.system_requirements.minimum || app.system_requirements.recommended) ? (() => {
+            const sysReq = app.system_requirements;
+            const sysReqNote = sysReq.note_i18n?.[locale] ?? sysReq.note;
+            const tiers = [
+              ...(sysReq.minimum ? [{key: "minimum" as const, data: sysReq.minimum}] : []),
+              ...(sysReq.recommended
+                ? [{key: "recommended" as const, data: sysReq.recommended}]
+                : []),
+            ];
+            return (
+              <SectionCard id="system-requirements" className="scroll-mt-24">
+                <SectionTitle>
+                  <Trans>System Requirements</Trans>
+                </SectionTitle>
+                <SpecsGrid>
+                  {tiers.map(({key, data}) => (
+                    <SpecCard key={key}>
+                      <SpecCardTitle>
+                        {key === "minimum" ? (
+                          <Trans>Minimum</Trans>
+                        ) : (
+                          <Trans>Recommended</Trans>
+                        )}
+                      </SpecCardTitle>
+                      <SpecList>
+                        {data.cpu ? (
+                          <SpecItem>
+                            <SpecLabel>
+                              <Trans>Processor</Trans>
+                            </SpecLabel>
+                            <SpecValue>{data.cpu}</SpecValue>
+                          </SpecItem>
+                        ) : null}
+                        {data.ram ? (
+                          <SpecItem>
+                            <SpecLabel>
+                              <Trans>Memory</Trans>
+                            </SpecLabel>
+                            <SpecValue>{data.ram}</SpecValue>
+                          </SpecItem>
+                        ) : null}
+                        {data.gpu ? (
+                          <SpecItem>
+                            <SpecLabel>
+                              <Trans>Graphics</Trans>
+                            </SpecLabel>
+                            <SpecValue>{data.gpu}</SpecValue>
+                          </SpecItem>
+                        ) : null}
+                        {data.storage ? (
+                          <SpecItem>
+                            <SpecLabel>
+                              <Trans>Storage</Trans>
+                            </SpecLabel>
+                            <SpecValue>{data.storage}</SpecValue>
+                          </SpecItem>
+                        ) : null}
+                      </SpecList>
+                    </SpecCard>
+                  ))}
+                </SpecsGrid>
+                {sysReqNote ? (
+                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    {sysReqNote}
+                  </p>
+                ) : null}
+              </SectionCard>
+            );
+          })() : null}
 
           {latestRelease ? (() => {
             const latestNotes =
@@ -1550,6 +1703,23 @@ function AppDetailContent({
                   </DetailVal>
                 </DetailRow>
               ) : null}
+              {ageBracketLabel ? (
+                <DetailRow>
+                  <DetailTerm>
+                    <Trans>Age rating</Trans>
+                  </DetailTerm>
+                  <DetailVal>
+                    <LicenseDetailBtn
+                      type="button"
+                      onClick={() => setAgeRatingModalOpen(true)}
+                      title={t`View age rating details`}
+                    >
+                      <ShieldCheck size={13} className="shrink-0" />
+                      <span className="truncate">{ageBracketLabel}</span>
+                    </LicenseDetailBtn>
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
               {licenseLabel ? (
                 <DetailRow>
                   <DetailTerm>
@@ -1738,6 +1908,72 @@ function AppDetailContent({
                   );
                 })}
               </LanguageGrid>
+            </div>
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose>
+              <Trans>Close</Trans>
+            </DialogClose>
+          </DialogFooter>
+        </Dialog>
+      ) : null}
+
+      {ageRating && ageBracketLabel ? (
+        <Dialog open={ageRatingModalOpen} onOpenChange={setAgeRatingModalOpen}>
+          <DialogHeader>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <ShieldCheck size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <DialogTitle>
+                <Trans>{appName} Age Rating</Trans>
+              </DialogTitle>
+            </div>
+            <DialogClose
+              aria-label={t`Close`}
+              render={<Button variant="ghost" size="iconSm" shape="rounded" />}
+            >
+              <X size={18} />
+            </DialogClose>
+          </DialogHeader>
+          <DialogBody>
+            <div className="space-y-4">
+              <ModalCard>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 min-w-12 items-center justify-center rounded-xl border border-stone-200 bg-white px-2.5 font-mono text-base font-bold text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
+                    {ageBracketLabel}
+                  </span>
+                  <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                    {getAgeBracketSummary(i18n, ageRating.age)}
+                  </p>
+                </div>
+              </ModalCard>
+
+              {ageDescriptors.length > 0 ? (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <Trans>Content advisories</Trans>
+                  </h3>
+                  <ul className="space-y-2">
+                    {ageDescriptors.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-stone-200/90 bg-white px-3.5 py-2.5 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                      >
+                        <span>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <Trans>No violence, mature themes, online chat, or in-app purchases declared.</Trans>
+                </p>
+              )}
+
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <Trans>
+                  Based on standard OARS 1.1 metadata used by Linux parental controls.
+                </Trans>
+              </p>
             </div>
           </DialogBody>
           <DialogFooter>

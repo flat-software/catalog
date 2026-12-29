@@ -25,6 +25,7 @@ FLATPORT_KEY_ORDER = (
     "FlatPort::tested-arch",
     "FlatPort::tested-date",
     "FlatPort::videos",
+    "FlatPort::system-requirements",
 )
 
 
@@ -66,6 +67,33 @@ def _normalize_custom_videos(raw_videos: object) -> list[dict]:
     return out
 
 
+def _normalize_system_requirements(raw: object) -> dict | None:
+    if not isinstance(raw, dict):
+        return None
+    out: dict = {}
+    str_keys = ("cpu", "ram", "gpu", "vulkan", "opengl", "storage")
+    num_keys = ("cpu_cores", "ram_gb", "vram_gb", "storage_gb")
+    for tier_key in ("minimum", "recommended"):
+        tier_raw = raw.get(tier_key)
+        if not isinstance(tier_raw, dict):
+            continue
+        tier_out: dict = {}
+        for k in ("cpu", "cpu_cores", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
+            val = tier_raw.get(k)
+            if k in str_keys and isinstance(val, str) and val.strip():
+                tier_out[k] = val.strip()
+            elif k in num_keys and isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0:
+                tier_out[k] = val
+        if tier_out:
+            out[tier_key] = tier_out
+    if not out:
+        return None
+    note = raw.get("note")
+    if isinstance(note, str) and note.strip():
+        out["note"] = note.strip()
+    return out
+
+
 def expected_custom_values(meta: dict) -> dict[str, str]:
     val = meta.get("validation") or {}
     out: dict[str, str] = {}
@@ -103,6 +131,10 @@ def expected_custom_values(meta: dict) -> dict[str, str]:
     store_videos = _normalize_custom_videos((meta.get("store") or {}).get("videos"))
     if store_videos:
         out["FlatPort::videos"] = json.dumps(store_videos, ensure_ascii=False, separators=(",", ":"))
+
+    sys_req = _normalize_system_requirements((meta.get("store") or {}).get("system_requirements"))
+    if sys_req:
+        out["FlatPort::system-requirements"] = json.dumps(sys_req, ensure_ascii=False, separators=(",", ":"))
 
     return out
 
