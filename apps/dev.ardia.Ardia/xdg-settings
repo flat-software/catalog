@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Sandbox-safe xdg-settings shim for dev.ardia.Ardia.
+
+Reads and updates the host mimeapps.list (mounted via
+--filesystem=xdg-config/mimeapps.list:create) so Ardia and Chromium can
+detect and set the default web browser and URL scheme handlers inside
+Flatpak without host command execution.
+"""
+
+from __future__ import annotations
+
+import errno
+import fcntl
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+APP_DESKTOP_ID = "dev.ardia.Ardia.desktop"
+ALIASED_DESKTOP_IDS = {"ardia.desktop", APP_DESKTOP_ID}
+BROWSER_MIME_TYPES = (
+    "x-scheme-handler/http",
+    "x-scheme-handler/https",
+    "text/html",
+    "x-scheme-handler/about",
+    "x-scheme-handler/unknown",
+)
+VALID_DESKTOP_RE = re.compile(r"^[A-Za-z0-9._-]+\.desktop$")
+VALID_SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*$")
+
+
+def canonical_desktop_id(raw: str) -> str:
+    value = raw.strip()
+    if value in ALIASED_DESKTOP_IDS:
+        return APP_DESKTOP_ID
+    return value
+
+
+def desktop_ids_match(configured: str, query: str) -> bool:
+    c = configured.strip()
+    q = query.strip()
+    if not c or not q:
+        return False
+    return c == q or (c in ALIASED_DESKTOP_IDS and q in ALIASED_DESKTOP_IDS)
+
+
+def mimeapps_path() -> Path:
+    override = os.environ.get("ARDIA_MIMEAPPS_FILE")
+    if override:
+        return Path(override)
+    home = os.environ.get("HOME", "")
+    # Inside Flatpak, --filesystem=xdg-config/mimeapps.list:create mounts the
+    # host's mimeapps.list at $HOME/.config/mimeapps.list, while XDG_CONFIG_HOME
+    # is redirected to ~/.var/app/<id>/config.
+    if os.path.exists("/.flatpak-info") or os.environ.get("FLATPAK_ID"):
+        if home:
+            return Path(home) / ".config" / "mimeapps.list"
+    xdg_cfg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg_cfg and os.path.isabs(xdg_cfg):
+        return Path(xdg_cfg) / "mimeapps.list"
+    return Path(home or ".") / ".config" / "mimeapps.list"
+
+
+def read_defaults(path: Path) -> dict[str, str]:
+    defaults: dict[str, str] = {}
+    if not path.is_file():
+        return defaults
+    section = ""
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return defaults
+    for raw in lines:
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#") or stripped.startswith(";"):
+            continue
+        if stripped.startswith("[") and stripped.endswith("]"):
+            section = stripped[1:-1].strip()
+            continue
+        if section == "Default Applications" and "=" in stripped:
+            key, val = stripped.split("=", 1)
+            key = key.strip()
+            entries = [e.strip() for e in val.split(";") if e.strip()]
+            if key and entries:
+                defaults[key] = entries[0]
+    return defaults
+
+
+def render_updated_mimeapps(existing_text: str, updates: dict[str, str]) -> str:
+    lines = existing_text.splitlines(keepends=True)
+    out: list[str] = []
+    remaining = dict(updates)
+    in_defaults = False
+    saw_defaults = False
+
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if in_defaults and remaining:
+                for k, v in remaining.items():
+                    out.append(f"{k}={v}\n")
+                remaining.clear()
+            section = stripped[1:-1].strip()
+            in_defaults = section == "Default Applications"
+            if in_defaults:
+                saw_defaults = True
+            out.append(line)
+            continue
+
+        if in_defaults and stripped and not stripped.startswith(("#", ";")) and "=" in stripped:
+            key = stripped.split("=", 1)[0].strip()
+            if key in remaining:
+                out.append(f"{key}={remaining.pop(key)}\n")
+                continue
+            if key in updates:
+                # Drop duplicate entries for the same key inside [Default Applications].
+                continue
+
+        out.append(line)
+
+    if in_defaults and remaining:
+        for k, v in remaining.items():
+            out.append(f"{k}={v}\n")
+        remaining.clear()
+
+    if not saw_defaults:
+        if out and not out[-1].endswith("\n"):
+            out[-1] += "\n"
+        if out and out[-1].strip():
+            out.append("\n")
+        out.append("[Default Applications]\n")
+        for k, v in remaining.items():
+            out.append(f"{k}={v}\n")
+
+    result = "".join(out)
+    if result and not result.endswith("\n"):
+        result += "\n"
+    return result
+
+
+def write_mimeapps(path: Path, updates: dict[str, str]) -> None:
+    existing = ""
+    if path.exists():
+        existing = path.read_text(encoding="utf-8", errors="replace")
+    new_text = render_updated_mimeapps(existing, updates)
+    payload = new_text.encode("utf-8")
+
+    # Try atomic rename first (works on normal writable directories and unit tests).
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(prefix=".mimeapps.", suffix=".tmp", dir=str(path.parent))
+        try:
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp_name, path)
+            return
+        except OSError as err:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            if err.errno not in (errno.EBUSY, errno.EXDEV, errno.EACCES, errno.EPERM, errno.EROFS):
+                raise
+    except OSError as err:
+        if err.errno not in (errno.EBUSY, errno.EXDEV, errno.EACCES, errno.EPERM, errno.EROFS):
+            raise
+
+    # Single-file Flatpak bind mounts (--filesystem=xdg-config/mimeapps.list:create)
+    # cannot be replaced with rename() (returns EBUSY/EROFS on parent tmpfs).
+    # Write in-place under an exclusive flock and fsync.
+    fd = os.open(str(path), os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        os.lseek(fd, 0, os.SEEK_SET)
+        view = memoryview(payload)
+        written = 0
+        while written < len(view):
+            n = os.write(fd, view[written:])
+            if n <= 0:
+                raise OSError("short write to mimeapps.list")
+            written += n
+        os.ftruncate(fd, len(payload))
+        os.fsync(fd)
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        except OSError:
+            pass
+        os.close(fd)
+
+
+def get_default_browser(path: Path) -> str:
+    defaults = read_defaults(path)
+    for key in ("x-scheme-handler/https", "x-scheme-handler/http", "text/html"):
+        if key in defaults:
+            return defaults[key]
+    return ""
+
+
+def check_default_browser(path: Path, query: str) -> bool:
+    defaults = read_defaults(path)
+    http = defaults.get("x-scheme-handler/http", "")
+    https = defaults.get("x-scheme-handler/https", "")
+    if not http and not https:
+        return False
+    if http and https:
+        return desktop_ids_match(http, query) and desktop_ids_match(https, query)
+    return desktop_ids_match(http or https, query)
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] in ("--help", "-h"):
+        print("usage: xdg-settings {get|check|set} {default-web-browser|default-url-scheme-handler <scheme>} [value]")
+        return 0
+    if argv[0] == "--list":
+        print("Known properties:")
+        print("  default-web-browser           Default web browser")
+        print("  default-url-scheme-handler    Default handler for URL scheme")
+        return 0
+    if argv[0] == "--version":
+        print("xdg-settings (dev.ardia.Ardia Flatpak shim)")
+        return 0
+
+    action = argv[0]
+    prop = argv[1] if len(argv) > 1 else ""
+    path = mimeapps_path()
+
+    if prop == "default-web-browser":
+        if action == "get" and len(argv) == 2:
+            cur = get_default_browser(path)
+            if cur:
+                print(cur)
+            return 0
+        if action == "check" and len(argv) == 3:
+            print("yes" if check_default_browser(path, argv[2]) else "no")
+            return 0
+        if action == "set" and len(argv) == 3:
+            desktop = canonical_desktop_id(argv[2])
+            if not VALID_DESKTOP_RE.fullmatch(desktop):
+                print(f"xdg-settings: invalid desktop id: {argv[2]}", file=sys.stderr)
+                return 2
+            updates = {mime: desktop for mime in BROWSER_MIME_TYPES}
+            write_mimeapps(path, updates)
+            return 0
+        return 1
+
+    if prop == "default-url-scheme-handler":
+        if len(argv) < 3 or not VALID_SCHEME_RE.fullmatch(argv[2]):
+            return 2
+        scheme_key = f"x-scheme-handler/{argv[2].lower()}"
+        if action == "get" and len(argv) == 3:
+            cur = read_defaults(path).get(scheme_key, "")
+            if cur:
+                print(cur)
+            return 0
+        if action == "check" and len(argv) == 4:
+            cur = read_defaults(path).get(scheme_key, "")
+            print("yes" if desktop_ids_match(cur, argv[3]) else "no")
+            return 0
+        if action == "set" and len(argv) == 4:
+            desktop = canonical_desktop_id(argv[3])
+            if not VALID_DESKTOP_RE.fullmatch(desktop):
+                return 2
+            write_mimeapps(path, {scheme_key: desktop})
+            return 0
+        return 1
+
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
