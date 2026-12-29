@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de video no lineal de código abierto escrito en Rust puro</summary>
   <summary xml:lang="fr">Éditeur vidéo non linéaire open source écrit en Rust pur</summary>
   <summary xml:lang="ja">純粋なRust製のオープンソース・ノンリニア動画エディタ</summary>
+  <summary xml:lang="ko">순수 Rust로 작성된 오픈소스 비선형 동영상 편집기</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源非线性视频剪辑软件</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Étalonnez vos rushes avec des courbes RVB, des roues chromatiques, des corrections HSL secondaires ainsi que des scopes forme d'onde et vecteurscope en direct, avec codecs Rust H.264, HEVC, ProRes et AAC intégrés, CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">FilmCraftは、純粋なRustでゼロから構築された高速なオープンソースのノンリニア動画エディタです。マルチトラックタイムライン、3ポイント編集、リップル・ロールトリム、字幕、リニアライトでのGPU合成を備えています。</p>
     <p xml:lang="ja">RGBカーブ、カラーホイール、HSLセカンダリ、リアルタイムの波形・ベクトルスコープによるカラーグレーディングに加え、内蔵のRust製H.264/HEVC/ProRes/AACコーデックとCLIを搭載し、ネットワーク権限なしで動作します。</p>
+    <p xml:lang="ko">FilmCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 비선형 동영상 편집기로, 멀티트랙 타임라인, 3포인트 편집, 리플·롤 트리밍, 자막, 선형 광색역 기반 GPU 가속 합성을 제공합니다.</p>
+    <p xml:lang="ko">RGB 커브, 컬러 휠, HSL 보조 보정과 실시간 파형·벡터스코프 모니터로 색보정을 수행하고, 내장 Rust H.264·HEVC·ProRes·AAC 코덱과 CLI를 네트워크 권한 없이 사용할 수 있습니다.</p>
     <p xml:lang="zh-Hans">FilmCraft 是一款用纯 Rust 从零编写的高速开源非线性视频剪辑工具，支持多轨道时间线、三点剪辑、波纹与滚动修剪、字幕以及线性光 GPU 加速合成。</p>
     <p xml:lang="zh-Hans">内置 RGB 曲线、色轮、HSL 二级调色与实时波形/矢量示波器，自带纯 Rust 实现的 H.264、HEVC、ProRes 与 AAC 编解码器以及命令行工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de color con línea de tiempo documental, controles de etalonaje, subtítulos y medidores de sonoridad</caption>
       <caption xml:lang="fr">Espace Couleur avec montage documentaire, réglages d'étalonnage, sous-titres et vu-mètres de loudness</caption>
       <caption xml:lang="ja">ドキュメンタリータイムライン、カラーグレーディング、字幕、ラウドネスメーターを備えたカラーワークスペース</caption>
+      <caption xml:lang="ko">다큐멘터리 타임라인, 색보정 컨트롤, 자막, 라우드니스 미터가 표시된 컬러 작업 공간</caption>
       <caption xml:lang="zh-Hans">调色工作区：纪录片时间线、调色面板、字幕与实时响度表</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Espacio de ensamblaje con bandejas de medios, monitores de origen y programa, y línea de tiempo multipista</caption>
       <caption xml:lang="fr">Espace Assemblage avec chutiers, moniteurs Source et Programme, et timeline multipiste</caption>
       <caption xml:lang="ja">メディアビン、ソース・プログラムモニター、マルチトラックタイムラインを備えたアセンブリワークスペース</caption>
+      <caption xml:lang="ko">미디어 빈, 소스·프로그램 모니터, 멀티트랙 타임라인이 구성된 편집(Assembly) 작업 공간</caption>
       <caption xml:lang="zh-Hans">粗剪工作区：素材箱、源监视器与节目监视器以及多轨道时间线</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Monitores en vivo de forma de onda y vectorscopio junto a la vista previa del programa y la secuencia</caption>
       <caption xml:lang="fr">Moniteurs forme d'onde et vecteurscope en direct à côté de l'aperçu Programme et de la séquence</caption>
       <caption xml:lang="ja">プログラムプレビューとシーケンスタイムライン横に並ぶリアルタイム波形・ベクトルスコープ</caption>
+      <caption xml:lang="ko">프로그램 미리보기와 시퀀스 타임라인 옆에 배치된 실시간 파형 및 벡터스코프 모니터</caption>
       <caption xml:lang="zh-Hans">位于节目预览与序列时间线旁的实时波形与矢量示波器</caption>
     </screenshot>
   </screenshots>
@@ -85,6 +91,12 @@
       <url>https://github.com/storytold/filmcraft/releases/tag/v0.21.1</url>
       <description>
         <p>FilmCraft v0.21.1 fixes media going offline when a project file is copied to another folder without its source clips by saving absolute media and proxy fallback locations, with a new Find media preference and dual-arch Linux releases.</p>
+        <p xml:lang="de">FilmCraft v0.21.1 verhindert Offline-Medien beim Kopieren einer Projektdatei ohne ihre Quellclips in einen anderen Ordner durch gespeicherte absolute Medien- und Proxy-Ausweichpfade, ergänzt eine neue Einstellung "Medien suchen" und erscheint als Linux-Build für x86_64 und ARM64.</p>
+        <p xml:lang="es">FilmCraft v0.21.1 evita que los medios queden sin conexión al copiar un proyecto a otra carpeta sin sus clips originales guardando rutas absolutas de respaldo para medios y proxies, añade una nueva preferencia para buscar medios e incluye versiones Linux para x86_64 y ARM64.</p>
+        <p xml:lang="fr">FilmCraft v0.21.1 évite que les médias ne passent hors ligne lorsqu'un fichier de projet est copié dans un autre dossier sans ses clips sources en enregistrant des chemins absolus de secours pour les médias et les proxys, ajoute une option "Rechercher les médias" et propose des versions Linux pour x86_64 et ARM64.</p>
+        <p xml:lang="ja">FilmCraft v0.21.1では、ソースクリップを含めずにプロジェクトファイルを別フォルダへコピーした際にメディアがオフラインになる問題を、絶対パスによるメディア・プロキシのフォールバック保存で修正しました。新しいメディア検索設定を追加し、x86_64・ARM64両対応のLinux版を提供しています。</p>
+        <p xml:lang="ko">FilmCraft v0.21.1에서는 프로젝트 파일을 원본 클립 없이 다른 폴더로 복사할 때 미디어가 오프라인으로 표시되던 문제를 해결하기 위해 절대 미디어·프록시 대체 경로 저장 기능을 추가했으며, 새 '미디어 찾기' 환경설정과 듀얼 아키텍처 Linux 릴리스를 포함합니다.</p>
+        <p xml:lang="zh-Hans">FilmCraft v0.21.1 通过保存媒体与代理文件的绝对备用路径，修复了仅将工程文件复制到其他文件夹时素材脱机的问题，新增“查找媒体”偏好设置，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
   </releases>

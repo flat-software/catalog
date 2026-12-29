@@ -28,6 +28,68 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$20",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Everyday AI chat and desktop workflows with standard usage limits.",
+          "summary_i18n": {
+            "de": "KI-Chat für den Alltag mit regulären Nutzungslimits.",
+            "es": "Chat de IA para el día a día con límites de uso estándar.",
+            "fr": "Chat IA au quotidien avec des limites d'utilisation standard.",
+            "ja": "標準の利用上限内で使える日常向けAIチャット。",
+            "ko": "기본 사용량 한도 내에서 이용하는 일상 AI 채팅.",
+            "zh-Hans": "带标准用量限制的日常 AI 对话与桌面辅助。"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$20",
+          "period": "month",
+          "summary": "Higher usage limits, extended thinking, and priority access.",
+          "summary_i18n": {
+            "de": "Höhere Nutzungslimits, erweitertes Denken und bevorzugter Zugang.",
+            "es": "Límites de uso más altos, pensamiento extendido y acceso prioritario.",
+            "fr": "Limites d'utilisation étendues, réflexion approfondie et accès prioritaire.",
+            "ja": "より高い利用上限、拡張思考モード、優先アクセスを提供。",
+            "ko": "확대된 사용량 한도, 확장 사고 기능 및 우선 접속 지원.",
+            "zh-Hans": "更高使用额度、深度思考模式及优先访问权限。"
+          },
+          "prices": {
+            "USD": "$20",
+            "EUR": "€18",
+            "GBP": "£18"
+          }
+        },
+        {
+          "name": "Max",
+          "amount": "$100",
+          "period": "month",
+          "summary": "5x–20x higher usage limits built for heavy daily workflows.",
+          "summary_i18n": {
+            "de": "5- bis 20-mal höhere Nutzungslimits für intensive Arbeitsabläufe.",
+            "es": "Límites de uso de 5x a 20x mayores para flujos de trabajo intensivos.",
+            "fr": "Limites 5 à 20 fois supérieures conçues pour les usages intensifs.",
+            "ja": "ヘビーな業務向けに5〜20倍の利用上限を提供。",
+            "ko": "고강도 업무를 위한 5배~20배 확장된 사용량 한도 제공.",
+            "zh-Hans": "提供 5 至 20 倍高用量额度，满足重度日常工作流。"
+          },
+          "prices": {
+            "USD": "$100",
+            "EUR": "€90",
+            "GBP": "£90"
+          }
+        }
+      ],
+      "url": "https://claude.com/pricing"
+    },
     "screenshots": [
       "screenshots/claude-01-artifacts.png"
     ]

@@ -28,6 +28,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Connect up to 5 chat accounts in one unified inbox.",
+          "summary_i18n": {
+            "de": "Bis zu 5 Chat-Konten in einem gemeinsamen Posteingang verbinden.",
+            "es": "Conecta hasta 5 cuentas de chat en una bandeja de entrada unificada.",
+            "fr": "Connectez jusqu'à 5 comptes de messagerie dans une boîte unifiée.",
+            "ja": "最大5つのチャットアカウントを1つの受信箱に統合。",
+            "ko": "최대 5개의 채팅 계정을 하나의 통합 받은편지함에 연결.",
+            "zh-Hans": "在一个统一收件箱中连接最多 5 个聊天账号。"
+          }
+        },
+        {
+          "name": "Beeper Plus",
+          "amount": "$9.99",
+          "period": "month",
+          "summary": "Unlimited chat accounts, message scheduling, and power features.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Konten, zeitversetztes Senden und erweiterte Funktionen.",
+            "es": "Cuentas ilimitadas, programación de mensajes y funciones avanzadas.",
+            "fr": "Comptes illimités, programmation de messages et fonctions avancées.",
+            "ja": "無制限のアカウント連携、予約送信、パワー機能を利用可能。",
+            "ko": "무제한 계정 연결, 메시지 예약 전송 및 고급 기능 제공.",
+            "zh-Hans": "无限量聊天账号、定时发送消息及进阶效率功能。"
+          },
+          "prices": {
+            "USD": "$9.99"
+          }
+        },
+        {
+          "name": "Beeper Plus Plus",
+          "amount": "$49.99",
+          "period": "month",
+          "summary": "Priority support and early access to upcoming Beeper features.",
+          "summary_i18n": {
+            "de": "Bevorzugter Support und früher Zugang zu neuen Beeper-Funktionen.",
+            "es": "Soporte prioritario y acceso anticipado a nuevas funciones de Beeper.",
+            "fr": "Support prioritaire et accès anticipé aux nouvelles fonctionnalités.",
+            "ja": "優先サポートと新機能への先行アクセスを提供。",
+            "ko": "우선 고객 지원 및 신규 Beeper 기능 얼리 액세스 제공.",
+            "zh-Hans": "优先客户支持以及 Beeper 新功能抢先体验。"
+          },
+          "prices": {
+            "USD": "$49.99"
+          }
+        }
+      ],
+      "url": "https://www.beeper.com/pricing"
+    },
     "screenshots": [
       "screenshots/screenshot1.png",
       "screenshots/screenshot2.png",

@@ -9,5 +9,26 @@
     "Onglets épinglés et ouverts dans la barre latérale à côté de la page en mode clair",
     "Espace latéral et navigation web en mode sombre",
     "Paramètres d'apparence pour le thème, la lueur d'onglet et les boutons de fenêtre"
-  ]
+  ],
+  "releases": {
+    "0.2.53": [
+      "Améliorations de la stabilité, de la vitesse de démarrage et de la prise en charge de Wayland et des bureaux en mosaïque sous Linux.",
+      "• Restauration de l'isolation par onglet afin qu'une boîte de dialogue ou un script chargé ne bloque plus les autres onglets d'un même site.",
+      "• Démarrage plus rapide sous Linux grâce à la mise en cache incrémentale des polices et aux listes de filtres uBlock Origin précompilées pour les nouveaux profils.",
+      "• Ajout du mode compact pour la barre de commandes, d'une palette de couleurs pour les thèmes de profil, des raccourcis globaux Little Ardia et de l'ouverture des liens vers l'onglet déjà ouvert.",
+      "• Comportement amélioré sous Wayland et les bureaux en mosaïque (Hyprland, Niri, KDE), et correction d'un blocage de 25 secondes au démarrage sous Linux."
+    ],
+    "0.2.52": [
+      "Passage à Chromium 159, gains notables en mémoire et en vitesse de lancement, et glisser-déposer sous Wayland.",
+      "• Mise à jour vers Chromium 159.0.8154.112 et uBlock Origin 1.77.4-5 avec un démarrage plus rapide et une consommation mémoire réduite au repos.",
+      "• Ajout de l'incrustation vidéo automatique, du glisser-déposer d'onglets entre fenêtres sous Wayland et de l'intégration du thème et des polices du bureau Linux.",
+      "• Correction de l'ouverture de liens dans une instance Flatpak déjà lancée et amélioration du rendu des images sous Wayland."
+    ],
+    "0.2.51": [
+      "Rendu Wayland natif sous Linux, onglets conteneurs et interface en chinois simplifié.",
+      "• Ajout du rendu Wayland natif direct pour que les pages, les menus et la barre latérale flottante fonctionnent sans XWayland.",
+      "• Nouveautés : onglets conteneurs, Mode sombre adaptatif, raccourcis de recherche par site et prise en charge du chinois simplifié.",
+      "• Activation de la lecture des médias protégés sous Linux, y compris dans Flatpak."
+    ]
+  }
 }

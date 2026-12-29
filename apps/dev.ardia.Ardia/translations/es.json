@@ -9,5 +9,26 @@
     "Pestañas fijadas y abiertas en la barra lateral junto a la página en modo claro",
     "Espacio de barra lateral y navegación web en modo oscuro",
     "Ajustes de apariencia para el tema, el brillo de pestañas y los botones de ventana"
-  ]
+  ],
+  "releases": {
+    "0.2.53": [
+      "Mejoras de estabilidad, velocidad de arranque y comportamiento en Wayland y escritorios en mosaico de Linux.",
+      "• Se restauró el aislamiento de procesos por pestaña para que un diálogo o un script ocupado en una pestaña deje de bloquear otras pestañas del mismo sitio.",
+      "• Arranque más rápido en Linux gracias al almacenamiento incremental en caché de fuentes y listas de filtros de uBlock Origin precompiladas para perfiles nuevos.",
+      "• Se añadieron el modo compacto de barra de comandos, un panel de color para temas de perfil, atajos globales de Little Ardia y apertura de enlaces cambiando a una pestaña ya abierta.",
+      "• Mejor comportamiento en Wayland y escritorios en mosaico como Hyprland, Niri y KDE, además de eliminar un bloqueo de 25 segundos al iniciar en Linux."
+    ],
+    "0.2.52": [
+      "Actualización a Chromium 159, importantes mejoras en memoria y tiempo de arranque, y arrastrar y soltar en Wayland.",
+      "• Actualizado a Chromium 159.0.8154.112 y uBlock Origin 1.77.4-5, con arranque más rápido y menor consumo de memoria en reposo.",
+      "• Se añadieron imagen en imagen automática, arrastre de pestañas entre ventanas en Wayland e integración con el tema y las fuentes del escritorio en Linux.",
+      "• Se corrigió la apertura de enlaces en una instancia Flatpak ya abierta y se mejoró el renderizado de fotogramas en Wayland."
+    ],
+    "0.2.51": [
+      "Renderizado nativo en Wayland para Linux, pestañas contenedoras y localización al chino simplificado.",
+      "• Se añadió renderizado nativo directo en Wayland para que páginas, menús y la barra lateral flotante funcionen sin XWayland.",
+      "• Se incorporaron pestañas contenedoras, Modo oscuro adaptativo, atajos de búsqueda por sitio y soporte de interfaz en chino simplificado.",
+      "• Se habilitó la reproducción de contenido multimedia protegido en Linux, incluido dentro de Flatpak."
+    ]
+  }
 }

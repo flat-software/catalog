@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente de correo nativo para Linux creado con Rust, GTK4 y libadwaita</summary>
   <summary xml:lang="fr">Client de messagerie natif Linux conçu avec Rust, GTK4 et libadwaita</summary>
   <summary xml:lang="ja">Rust・GTK4・libadwaitaで構築されたネイティブLinuxメールクライアント</summary>
+  <summary xml:lang="ko">Rust, GTK4, libadwaita로 만든 네이티브 Linux 이메일 클라이언트</summary>
   <summary xml:lang="zh-Hans">采用 Rust、GTK4 与 libadwaita 打造的原生 Linux 邮件客户端</summary>
   <developer id="co.hyprlab">
     <name>Hyprlab</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Connectez vos comptes IMAP, POP3, JMAP, Gmail, iCloud, Microsoft 365 et Proton Bridge avec boîtes unifiées, recherche intégrale, rédaction riche ou Markdown et aperçu PDF.</p>
     <p xml:lang="ja">Hylkiは、Rust、GTK4、libadwaitaを用いてLinuxデスクトップ向けにネイティブ設計された高速でテレメトリなしのメール＆カレンダークライアントです。</p>
     <p xml:lang="ja">IMAP、POP3、JMAP、Gmail、iCloud、Microsoft 365、Proton Bridgeに対応し、統合受信トレイ、全メール検索、リッチテキスト/Markdown作成、PDF添付プレビューを提供します。</p>
+    <p xml:lang="ko">Hylki는 Rust, GTK4, libadwaita를 사용해 Linux 데스크톱에 네이티브로 제작된 빠르고 텔레메트리 없는 이메일·캘린더 클라이언트입니다.</p>
+    <p xml:lang="ko">IMAP, POP3, JMAP, Gmail, iCloud, Microsoft 365, Proton Bridge 계정을 연결해 통합 받은편지함, 전체 메일함 검색, 서식 있는 텍스트 및 Markdown 작성, 내장 PDF 첨부 파일 미리보기를 이용할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Hylki 是一款使用 Rust、GTK4 与 libadwaita 为 Linux 桌面原生打造的高速无遥测邮件与日历客户端。</p>
     <p xml:lang="zh-Hans">支持 IMAP、POP3、JMAP、Gmail、iCloud、Microsoft 365 与 Proton Bridge，提供统一收件箱、全邮箱检索、富文本/Markdown 撰写及内置 PDF 附件预览。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Bandeja unificada y lector de mensajes de Hylki en modo claro</caption>
       <caption xml:lang="fr">Boîte de réception unifiée et lecteur de messages Hylki en mode clair</caption>
       <caption xml:lang="ja">ライトモードのHylki統合受信トレイとメッセージリーダー</caption>
+      <caption xml:lang="ko">라이트 모드의 Hylki 통합 받은편지함 및 메시지 리더</caption>
       <caption xml:lang="zh-Hans">浅色模式下的 Hylki 统一收件箱与邮件阅读器</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Bandeja unificada y lector de mensajes de Hylki en modo oscuro</caption>
       <caption xml:lang="fr">Boîte de réception unifiée et lecteur de messages Hylki en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのHylki統合受信トレイとメッセージリーダー</caption>
+      <caption xml:lang="ko">다크 모드의 Hylki 통합 받은편지함 및 메시지 리더</caption>
       <caption xml:lang="zh-Hans">深色模式下的 Hylki 统一收件箱与邮件阅读器</caption>
     </screenshot>
   </screenshots>
@@ -68,8 +73,26 @@
       <description>
         <ul>
           <li>Fixed a security issue where a crafted message link could modify or delete mail in an IMAP account.</li>
+          <li xml:lang="de">Sicherheitslücke behoben, durch die ein manipulierter Nachrichtenlink E-Mails in einem IMAP-Konto ändern oder löschen konnte.</li>
+          <li xml:lang="es">Se corrigió un problema de seguridad por el cual un enlace malicioso en un mensaje podía modificar o eliminar correos en una cuenta IMAP.</li>
+          <li xml:lang="fr">Correction d'une faille de sécurité permettant à un lien piégé dans un message de modifier ou supprimer des e-mails sur un compte IMAP.</li>
+          <li xml:lang="ja">細工されたメッセージリンクによってIMAPアカウント内のメールが改変・削除される可能性があったセキュリティ問題を修正しました。</li>
+          <li xml:lang="ko">조작된 메시지 링크가 IMAP 계정의 메일을 수정하거나 삭제할 수 있던 보안 취약점을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了一处安全漏洞：恶意构造的邮件链接此前可能修改或删除 IMAP 账户中的邮件。</li>
           <li>Fixed undo and snooze occasionally moving a different message with a similar ID.</li>
+          <li xml:lang="de">Behoben, dass "Rückgängig" und "Zurückstellen" gelegentlich eine andere Nachricht mit ähnlicher ID verschoben haben.</li>
+          <li xml:lang="es">Se corrigió un fallo por el que deshacer o posponer movía ocasionalmente otro mensaje con un ID similar.</li>
+          <li xml:lang="fr">Correction d'un bug où annuler ou mettre en attente déplaçait parfois un autre message ayant un identifiant proche.</li>
+          <li xml:lang="ja">元に戻す操作やスヌーズ実行時に、似たIDを持つ別メッセージがまれに移動してしまう不具合を修正しました。</li>
+          <li xml:lang="ko">실행 취소와 다시 알림(스누즈) 시 유사한 ID의 다른 메시지가 간헐적으로 이동되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了撤销和稍后提醒偶尔误移动 ID 相近的其他邮件的问题。</li>
           <li>Includes 2.3.1 fixes for truncated preview lines, custom font layout, S/MIME error reporting, and Escape closing the Settings and Move To dialogs.</li>
+          <li xml:lang="de">Enthält die Korrekturen aus 2.3.1 für abgeschnittene Vorschauzeilen, benutzerdefinierte Schriftlayouts, S/MIME-Fehlermeldungen sowie das Schließen der Dialoge "Einstellungen" und "Verschieben nach" per Escape-Taste.</li>
+          <li xml:lang="es">Incluye las correcciones de la versión 2.3.1 para líneas de vista previa cortadas, diseño con fuentes personalizadas, notificaciones de error S/MIME y el cierre de los diálogos Configuración y Mover a con la tecla Escape.</li>
+          <li xml:lang="fr">Inclut les correctifs de la version 2.3.1 pour les lignes d'aperçu tronquées, la mise en page des polices personnalisées, les messages d'erreur S/MIME et la fermeture des fenêtres Paramètres et Déplacer vers avec la touche Échap.</li>
+          <li xml:lang="ja">プレビュー行の見切れ、カスタムフォントのレイアウト、S/MIMEエラー表示、Escapeキーで設定および移動ダイアログを閉じる動作など、2.3.1の修正を含みます。</li>
+          <li xml:lang="ko">미리보기 줄 잘림, 사용자 지정 글꼴 레이아웃, S/MIME 오류 보고 및 Esc 키로 설정·이동 대화 상자 닫기 등 2.3.1 수정 사항을 포함합니다.</li>
+          <li xml:lang="zh-Hans">包含 2.3.1 版本的修复：解决预览行截断、自定义字体排版、S/MIME 错误提示异常，以及按 Escape 键关闭“设置”和“移动到”对话框的问题。</li>
         </ul>
       </description>
     </release>
@@ -77,6 +100,12 @@
       <url>https://github.com/hyprlab/hylki/releases/tag/v2.3.0</url>
       <description>
         <p>Hylki v2.3.0 with improved Wayland rendering, attachment previews, and unified inbox enhancements.</p>
+        <p xml:lang="de">Hylki v2.3.0 mit verbesserter Wayland-Darstellung, Anhangsvorschauen und einem optimierten gemeinsamen Posteingang.</p>
+        <p xml:lang="es">Hylki v2.3.0 con renderizado mejorado en Wayland, vistas previas de adjuntos y mejoras en la bandeja de entrada unificada.</p>
+        <p xml:lang="fr">Hylki v2.3.0 avec un rendu Wayland amélioré, l'aperçu des pièces jointes et une boîte de réception unifiée perfectionnée.</p>
+        <p xml:lang="ja">Hylki v2.3.0。Wayland描画の改善、添付ファイルプレビュー、統合受信トレイの強化を含みます。</p>
+        <p xml:lang="ko">Hylki v2.3.0에서는 Wayland 렌더링, 첨부 파일 미리보기, 통합 받은편지함 기능을 개선했습니다.</p>
+        <p xml:lang="zh-Hans">Hylki v2.3.0 带来改进的 Wayland 渲染、附件预览以及更完善的统一收件箱体验。</p>
       </description>
     </release>
   </releases>

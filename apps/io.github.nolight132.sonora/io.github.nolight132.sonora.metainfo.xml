@@ -8,6 +8,7 @@
   <summary xml:lang="es">Reproductor de música nativo acelerado por GPU creado con Rust y GPUI</summary>
   <summary xml:lang="fr">Lecteur de musique natif accéléré par GPU conçu avec Rust et GPUI</summary>
   <summary xml:lang="ja">RustとGPUIで構築されたネイティブGPU高速化音楽プレイヤー</summary>
+  <summary xml:lang="ko">Rust와 GPUI로 만든 네이티브 GPU 가속 음악 플레이어</summary>
   <summary xml:lang="zh-Hans">采用 Rust 与 GPUI 打造的原生 GPU 加速音乐播放器</summary>
   <developer id="io.github.nolight132">
     <name>Sonora Contributors</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Profitez d'une typographie soignée, de paroles synchronisées, d'une lecture sans blanc, des contrôles multimédias du bureau et d'une protection solide sur Intel, AMD et ARM.</p>
     <p xml:lang="ja">Sonoraは、ローカル音楽ライブラリやJellyfin、Plex、Subsonicなどのセルフホストサーバーに対応した、Rust＆GPUI製の高速ネイティブ音楽プレイヤーです。</p>
     <p xml:lang="ja">洗練されたタイポグラフィ、同期歌詞、ギャップレス再生、デスクトップのメディア操作に加え、Intel・AMD・ARM での安心のプライバシー保護を備えています。</p>
+    <p xml:lang="ko">Sonora는 Rust와 GPUI로 제작한 빠르고 네이티브한 GPU 가속 음악 플레이어로, 로컬 오디오 라이브러리뿐 아니라 Jellyfin, Plex, Subsonic 같은 셀프 호스팅 음악 서버도 함께 지원합니다.</p>
+    <p xml:lang="ko">Intel, AMD, ARM 컴퓨터 전반에서 선명한 타이포그래피, 동기화된 가사, 끊김 없는(Gapless) 재생, 데스크톱 미디어 제어와 강력한 개인정보 보호를 제공합니다.</p>
     <p xml:lang="zh-Hans">Sonora 是一款使用 Rust 与 GPUI 开发的轻量原生音乐播放器，支持本地音乐库以及 Jellyfin、Plex 与 Subsonic 等自托管音乐服务器。</p>
     <p xml:lang="zh-Hans">畅享精致排版、同步歌词、无缝播放与桌面媒体控制，并在 Intel、AMD 与 ARM 电脑上提供可靠的隐私保护。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Vista de reproducción actual de Sonora con carátula y letras</caption>
       <caption xml:lang="fr">Vue de lecture en cours Sonora avec pochette et paroles synchronisées</caption>
       <caption xml:lang="ja">アートワークと同期歌詞を表示するSonora再生中ビュー</caption>
+      <caption xml:lang="ko">앨범 아트워크와 동기화된 가사가 표시되는 Sonora 재생 중 화면</caption>
       <caption xml:lang="zh-Hans">带有专辑封面与同步歌词的 Sonora 正在播放界面</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Explorador de álbumes y cola de reproducción de Sonora</caption>
       <caption xml:lang="fr">Navigateur d'albums et file de lecture Sonora</caption>
       <caption xml:lang="ja">Sonoraのアルバム一覧と再生キュー画面</caption>
+      <caption xml:lang="ko">Sonora 앨범 브라우저와 트랙 대기열 인터페이스</caption>
       <caption xml:lang="zh-Hans">Sonora 专辑浏览与播放队列视图</caption>
     </screenshot>
   </screenshots>
@@ -67,6 +72,12 @@
       <url>https://github.com/sonorahq/sonora/releases/tag/v0.55.2</url>
       <description>
         <p>Sonora 0.55.2 with dual-arch Linux binaries, playback polish, and library browsing improvements.</p>
+        <p xml:lang="de">Sonora 0.55.2 mit Linux-Builds für x86_64 und ARM64, Feinschliff bei der Wiedergabe und verbessertem Durchstöbern der Mediathek.</p>
+        <p xml:lang="es">Sonora 0.55.2 con binarios de Linux para x86_64 y ARM64, mejoras en la reproducción y una exploración más fluida de la biblioteca.</p>
+        <p xml:lang="fr">Sonora 0.55.2 avec binaires Linux x86_64 et ARM64, finitions sur la lecture et navigation améliorée dans la bibliothèque.</p>
+        <p xml:lang="ja">x86_64・ARM64 両対応の Linux バイナリ、再生体験のブラッシュアップ、ライブラリ閲覧の改善を含む Sonora 0.55.2 です。</p>
+        <p xml:lang="ko">듀얼 아키텍처 Linux 바이너리, 재생 품질 다듬기, 라이브러리 탐색 개선이 반영된 Sonora 0.55.2입니다.</p>
+        <p xml:lang="zh-Hans">Sonora 0.55.2 提供 x86_64 与 ARM64 双架构 Linux 版本，进一步打磨播放体验并优化音乐库浏览。</p>
       </description>
     </release>
   </releases>

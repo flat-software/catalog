@@ -8,6 +8,7 @@
   <summary xml:lang="es">Gestor de fuentes de código abierto para explorar y activar fuentes en Rust</summary>
   <summary xml:lang="fr">Gestionnaire de polices open source pour parcourir et activer vos polices</summary>
   <summary xml:lang="ja">書体の閲覧・インストール・有効化ができるRust製フォント管理ツール</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 서체 탐색 및 활성화 폰트 관리자</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源字体管理工具，支持浏览、安装与启用</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Recherchez avec des formules structurées, classez vos polices par collections, filtres intelligents et étiquettes colorées, imprimez des planches spécimens d'une page et installez des milliers de familles open source depuis Google Fonts, Noto et Craft Fonts.</p>
     <p xml:lang="ja">FontCraftは、純粋なRustでゼロから書かれた高速なオープンソースのフォントマネージャーです。ローカル書体ライブラリの整理、スタイル・グリフ・OpenType機能の検査、デスクトップ全体のフォント有効化・無効化を行えます。</p>
     <p xml:lang="ja">構造化検索式での絞り込み、コレクション・スマートフィルター・色分けタグによる分類、1ページ書体見本シートの印刷に対応し、Google Fonts、Noto、Craft Fontsから数千種類のオープンソース書体を直接インストールできます。</p>
+    <p xml:lang="ko">FontCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 폰트 관리자로, 로컬 서체 라이브러리를 정리하고 스타일, 글리프, OpenType 기능을 살펴보며 데스크톱 전반에서 서체를 손쉽게 활성화하거나 비활성화할 수 있습니다.</p>
+    <p xml:lang="ko">구조화된 검색 수식, 컬렉션, 스마트 필터, 색상 태그로 서체를 분류하고 한 페이지짜리 서체 견본표를 인쇄할 수 있으며, Google Fonts, Noto, Craft Fonts에서 수천 종의 오픈소스 서체를 바로 설치할 수 있습니다.</p>
     <p xml:lang="zh-Hans">FontCraft 是一款用纯 Rust 从零编写的高速开源字体管理器，可用于整理本地字体库、查看字重样式、字形表与 OpenType 特性，并随时在桌面端启用或停用字体。</p>
     <p xml:lang="zh-Hans">支持结构化查询语法、合集、智能筛选器与彩色标签分类，可打印单页字体样张，并直接从 Google Fonts、Noto 与 Craft Fonts 在线浏览和安装数千款开源字体家族。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Biblioteca de fuentes en modo claro con vistas previas en vivo, filtros por categoría y barra de colecciones</caption>
       <caption xml:lang="fr">Bibliothèque de polices en mode clair avec aperçus en direct, filtres par catégorie et barre de collections</caption>
       <caption xml:lang="ja">リアルタイム書体プレビュー、カテゴリフィルター、コレクション一覧を備えたライトモードのフォントライブラリ</caption>
+      <caption xml:lang="ko">실시간 견본 미리보기, 카테고리 필터, 컬렉션 사이드바가 표시된 라이트 모드 폰트 라이브러리</caption>
       <caption xml:lang="zh-Hans">浅色模式下的字体库视图，包含实时样张预览、分类筛选与合集侧边栏</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Inspector de fuentes en modo oscuro mostrando todos los estilos, funciones OpenType, glifos y metadatos</caption>
       <caption xml:lang="fr">Inspecteur de polices en mode sombre affichant tous les styles, fonctions OpenType, glyphes et métadonnées</caption>
       <caption xml:lang="ja">スタイル一覧、OpenType機能、グリフ、メタデータを表示するダークモードのフォントインスペクター</caption>
+      <caption xml:lang="ko">모든 스타일, OpenType 기능, 글리프, 메타데이터를 표시하는 다크 모드 폰트 인스펙터</caption>
       <caption xml:lang="zh-Hans">深色模式下的字体检查器，展示全部字重样式、OpenType 特性、字形与元数据</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Explorador de catálogo en línea para previsualizar e instalar fuentes de Google Fonts, Noto y Craft Fonts</caption>
       <caption xml:lang="fr">Navigateur de catalogue en ligne pour prévisualiser et installer Google Fonts, Noto et Craft Fonts</caption>
       <caption xml:lang="ja">Google Fonts、Noto、Craft Fontsをプレビューして直接インストールできるオンラインカタログ画面</caption>
+      <caption xml:lang="ko">Google Fonts, Noto, Craft Fonts 서체를 미리 보고 설치하는 온라인 카탈로그 브라우저</caption>
       <caption xml:lang="zh-Hans">支持预览并一键安装 Google Fonts、Noto 与 Craft Fonts 的在线字体目录浏览器</caption>
     </screenshot>
   </screenshots>
@@ -90,6 +96,12 @@
       <url>https://github.com/storytold/fontcraft/releases/tag/v0.2.0</url>
       <description>
         <p>FontCraft v0.2.0 introduces structured search formulas, printable one-page font specimen sheets, a right-to-left preview toggle, custom colors for collections and tags, the Craft Fonts online collection, and safer trash/undo handling.</p>
+        <p xml:lang="de">FontCraft v0.2.0 führt strukturierte Suchformeln, druckbare einseitige Schriftmusterblätter, eine Rechts-nach-links-Vorschau, eigene Farben für Sammlungen und Tags, die Online-Sammlung Craft Fonts sowie eine sicherere Papierkorb- und Rückgängig-Verwaltung ein.</p>
+        <p xml:lang="es">FontCraft v0.2.0 introduce fórmulas de búsqueda estructuradas, hojas de muestra tipográfica imprimibles de una página, vista previa de derecha a izquierda, colores personalizados para colecciones y etiquetas, la colección en línea Craft Fonts y un manejo más seguro de la papelera y los cambios deshechos.</p>
+        <p xml:lang="fr">FontCraft v0.2.0 introduit des formules de recherche structurées, des planches spécimens imprimables sur une page, un mode d'aperçu de droite à gauche, des couleurs personnalisées pour les collections et étiquettes, la collection en ligne Craft Fonts ainsi qu'une gestion plus sûre de la corbeille et de l'annulation.</p>
+        <p xml:lang="ja">FontCraft v0.2.0では、構造化された検索式、1ページ印刷対応のフォント見本シート、右から左へのプレビュー切り替え、コレクションやタグのカスタムカラー、Craft Fontsオンラインコレクション、より安全なゴミ箱・元に戻す処理を導入しました。</p>
+        <p xml:lang="ko">FontCraft v0.2.0에서는 구조화된 검색 수식, 인쇄 가능한 1페이지 서체 견본표, 오른쪽에서 왼쪽(RTL) 미리보기 전환, 컬렉션·태그 사용자 지정 색상, Craft Fonts 온라인 컬렉션과 더욱 안전한 휴지통·실행 취소 처리를 도입했습니다.</p>
+        <p xml:lang="zh-Hans">FontCraft v0.2.0 新增结构化搜索公式、可打印的单页字体样张、从右到左预览开关、收藏夹与标签自定义配色、Craft Fonts 在线字体库，以及更稳妥的回收站与撤销机制。</p>
       </description>
     </release>
   </releases>

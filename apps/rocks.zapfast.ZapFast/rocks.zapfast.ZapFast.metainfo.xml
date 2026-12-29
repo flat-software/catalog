@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente nativo de WhatsApp escrito en Rust</summary>
   <summary xml:lang="fr">Client WhatsApp natif écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のネイティブWhatsAppクライアント</summary>
+  <summary xml:lang="ko">빠르고 가벼운 네이티브 WhatsApp 클라이언트</summary>
   <summary xml:lang="zh-Hans">基于 Rust 编写的原生 WhatsApp 客户端</summary>
   <developer id="me.paolino">
     <name>Carmine Paolino</name>
@@ -29,6 +30,8 @@
     <p xml:lang="fr">Parcourez vos discussions, recherchez dans votre archive locale chiffrée, envoyez fichiers et messages vocaux, et gardez l'application dans la zone de notification. Projet indépendant non affilié à WhatsApp ou Meta.</p>
     <p xml:lang="ja">ブラウザエンジンを使わずRustで書かれたネイティブWhatsAppデスクトップクライアントです。スマートフォンと連携して軽快にメッセージを送受信できます。</p>
     <p xml:lang="ja">暗号化されたローカル履歴の検索、添付ファイル・音声メッセージ送信、システムトレイ常駐に対応しています。WhatsAppおよびMetaとは無関係の独立プロジェクトです。</p>
+    <p xml:lang="ko">브라우저 엔진 없이 Rust로 제작한 Linux, macOS, Windows용 네이티브 WhatsApp 컴패니언 앱입니다. 휴대폰을 연결해 메시지를 읽고 보낼 수 있습니다.</p>
+    <p xml:lang="ko">대화를 탐색하고 로컬 아카이브를 검색하며, 첨부 파일과 음성 메시지를 보내고 이모지, GIF, 스티커를 활용할 수 있습니다. 창을 닫아도 시스템 트레이에서 연결을 유지할 수 있습니다. ZapFast는 독립 프로젝트이며 WhatsApp 또는 Meta와 관련이 없습니다.</p>
     <p xml:lang="zh-Hans">无需浏览器内核、使用 Rust 编写的原生桌面 WhatsApp 客户端。关联手机即可高速收发消息。</p>
     <p xml:lang="zh-Hans">支持加密本地消息检索、附件与语音消息发送、表情贴纸及系统托盘后台保活。本项目独立开发，与 WhatsApp 或 Meta 无关。</p>
   </description>
@@ -45,6 +48,7 @@
       <caption xml:lang="es">Conversación con fotos, notas de voz y respuestas</caption>
       <caption xml:lang="fr">Conversation avec images, messages vocaux et réponses</caption>
       <caption xml:lang="ja">写真・音声メッセージ・返信を含むチャット画面</caption>
+      <caption xml:lang="ko">사진, 음성 메시지, 답장이 포함된 대화 화면</caption>
       <caption xml:lang="zh-Hans">支持图片、语音消息与引用的聊天界面</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -54,6 +58,7 @@
       <caption xml:lang="es">Tema claro</caption>
       <caption xml:lang="fr">Thème clair</caption>
       <caption xml:lang="ja">ライトテーマ</caption>
+      <caption xml:lang="ko">라이트 테마</caption>
       <caption xml:lang="zh-Hans">浅色主题</caption>
     </screenshot>
   </screenshots>
@@ -71,12 +76,48 @@
       <url>https://github.com/crmne/zapfast/releases/tag/v0.22.2</url>
       <description>
         <p>Device selection for calls plus stability, Wayland, and search fixes:</p>
+        <p xml:lang="de">Geräteauswahl für Anrufe sowie Korrekturen für Stabilität, Wayland und Suche:</p>
+        <p xml:lang="es">Selección de dispositivos para llamadas junto con correcciones de estabilidad, Wayland y búsqueda:</p>
+        <p xml:lang="fr">Sélection des périphériques pour les appels et correctifs de stabilité, Wayland et recherche :</p>
+        <p xml:lang="ja">通話時のデバイス選択に対応し、安定性・Wayland・検索に関する不具合を修正しました：</p>
+        <p xml:lang="ko">통화용 장치 선택 기능과 안정성, Wayland 및 검색 오류 수정:</p>
+        <p xml:lang="zh-Hans">新增通话设备选择，并修复稳定性、Wayland 及搜索相关问题：</p>
         <ul>
           <li>Choose your microphone, speaker, and camera in Settings or during a call, with automatic fallback when unplugged.</li>
+          <li xml:lang="de">Mikrofon, Lautsprecher und Kamera direkt in den Einstellungen oder während eines Anrufs auswählen — mit automatischem Wechsel beim Abziehen.</li>
+          <li xml:lang="es">Elige micrófono, altavoz y cámara en Ajustes o durante una llamada, con cambio automático si se desconectan.</li>
+          <li xml:lang="fr">Choisissez votre micro, vos haut-parleurs et votre caméra dans les Paramètres ou en cours d'appel, avec bascule automatique en cas de débranchement.</li>
+          <li xml:lang="ja">設定画面または通話中にマイク、スピーカー、カメラを選択でき、取り外し時の自動フォールバックにも対応。</li>
+          <li xml:lang="ko">설정이나 통화 중에 마이크, 스피커, 카메라를 직접 선택할 수 있으며 장치 연결이 해제되면 자동으로 대체 장치로 전환됩니다.</li>
+          <li xml:lang="zh-Hans">支持在设置中或通话过程中切换麦克风、扬声器与摄像头，设备拔出时自动回退至可用设备。</li>
           <li>Fixed voice crackling on calls, group call ringing for calls you started, missed group call attribution, and calling unmessaged contacts.</li>
+          <li xml:lang="de">Knistern bei Sprachanrufen, Klingeln bei selbst gestarteten Gruppenanrufen, falsche Zuordnung verpasster Gruppenanrufe und Anrufe an Kontakte ohne vorherigen Chat behoben.</li>
+          <li xml:lang="es">Se corrigieron los chasquidos de voz en llamadas, el tono en llamadas grupales iniciadas por ti, la atribución de llamadas grupales perdidas y las llamadas a contactos sin mensajes previos.</li>
+          <li xml:lang="fr">Correction des grésillements audio en appel, de la sonnerie sur les appels de groupe que vous lancez, de l'attribution des appels de groupe manqués et des appels vers des contacts sans historique de messages.</li>
+          <li xml:lang="ja">通話時の音声ノイズ、自分で開始したグループ通話の着信音、不在グループ通話の発信元表示、未メッセージ連絡先への発信不具合を修正。</li>
+          <li xml:lang="ko">통화 중 음성 잡음, 직접 건 그룹 통화의 벨소리, 부재중 그룹 통화 발신자 표시, 대화 기록이 없는 연락처로의 발신 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复通话语音杂音、主动发起群组通话时的振铃异常、未接群组通话归属错误，以及无法呼叫未发过消息联系人的问题。</li>
           <li>Fixed Wayland freeze when pasting text copied from ZapFast, touchscreen scrolling, YouTube link previews, and large account search smoothness.</li>
+          <li xml:lang="de">Einfrieren unter Wayland beim Einfügen aus ZapFast kopierter Texte sowie Probleme beim Touchscreen-Scrollen, bei YouTube-Linkvorschauen und bei der Suchgeschwindigkeit in großen Konten behoben.</li>
+          <li xml:lang="es">Se solucionaron el bloqueo en Wayland al pegar texto copiado desde ZapFast, el desplazamiento táctil, las vistas previas de enlaces de YouTube y la fluidez de búsqueda en cuentas grandes.</li>
+          <li xml:lang="fr">Correction d'un blocage sous Wayland lors du collage de texte copié depuis ZapFast, du défilement tactile, des aperçus de liens YouTube et de la fluidité de recherche sur les comptes volumineux.</li>
+          <li xml:lang="ja">ZapFast からコピーしたテキストを貼り付けた際の Wayland フリーズ、タッチスクロール、YouTube リンクプレビュー、大規模アカウントでの検索の滑らかさを改善。</li>
+          <li xml:lang="ko">ZapFast에서 복사한 텍스트를 붙여넣을 때 발생하던 Wayland 멈춤 현상, 터치스크린 스크롤, YouTube 링크 미리보기, 대용량 계정 검색의 부드러움을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复在 Wayland 下粘贴自 ZapFast 复制的文本时卡死的问题，并优化触屏滚动、YouTube 链接预览与大型账号搜索流畅度。</li>
           <li>Improved sticker ordering/throttling, voice recording playback handling, Save As folder persistence, and download safety.</li>
+          <li xml:lang="de">Reihenfolge und Drosselung von Stickern, Wiedergabe von Sprachnachrichten, Speichern des zuletzt gewählten Zielordners sowie Sicherheit bei Downloads verbessert.</li>
+          <li xml:lang="es">Se mejoraron el orden y control de stickers, la reproducción de notas de voz, la persistencia de la carpeta en Guardar como y la seguridad de las descargas.</li>
+          <li xml:lang="fr">Amélioration de l'ordre et de la cadence des stickers, de la lecture des messages vocaux, de la mémorisation du dossier Enregistrer sous et de la sécurité des téléchargements.</li>
+          <li xml:lang="ja">スタンプの並び順・送信制御、音声メッセージの再生処理、「名前を付けて保存」フォルダの記憶、ダウンロードの安全性を改善。</li>
+          <li xml:lang="ko">스티커 정렬 및 속도 제한, 음성 녹음 재생 처리, '다른 이름으로 저장' 폴더 유지, 다운로드 안전성을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进贴纸排序与限流机制、语音消息播放处理、“另存为”目录记忆及文件下载安全性。</li>
           <li>Fixed multi-user coexistence on the same machine, window position restoration, connection banner clearing, and linking screen persistence.</li>
+          <li xml:lang="de">Gleichzeitige Nutzung durch mehrere Benutzer auf demselben Rechner, Wiederherstellung der Fensterposition, Ausblenden des Verbindungsbanners und Beibehaltung des Kopplungsbildschirms korrigiert.</li>
+          <li xml:lang="es">Se corrigieron la convivencia de varios usuarios en el mismo equipo, la restauración de la posición de la ventana, el cierre del aviso de conexión y la persistencia de la pantalla de vinculación.</li>
+          <li xml:lang="fr">Correction de la cohabitation multi-utilisateurs sur une même machine, de la restauration de la position de fenêtre, de l'effacement de la bannière de connexion et du maintien de l'écran d'association.</li>
+          <li xml:lang="ja">同一マシンでのマルチユーザー共存、ウィンドウ位置の復元、接続バナーの消去、リンク画面の状態保持を修正。</li>
+          <li xml:lang="ko">동일 기기 내 다중 사용자 공존, 창 위치 복원, 연결 배너 해제, 기기 연결 화면 유지 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复同一台电脑多用户共存异常、窗口位置记忆、连接提示条未清除及关联设备界面状态丢失的问题。</li>
         </ul>
       </description>
     </release>

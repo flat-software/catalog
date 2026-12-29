@@ -27,7 +27,66 @@
       "de": "Für Intel-, AMD- und ARM-Computer mit flüssiger, GPU-beschleunigter Darstellung und automatischen Updates. Verbindet sich sauber mit deinen lokalen Entwicklertools und Terminals, ohne pauschalen Zugriff auf deinen persönlichen Ordner zu verlangen.",
       "es": "Disponible para equipos Intel, AMD y ARM con escalado fluido acelerado por GPU y actualizaciones automáticas. Se conecta con tus herramientas de desarrollo y terminales locales sin pedir acceso completo a tu carpeta personal.",
       "ja": "Intel・AMD・ARM に対応し、GPUアクセラレーションによる滑らかな表示と自動アップデートを備えています。ホームフォルダ全体へのアクセスを求めずに、ローカルの開発ツールやターミナルと連携できます。",
-      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，具备 GPU 加速的流畅高分屏渲染与自动更新。无需申请整个主目录访问权限，即可顺畅连接本地开发工具与终端。"
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，具备 GPU 加速的流畅高分屏渲染与自动更新。无需申请整个主目录访问权限，即可顺畅连接本地开发工具与终端。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 부드러운 GPU 가속 화면 표시와 자동 업데이트를 제공합니다. 홈 폴더 전체 접근 권한을 요구하지 않고도 로컬 개발 도구 및 터미널과 깔끔하게 연동됩니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$10",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full open-source editor, real-time collaboration, and local or BYOK AI models.",
+          "summary_i18n": {
+            "de": "Open-Source-Editor, Echtzeit-Zusammenarbeit sowie lokale und eigene KI-Modelle.",
+            "es": "Editor de código abierto completo, colaboración en vivo y modelos IA locales o propios.",
+            "fr": "Éditeur open source complet, collaboration en temps réel et modèles IA locaux ou BYOK.",
+            "ja": "オープンソースエディタ、共同編集、ローカル/BYOKのAIモデルに対応。",
+            "ko": "오픈소스 에디터, 실시간 협업 및 로컬/BYOK AI 모델 지원.",
+            "zh-Hans": "完整开源编辑器，支持实时协作及本地或自有密钥 AI 模型。"
+          }
+        },
+        {
+          "name": "Zed Pro",
+          "amount": "$10",
+          "period": "month",
+          "summary": "Unlimited Edit Predictions and hosted AI model credits.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Edit Predictions und gehostetes KI-Guthaben.",
+            "es": "Predicciones de edición ilimitadas y créditos para modelos IA alojados.",
+            "fr": "Prédictions d'édition illimitées et crédits pour modèles IA hébergés.",
+            "ja": "無制限のEdit Predictionsとホスト型AIモデルクレジットを提供。",
+            "ko": "무제한 편집 예측 기능 및 호스팅 AI 모델 크레딧 제공.",
+            "zh-Hans": "无限量智能编辑预测与托管 AI 模型额度。"
+          },
+          "prices": {
+            "USD": "$10"
+          }
+        },
+        {
+          "name": "Zed Business",
+          "amount": "$30",
+          "period": "month",
+          "summary": "Per seat; team billing, privacy controls, and higher AI limits.",
+          "summary_i18n": {
+            "de": "Pro Nutzer; Team-Abrechnung, Datenschutzsteuerung und höhere KI-Limits.",
+            "es": "Por puesto; facturación de equipo, controles de privacidad y mayores límites IA.",
+            "fr": "Par poste ; facturation d'équipe, contrôles de confidentialité et limites IA étendues.",
+            "ja": "1席あたり；チーム請求、プライバシー管理、拡張AI利用枠。",
+            "ko": "좌석당 요금; 팀 결제, 개인정보 보호 제어 및 확장 AI 한도.",
+            "zh-Hans": "按席位计费；含团队账单、隐私管控及更高 AI 额度。"
+          },
+          "prices": {
+            "USD": "$30"
+          }
+        }
+      ],
+      "url": "https://zed.dev/pricing"
     },
     "screenshots": [
       "screenshots/screenshot1.png",

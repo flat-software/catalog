@@ -9,5 +9,26 @@
     "Angeheftete und geöffnete Tabs in der Seitenleiste neben der Webseite im hellen Design",
     "Seitenleisten-Arbeitsbereich und Surfen im dunklen Design",
     "Darstellungseinstellungen für Design, Tab-Leuchten und Fensterschaltflächen"
-  ]
+  ],
+  "releases": {
+    "0.2.53": [
+      "Verbesserungen bei Stabilität, Startgeschwindigkeit sowie Wayland- und Tiling-Desktops unter Linux.",
+      "• Die Prozessisolierung pro Tab wurde wiederhergestellt, sodass ein Dialog oder ein ausgelastetes Skript in einem Tab keine anderen Tabs derselben Website mehr blockiert.",
+      "• Schnellerer Start unter Linux durch inkrementelles Schriftarten-Caching und vorkompilierte uBlock-Origin-Filterlisten für neue Profile.",
+      "• Kompakter Befehlsleisten-Modus, Farbauswahl für Profil-Themes, globale Little-Ardia-Tastenkürzel sowie Link-Öffnung durch Wechsel zu bereits offenen Tabs hinzugefügt.",
+      "• Besseres Verhalten unter Wayland und Tiling-Desktops wie Hyprland, Niri und KDE; außerdem wurde ein 25-sekündiges Einfrieren beim Start unter Linux behoben."
+    ],
+    "0.2.52": [
+      "Update auf Chromium 159, deutliche Verbesserungen bei Speicherverbrauch und Startzeit sowie Drag-and-Drop unter Wayland.",
+      "• Aktualisiert auf Chromium 159.0.8154.112 und uBlock Origin 1.77.4-5 mit schnellerem Start und geringerem Speicherverbrauch im Leerlauf.",
+      "• Automatisches Bild-im-Bild, Ziehen von Tabs zwischen Fenstern unter Wayland sowie Integration von Desktop-Theme und Systemschriften unter Linux hinzugefügt.",
+      "• Öffnen von Links in einer bereits laufenden Flatpak-Instanz behoben und die Frame-Darstellung unter Wayland verbessert."
+    ],
+    "0.2.51": [
+      "Natives Wayland-Rendering unter Linux, Container-Tabs und Lokalisierung für vereinfachtes Chinesisch.",
+      "• Direktes natives Wayland-Rendering hinzugefügt, sodass Webseiten, Menüs und die schwebende Seitenleiste ohne XWayland laufen.",
+      "• Container-Tabs, Adaptiver Dunkelmodus, Suchkürzel für Websites und eine Benutzeroberfläche in vereinfachtem Chinesisch eingeführt.",
+      "• Wiedergabe geschützter Medieninhalte unter Linux aktiviert, auch innerhalb von Flatpak."
+    ]
+  }
 }

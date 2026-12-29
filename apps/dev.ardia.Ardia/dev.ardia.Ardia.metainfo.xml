@@ -8,6 +8,7 @@
   <summary xml:lang="es">Navega con pestañas en una barra lateral</summary>
   <summary xml:lang="fr">Naviguer avec des onglets dans une barre latérale</summary>
   <summary xml:lang="ja">サイドバーのタブで快適にブラウジング</summary>
+  <summary xml:lang="ko">사이드바 탭으로 깔끔하게 탐색하는 웹 브라우저</summary>
   <summary xml:lang="zh-Hans">在侧边栏中管理标签页的浏览器</summary>
   <developer id="dev.ardia">
     <name>Ardia</name>
@@ -36,6 +37,9 @@
     <p xml:lang="ja">Ardiaは、ArcのサイドバーとDiaの洗練された使い心地を融合した無料のオープンソースWebブラウザです。ChromiumをベースにHeliumのプライバシーパッチとuBlock Originを標準搭載し、アカウント不要で利用できます。</p>
     <p xml:lang="ja">サイドバーのスペース、ピン留めタブ、階層フォルダ、ページを並べて表示するSplit View、外部リンクを小さく開くLittle Ardia、タブ・履歴・ブックマークを素早く探せるコマンドバーでブラウジングを整理できます。</p>
     <p xml:lang="ja">Intel・AMD・ARM のモダンな Linux デスクトップで滑らかに動作し、既定のブラウザ設定、KeePassXC パスワードマネージャー連携、自動更新に対応しています。</p>
+    <p xml:lang="ko">Ardia는 Arc 스타일의 사이드바와 Dia의 세련된 사용성을 결합한 무료 오픈소스 웹 브라우저입니다. Chromium을 기반으로 Helium의 개인정보 보호 패치와 uBlock Origin을 기본 내장해 계정 없이 바로 사용할 수 있습니다.</p>
+    <p xml:lang="ko">사이드바 스페이스, 고정 탭, 중첩 폴더, 나란히 페이지를 보는 분할 보기, 빠른 링크 미리보기용 Little Ardia, 그리고 탭·방문 기록·북마크를 즉시 검색하는 명령어 바로 브라우징을 체계적으로 정리할 수 있습니다.</p>
+    <p xml:lang="ko">Intel, AMD, ARM 컴퓨터의 최신 Linux 데스크톱에서 매끄럽게 동작하며, 기본 브라우저 통합, KeePassXC 비밀번호 관리자 연동, 자동 업데이트를 지원합니다.</p>
     <p xml:lang="zh-Hans">Ardia 是一款免费开源的网页浏览器，融合了 Arc 的侧边栏与 Dia 的精致体验，基于 Chromium 并内置 Helium 隐私补丁与 uBlock Origin，无需账号即可开箱即用。</p>
     <p xml:lang="zh-Hans">通过侧边栏工作区、固定标签页、嵌套文件夹、并排浏览的分屏视图、快速预览外部链接的 Little Ardia 以及高速命令栏，轻松检索标签页、历史记录与书签。</p>
     <p xml:lang="zh-Hans">在 Intel、AMD 与 ARM 平台的现代 Linux 桌面上运行流畅，无缝支持设为默认浏览器、衔接 KeePassXC 密码管理器，并可自动保持更新。</p>
@@ -52,6 +56,7 @@
       <caption xml:lang="es">Pestañas fijadas y abiertas en la barra lateral junto a la página en modo claro</caption>
       <caption xml:lang="fr">Onglets épinglés et ouverts dans la barre latérale à côté de la page en mode clair</caption>
       <caption xml:lang="ja">ライトモードでページの横にピン留めタブと開いているタブを並べたサイドバー</caption>
+      <caption xml:lang="ko">라이트 모드에서 페이지 옆 사이드바에 표시된 고정 탭과 열린 탭</caption>
       <caption xml:lang="zh-Hans">浅色模式下页面旁的侧边栏固定标签页与已打开标签页</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -61,6 +66,7 @@
       <caption xml:lang="es">Espacio de barra lateral y navegación web en modo oscuro</caption>
       <caption xml:lang="fr">Espace latéral et navigation web en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのサイドバーワークスペースとWebブラウジング</caption>
+      <caption xml:lang="ko">다크 모드의 사이드바 워크스페이스와 웹 브라우징 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的侧边栏工作区与网页浏览界面</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -70,6 +76,7 @@
       <caption xml:lang="es">Ajustes de apariencia para el tema, el brillo de pestañas y los botones de ventana</caption>
       <caption xml:lang="fr">Paramètres d'apparence pour le thème, la lueur d'onglet et les boutons de fenêtre</caption>
       <caption xml:lang="ja">テーマ、タブグロー、ウィンドウボタンを設定する外観設定画面</caption>
+      <caption xml:lang="ko">테마, 탭 글로우, 창 버튼을 설정하는 모양 설정 화면</caption>
       <caption xml:lang="zh-Hans">用于调整主题、标签页光晕与窗口按钮的外观设置</caption>
     </screenshot>
   </screenshots>
@@ -108,11 +115,41 @@
       <url type="details">https://ardia.dev/release-notes#0.2.53</url>
       <description>
         <p>Stability, startup performance, and Linux Wayland and tiling desktop improvements.</p>
+        <p xml:lang="de">Verbesserungen bei Stabilität, Startgeschwindigkeit sowie Wayland- und Tiling-Desktops unter Linux.</p>
+        <p xml:lang="es">Mejoras de estabilidad, velocidad de arranque y comportamiento en Wayland y escritorios en mosaico de Linux.</p>
+        <p xml:lang="fr">Améliorations de la stabilité, de la vitesse de démarrage et de la prise en charge de Wayland et des bureaux en mosaïque sous Linux.</p>
+        <p xml:lang="ja">安定性、起動速度、および Linux の Wayland・タイル型デスクトップでの動作を改善しました。</p>
+        <p xml:lang="ko">안정성, 시작 성능, Linux Wayland 및 타일링 데스크톱 환경을 개선했습니다.</p>
+        <p xml:lang="zh-Hans">全面提升稳定性与启动速度，并优化 Linux Wayland 及平铺桌面的使用体验。</p>
         <ul>
           <li>Restored per-tab process isolation so a dialog or busy script in one tab no longer freezes other tabs on the same site.</li>
+          <li xml:lang="de">Die Prozessisolierung pro Tab wurde wiederhergestellt, sodass ein Dialog oder ein ausgelastetes Skript in einem Tab keine anderen Tabs derselben Website mehr blockiert.</li>
+          <li xml:lang="es">Se restauró el aislamiento de procesos por pestaña para que un diálogo o un script ocupado en una pestaña deje de bloquear otras pestañas del mismo sitio.</li>
+          <li xml:lang="fr">Restauration de l'isolation par onglet afin qu'une boîte de dialogue ou un script chargé ne bloque plus les autres onglets d'un même site.</li>
+          <li xml:lang="ja">タブごとのプロセス分離を復元し、あるタブのダイアログや重いスクリプトが同じサイトの別タブを固まらせないよう改善。</li>
+          <li xml:lang="ko">탭별 프로세스 격리를 복원해 한 탭의 대화 상자나 무거운 스크립트가 같은 사이트의 다른 탭을 멈추게 하지 않도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">恢复按标签页隔离进程，单个标签页的弹窗或高负载脚本不再导致同一网站的其他标签页卡死。</li>
           <li>Faster Linux startup with incremental font caching and precompiled uBlock Origin filter lists for new profiles.</li>
+          <li xml:lang="de">Schnellerer Start unter Linux durch inkrementelles Schriftarten-Caching und vorkompilierte uBlock-Origin-Filterlisten für neue Profile.</li>
+          <li xml:lang="es">Arranque más rápido en Linux gracias al almacenamiento incremental en caché de fuentes y listas de filtros de uBlock Origin precompiladas para perfiles nuevos.</li>
+          <li xml:lang="fr">Démarrage plus rapide sous Linux grâce à la mise en cache incrémentale des polices et aux listes de filtres uBlock Origin précompilées pour les nouveaux profils.</li>
+          <li xml:lang="ja">段階的なフォントキャッシュと新規プロファイル向け uBlock Origin フィルタリストの事前コンパイルにより、Linux での起動を高速化。</li>
+          <li xml:lang="ko">점진적 글꼴 캐싱과 새 프로필용 사전 컴파일된 uBlock Origin 필터 목록을 적용해 Linux 시작 속도를 높였습니다.</li>
+          <li xml:lang="zh-Hans">通过增量字体缓存与新配置文件预编译 uBlock Origin 过滤规则，大幅加快 Linux 启动速度。</li>
           <li>Added compact command bar mode, profile theme color pad, Little Ardia global shortcuts, and switch-to-existing-tab link handling.</li>
+          <li xml:lang="de">Kompakter Befehlsleisten-Modus, Farbauswahl für Profil-Themes, globale Little-Ardia-Tastenkürzel sowie Link-Öffnung durch Wechsel zu bereits offenen Tabs hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron el modo compacto de barra de comandos, un panel de color para temas de perfil, atajos globales de Little Ardia y apertura de enlaces cambiando a una pestaña ya abierta.</li>
+          <li xml:lang="fr">Ajout du mode compact pour la barre de commandes, d'une palette de couleurs pour les thèmes de profil, des raccourcis globaux Little Ardia et de l'ouverture des liens vers l'onglet déjà ouvert.</li>
+          <li xml:lang="ja">コンパクトコマンドバー、プロファイルテーマカラーパッド、Little Ardia グローバルショートカット、既存タブへ切り替えるリンク処理を追加。</li>
+          <li xml:lang="ko">컴팩트 명령어 바 모드, 프로필 테마 색상 팔레트, Little Ardia 전역 단축키, 기존 탭으로 전환하는 링크 처리 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增紧凑命令栏模式、配置文件主题色板、Little Ardia 全局快捷键，以及打开链接时自动切换至已有标签页功能。</li>
           <li>Improved Wayland and tiling desktop behavior on Hyprland, Niri, and KDE, and eliminated a 25-second startup freeze on Linux.</li>
+          <li xml:lang="de">Besseres Verhalten unter Wayland und Tiling-Desktops wie Hyprland, Niri und KDE; außerdem wurde ein 25-sekündiges Einfrieren beim Start unter Linux behoben.</li>
+          <li xml:lang="es">Mejor comportamiento en Wayland y escritorios en mosaico como Hyprland, Niri y KDE, además de eliminar un bloqueo de 25 segundos al iniciar en Linux.</li>
+          <li xml:lang="fr">Comportement amélioré sous Wayland et les bureaux en mosaïque (Hyprland, Niri, KDE), et correction d'un blocage de 25 secondes au démarrage sous Linux.</li>
+          <li xml:lang="ja">Hyprland、Niri、KDE など Wayland・タイル型デスクトップでの挙動を改善し、Linux 起動時に 25 秒間フリーズする不具合を解消。</li>
+          <li xml:lang="ko">Hyprland, Niri, KDE 환경에서 Wayland 및 타일링 데스크톱 동작을 개선하고 Linux에서 발생하던 25초 시작 멈춤 현상을 해결했습니다.</li>
+          <li xml:lang="zh-Hans">优化 Hyprland、Niri 与 KDE 等 Wayland 及平铺桌面上的窗口表现，并修复 Linux 启动时卡顿 25 秒的问题。</li>
         </ul>
       </description>
     </release>
@@ -120,10 +157,34 @@
       <url type="details">https://ardia.dev/release-notes#0.2.52</url>
       <description>
         <p>Chromium 159 update, major memory and launch-speed gains, and Linux Wayland drag-and-drop.</p>
+        <p xml:lang="de">Update auf Chromium 159, deutliche Verbesserungen bei Speicherverbrauch und Startzeit sowie Drag-and-Drop unter Wayland.</p>
+        <p xml:lang="es">Actualización a Chromium 159, importantes mejoras en memoria y tiempo de arranque, y arrastrar y soltar en Wayland.</p>
+        <p xml:lang="fr">Passage à Chromium 159, gains notables en mémoire et en vitesse de lancement, et glisser-déposer sous Wayland.</p>
+        <p xml:lang="ja">Chromium 159 への更新、メモリ消費と起動速度の大幅改善、Linux Wayland でのドラッグ＆ドロップに対応しました。</p>
+        <p xml:lang="ko">Chromium 159 업데이트, 메모리 및 실행 속도 대폭 개선, Linux Wayland 드래그 앤 드롭을 지원합니다.</p>
+        <p xml:lang="zh-Hans">升级至 Chromium 159，显著降低内存占用并加快启动速度，同时支持 Linux Wayland 拖放操作。</p>
         <ul>
           <li>Upgraded to Chromium 159.0.8154.112 and uBlock Origin 1.77.4-5 with faster startup and lower idle memory usage.</li>
+          <li xml:lang="de">Aktualisiert auf Chromium 159.0.8154.112 und uBlock Origin 1.77.4-5 mit schnellerem Start und geringerem Speicherverbrauch im Leerlauf.</li>
+          <li xml:lang="es">Actualizado a Chromium 159.0.8154.112 y uBlock Origin 1.77.4-5, con arranque más rápido y menor consumo de memoria en reposo.</li>
+          <li xml:lang="fr">Mise à jour vers Chromium 159.0.8154.112 et uBlock Origin 1.77.4-5 avec un démarrage plus rapide et une consommation mémoire réduite au repos.</li>
+          <li xml:lang="ja">Chromium 159.0.8154.112 および uBlock Origin 1.77.4-5 に更新し、起動の高速化と待機時メモリの削減を実現。</li>
+          <li xml:lang="ko">Chromium 159.0.8154.112 및 uBlock Origin 1.77.4-5로 업그레이드해 시작 속도를 높이고 유휴 메모리 사용량을 줄였습니다.</li>
+          <li xml:lang="zh-Hans">升级至 Chromium 159.0.8154.112 和 uBlock Origin 1.77.4-5，启动更快、空闲内存占用更低。</li>
           <li>Added automatic Picture in Picture, tab dragging between windows on Wayland, and desktop theme and font integration on Linux.</li>
+          <li xml:lang="de">Automatisches Bild-im-Bild, Ziehen von Tabs zwischen Fenstern unter Wayland sowie Integration von Desktop-Theme und Systemschriften unter Linux hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron imagen en imagen automática, arrastre de pestañas entre ventanas en Wayland e integración con el tema y las fuentes del escritorio en Linux.</li>
+          <li xml:lang="fr">Ajout de l'incrustation vidéo automatique, du glisser-déposer d'onglets entre fenêtres sous Wayland et de l'intégration du thème et des polices du bureau Linux.</li>
+          <li xml:lang="ja">自動ピクチャーインピクチャー、Wayland でのウィンドウ間タブドラッグ、Linux デスクトップのテーマ・フォント連携を追加。</li>
+          <li xml:lang="ko">자동 화면 속 화면(PiP), Wayland 창 간 탭 드래그, Linux 데스크톱 테마 및 글꼴 통합을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增自动画中画、Wayland 下跨窗口拖拽标签页，以及 Linux 桌面主题与字体适配。</li>
           <li>Fixed opening links in an already running Flatpak instance and improved Wayland frame rendering.</li>
+          <li xml:lang="de">Öffnen von Links in einer bereits laufenden Flatpak-Instanz behoben und die Frame-Darstellung unter Wayland verbessert.</li>
+          <li xml:lang="es">Se corrigió la apertura de enlaces en una instancia Flatpak ya abierta y se mejoró el renderizado de fotogramas en Wayland.</li>
+          <li xml:lang="fr">Correction de l'ouverture de liens dans une instance Flatpak déjà lancée et amélioration du rendu des images sous Wayland.</li>
+          <li xml:lang="ja">起動中の Flatpak インスタンスでリンクを開けない不具合を修正し、Wayland のフレーム描画を改善。</li>
+          <li xml:lang="ko">이미 실행 중인 Flatpak 인스턴스에서 링크가 열리지 않던 문제를 수정하고 Wayland 프레임 렌더링을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复在已运行的 Flatpak 实例中打开外部链接的问题，并改进 Wayland 帧渲染表现。</li>
         </ul>
       </description>
     </release>
@@ -131,10 +192,34 @@
       <url type="details">https://ardia.dev/release-notes#0.2.51</url>
       <description>
         <p>Native Linux Wayland rendering, container tabs, and Simplified Chinese localization.</p>
+        <p xml:lang="de">Natives Wayland-Rendering unter Linux, Container-Tabs und Lokalisierung für vereinfachtes Chinesisch.</p>
+        <p xml:lang="es">Renderizado nativo en Wayland para Linux, pestañas contenedoras y localización al chino simplificado.</p>
+        <p xml:lang="fr">Rendu Wayland natif sous Linux, onglets conteneurs et interface en chinois simplifié.</p>
+        <p xml:lang="ja">Linux 向けネイティブ Wayland 描画、コンテナータブ、簡体字中国語ローカライズを追加しました。</p>
+        <p xml:lang="ko">Linux 네이티브 Wayland 렌더링, 컨테이너 탭, 중국어 간체 현지화를 지원합니다.</p>
+        <p xml:lang="zh-Hans">新增 Linux 原生 Wayland 渲染、容器标签页与简体中文界面支持。</p>
         <ul>
           <li>Added direct native Wayland rendering so pages, menus, and the floating sidebar run without XWayland.</li>
+          <li xml:lang="de">Direktes natives Wayland-Rendering hinzugefügt, sodass Webseiten, Menüs und die schwebende Seitenleiste ohne XWayland laufen.</li>
+          <li xml:lang="es">Se añadió renderizado nativo directo en Wayland para que páginas, menús y la barra lateral flotante funcionen sin XWayland.</li>
+          <li xml:lang="fr">Ajout du rendu Wayland natif direct pour que les pages, les menus et la barre latérale flottante fonctionnent sans XWayland.</li>
+          <li xml:lang="ja">ネイティブ Wayland 描画に直接対応し、Web ページやメニュー、フローティングサイドバーが XWayland なしで動作。</li>
+          <li xml:lang="ko">네이티브 Wayland 렌더링을 직접 지원해 페이지, 메뉴, 플로팅 사이드바가 XWayland 없이 동작합니다.</li>
+          <li xml:lang="zh-Hans">引入原生 Wayland 直接渲染，网页、菜单与悬浮侧边栏无需借助 XWayland 即可运行。</li>
           <li>Introduced container tabs, Adaptive Dark Mode, site search shortcuts, and Simplified Chinese UI support.</li>
+          <li xml:lang="de">Container-Tabs, Adaptiver Dunkelmodus, Suchkürzel für Websites und eine Benutzeroberfläche in vereinfachtem Chinesisch eingeführt.</li>
+          <li xml:lang="es">Se incorporaron pestañas contenedoras, Modo oscuro adaptativo, atajos de búsqueda por sitio y soporte de interfaz en chino simplificado.</li>
+          <li xml:lang="fr">Nouveautés : onglets conteneurs, Mode sombre adaptatif, raccourcis de recherche par site et prise en charge du chinois simplifié.</li>
+          <li xml:lang="ja">コンテナータブ、アダプティブダークモード、サイト検索ショートカット、簡体字中国語 UI を導入。</li>
+          <li xml:lang="ko">컨테이너 탭, 적응형 다크 모드, 사이트 검색 단축키, 중국어 간체 UI를 도입했습니다.</li>
+          <li xml:lang="zh-Hans">新增容器标签页、自适应深色模式、站内搜索快捷键及简体中文界面。</li>
           <li>Enabled protected media playback on Linux, including inside Flatpak.</li>
+          <li xml:lang="de">Wiedergabe geschützter Medieninhalte unter Linux aktiviert, auch innerhalb von Flatpak.</li>
+          <li xml:lang="es">Se habilitó la reproducción de contenido multimedia protegido en Linux, incluido dentro de Flatpak.</li>
+          <li xml:lang="fr">Activation de la lecture des médias protégés sous Linux, y compris dans Flatpak.</li>
+          <li xml:lang="ja">Flatpak 内を含め、Linux での保護されたメディアコンテンツ再生を有効化。</li>
+          <li xml:lang="ko">Flatpak 환경을 포함한 Linux에서 보호된 미디어 재생을 활성화했습니다.</li>
+          <li xml:lang="zh-Hans">在 Linux（包括 Flatpak 环境中）启用受保护媒体内容的播放支持。</li>
         </ul>
       </description>
     </release>

@@ -28,6 +28,89 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$20",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Core AI chat, web search, and file uploads with standard limits.",
+          "summary_i18n": {
+            "de": "KI-Chat, Websuche und Datei-Uploads mit regulären Nutzungslimits.",
+            "es": "Chat de IA, búsqueda web y carga de archivos con límites estándar.",
+            "fr": "Chat IA, recherche web et envoi de fichiers avec limites standard.",
+            "ja": "標準上限内でAIチャット、ウェブ検索、ファイル添付を利用可能。",
+            "ko": "기본 한도 내에서 AI 채팅, 웹 검색 및 파일 업로드 이용.",
+            "zh-Hans": "提供标准限额的核心 AI 对话、联网搜索与文件上传。"
+          }
+        },
+        {
+          "name": "Go",
+          "amount": "$8",
+          "period": "month",
+          "summary": "Higher everyday limits and faster responses for daily tasks.",
+          "summary_i18n": {
+            "de": "Höhere Alltagslimits und schnellere Antworten für tägliche Aufgaben.",
+            "es": "Límites diarios más altos y respuestas más rápidas para tareas cotidianas.",
+            "fr": "Limites quotidiennes plus élevées et réponses plus rapides.",
+            "ja": "日常利用向けにより高い上限と高速な応答を提供。",
+            "ko": "일상 작업을 위한 더 높은 사용 한도와 빠른 응답 속도.",
+            "zh-Hans": "更高日常使用额度与更快的响应速度。"
+          },
+          "prices": {
+            "USD": "$8",
+            "EUR": "€8",
+            "GBP": "£7",
+            "JPY": "¥1,500",
+            "KRW": "₩13,000"
+          }
+        },
+        {
+          "name": "Plus",
+          "amount": "$20",
+          "period": "month",
+          "summary": "Expanded reasoning models, voice mode, and image generation.",
+          "summary_i18n": {
+            "de": "Erweiterte Reasoning-Modelle, Sprachmodus und Bildgenerierung.",
+            "es": "Modelos de razonamiento ampliados, modo de voz y generación de imágenes.",
+            "fr": "Modèles de raisonnement étendus, mode vocal et génération d'images.",
+            "ja": "推論モデルの拡張利用、音声モード、画像生成に対応。",
+            "ko": "확장된 추론 모델, 음성 모드 및 이미지 생성 기능 지원.",
+            "zh-Hans": "扩展推理模型额度，解锁语音模式与图像生成。"
+          },
+          "prices": {
+            "USD": "$20",
+            "EUR": "€23",
+            "GBP": "£20",
+            "JPY": "¥3,000",
+            "KRW": "₩29,000"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$100",
+          "period": "from-month",
+          "summary": "Maximum usage limits and priority compute for intensive workloads.",
+          "summary_i18n": {
+            "de": "Maximale Nutzungslimits und bevorzugte Rechenleistung für Profis.",
+            "es": "Límites máximos de uso y cómputo prioritario para cargas intensivas.",
+            "fr": "Limites maximales et calcul prioritaire pour les usages intensifs.",
+            "ja": "ヘビーユース向けの最大利用上限と優先コンピュート。",
+            "ko": "고강도 작업을 위한 최대 사용 한도와 우선 연산 제공.",
+            "zh-Hans": "最高使用限额与优先算力，专为高强度任务打造。"
+          },
+          "prices": {
+            "USD": "$100"
+          }
+        }
+      ],
+      "url": "https://chatgpt.com/pricing"
+    },
     "screenshots": [
       "screenshots/chatgpt-01-chat-dark.png"
     ]

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de código rápido y extensible con depuración, Git e IntelliSense integrados</summary>
   <summary xml:lang="fr">Éditeur de code rapide et extensible avec débogage, Git et IntelliSense intégrés</summary>
   <summary xml:lang="ja">デバッグ、Git、IntelliSense を備えた高速で拡張性の高いコードエディター</summary>
+  <summary xml:lang="ko">디버깅, Git, IntelliSense가 내장된 빠르고 확장 가능한 코드 에디터</summary>
   <summary xml:lang="zh-Hans">快速且高度可扩展的代码编辑器，内置调试、Git 与 IntelliSense</summary>
   <developer id="com.microsoft">
     <name>Microsoft Corporation</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Gérez vos dépôts Git directement dans l'interface, exécutez des notebooks interactifs, connectez-vous à des serveurs distants en SSH et personnalisez votre environnement grâce à des milliers de thèmes et d'extensions.</p>
     <p xml:lang="ja">Visual Studio Code は軽量エディターの軽快さと、日々の開発に欠かせない機能を兼ね備えています。スマートなコード補完、リファクタリング、シンタックスハイライト、統合デバッガーを多数のプログラミング言語で利用できます。</p>
     <p xml:lang="ja">Git リポジトリの管理や対話型ノートブックの実行、SSH 経由のリモート開発にも対応し、数多くのテーマや拡張機能でワークスペースを自由にカスタマイズできます。</p>
+    <p xml:lang="ko">Visual Studio Code는 가벼운 코드 에디터의 빠른 속도에 스마트 코드 자동 완성, 리팩터링, 구문 강조, 수십 개 언어의 통합 디버깅 등 개발자가 매일 의지하는 핵심 도구를 결합했습니다.</p>
+    <p xml:lang="ko">Git 저장소를 나란히 비교하며 관리하고, 대화형 노트북을 실행하며, SSH로 원격 서버에 연결하고, 마켓플레이스의 수천 가지 테마와 확장 프로그램으로 작업 공간을 자유롭게 맞춤 설정할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Visual Studio Code 将轻量级编辑器的流畅体验与日常开发所需的强大功能结合在一起，为数十种编程语言提供智能代码补全、重构、语法高亮和集成调试。</p>
     <p xml:lang="zh-Hans">你可以在编辑器内直接管理 Git 仓库、运行交互式 Notebook、通过 SSH 连接远程服务器，并借助丰富的主题与扩展自由定制工作区。</p>
   </description>
@@ -43,6 +46,7 @@
       <caption xml:lang="es">Espacio de trabajo TypeScript con varias pestañas, explorador de archivos y resaltado de sintaxis</caption>
       <caption xml:lang="fr">Espace de travail TypeScript multi-onglets avec explorateur de fichiers, fil d'Ariane et coloration syntaxique</caption>
       <caption xml:lang="ja">エクスプローラー、パンくずリスト、シンタックスハイライトを備えたマルチタブの TypeScript ワークスペース</caption>
+      <caption xml:lang="ko">탐색기, 이동 경로 표시줄(breadcrumbs), 구문 강조를 갖춘 다중 탭 TypeScript 작업 공간</caption>
       <caption xml:lang="zh-Hans">带有文件资源管理器、路径导航与语法高亮的多标签 TypeScript 工作区</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -52,6 +56,7 @@
       <caption xml:lang="es">Autocompletado IntelliSense con documentación de API integrada</caption>
       <caption xml:lang="fr">Complétion de code IntelliSense avec documentation d'API intégrée</caption>
       <caption xml:lang="ja">インライン API ドキュメント付きの IntelliSense コード補完</caption>
+      <caption xml:lang="ko">인라인 API 문서와 함께 제공되는 IntelliSense 코드 자동 완성</caption>
       <caption xml:lang="zh-Hans">带内联 API 文档的 IntelliSense 智能代码补全</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -61,6 +66,7 @@
       <caption xml:lang="es">Cuaderno interactivo de Python con gráficos integrados e inspector de variables</caption>
       <caption xml:lang="fr">Notebook Python Jupyter interactif avec graphiques intégrés et inspecteur de variables</caption>
       <caption xml:lang="ja">グラフ表示と変数インスペクターを備えた対話型 Python Jupyter ノートブック</caption>
+      <caption xml:lang="ko">인라인 그래프와 변수 탐색기가 표시된 대화형 Python Jupyter 노트북</caption>
       <caption xml:lang="zh-Hans">带有内嵌图表和变量检查器的交互式 Python Jupyter Notebook</caption>
     </screenshot>
   </screenshots>
@@ -80,10 +86,34 @@
       <url type="details">https://code.visualstudio.com/updates/v1_151</url>
       <description>
         <p>Visual Studio Code 1.151.1 includes stability fixes on top of the 1.151 release.</p>
+        <p xml:lang="de">Visual Studio Code 1.151.1 enthält Stabilitätskorrekturen auf Basis der Version 1.151.</p>
+        <p xml:lang="es">Visual Studio Code 1.151.1 incluye correcciones de estabilidad sobre la versión 1.151.</p>
+        <p xml:lang="fr">Visual Studio Code 1.151.1 apporte des correctifs de stabilité sur la base de la version 1.151.</p>
+        <p xml:lang="ja">Visual Studio Code 1.151.1 は、1.151 リリースに対する安定性修正を含みます。</p>
+        <p xml:lang="ko">Visual Studio Code 1.151.1은 1.151 릴리스 기반의 안정성 수정 사항을 포함합니다.</p>
+        <p xml:lang="zh-Hans">Visual Studio Code 1.151.1 在 1.151 版本基础上包含多项稳定性修复。</p>
         <ul>
           <li>Enabled the faster Rust-based WebAssembly diff algorithm by default</li>
+          <li xml:lang="de">Schnellerer, auf Rust basierender WebAssembly-Diff-Algorithmus standardmäßig aktiviert</li>
+          <li xml:lang="es">Activado por defecto el algoritmo diff WebAssembly en Rust, más rápido</li>
+          <li xml:lang="fr">Activation par défaut de l'algorithme diff WebAssembly en Rust, plus rapide</li>
+          <li xml:lang="ja">高速な Rust 製 WebAssembly 差分アルゴリズムをデフォルトで有効化</li>
+          <li xml:lang="ko">더 빠른 Rust 기반 WebAssembly diff 알고리즘을 기본 활성화했습니다.</li>
+          <li xml:lang="zh-Hans">默认启用更快的 Rust WebAssembly 差异对比算法</li>
           <li>Added Markdown gutter actions and improved link opening in side or modal editors</li>
+          <li xml:lang="de">Markdown-Randleistenaktionen hinzugefügt und das Öffnen von Links in geteilten oder modalen Editoren verbessert</li>
+          <li xml:lang="es">Se añadieron acciones en el margen de Markdown y se mejoró la apertura de enlaces en editores laterales o modales</li>
+          <li xml:lang="fr">Ajout d'actions dans la marge Markdown et amélioration de l'ouverture de liens en éditeur latéral ou modal</li>
+          <li xml:lang="ja">Markdown のガターアクションを追加し、サイドエディタやモーダルエディタでのリンク展開を改善</li>
+          <li xml:lang="ko">마크다운 여백(gutter) 작업을 추가하고 측면 또는 모달 에디터에서의 링크 열기 동작을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Markdown 装订线快捷操作，并改进在侧边或模态编辑器中打开链接的体验</li>
           <li>Expanded cloud agent sessions, GitHub Environments, and scheduled automations</li>
+          <li xml:lang="de">Cloud-Agent-Sitzungen, GitHub Environments und zeitgesteuerte Automatisierungen erweitert</li>
+          <li xml:lang="es">Ampliación de sesiones de agentes en la nube, GitHub Environments y automatizaciones programadas</li>
+          <li xml:lang="fr">Extension des sessions d'agents dans le cloud, de GitHub Environments et des automatisations planifiées</li>
+          <li xml:lang="ja">クラウドエージェントセッション、GitHub Environments、スケジュール自動化機能を拡充</li>
+          <li xml:lang="ko">클라우드 에이전트 세션, GitHub Environments 및 예약 자동화 기능을 확장했습니다.</li>
+          <li xml:lang="zh-Hans">扩展云端代理会话、GitHub Environments 与定时自动化能力</li>
         </ul>
       </description>
     </release>

@@ -2,6 +2,40 @@ export type TierBadgeId = "gold" | "silver" | "compatible" | "pending";
 
 export type AppProvenance = "source" | "repackaged" | "extra-data";
 
+export type PricingModel = "paid" | "subscription" | "freemium" | "in-app-purchases";
+
+export type PricingPeriod =
+  | "month"
+  | "year"
+  | "one-time"
+  | "from-month"
+  | "from-year"
+  | "from-one-time"
+  | "varies";
+
+export interface CatalogPricingHeadline {
+  amount?: string | null;
+  period: PricingPeriod;
+}
+
+export interface CatalogPricingPlan {
+  name: string;
+  is_free?: boolean;
+  amount?: string | null;
+  prices?: Record<string, string>;
+  period?: PricingPeriod | null;
+  summary?: string | null;
+  summary_i18n?: Record<string, string>;
+}
+
+export interface CatalogPricing {
+  model: PricingModel;
+  free_tier: boolean;
+  headline?: CatalogPricingHeadline | null;
+  plans: CatalogPricingPlan[];
+  url?: string | null;
+}
+
 export interface CatalogScreenshot {
   path: string;
   url: string;
@@ -27,6 +61,7 @@ export interface CatalogRelease {
   version: string;
   date: string;
   notes: string[];
+  notes_i18n?: Record<string, string[]>;
 }
 
 export interface CatalogLicenseInfo {
@@ -112,6 +147,7 @@ export interface CatalogApp {
   installs_30d?: number | null;
   why_flatport?: string | null;
   why_flatport_i18n?: Record<string, string>;
+  pricing?: CatalogPricing | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
@@ -148,6 +184,7 @@ export interface CatalogAppSummary {
   network_access: boolean;
   icon_path: string | null;
   included_apps_count: number;
+  pricing?: CatalogPricing | null;
   latest_version: string | null;
   latest_release_date?: string | null;
 }
@@ -255,6 +292,7 @@ export const LANG_LABELS: Record<string, string> = {
   de: "Deutsch",
   es: "Español",
   ja: "日本語",
+  ko: "한국어",
   "zh-Hans": "中文",
 };
 

@@ -26,7 +26,7 @@ Consistent, sharp screenshots are a core part of our catalog's reputation. Every
 ## 3. Repository Storage & Metadata
 
 - Place files in `apps/<app-id>/screenshots/screenshot1.{png,jpg,webp}` (sequentially numbered).
-- List them in `apps/<app-id>/flatsoftware.json` under `store.screenshots`.
+- List them in `apps/<app-id>/flatport.json` under `store.screenshots`.
 - For apps with explicit light & dark screenshot pairs, annotate `<screenshot>` tags in `<app-id>.metainfo.xml` using standard AppStream 1.0 `environment` qualifiers (`environment="gnome:dark"` for dark mode and `environment="gnome"` for light/default mode — never `environment="gnome:light"`):
 
   ```xml

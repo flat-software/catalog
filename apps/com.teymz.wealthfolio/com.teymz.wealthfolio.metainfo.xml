@@ -8,6 +8,7 @@
   <summary xml:lang="es">Gestor local de finanzas personales, cartera de inversiones y patrimonio neto</summary>
   <summary xml:lang="fr">Suivi local de finances personnelles, portefeuille d'investissement et patrimoine net</summary>
   <summary xml:lang="ja">ローカル完結の個人資産・投資ポートフォリオ・純資産トラッカー</summary>
+  <summary xml:lang="ko">로컬 우선 개인 자산 관리, 투자 포트폴리오 및 순자산 추적 앱</summary>
   <summary xml:lang="zh-Hans">本地优先的个人财务、投资组合与净资产管理工具</summary>
   <developer id="com.teymz">
     <name>Aymane Fadil</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Importez vos fichiers CSV via le sélecteur système, suivez vos actifs multidevises et planifiez vos objectifs financiers sans compte cloud obligatoire.</p>
     <p xml:lang="ja">WealthfolioはRustとTauriで構築されたプライバシー重視のオープンソースデスクトップアプリで、投資・口座・配当・資産配分・純資産をすべてローカルで管理できます。</p>
     <p xml:lang="ja">CSVの取り込み、複数通貨の資産追跡、財務目標の計画をクラウドアカウント不要で行えます。</p>
+    <p xml:lang="ko">Wealthfolio는 모든 데이터를 기기에 로컬로 보관하면서 투자 내역, 계좌, 배당금, 자산 배분, 순자산을 추적할 수 있도록 Rust와 Tauri로 제작된 오픈소스 개인정보 우선 데스크톱 앱입니다.</p>
+    <p xml:lang="ko">필수 클라우드 계정 없이도 시스템 파일 선택기로 증권사 CSV를 가져오고 다중 통화 보유 자산과 성과 벤치마크를 모니터링하며 재무 목표를 계획할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Wealthfolio 是一款采用 Rust 与 Tauri 打造的开源隐私优先桌面应用，可在本地跟踪您的投资组合、账户、股息、资产配置与净资产。</p>
     <p xml:lang="zh-Hans">支持通过系统文件选择器导入券商 CSV，多币种跟踪持仓收益并制定财务目标，无需强制云端账户。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Seguimiento de cartera de inversiones con métricas de rendimiento y asignación de activos</caption>
       <caption xml:lang="fr">Suivi de portefeuille d'investissement avec indicateurs de performance et répartition d'actifs</caption>
       <caption xml:lang="ja">パフォーマンス指標と資産配分を備えた投資ポートフォリオ管理画面</caption>
+      <caption xml:lang="ko">성과 지표와 자산 배분 현황을 보여 주는 투자 포트폴리오 추적 화면</caption>
       <caption xml:lang="zh-Hans">包含收益指标与资产配置的投资组合追踪界面</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Resumen de patrimonio neto combinando cuentas, activos y evolución histórica</caption>
       <caption xml:lang="fr">Vue d'ensemble du patrimoine net réunissant comptes, positions et croissance historique</caption>
       <caption xml:lang="ja">口座・保有資産・推移グラフをまとめた純資産オーバービュー</caption>
+      <caption xml:lang="ko">계좌, 보유 자산 및 기간별 성장 추이를 통합한 순자산 개요</caption>
       <caption xml:lang="zh-Hans">汇总账户、持仓与历史增长趋势的净资产概览</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Planificación de jubilación a largo plazo y proyecciones de objetivos financieros</caption>
       <caption xml:lang="fr">Planification de la retraite à long terme et projections d'objectifs financiers</caption>
       <caption xml:lang="ja">長期的なリタイアメント計画と資産目標のシミュレーション</caption>
+      <caption xml:lang="ko">장기 은퇴 계획 및 재무 목표 예측 화면</caption>
       <caption xml:lang="zh-Hans">长期退休规划与财务目标收益预测</caption>
     </screenshot>
   </screenshots>
@@ -75,6 +81,12 @@
       <url>https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.1</url>
       <description>
         <p>Wealthfolio 3.14.1 with portfolio analytics enhancements, dual-arch Linux builds, and stability fixes.</p>
+        <p xml:lang="de">Wealthfolio 3.14.1 mit erweiterten Portfolioanalysen, Linux-Builds für x86_64 und ARM64 sowie Stabilitätskorrekturen.</p>
+        <p xml:lang="es">Wealthfolio 3.14.1 con mejoras en el análisis de carteras, compilaciones Linux para x86_64 y ARM64 y correcciones de estabilidad.</p>
+        <p xml:lang="fr">Wealthfolio 3.14.1 avec analyses de portefeuille enrichies, versions Linux x86_64 et ARM64 et correctifs de stabilité.</p>
+        <p xml:lang="ja">ポートフォリオ分析の強化、x86_64・ARM64 両対応 Linux ビルド、安定性修正を含む Wealthfolio 3.14.1。</p>
+        <p xml:lang="ko">포트폴리오 분석 기능 강화, 듀얼 아키텍처 Linux 빌드 및 안정성 수정이 포함된 Wealthfolio 3.14.1 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">Wealthfolio 3.14.1，增强投资组合分析功能，提供 x86_64 与 ARM64 双架构 Linux 版本并修复多项稳定性问题。</p>
       </description>
     </release>
   </releases>

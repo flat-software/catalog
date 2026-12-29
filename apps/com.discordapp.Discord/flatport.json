@@ -33,7 +33,72 @@
       "es": "Funciona desde el primer momento con imagen nítida y pantalla compartida en pantallas modernas, nunca te bloquea con avisos de actualización y mantiene tus carpetas personales privadas accediendo solo a los archivos que eliges compartir.",
       "fr": "Offre dès le premier lancement un affichage net et le partage d'écran sur les écrans modernes, évite les blocages liés aux mises à jour et préserve vos dossiers personnels en n'accédant qu'aux fichiers que vous choisissez d'envoyer.",
       "ja": "最新のディスプレイでもくっきり表示され、画面共有もそのまま利用できます。アプリ内の更新画面で足止めされることもなく、共有を選んだファイルだけにアクセスして個人フォルダを守ります。",
-      "zh-Hans": "开箱即在现代显示器上呈现清晰画面并支持屏幕共享，不会被应用内更新提示卡住，且仅访问你主动选择分享的文件，守护个人文件夹隐私。"
+      "zh-Hans": "开箱即在现代显示器上呈现清晰画面并支持屏幕共享，不会被应用内更新提示卡住，且仅访问你主动选择分享的文件，守护个人文件夹隐私。",
+      "ko": "최신 디스플레이에서 선명한 배율 조정과 화면 공유가 별도 설정 없이 바로 작동하며 업데이트 안내 창에 막힐 일이 없습니다. 직접 공유를 선택한 파일에만 접근해 개인 폴더를 안전하게 지킵니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Voice, video, screen share, and chat across unlimited servers.",
+          "summary_i18n": {
+            "de": "Sprach-, Video- und Textchat sowie Bildschirmfreigabe auf unbegrenzten Servern.",
+            "es": "Voz, video, pantalla compartida y chat en servidores ilimitados.",
+            "fr": "Voix, vidéo, partage d'écran et chat sur des serveurs illimités.",
+            "ja": "サーバー数無制限で音声・ビデオ通話、画面共有、チャットを利用可能。",
+            "ko": "서버 제한 없이 음성·영상 통화, 화면 공유 및 채팅 이용.",
+            "zh-Hans": "在无限量服务器中畅享语音、视频、屏幕共享与文字聊天。"
+          }
+        },
+        {
+          "name": "Nitro Basic",
+          "amount": "$2.99",
+          "period": "month",
+          "summary": "Custom emoji anywhere and 50 MB file uploads.",
+          "summary_i18n": {
+            "de": "Eigene Emojis überall nutzen und Datei-Uploads bis 50 MB.",
+            "es": "Emojis personalizados en cualquier lugar y archivos de hasta 50 MB.",
+            "fr": "Émojis personnalisés partout et envois de fichiers jusqu'à 50 Mo.",
+            "ja": "どこでも使えるカスタム絵文字と最大50MBのファイル送信。",
+            "ko": "어디서나 사용자 지정 이모지 사용 및 50MB 파일 업로드.",
+            "zh-Hans": "跨服务器使用自定义表情，支持 50 MB 文件上传。"
+          },
+          "prices": {
+            "USD": "$2.99",
+            "EUR": "€2.99",
+            "JPY": "¥350",
+            "KRW": "₩3,500"
+          }
+        },
+        {
+          "name": "Nitro",
+          "amount": "$9.99",
+          "period": "month",
+          "summary": "HD streaming, 500 MB uploads, custom profiles, and 2 server boosts.",
+          "summary_i18n": {
+            "de": "HD-Streaming, 500-MB-Uploads, eigene Profile und 2 Server-Boosts.",
+            "es": "Transmisión HD, subidas de 500 MB, perfiles personalizados y 2 mejoras de servidor.",
+            "fr": "Streaming HD, envois de 500 Mo, profils personnalisés et 2 boosts de serveur.",
+            "ja": "HD配信、500MBアップロード、カスタムプロフィール、サーバーブースト2回。",
+            "ko": "HD 스트리밍, 500MB 업로드, 맞춤 프로필 및 서버 부스트 2개.",
+            "zh-Hans": "高清直播、500 MB 文件上传、个性化资料及 2 次服务器助力。"
+          },
+          "prices": {
+            "USD": "$9.99",
+            "EUR": "€9.99",
+            "JPY": "¥1,050",
+            "KRW": "₩9,800"
+          }
+        }
+      ],
+      "url": "https://discord.com/nitro"
     },
     "screenshots": [
       "screenshots/01-dark.png",

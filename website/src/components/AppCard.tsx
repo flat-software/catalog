@@ -1,6 +1,6 @@
 import {Plural, useLingui} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
-import {BadgeCheck, Download, Layers, Star} from "lucide-react";
+import {BadgeCheck, Download, Layers, Star, Tag as TagIcon} from "lucide-react";
 import type {FC} from "react";
 import tiwi from "tiwi";
 import {
@@ -10,6 +10,7 @@ import {
   hasDisplayableInstalls,
 } from "../data/types";
 import {CATEGORY_LABELS, useLocale} from "../lib/i18n";
+import {getPricingTagLabel} from "../lib/pricing";
 import {formatShortVersion} from "../lib/version";
 import {AppIcon} from "./AppIcon";
 import {TierBadge} from "./TierBadge";
@@ -146,6 +147,22 @@ const BundleTag = tiwi.span`
   dark:text-indigo-300
 `;
 
+const PricingTag = tiwi.span`
+  inline-flex
+  h-[20px]
+  items-center
+  justify-center
+  rounded-md
+  bg-amber-50
+  px-1.5
+  text-amber-800
+  dark:bg-amber-500/15
+  dark:text-amber-300
+  ${{
+    paid: `bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300`,
+  }}
+`;
+
 const RightMeta = tiwi.div`
   flex
   shrink-0
@@ -228,6 +245,18 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
                 </span>
               </BundleTag>
             ) : null}
+            {app.pricing ? (() => {
+              const pricingLabel = getPricingTagLabel(i18n, app.pricing);
+              return (
+                <PricingTag
+                  $paid={!app.pricing.free_tier}
+                  title={pricingLabel}
+                  aria-label={pricingLabel}
+                >
+                  <TagIcon size={11} />
+                </PricingTag>
+              );
+            })() : null}
           </MetaTags>
           <RightMeta>
             {installsFormatted && app.installs_30d != null ? (

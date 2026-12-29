@@ -1358,7 +1358,7 @@ function loadAppsFromSource() {
   const apps = [];
   for (const appId of dirs) {
     const appDir = path.join(APPS_DIR, appId);
-    const metaPath = path.join(appDir, "flatsoftware.json");
+    const metaPath = path.join(appDir, "flatport.json");
     const metainfoPath = path.join(appDir, `${appId}.metainfo.xml`);
     if (!fs.existsSync(metaPath) || !fs.existsSync(metainfoPath)) continue;
 

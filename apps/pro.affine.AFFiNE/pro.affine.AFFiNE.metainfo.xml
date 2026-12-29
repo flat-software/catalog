@@ -8,6 +8,7 @@
   <summary xml:lang="es">Espacio de trabajo local con documentos, pizarras y bases de datos</summary>
   <summary xml:lang="fr">Espace de travail local réunissant documents, tableaux blancs et bases de données</summary>
   <summary xml:lang="ja">ドキュメント・ホワイトボード・データベースを統合したローカル優先ワークスペース</summary>
+  <summary xml:lang="ko">문서, 화이트보드, 데이터베이스를 하나로 통합한 로컬 우선 워크스페이스</summary>
   <summary xml:lang="zh-Hans">融合文档、白板与数据库的本地优先工作空间</summary>
   <developer id="pro.affine">
     <name>Toeverything</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Rédigez des documents, esquissez des schémas, organisez vos projets et synchronisez ou auto-hébergez vos données en toute liberté.</p>
     <p xml:lang="ja">AFFiNEは、ブロック型ドキュメント、無限ホワイトボード、構造化データベースを1つのキャンバスに統合したプライバシー重視のローカル優先ワークスペースです。</p>
     <p xml:lang="ja">仕様書作成、図解、プロジェクト管理をオフラインでも快適に行え、セルフホストにも対応します。</p>
+    <p xml:lang="ko">AFFiNE은 블록 기반 문서, 경계 없는 무한 화이트보드, 구조화된 데이터베이스를 하나의 캔버스에 매끄럽게 결합한 개인정보 중심 로컬 우선 워크스페이스입니다.</p>
+    <p xml:lang="ko">사양서를 작성하고 아키텍처 다이어그램을 그리며 프로젝트를 체계적으로 관리하세요. 특정 서비스에 종속되지 않고 기기 간 동기화하거나 데이터를 직접 셀프 호스팅할 수 있습니다.</p>
     <p xml:lang="zh-Hans">AFFiNE 是一款注重隐私的本地优先一体化工作空间，将块级文档、无限画布白板与结构化数据库无缝结合。</p>
     <p xml:lang="zh-Hans">可用于撰写文档、绘制架构图与项目管理，并支持多端同步或完全自托管，告别平台锁定。</p>
   </description>
@@ -43,6 +46,7 @@
       <caption xml:lang="es">Edición de documentos basada en bloques</caption>
       <caption xml:lang="fr">Édition de documents par blocs</caption>
       <caption xml:lang="ja">ブロックベースのドキュメント編集</caption>
+      <caption xml:lang="ko">블록 기반 문서 편집 화면</caption>
       <caption xml:lang="zh-Hans">块级结构化文档编辑</caption>
     </screenshot>
     <screenshot>
@@ -52,6 +56,7 @@
       <caption xml:lang="es">Pizarra infinita y diagramación visual</caption>
       <caption xml:lang="fr">Tableau blanc infini et schémas visuels</caption>
       <caption xml:lang="ja">無限キャンバスでのホワイトボードと図解</caption>
+      <caption xml:lang="ko">경계 없는 화이트보드와 시각적 다이어그램 작성</caption>
       <caption xml:lang="zh-Hans">无界白板与可视化绘图</caption>
     </screenshot>
     <screenshot>
@@ -61,6 +66,7 @@
       <caption xml:lang="es">Planificación de proyectos con bases de datos estructuradas</caption>
       <caption xml:lang="fr">Planification et gestion de tâches avec bases de données</caption>
       <caption xml:lang="ja">データベースを活用したプロジェクト計画</caption>
+      <caption xml:lang="ko">프로젝트 계획과 구조화된 데이터베이스</caption>
       <caption xml:lang="zh-Hans">结合数据库的项目规划与任务管理</caption>
     </screenshot>
   </screenshots>
@@ -76,9 +82,33 @@
       <description>
         <ul>
           <li>Switch between reading and editing directly from the page header, turn existing blocks into callouts, and preview Mermaid diagrams in full screen.</li>
+          <li xml:lang="de">Direkt in der Seitenkopfzeile zwischen Lese- und Bearbeitungsmodus wechseln, bestehende Blöcke in Callouts umwandeln und Mermaid-Diagramme im Vollbild anzeigen.</li>
+          <li xml:lang="es">Alterna entre lectura y edición directamente desde la cabecera de la página, convierte bloques existentes en bloques destacados y previsualiza diagramas Mermaid a pantalla completa.</li>
+          <li xml:lang="fr">Basculez entre lecture et édition directement depuis l'en-tête de page, transformez des blocs existants en encadrés et affichez les diagrammes Mermaid en plein écran.</li>
+          <li xml:lang="ja">ページヘッダーから閲覧・編集モードを直接切り替えられるようになり、既存ブロックのコールアウト変換や Mermaid 図の全画面プレビューに対応。</li>
+          <li xml:lang="ko">페이지 헤더에서 읽기 모드와 편집 모드를 바로 전환하고, 기존 블록을 콜아웃으로 변환하며, Mermaid 다이어그램을 전체 화면으로 미리 볼 수 있습니다.</li>
+          <li xml:lang="zh-Hans">支持在页面顶部直接切换阅读与编辑模式，可将现有内容块转为提示框（Callout），并支持全屏预览 Mermaid 图表。</li>
           <li>Hold Shift to snap connectors to 15-degree increments in Edgeless mode and save display preferences per collection.</li>
+          <li xml:lang="de">Im Edgeless-Modus mit gedrückter Umschalttaste Verbindungslinien in 15-Grad-Schritten einrasten lassen und Anzeigeeinstellungen pro Sammlung speichern.</li>
+          <li xml:lang="es">Mantén pulsada la tecla Mayús para ajustar conectores en incrementos de 15 grados en el modo Edgeless y guarda preferencias de visualización por colección.</li>
+          <li xml:lang="fr">Maintenez Maj pour aimanter les connecteurs par pas de 15 degrés en mode Edgeless et enregistrez vos préférences d'affichage par collection.</li>
+          <li xml:lang="ja">Edgeless モードで Shift キーを押しながらコネクターを 15 度刻みでスナップ可能になり、コレクションごとの表示設定保存に対応。</li>
+          <li xml:lang="ko">Edgeless 모드에서 Shift 키를 누른 채 연결선을 15도 단위로 맞추고, 컬렉션별로 표시 설정을 저장할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">在 Edgeless 无界模式下按住 Shift 键即可按 15 度步进对齐连线，并支持按合集独立保存显示偏好。</li>
           <li>Improved database editing, offline PDF/Markdown/HTML exports, and Obsidian/OneNote imports with skipped-file reporting.</li>
+          <li xml:lang="de">Datenbankbearbeitung, Offline-Exporte nach PDF, Markdown und HTML sowie Obsidian- und OneNote-Importe mit Bericht über übersprungene Dateien verbessert.</li>
+          <li xml:lang="es">Mejoras en la edición de bases de datos, exportaciones sin conexión a PDF/Markdown/HTML e importaciones desde Obsidian y OneNote con informe de archivos omitidos.</li>
+          <li xml:lang="fr">Amélioration de l'édition des bases de données, des exports hors ligne PDF/Markdown/HTML et des imports Obsidian/OneNote avec rapport des fichiers ignorés.</li>
+          <li xml:lang="ja">データベース編集、オフラインでの PDF・Markdown・HTML エクスポート、スキップされたファイルのレポート付き Obsidian・OneNote インポートを改善。</li>
+          <li xml:lang="ko">데이터베이스 편집, 오프라인 PDF/Markdown/HTML 내보내기, 건너뛴 파일 보고를 포함한 Obsidian/OneNote 가져오기 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进数据库编辑体验、离线 PDF/Markdown/HTML 导出，以及 Obsidian/OneNote 导入（新增跳过文件报告）。</li>
           <li>Fixed deleted local workspaces reappearing after restarting the desktop app and improved attachment syncing and self-hosted link previews.</li>
+          <li xml:lang="de">Behoben, dass gelöschte lokale Arbeitsbereiche nach einem Neustart der Desktop-App wieder auftauchten; zudem Anhangssynchronisierung und selbstgehostete Link-Vorschauen verbessert.</li>
+          <li xml:lang="es">Se corrigió la reaparición de espacios de trabajo locales eliminados al reiniciar la app de escritorio y se mejoraron la sincronización de adjuntos y las vistas previas de enlaces autoalojados.</li>
+          <li xml:lang="fr">Correction de la réapparition d'espaces locaux supprimés après redémarrage de l'application et amélioration de la synchronisation des pièces jointes et des aperçus de liens auto-hébergés.</li>
+          <li xml:lang="ja">デスクトップアプリ再起動後に削除済みローカルワークスペースが復活する不具合を修正し、添付ファイル同期とセルフホスト環境のリンクプレビューを改善。</li>
+          <li xml:lang="ko">데스크톱 앱을 다시 실행할 때 삭제한 로컬 워크스페이스가 다시 나타나던 문제를 수정하고 첨부 파일 동기화와 셀프 호스팅 링크 미리보기를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复重启桌面端后已删除的本地工作区重新出现的问题，并优化附件同步与自托管链接预览。</li>
         </ul>
       </description>
     </release>
@@ -86,6 +116,12 @@
       <url>https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4</url>
       <description>
         <p>Stability, sync, and editor improvements for AFFiNE desktop.</p>
+        <p xml:lang="de">Verbesserungen bei Stabilität, Synchronisierung und Editor für AFFiNE Desktop.</p>
+        <p xml:lang="es">Mejoras de estabilidad, sincronización y edición para AFFiNE de escritorio.</p>
+        <p xml:lang="fr">Améliorations de la stabilité, de la synchronisation et de l'éditeur pour AFFiNE Desktop.</p>
+        <p xml:lang="ja">AFFiNE デスクトップ版の安定性、同期機能、エディターを改善しました。</p>
+        <p xml:lang="ko">AFFiNE 데스크톱의 안정성, 동기화 및 에디터 기능을 개선했습니다.</p>
+        <p xml:lang="zh-Hans">提升 AFFiNE 桌面版的稳定性、同步表现与编辑器体验。</p>
       </description>
     </release>
   </releases>

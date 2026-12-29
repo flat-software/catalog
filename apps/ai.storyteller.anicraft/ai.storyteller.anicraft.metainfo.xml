@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio de animación vectorial 2D de código abierto con línea de tiempo e interpolaciones en Rust</summary>
   <summary xml:lang="fr">Studio d'animation vectorielle 2D open source avec timeline et interpolations en Rust</summary>
   <summary xml:lang="ja">タイムラインとトゥイーンを備えたRust製のオープンソース2Dベクターアニメーションスタジオ</summary>
+  <summary xml:lang="ko">타임라인과 트윈 기능을 갖춘 Rust 기반 오픈소스 2D 벡터 애니메이션 스튜디오</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 2D 矢量动画工作室，支持时间轴与补间动画</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Importez des projets FLA, XFL et dotLottie, affinez vos courbes d'accélération et l'éditeur de mouvement, exportez en PNG animé, WebP, GIF, planches de sprites, SVG, Lottie et vidéo, et scriptez vos animations via la CLI incluse sans aucune permission réseau.</p>
     <p xml:lang="ja">AniCraftは、純粋なRustでゼロから書かれた高速なオープンソース2Dベクターアニメーションスタジオです。編集可能なベクター描画ツール、レイヤー対応タイムライン、シンボル、オニオンスキン、クラシック・シェイプ・モーショントゥイーンを搭載しています。</p>
     <p xml:lang="ja">FLA・XFL・dotLottie形式を読み込み、イージンググラフやモーションエディターで動きを調整。アニメーションPNG、WebP、GIF、スプライトシート、SVG、Lottie、動画への書き出しと内蔵CLIに対応し、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">AniCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 2D 벡터 애니메이션 스튜디오로, 편집 가능한 벡터 드로잉 도구, 레이어 타임라인, 심볼, 어니언 스키닝과 클래식·셰이프·모션 트윈을 제공합니다.</p>
+    <p xml:lang="ko">FLA, XFL, dotLottie 프로젝트를 불러오고 이징 그래프와 모션 에디터로 곡선을 정교하게 다듬을 수 있습니다. 애니메이션 PNG, WebP, GIF, 스프라이트 시트, SVG, Lottie, 동영상 내보내기와 내장 CLI 자동화를 지원하며 네트워크 권한이 전혀 필요하지 않습니다.</p>
     <p xml:lang="zh-Hans">AniCraft 是一款用纯 Rust 从零编写的高速开源 2D 矢量动画工作室，内置可编辑矢量绘图工具、分层时间轴、元件库、洋葱皮预览以及传统、形状与动作补间功能。</p>
     <p xml:lang="zh-Hans">支持导入 FLA、XFL 与 dotLottie 项目，通过缓动曲线与动作编辑器精细调校动画，支持导出动态 PNG、WebP、GIF、精灵图、SVG、Lottie 与视频，并提供内置命令行工具，完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Escenario de animación con línea de tiempo por capas, interpolaciones clásicas, curva de suavizado y biblioteca de símbolos</caption>
       <caption xml:lang="fr">Scène d'animation avec timeline multi-calques, interpolations classiques, courbe d'accélération et bibliothèque de symboles</caption>
       <caption xml:lang="ja">レイヤー付きタイムライン、クラシックトゥイーン、イージングカーブ、シンボルライブラリを備えたステージ画面</caption>
+      <caption xml:lang="ko">레이어 타임라인, 클래식 트윈, 이징 커브 인스펙터, 심볼 라이브러리가 갖춰진 애니메이션 스테이지</caption>
       <caption xml:lang="zh-Hans">带有分层时间轴、传统补间、缓动曲线检查器与元件库的动画舞台界面</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Subselección y edición de formas vectoriales directamente en el escenario con propiedades de relleno y trazo</caption>
       <caption xml:lang="fr">Sous-sélection et édition directe de formes vectorielles sur la scène avec propriétés de remplissage et de contour</caption>
       <caption xml:lang="ja">塗りと線のプロパティをリアルタイム調整しながらステージ上でベクター形状を直接編集する画面</caption>
+      <caption xml:lang="ko">실시간 채우기·선 속성을 조절하며 스테이지에서 벡터 도형을 직접 편집하는 화면</caption>
       <caption xml:lang="zh-Hans">在舞台上直接进行部分选取与矢量图形编辑，实时调整填充与描边属性</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Desplazamiento por fotogramas clave multicapa y selección de rangos en la línea de tiempo</caption>
       <caption xml:lang="fr">Navigation multi-calques par images clés et sélection de plages d'images sur la timeline</caption>
       <caption xml:lang="ja">複数レイヤーにまたがるキーフレーム移動とタイムライン上のフレーム範囲選択</caption>
+      <caption xml:lang="ko">타임라인에서 멀티 레이어 키프레임 스크러빙 및 프레임 범위 선택</caption>
       <caption xml:lang="zh-Hans">在多图层时间轴上进行关键帧预览与帧区间选择</caption>
     </screenshot>
   </screenshots>
@@ -91,6 +97,12 @@
       <url>https://github.com/storytold/anicraft/releases/tag/v0.3.0</url>
       <description>
         <p>AniCraft v0.3.0 adds animated PNG and WebP export, per-layer onion skinning and outline mode, standalone Test Movie preview windows, templates and SVG library import, and improved keyboard and accessibility support.</p>
+        <p xml:lang="de">AniCraft v0.3.0 ergänzt den Export animierter PNG- und WebP-Dateien, Zwiebelschalen- und Umrissmodus pro Ebene, eigenständige Vorschaufenster für "Film testen", Vorlagen, den Import von SVG-Bibliotheken sowie eine verbesserte Tastatur- und Barrierefreiheitsunterstützung.</p>
+        <p xml:lang="es">AniCraft v0.3.0 incorpora exportación a PNG y WebP animados, papel cebolla y modo de contorno por capa, ventanas independientes de vista previa "Probar película", plantillas, importación de bibliotecas SVG y mejor compatibilidad con teclado y accesibilidad.</p>
+        <p xml:lang="fr">AniCraft v0.3.0 ajoute l'export en PNG et WebP animés, la pelure d'oignon et le mode contour par calque, des fenêtres d'aperçu autonomes "Tester l'animation", des modèles, l'import de bibliothèques SVG ainsi qu'une meilleure prise en charge du clavier et de l'accessibilité.</p>
+        <p xml:lang="ja">AniCraft v0.3.0では、アニメーションPNG・WebPの書き出し、レイヤーごとのオニオンスキンとアウトライン表示、独立したプレビュー再生ウィンドウ、テンプレートとSVGライブラリのインポート、さらにキーボード操作とアクセシビリティの強化を追加しました。</p>
+        <p xml:lang="ko">AniCraft v0.3.0에서는 애니메이션 PNG 및 WebP 내보내기, 레이어별 어니언 스키닝과 윤곽선 모드, 독립 실행형 무비 테스트 미리보기 창, 템플릿 및 SVG 라이브러리 가져오기 기능을 추가하고 키보드와 접근성 지원을 개선했습니다.</p>
+        <p xml:lang="zh-Hans">AniCraft v0.3.0 新增动态 PNG 与 WebP 导出、逐图层洋葱皮与轮廓模式、独立的影片测试预览窗口、模板与 SVG 图库导入，并进一步优化了键盘操作与无障碍支持。</p>
       </description>
     </release>
   </releases>

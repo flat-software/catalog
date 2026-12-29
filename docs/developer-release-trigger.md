@@ -64,7 +64,7 @@ Request body (`Content-Type: application/json`):
 
 ## Requesting Developer Approved Status
 
-Apps whose Flatport package is officially endorsed by the upstream developer can display a **Developer Approved** indicator backed by a verifiable public link in `apps/<app-id>/flatsoftware.json`:
+Apps whose Flatport package is officially endorsed by the upstream developer can display a **Developer Approved** indicator backed by a verifiable public link in `apps/<app-id>/flatport.json`:
 
 ```json
 "validation": {
@@ -87,4 +87,4 @@ Provide any verifiable `https://` `proof_url` showing endorsement from an offici
 - A commit or workflow file in your official repository containing the **Notify Flatport** step above.
 - A confirmation comment from a verified upstream maintainer account on a `flatport/catalog` issue or pull request.
 
-Once you have a public `proof_url`, open a short issue or PR on `flatport/catalog` adding `validation.developer_approved` to `apps/<app-id>/flatsoftware.json`. `tools/validate.py` automatically checks that `proof_url` is a valid `https://` URL and that `date` (when provided) uses `YYYY-MM-DD`.
+Once you have a public `proof_url`, open a short issue or PR on `flatport/catalog` adding `validation.developer_approved` to `apps/<app-id>/flatport.json`. `tools/validate.py` automatically checks that `proof_url` is a valid `https://` URL and that `date` (when provided) uses `YYYY-MM-DD`.

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Hoja de cálculo XLSX nativa de código abierto escrita en Rust</summary>
   <summary xml:lang="fr">Tableur natif XLSX open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソースXLSXネイティブ表計算ソフト</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 XLSX 네이티브 스프레드시트 애플리케이션</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源原生 XLSX 电子表格软件</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Ouvrez et modifiez vos classeurs XLSX, XLSM, XLSB, ODS, CSV et TSV sur une grille accélérée par GPU avec un évaluateur CLI inclus et sans aucune permission réseau.</p>
     <p xml:lang="ja">GridCraftは、数百種類のワークシート関数、条件付き書式、スパークライン、ピボットテーブル、リアルタイムグラフを備えた純粋なRust製の高速オープンソース表計算ソフトです。</p>
     <p xml:lang="ja">XLSX、XLSM、XLSB、ODS、CSV、TSVワークブックをGPUアクセラレーション付きグリッドと内蔵CLI評価ツールで編集でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">GridCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 스프레드시트 애플리케이션으로, 수백 가지 워크시트 함수, 조건부 서식, 스파크라인, 피벗 테이블, 실시간 차트를 지원합니다.</p>
+    <p xml:lang="ko">반응형 GPU 가속 그리드에서 XLSX, XLSM, XLSB, ODS, CSV, TSV 통합 문서를 열고 편집할 수 있으며, 헤드리스 CLI 계산기를 내장하고 네트워크 권한을 전혀 요구하지 않습니다.</p>
     <p xml:lang="zh-Hans">GridCraft 是一款用纯 Rust 从零编写的高速开源电子表格应用，内置数百个工作表函数，支持条件格式、迷你图、数据透视表与实时图表。</p>
     <p xml:lang="zh-Hans">支持打开与编辑 XLSX、XLSM、XLSB、ODS、CSV 与 TSV 工作簿，拥有 GPU 加速网格与内置命令行求值工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Panel de ventas trimestrales en modo claro con formato condicional, minigráficos y gráficos</caption>
       <caption xml:lang="fr">Tableau de bord des ventes trimestrielles en mode clair avec mise en forme conditionnelle, sparklines et graphiques</caption>
       <caption xml:lang="ja">条件付き書式・スパークライン・グラフを備えたライトモードの四半期売上ダッシュボード</caption>
+      <caption xml:lang="ko">조건부 서식, 스파크라인, 차트가 포함된 라이트 모드 분기별 매출 대시보드</caption>
       <caption xml:lang="zh-Hans">浅色模式下的季度销售仪表板，展示条件格式、迷你图与数据图表</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Interfaz en modo oscuro con la cinta Insertar y gráficos en vivo del libro</caption>
       <caption xml:lang="fr">Interface en mode sombre avec le ruban Insertion et les graphiques dynamiques du classeur</caption>
       <caption xml:lang="ja">挿入リボンとライブチャートを表示するダークモードのインターフェース</caption>
+      <caption xml:lang="ko">삽입 리본 메뉴와 실시간 통합 문서 차트가 표시된 다크 모드 인터페이스</caption>
       <caption xml:lang="zh-Hans">深色模式界面，包含插入功能区与实时工作簿图表</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Análisis interactivo de tablas dinámicas con el panel lateral de configuración de campos</caption>
       <caption xml:lang="fr">Analyse interactive par tableau croisé dynamique avec le panneau latéral de configuration des champs</caption>
       <caption xml:lang="ja">フィールド設定サイドバーを備えた対話型ピボットテーブル分析画面</caption>
+      <caption xml:lang="ko">필드 구성 사이드바를 활용한 인터랙티브 피벗 테이블 분석 화면</caption>
       <caption xml:lang="zh-Hans">带字段配置侧边栏的交互式数据透视表分析视图</caption>
     </screenshot>
   </screenshots>
@@ -83,6 +89,12 @@
       <url>https://github.com/storytold/gridcraft/releases/tag/v0.20.0</url>
       <description>
         <p>GridCraft v0.20.0 improves charts, pivot refresh, filtering, CSV import, and spreadsheet formula/table compatibility, with dual-arch Linux builds.</p>
+        <p xml:lang="de">GridCraft v0.20.0 verbessert Diagramme, die Aktualisierung von Pivot-Tabellen, Filter, den CSV-Import sowie die Formel- und Tabellenkompatibilität und erscheint als Linux-Build für x86_64 und ARM64.</p>
+        <p xml:lang="es">GridCraft v0.20.0 mejora los gráficos, la actualización de tablas dinámicas, el filtrado, la importación CSV y la compatibilidad de fórmulas y tablas, con compilaciones Linux para x86_64 y ARM64.</p>
+        <p xml:lang="fr">GridCraft v0.20.0 améliore les graphiques, l'actualisation des tableaux croisés dynamiques, le filtrage, l'import CSV ainsi que la compatibilité des formules et des tableaux, avec des versions Linux pour x86_64 et ARM64.</p>
+        <p xml:lang="ja">GridCraft v0.20.0では、グラフ、ピボットテーブルの更新、フィルタリング、CSVインポート、数式およびテーブルの互換性を改善し、x86_64・ARM64両対応のLinuxビルドを提供します。</p>
+        <p xml:lang="ko">GridCraft v0.20.0에서는 차트, 피벗 새로 고침, 필터링, CSV 가져오기, 스프레드시트 수식 및 표 호환성을 개선했으며 듀얼 아키텍처 Linux 빌드를 제공합니다.</p>
+        <p xml:lang="zh-Hans">GridCraft v0.20.0 优化了图表、数据透视表刷新、筛选、CSV 导入以及电子表格公式和表格兼容性，并提供 x86_64 与 ARM64 Linux 构建版本。</p>
       </description>
     </release>
   </releases>

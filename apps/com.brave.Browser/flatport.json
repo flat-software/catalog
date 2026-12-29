@@ -26,6 +26,81 @@
   },
   "store": {
     "why_flatport": "Tested on real Linux hardware for crisp, smooth browsing right out of the box on Intel, AMD, and ARM computers. Keeps your personal folders private by only accessing the files you explicitly choose to open or save.",
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full browser with built-in ad and tracker blocking plus Leo AI.",
+          "summary_i18n": {
+            "de": "Kompletter Browser mit integriertem Werbe- und Tracker-Blocker sowie Leo KI.",
+            "es": "Navegador completo con bloqueo integrado de anuncios, rastreadores e IA Leo.",
+            "fr": "Navigateur complet avec blocage intégré des pubs, traqueurs et IA Leo.",
+            "ja": "広告・トラッカーブロックとLeo AIを標準搭載したフル機能ブラウザ。",
+            "ko": "광고·추적기 차단과 Leo AI가 기본 내장된 무료 브라우저.",
+            "zh-Hans": "内置广告与追踪拦截以及 Leo AI 的完整浏览器。"
+          }
+        },
+        {
+          "name": "Brave Search Premium",
+          "amount": "$3",
+          "period": "month",
+          "summary": "Ad-free independent web search across your devices.",
+          "summary_i18n": {
+            "de": "Werbefreie, unabhängige Websuche auf allen Geräten.",
+            "es": "Búsqueda web independiente y sin anuncios en tus dispositivos.",
+            "fr": "Recherche web indépendante et sans publicité sur vos appareils.",
+            "ja": "広告なしの独立系ウェブ検索を複数デバイスで利用可能。",
+            "ko": "광고 없는 독립 웹 검색 서비스 지원.",
+            "zh-Hans": "跨设备畅享无广告的独立网页搜索服务。"
+          },
+          "prices": {
+            "USD": "$3"
+          }
+        },
+        {
+          "name": "Brave Firewall + VPN",
+          "amount": "$9.99",
+          "period": "month",
+          "summary": "System-wide encrypted VPN and tracker protection across devices.",
+          "summary_i18n": {
+            "de": "Systemweites VPN und Tracker-Schutz für alle deine Geräte.",
+            "es": "VPN cifrada a nivel de sistema y protección contra rastreadores.",
+            "fr": "VPN chiffré sur tout le système et protection contre les traqueurs.",
+            "ja": "複数デバイス全体を守るシステムワイド暗号化VPN。",
+            "ko": "기기 전반을 보호하는 시스템 전체 암호화 VPN.",
+            "zh-Hans": "覆盖全系统的跨设备加密 VPN 与防追踪保护。"
+          },
+          "prices": {
+            "USD": "$9.99"
+          }
+        },
+        {
+          "name": "Brave Leo Premium",
+          "amount": "$14.99",
+          "period": "month",
+          "summary": "Higher AI rate limits and access to premium language models.",
+          "summary_i18n": {
+            "de": "Höhere KI-Limits und Zugang zu leistungsstärkeren Sprachmodellen.",
+            "es": "Límites de IA más altos y acceso a modelos de lenguaje premium.",
+            "fr": "Limites IA plus élevées et accès aux modèles avancés.",
+            "ja": "より高いAI利用上限と上位言語モデルへのアクセス。",
+            "ko": "더 높은 AI 사용 한도 및 프리미엄 언어 모델 이용.",
+            "zh-Hans": "更高 AI 使用限额，并解锁高级大语言模型。"
+          },
+          "prices": {
+            "USD": "$14.99"
+          }
+        }
+      ],
+      "url": "https://brave.com/firewall-vpn/"
+    },
     "screenshots": [
       "screenshots/newtab.png",
       "screenshots/search.png",
@@ -36,7 +111,8 @@
       "de": "Auf echter Linux-Hardware getestet für scharfes, flüssiges Surfen ab dem ersten Start auf Intel-, AMD- und ARM-Computern. Deine persönlichen Ordner bleiben privat — der Browser greift nur auf Dateien zu, die du gezielt öffnest oder speicherst.",
       "es": "Probado en equipos Linux reales para navegar con nitidez y fluidez desde el primer momento en ordenadores Intel, AMD y ARM. Mantiene privadas tus carpetas personales accediendo solo a los archivos que eliges abrir o guardar.",
       "ja": "Intel・AMD・ARM の Linux 実機で検証済みで、最初から滑らかでくっきりした表示でブラウジングできます。個人フォルダ全体には触れず、あなたが明示的に開いたり保存したりしたファイルだけにアクセスします。",
-      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，开箱即享清晰流畅的浏览体验。仅访问你主动打开或保存的文件，全面守护个人文件夹隐私。"
+      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，开箱即享清晰流畅的浏览体验。仅访问你主动打开或保存的文件，全面守护个人文件夹隐私。",
+      "ko": "Intel, AMD, ARM Linux 실기기에서 검증되어 처음부터 선명하고 매끄러운 브라우징을 제공합니다. 사용자가 직접 열거나 저장하도록 선택한 파일에만 접근해 개인 폴더를 안전하게 지킵니다."
     }
   }
 }

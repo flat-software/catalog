@@ -10,10 +10,10 @@ Every app lives under `apps/<app-id>/` using standard reverse-DNS naming (e.g., 
 
 ```text
 apps/<app-id>/
-├── <app-id>.yml                 # Flatpak builder manifest (or path set in flatsoftware.json build.manifest)
+├── <app-id>.yml                 # Flatpak builder manifest (or path set in flatport.json build.manifest)
 ├── <app-id>.metainfo.xml        # AppStream metadata (English base + compiled xml:lang entries + FlatPort::* custom keys)
 ├── <app-id>.desktop             # Desktop entry
-├── flatsoftware.json            # Catalog manifest: packaging, arches, runtime, validation tier, disclosures, screenshots
+├── flatport.json            # Catalog manifest: packaging, arches, runtime, validation tier, disclosures, screenshots
 ├── icons/                       # Standardized two-zone SVG (1024x1024) or PNGs (<=512x512)
 ├── screenshots/                 # Local HiDPI screenshots (>=1600px wide, <=2560x1800)
 └── translations/                # Storefront translations: de.json, es.json, fr.json, ja.json, zh-Hans.json
@@ -24,7 +24,7 @@ apps/<app-id>/
 - **Packaging model (`hosted` vs. `extra-data`):**
   - Prefer `"packaging": "hosted"` (or `"hosted-oci"`) whenever upstream licensing allows redistributing compiled or repackaged binaries in our OSTree repository.
   - Use `"packaging": "extra-data"` **only** when proprietary licensing forbids redistribution. Install-time `extra-data` downloads the official vendor binary during `flatpak install` and verifies its exact `size` and `sha256` checksum.
-  - Set `"provenance"` in `flatsoftware.json` if overriding the default (`"source"`, `"repackaged"`, or `"extra-data"`).
+  - Set `"provenance"` in `flatport.json` if overriding the default (`"source"`, `"repackaged"`, or `"extra-data"`).
 - **Dual-arch priority (`x86_64` + `aarch64`):**
   - Always package **both `x86_64` and `aarch64`** whenever upstream publishes Linux artifacts for both architectures or can be built cleanly from source for both (`"arches": ["x86_64", "aarch64"]`).
   - Ship `"arches": ["x86_64"]` only when upstream genuinely provides no Linux ARM64 build and source compilation is infeasible.
@@ -45,7 +45,7 @@ apps/<app-id>/
     - `org.freedesktop.Platform`: `25.08`, **`26.08`**
     - `org.gnome.Platform`: `49`, `50`, **`51`**
     - `org.kde.Platform`: `6.8`, `6.9`, **`6.10`**
-  - Keep `runtime` in `flatsoftware.json` synchronized with `runtime` / `runtime-version` in the Flatpak manifest.
+  - Keep `runtime` in `flatport.json` synchronized with `runtime` / `runtime-version` in the Flatpak manifest.
 - **Disable upstream auto-updaters:**
   - All updates must flow through Flatpak/OSTree.
   - Any Electron app referencing `app.asar` **must** delete `resources/app-update.yml` during build or `apply_extra.sh` (enforced both statically by `tools/validate.py` and on built `/files` trees by `tools/audit-flatpak.py`).
@@ -101,7 +101,7 @@ Author `apps/<app-id>/<app-id>.metainfo.xml` cleanly so both `flatport.org` and 
   - For proprietary apps, use `LicenseRef-proprietary=https://<official-eula-url>` (or point to a bundled license text file in the app directory at `https://raw.githubusercontent.com/flatport/catalog/main/apps/<app-id>/<license.txt>`, which `tools/sync-website.py` renders inline).
 - **Real `<releases>` notes:**
   - Include `<release version="..." date="YYYY-MM-DD">` entries with factual upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items, plus optional `<url>` to the upstream release). Never use empty or placeholder notes.
-- **Optional storefront highlights & upstream endorsement (`flatsoftware.json`):**
+- **Optional storefront highlights & upstream endorsement (`flatport.json`):**
   - `store.why_flatport` (optional non-empty string, `<= 320` characters): A concise, plain-language note explaining concrete user benefits on Flatport (ready to launch, crisp scaling on modern displays, Intel/AMD/ARM support, automatic updates, or stronger privacy)—never raw runtime numbers or packaging jargon. Follow **[docs/COPYWRITING.md](COPYWRITING.md)** and ensure every claim matches the shipped manifest and launcher scripts.
   - `validation.developer_approved` (optional object): Marks packages explicitly endorsed by the upstream developer. Requires `proof_url` (an `https://` URL pointing to public maintainer confirmation, README link, or release workflow) and accepts an optional `date` (`YYYY-MM-DD`). See **[docs/developer-release-trigger.md](developer-release-trigger.md)** for details on developer approval and secretless release notifications.
 - **6-locale storefront localization (`translations/*.json`):**
@@ -147,12 +147,12 @@ Follow the full specification in **[docs/screenshots.md](screenshots.md)**. Key 
 - **Full-screen, edge-to-edge UI captures:** Capture the real application populated with clean sample data (no personal emails, secrets, or empty sign-in walls) filling the viewport edge-to-edge at 2× HiDPI (`2560×1600` 16:10 or `2560×1440` 16:9 preferred).
 - **Zero decorative clutter:** Never include fake hardware/laptop bezels, desktop wallpapers, OS top bars/docks/menu bars, or promotional marketing overlays.
 - **Hard CI resolution bounds:**
-  - **Minimum:** `≥ 1600px` wide (unless explicitly listed in `store.compact_screenshots` in `flatsoftware.json` for small fixed-size widgets).
+  - **Minimum:** `≥ 1600px` wide (unless explicitly listed in `store.compact_screenshots` in `flatport.json` for small fixed-size widgets).
   - **Maximum:** `≤ 2560×1800`. Always normalize oversized 3K/4K captures with Lanczos downscaling:
     ```bash
     python3 tools/resize-screenshots.py --app <app-id>
     ```
-- **Shot counts & light/dark pairs:** Ship **2–4 screenshots** for desktop apps and **6–10 diverse in-game screenshots** for games (varied biomes, gameplay, combat, menus, multiplayer), listed in `flatsoftware.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream 1.0 `environment="gnome"` (light/default) and `environment="gnome:dark"` (dark), keeping `type="default"` on the first screenshot. **Never use `environment="gnome:light"`** — `appstreamcli validate` rejects `:light` (`W: screenshot-invalid-env-style gnome:light`).
+- **Shot counts & light/dark pairs:** Ship **2–4 screenshots** for desktop apps and **6–10 diverse in-game screenshots** for games (varied biomes, gameplay, combat, menus, multiplayer), listed in `flatport.json` (`store.screenshots`) and `<app-id>.metainfo.xml`. Tag light/dark theme variants with AppStream 1.0 `environment="gnome"` (light/default) and `environment="gnome:dark"` (dark), keeping `type="default"` on the first screenshot. **Never use `environment="gnome:light"`** — `appstreamcli validate` rejects `:light` (`W: screenshot-invalid-env-style gnome:light`).
 - **Mandatory visual inspection:** Open and visually inspect every final screenshot image after capture and resizing to verify sharp 2× typography, clean framing, accurate captions, and zero visual defects before opening a PR.
 
 #### Video Trailers (Optional)
@@ -160,14 +160,14 @@ Follow the full specification in **[docs/screenshots.md](screenshots.md)**. Key 
 Apps and games may optionally include hosted video trailers (adaptive fMP4 HLS up to 4K + AppStream 1.0 VP9 WebM fallback + WebP poster) served from `https://dl.flatport.org/media/<app-id>/trailers/<hash10>/`:
 
 1. **Publish to R2 via GitHub Actions:** Trigger **Publish App Trailer (R2)** (`.github/workflows/publish-trailer.yml`) with `app_id`, `source_url` (direct video URL or official YouTube/Vimeo/PeerTube URL), and optional `start_sec` / `duration_sec` (default `45`s). Or transcode locally with `python3 tools/prepare-trailer.py --input <file-or-url> --app <app-id> --out <dir>` (produces `2160p`/`1440p`/`1080p`/`720p`/`480p` fMP4 HLS capped at source height without upscaling, `fallback.webm` capped at 1080p, `poster.webp` capped at 2560×1440, and `trailer-meta.json`).
-2. **Add to `flatsoftware.json`:** Paste the emitted entry into `store.videos` (supports localized `captions` per locale; `webm_url`, `width`, `height`, and `duration` are required, and `hls_url` + `poster_url` are recommended).
+2. **Add to `flatport.json`:** Paste the emitted entry into `store.videos` (supports localized `captions` per locale; `webm_url`, `width`, `height`, and `duration` are required, and `hls_url` + `poster_url` are recommended).
 3. **Sync AppStream `<custom>` metadata:** Run `python3 tools/sync-metainfo-custom.py --app <app-id>` to mirror `store.videos` into `FlatPort::videos` inside `<app-id>.metainfo.xml`. You may also optionally add an AppStream 1.0 `<screenshot><video container="webm" codec="vp9" width="..." height="...">https://dl.flatport.org/.../fallback.webm</video></screenshot>` element (the workflow step summary prints both snippets ready to paste).
 
 ---
 
 ### Step 6: Sandbox Disclosures, Hardware QA & Tier Assignment
 
-1. **Disclose every audited sensitive permission in `flatsoftware.json`:**
+1. **Disclose every audited sensitive permission in `flatport.json`:**
    When `validation.sandbox` is `"disclosed"`, `validation.disclosures` must be non-empty and declare every sensitive permission present in `finish-args` / compiled `/metadata`. Recognized disclosure codes enforced by `tools/audit-flatpak.py` and rendered on the storefront by `tools/sync-website.py`:
 
    | Disclosure Code | Triggering Permission / Condition |
@@ -190,7 +190,7 @@ Apps and games may optionally include hosted video trailers (adaptive fMP4 HLS u
    - File open/save dialogs via XDG Desktop Portals, plus audio/media/GPU acceleration as applicable.
    - No unexpected sandbox permission errors in app logs.
 
-   Record the test result in `flatsoftware.json` under `validation.tested` (`version`, `arch`, `date`, and `environment`: `"wayland-hardware-verified"` or `"wayland-nvidia"`).
+   Record the test result in `flatport.json` under `validation.tested` (`version`, `arch`, `date`, and `environment`: `"wayland-hardware-verified"` or `"wayland-nvidia"`).
 
 3. **Assign the validation tier (`validation.badge`):**
    - **`gold`** — `wayland: "native"` + `sandbox: "strict"` (empty `disclosures`), hardware-verified on a native Wayland session, CI green.
@@ -199,7 +199,7 @@ Apps and games may optionally include hosted video trailers (adaptive fMP4 HLS u
    - **`pending`** — Temporary pre-QA state only while passing static CI prior to hands-on hardware verification.
 
 4. **Sync signed `FlatPort::*` AppStream custom keys:**
-   Run `tools/sync-metainfo-custom.py` so `FlatPort::tier`, `FlatPort::wayland`, `FlatPort::sandbox`, `FlatPort::disclosures`, and `FlatPort::tested-*` in `<app-id>.metainfo.xml` match `flatsoftware.json` exactly (CI rejects any drift or manual spoofing):
+   Run `tools/sync-metainfo-custom.py` so `FlatPort::tier`, `FlatPort::wayland`, `FlatPort::sandbox`, `FlatPort::disclosures`, and `FlatPort::tested-*` in `<app-id>.metainfo.xml` match `flatport.json` exactly (CI rejects any drift or manual spoofing):
    ```bash
    python3 tools/sync-metainfo-custom.py --app <app-id>
    ```
@@ -251,10 +251,10 @@ Nightly automation (`.github/workflows/check-updates.yml`) opens `update/<app-id
    python3 tools/audit-flatpak.py --manifest-check --base origin/main --head HEAD
    ```
    - Any newly added forbidden permission fails immediately.
-   - Any newly added sensitive permission fails unless explicitly audited and added to `validation.disclosures` in `flatsoftware.json` (and synced via `tools/sync-metainfo-custom.py`).
+   - Any newly added sensitive permission fails unless explicitly audited and added to `validation.disclosures` in `flatport.json` (and synced via `tools/sync-metainfo-custom.py`).
    - Adding `--share=network` to a previously offline app prints a warning and requires explicit maintainer review.
 3. **Check runtime and bundled Electron EOL status:**
-   - Confirm `flatsoftware.json` `runtime` and the manifest's runtime branch are still within the supported set in `tools/audit-flatpak.py` (`org.freedesktop.Platform` `25.08`/`26.08`, `org.gnome.Platform` `49`/`50`/`51`, `org.kde.Platform` `6.8`/`6.9`/`6.10`).
+   - Confirm `flatport.json` `runtime` and the manifest's runtime branch are still within the supported set in `tools/audit-flatpak.py` (`org.freedesktop.Platform` `25.08`/`26.08`, `org.gnome.Platform` `49`/`50`/`51`, `org.kde.Platform` `6.8`/`6.9`/`6.10`).
    - For Electron apps, confirm the bundled Electron major version meets or exceeds the supported floor (`>= 37`, checked automatically against compiled OSTree builds in CI) and verify that `resources/app-update.yml` is still removed if upstream altered its packaging layout.
 4. **Update `<releases>` in `<app-id>.metainfo.xml`:**
    - Prepend a new `<release version="..." date="YYYY-MM-DD">` block at the top of `<releases>` with concise, accurate upstream release notes (`<description>` with `<p>` and/or `<ul><li>` items).
@@ -263,7 +263,7 @@ Nightly automation (`.github/workflows/check-updates.yml`) opens `update/<app-id
    - If a major release introduces a redesigned UI, capture fresh 2× HiDPI screenshots (light and dark if supported), run `python3 tools/resize-screenshots.py --app <app-id>`, visually inspect every image, update English captions and `translations/*.json`, and run `python3 tools/compile-i18n.py --app <app-id>`.
    - If upstream changed its brand icon, regenerate the standardized `72..952` / `96..928` icon per [docs/icons.md](icons.md).
    - Inspect the updated package's shipped locale resources and sync `<languages><lang>` in `<app-id>.metainfo.xml`.
-   - Re-test on real Linux desktop hardware, update `validation.tested` (`version`, `arch`, `date`, `environment`) in `flatsoftware.json`, run `python3 tools/sync-metainfo-custom.py`, and finish with the full [Pre-PR Local Validation Chain](#step-7-pre-pr-local-validation-chain).
+   - Re-test on real Linux desktop hardware, update `validation.tested` (`version`, `arch`, `date`, `environment`) in `flatport.json`, run `python3 tools/sync-metainfo-custom.py`, and finish with the full [Pre-PR Local Validation Chain](#step-7-pre-pr-local-validation-chain).
 
 ---
 

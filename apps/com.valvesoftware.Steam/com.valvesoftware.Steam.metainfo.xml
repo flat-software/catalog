@@ -8,6 +8,7 @@
   <summary xml:lang="es">Juega, descubre y organiza tu biblioteca de juegos para PC</summary>
   <summary xml:lang="fr">Découvrez, gérez et jouez à votre bibliothèque de jeux PC</summary>
   <summary xml:lang="ja">PCゲームのライブラリを管理して発見・プレイ</summary>
+  <summary xml:lang="ko">PC 게임 라이브러리를 플레이, 탐색, 관리하는 플랫폼</summary>
   <summary xml:lang="zh-Hans">畅玩、发现并管理你的 PC 游戏库</summary>
   <developer id="com.valvesoftware">
     <name>Valve Corporation</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Organisez votre bibliothèque avec des collections personnalisées et des disques externes, synchronisez vos sauvegardes et captures d'écran via Steam Cloud, connectez vos manettes avec Steam Input et retrouvez vos amis grâce au chat vocal, aux invitations et à l'interface en jeu personnalisable.</p>
     <p xml:lang="ja">Steamは、インディーの名作から大型タイトルまで数多くのPCゲームを購入・ダウンロード・更新・プレイできる定番プラットフォームです。Steam PlayとProtonによるLinux互換機能も標準で備えています。</p>
     <p xml:lang="ja">カスタムコレクションや外付けドライブでライブラリを整理し、Steamクラウドでセーブデータやスクリーンショットを同期できます。Steam入力によるコントローラー対応や、ボイスチャット、ゲーム招待、カスタマイズ可能なゲーム内オーバーレイも利用できます。</p>
+    <p xml:lang="ko">Steam은 인디 명작부터 대작 블록버스터까지 수천 개의 게임을 구매·다운로드·업데이트·플레이할 수 있는 대표 PC 게임 플랫폼으로, Steam Play와 Proton 기반의 Linux 호환 기능을 기본 제공합니다.</p>
+    <p xml:lang="ko">사용자 지정 컬렉션과 외장 드라이브로 라이브러리를 정리하고, Steam 클라우드로 저장 데이터와 스크린샷을 동기화하며, Steam Input으로 컨트롤러를 연결하고, 음성 채팅·게임 초대·사용자 맞춤 게임 내 오버레이로 친구들과 소통해 보세요.</p>
     <p xml:lang="zh-Hans">Steam 是广受欢迎的 PC 游戏平台，提供从独立佳作到 3A 大作的购买、下载、更新与游玩体验，并内置由 Steam Play 与 Proton 驱动的 Linux 兼容支持。</p>
     <p xml:lang="zh-Hans">你可以使用自定义收藏夹和外置硬盘整理游戏库，通过 Steam 云同步存档与截图，借助 Steam 输入适配各类手柄，并通过语音聊天、游戏邀请以及可自定义的游戏中界面与好友保持联系。</p>
   </description>
@@ -47,6 +50,7 @@
       <caption xml:lang="es">Biblioteca de Steam con juegos instalados, guardados en la nube, logros y actividad de amigos</caption>
       <caption xml:lang="fr">Bibliothèque Steam affichant vos jeux installés, sauvegardes cloud, succès et activité de vos amis</caption>
       <caption xml:lang="ja">インストール済みゲーム、クラウドセーブ、実績、フレンドのアクティビティを表示するSteamライブラリ</caption>
+      <caption xml:lang="ko">설치된 게임, 클라우드 저장, 도전 과제 및 친구 활동이 표시된 Steam 라이브러리</caption>
       <caption xml:lang="zh-Hans">Steam 游戏库，展示已安装游戏、云存档状态、成就与好友动态</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -56,6 +60,7 @@
       <caption xml:lang="es">Gestor de descargas con velocidad de red en directo, uso del disco y actualizaciones programadas</caption>
       <caption xml:lang="fr">Gestionnaire de téléchargements avec débit réseau en direct, activité disque et mises à jour planifiées</caption>
       <caption xml:lang="ja">ネットワーク速度、ディスク使用率、予定されたアップデートを確認できるダウンロードマネージャー</caption>
+      <caption xml:lang="ko">실시간 네트워크 속도, 디스크 처리량, 예약된 게임 업데이트를 추적하는 다운로드 관리자</caption>
       <caption xml:lang="zh-Hans">下载管理器，实时显示网络速度、磁盘读写速率与计划更新队列</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -65,6 +70,7 @@
       <caption xml:lang="es">Interfaz dentro del juego con notas rápidas, progreso de logros, guías y chat con amigos</caption>
       <caption xml:lang="fr">Interface en jeu avec notes rapides, suivi des succès, guides et messagerie entre amis</caption>
       <caption xml:lang="ja">メモ、実績の進捗、ガイド、フレンドチャットを素早く開けるゲーム内オーバーレイ</caption>
+      <caption xml:lang="ko">빠른 메모, 도전 과제 진행률, 가이드, 친구 채팅을 제공하는 게임 내 오버레이</caption>
       <caption xml:lang="zh-Hans">游戏中界面，支持快捷笔记、成就进度、社区指南与好友聊天</caption>
     </screenshot>
   </screenshots>
@@ -88,8 +94,26 @@
       <description>
         <ul>
           <li>Updated Steam client bootstrap and Steam Runtime (scout) libraries.</li>
+          <li xml:lang="de">Steam-Client-Bootstrap und Bibliotheken von Steam Runtime (scout) aktualisiert.</li>
+          <li xml:lang="es">Actualización del bootstrap del cliente de Steam y las bibliotecas de Steam Runtime (scout).</li>
+          <li xml:lang="fr">Mise à jour du bootstrap du client Steam et des bibliothèques Steam Runtime (scout).</li>
+          <li xml:lang="ja">Steam クライアントのブートストラップと Steam Runtime（scout）ライブラリを更新。</li>
+          <li xml:lang="ko">Steam 클라이언트 부트스트랩 및 Steam 런타임(scout) 라이브러리를 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新 Steam 客户端引导程序及 Steam Runtime（scout）运行库。</li>
           <li>Refined Steam Input device rules to avoid log errors on wakeup attributes and improve Valve hidraw device handling.</li>
+          <li xml:lang="de">Geräteregeln für Steam Input verfeinert, um Protokollfehler bei Wakeup-Attributen zu vermeiden und die hidraw-Geräteverarbeitung von Valve zu verbessern.</li>
+          <li xml:lang="es">Reglas de dispositivos de Steam Input afinadas para evitar errores de registro en atributos de reactivación y mejorar la gestión hidraw de Valve.</li>
+          <li xml:lang="fr">Règles périphériques Steam Input affinées pour éviter les erreurs de journal sur les attributs de réveil et améliorer la gestion hidraw de Valve.</li>
+          <li xml:lang="ja">wakeup 属性のログエラーを防ぎ、Valve の hidraw デバイス処理を改善するよう Steam 入力のデバイスルールを調整。</li>
+          <li xml:lang="ko">절전 해제 속성 관련 로그 오류를 방지하고 Valve hidraw 장치 처리를 개선하도록 Steam Input 장치 규칙을 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">优化 Steam 输入设备规则，避免唤醒属性日志报错并改进 Valve hidraw 设备处理。</li>
           <li>Expanded controller detection across 8BitDo, Flydigi, DualSense Edge, Xbox Elite 2, and Nintendo Switch controllers.</li>
+          <li xml:lang="de">Controller-Erkennung für 8BitDo, Flydigi, DualSense Edge, Xbox Elite 2 und Nintendo Switch Controller erweitert.</li>
+          <li xml:lang="es">Detección de mandos ampliada para 8BitDo, Flydigi, DualSense Edge, Xbox Elite 2 y Nintendo Switch.</li>
+          <li xml:lang="fr">Détection élargie des manettes 8BitDo, Flydigi, DualSense Edge, Xbox Elite 2 et Nintendo Switch.</li>
+          <li xml:lang="ja">8BitDo、Flydigi、DualSense Edge、Xbox Elite 2、Nintendo Switch コントローラーの検出対応を拡充。</li>
+          <li xml:lang="ko">8BitDo, Flydigi, DualSense Edge, Xbox Elite 2 및 Nintendo Switch 컨트롤러 전반의 감지 지원을 확장했습니다.</li>
+          <li xml:lang="zh-Hans">扩展对 8BitDo、Flydigi、DualSense Edge、Xbox Elite 2 及 Nintendo Switch 手柄的识别支持。</li>
         </ul>
       </description>
     </release>
@@ -97,7 +121,19 @@
       <description>
         <ul>
           <li>Updated Steam Linux launcher and Steam Runtime bootstrapper packages.</li>
+          <li xml:lang="de">Steam-Linux-Launcher und Bootstrapper-Pakete für Steam Runtime aktualisiert.</li>
+          <li xml:lang="es">Actualización del lanzador de Steam para Linux y los paquetes de arranque de Steam Runtime.</li>
+          <li xml:lang="fr">Mise à jour du lanceur Steam pour Linux et des paquets d'amorçage Steam Runtime.</li>
+          <li xml:lang="ja">Steam Linux ランチャーと Steam Runtime ブートストラッパーパッケージを更新。</li>
+          <li xml:lang="ko">Steam Linux 런처 및 Steam 런타임 부트스트래퍼 패키지를 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新 Steam Linux 启动器与 Steam Runtime 引导包。</li>
           <li>Improved launcher stability and controller device rules for modern Linux systems.</li>
+          <li xml:lang="de">Verbesserte Launcher-Stabilität und Controller-Geräteregeln für moderne Linux-Systeme.</li>
+          <li xml:lang="es">Mayor estabilidad del lanzador y reglas de dispositivos de mando mejoradas para sistemas Linux modernos.</li>
+          <li xml:lang="fr">Stabilité du lanceur améliorée et règles de détection des manettes adaptées aux systèmes Linux récents.</li>
+          <li xml:lang="ja">最新の Linux 環境向けにランチャーの安定性とコントローラーデバイスルールを改善。</li>
+          <li xml:lang="ko">최신 Linux 시스템을 위한 런처 안정성과 컨트롤러 장치 규칙을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">提升启动器稳定性并完善面向现代 Linux 系统的手柄设备规则。</li>
         </ul>
       </description>
     </release>

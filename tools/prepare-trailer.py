@@ -8,7 +8,7 @@ Cloudflare R2 (`media/<app-id>/trailers/<hash10>/`):
     EXT-X-VERSION:7, clean relative URLs)
   - `fallback.webm` (AppStream 1.0 VP9 + Opus, capped at 1920x1080)
   - `poster.webp` (crisp frame extracted at ~20% of clip duration, capped at 2560x1440)
-  - `trailer-meta.json` (exact `flatsoftware.json` `store.videos[]` entry)
+  - `trailer-meta.json` (exact `flatport.json` `store.videos[]` entry)
 """
 
 from __future__ import annotations

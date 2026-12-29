@@ -27,6 +27,47 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "€2.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full open-source desktop email client for all your accounts.",
+          "summary_i18n": {
+            "de": "Vollständiger Open-Source-E-Mail-Client für alle deine Konten.",
+            "es": "Cliente de correo de escritorio de código abierto para todas tus cuentas.",
+            "fr": "Client e-mail de bureau open source complet pour tous vos comptes.",
+            "ja": "すべてのメールアカウントで使える完全なオープンソースメールクライアント。",
+            "ko": "모든 계정을 지원하는 전체 기능 오픈소스 데스크톱 메일 클라이언트.",
+            "zh-Hans": "支持多账号的完整开源桌面电子邮件客户端。"
+          }
+        },
+        {
+          "name": "Flectar Mail Sync",
+          "amount": "€2.99",
+          "period": "month",
+          "summary": "Optional end-to-end encrypted settings and account sync (€29.99/yr).",
+          "summary_i18n": {
+            "de": "Optionale Ende-zu-Ende-verschlüsselte Konto- und Einstellungssynchronisierung (29,99 €/Jahr).",
+            "es": "Sincronización cifrada de extremo a extremo de ajustes y cuentas (€29,99/año).",
+            "fr": "Synchronisation chiffrée de bout en bout des comptes et réglages (29,99 €/an).",
+            "ja": "エンドツーエンド暗号化の設定・アカウント同期（年額€29.99）。",
+            "ko": "종단간 암호화된 설정 및 계정 동기화 옵션(연 €29.99).",
+            "zh-Hans": "可选的端到端加密设置与账号同步服务（按年 €29.99）。"
+          },
+          "prices": {
+            "EUR": "€2.99"
+          }
+        }
+      ],
+      "url": "https://flectar.com/mail/"
+    },
     "screenshots": [
       "screenshots/inbox-light.png",
       "screenshots/inbox-dark.png"

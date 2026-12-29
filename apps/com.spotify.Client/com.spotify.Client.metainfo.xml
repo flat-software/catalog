@@ -8,6 +8,7 @@
   <summary xml:lang="es">Escucha música, listas, pódcasts y audiolibros en streaming</summary>
   <summary xml:lang="fr">Écoutez musique, playlists, podcasts et livres audio en continu</summary>
   <summary xml:lang="ja">音楽・プレイリスト・ポッドキャスト・オーディオブックをストリーミング再生</summary>
+  <summary xml:lang="ko">음악, 플레이리스트, 팟캐스트, 오디오북 스트리밍</summary>
   <summary xml:lang="zh-Hans">在线畅听音乐、歌单、播客与有声书</summary>
   <developer id="com.spotify">
     <name>Spotify AB</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Découvrez de nouvelles sorties grâce aux sélections personnalisées comme Découvertes de la semaine et Radar des sorties, créez des playlists collaboratives avec vos amis et contrôlez la lecture depuis vos touches multimédias et le centre de notifications.</p>
     <p xml:lang="ja">Spotifyでは、世界中のアーティストやクリエイターによる数千万曲の音楽、プレイリスト、ポッドキャスト、オーディオブックをすぐに楽しめます。自分だけのライブラリを作り、お気に入りのアーティストをフォローして、パソコン・スマートフォン・スピーカー間でシームレスに再生を引き継げます。</p>
     <p xml:lang="ja">Discover WeeklyやRelease Radarなどのパーソナライズされたミックスで新しい音楽に出会い、友だちと共同プレイリストを作成し、デスクトップのメディアキーや通知センターから快適に再生を操作できます。</p>
+    <p xml:lang="ko">Spotify를 통해 전 세계 아티스트와 크리에이터의 수백만 곡, 큐레이션 플레이리스트, 팟캐스트, 오디오북을 즉시 감상할 수 있습니다. 나만의 음악 라이브러리를 만들고 좋아하는 아티스트를 팔로우하며 데스크톱, 스마트폰, 스피커 사이에서 끊김 없이 재생을 이어 가세요.</p>
+    <p xml:lang="ko">Discover Weekly와 Release Radar 같은 맞춤 믹스로 새로운 신곡을 발견하고, 친구들과 공유 플레이리스트를 함께 꾸미며, 데스크톱 미디어 키와 알림 센터에서 간편하게 재생을 제어할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Spotify 让你随时畅听来自全球音乐人与创作者的数千万首歌曲、精选歌单、播客和有声书。打造你的个人音乐库，关注喜爱的艺人，并在桌面电脑、手机与音箱之间无缝接力播放。</p>
     <p xml:lang="zh-Hans">通过每周发现和雷达新歌等个性化歌单发掘新鲜好音乐，与好友协作编辑共享歌单，还能直接通过桌面媒体键与通知中心轻松控制播放。</p>
   </description>
@@ -48,6 +51,7 @@
       <caption xml:lang="es">Página de artista con canciones populares, discografía y controles de reproducción</caption>
       <caption xml:lang="fr">Page d'artiste avec titres populaires, discographie et commandes de lecture</caption>
       <caption xml:lang="ja">人気曲・ディスコグラフィ・再生コントロールを備えたアーティストページ</caption>
+      <caption xml:lang="ko">인기곡, 디스코그래피 및 재생 컨트롤이 표시된 아티스트 페이지</caption>
       <caption xml:lang="zh-Hans">包含热门曲目、专辑列表与播放控制的艺人页面</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +61,7 @@
       <caption xml:lang="es">Vista de la lista Discover Weekly con detalles del álbum y cola de reproducción</caption>
       <caption xml:lang="fr">Vue de la playlist Discover Weekly avec détails d'album et file d'attente</caption>
       <caption xml:lang="ja">アルバム詳細と再生キューを表示するDiscover Weeklyプレイリスト画面</caption>
+      <caption xml:lang="ko">앨범 정보와 재생 대기열 컨트롤을 갖춘 Discover Weekly 플레이리스트 화면</caption>
       <caption xml:lang="zh-Hans">展示专辑信息与播放队列的“每周发现”歌单视图</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -66,6 +71,7 @@
       <caption xml:lang="es">Página de pódcast con lista de episodios y progreso de escucha</caption>
       <caption xml:lang="fr">Page de podcast avec liste des épisodes et progression de lecture</caption>
       <caption xml:lang="ja">エピソード一覧と再生進捗を確認できるポッドキャスト番組ページ</caption>
+      <caption xml:lang="ko">에피소드 목록과 재생 진행률이 표시된 팟캐스트 프로그램 페이지</caption>
       <caption xml:lang="zh-Hans">带有剧集列表与收听进度的播客节目页面</caption>
     </screenshot>
   </screenshots>
@@ -87,7 +93,19 @@
       <description>
         <ul>
           <li>Updated to Spotify Desktop 1.3.4 from Spotify's official Linux repository.</li>
+          <li xml:lang="de">Auf Spotify Desktop 1.3.4 aus dem offiziellen Linux-Repository von Spotify aktualisiert.</li>
+          <li xml:lang="es">Actualizado a Spotify Desktop 1.3.4 desde el repositorio oficial de Spotify para Linux.</li>
+          <li xml:lang="fr">Mise à jour vers Spotify Desktop 1.3.4 depuis le dépôt Linux officiel de Spotify.</li>
+          <li xml:lang="ja">Spotify 公式 Linux リポジトリの Spotify Desktop 1.3.4 に更新。</li>
+          <li xml:lang="ko">Spotify 공식 Linux 저장소의 Spotify Desktop 1.3.4로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">从 Spotify 官方 Linux 软件源更新至 Spotify Desktop 1.3.4。</li>
           <li>Improved compatibility with modern system media codecs and desktop notification indicators.</li>
+          <li xml:lang="de">Verbesserte Kompatibilität mit modernen System-Medien-Codecs und Benachrichtigungsanzeigen auf dem Desktop.</li>
+          <li xml:lang="es">Mejor compatibilidad con los códecs multimedia modernos del sistema y los indicadores de notificación del escritorio.</li>
+          <li xml:lang="fr">Meilleure compatibilité avec les codecs multimédias système récents et les indicateurs de notification du bureau.</li>
+          <li xml:lang="ja">最新のシステムメディアコーデックおよびデスクトップ通知インジケーターとの互換性を改善。</li>
+          <li xml:lang="ko">최신 시스템 미디어 코덱과 데스크톱 알림 표시기 호환성을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">提升与现代系统媒体编解码器及桌面通知指示器的兼容性。</li>
         </ul>
       </description>
     </release>

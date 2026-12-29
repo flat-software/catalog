@@ -8,6 +8,7 @@
   <summary xml:lang="es">Navegador web minimalista y privado con Brave Shields y sin funciones superfluas</summary>
   <summary xml:lang="fr">Navigateur web minimaliste axé sur la vie privée avec Brave Shields, sans superflu</summary>
   <summary xml:lang="ja">Brave Shields搭載・余分な機能を省いたミニマルなプライバシー重視ブラウザ</summary>
+  <summary xml:lang="ko">불필요한 기능을 덜어내고 Brave Shields에 집중한 미니멀 개인정보 보호 브라우저</summary>
   <summary xml:lang="zh-Hans">内置 Brave Shields 且无冗余功能的极简隐私优先浏览器</summary>
   <developer id="com.brave">
     <name>Brave Software</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Disponible gratuitement sur Intel, AMD et ARM, avec un affichage net sur les écrans modernes, un stockage local chiffré des mots de passe et une protection solide de vos fichiers personnels.</p>
     <p xml:lang="ja">Brave Originは高速でプライベートなWebブラウジングに特化したミニマル版Braveです。暗号資産ウォレット、Rewards、VPN、ニュース、AI機能を省き、Brave Shieldsによる強力な広告・トラッカー・フィンガープリント対策を標準搭載しています。</p>
     <p xml:lang="ja">Intel・AMD・ARM のパソコン向けに無料で提供され、モダンなディスプレイでの高精細表示、暗号化されたローカルパスワード保存、個人ファイルの強固なプライバシー保護を備えています。</p>
+    <p xml:lang="ko">Brave Origin은 빠르고 안전한 웹 브라우징에만 집중한 간결한 미니멀 에디션 Brave 브라우저입니다. 암호화폐 지갑, 리워드, VPN, 뉴스, AI 같은 부가 기능을 걷어내고 Brave Shields의 광고·추적기·핑거프린팅 차단 기능을 기본 제공합니다.</p>
+    <p xml:lang="ko">Intel, AMD, ARM 컴퓨터에서 무료로 사용할 수 있으며 최신 디스플레이의 선명한 배율 조정, 암호화된 로컬 비밀번호 저장소, 개인 파일을 지키는 강력한 개인정보 보호 기능을 갖췄습니다.</p>
     <p xml:lang="zh-Hans">Brave Origin 是 Brave 推出的精简极简版本，专注于高速且注重隐私的网页浏览。默认内置 Brave Shields 广告、跟踪器与指纹拦截保护，并移除加密钱包、奖励、VPN、新闻与 AI 等多余功能。</p>
     <p xml:lang="zh-Hans">免费支持 Intel、AMD 与 ARM 电脑，提供现代显示器清晰渲染、本地加密密码存储以及可靠的个人文件隐私保护。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Nueva pestaña minimalista de Brave Origin con estadísticas de privacidad de Shields</caption>
       <caption xml:lang="fr">Nouvel onglet minimaliste de Brave Origin avec statistiques de protection Shields</caption>
       <caption xml:lang="ja">Shieldsのプライバシー保護統計を表示するミニマルなBrave Originの新しいタブ</caption>
+      <caption xml:lang="ko">기본 내장 Shields 개인정보 보호 통계를 보여 주는 미니멀한 Brave Origin 새 탭</caption>
       <caption xml:lang="zh-Hans">内置 Shields 隐私拦截统计的极简 Brave Origin 新标签页</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Navegación privada y Brave Search en modo claro sin desorden en la barra de herramientas</caption>
       <caption xml:lang="fr">Navigation privée et Brave Search en mode clair avec barre d'outils épurée</caption>
       <caption xml:lang="ja">余計なツールバー要素を排したライトモードでのプライベートなBrave Search検索</caption>
+      <caption xml:lang="ko">툴바 군더더기 없이 깔끔한 라이트 모드의 비공개 브라우징 및 Brave Search 화면</caption>
       <caption xml:lang="zh-Hans">浅色模式下简洁无冗余工具栏的隐私浏览与 Brave Search</caption>
     </screenshot>
   </screenshots>
@@ -68,8 +73,26 @@
       <description>
         <ul>
           <li>Updated to Chromium 159.0.8154.113 with upstream security fixes</li>
+          <li xml:lang="de">Auf Chromium 159.0.8154.113 mit aktuellen Sicherheitskorrekturen aktualisiert</li>
+          <li xml:lang="es">Actualizado a Chromium 159.0.8154.113 con correcciones de seguridad oficiales</li>
+          <li xml:lang="fr">Mise à jour vers Chromium 159.0.8154.113 avec les derniers correctifs de sécurité</li>
+          <li xml:lang="ja">セキュリティ修正を含む Chromium 159.0.8154.113 に更新</li>
+          <li xml:lang="ko">업스트림 보안 수정 사항이 반영된 Chromium 159.0.8154.113으로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">升级至 Chromium 159.0.8154.113，集成上游安全修复</li>
           <li>Hardened element picker to reject JavaScript rules and fixed Speedreader origin handling</li>
+          <li xml:lang="de">Elementauswahl gehärtet, um JavaScript-Regeln abzulehnen, und Ursprungsverarbeitung im Speedreader korrigiert</li>
+          <li xml:lang="es">Selector de elementos reforzado para rechazar reglas de JavaScript y gestión de origen corregida en Speedreader</li>
+          <li xml:lang="fr">Sélecteur d'éléments renforcé pour bloquer les règles JavaScript et correction de la gestion des origines dans Speedreader</li>
+          <li xml:lang="ja">要素ピッカーを強化して JavaScript ルールを拒否するよう変更し、Speedreader のオリジン処理を修正</li>
+          <li xml:lang="ko">요소 선택기(Element Picker)에서 JavaScript 규칙을 거부하도록 보안을 강화하고 Speedreader 원본(origin) 처리를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">加固元素选择器以拦截 JavaScript 规则，并修复 Speedreader 的来源处理问题</li>
           <li>Dual-arch Linux standalone builds for x86_64 and ARM64</li>
+          <li xml:lang="de">Eigenständige Linux-Builds für x86_64 und ARM64</li>
+          <li xml:lang="es">Compilaciones independientes para Linux en arquitecturas x86_64 y ARM64</li>
+          <li xml:lang="fr">Versions autonomes pour Linux x86_64 et ARM64</li>
+          <li xml:lang="ja">x86_64 および ARM64 向けの独立 Linux ビルドを提供</li>
+          <li xml:lang="ko">x86_64 및 ARM64용 듀얼 아키텍처 Linux 독립 빌드를 제공합니다.</li>
+          <li xml:lang="zh-Hans">提供 x86_64 与 ARM64 双架构 Linux 独立版本</li>
         </ul>
       </description>
     </release>

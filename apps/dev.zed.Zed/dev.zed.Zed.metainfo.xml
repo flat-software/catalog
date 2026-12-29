@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de código ultrarrápido y colaborativo escrito en Rust</summary>
   <summary xml:lang="fr">Éditeur de code haute performance et collaboratif écrit en Rust</summary>
   <summary xml:lang="ja">Rustで開発された高速・マルチプレイヤー対応コードエディタ</summary>
+  <summary xml:lang="ko">Rust로 만든 고성능 멀티플레이어 코드 에디터</summary>
   <summary xml:lang="zh-Hans">使用 Rust 打造的高性能多人协作代码编辑器</summary>
   <developer id="dev.zed">
     <name>Zed Industries</name>
@@ -29,6 +30,8 @@
     <p xml:lang="fr">Profitez des serveurs de langage intégrés, de la coloration syntaxique tree-sitter, de la recherche multi-tampons, de l'historique et des diffs Git visuels, du terminal intégré, de l'édition distante par SSH, des salons collaboratifs et d'assistants IA en option.</p>
     <p xml:lang="ja">ZedはRustでゼロから設計された次世代コードエディタです。瞬時の起動、低遅延なタイピング、大規模なコードベースでも滑らかなGPUアクセラレーション描画を実現します。</p>
     <p xml:lang="ja">Language Serverやtree-sitterシンタックスハイライト、プロジェクト全体のマルチバッファ検索、視覚的なGit履歴と差分表示、統合ターミナル、リモートSSH編集、共同編集チャンネル、任意のAIコーディング支援まで一つに備えています。</p>
+    <p xml:lang="ko">Zed는 즉각적인 실행, 지연 없는 타이핑, 대규모 코드베이스에서도 부드러운 120 FPS GPU 가속 렌더링을 목표로 처음부터 Rust로 설계한 차세대 코드 에디터입니다.</p>
+    <p xml:lang="ko">내장 언어 서버, Tree-sitter 구문 강조, 멀티버퍼 프로젝트 검색, 시각적 Git 기록 및 Diff, 통합 터미널, 원격 SSH 편집, 협업 채널, 선택형 AI 코딩 어시스턴트까지 끊김 없이 활용할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Zed 是基于 Rust 从零打造的新一代代码编辑器，提供瞬间启动、超低延迟输入，以及在大型代码库中依然流畅的 GPU 加速渲染体验。</p>
     <p xml:lang="zh-Hans">内置语言服务器、tree-sitter 语法高亮、跨项目多缓冲区搜索、可视化 Git 提交历史与差异对比、集成终端、远程 SSH 开发、多人协作频道以及可选的 AI 编程助手。</p>
   </description>
@@ -49,6 +52,7 @@
       <caption xml:lang="es">Editor de código con resaltado de sintaxis Rust y panel de proyecto en modo oscuro</caption>
       <caption xml:lang="fr">Éditeur de code avec coloration syntaxique Rust et panneau de projet en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのRustシンタックスハイライトとプロジェクトパネル</caption>
+      <caption xml:lang="ko">다크 모드의 Rust 구문 강조 코드 에디터와 프로젝트 패널</caption>
       <caption xml:lang="zh-Hans">深色模式下的 Rust 语法高亮编辑器与项目面板</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -58,6 +62,7 @@
       <caption xml:lang="es">Gráfico de commits de Git, historial de ramas y árbol del proyecto en modo claro</caption>
       <caption xml:lang="fr">Graphe de commits Git intégré, historique des branches et arborescence du projet en mode clair</caption>
       <caption xml:lang="ja">ライトモードのGitコミットグラフ、ブランチ履歴、プロジェクトツリー</caption>
+      <caption xml:lang="ko">라이트 모드의 내장 Git 커밋 그래프, 브랜치 기록, 프로젝트 트리</caption>
       <caption xml:lang="zh-Hans">浅色模式下的内置 Git 提交图、分支历史与项目文件树</caption>
     </screenshot>
   </screenshots>
@@ -78,8 +83,26 @@
       <description>
         <ul>
           <li>Added an action to open terminal output directly inside an editor buffer tab.</li>
+          <li xml:lang="de">Neue Aktion zum direkten Öffnen der Terminalausgabe in einem Editor-Buffer-Tab.</li>
+          <li xml:lang="es">Se añadió una acción para abrir la salida del terminal directamente en una pestaña de búfer del editor.</li>
+          <li xml:lang="fr">Ajout d'une action permettant d'ouvrir directement la sortie du terminal dans un onglet tampon de l'éditeur.</li>
+          <li xml:lang="ja">ターミナル出力をエディターのバッファータブで直接開くアクションを追加。</li>
+          <li xml:lang="ko">터미널 출력을 에디터 버퍼 탭에서 바로 여는 작업을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增可直接将终端输出在编辑器缓冲区标签页中打开的操作。</li>
           <li>Expanded Mermaid diagram support in Markdown preview and accelerated editing inside multibuffers.</li>
+          <li xml:lang="de">Erweiterte Mermaid-Diagrammunterstützung in der Markdown-Vorschau und schnelleres Bearbeiten in Multibuffern.</li>
+          <li xml:lang="es">Se amplió el soporte de diagramas Mermaid en la vista previa de Markdown y se aceleró la edición en multibúferes.</li>
+          <li xml:lang="fr">Prise en charge étendue des diagrammes Mermaid dans l'aperçu Markdown et édition accélérée dans les multitampons.</li>
+          <li xml:lang="ja">Markdown プレビューでの Mermaid 図対応を拡張し、マルチバッファー内での編集を高速化。</li>
+          <li xml:lang="ko">Markdown 미리보기의 Mermaid 다이어그램 지원을 확대하고 멀티버퍼 편집 속도를 높였습니다.</li>
+          <li xml:lang="zh-Hans">扩展 Markdown 预览中的 Mermaid 图表支持，并加快多缓冲区（Multibuffer）编辑速度。</li>
           <li>Added experimental controls for automatic npm package downloads and improved agent thread import and streaming performance.</li>
+          <li xml:lang="de">Experimentelle Optionen für automatische npm-Paketdownloads hinzugefügt sowie den Import und das Streaming von Agent-Threads beschleunigt.</li>
+          <li xml:lang="es">Se añadieron controles experimentales para la descarga automática de paquetes npm y se mejoró el rendimiento al importar y transmitir hilos de agentes.</li>
+          <li xml:lang="fr">Ajout de réglages expérimentaux pour le téléchargement automatique des paquets npm et amélioration des performances d'import et de streaming des fils d'agents.</li>
+          <li xml:lang="ja">npm パッケージ自動ダウンロードの実験的設定を追加し、エージェントスレッドのインポートとストリーミング性能を向上。</li>
+          <li xml:lang="ko">자동 npm 패키지 다운로드에 대한 실험적 제어 옵션을 추가하고 에이전트 스레드 가져오기 및 스트리밍 성능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">新增自动下载 npm 包的实验性控制项，并优化 Agent 对话线程的导入与流式输出性能。</li>
         </ul>
       </description>
     </release>
@@ -88,8 +111,26 @@
       <description>
         <ul>
           <li>Added a toolbar picker in single-file Git diffs to switch between uncommitted, unstaged, and staged changes.</li>
+          <li xml:lang="de">Auswahlmenü in der Symbolleiste von Einzeldatei-Git-Diffs hinzugefügt, um zwischen nicht committeten, nicht gestageten und gestageten Änderungen zu wechseln.</li>
+          <li xml:lang="es">Se añadió un selector en la barra de herramientas de diffs de Git de un solo archivo para alternar entre cambios sin confirmar, sin preparar y preparados.</li>
+          <li xml:lang="fr">Ajout d'un sélecteur dans la barre d'outils des diffs Git mono-fichier pour basculer entre les modifications non validées, non indexées et indexées.</li>
+          <li xml:lang="ja">単一ファイルの Git diff ツールバーに、未コミット・未ステージ・ステージ済みの変更を切り替えられるピッカーを追加。</li>
+          <li xml:lang="ko">단일 파일 Git Diff에서 미커밋·미스테이징·스테이징된 변경 사항을 전환할 수 있는 툴바 선택기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">单文件 Git 差异视图工具栏新增切换器，可快速查看未提交、未暂存与已暂存的更改。</li>
           <li>Added side-by-side comparison while previewing themes in the theme picker.</li>
+          <li xml:lang="de">Nebeneinander-Vergleich beim Durchblättern von Themes in der Theme-Auswahl hinzugefügt.</li>
+          <li xml:lang="es">Se incorporó una vista comparativa lado a lado al previsualizar temas en el selector de temas.</li>
+          <li xml:lang="fr">Ajout d'une comparaison côte à côte lors de l'aperçu des thèmes dans le sélecteur de thèmes.</li>
+          <li xml:lang="ja">テーマピッカーでプレビューする際の横並び比較表示を追加。</li>
+          <li xml:lang="ko">테마 선택기에서 테마를 미리 볼 때 나란히 비교하는 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">主题选择器新增预览时的并排对比视图。</li>
           <li>Improved scrolling smoothness with Git blame enabled and reduced memory usage across large repositories.</li>
+          <li xml:lang="de">Flüssigeres Scrollen bei aktiviertem Git Blame und geringerer Speicherverbrauch in großen Repositories.</li>
+          <li xml:lang="es">Desplazamiento más fluido con Git blame activado y menor uso de memoria en repositorios grandes.</li>
+          <li xml:lang="fr">Défilement plus fluide lorsque Git blame est activé et consommation mémoire réduite sur les grands dépôts.</li>
+          <li xml:lang="ja">Git blame 有効時のスクロールを滑らかにし、大規模リポジトリでのメモリ使用量を削減。</li>
+          <li xml:lang="ko">Git blame이 활성화된 상태의 스크롤 부드러움을 개선하고 대규모 저장소의 메모리 사용량을 줄였습니다.</li>
+          <li xml:lang="zh-Hans">提升开启 Git blame 时的滚动流畅度，并降低大型代码库的内存占用。</li>
         </ul>
       </description>
     </release>

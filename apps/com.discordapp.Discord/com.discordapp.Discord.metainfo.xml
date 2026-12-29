@@ -8,6 +8,7 @@
   <summary xml:lang="es">Chat de voz, video y texto para comunidades y amigos</summary>
   <summary xml:lang="fr">Discussion vocale, vidéo et écrite pour vos communautés et vos amis</summary>
   <summary xml:lang="ja">コミュニティや友だちと楽しむ音声・ビデオ・テキストチャット</summary>
+  <summary xml:lang="ko">커뮤니티와 친구들을 위한 음성, 영상, 텍스트 채팅 앱</summary>
   <summary xml:lang="zh-Hans">面向社区与好友的语音、视频和文字聊天应用</summary>
   <developer id="com.discord">
     <name>Discord Inc.</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Que vous écriviez à un proche ou que vous modériez une grande communauté, Discord rassemble fils de discussion, partage d'écran haute définition, audio avec réduction du bruit et rôles personnalisés dans une application de bureau réactive.</p>
     <p xml:lang="ja">Discordは、友人グループ、ゲームコミュニティ、学習サークル、クリエイティブチーム向けの無料チャットアプリです。話題ごとのチャンネルで会話を整理し、空いた時間に低遅延のボイスチャンネルへ参加したり、画面共有で一緒に観たり遊んだりできます。</p>
     <p xml:lang="ja">1対1のメッセージから大規模コミュニティの運営まで、スレッド機能、高画質な画面共有、ノイズ抑制付きボイスチャット、カスタムロールを軽快なデスクトップアプリひとつにまとめています。</p>
+    <p xml:lang="ko">Discord는 친구 모임, 게임 커뮤니티, 스터디 그룹, 크리에이티브 팀을 위한 무료 음성·영상·텍스트 채팅 앱입니다. 주제별 채널로 대화를 체계적으로 정리하고, 원할 때 언제든 저지연 음성 채널에 참여하거나 화면을 공유하며 함께 보고 플레이할 수 있습니다.</p>
+    <p xml:lang="ko">친구 한 명과의 대화부터 대규모 커뮤니티 운영까지, 텍스트 스레드, 고화질 화면 공유, 노이즈 억제 음성 채팅, 맞춤 역할 관리를 반응성 뛰어난 하나의 데스크톱 앱에서 모두 누릴 수 있습니다.</p>
     <p xml:lang="zh-Hans">Discord 是一款免费的语音、视频和文字聊天应用，适合好友小圈、游戏社区、学习小组和创意团队。你可以按主题划分频道整理对话，有空时随时加入低延迟语音频道，或共享屏幕与伙伴一起观看和畅玩。</p>
     <p xml:lang="zh-Hans">无论是与一位好友私聊，还是管理大型社区，Discord 都将文字话题串、高清屏幕共享、降噪语音聊天和自定义身份组整合在同一款流畅的桌面应用中。</p>
   </description>
@@ -47,6 +50,7 @@
       <caption xml:lang="es">Canales de servidor y chat comunitario en modo oscuro</caption>
       <caption xml:lang="fr">Salons de serveur et discussion communautaire en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのサーバーチャンネルとコミュニティチャット</caption>
+      <caption xml:lang="ko">다크 모드의 서버 채널과 커뮤니티 채팅 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的服务器频道与社区聊天</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -56,6 +60,7 @@
       <caption xml:lang="es">Canales de servidor y chat comunitario en modo claro</caption>
       <caption xml:lang="fr">Salons de serveur et discussion communautaire en mode clair</caption>
       <caption xml:lang="ja">ライトモードのサーバーチャンネルとコミュニティチャット</caption>
+      <caption xml:lang="ko">라이트 모드의 서버 채널과 커뮤니티 채팅 화면</caption>
       <caption xml:lang="zh-Hans">浅色模式下的服务器频道与社区聊天</caption>
     </screenshot>
   </screenshots>
@@ -80,7 +85,19 @@
       <description>
         <ul>
           <li>Updated the desktop client and bundled voice, Krisp noise suppression, spellcheck, and Rich Presence modules to release 1.0.177.</li>
+          <li xml:lang="de">Desktop-Client sowie die integrierten Module für Sprache, Krisp-Rauschunterdrückung, Rechtschreibprüfung und Rich Presence auf Version 1.0.177 aktualisiert.</li>
+          <li xml:lang="es">Se actualizó el cliente de escritorio y los módulos integrados de voz, supresión de ruido Krisp, corrector ortográfico y Rich Presence a la versión 1.0.177.</li>
+          <li xml:lang="fr">Mise à jour du client de bureau et des modules intégrés de voix, réduction de bruit Krisp, vérification orthographique et Rich Presence vers la version 1.0.177.</li>
+          <li xml:lang="ja">デスクトップクライアントおよび同梱の音声・Krisp ノイズ抑制・スペルチェック・Rich Presence モジュールを 1.0.177 に更新。</li>
+          <li xml:lang="ko">데스크톱 클라이언트와 내장 음성, Krisp 노이즈 억제, 맞춤법 검사, Rich Presence 모듈을 1.0.177 릴리스로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">将桌面客户端及内置语音、Krisp 降噪、拼写检查与 Rich Presence 模块更新至 1.0.177 版本。</li>
           <li>General stability, audio pipeline, and desktop integration improvements.</li>
+          <li xml:lang="de">Allgemeine Verbesserungen bei Stabilität, Audio-Pipeline und Desktop-Integration.</li>
+          <li xml:lang="es">Mejoras generales de estabilidad, procesamiento de audio e integración con el escritorio.</li>
+          <li xml:lang="fr">Améliorations générales de la stabilité, du traitement audio et de l'intégration au bureau.</li>
+          <li xml:lang="ja">全体的な安定性、オーディオ処理、デスクトップ連携を改善。</li>
+          <li xml:lang="ko">전반적인 안정성, 오디오 파이프라인 및 데스크톱 통합을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">整体提升稳定性、音频链路表现与桌面集成体验。</li>
         </ul>
       </description>
     </release>

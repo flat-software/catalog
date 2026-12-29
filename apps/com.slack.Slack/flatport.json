@@ -33,7 +33,72 @@
       "es": "Funciona sobre bibliotecas de sistema al día con imagen nítida en pantallas modernas y pantalla compartida lista para usar en Huddles. Mantiene privadas tus Descargas y carpetas personales accediendo solo a los archivos que eliges subir o guardar.",
       "fr": "S'appuie sur des bibliothèques système à jour avec un affichage net sur les écrans modernes et le partage d'écran prêt à l'emploi dans les appels d'équipe. Vos téléchargements et dossiers personnels restent privés : seuls les fichiers que vous choisissez sont partagés.",
       "ja": "最新のシステムライブラリ上で動作し、高精細ディスプレイでもくっきり表示。ハドルミーティングの画面共有もそのまま使え、ダウンロードや個人フォルダ全体には触れず選択したファイルだけを扱います。",
-      "zh-Hans": "基于最新系统库构建，在现代显示器上呈现清晰界面并开箱支持 Huddles 屏幕共享。仅访问你主动上传或保存的文件，保护下载目录和个人文件夹隐私。"
+      "zh-Hans": "基于最新系统库构建，在现代显示器上呈现清晰界面并开箱支持 Huddles 屏幕共享。仅访问你主动上传或保存的文件，保护下载目录和个人文件夹隐私。",
+      "ko": "최신 시스템 라이브러리를 기반으로 최신 디스플레이의 선명한 배율 조정과 허들 화면 공유가 바로 작동합니다. 직접 업로드하거나 저장할 파일에만 접근해 다운로드 및 개인 폴더를 안전하게 지킵니다."
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$7.25",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Team messaging with 90-day message history and 1:1 huddles.",
+          "summary_i18n": {
+            "de": "Team-Messaging mit 90 Tagen Nachrichtenverlauf und 1:1-Huddles.",
+            "es": "Mensajería para equipos con 90 días de historial y juntas 1 a 1.",
+            "fr": "Messagerie d'équipe avec 90 jours d'historique et appels rapides en duo.",
+            "ja": "90日間のメッセージ履歴と1対1ハドルを備えたチームチャット。",
+            "ko": "90일 메시지 기록과 1:1 허들을 지원하는 팀 메시징.",
+            "zh-Hans": "团队即时通讯，含 90 天消息记录与一对一语音交流。"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$7.25",
+          "period": "month",
+          "summary": "Per user billed annually; full history, unlimited apps, and group huddles.",
+          "summary_i18n": {
+            "de": "Pro Nutzer jährlich; voller Verlauf, unbegrenzte Apps und Gruppen-Huddles.",
+            "es": "Por usuario anual; historial completo, apps ilimitadas y juntas en grupo.",
+            "fr": "Par utilisateur (annuel) ; historique complet, apps illimitées et appels de groupe.",
+            "ja": "年額・1人あたり；全履歴閲覧、無制限アプリ連携、グループハドル。",
+            "ko": "연간 결제 기준 사용자당; 전체 기록, 무제한 앱 및 그룹 허들.",
+            "zh-Hans": "按年计费（每用户）；完整历史记录、无限应用集成与多人语音。"
+          },
+          "prices": {
+            "USD": "$7.25",
+            "EUR": "€6.75",
+            "GBP": "£5.75",
+            "JPY": "¥925"
+          }
+        },
+        {
+          "name": "Business+",
+          "amount": "$15",
+          "period": "month",
+          "summary": "Per user billed annually; SAML SSO and advanced admin controls.",
+          "summary_i18n": {
+            "de": "Pro Nutzer jährlich; SAML-SSO und erweiterte Admin-Werkzeuge.",
+            "es": "Por usuario anual; SAML SSO y herramientas avanzadas de administración.",
+            "fr": "Par utilisateur (annuel) ; SSO SAML et outils d'administration avancés.",
+            "ja": "年額・1人あたり；SAML SSOと高度な管理機能を提供。",
+            "ko": "연간 결제 기준 사용자당; SAML SSO 및 고급 관리자 도구.",
+            "zh-Hans": "按年计费（每用户）；含 SAML 单点登录与高级管理工具。"
+          },
+          "prices": {
+            "USD": "$15",
+            "EUR": "€15",
+            "GBP": "£12",
+            "JPY": "¥1,920"
+          }
+        }
+      ],
+      "url": "https://slack.com/pricing"
     },
     "screenshots": [
       "screenshots/01-workspace-dark.png",

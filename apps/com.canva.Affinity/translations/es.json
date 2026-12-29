@@ -9,5 +9,15 @@
     "Estudio Vector con rueda de color, controles de trazo y herramientas de ilustración",
     "Estudio Pixel para retoque fotográfico no destructivo, filtros en vivo e histograma RGB",
     "Estudio Layout para pliegos editoriales multipágina, páginas maestras y tipografía fluida"
-  ]
+  ],
+  "releases": {
+    "3.3.4.5118": [
+      "Correcciones de seguridad, mejoras de exportación y actualizaciones de estabilidad en los estudios Vector, Pixel y Layout:",
+      "• Se corrigieron vulnerabilidades de seguridad al analizar archivos PSD, TGA, EPS y .afphoto manipulados (CVE-2026-133510 a CVE-2026-133515).",
+      "• Se mejoró el rendimiento de carga en documentos que contienen copias incrustadas de otros documentos.",
+      "• Se corrigieron fallos en los ajustes preestablecidos de PDF Passthrough, exportaciones PNG deterministas, exportación PDF de patrones de tramado con trazo cero y posicionamiento de texto SVG.",
+      "• Se resolvieron cierres inesperados en Fusión HDR, Fusión de enfoque, edición de relleno y trazo en marcos de texto, la herramienta Contorno sobre símbolos y la colocación múltiple de RTF con Mayús+clic.",
+      "• Se restauraron los deslizadores de ajuste que faltaban en macros parametrizadas y la opción de impresión N-Up \"Rellenar última página\", junto con mejoras en el Scripting SDK y la localización."
+    ]
+  }
 }

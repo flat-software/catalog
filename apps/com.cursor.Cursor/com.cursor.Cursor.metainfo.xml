@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de código con IA para autocompletado contextual, ediciones directas y agentes de programación</summary>
   <summary xml:lang="fr">Éditeur de code assisté par IA avec complétion contextuelle, édition directe et agents de développement</summary>
   <summary xml:lang="ja">コードベースを理解する補完、インライン編集、コーディングエージェントを備えた AI コードエディター</summary>
+  <summary xml:lang="ko">코드베이스를 이해하는 자동 완성, 인라인 편집, 코딩 에이전트를 갖춘 AI 코드 에디터</summary>
   <summary xml:lang="zh-Hans">面向代码库理解的 AI 代码编辑器，支持智能补全、内联修改与编程智能体</summary>
   <developer id="com.cursor">
     <name>Anysphere, Inc.</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Conservez vos raccourcis, thèmes et extensions habituels tout en travaillant sur vos dossiers locaux ou en SSH distant, avec comparaison côte à côte avant d'appliquer chaque changement.</p>
     <p xml:lang="ja">Cursor はプロジェクト全体を理解する AI ネイティブなコードエディターで、コードの記述やリファクタリング、レビューを高速化します。Cursor Tab による複数行の補完予測やファイルへの質問に加え、複数ファイルにまたがる作業を対話型エージェントに任せることができます。</p>
     <p xml:lang="ja">使い慣れたキーバインドやテーマ、拡張機能をそのまま活かしつつ、ローカルフォルダや SSH リモート環境で快適に開発でき、変更適用前に差分をしっかり確認できます。</p>
+    <p xml:lang="ko">Cursor는 프로젝트 전체 맥락을 이해해 코드를 더 빠르게 작성하고 리팩터링하며 리뷰할 수 있도록 설계된 AI 네이티브 코드 에디터입니다. Cursor Tab으로 여러 줄 편집을 예측하고, 익숙하지 않은 파일에 대해 질문하거나, 규모가 큰 다중 파일 작업을 대화형 코딩 에이전트에 맡길 수 있습니다.</p>
+    <p xml:lang="ko">익숙한 단축키, 테마, 확장 프로그램을 그대로 유지한 채 로컬 폴더와 원격 SSH 작업 공간을 자유롭게 오가며, 변경 사항을 적용하기 전에 나란히 비교(diff) 화면으로 세밀하게 검토할 수 있습니다.</p>
     <p xml:lang="zh-Hans">Cursor 是一款原生融合 AI 能力的代码编辑器，能够理解整个项目上下文，帮助你更高效地编写、重构和审查代码。通过 Cursor Tab 预测多行修改，向不熟悉的代码文件提问，或将跨文件的复杂任务交给交互式编程智能体完成。</p>
     <p xml:lang="zh-Hans">保留你熟悉的快捷键、主题和扩展生态，流畅衔接本地文件夹与远程 SSH 工作区，并在应用变更前通过清晰的差异对比逐项确认。</p>
   </description>
@@ -42,6 +45,7 @@
       <caption xml:lang="es">Espacio de trabajo de Cursor en modo oscuro con explorador de archivos, editor de código y panel de chat con IA</caption>
       <caption xml:lang="fr">Espace de travail Cursor en mode sombre avec explorateur de fichiers, éditeur de code et panneau de discussion IA</caption>
       <caption xml:lang="ja">ファイルエクスプローラー、コードエディター、AI チャットパネルを備えたダークモードの Cursor ワークスペース</caption>
+      <caption xml:lang="ko">파일 탐색기, 코드 에디터, AI 채팅 패널이 배치된 다크 모드의 Cursor 작업 공간</caption>
       <caption xml:lang="zh-Hans">深色模式下的 Cursor 工作区，包含文件资源管理器、代码编辑器与 AI 对话面板</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -51,6 +55,7 @@
       <caption xml:lang="es">Sesión de agente de Cursor y revisión de cambios en vivo en modo claro</caption>
       <caption xml:lang="fr">Session d'agent Cursor et relecture des différences en direct en mode clair</caption>
       <caption xml:lang="ja">ライトモードでの Cursor エージェントセッションとライブ差分レビュー</caption>
+      <caption xml:lang="ko">라이트 모드의 Cursor 에이전트 세션과 실시간 변경 사항(diff) 리뷰 화면</caption>
       <caption xml:lang="zh-Hans">浅色模式下的 Cursor 智能体会话与实时代码差异审查</caption>
     </screenshot>
   </screenshots>
@@ -70,10 +75,34 @@
       <url type="details">https://cursor.com/changelog</url>
       <description>
         <p>Cursor 3.36.19 delivers refinements across the 3.36 release line for both x86_64 and ARM64 Linux desktops.</p>
+        <p xml:lang="de">Cursor 3.36.19 bringt Feinschliff für die 3.36-Versionsreihe auf x86_64- und ARM64-Linux-Desktops.</p>
+        <p xml:lang="es">Cursor 3.36.19 incorpora mejoras en toda la serie 3.36 para escritorios Linux x86_64 y ARM64.</p>
+        <p xml:lang="fr">Cursor 3.36.19 apporte plusieurs améliorations à la série 3.36 sur les postes Linux x86_64 et ARM64.</p>
+        <p xml:lang="ja">Cursor 3.36.19 では、x86_64 および ARM64 Linux デスクトップ向けに 3.36 系の各種改善を提供します。</p>
+        <p xml:lang="ko">Cursor 3.36.19는 x86_64 및 ARM64 Linux 데스크톱을 대상으로 3.36 릴리스 라인 전반의 개선 사항을 담고 있습니다.</p>
+        <p xml:lang="zh-Hans">Cursor 3.36.19 为 x86_64 与 ARM64 Linux 桌面带来 3.36 系列的多项体验打磨。</p>
         <ul>
           <li>Updated Model Context Protocol (MCP) server approval controls for project workspaces</li>
+          <li xml:lang="de">Aktualisierte Freigabesteuerung für Model-Context-Protocol-(MCP)-Server in Projekt-Arbeitsbereichen</li>
+          <li xml:lang="es">Controles de aprobación actualizados para servidores Model Context Protocol (MCP) en espacios de trabajo de proyectos</li>
+          <li xml:lang="fr">Contrôles d'approbation mis à jour pour les serveurs Model Context Protocol (MCP) dans les espaces de travail de projet</li>
+          <li xml:lang="ja">プロジェクトワークスペースにおける Model Context Protocol（MCP）サーバーの承認制御を更新</li>
+          <li xml:lang="ko">프로젝트 작업 공간의 MCP(Model Context Protocol) 서버 승인 제어 기능을 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新项目工作区中 Model Context Protocol（MCP）服务器的审批控制机制</li>
           <li>Improved agent workflows, collaboration integrations, and interface language coverage</li>
+          <li xml:lang="de">Verbesserte Agenten-Workflows, Integrationsfunktionen für die Zusammenarbeit und erweiterte Sprachabdeckung der Oberfläche</li>
+          <li xml:lang="es">Flujos de trabajo con agentes mejorados, integraciones de colaboración y mayor cobertura de idiomas en la interfaz</li>
+          <li xml:lang="fr">Workflows d'agents enrichis, intégrations collaboratives améliorées et couverture linguistique élargie de l'interface</li>
+          <li xml:lang="ja">エージェントワークフロー、コラボレーション連携、UI の対応言語カバレッジを改善</li>
+          <li xml:lang="ko">에이전트 워크플로, 협업 연동 기능 및 인터페이스 언어 지원 범위를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">优化智能体工作流、团队协作集成与界面语言覆盖范围</li>
           <li>General editor stability and performance improvements</li>
+          <li xml:lang="de">Allgemeine Verbesserungen bei Stabilität und Leistung des Editors</li>
+          <li xml:lang="es">Mejoras generales de estabilidad y rendimiento del editor</li>
+          <li xml:lang="fr">Améliorations générales de la stabilité et des performances de l'éditeur</li>
+          <li xml:lang="ja">エディタ全体の安定性とパフォーマンスを向上</li>
+          <li xml:lang="ko">전반적인 에디터 안정성과 성능을 향상했습니다.</li>
+          <li xml:lang="zh-Hans">全面提升编辑器的稳定性与运行性能</li>
         </ul>
       </description>
     </release>

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente privado de vídeo y música en streaming con recomendaciones locales</summary>
   <summary xml:lang="fr">Client vidéo et musique axé sur la vie privée avec recommandations locales</summary>
   <summary xml:lang="ja">ローカルおすすめエンジン搭載のプライバシー重視動画・音楽クライアント</summary>
+  <summary xml:lang="ko">로컬 추천 기능을 갖춘 개인정보 중심 동영상·음악 스트리밍 클라이언트</summary>
   <summary xml:lang="zh-Hans">内置本地推荐引擎的隐私优先视频与音乐流媒体客户端</summary>
   <developer id="io.github.aedev">
     <name>A-EDev</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Vos abonnements, playlists, historiques et recommandations FlowNeuro restent entièrement locaux sur votre appareil, avec une protection renforcée de vos dossiers personnels.</p>
     <p xml:lang="ja">FlowはTauriとWebKitGTKで構築された独立系のプライバシー重視動画・音楽デスクトップクライアントです。アカウント・広告・テレメトリなしで、チャプター・字幕・ピクチャインピクチャ対応の4K/8K動画再生や同期歌詞付き音楽モードを利用できます。</p>
     <p xml:lang="ja">登録チャンネル、プレイリスト、視聴履歴、FlowNeuro のおすすめはすべて端末内にローカル保存され、個人フォルダ全体へのアクセスなしでプライバシーを守ります。</p>
+    <p xml:lang="ko">Flow는 Tauri와 WebKitGTK로 만든 독립적인 개인정보 우선 동영상·음악 데스크톱 클라이언트입니다. 계정, 광고, 원격 수집 없이 챕터·자막·화면 속 화면(PiP)을 지원하는 최대 4K/8K 동영상을 감상하거나, 동기화된 가사가 표시되는 음악 모드로 전환할 수 있습니다.</p>
+    <p xml:lang="ko">구독 목록, 재생목록, 시청 기록, FlowNeuro 추천 데이터는 모두 기기 안에만 저장되며, 개인 폴더에 대한 광범위한 접근 권한 없이 프라이버시를 철저히 지킵니다.</p>
     <p xml:lang="zh-Hans">Flow 是一款基于 Tauri 与 WebKitGTK 构建的独立隐私优先桌面视频与音乐客户端。无需账号、无广告、无遥测，即可观看支持章节、字幕与画中画的 4K/8K 视频，或切换至带同步歌词的音乐模式。</p>
     <p xml:lang="zh-Hans">你的订阅、播放列表、观看记录与 FlowNeuro 推荐完全保存在本地设备上，严密保护隐私，无需请求访问整个个人文件夹。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Portada con recomendaciones calculadas localmente y sección Seguir viendo</caption>
       <caption xml:lang="fr">Fil d'accueil avec recommandations locales et section Reprendre la lecture</caption>
       <caption xml:lang="ja">ローカル計算のおすすめ動画と続きから視聴を表示するホームフィード</caption>
+      <caption xml:lang="ko">로컬에서 계산된 추천 콘텐츠와 이어 보기 항목이 표시된 홈 피드</caption>
       <caption xml:lang="zh-Hans">展示本地计算推荐与继续观看列表的主页动态</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Modo Música con filtros de estado de ánimo, Quick Picks y On Repeat</caption>
       <caption xml:lang="fr">Mode Musique avec filtres d'ambiance, Quick Picks et On Repeat</caption>
       <caption xml:lang="ja">ムードフィルター、Quick Picks、On Repeatを備えた音楽モード</caption>
+      <caption xml:lang="ko">무드 필터, 빠른 선곡, 반복 재생을 제공하는 음악 모드</caption>
       <caption xml:lang="zh-Hans">带有心情筛选、Quick Picks 与 On Repeat 的音乐模式</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Centro de control FlowNeuro que muestra el modelo local de recomendaciones</caption>
       <caption xml:lang="fr">Centre de contrôle FlowNeuro présentant le modèle de recommandation local</caption>
       <caption xml:lang="ja">オンデバイスおすすめモデルを管理するFlowNeuroコントロールセンター</caption>
+      <caption xml:lang="ko">온디바이스 추천 모델을 보여주는 FlowNeuro 제어 센터</caption>
       <caption xml:lang="zh-Hans">展示本地推荐模型的 FlowNeuro 控制中心</caption>
     </screenshot>
   </screenshots>
@@ -78,9 +84,33 @@
       <description>
         <ul>
           <li>Added multi-user Profiles (up to five local profiles with independent libraries and recommendations)</li>
+          <li xml:lang="de">Mehrbenutzer-Profile hinzugefügt (bis zu fünf lokale Profile mit eigenen Mediatheken und Empfehlungen).</li>
+          <li xml:lang="es">Se añadieron perfiles multiusuario (hasta cinco perfiles locales con bibliotecas y recomendaciones independientes).</li>
+          <li xml:lang="fr">Ajout des profils multi-utilisateurs (jusqu'à cinq profils locaux avec bibliothèques et recommandations indépendantes).</li>
+          <li xml:lang="ja">マルチユーザープロファイルを追加（独立したライブラリとおすすめを持つ最大 5 つのローカルプロファイル）。</li>
+          <li xml:lang="ko">다중 사용자 프로필을 추가했습니다(독립적인 라이브러리와 추천을 갖춘 로컬 프로필 최대 5개 지원).</li>
+          <li xml:lang="zh-Hans">新增多用户配置文件（最多支持 5 个本地档案，各自拥有独立媒体库与推荐内容）。</li>
           <li>Rebuilt Music player with synced Cadence lyrics, romanization, crossfade, and pill mini player</li>
+          <li xml:lang="de">Neu entwickelter Musikplayer mit synchronisierten Cadence-Songtexten, Romanisierung, Crossfade und kompaktem Pill-Miniplayer.</li>
+          <li xml:lang="es">Reproductor de música renovado con letras sincronizadas de Cadence, romanización, fundido encadenado y minirreproductor compacto.</li>
+          <li xml:lang="fr">Lecteur de musique entièrement repensé avec paroles synchronisées Cadence, romanisation, fondu enchaîné et mini-lecteur pilule.</li>
+          <li xml:lang="ja">同期 Cadence 歌詞、ローマ字表記、クロスフェード、ピル型ミニプレイヤーを備えた新しい音楽プレイヤーに刷新。</li>
+          <li xml:lang="ko">동기화된 Cadence 가사, 로마자 표기, 크로스페이드, 알약형 미니 플레이어로 음악 플레이어를 새롭게 개편했습니다.</li>
+          <li xml:lang="zh-Hans">全新重构音乐播放器，支持 Cadence 同步歌词、罗马音注音、淡入淡出无缝切换以及胶囊迷你播放器。</li>
           <li>Added 1440p/4K/8K playback with automatic codec fallback and live stream support</li>
+          <li xml:lang="de">Wiedergabe in 1440p, 4K und 8K mit automatischem Codec-Fallback sowie Livestream-Unterstützung hinzugefügt.</li>
+          <li xml:lang="es">Se incorporó reproducción en 1440p/4K/8K con cambio automático de códec y soporte para emisiones en directo.</li>
+          <li xml:lang="fr">Prise en charge de la lecture 1440p/4K/8K avec bascule automatique de codec et support des flux en direct.</li>
+          <li xml:lang="ja">自動コーデックフォールバック付きの 1440p/4K/8K 再生とライブ配信に対応。</li>
+          <li xml:lang="ko">자동 코덱 폴백이 적용된 1440p/4K/8K 재생과 실시간 스트림 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 1440p/4K/8K 高清播放（支持编解码器自动回退）与直播流播放。</li>
           <li>Added local media folders, Flow Recap, Android sync compatibility, and 33 interface languages</li>
+          <li xml:lang="de">Lokale Medienordner, Flow Recap, Synchronisierungskompatibilität mit Android und 33 Oberflächensprachen ergänzt.</li>
+          <li xml:lang="es">Se añadieron carpetas multimedia locales, Flow Recap, compatibilidad de sincronización con Android y 33 idiomas de interfaz.</li>
+          <li xml:lang="fr">Ajout des dossiers multimédias locaux, de Flow Recap, de la synchronisation avec Android et de 33 langues d'interface.</li>
+          <li xml:lang="ja">ローカルメディアフォルダ、Flow Recap、Android 同期互換、33 言語の UI を追加。</li>
+          <li xml:lang="ko">로컬 미디어 폴더, Flow Recap, Android 동기화 호환성 및 33개 인터페이스 언어를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增本地媒体文件夹、Flow Recap 年度回顾、Android 同步兼容及 33 种界面语言。</li>
         </ul>
       </description>
     </release>

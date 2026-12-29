@@ -8,6 +8,7 @@
   <summary xml:lang="es">Estudio de diseño de interfaces y prototipado de código abierto en Rust</summary>
   <summary xml:lang="fr">Studio de design d'interface et de prototypage open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソースUIデザイン・プロトタイピングスタジオ</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 인터페이스 디자인·프로토타이핑 스튜디오</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源界面设计与原型制作工作室</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Travaillez localement sur des archives .figcraft ouvertes avec import/export SVG, PNG, PDF, Sketch et .fig, inspectez le code prêt pour le développement, automatisez via la CLI ou collaborez en direct sur votre réseau local ou un serveur auto-hébergé.</p>
     <p xml:lang="ja">FigCraftは、フレーム、オートレイアウト、コンポーネントとバリアント、ベクターネットワーク、デザイン変数、クリック可能なプロトタイプを備えた純粋なRust製の高速オープンソースUIデザインツールです。</p>
     <p xml:lang="ja">ローカルの.figcraftファイルで作業し、SVG・PNG・PDF・Sketch・.figの入出力や開発向けコード検査、CLIによる自動化に対応。ローカルネットワークやセルフホストサーバーでのライブ共同編集も可能です。</p>
+    <p xml:lang="ko">FigCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 UI 디자인·프로토타이핑 도구로, 프레임, 오토 레이아웃, 컴포넌트와 배리언트, 벡터 네트워크, 디자인 변수, 클릭 가능한 프로토타입을 지원합니다.</p>
+    <p xml:lang="ko">로컬 .figcraft 파일로 작업하면서 SVG, PNG, PDF, Sketch, .fig 가져오기 및 내보내기와 개발자용 코드 스니펫 검사를 활용할 수 있으며, CLI 자동화는 물론 로컬 네트워크나 자체 호스팅 서버를 통한 실시간 협업도 지원합니다.</p>
     <p xml:lang="zh-Hans">FigCraft 是一款用纯 Rust 从零编写的高速开源界面设计与原型工具，支持画框、自动布局、组件与变体、矢量网络、设计变量以及可点击交互原型。</p>
     <p xml:lang="zh-Hans">可直接在本地编辑开放的 .figcraft 文档，支持导入导出 SVG、PNG、PDF、Sketch 与 .fig 文件，提供面向开发的代码检视与内置 CLI，并支持通过局域网或自建服务器进行实时协作。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de trabajo en modo oscuro editando pantallas móviles con auto layout, instancias de componentes y variables de tema</caption>
       <caption xml:lang="fr">Espace de travail sombre éditant des écrans mobiles avec mise en page automatique, instances de composants et variables de thème</caption>
       <caption xml:lang="ja">オートレイアウト、コンポーネントインスタンス、テーマ変数を備えたダークテーマのモバイルUI編集画面</caption>
+      <caption xml:lang="ko">오토 레이아웃, 컴포넌트 인스턴스, 테마 변수를 활용해 모바일 앱 화면을 편집하는 다크 작업 공간</caption>
       <caption xml:lang="zh-Hans">深色模式工作区，使用自动布局、组件实例与主题变量编辑移动端界面</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Espacio de trabajo en modo claro mostrando un panel de analítica adaptable con cuadrícula de columnas e inspector de diseño</caption>
       <caption xml:lang="fr">Espace de travail clair affichant un tableau de bord analytique adaptatif avec grille de colonnes et inspecteur Design</caption>
       <caption xml:lang="ja">カラムグリッドとデザインインスペクタを表示するライトテーマのダッシュボード編集画面</caption>
+      <caption xml:lang="ko">컬럼 그리드와 디자인 인스펙터가 표시된 반응형 분석 대시보드 라이트 작업 공간</caption>
       <caption xml:lang="zh-Hans">浅色模式工作区，展示带列网格与设计检视面板的响应式数据分析仪表盘</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Biblioteca de sistema de diseño con conjuntos de componentes, propiedades de variantes y miniaturas en vivo</caption>
       <caption xml:lang="fr">Bibliothèque de design system avec jeux de composants, propriétés de variantes et aperçus en direct dans le panneau Assets</caption>
       <caption xml:lang="ja">コンポーネントセット、バリアント設定、ライブサムネイルを表示するデザインシステム画面</caption>
+      <caption xml:lang="ko">컴포넌트 세트, 배리언트 속성, 실시간 에셋 썸네일이 구성된 디자인 시스템 라이브러리</caption>
       <caption xml:lang="zh-Hans">包含组件集、变体属性与实时缩略图资源面板的设计系统库</caption>
     </screenshot>
   </screenshots>
@@ -84,6 +90,12 @@
       <url>https://github.com/storytold/figcraft/releases/tag/v0.21.0</url>
       <description>
         <p>FigCraft v0.21.0 adds drag-and-drop variable reordering, refined marquee selection and layers tree dropping, mind-map child node handles, vector cut closing, and hardened collaboration token redaction.</p>
+        <p xml:lang="de">FigCraft v0.21.0 ergänzt das Umsortieren von Variablen per Drag-and-Drop, präzisiert Auswahlrahmen und das Ablegen im Ebenenbaum, führt Kindknoten-Griffe für Mindmaps sowie das Schließen geschnittener Vektorpfade ein und härtet die Schwärzung von Kollaborations-Tokens.</p>
+        <p xml:lang="es">FigCraft v0.21.0 incorpora reordenación de variables mediante arrastrar y soltar, selección por marco y colocación en el árbol de capas más precisas, tiradores para nodos hijos en mapas mentales, cierre de cortes vectoriales y ocultación reforzada de tokens de colaboración.</p>
+        <p xml:lang="fr">FigCraft v0.21.0 ajoute la réorganisation des variables par glisser-déposer, affine la sélection par rectangle et le dépôt dans l'arborescence des calques, introduit des poignées de nœuds enfants pour les cartes mentales, la fermeture des coupes vectorielles et un masquage renforcé des jetons de collaboration.</p>
+        <p xml:lang="ja">FigCraft v0.21.0では、ドラッグ＆ドロップでの変数並び替え、範囲選択とレイヤーツリーへのドロップ精度向上、マインドマップの子ノードハンドル、ベクターカットのパス閉じ機能、コラボレーション用トークンの秘匿化強化を追加しました。</p>
+        <p xml:lang="ko">FigCraft v0.21.0에서는 드래그 앤 드롭 변수 순서 변경, 개선된 영역 선택 및 레이어 트리 드롭, 마인드맵 하위 노드 핸들, 벡터 컷 닫기 기능과 강화된 협업 토큰 마스킹을 추가했습니다.</p>
+        <p xml:lang="zh-Hans">FigCraft v0.21.0 新增拖拽调整变量顺序、优化框选与图层树拖放体验、支持思维导图子节点手柄与矢量裁切自动闭合，并强化了协作令牌的脱敏保护。</p>
       </description>
     </release>
   </releases>

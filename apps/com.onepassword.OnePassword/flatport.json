@@ -29,6 +29,53 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "subscription",
+      "free_tier": false,
+      "headline": {
+        "amount": "$3.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Individual",
+          "amount": "$3.99",
+          "period": "month",
+          "summary": "Billed annually at $47.88/yr after a 14-day free trial.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet (47,88 $/Jahr) nach 14 Tagen kostenlosem Test.",
+            "es": "Facturación anual de $47,88/año tras 14 días de prueba gratuita.",
+            "fr": "Facturé 47,88 $/an après un essai gratuit de 14 jours.",
+            "ja": "14日間無料トライアル後、年額$47.88で請求。",
+            "ko": "14일 무료 체험 후 연간 $47.88 결제.",
+            "zh-Hans": "14 天免费试用后按年计费（$47.88/年）。"
+          },
+          "prices": {
+            "USD": "$3.99",
+            "EUR": "€3.65"
+          }
+        },
+        {
+          "name": "Families",
+          "amount": "$5.99",
+          "period": "month",
+          "summary": "Up to 5 family members with shared vaults, billed annually at $71.88/yr.",
+          "summary_i18n": {
+            "de": "Bis zu 5 Familienmitglieder mit geteilten Tresoren, jährlich 71,88 $/Jahr.",
+            "es": "Hasta 5 familiares con bóvedas compartidas, facturación anual de $71,88/año.",
+            "fr": "Jusqu'à 5 membres avec coffres partagés, facturé 71,88 $/an.",
+            "ja": "最大5人の家族で共有保管庫を利用可能（年額$71.88）。",
+            "ko": "공유 금고를 포함한 최대 5인 가족 플랜(연 $71.88).",
+            "zh-Hans": "最多 5 名家庭成员共享保险库，按年计费（$71.88/年）。"
+          },
+          "prices": {
+            "USD": "$5.99",
+            "EUR": "€5.75"
+          }
+        }
+      ],
+      "url": "https://1password.com/pricing"
+    },
     "screenshots": [
       "screenshots/01-vault-dark.png",
       "screenshots/02-vault-light.png",

@@ -8,6 +8,7 @@
   <summary xml:lang="es">Comparte archivos y mensajes con dispositivos cercanos en tu red local</summary>
   <summary xml:lang="fr">Partagez des fichiers et des messages avec les appareils proches sur votre réseau local</summary>
   <summary xml:lang="ja">ローカルネットワーク経由で近くのデバイスとファイルやメッセージを共有</summary>
+  <summary xml:lang="ko">로컬 네트워크로 주변 기기와 파일 및 메시지를 간편하게 공유</summary>
   <summary xml:lang="zh-Hans">通过局域网与附近设备共享文件和消息</summary>
   <developer id="org.localsend">
     <name>LocalSend</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Les transferts utilisent un chiffrement TLS de bout en bout et fonctionnent de manière fluide entre Linux, macOS, Windows, Android et iOS.</p>
     <p xml:lang="ja">LocalSendは、インターネット接続や外部サーバーを使わずに、ローカルのWi-Fiまたは有線LAN経由で近くのデバイスとファイル・フォルダ・テキストを共有できるオープンソースのクロスプラットフォームツールです。</p>
     <p xml:lang="ja">転送はTLSでエンドツーエンド暗号化され、Linux、macOS、Windows、Android、iOS間でシームレスに動作します。</p>
+    <p xml:lang="ko">LocalSend는 인터넷 연결이나 외부 서버 없이 로컬 Wi-Fi 또는 유선 네트워크를 통해 주변 기기와 파일, 폴더, 텍스트를 주고받을 수 있는 무료 오픈소스 크로스 플랫폼 도구입니다.</p>
+    <p xml:lang="ko">전송 시 즉석에서 생성된 인증서를 활용한 종단 간 TLS 암호화를 적용하며, Linux, macOS, Windows, Android, iOS 전반에서 매끄럽게 동작합니다.</p>
     <p xml:lang="zh-Hans">LocalSend 是一款免费开源的跨平台工具，无需互联网连接或第三方服务器，即可通过本地 Wi-Fi 或以太网与附近设备共享文件、文件夹和文本。</p>
     <p xml:lang="zh-Hans">所有传输均采用端到端 TLS 加密，并在 Linux、macOS、Windows、Android 与 iOS 之间无缝协作。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Pantalla de recepción en modo oscuro lista para transferencias locales rápidas</caption>
       <caption xml:lang="fr">Écran de réception en mode sombre prêt pour des transferts locaux rapides</caption>
       <caption xml:lang="ja">高速なローカルネットワーク受信に対応したダークモード待機画面</caption>
+      <caption xml:lang="ko">빠른 로컬 네트워크 전송을 대기 중인 다크 모드 수신 화면</caption>
       <caption xml:lang="zh-Hans">用于局域网高速文件接收的深色模式接收界面</caption>
     </screenshot>
   </screenshots>
@@ -58,6 +62,12 @@
       <url>https://github.com/localsend/localsend/releases/tag/v1.19.1</url>
       <description>
         <p>LocalSend 1.19.1 with stability improvements and cross-platform local transfer fixes.</p>
+        <p xml:lang="de">LocalSend 1.19.1 mit Stabilitätsverbesserungen und Korrekturen für plattformübergreifende lokale Übertragungen.</p>
+        <p xml:lang="es">LocalSend 1.19.1 con mejoras de estabilidad y correcciones en las transferencias locales entre plataformas.</p>
+        <p xml:lang="fr">LocalSend 1.19.1 apporte des gains de stabilité et des correctifs pour les transferts locaux multiplateformes.</p>
+        <p xml:lang="ja">安定性の向上とクロスプラットフォームのローカル転送修正を含む LocalSend 1.19.1 です。</p>
+        <p xml:lang="ko">안정성 개선과 크로스 플랫폼 로컬 전송 오류 수정이 포함된 LocalSend 1.19.1 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">LocalSend 1.19.1 带来稳定性提升，并修复了跨平台局域网传输中的多项问题。</p>
       </description>
     </release>
   </releases>

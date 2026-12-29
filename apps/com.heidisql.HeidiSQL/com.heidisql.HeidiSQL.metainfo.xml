@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente de bases de datos SQL para MariaDB, MySQL, PostgreSQL, SQL Server y SQLite</summary>
   <summary xml:lang="fr">Client SQL pour MariaDB, MySQL, PostgreSQL, SQL Server et SQLite</summary>
   <summary xml:lang="ja">MariaDB・MySQL・PostgreSQL・SQL Server・SQLite対応SQLデータベースクライアント</summary>
+  <summary xml:lang="ko">MariaDB, MySQL, PostgreSQL, SQL Server, SQLite용 SQL 데이터베이스 클라이언트</summary>
   <summary xml:lang="zh-Hans">适用于 MariaDB、MySQL、PostgreSQL、SQL Server 和 SQLite 的 SQL 数据库客户端</summary>
   <developer id="com.heidisql">
     <name>Ansgar Becker</name>
@@ -29,6 +30,8 @@
     <p xml:lang="fr">Fonctionne nativement sous Linux pour Intel, AMD et ARM avec prise en charge intégrée de MariaDB, PostgreSQL, SQL Server et des tunnels SSH, tout en protégeant vos dossiers personnels.</p>
     <p xml:lang="ja">HeidiSQLはMariaDB、MySQL、PostgreSQL、Microsoft SQL Server、SQLiteに対応する高速で軽量なオープンソースSQLクライアントです。グリッド上での直接編集、スキーマ設計、シンタックスハイライト付きSQLクエリ実行、SQL/CSV/HTML/XML/JSONエクスポートを行えます。</p>
     <p xml:lang="ja">Intel・AMD・ARM の Linux でネイティブに動作し、MariaDB・PostgreSQL・SQL Server・SSH トンネルを標準サポート。選んだファイルのみにアクセスして個人フォルダを守ります。</p>
+    <p xml:lang="ko">HeidiSQL은 MariaDB, MySQL, PostgreSQL, Microsoft SQL Server, SQLite를 지원하는 빠르고 가벼운 오픈소스 데스크톱 클라이언트입니다. 테이블 데이터를 인라인으로 탐색·편집하고 스키마를 설계하며, 구문 강조 SQL 쿼리를 실행해 결과를 SQL, CSV, HTML, XML, JSON 형식으로 내보낼 수 있습니다.</p>
+    <p xml:lang="ko">MariaDB, PostgreSQL, SQL Server 및 SSH 터널 지원을 기본 내장해 Intel, AMD, ARM Linux 컴퓨터에서 네이티브로 실행되며, 직접 선택한 파일에만 접근해 개인 폴더를 안전하게 지킵니다.</p>
     <p xml:lang="zh-Hans">HeidiSQL 是一款快速轻量的开源桌面数据库客户端，支持 MariaDB、MySQL、PostgreSQL、Microsoft SQL Server 和 SQLite。支持表格数据内联编辑、表结构设计、语法高亮 SQL 查询以及导出为 SQL、CSV、HTML、XML 或 JSON。</p>
     <p xml:lang="zh-Hans">原生运行于 Intel、AMD 与 ARM 平台的 Linux 系统，内置 MariaDB、PostgreSQL、SQL Server 与 SSH 隧道支持，仅访问你主动选择的文件，守护个人目录隐私。</p>
   </description>
@@ -40,6 +43,7 @@
       <caption xml:lang="es">Editor de consultas SQL, árbol de bases de datos y cuadrícula de resultados en modo oscuro en Linux</caption>
       <caption xml:lang="fr">Éditeur de requêtes SQL, arborescence des bases et grille de résultats en mode sombre sous Linux</caption>
       <caption xml:lang="ja">LinuxダークモードでのSQLクエリエディタ、データベースツリー、結果グリッド</caption>
+      <caption xml:lang="ko">Linux 다크 모드의 SQL 쿼리 편집기, 데이터베이스 트리 및 결과 그리드</caption>
       <caption xml:lang="zh-Hans">Linux 深色模式下的 SQL 查询编辑器、数据库树与结果网格</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -49,6 +53,7 @@
       <caption xml:lang="es">Cuadrícula de datos con filtrado integrado y editor de texto JSON en modo claro</caption>
       <caption xml:lang="fr">Grille de données avec filtrage intégré et éditeur de texte JSON en mode clair</caption>
       <caption xml:lang="ja">ライトモードでのテーブルデータグリッド、フィルタリング、JSONテキストエディタ</caption>
+      <caption xml:lang="ko">인라인 필터링과 JSON 텍스트 편집기를 갖춘 라이트 모드의 테이블 데이터 그리드</caption>
       <caption xml:lang="zh-Hans">浅色模式下带有内联筛选和 JSON 文本编辑器的数据表网格</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -58,6 +63,7 @@
       <caption xml:lang="es">Editor de estructura de tablas con columnas, índices y registro SQL</caption>
       <caption xml:lang="fr">Éditeur de structure de table avec colonnes, index et journal SQL</caption>
       <caption xml:lang="ja">カラム定義、インデックス、SQLログを備えたテーブル構造エディタ</caption>
+      <caption xml:lang="ko">컬럼 정의, 인덱스 및 SQL 로그를 보여 주는 테이블 구조 편집기</caption>
       <caption xml:lang="zh-Hans">展示列定义、索引与实时 SQL 日志的表结构编辑器</caption>
     </screenshot>
   </screenshots>
@@ -80,9 +86,33 @@
       <description>
         <ul>
           <li>Added Iconify icon pack and database last update date display</li>
+          <li xml:lang="de">Iconify-Symbolpaket sowie Anzeige des Datums der letzten Datenbankaktualisierung hinzugefügt</li>
+          <li xml:lang="es">Se añadió el paquete de iconos Iconify y la visualización de la última fecha de actualización de la base de datos</li>
+          <li xml:lang="fr">Ajout du pack d'icônes Iconify et affichage de la date de dernière mise à jour des bases de données</li>
+          <li xml:lang="ja">Iconify アイコンパックとデータベース最終更新日の表示を追加</li>
+          <li xml:lang="ko">Iconify 아이콘 팩과 데이터베이스 최종 업데이트 날짜 표시 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Iconify 图标包与数据库最后更新日期显示</li>
           <li>Added MS SQL Server connection support via ODBC with encryption settings</li>
+          <li xml:lang="de">Verbindung zu MS SQL Server über ODBC inklusive Verschlüsselungseinstellungen unterstützt</li>
+          <li xml:lang="es">Se incorporó compatibilidad de conexión con MS SQL Server mediante ODBC con opciones de cifrado</li>
+          <li xml:lang="fr">Prise en charge des connexions MS SQL Server via ODBC avec réglages de chiffrement</li>
+          <li xml:lang="ja">暗号化設定を備えた ODBC 経由の MS SQL Server 接続に対応</li>
+          <li xml:lang="ko">암호화 설정을 지원하는 ODBC 기반 MS SQL Server 연결 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增通过 ODBC 连接 MS SQL Server 的支持，并可配置加密选项</li>
           <li>Offered session import from previous versions in an empty session manager</li>
+          <li xml:lang="de">Import von Sitzungen aus früheren Versionen in einem leeren Sitzungsmanager angeboten</li>
+          <li xml:lang="es">Opción para importar sesiones de versiones anteriores cuando el gestor de sesiones está vacío</li>
+          <li xml:lang="fr">Proposition d'importer les sessions d'anciennes versions lorsque le gestionnaire de sessions est vide</li>
+          <li xml:lang="ja">空のセッションマネージャーから旧バージョンのセッションをインポートする機能を提供</li>
+          <li xml:lang="ko">비어 있는 세션 관리자에서 이전 버전의 세션을 가져올 수 있도록 지원합니다.</li>
+          <li xml:lang="zh-Hans">在空的会话管理器中提供从旧版本导入会话的引导选项</li>
           <li>Native dual-arch Linux Qt6 builds for x86_64 and ARM64</li>
+          <li xml:lang="de">Native Linux-Qt6-Builds für x86_64 und ARM64</li>
+          <li xml:lang="es">Compilaciones nativas de Linux con Qt6 para x86_64 y ARM64</li>
+          <li xml:lang="fr">Versions Linux natives Qt6 pour x86_64 et ARM64</li>
+          <li xml:lang="ja">x86_64・ARM64 両対応のネイティブ Linux Qt6 ビルド</li>
+          <li xml:lang="ko">x86_64 및 ARM64용 네이티브 듀얼 아키텍처 Linux Qt6 빌드를 제공합니다.</li>
+          <li xml:lang="zh-Hans">提供原生 Qt6 的 x86_64 与 ARM64 双架构 Linux 版本</li>
         </ul>
       </description>
     </release>

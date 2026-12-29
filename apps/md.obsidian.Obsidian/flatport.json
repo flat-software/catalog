@@ -29,6 +29,81 @@
   },
   "store": {
     "why_flatport": "Tested on real Linux hardware for Intel, AMD, and ARM computers, with crisp display scaling and automatic updates alongside your other apps. Access is limited to your Documents folder instead of your entire personal directory.",
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$4",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full local Markdown knowledge base for personal and commercial use.",
+          "summary_i18n": {
+            "de": "Vollständige lokale Markdown-Wissensdatenbank für Privat und Beruf.",
+            "es": "Base de conocimiento Markdown local completa para uso personal y comercial.",
+            "fr": "Base de connaissances Markdown locale complète pour usage personnel et pro.",
+            "ja": "個人・商用どちらも無料で使えるローカルMarkdownナレッジベース。",
+            "ko": "개인 및 상업적 용도로 무료 사용하는 로컬 Markdown 지식 베이스.",
+            "zh-Hans": "个人与商业均免费使用的完整本地 Markdown 知识库。"
+          }
+        },
+        {
+          "name": "Sync Standard",
+          "amount": "$4",
+          "period": "month",
+          "summary": "Billed annually; end-to-end encrypted cross-device vault sync.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; verschlüsselte Synchronisierung zwischen Geräten.",
+            "es": "Facturación anual; sincronización cifrada de bóvedas entre dispositivos.",
+            "fr": "Facturation annuelle ; synchronisation chiffrée de vos coffres entre appareils.",
+            "ja": "年額払い；エンドツーエンド暗号化のクロスデバイスVault同期。",
+            "ko": "연간 결제; 종단간 암호화 기기 간 보관함 동기화 지원.",
+            "zh-Hans": "按年计费；端到端加密的跨设备笔记库同步。"
+          },
+          "prices": {
+            "USD": "$4"
+          }
+        },
+        {
+          "name": "Sync Plus",
+          "amount": "$8",
+          "period": "month",
+          "summary": "Billed annually; larger vaults, bigger files, and 1-year version history.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; größere Tresore und 1 Jahr Versionsverlauf.",
+            "es": "Facturación anual; bóvedas más grandes e historial de versiones de 1 año.",
+            "fr": "Facturation annuelle ; coffres plus grands et historique d'un an.",
+            "ja": "年額払い；大容量Vaultと1年間のバージョン履歴に対応。",
+            "ko": "연간 결제; 대용량 보관함 및 1년 버전 기록 지원.",
+            "zh-Hans": "按年计费；更大同步容量与 1 年版本历史记录。"
+          },
+          "prices": {
+            "USD": "$8"
+          }
+        },
+        {
+          "name": "Publish",
+          "amount": "$8",
+          "period": "month",
+          "summary": "Billed annually; publish selected notes as a hosted website.",
+          "summary_i18n": {
+            "de": "Jährlich abgerechnet; ausgewählte Notizen direkt als Website veröffentlichen.",
+            "es": "Facturación anual; publica tus notas como un sitio web alojado.",
+            "fr": "Facturation annuelle ; publiez vos notes sous forme de site web hébergé.",
+            "ja": "年額払い；選んだノートをホスト型ウェブサイトとして公開。",
+            "ko": "연간 결제; 선택한 노트를 호스팅 웹사이트로 게시.",
+            "zh-Hans": "按年计费；将选定笔记一键发布为托管网站。"
+          },
+          "prices": {
+            "USD": "$8"
+          }
+        }
+      ],
+      "url": "https://obsidian.md/pricing"
+    },
     "screenshots": [
       "screenshots/workspace.png",
       "screenshots/canvas.png",
@@ -39,7 +114,8 @@
       "de": "Auf echter Linux-Hardware für Intel-, AMD- und ARM-Computer getestet, mit gestochen scharfer Darstellung und automatischen Updates zusammen mit deinen anderen Apps. Der Zugriff bleibt auf deinen Dokumente-Ordner beschränkt statt auf dein gesamtes Benutzerverzeichnis.",
       "es": "Probado en equipos Linux reales para Intel, AMD y ARM, con una visualización nítida y actualizaciones automáticas junto con tus demás apps. El acceso se limita a tu carpeta Documentos en lugar de toda tu carpeta personal.",
       "ja": "Intel・AMD・ARM の Linux 実機で検証済み。くっきりした高精細表示と他のアプリと一緒の自動更新に対応し、アクセス範囲もホーム全体ではなくドキュメントフォルダのみに絞っています。",
-      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，支持清晰的高分屏显示并随其他应用自动更新。文件访问范围仅限于“文档”文件夹，无需触及你的整个个人目录。"
+      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，支持清晰的高分屏显示并随其他应用自动更新。文件访问范围仅限于“文档”文件夹，无需触及你的整个个人目录。",
+      "ko": "Intel, AMD, ARM 기반 실제 Linux 하드웨어에서 검증되었으며, 선명한 화면 배율과 다른 앱과 함께 제공되는 자동 업데이트를 지원합니다. 접근 권한은 전체 개인 폴더가 아닌 문서 폴더로만 제한됩니다."
     }
   }
 }

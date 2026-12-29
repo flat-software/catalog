@@ -27,6 +27,64 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$79",
+        "period": "from-year"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full API client for personal and non-commercial use.",
+          "summary_i18n": {
+            "de": "Vollständiger API-Client für private und nicht-kommerzielle Nutzung.",
+            "es": "Cliente API completo para uso personal y no comercial.",
+            "fr": "Client API complet pour un usage personnel et non commercial.",
+            "ja": "個人利用および非商用利用向けのフル機能APIクライアント。",
+            "ko": "개인 및 비상업적 용도를 위한 전체 기능 API 클라이언트.",
+            "zh-Hans": "面向个人与非商业用途的完整 API 客户端。"
+          }
+        },
+        {
+          "name": "Individual",
+          "amount": "$79",
+          "period": "year",
+          "summary": "Commercial license for a single developer using Yaak at work.",
+          "summary_i18n": {
+            "de": "Kommerzielle Lizenz für einzelne Entwickler im beruflichen Einsatz.",
+            "es": "Licencia comercial para un desarrollador que usa Yaak en el trabajo.",
+            "fr": "Licence commerciale individuelle pour utiliser Yaak au travail.",
+            "ja": "業務でYaakを利用する個人開発者向けの商用ライセンス。",
+            "ko": "업무용으로 Yaak을 사용하는 개인 개발자용 상업 라이선스.",
+            "zh-Hans": "供单名开发者在工作场景使用的商业授权。"
+          },
+          "prices": {
+            "USD": "$79"
+          }
+        },
+        {
+          "name": "Business",
+          "amount": "$149",
+          "period": "year",
+          "summary": "Commercial team license with shared billing and organization seats.",
+          "summary_i18n": {
+            "de": "Kommerzielle Teamlizenz mit zentraler Abrechnung und Unternehmensplätzen.",
+            "es": "Licencia comercial para equipos con facturación centralizada.",
+            "fr": "Licence commerciale d'équipe avec facturation centralisée.",
+            "ja": "チーム向けの商用ライセンスと組織向けシート管理。",
+            "ko": "통합 결제 및 조직 좌석 관리를 포함한 팀용 상업 라이선스.",
+            "zh-Hans": "面向团队的商业授权，支持统一账单与企业席位管理。"
+          },
+          "prices": {
+            "USD": "$149"
+          }
+        }
+      ],
+      "url": "https://yaak.app/pricing"
+    },
     "screenshots": [
       "screenshots/screenshot1.png",
       "screenshots/screenshot2.png",

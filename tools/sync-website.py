@@ -216,7 +216,7 @@ def png_size(path: Path) -> int:
     return min(dims) if dims else 0
 
 
-SUPPORTED_STORE_LOCALES = ("en", "fr", "de", "es", "ja", "zh-Hans")
+SUPPORTED_STORE_LOCALES = ("en", "fr", "de", "es", "ja", "ko", "zh-Hans")
 PRIMARY_PNG_RE = re.compile(r"^(?:icon)?\d+\.png$", re.IGNORECASE)
 DESKTOP_KEY_LOCALE_RE = re.compile(r"^([A-Za-z0-9-]+)\[([^\]]+)\]$")
 
@@ -267,10 +267,10 @@ def normalize_desktop_locale(raw: str) -> tuple[str, int] | None:
         return ("zh-Hans", 1)
     if lower.startswith("zh-"):
         return None
-    if lower in ("en", "fr", "de", "es", "ja"):
+    if lower in ("en", "fr", "de", "es", "ja", "ko"):
         return (lower, 2)
     base = lower.split("-", 1)[0]
-    if base in ("en", "fr", "de", "es", "ja"):
+    if base in ("en", "fr", "de", "es", "ja", "ko"):
         return (base, 1)
     return None
 
@@ -572,20 +572,26 @@ def parse_metainfo(metainfo_path: Path) -> dict:
 
     releases = []
     for rel in root.findall("./releases/release")[:10]:
-        notes = []
+        notes_by_lang: dict[str, list[str]] = {}
         rdesc = rel.find("description")
         if rdesc is not None:
             for child in rdesc:
-                if child.tag == "p" and child.text:
-                    notes.append(" ".join(child.text.split()))
+                lang = child.attrib.get(XML_LANG, "en")
+                if child.tag == "p":
+                    txt = " ".join("".join(child.itertext()).split())
+                    if txt:
+                        notes_by_lang.setdefault(lang, []).append(txt)
                 elif child.tag == "ul":
                     for li in child.findall("li"):
-                        if li.text:
-                            notes.append("• " + " ".join(li.text.split()))
+                        li_lang = li.attrib.get(XML_LANG, lang)
+                        txt = " ".join("".join(li.itertext()).split())
+                        if txt:
+                            notes_by_lang.setdefault(li_lang, []).append("• " + txt)
         releases.append({
             "version": rel.attrib.get("version", ""),
             "date": rel.attrib.get("date", ""),
-            "notes": notes,
+            "notes": notes_by_lang.get("en", []),
+            "notes_i18n": notes_by_lang,
         })
 
     captions_by_index: list[dict[str, str]] = []
@@ -848,7 +854,7 @@ def main() -> int:
 
     catalog_apps = []
     for app_dir in sorted(p for p in APPS_DIR.iterdir() if p.is_dir() and not p.name.startswith(".")):
-        meta_path = app_dir / "flatsoftware.json"
+        meta_path = app_dir / "flatport.json"
         metainfo_path = app_dir / f"{app_dir.name}.metainfo.xml"
         if not meta_path.is_file() or not metainfo_path.is_file():
             continue
@@ -977,6 +983,8 @@ def main() -> int:
             if isinstance(raw_why_i18n, dict)
             else {}
         )
+        raw_pricing = (meta.get("store") or {}).get("pricing")
+        pricing_out = raw_pricing if isinstance(raw_pricing, dict) and raw_pricing.get("model") else None
 
         slug = app_id.lower()
         flatpakref_path = f"/apps/{slug}.flatpakref"
@@ -1016,6 +1024,7 @@ def main() -> int:
             "github_repo": github_repo,
             "why_flatport": why_flatport,
             "why_flatport_i18n": why_flatport_i18n,
+            **({"pricing": pricing_out} if pricing_out else {}),
             "validation": val,
             "installed_size": installed_size,
             "download_size": download_size,

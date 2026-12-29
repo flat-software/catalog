@@ -1,0 +1,17 @@
+{
+  "summary": "오프라인 우선 Git 친화적 데스크톱 API 클라이언트",
+  "description": [
+    "Yaak은 Rust와 Tauri로 개발된 빠른 네이티브 데스크톱 API 클라이언트로, REST, GraphQL, gRPC, WebSocket, Server-Sent Events 요청을 체계적으로 관리하고 실행할 수 있습니다.",
+    "필수 클라우드 계정 없이 암호화된 시크릿, 환경 변수, Git 친화적 디렉터리 동기화, 응답 체이닝, 플러그인을 활용해 오프라인으로 작업할 수 있습니다."
+  ],
+  "captions": [
+    "REST, GraphQL, gRPC, WebSocket 요청을 정리하고 검사하는 작업 공간",
+    "스마트 헤더 자동 완성과 JSON 응답 포맷팅을 지원하는 HTTP 요청 편집기",
+    "메시지 타임라인이 포함된 실시간 Server-Sent Events 스트림 인스펙터"
+  ],
+  "releases": {
+    "2026.9.1": [
+      "Brotli 디코더 취약점(CVE-2026-111497)을 패치하기 위해 내장 Node.js 런타임과 HTTP 엔진을 업데이트했습니다."
+    ]
+  }
+}

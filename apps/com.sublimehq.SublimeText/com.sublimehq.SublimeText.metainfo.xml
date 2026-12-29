@@ -8,6 +8,7 @@
   <summary xml:lang="es">Editor de texto rápido y preciso para código, marcado y escritura</summary>
   <summary xml:lang="fr">Éditeur de texte rapide et épuré pour le code, le balisage et la rédaction</summary>
   <summary xml:lang="ja">コード、マークアップ、文章執筆のための高速で集中できるテキストエディター</summary>
+  <summary xml:lang="ko">코드, 마크업, 산문을 위한 빠르고 집중도 높은 텍스트 에디터</summary>
   <summary xml:lang="zh-Hans">快速、专注的代码、标记与纯文本编辑器</summary>
   <developer id="com.sublimehq">
     <name>Sublime HQ Pty Ltd</name>
@@ -27,6 +28,8 @@
     <p xml:lang="fr">Profitez d'une complétion contextuelle, de l'affichage multi-onglets scindé, d'une coloration syntaxique riche pour des dizaines de langages ainsi que de nombreux thèmes et extensions via Package Control. Sublime Text peut être évalué gratuitement sans limite de durée, une licence étant requise pour un usage continu.</p>
     <p xml:lang="ja">Sublime Text はスピードと集中力を追求したネイティブのテキスト・ソースコードエディターです。巨大なファイルも瞬時に開き、Goto Anything で任意のシンボルや行へすぐ移動でき、GPU アクセラレーションによる滑らかな描画で複数箇所を同時に編集できます。</p>
     <p xml:lang="ja">文脈に応じた自動補完、タブの分割表示、多数の言語に対応したシンタックスハイライト、Package Control による豊富なテーマやプラグインを利用できます。期限なしで無料評価でき、継続利用にはライセンスが必要です。</p>
+    <p xml:lang="ko">Sublime Text는 속도와 집중력에 초점을 맞춰 제작된 빠른 네이티브 텍스트 및 소스 코드 에디터입니다. 대용량 파일도 순식간에 열고 Goto Anything으로 원하는 심볼이나 줄로 즉시 이동하며, 부드러운 GPU 가속 렌더링과 함께 다중 선택 편집을 병렬로 수행할 수 있습니다.</p>
+    <p xml:lang="ko">맥락 인식 자동 완성, 분할 창 탭 다중 선택, 수십 개 언어에 대한 풍부한 구문 강조, Package Control을 통한 방대한 테마·플러그인 생태계를 경험해 보세요. Sublime Text는 기간 제한 없이 무료로 평가할 수 있으며, 지속적인 사용에는 라이선스가 필요합니다.</p>
     <p xml:lang="zh-Hans">Sublime Text 是一款专为速度与专注打造的原生文本与源代码编辑器。你可以瞬间打开超大文件，使用 Goto Anything 快速跳转到任意符号或行号，并借助流畅的 GPU 加速渲染同时进行多光标编辑。</p>
     <p xml:lang="zh-Hans">支持上下文感知的自动补全、多标签分屏视图、数十种语言的语法高亮，以及通过 Package Control 获取的丰富主题与插件生态。Sublime Text 可不限时长免费试用，持续使用需购买授权许可。</p>
   </description>
@@ -42,6 +45,7 @@
       <caption xml:lang="es">Espacio de trabajo TypeScript dividido mostrando temas claro y oscuro adaptativos con autocompletado contextual</caption>
       <caption xml:lang="fr">Espace de travail TypeScript scindé présentant les thèmes clair et sombre adaptatifs avec complétion contextuelle</caption>
       <caption xml:lang="ja">ライト・ダークのアダプティブテーマと文脈補完を備えた分割ペインの TypeScript ワークスペース</caption>
+      <caption xml:lang="ko">맥락 인식 자동 완성과 적응형 라이트·다크 테마를 보여 주는 분할 창 TypeScript 작업 공간</caption>
       <caption xml:lang="zh-Hans">支持自适应浅色与深色主题及上下文补全的分屏 TypeScript 工作区</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -51,6 +55,7 @@
       <caption xml:lang="es">Barra lateral de carpetas del proyecto, edición con varias pestañas y minimapa de código</caption>
       <caption xml:lang="fr">Barre latérale de projet, édition multi-onglets et minicarte du code</caption>
       <caption xml:lang="ja">プロジェクトフォルダのサイドバー、マルチタブ編集、コードミニマップ</caption>
+      <caption xml:lang="ko">프로젝트 폴더 사이드바, 다중 탭 편집 및 코드 미니맵 화면</caption>
       <caption xml:lang="zh-Hans">项目文件夹侧边栏、多标签编辑与代码缩略图</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -60,6 +65,7 @@
       <caption xml:lang="es">Paleta de comandos instantánea e integración con Package Control</caption>
       <caption xml:lang="fr">Palette de commandes instantanée et intégration Package Control</caption>
       <caption xml:lang="ja">瞬時に呼び出せるコマンドパレットと Package Control 連携</caption>
+      <caption xml:lang="ko">즉각적인 명령 팔레트(Command Palette)와 Package Control 연동 화면</caption>
       <caption xml:lang="zh-Hans">即时命令面板与 Package Control 插件管理</caption>
     </screenshot>
   </screenshots>
@@ -80,10 +86,34 @@
       <url type="details">https://www.sublimetext.com/download</url>
       <description>
         <p>Sublime Text 4 Build 4215 delivers Wayland compatibility and Vintage mode fixes.</p>
+        <p xml:lang="de">Sublime Text 4 Build 4215 bringt Verbesserungen für die Wayland-Kompatibilität und den Vintage-Modus.</p>
+        <p xml:lang="es">Sublime Text 4 Build 4215 aporta mejoras de compatibilidad con Wayland y correcciones en el modo Vintage.</p>
+        <p xml:lang="fr">Sublime Text 4 Build 4215 apporte des correctifs pour Wayland et le mode Vintage.</p>
+        <p xml:lang="ja">Sublime Text 4 Build 4215 では、Wayland 互換性と Vintage モードの修正を行いました。</p>
+        <p xml:lang="ko">Sublime Text 4 빌드 4215는 Wayland 호환성과 Vintage 모드 수정 사항을 담고 있습니다.</p>
+        <p xml:lang="zh-Hans">Sublime Text 4 Build 4215 带来 Wayland 兼容性改进与 Vintage 模式修复。</p>
         <ul>
           <li>Fixed the Vintage "M" navigation command not working</li>
+          <li xml:lang="de">Behoben, dass der Vintage-Navigationsbefehl "M" nicht funktionierte</li>
+          <li xml:lang="es">Se corrigió el comando de navegación "M" del modo Vintage que no funcionaba</li>
+          <li xml:lang="fr">Correction de la commande de navigation Vintage "M" qui ne répondait plus</li>
+          <li xml:lang="ja">Vintage モードのナビゲーションコマンド「M」が動作しない不具合を修正</li>
+          <li xml:lang="ko">Vintage의 "M" 탐색 명령이 작동하지 않던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复 Vintage 模式下“M”导航命令失效的问题</li>
           <li>Worked around an issue where non-ASCII text was escaped under Wayland</li>
+          <li xml:lang="de">Problem umgangen, bei dem Nicht-ASCII-Text unter Wayland maskiert wurde</li>
+          <li xml:lang="es">Se solucionó un problema por el que el texto no ASCII se escapaba bajo Wayland</li>
+          <li xml:lang="fr">Contournement d'un problème provoquant l'échappement du texte non-ASCII sous Wayland</li>
+          <li xml:lang="ja">Wayland 環境で非 ASCII テキストがエスケープされる問題を回避</li>
+          <li xml:lang="ko">Wayland 환경에서 비ASCII 문자가 이스케이프 처리되던 문제를 우회 해결했습니다.</li>
+          <li xml:lang="zh-Hans">规避 Wayland 环境下非 ASCII 文本被错误转义的问题</li>
           <li>Improved drag-and-drop MIME type handling on Wayland desktops</li>
+          <li xml:lang="de">Verbesserte Verarbeitung von Drag-and-Drop-MIME-Typen auf Wayland-Desktops</li>
+          <li xml:lang="es">Mejor gestión de tipos MIME al arrastrar y soltar en escritorios Wayland</li>
+          <li xml:lang="fr">Meilleure gestion des types MIME en glisser-déposer sur les bureaux Wayland</li>
+          <li xml:lang="ja">Wayland デスクトップでのドラッグ＆ドロップにおける MIME タイプ処理を改善</li>
+          <li xml:lang="ko">Wayland 데스크톱에서 드래그 앤 드롭 MIME 타입 처리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进 Wayland 桌面环境中的拖放 MIME 类型处理</li>
         </ul>
       </description>
     </release>

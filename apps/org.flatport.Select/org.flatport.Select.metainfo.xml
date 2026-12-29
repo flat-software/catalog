@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente de escritorio comunitario para Figma en Linux</summary>
   <summary xml:lang="fr">Client de bureau communautaire pour Figma sur Linux</summary>
   <summary xml:lang="ja">Linux向けコミュニティ版Figmaデスクトップクライアント</summary>
+  <summary xml:lang="ko">Figma용 비공식 데스크톱 클라이언트</summary>
   <summary xml:lang="zh-Hans">面向 Linux 的社区版 Figma 桌面客户端</summary>
   <developer id="io.github.arximus88">
     <name>Figma Linux Community</name>
@@ -30,6 +31,8 @@
     <p xml:lang="fr">Remarque : Ce client communautaire n'est ni affilié à, ni approuvé par Figma, Inc.</p>
     <p xml:lang="ja">Selectは、ローカルフォント読み込み・カスタムテーマ・Waylandネイティブ表示に対応したLinux向けFigmaデスクトップクライアントです。</p>
     <p xml:lang="ja">注意: このクライアントはコミュニティ製であり、Figma, Inc.とは無関係です。</p>
+    <p xml:lang="ko">Figma는 브라우저를 기반으로 팀이 소프트웨어를 더 쉽게 함께 만들 수 있도록 탄생한 최초의 인터페이스 디자인 도구입니다.</p>
+    <p xml:lang="ko">참고: 이 래퍼 앱은 Figma, Inc.의 검증, 제휴 또는 공식 지원을 받지 않습니다.</p>
     <p xml:lang="zh-Hans">Select 是一款支持原生 Wayland、本地字体加载与自定义主题的 Linux Figma 桌面客户端。</p>
     <p xml:lang="zh-Hans">注意：本客户端由社区维护，与 Figma, Inc. 无关联或官方授权关系。</p>
   </description>
@@ -46,6 +49,7 @@
       <caption xml:lang="es">Diseño de interfaces colaborativo y prototipado interactivo en Figma UI3</caption>
       <caption xml:lang="fr">Conception d'interfaces collaborative et prototypage interactif dans Figma UI3</caption>
       <caption xml:lang="ja">Figma UI3での共同UIデザインとインタラクティブなプロトタイピング</caption>
+      <caption xml:lang="ko">Figma UI3에서의 협업 UI 디자인과 인터랙티브 프로토타이핑</caption>
       <caption xml:lang="zh-Hans">Figma UI3 中的多人协作界面设计与交互原型制作</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -55,6 +59,7 @@
       <caption xml:lang="es">Diseño web adaptable en modo oscuro con Auto Layout, tipografía y cursores en vivo</caption>
       <caption xml:lang="fr">Mise en page web adaptative en mode sombre avec Auto Layout, typographie et curseurs en direct</caption>
       <caption xml:lang="ja">オートレイアウト・タイポグラフィ・ライブカーソルを備えたダークモードのレスポンシブWebデザイン</caption>
+      <caption xml:lang="ko">오토 레이아웃, 타이포그래피 제어, 실시간 커서가 표시된 다크 모드 반응형 웹 레이아웃</caption>
       <caption xml:lang="zh-Hans">深色模式下的响应式网页布局，支持自动布局、字体排版与实时光标协作</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -64,6 +69,7 @@
       <caption xml:lang="es">Inspección Dev Mode en modo oscuro con medidas, Code Connect y recursos</caption>
       <caption xml:lang="fr">Inspection Dev Mode en mode sombre avec mesures, Code Connect et ressources</caption>
       <caption xml:lang="ja">余白仕様・Code Connect・アセットを確認できるダークモードのDev Mode</caption>
+      <caption xml:lang="ko">간격 사양, Code Connect, 에셋을 확인하는 다크 모드 Dev Mode 검사 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下的 Dev Mode 标注检查、Code Connect 与切图资源</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -73,6 +79,7 @@
       <caption xml:lang="es">Ilustración vectorial con pinceles personalizados, pluma y colaboración en tiempo real</caption>
       <caption xml:lang="fr">Illustration vectorielle avec pinceaux personnalisés, plume et collaboration en temps réel</caption>
       <caption xml:lang="ja">カスタムブラシやペンツールでリアルタイムに共同制作できるベクターイラスト</caption>
+      <caption xml:lang="ko">맞춤 브러시, 펜 도구, 실시간 협업을 활용한 벡터 일러스트레이션</caption>
       <caption xml:lang="zh-Hans">配备自定义画笔、钢笔工具与实时协作的矢量插画工作区</caption>
     </screenshot>
   </screenshots>
@@ -90,13 +97,55 @@
     <release version="0.27.0" date="2026-12-07">
       <description>
         <p>Switched upstream to figma-linux-next (Electron 45.6.1 / Chromium 156, native Wayland support).</p>
+        <p xml:lang="de">Upstream-Basis auf figma-linux-next umgestellt (Electron 45.6.1 / Chromium 156, native Wayland-Unterstützung).</p>
+        <p xml:lang="es">Se cambió la base upstream a figma-linux-next (Electron 45.6.1 / Chromium 156, soporte nativo para Wayland).</p>
+        <p xml:lang="fr">Passage à la base figma-linux-next (Electron 45.6.1 / Chromium 156, prise en charge native de Wayland).</p>
+        <p xml:lang="ja">ベースを figma-linux-next（Electron 45.6.1 / Chromium 156、ネイティブ Wayland 対応）へ切り替えました。</p>
+        <p xml:lang="ko">업스트림을 figma-linux-next(Electron 45.6.1 / Chromium 156, 네이티브 Wayland 지원)로 전환했습니다.</p>
+        <p xml:lang="zh-Hans">上游切换至 figma-linux-next（基于 Electron 45.6.1 / Chromium 156，原生支持 Wayland）。</p>
         <ul>
           <li>Added MCP version history inspection and diffing tools (<code>get_version_tree</code>, <code>get_version_diff</code>, and paginated <code>get_versions</code>).</li>
+          <li xml:lang="de">MCP-Werkzeuge zur Prüfung und zum Vergleich des Versionsverlaufs hinzugefügt (get_version_tree, get_version_diff und paginiertes get_versions).</li>
+          <li xml:lang="es">Se añadieron herramientas MCP para inspeccionar y comparar el historial de versiones (get_version_tree, get_version_diff y get_versions paginado).</li>
+          <li xml:lang="fr">Ajout d'outils MCP d'inspection et de comparaison d'historique de versions (get_version_tree, get_version_diff et get_versions paginé).</li>
+          <li xml:lang="ja">バージョン履歴の確認・比較用 MCP ツール（get_version_tree、get_version_diff、ページネーション対応 get_versions）を追加。</li>
+          <li xml:lang="ko">MCP 버전 기록 검사 및 비교 도구(get_version_tree, get_version_diff, 페이지네이션 지원 get_versions)를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增用于查看与对比版本历史的 MCP 工具（get_version_tree、get_version_diff 及支持分页的 get_versions）。</li>
           <li>Hardened settings persistence, Chromium switch merging, URL handler quoting, and live <code>fontDirs</code> cache refresh.</li>
+          <li xml:lang="de">Speicherung von Einstellungen, Zusammenführung von Chromium-Flags, Quoting im URL-Handler und Live-Aktualisierung des fontDirs-Caches gehärtet.</li>
+          <li xml:lang="es">Se reforzaron la persistencia de ajustes, la combinación de parámetros de Chromium, el escapado del controlador de URL y la actualización en vivo de la caché fontDirs.</li>
+          <li xml:lang="fr">Renforcement de la persistance des paramètres, de la fusion des options Chromium, de l'échappement du gestionnaire d'URL et du rafraîchissement à chaud du cache fontDirs.</li>
+          <li xml:lang="ja">設定の永続化、Chromium スイッチのマージ、URL ハンドラーのエスケープ、fontDirs キャッシュのライブ更新を堅牢化。</li>
+          <li xml:lang="ko">설정 저장, Chromium 스위치 병합, URL 핸들러 따옴표 처리, 실시간 fontDirs 캐시 새로고침을 강화했습니다.</li>
+          <li xml:lang="zh-Hans">加固设置持久化、Chromium 启动参数合并、URL 处理器转义以及 fontDirs 缓存实时刷新机制。</li>
           <li>Fixed window teardown memory growth and exceptions when closing windows via the window manager.</li>
+          <li xml:lang="de">Speicherzuwachs beim Schließen von Fenstern sowie Ausnahmen beim Beenden über den Fenstermanager behoben.</li>
+          <li xml:lang="es">Se corrigieron fugas de memoria al cerrar ventanas y excepciones al cerrarlas desde el gestor de ventanas.</li>
+          <li xml:lang="fr">Correction des hausses de mémoire à la fermeture des fenêtres et des exceptions lors de la fermeture via le gestionnaire de fenêtres.</li>
+          <li xml:lang="ja">ウィンドウ終了時のメモリ増加およびウィンドウマネージャー経由で閉じた際の例外を修正。</li>
+          <li xml:lang="ko">창 관리자로 창을 닫을 때 발생하던 창 정리 메모리 증가와 예외 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复关闭窗口时的内存增长问题，以及通过窗口管理器关闭窗口时触发的异常。</li>
           <li>Fixed Sign Out and Community tab lifecycle.</li>
+          <li xml:lang="de">Lebenszyklus von Abmeldung und Community-Tab korrigiert.</li>
+          <li xml:lang="es">Se corrigió el ciclo de vida del cierre de sesión y de la pestaña Comunidad.</li>
+          <li xml:lang="fr">Correction du cycle de vie de la déconnexion et de l'onglet Communauté.</li>
+          <li xml:lang="ja">サインアウトと Community タブのライフサイクルを修正。</li>
+          <li xml:lang="ko">로그아웃 및 Community 탭의 수명 주기 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复退出登录与 Community 标签页的生命周期问题。</li>
           <li>Improved preload, IPC, permission, and token isolation.</li>
+          <li xml:lang="de">Isolierung von Preload, IPC, Berechtigungen und Tokens verbessert.</li>
+          <li xml:lang="es">Se mejoró el aislamiento de preload, IPC, permisos y tokens.</li>
+          <li xml:lang="fr">Meilleure isolation du preload, de l'IPC, des permissions et des jetons.</li>
+          <li xml:lang="ja">preload、IPC、権限、トークンの分離を強化。</li>
+          <li xml:lang="ko">프리로드, IPC, 권한 및 토큰 격리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">增强 preload、IPC、权限与令牌的隔离安全性。</li>
           <li>Fixed MCP capture pump timeouts, duplicate file watchers, and <code>figma://</code> protocol handler recursion.</li>
+          <li xml:lang="de">Timeouts in der MCP-Aufnahme-Pipeline, doppelte Dateiüberwacher und Endlosrekursionen im figma://-Protokollhandler behoben.</li>
+          <li xml:lang="es">Se resolvieron tiempos de espera en la captura MCP, observadores de archivos duplicados y recursión en el controlador de protocolo figma://.</li>
+          <li xml:lang="fr">Correction des délais dépassés de capture MCP, des surveillances de fichiers en double et de la récursion du gestionnaire de protocole figma://.</li>
+          <li xml:lang="ja">MCP キャプチャのタイムアウト、重複ファイルウォッチャー、figma:// プロトコルハンドラーの再帰呼び出しを修正。</li>
+          <li xml:lang="ko">MCP 캡처 펌프 타임아웃, 중복 파일 감시기, figma:// 프로토콜 핸들러 재귀 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复 MCP 采集超时、重复文件监听器及 figma:// 协议处理器递归调用问题。</li>
         </ul>
       </description>
     </release>

@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  Tag,
   WifiOff,
   X,
 } from "lucide-react";
@@ -52,15 +53,25 @@ import {
   appSupportsLocale,
   type CatalogApp,
   type CatalogAppSummary,
+  type CatalogPricing,
+  type CatalogPricingPlan,
   formatByteSize,
   formatInstallCount,
   formatLanguageDisplay,
   formatStarCount,
   getPrimaryCategory,
   hasDisplayableInstalls,
+  type PricingModel,
+  type PricingPeriod,
   SITE_ORIGIN,
 } from "../data/types";
 import {isCatalogTier, toCategorySlug} from "../lib/catalogRoutes";
+import {useLocalCurrency} from "../lib/currency";
+import {
+  formatPlanPrimaryPrice,
+  getPricingTagLabel,
+  resolveActivePlanCurrency,
+} from "../lib/pricing";
 import {formatShortVersion} from "../lib/version";
 import {
   CATEGORY_LABELS,
@@ -264,6 +275,33 @@ const BundleChipLink = tiwi.a`
   transition-colors
 `;
 
+const PricingChipLink = tiwi.a`
+  inline-flex
+  shrink-0
+  items-center
+  gap-1
+  whitespace-nowrap
+  rounded-full
+  bg-amber-50
+  px-2.5
+  py-0.5
+  text-xs
+  font-medium
+  text-amber-800
+  ring-1
+  ring-inset
+  ring-amber-600/20
+  hover:bg-amber-100/80
+  dark:bg-amber-500/15
+  dark:text-amber-300
+  dark:ring-amber-400/30
+  dark:hover:bg-amber-500/25
+  transition-colors
+  ${{
+    paid: `bg-rose-50 text-rose-800 ring-rose-600/20 hover:bg-rose-100/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30 dark:hover:bg-rose-500/25`,
+  }}
+`;
+
 const StarChipLink = tiwi.a`
   inline-flex
   shrink-0
@@ -305,7 +343,7 @@ const LanguageTile = tiwi.div`
   px-3.5
   py-2.5
   ${{
-    active: `border-emerald-500/40 bg-emerald-50/70 dark:border-emerald-400/35 dark:bg-emerald-500/10`,
+    active: `border-coral-500/40 bg-coral-50/60 dark:border-coral-400/35 dark:bg-coral-500/10`,
     inactive: `border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-900`,
   }}
 `;
@@ -440,6 +478,123 @@ const IncludedAppName = tiwi.h3`
 const IncludedAppSummary = tiwi.p`
   mt-0.5
   line-clamp-2
+  text-xs
+  leading-relaxed
+  text-zinc-600
+  dark:text-zinc-400
+`;
+
+const PricingHeaderRow = tiwi.div`
+  flex
+  flex-wrap
+  items-center
+  justify-between
+  gap-2
+`;
+
+const PricingTitleGroup = tiwi.div`
+  flex
+  flex-wrap
+  items-center
+  gap-2
+`;
+
+const PricingModelPill = tiwi.span`
+  inline-flex
+  items-center
+  rounded-full
+  bg-amber-50
+  px-2.5
+  py-0.5
+  text-xs
+  font-medium
+  text-amber-800
+  ring-1
+  ring-inset
+  ring-amber-600/20
+  dark:bg-amber-500/15
+  dark:text-amber-300
+  dark:ring-amber-400/30
+  ${{
+    paid: `bg-rose-50 text-rose-800 ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30`,
+  }}
+`;
+
+const PricingGrid = tiwi.div`
+  mt-4
+  grid
+  grid-cols-1
+  gap-3
+  ${{
+    one: `sm:max-w-xs`,
+    two: `sm:grid-cols-2`,
+    three: `sm:grid-cols-3`,
+  }}
+`;
+
+const PricingPlanTile = tiwi.div`
+  flex
+  h-full
+  flex-col
+  rounded-xl
+  border
+  border-stone-200/90
+  bg-stone-50/70
+  p-4
+  dark:border-zinc-800/90
+  dark:bg-zinc-950/50
+`;
+
+const PricingPlanName = tiwi.h3`
+  text-sm
+  font-semibold
+  tracking-tight
+  text-zinc-950
+  dark:text-zinc-50
+`;
+
+const PricingAmountBlock = tiwi.div`
+  mt-2.5
+`;
+
+const PricingAmountRow = tiwi.div`
+  flex
+  flex-wrap
+  items-baseline
+  gap-1
+`;
+
+const PricingAmountPrefix = tiwi.span`
+  text-xs
+  font-medium
+  text-zinc-500
+  dark:text-zinc-400
+`;
+
+const PricingAmountValue = tiwi.span`
+  font-mono
+  text-2xl
+  font-bold
+  tracking-tight
+  text-zinc-950
+  dark:text-zinc-50
+`;
+
+const PricingAmountSuffix = tiwi.span`
+  text-xs
+  font-medium
+  text-zinc-500
+  dark:text-zinc-400
+`;
+
+const PricingDivider = tiwi.div`
+  my-3
+  border-t
+  border-stone-200/80
+  dark:border-zinc-800/80
+`;
+
+const PricingPlanSummary = tiwi.p`
   text-xs
   leading-relaxed
   text-zinc-600
@@ -708,6 +863,7 @@ function AppDetailContent({
 }: AppDetailContentProps) {
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
+  const localCurrency = useLocalCurrency(locale);
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
@@ -860,6 +1016,12 @@ function AppDetailContent({
                     </span>
                   </BundleChipLink>
                 ) : null}
+                {app.pricing ? (
+                  <PricingChipLink href="#pricing" $paid={!app.pricing.free_tier}>
+                    <Tag size={12} />
+                    <span>{getPricingTagLabel(i18n, app.pricing)}</span>
+                  </PricingChipLink>
+                ) : null}
                 {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
                   <OfflineChip>
                     <Languages size={12} />
@@ -986,6 +1148,92 @@ function AppDetailContent({
             </SectionCard>
           ) : null}
 
+          {app.pricing && app.pricing.plans.length > 0 ? (() => {
+            const planCount = app.pricing.plans.length;
+            const activeCurrency = resolveActivePlanCurrency(
+              app.pricing.plans,
+              localCurrency,
+            );
+            return (
+            <SectionCard id="pricing" className="scroll-mt-24">
+              <PricingHeaderRow>
+                <PricingTitleGroup>
+                  <SectionTitle>
+                    <Trans>Pricing</Trans>
+                  </SectionTitle>
+                  <PricingModelPill $paid={!app.pricing.free_tier}>
+                    {getPricingTagLabel(i18n, app.pricing)}
+                  </PricingModelPill>
+                </PricingTitleGroup>
+                {app.pricing.url ? (
+                  <a
+                    href={app.pricing.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+                  >
+                    <span>
+                      <Trans>Official pricing</Trans>
+                    </span>
+                    <ExternalLink size={12} />
+                  </a>
+                ) : null}
+              </PricingHeaderRow>
+
+              <PricingGrid
+                $one={planCount === 1}
+                $two={planCount === 2 || planCount >= 4}
+                $three={planCount === 3}
+              >
+                {app.pricing.plans.map((plan, planIdx) => {
+                  const planSummary = plan.summary_i18n?.[locale] ?? plan.summary;
+                  const price = formatPlanPrimaryPrice(
+                    i18n,
+                    plan,
+                    localCurrency,
+                    activeCurrency,
+                    locale,
+                  );
+                  return (
+                    <PricingPlanTile key={`${plan.name}-${planIdx}`}>
+                      <PricingPlanName>
+                        {plan.is_free && plan.name === "Free" ? (
+                          <Trans>Free</Trans>
+                        ) : (
+                          plan.name
+                        )}
+                      </PricingPlanName>
+                      <PricingAmountBlock>
+                        <PricingAmountRow>
+                          {price.prefix ? (
+                            <PricingAmountPrefix>{price.prefix}</PricingAmountPrefix>
+                          ) : null}
+                          <PricingAmountValue>{price.amount}</PricingAmountValue>
+                          {price.suffix ? (
+                            <PricingAmountSuffix>{price.suffix}</PricingAmountSuffix>
+                          ) : null}
+                        </PricingAmountRow>
+                      </PricingAmountBlock>
+                      {planSummary ? (
+                        <>
+                          <PricingDivider />
+                          <PricingPlanSummary>{planSummary}</PricingPlanSummary>
+                        </>
+                      ) : null}
+                    </PricingPlanTile>
+                  );
+                })}
+              </PricingGrid>
+
+              <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                <Trans>
+                  Official listed pricing; final price may vary by region or tax.
+                </Trans>
+              </p>
+            </SectionCard>
+            );
+          })() : null}
+
           <SectionCard>
             <SectionTitle>
               <Trans>About {appName}</Trans>
@@ -997,7 +1245,12 @@ function AppDetailContent({
             </div>
           </SectionCard>
 
-          {latestRelease ? (
+          {latestRelease ? (() => {
+            const latestNotes =
+              latestRelease.notes_i18n?.[locale]?.length
+                ? latestRelease.notes_i18n[locale]
+                : latestRelease.notes;
+            return (
             <SectionCard>
               <SectionTitle>
                 <Trans>Release Notes</Trans>
@@ -1013,9 +1266,9 @@ function AppDetailContent({
                     </span>
                   ) : null}
                 </div>
-                {latestRelease.notes.length > 0 ? (
+                {latestNotes.length > 0 ? (
                   <ul className="mt-2 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                    {latestRelease.notes.map((line, idx) => (
+                    {latestNotes.map((line, idx) => (
                       <li key={idx} className="leading-relaxed">
                         {line}
                       </li>
@@ -1031,7 +1284,12 @@ function AppDetailContent({
                 >
                   <CollapsiblePanel>
                     <div className="mt-4 pt-4 border-t border-stone-100 dark:border-zinc-800 divide-y divide-stone-100 dark:divide-zinc-800">
-                      {olderReleases.map((rel, relIdx) => (
+                      {olderReleases.map((rel, relIdx) => {
+                        const relNotes =
+                          rel.notes_i18n?.[locale]?.length
+                            ? rel.notes_i18n[locale]
+                            : rel.notes;
+                        return (
                         <div
                           key={`${rel.version}-${rel.date}-${relIdx}`}
                           className="py-4 first:pt-0 last:pb-0"
@@ -1046,9 +1304,9 @@ function AppDetailContent({
                               </span>
                             ) : null}
                           </div>
-                          {rel.notes.length > 0 ? (
+                          {relNotes.length > 0 ? (
                             <ul className="mt-2 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                              {rel.notes.map((line, idx) => (
+                              {relNotes.map((line, idx) => (
                                 <li key={idx} className="leading-relaxed">
                                   {line}
                                 </li>
@@ -1056,7 +1314,8 @@ function AppDetailContent({
                             </ul>
                           ) : null}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </CollapsiblePanel>
 
@@ -1079,7 +1338,8 @@ function AppDetailContent({
                 </CollapsibleRoot>
               ) : null}
             </SectionCard>
-          ) : null}
+            );
+          })() : null}
         </div>
 
         <aside className="space-y-6 min-w-0">

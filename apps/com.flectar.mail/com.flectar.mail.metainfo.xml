@@ -8,6 +8,7 @@
   <summary xml:lang="es">Cliente nativo rápido de correo, calendario y contactos escrito en Rust</summary>
   <summary xml:lang="fr">Client natif rapide de messagerie, calendrier et contacts écrit en Rust</summary>
   <summary xml:lang="ja">Rust製の高速なネイティブメール・カレンダー・連絡先クライアント</summary>
+  <summary xml:lang="ko">Rust로 작성된 빠른 네이티브 이메일, 캘린더, 연락처 클라이언트</summary>
   <summary xml:lang="zh-Hans">基于 Rust 编写的高速原生邮件、日历与联系人客户端</summary>
   <developer id="com.flectar">
     <name>Flectar</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Gérez plusieurs comptes IMAP, JMAP, Gmail, Outlook et Fastmail avec une recherche locale rapide, un aperçu PDF intégré, des raccourcis clavier et une intégration fluide au bureau.</p>
     <p xml:lang="ja">Flectar Mailは、RustとSlintで一から構築されたモダンなオープンソースのメール・カレンダー・連絡先クライアントで、瞬時の起動と低いメモリ消費を実現します。</p>
     <p xml:lang="ja">IMAP・JMAP・Gmail・Outlook・Fastmail の複数アカウントをまとめて管理。高速なローカル検索、内蔵 PDF プレビュー、キーボードショートカット、自然なデスクトップ統合を備えています。</p>
+    <p xml:lang="ko">Flectar Mail은 즉각적인 실행 속도와 낮은 메모리 사용량을 목표로 Rust와 Slint로 처음부터 새롭게 구축한 현대적인 오픈소스 이메일·캘린더·연락처 클라이언트입니다.</p>
+    <p xml:lang="ko">IMAP, JMAP, Gmail, Outlook, Fastmail 등 여러 계정을 한곳에서 관리하며 로컬 우선 검색, 내장 PDF 미리 보기, 키보드 단축키, 자연스러운 데스크톱 통합을 제공합니다.</p>
     <p xml:lang="zh-Hans">Flectar Mail 是一款使用 Rust 与 Slint 从零打造的现代开源邮件、日历与联系人客户端，具备瞬间启动与极低内存占用。</p>
     <p xml:lang="zh-Hans">统一管理多个 IMAP、JMAP、Gmail、Outlook 与 Fastmail 邮箱账号，具备本地优先快速搜索、内置 PDF 预览、快捷键操作及流畅的桌面集成体验。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de trabajo de Flectar Mail en modo claro</caption>
       <caption xml:lang="fr">Espace de travail Flectar Mail en mode clair</caption>
       <caption xml:lang="ja">ライトモードのFlectar Mailデスクトップ画面</caption>
+      <caption xml:lang="ko">라이트 모드의 Flectar Mail 데스크톱 작업 공간</caption>
       <caption xml:lang="zh-Hans">浅色主题下的 Flectar Mail 桌面工作区</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Espacio de trabajo de Flectar Mail en modo oscuro</caption>
       <caption xml:lang="fr">Espace de travail Flectar Mail en mode sombre</caption>
       <caption xml:lang="ja">ダークモードのFlectar Mailデスクトップ画面</caption>
+      <caption xml:lang="ko">다크 모드의 Flectar Mail 데스크톱 작업 공간</caption>
       <caption xml:lang="zh-Hans">深色主题下的 Flectar Mail 桌面工作区</caption>
     </screenshot>
   </screenshots>
@@ -67,6 +72,12 @@
       <url>https://github.com/flectar/mail/releases/tag/v0.1.0-beta.2</url>
       <description>
         <p>Flectar Mail v0.1.0-beta.2 release with dual-arch Linux builds, Secret portal integration, and built-in PDFium previews.</p>
+        <p xml:lang="de">Flectar Mail v0.1.0-beta.2 mit Linux-Builds für x86_64 und ARM64, sicherer Zugangsdatenspeicherung über das Secret-Portal und integrierter PDFium-Vorschau.</p>
+        <p xml:lang="es">Flectar Mail v0.1.0-beta.2 con compilaciones Linux para x86_64 y ARM64, integración con el portal de secretos y vista previa integrada con PDFium.</p>
+        <p xml:lang="fr">Flectar Mail v0.1.0-beta.2 avec versions Linux x86_64 et ARM64, intégration au portail de secrets et aperçus PDFium intégrés.</p>
+        <p xml:lang="ja">x86_64・ARM64 両対応 Linux ビルド、Secret ポータル連携、内蔵 PDFium プレビューを備えた Flectar Mail v0.1.0-beta.2。</p>
+        <p xml:lang="ko">듀얼 아키텍처 Linux 빌드, Secret 포털 연동, 내장 PDFium 미리 보기를 지원하는 Flectar Mail v0.1.0-beta.2 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">Flectar Mail v0.1.0-beta.2，提供 x86_64 与 ARM64 双架构 Linux 版本，支持 Secret 门户密钥集成与内置 PDFium 预览。</p>
       </description>
     </release>
   </releases>

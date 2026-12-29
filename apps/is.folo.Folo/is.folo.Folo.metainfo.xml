@@ -8,6 +8,7 @@
   <summary xml:lang="es">Lector moderno de código abierto para fuentes RSS, boletines, pódcasts y vídeos</summary>
   <summary xml:lang="fr">Lecteur open source moderne pour flux RSS, infolettres, podcasts et vidéos</summary>
   <summary xml:lang="ja">RSSフィード・ニュースレター・ポッドキャスト・動画対応のモダンリーダー</summary>
+  <summary xml:lang="ko">RSS 피드, 뉴스레터, 팟캐스트, 동영상을 위한 모던 오픈소스 리더</summary>
   <summary xml:lang="zh-Hans">支持 RSS 订阅、电子报、播客与视频的现代开源信息阅读器</summary>
   <developer id="is.folo">
     <name>RSSNext</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Organisez vos abonnements en listes personnalisées, profitez des résumés et traductions par IA, et lisez sans distraction avec une solide protection de la vie privée.</p>
     <p xml:lang="ja">Foloは、RSSフィード、ブログ、ニュースレター、ポッドキャスト、動画をひとつのすっきりとした受信箱にまとめる次世代オープンソースリーダーです。</p>
     <p xml:lang="ja">購読をカスタムリストで整理し、AI 要約や翻訳を活用しながら、モダンな Linux デスクトップで安心して快適に情報収集できます。</p>
+    <p xml:lang="ko">Folo(구 Follow)는 RSS 피드, 블로그, 뉴스레터, 소셜 게시물, 팟캐스트, 동영상을 방해 요소 없는 깔끔한 하나의 받은편지함에 모아주는 차세대 오픈소스 정보 브라우저입니다.</p>
+    <p xml:lang="ko">구독 항목을 맞춤 목록으로 정리하고, AI 요약과 번역을 활용하며, 최신 Linux 데스크톱에서 강력한 개인정보 보호와 함께 집중해서 읽을 수 있습니다.</p>
     <p xml:lang="zh-Hans">Folo 将 RSS 订阅、博客、电子报、播客与视频汇聚到一个清爽无干扰的收件箱中。</p>
     <p xml:lang="zh-Hans">将订阅内容整理到自定义列表中，畅享 AI 摘要与翻译功能，在现代 Linux 桌面上无干扰、安心阅读。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Lector unificado de artículos RSS y boletines en Folo</caption>
       <caption xml:lang="fr">Lecteur unifié d'articles RSS et d'infolettres dans Folo</caption>
       <caption xml:lang="ja">RSSとニュースレターをまとめて読めるFolo記事リーダー</caption>
+      <caption xml:lang="ko">Folo 통합 RSS 및 뉴스레터 아티클 리더</caption>
       <caption xml:lang="zh-Hans">Folo 统一 RSS 与电子报文章阅读器</caption>
     </screenshot>
     <screenshot>
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Resumen diario con IA de los canales suscritos y noticias destacadas</caption>
       <caption xml:lang="fr">Briefing quotidien par IA résumant vos flux abonnés et points clés</caption>
       <caption xml:lang="ja">購読フィードのハイライトをまとめるAIデイリーブリーフィング</caption>
+      <caption xml:lang="ko">구독 피드와 주요 내용을 정리해 주는 AI 데일리 브리핑</caption>
       <caption xml:lang="zh-Hans">自动汇总订阅源精华内容的 AI 每日简报</caption>
     </screenshot>
     <screenshot>
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Vista de galería visual para canales de fotografía y medios</caption>
       <caption xml:lang="fr">Vue galerie visuelle pour les flux photo et multimédias</caption>
       <caption xml:lang="ja">写真やビジュアルメディア向けギャラリー表示</caption>
+      <caption xml:lang="ko">사진과 미디어 피드를 위한 시각적 이미지 갤러리 보기</caption>
       <caption xml:lang="zh-Hans">面向摄影与视觉媒体订阅源的图片画廊视图</caption>
     </screenshot>
   </screenshots>
@@ -78,9 +84,33 @@
       <description>
         <ul>
           <li>Unfollow, edit, move, and rename feeds and categories offline with automatic sync on reconnect, plus rollback and notices when a save fails.</li>
+          <li xml:lang="de">Feeds und Kategorien offline abbestellen, bearbeiten, verschieben und umbenennen — mit automatischer Synchronisierung nach Wiederverbindung sowie Rollback und Hinweisen bei fehlgeschlagenem Speichern.</li>
+          <li xml:lang="es">Deja de seguir, edita, mueve y renombra fuentes y categorías sin conexión, con sincronización automática al reconectar, además de reversión y avisos si falla al guardar.</li>
+          <li xml:lang="fr">Désabonnez-vous, modifiez, déplacez et renommez vos flux et catégories hors ligne avec synchronisation automatique à la reconnexion, annulation propre et notification en cas d'échec.</li>
+          <li xml:lang="ja">オフライン状態でのフィード・カテゴリのフォロー解除、編集、移動、名称変更に対応。再接続時に自動同期され、保存失敗時はロールバックと通知を表示。</li>
+          <li xml:lang="ko">오프라인에서도 피드와 카테고리의 구독 취소, 편집, 이동, 이름 변경이 가능하며 다시 연결되면 자동으로 동기화되고, 저장 실패 시 롤백과 알림을 제공합니다.</li>
+          <li xml:lang="zh-Hans">支持离线取消订阅、编辑、移动和重命名订阅源与分类，重新联网后自动同步；保存失败时自动回滚并给出提示。</li>
           <li>Improved RSSHub error diagnostics and faster loading by removing redundant network round trips.</li>
+          <li xml:lang="de">Aussagekräftigere RSSHub-Fehlerdiagnose und schnelleres Laden durch den Wegfall unnötiger Netzwerkabfragen.</li>
+          <li xml:lang="es">Mejor diagnóstico de errores de RSSHub y carga más rápida al eliminar peticiones de red redundantes.</li>
+          <li xml:lang="fr">Diagnostics d'erreurs RSSHub plus précis et chargement accéléré grâce à la suppression d'allers-retours réseau superflus.</li>
+          <li xml:lang="ja">RSSHub のエラー診断を改善し、不要なネットワーク往復を削減して読み込みを高速化。</li>
+          <li xml:lang="ko">RSSHub 오류 진단을 개선하고 불필요한 네트워크 왕복을 줄여 로딩 속도를 높였습니다.</li>
+          <li xml:lang="zh-Hans">改进 RSSHub 错误诊断信息，并通过消除冗余网络往返请求加快加载速度。</li>
           <li>Fixed Mark Above/Below as Read behavior, cross-device read and star sync conflicts, and unread counts reverting after refresh.</li>
+          <li xml:lang="de">Probleme bei „Darüber/Darunter als gelesen markieren“, Konflikte beim geräteübergreifenden Sync von Lesestatus und Sternen sowie zurückspringende Ungelesen-Zähler nach dem Aktualisieren behoben.</li>
+          <li xml:lang="es">Se corrigieron el comportamiento de Marcar anteriores/siguientes como leídos, los conflictos de sincronización de lecturas y favoritos entre dispositivos y los contadores de no leídos que revertían tras actualizar.</li>
+          <li xml:lang="fr">Correction de l'action Marquer au-dessus/en dessous comme lu, des conflits de synchronisation des statuts lu/favori entre appareils et des compteurs de non-lus qui se réinitialisaient après actualisation.</li>
+          <li xml:lang="ja">「上/下を既読にする」の挙動、デバイス間の既読・スター同期の競合、更新後に未読件数が元に戻る不具合を修正。</li>
+          <li xml:lang="ko">위/아래 항목 읽음 표시 동작, 기기 간 읽음 및 즐겨찾기 동기화 충돌, 새로고침 후 읽지 않은 수가 되돌아가던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复“将上方/下方标为已读”异常、跨设备已读与星标同步冲突，以及刷新后未读计数回退的问题。</li>
           <li>Prevented new entries from shifting the list while reading and fixed uncategorized feeds missing from the sidebar after imports.</li>
+          <li xml:lang="de">Verhindert, dass neue Einträge beim Lesen die Liste verschieben, und behebt fehlende unkategorisierte Feeds in der Seitenleiste nach dem Import.</li>
+          <li xml:lang="es">Se evitó que las entradas nuevas desplacen la lista mientras lees y se corrigió la ausencia de fuentes sin categoría en la barra lateral tras importar.</li>
+          <li xml:lang="fr">Les nouveaux articles ne décalent plus la liste pendant la lecture, et les flux non classés apparaissent bien dans la barre latérale après import.</li>
+          <li xml:lang="ja">閲覧中に新着記事でリスト位置がずれる問題を防止し、インポート後に未分類フィードがサイドバーに表示されない不具合を修正。</li>
+          <li xml:lang="ko">글을 읽는 동안 새 항목 때문에 목록이 밀리지 않도록 개선하고, 가져오기 이후 미분류 피드가 사이드바에서 누락되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">防止阅读时新条目顶动列表位置，并修复导入后未分类订阅源未在侧边栏显示的问题。</li>
         </ul>
       </description>
     </release>
@@ -88,6 +118,12 @@
       <url>https://github.com/RSSNext/Folo/releases/tag/desktop/v1.19.0</url>
       <description>
         <p>Folo 1.19.0 desktop release with feed reader enhancements and Electron Wayland improvements.</p>
+        <p xml:lang="de">Folo 1.19.0 für den Desktop mit Verbesserungen am Feed-Reader und Optimierungen für Electron unter Wayland.</p>
+        <p xml:lang="es">Versión de escritorio Folo 1.19.0 con mejoras en el lector de fuentes y optimizaciones de Electron en Wayland.</p>
+        <p xml:lang="fr">Folo 1.19.0 pour ordinateur avec des améliorations du lecteur de flux et de la prise en charge d'Electron sous Wayland.</p>
+        <p xml:lang="ja">フィードリーダー機能の強化と Electron の Wayland 対応改善を含む Folo 1.19.0 デスクトップ版です。</p>
+        <p xml:lang="ko">피드 리더 기능 강화와 Electron Wayland 개선 사항이 포함된 Folo 1.19.0 데스크톱 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">Folo 1.19.0 桌面版，带来订阅阅读体验增强与 Electron Wayland 适配优化。</p>
       </description>
     </release>
   </releases>

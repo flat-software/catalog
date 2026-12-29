@@ -14,7 +14,7 @@ import {
 import type {AppProvenance, TierBadgeId} from "../data/types";
 import {messages as enMessages} from "../locales/en/messages.po";
 
-export const SUPPORTED_LOCALES = ["en", "fr", "de", "es", "ja", "zh-Hans"] as const;
+export const SUPPORTED_LOCALES = ["en", "fr", "de", "es", "ja", "ko", "zh-Hans"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -23,6 +23,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   de: "Deutsch",
   es: "Español",
   ja: "日本語",
+  ko: "한국어",
   "zh-Hans": "中文",
 };
 
@@ -32,6 +33,7 @@ export const LOCALE_SHORT: Record<Locale, string> = {
   de: "DE",
   es: "ES",
   ja: "JA",
+  ko: "KO",
   "zh-Hans": "中文",
 };
 
@@ -140,6 +142,7 @@ const localeLoaders: Record<Exclude<Locale, "en">, () => Promise<{messages: Mess
   de: () => import("../locales/de/messages.po"),
   es: () => import("../locales/es/messages.po"),
   ja: () => import("../locales/ja/messages.po"),
+  ko: () => import("../locales/ko/messages.po"),
   "zh-Hans": () => import("../locales/zh-Hans/messages.po"),
 };
 
@@ -165,6 +168,7 @@ function detectBrowserLocale(): Locale {
     if (tag.startsWith("de")) return "de";
     if (tag.startsWith("es")) return "es";
     if (tag.startsWith("ja")) return "ja";
+    if (tag.startsWith("ko")) return "ko";
     if (tag.startsWith("en")) return "en";
   }
   return "en";

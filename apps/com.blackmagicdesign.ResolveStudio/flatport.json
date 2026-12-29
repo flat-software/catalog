@@ -33,6 +33,39 @@
     }
   },
   "store": {
+    "pricing": {
+      "model": "paid",
+      "free_tier": false,
+      "headline": {
+        "amount": "$295",
+        "period": "one-time"
+      },
+      "plans": [
+        {
+          "name": "Studio License",
+          "amount": "$295",
+          "period": "one-time",
+          "summary": "Perpetual license unlocking AI tools, 10-bit/HDR codecs, noise reduction, and FX.",
+          "summary_i18n": {
+            "de": "Dauerlizenz für KI-Tools, 10-Bit/HDR-Codecs, Rauschreduzierung und Effekte.",
+            "es": "Licencia perpetua con herramientas IA, códecs 10-bit/HDR, reducción de ruido y FX.",
+            "fr": "Licence perpétuelle avec outils IA, codecs 10 bits/HDR, débruitage et effets.",
+            "ja": "AIツール、10ビット/HDRコーデック、ノイズ除去、FXを解放する買い切り版。",
+            "ko": "AI 도구, 10비트/HDR 코덱, 노이즈 제거 및 FX를 잠금 해제하는 영구 라이선스.",
+            "zh-Hans": "永久买断授权，解锁 AI 工具、10-bit/HDR 编解码、降噪及特效。"
+          },
+          "prices": {
+            "USD": "$295",
+            "EUR": "€255",
+            "GBP": "£225",
+            "JPY": "¥51,980",
+            "KRW": "₩492,800",
+            "CNY": "¥2,500"
+          }
+        }
+      ],
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+    },
     "screenshots": [
       "screenshots/screenshot1.jpg",
       "screenshots/screenshot2.jpg",

@@ -24,7 +24,7 @@ Keep these surfaces focused on real-world benefits, safety, and clarity:
 
 - **Home hero & footer** (`website/src/routes/index.tsx`, `website/src/components/Footer.tsx`)
 - **App `<summary>` and `<description>`** (`apps/<app-id>/<app-id>.metainfo.xml` + `translations/*.json`)
-- **"Why Flatport" callout** (`store.why_flatport` + `store.why_flatport_i18n` in `flatsoftware.json`)
+- **"Why Flatport" callout** (`store.why_flatport` + `store.why_flatport_i18n` in `flatport.json`)
 - **Trust & Verification sidebar & permission explanations** (`website/src/routes/apps.$appId.tsx`, `TIER_SUMMARIES`, `DISCLOSURE_DETAILS`, `PROVENANCE_TRUST` in `website/src/lib/i18n.tsx`)
 - **Validation Tiers overview** (`website/src/routes/tiers.tsx`)
 - **Setup page intro & installation steps** (`website/src/routes/setup.tsx`)

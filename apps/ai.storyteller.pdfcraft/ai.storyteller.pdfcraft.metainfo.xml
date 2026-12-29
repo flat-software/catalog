@@ -8,6 +8,7 @@
   <summary xml:lang="es">Lector, anotador y editor de PDF de código abierto escrito en Rust</summary>
   <summary xml:lang="fr">Lecteur, annotateur et éditeur PDF open source écrit en Rust</summary>
   <summary xml:lang="ja">Rust製のオープンソースPDFリーダー・注釈・編集ツール</summary>
+  <summary xml:lang="ko">Rust로 작성된 오픈소스 PDF 뷰어, 주석 도구 및 편집기</summary>
   <summary xml:lang="zh-Hans">基于纯 Rust 打造的开源 PDF 阅读、批注与编辑工具</summary>
   <developer id="ai.storyteller">
     <name>Storytold</name>
@@ -28,6 +29,8 @@
     <p xml:lang="fr">Fusionnez, divisez, réorganisez, biffez, appliquez l'OCR et protégez vos PDF par mot de passe grâce au rendu accéléré par GPU, à la CLI incluse et sans aucune permission réseau.</p>
     <p xml:lang="ja">PdfCraftは、純粋なRustでゼロから書かれた高速なオープンソースPDFワークベンチです。閲覧、コメント、フォーム入力、署名、ページ整理をすべてローカルで完結できます。</p>
     <p xml:lang="ja">結合、分割、並び替え、墨消し、OCR、パスワード保護をGPUアクセラレーション描画と内蔵CLIで実行でき、ネットワーク権限を一切必要としません。</p>
+    <p xml:lang="ko">PdfCraft는 순수 Rust로 처음부터 개발된 빠른 오픈소스 PDF 작업 도구로, 데스크톱 로컬 환경에서 문서를 읽고 주석을 달며 양식 작성, 서명, 페이지 구성을 손쉽게 처리할 수 있습니다.</p>
+    <p xml:lang="ko">GPU 가속 렌더링으로 PDF 문서를 병합, 분할, 재정렬, 검열(교정 가리기), OCR 처리 및 비밀번호로 보호할 수 있으며, 헤드리스 CLI를 포함하고 네트워크 권한을 전혀 요구하지 않습니다.</p>
     <p xml:lang="zh-Hans">PdfCraft 是一款用纯 Rust 从零编写的高速开源 PDF 工作台，支持在本地完成阅读、批注、填写表单、电子签名与页面整理。</p>
     <p xml:lang="zh-Hans">支持合并、拆分、重排、密文涂黑、OCR 识别与加密保护，具备 GPU 加速渲染与内置命令行工具，且完全无需网络权限。</p>
   </description>
@@ -39,6 +42,7 @@
       <caption xml:lang="es">Espacio de trabajo PDF en modo claro con barra de herramientas y comentarios en hilos</caption>
       <caption xml:lang="fr">Espace de travail PDF en thème clair avec la barre d'outils et les fils de commentaires</caption>
       <caption xml:lang="ja">ツール一覧とスレッド形式のコメントを備えたライトモードのPDF編集画面</caption>
+      <caption xml:lang="ko">모든 도구 사이드바와 스레드형 댓글이 표시된 라이트 모드 PDF 작업 공간</caption>
       <caption xml:lang="zh-Hans">浅色模式下的 PDF 工作区，包含工具侧边栏与多级评论面板</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
@@ -48,6 +52,7 @@
       <caption xml:lang="es">Modo oscuro mostrando un documento con bloques de código, gráficos y anotaciones</caption>
       <caption xml:lang="fr">Mode sombre affichant un document avec blocs de code, figures et annotations</caption>
       <caption xml:lang="ja">コードブロックや画像、注釈を表示するダークモード画面</caption>
+      <caption xml:lang="ko">코드 블록, 그림, 주석이 포함된 문서를 보는 다크 모드 화면</caption>
       <caption xml:lang="zh-Hans">深色模式下浏览包含代码块、插图与批注的文档</caption>
     </screenshot>
     <screenshot environment="gnome">
@@ -57,6 +62,7 @@
       <caption xml:lang="es">Vista de organización de páginas para rotar, reordenar, extraer y dividir documentos</caption>
       <caption xml:lang="fr">Grille d'organisation des pages pour faire pivoter, réordonner, extraire et diviser les documents</caption>
       <caption xml:lang="ja">ページの回転・並び替え・抽出・分割を行うページ整理グリッド</caption>
+      <caption xml:lang="ko">문서 페이지를 회전, 재정렬, 추출, 분할할 수 있는 페이지 구성 격자</caption>
       <caption xml:lang="zh-Hans">用于旋转、重排、提取与拆分文档的页面整理视图</caption>
     </screenshot>
   </screenshots>
@@ -84,6 +90,12 @@
       <url>https://github.com/storytold/pdfcraft/releases/tag/v0.23.2</url>
       <description>
         <p>PdfCraft v0.23.2 restores Greek and Cyrillic text editing, preserves form and OCR edits reliably, adds F11 full-screen editing workspace, and includes dual-arch Linux releases.</p>
+        <p xml:lang="de">PdfCraft v0.23.2 stellt die Bearbeitung griechischer und kyrillischer Texte wieder her, bewahrt Formular- und OCR-Änderungen zuverlässig, ergänzt einen Vollbild-Arbeitsbereich per F11 und erscheint als Linux-Version für x86_64 und ARM64.</p>
+        <p xml:lang="es">PdfCraft v0.23.2 restaura la edición de texto griego y cirílico, conserva de forma fiable los cambios en formularios y OCR, añade un espacio de edición a pantalla completa con F11 e incluye versiones Linux para x86_64 y ARM64.</p>
+        <p xml:lang="fr">PdfCraft v0.23.2 rétablit l'édition des textes grecs et cyrilliques, préserve de façon fiable les modifications de formulaires et d'OCR, ajoute un espace d'édition plein écran avec F11 et propose des versions Linux pour x86_64 et ARM64.</p>
+        <p xml:lang="ja">PdfCraft v0.23.2では、ギリシャ文字およびキリル文字のテキスト編集を修正し、フォームやOCRの編集内容を確実に保持できるようにしました。F11による全画面編集ワークスペースを追加し、x86_64・ARM64両対応のLinux版を提供しています。</p>
+        <p xml:lang="ko">PdfCraft v0.23.2에서는 그리스어 및 키릴 문자 텍스트 편집을 복원하고, 양식과 OCR 편집 내용을 안정적으로 보존하며, F11 전체 화면 편집 작업 공간과 듀얼 아키텍처 Linux 릴리스를 추가했습니다.</p>
+        <p xml:lang="zh-Hans">PdfCraft v0.23.2 恢复了对希腊文和西里尔文文本的编辑支持，稳妥保留表单与 OCR 修改内容，新增 F11 全屏编辑工作区，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
   </releases>
