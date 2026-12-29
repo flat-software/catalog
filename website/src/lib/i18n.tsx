@@ -46,7 +46,7 @@ export const TIER_LABELS: Record<TierBadgeId, MessageDescriptor> = {
 
 export const TIER_SUMMARIES: Record<TierBadgeId, MessageDescriptor> = {
   gold: msg`Works seamlessly out of the box with our strongest privacy protection.`,
-  silver: msg`Works smoothly on modern Linux desktops, with specific reviewed permissions.`,
+  silver: msg`Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools.`,
   compatible: msg`Tested and works reliably using compatibility mode.`,
   pending: msg`Newly packaged; awaiting hands-on verification.`,
 };
@@ -69,28 +69,28 @@ export const DISCLOSURE_DETAILS: Record<
   {title: MessageDescriptor; reason: MessageDescriptor}
 > = {
   "secret-service-keyring": {
-    title: msg`System Keychain`,
-    reason: msg`Stores your sign-in details securely in your system keychain instead of plain text.`,
+    title: msg`Shared System Keychain`,
+    reason: msg`Uses the shared desktop keychain rather than isolated per-app encrypted storage.`,
   },
   "documents-folder-access": {
     title: msg`Documents Folder`,
-    reason: msg`Lets you open, save, and organize projects directly inside your Documents folder.`,
+    reason: msg`Has ongoing read and write access to your Documents folder instead of asking file by file.`,
   },
   "pictures-folder-access": {
     title: msg`Pictures Folder`,
-    reason: msg`Lets you browse, import, and export images directly from your Pictures folder.`,
+    reason: msg`Has ongoing read and write access to your Pictures folder instead of asking file by file.`,
   },
   "videos-folder-access": {
     title: msg`Videos Folder`,
-    reason: msg`Lets you open and export video files directly in your Videos folder.`,
+    reason: msg`Has ongoing read and write access to your Videos folder instead of asking file by file.`,
   },
   "music-folder-access": {
     title: msg`Music Folder`,
-    reason: msg`Lets the app scan and play your local audio library inside your Music folder.`,
+    reason: msg`Has ongoing access to your Music folder to scan and play your local library without prompting for each file.`,
   },
   "media-folders-access": {
     title: msg`Media Folders`,
-    reason: msg`Lets you import and save assets across your Documents, Pictures, Videos, and Music folders.`,
+    reason: msg`Has ongoing access to your Documents, Pictures, Videos, and Music folders instead of asking file by file.`,
   },
   "direct-camera-v4l2": {
     title: msg`Webcam Access`,

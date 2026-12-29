@@ -267,7 +267,7 @@ function TiersPage() {
               <Trans>Works seamlessly out of the box with our strongest privacy protection.</Trans>
             </strong>{" "}
             <Trans>
-              Gold apps feel right at home on modern Linux displays with sharp scaling and need no extra folder, keychain, or device permissions.
+              Gold apps feel right at home on modern Linux displays with sharp scaling and need no permanent access to your personal folders, hardware, or developer tools.
             </Trans>
           </TierDesc>
           <BulletList>
@@ -305,10 +305,10 @@ function TiersPage() {
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
-              <Trans>Works smoothly on modern Linux desktops, with specific reviewed permissions.</Trans>
+              <Trans>Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools.</Trans>
             </strong>{" "}
             <Trans>
-              Silver apps run just as smoothly as Gold, but need a specific permission to do their job—such as saving logins in your system keychain, opening your Documents or Pictures folder, or using your webcam.
+              Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox—such as your Documents, Pictures, or Music folder, your webcam, or local developer tools.
             </Trans>
           </TierDesc>
           <BulletList>

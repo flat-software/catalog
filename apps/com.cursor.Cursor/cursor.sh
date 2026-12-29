@@ -15,5 +15,5 @@ fi
 
 exec zypak-wrapper /app/extra/cursor/cursor \
   --ozone-platform-hint=auto \
-  --enable-features=WaylandWindowDecorations \
+  --enable-features=WaylandWindowDecorations,DbusSecretPortal,SecretPortalKeyProviderUseForEncryption \
   "$@"

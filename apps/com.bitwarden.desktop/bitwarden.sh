@@ -13,9 +13,15 @@ if [ -f /app/Bitwarden/libprocess_isolation.so ]; then
   export PROCESS_ISOLATION_LD_PRELOAD="/app/Bitwarden/libprocess_isolation.so"
 fi
 
-EXTRA_ARGS=(--ozone-platform-hint=auto)
+EXTRA_ARGS=(
+  --ozone-platform-hint=auto
+  --enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption
+)
 if [ "${DISPLAY_MODE:-}" = "X11" ]; then
-  EXTRA_ARGS=(--enable-features=UseOzonePlatform --ozone-platform=x11)
+  EXTRA_ARGS=(
+    --enable-features=UseOzonePlatform,DbusSecretPortal,SecretPortalKeyProviderUseForEncryption
+    --ozone-platform=x11
+  )
 fi
 
 exec zypak-wrapper /app/Bitwarden/bitwarden-app "${EXTRA_ARGS[@]}" "$@"

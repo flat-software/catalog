@@ -11,12 +11,10 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "silver",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
-    "disclosures": [
-      "secret-service-keyring"
-    ],
+    "sandbox": "strict",
+    "disclosures": [],
     "tested": {
       "version": "2.3.0",
       "arch": [

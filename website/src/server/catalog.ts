@@ -48,7 +48,8 @@ const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
   },
   silver: {
     label: "Silver",
-    summary: "Works great natively, with specific reviewed system permissions.",
+    summary:
+      "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools.",
   },
   compatible: {
     label: "Compatible",
@@ -61,7 +62,8 @@ const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
 };
 
 const DISCLOSURE_LABELS: Record<string, string> = {
-  "secret-service-keyring": "Saves login credentials in your system keychain",
+  "secret-service-keyring":
+    "Uses the shared desktop keychain rather than isolated per-app encrypted storage",
   "host-command-access": "Can run commands and developer tools outside its sandbox",
   "documents-folder-access": "Can access your Documents folder",
   "pictures-folder-access": "Can access your Pictures folder",
