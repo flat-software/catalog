@@ -71,33 +71,33 @@ const ButtonLayout = tiwi(ButtonBaseLayout)`
     },
     size: {
       sm: `
+        h-8
+        gap-1.5
+        px-3
+        text-xs
+      `,
+      md: `
         h-9
         gap-1.5
         px-3.5
         text-[13px]
       `,
-      md: `
+      lg: `
         h-10
         gap-1.5
         px-4
         text-sm
       `,
-      lg: `
-        h-11
-        gap-1.5
-        px-4
-        text-sm
-      `,
       icon: `
-        size-9
+        size-8.5
       `,
       iconSm: `
-        size-8
+        size-7.5
       `,
     },
     shape: {
-      default: `rounded-lg`,
-      rounded: `rounded-lg`,
+      default: `rounded-[7px]`,
+      rounded: `rounded-[7px]`,
       pill: `rounded-full`,
     },
   }}

@@ -119,24 +119,24 @@ const BackLink = tiwi(Link)`
 `;
 
 const HeaderTop = tiwi.div`
-  flex flex-col gap-5 p-5 sm:p-7 md:flex-row md:items-center md:justify-between
+  flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-center md:justify-between
 `;
 
 const AppIdentity = tiwi.div`
-  grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:gap-6
+  grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:gap-5
 `;
 
 const AppName = tiwi.h1`
-  text-[clamp(1.375rem,7vw,1.75rem)] font-semibold tracking-[-0.03em] leading-tight sm:text-[2.5rem]
+  text-[clamp(1.25rem,6vw,1.625rem)] font-semibold tracking-[-0.03em] leading-tight sm:text-[2rem]
 `;
 
 const AppSummary = tiwi.p`
-  col-span-full mt-1 max-w-2xl text-sm sm:mt-2 sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed
+  col-span-full mt-1 max-w-2xl text-sm sm:mt-1.5 sm:text-[15px] text-zinc-600 dark:text-zinc-300 leading-relaxed
 `;
 
 const MetaBar = tiwi.div`
-  flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-b-2xl bg-(--well)/80 px-5 py-3.5 sm:px-7
-  text-[13px] font-medium text-muted
+  flex flex-wrap items-center gap-x-4 gap-y-2 rounded-b-[10px] bg-(--well)/80 px-4 py-3 sm:px-6
+  text-xs font-medium text-muted
   [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*>svg]:shrink-0
   [&_a]:text-ink [&_a:hover]:text-accent [&_button]:text-ink [&_button:hover]:text-accent
 `;
@@ -157,15 +157,15 @@ const DeveloperApprovedLink = tiwi.a`
 `;
 
 const WhyFlatport = tiwi.section`
-  warm-stage p-5 sm:p-6
+  warm-stage p-4 sm:p-5
 `;
 
 const MainLayout = tiwi.div`
-  mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem]
+  mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_19.5rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_20.5rem]
 `;
 
 const Section = tiwi.section`
-  surface min-w-0 p-5 sm:p-6
+  surface min-w-0 p-4 sm:p-5
 `;
 
 const SectionTitle = tiwi.h2`

@@ -21,27 +21,27 @@ interface AppCardProps {
 }
 
 const Card = tiwi.article`
-  product-card flex flex-col gap-3
+  product-card flex flex-col gap-2.5
 `;
 
 const Identity = tiwi.div`
-  flex items-center gap-3.5 min-w-0
+  flex items-center gap-3 min-w-0
 `;
 
 const AppTitle = tiwi.h3`
-  text-[17px] font-semibold leading-snug tracking-[-0.03em]
+  text-[15px] font-semibold leading-snug tracking-[-0.02em]
 `;
 
 const DeveloperRow = tiwi.div`
-  mt-0.5 flex items-center gap-1 text-[13px] text-muted
+  mt-0.5 flex items-center gap-1 text-xs text-muted
 `;
 
 const Summary = tiwi.p`
-  line-clamp-2 text-sm leading-[1.5] text-zinc-600 dark:text-zinc-300
+  line-clamp-2 text-[13px] leading-[1.48] text-zinc-600 dark:text-zinc-300
 `;
 
 const FooterRow = tiwi.div`
-  mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-xs text-muted
+  mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-[11.5px] text-muted
 `;
 
 const Metric = tiwi.span`
@@ -62,7 +62,7 @@ export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
     : undefined;
 
   return (
-    <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full min-w-0 rounded-2xl">
+    <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full min-w-0 rounded-[10px]">
       <Card style={cardStyle}>
         <Identity>
           <AppIcon src={app.icon_path} name={localizedName} size="md" />

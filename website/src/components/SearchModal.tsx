@@ -72,7 +72,7 @@ const Popup = tiwi(BaseDialog.Popup)`
   max-w-xl
   flex-col
   overflow-hidden
-  rounded-2xl
+  rounded-[10px]
   bg-panel
   text-ink
   ring-1

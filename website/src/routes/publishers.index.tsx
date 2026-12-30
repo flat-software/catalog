@@ -105,7 +105,7 @@ function PublishersPage() {
             key={pub.slug}
             to="/publishers/$slug"
             params={{slug: pub.slug}}
-            className="block h-full min-w-0 rounded-2xl"
+            className="block h-full min-w-0 rounded-[10px]"
           >
             <Card>
               <div>
