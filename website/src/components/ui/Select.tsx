@@ -34,8 +34,8 @@ const TriggerButton = tiwi(Button)`
   text-[13px]
   ${{
     surface: {
-      true: `bg-panel text-muted shadow-[var(--surface-shadow)] hover:bg-stone-50 hover:text-ink hover:shadow-[var(--surface-shadow-hover)] data-popup-open:bg-coral-50! data-popup-open:text-accent! dark:hover:bg-(--hover-panel) dark:data-popup-open:bg-coral-500/15! dark:data-popup-open:text-accent!`,
-      false: `hover:bg-black/[0.06] data-popup-open:bg-black/[0.10]! data-popup-open:text-ink! dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.14]!`,
+      true: `bg-panel text-muted shadow-[var(--surface-shadow)] hover:bg-stone-50 hover:text-ink hover:shadow-[var(--surface-shadow-hover)] data-popup-open:bg-stone-50! data-popup-open:text-ink! data-popup-open:shadow-[var(--surface-shadow-hover)]! dark:hover:bg-(--hover-panel) dark:data-popup-open:bg-(--hover-panel)!`,
+      false: `hover:bg-black/[0.06] data-popup-open:bg-black/[0.06]! data-popup-open:text-ink! dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.08]!`,
     },
   }}
 `;
