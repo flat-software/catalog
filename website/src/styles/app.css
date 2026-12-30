@@ -200,8 +200,8 @@
     }
 
     .is-selected {
-      @apply bg-coral-50 text-accent hover:bg-coral-100/80 hover:text-accent
-        dark:bg-coral-500/15 dark:hover:bg-coral-500/22;
+      @apply bg-coral-50 text-accent hover:bg-coral-50 hover:text-accent
+        dark:bg-coral-500/15 dark:hover:bg-coral-500/15;
     }
   }
 
@@ -215,8 +215,8 @@
     }
 
     &:where([aria-pressed="true"], .is-selected) {
-      @apply bg-coral-50 text-accent hover:bg-coral-100/80 hover:text-accent
-        dark:bg-coral-500/15 dark:hover:bg-coral-500/22;
+      @apply bg-coral-50 text-accent hover:bg-coral-50 hover:text-accent
+        dark:bg-coral-500/15 dark:hover:bg-coral-500/15;
     }
   }
 
