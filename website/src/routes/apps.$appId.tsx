@@ -702,13 +702,13 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <AppIcon src={app.icon_path} name={app.name} size="lg" />
             <div className="min-w-0 max-sm:contents">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
                   <AppName>{app.name}</AppName>
                   {isCatalogTier(app.validation.badge) ? (
                     <Link
                       to="/tiers/$tier"
                       params={{tier: app.validation.badge}}
-                      className="inline-flex hover:underline underline-offset-4"
+                      className="inline-flex hover:[&>span]:underline [&>span]:underline-offset-4"
                     >
                       <TierBadge tier={app.validation.badge} size="md" />
                     </Link>

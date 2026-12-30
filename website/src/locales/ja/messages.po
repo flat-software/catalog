@@ -71,9 +71,13 @@ msgstr "過去30日間に {installsFormatted} 件インストール"
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 言語}}"
 
+#: src/routes/tiers.index.tsx:185
+msgid "{tierCount, plural, one {# app} other {# apps}}"
+msgstr "{tierCount, plural, other {# 個のアプリ}}"
+
 #: src/routes/tiers.index.tsx:190
-msgid "{tierCount} apps currently {tier}"
-msgstr "現在 {tierCount} 本が {tier}"
+#~ msgid "{tierCount} apps currently {tier}"
+#~ msgstr "現在 {tierCount} 本が {tier}"
 
 #: src/lib/pricing.ts:47
 msgid "/mo"
@@ -171,7 +175,7 @@ msgstr "アプリ"
 msgid "Apps by {pubName}"
 msgstr "{pubName} のアプリ"
 
-#: src/routes/tiers.index.tsx:350
+#: src/routes/tiers.index.tsx:343
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "アプリはPC全体やホームフォルダへの無制限アクセスなしに安全に隔離されます。開発者コマンドの実行など追加の権限が必要な場合は、アプリページに明記されます。"
 
@@ -191,7 +195,7 @@ msgstr "{appName} の自動ビルド検査と SBOM は、次回の公開ビル�
 msgid "Automated build verification, SBOM, and provenance details for {appName}."
 msgstr "{appName} の自動ビルド検証・SBOM・プロビナンス情報。"
 
-#: src/routes/tiers.index.tsx:378
+#: src/routes/tiers.index.tsx:371
 msgid "Automatic, unified updates"
 msgstr "まとめて自動更新"
 
@@ -203,7 +207,7 @@ msgstr "カタログへ戻る"
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Linux のペアレンタルコントロールで使われる標準の OARS 1.1 メタデータに基づいています。"
 
-#: src/routes/tiers.index.tsx:334
+#: src/routes/tiers.index.tsx:327
 msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 msgstr "ゴールド、シルバー、または互換バッジが付与される前に、すべてのアプリは自動化されたセキュリティ・品質チェックを通過します。"
 
@@ -212,7 +216,7 @@ msgid "Blood and combat injuries"
 msgstr "出血および戦闘による負傷描写"
 
 #: src/components/CatalogView.tsx:939
-#: src/routes/tiers.index.tsx:408
+#: src/routes/tiers.index.tsx:401
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
 
@@ -241,7 +245,7 @@ msgstr "ソースからビルド"
 msgid "Built transparently from public open-source code"
 msgstr "公開オープンソースコードから透明にビルド"
 
-#: src/routes/tiers.index.tsx:331
+#: src/routes/tiers.index.tsx:324
 msgid "Built-in safety standards across all tiers"
 msgstr "すべてのレベルで守られる安全基準"
 
@@ -307,7 +311,7 @@ msgstr "X11互換表示モード"
 msgid "Compatible"
 msgstr "Compatible"
 
-#: src/routes/tiers.index.tsx:298
+#: src/routes/tiers.index.tsx:291
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "互換ランクのアプリは、モダンな Linux ディスプレイへの完全対応が進められている間、従来の表示互換モード（XWayland）または専用ハードウェアアクセスを使用します。"
 
@@ -439,19 +443,19 @@ msgstr "サポート終了"
 msgid "Errors"
 msgstr "エラー"
 
-#: src/routes/tiers.index.tsx:366
+#: src/routes/tiers.index.tsx:359
 msgid "Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch."
 msgstr "すべてのアプリとアップデートはデジタル署名と改ざん検証済み。初回起動時の未検証ダウンロードは一切ありません。"
 
-#: src/routes/tiers.index.tsx:202
+#: src/routes/tiers.index.tsx:195
 msgid "Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs."
 msgstr "Flatport のすべてのアプリは Linux 実機でテストされ、動作の快適さと必要な権限が一目でわかるシンプルなランクが付与されています。"
 
-#: src/routes/tiers.index.tsx:382
+#: src/routes/tiers.index.tsx:375
 msgid "Every app updates together cleanly in one place, without separate pop-up updaters running in the background."
 msgstr "すべてのアプリが 1 か所でまとめてきれいに更新され、バックグラウンドで個別の更新通知が飛び出すことはありません。"
 
-#: src/routes/tiers.index.tsx:273
+#: src/routes/tiers.index.tsx:266
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "追加の権限はすべて Flatport が審査し、アプリページ上で分かりやすく説明しています。"
 
@@ -459,7 +463,7 @@ msgstr "追加の権限はすべて Flatport が審査し、アプリページ�
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Flatport のすべてのリリースとカタログ更新は、無停止の鍵ローテーションのため 2 つの独立した鍵で署名されています。両方の公開鍵は <0>repo.flatpakrepo</0> に含まれています。"
 
-#: src/routes/tiers.index.tsx:398
+#: src/routes/tiers.index.tsx:391
 msgid "Every tier badge is backed by hands-on testing on real Linux computers, never self-declared."
 msgstr "すべてのランクバッジは実際の Linux パソコンでの実機テストに基づいており、自己申告ではありません。"
 
@@ -518,7 +522,7 @@ msgstr "GitHub アテステーション"
 msgid "Gold"
 msgstr "Gold"
 
-#: src/routes/tiers.index.tsx:218
+#: src/routes/tiers.index.tsx:211
 msgid "Gold apps feel right at home on modern Linux displays with sharp scaling and need no permanent access to your personal folders, hardware, or developer tools."
 msgstr "ゴールドアプリはモダンな Linux ディスプレイで高精細に美しく表示され、個人フォルダ・ハードウェア・開発ツールへの常時アクセスを一切必要としません。"
 
@@ -596,7 +600,7 @@ msgstr "更新停止"
 msgid "Included in this package"
 msgstr "収録アプリ"
 
-#: src/routes/tiers.index.tsx:327
+#: src/routes/tiers.index.tsx:320
 msgid "Included with every app"
 msgstr "全アプリ共通"
 
@@ -931,7 +935,7 @@ msgstr "前の項目"
 msgid "Pricing"
 msgstr "料金"
 
-#: src/routes/tiers.index.tsx:346
+#: src/routes/tiers.index.tsx:339
 msgid "Private by default"
 msgstr "標準でプライバシー保護"
 
@@ -947,7 +951,7 @@ msgstr "仕事効率化"
 msgid "Project Website"
 msgstr "公式サイト"
 
-#: src/routes/tiers.index.tsx:281
+#: src/routes/tiers.index.tsx:274
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "アプリが追加権限を必要としなくなると、自動的にゴールドへ昇格します。"
 
@@ -1058,7 +1062,7 @@ msgid "Runs in display compatibility mode (XWayland)"
 msgstr "表示互換モード（XWayland）で動作"
 
 #: src/lib/i18n.tsx:48
-#: src/routes/tiers.index.tsx:257
+#: src/routes/tiers.index.tsx:250
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "モダンなディスプレイでネイティブ動作し、審査済みの特定フォルダ・ハードウェア・開発ツールにアクセスします。"
 
@@ -1146,7 +1150,7 @@ msgstr "署名鍵 2:"
 msgid "Silver"
 msgstr "Silver"
 
-#: src/routes/tiers.index.tsx:259
+#: src/routes/tiers.index.tsx:252
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox—such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "シルバーアプリはゴールドと同様に快適に動作しますが、ドキュメント・ピクチャ・ミュージックフォルダ、ウェブカメラ、ローカルの開発ツールなど、サンドボックス外の特定リソースへ直接アクセスします。"
 
@@ -1158,7 +1162,7 @@ msgstr "関連アプリ"
 msgid "Simulated gambling mechanics"
 msgstr "擬似ギャンブル要素"
 
-#: src/routes/tiers.index.tsx:314
+#: src/routes/tiers.index.tsx:307
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "高解像度ディスプレイでのスケーリングやクリップボード共有など、細かな挙動が一部異なる場合があります。"
 
@@ -1170,7 +1174,7 @@ msgstr "並び替え"
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
-#: src/routes/tiers.index.tsx:242
+#: src/routes/tiers.index.tsx:235
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "他のアプリと一緒に自動で最新に保たれ、余計な更新ポップアップは出ません。"
 
@@ -1190,7 +1194,7 @@ msgstr "強い不適切表現・暴言"
 msgid "Strongest privacy protection—only accesses files you choose to open"
 msgstr "最高レベルのプライバシー保護 — 開いたファイルのみにアクセス"
 
-#: src/routes/tiers.index.tsx:234
+#: src/routes/tiers.index.tsx:227
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "最高レベルのプライバシー保護：システムファイル選択ダイアログで選んだファイルにのみアクセスします。"
 
@@ -1245,19 +1249,19 @@ msgstr "ターミナルでの導入手順…"
 #~ msgstr "ターミナルで設定"
 
 #: src/lib/i18n.tsx:49
-#: src/routes/tiers.index.tsx:296
+#: src/routes/tiers.index.tsx:289
 msgid "Tested and works reliably using compatibility mode."
 msgstr "互換モードで安定動作することを実機で確認済みです。"
 
-#: src/routes/tiers.index.tsx:226
+#: src/routes/tiers.index.tsx:219
 msgid "Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland)."
 msgstr "モダンな Linux デスクトップ（Wayland）での滑らかで鮮明な表示を実機でテスト済み。"
 
-#: src/routes/tiers.index.tsx:267
+#: src/routes/tiers.index.tsx:260
 msgid "Tested on real hardware on modern Linux displays (Wayland)."
 msgstr "モダンな Linux ディスプレイ（Wayland）上で実機テスト済み。"
 
-#: src/routes/tiers.index.tsx:306
+#: src/routes/tiers.index.tsx:299
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "インストールから起動まで確実に動作することをテスト済み。"
 
@@ -1351,7 +1355,7 @@ msgstr "グラフィックス、動画処理、ローカル AI 処理のハー�
 msgid "Utilities"
 msgstr "ユーティリティ"
 
-#: src/routes/tiers.index.tsx:199
+#: src/routes/tiers.index.tsx:192
 msgid "Validation Tiers"
 msgstr "信頼レベル"
 
@@ -1367,7 +1371,7 @@ msgstr "公式バイナリ (SHA-256)"
 msgid "Verified {verifiedDate}"
 msgstr "{verifiedDate} に検証"
 
-#: src/routes/tiers.index.tsx:362
+#: src/routes/tiers.index.tsx:355
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
@@ -1375,7 +1379,7 @@ msgstr "検証・署名済み"
 msgid "verified apps"
 msgstr "検証済みアプリ"
 
-#: src/routes/tiers.index.tsx:394
+#: src/routes/tiers.index.tsx:387
 msgid "Verified on real hardware"
 msgstr "Linux実機での検証"
 
@@ -1449,7 +1453,7 @@ msgid "Works offline—no internet access required or granted"
 msgstr "オフライン動作 — インターネット接続は不要・未許可"
 
 #: src/lib/i18n.tsx:47
-#: src/routes/tiers.index.tsx:216
+#: src/routes/tiers.index.tsx:209
 msgid "Works seamlessly out of the box with our strongest privacy protection."
 msgstr "最高レベルのプライバシー保護で、インストール直後から快適に動作します。"
 
