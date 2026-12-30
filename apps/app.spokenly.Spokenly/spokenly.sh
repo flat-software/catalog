@@ -6,4 +6,13 @@ mkdir -p "$TMPDIR"
 
 export LD_LIBRARY_PATH="/app/extra/spokenly/lib/Spokenly:/app/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
+# Prefer native Wayland whenever the compositor exposes wlr-layer-shell
+# (Plasma, COSMIC, wlroots); fall back to XWayland on compositors without it (e.g. GNOME).
+if [ -n "${WAYLAND_DISPLAY:-}" ] && /app/libexec/check-layer-shell; then
+  export GDK_BACKEND=wayland
+elif [ -n "${DISPLAY:-}" ]; then
+  export GDK_BACKEND=x11
+  unset WAYLAND_DISPLAY
+fi
+
 exec /app/extra/spokenly/bin/spokenly "$@"
