@@ -196,25 +196,27 @@
     }
 
     .catalog-filter {
-      @apply bg-panel shadow-[var(--surface-shadow)] px-2.5 py-1.5 hover:bg-(--hover-panel);
+      @apply bg-panel shadow-[var(--surface-shadow)] px-2.5 py-1.5 hover:bg-stone-50 dark:hover:bg-(--hover-panel);
     }
 
     .is-selected {
-      @apply bg-coral-50 text-accent dark:bg-coral-500/15;
+      @apply bg-coral-50 text-accent hover:bg-coral-100/80 hover:text-accent
+        dark:bg-coral-500/15 dark:hover:bg-coral-500/22;
     }
   }
 
   .filter-toggle {
     @apply inline-flex h-8 shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap
       rounded-[7px] bg-panel shadow-[var(--surface-shadow)] px-2.5 text-xs font-medium text-muted
-      transition-colors hover:bg-(--hover-panel) hover:text-ink;
+      transition-colors hover:bg-stone-50 hover:text-ink dark:hover:bg-(--hover-panel);
 
     & > svg {
       @apply shrink-0;
     }
 
     &:where([aria-pressed="true"], .is-selected) {
-      @apply bg-coral-50 text-accent dark:bg-coral-500/15;
+      @apply bg-coral-50 text-accent hover:bg-coral-100/80 hover:text-accent
+        dark:bg-coral-500/15 dark:hover:bg-coral-500/22;
     }
   }
 
