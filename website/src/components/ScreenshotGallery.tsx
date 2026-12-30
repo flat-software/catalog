@@ -182,8 +182,7 @@ const NavArrow = tiwi(ButtonBase)`
   z-10
   size-9
   rounded-full
-  border border-white/20
-  bg-black/55
+  bg-black/60
   text-white
   backdrop-blur-sm
   hover:bg-black/80
@@ -208,8 +207,7 @@ const ExpandButton = tiwi(ButtonBase)`
   z-10
   gap-1.5
   rounded-md
-  border border-white/20
-  bg-black/55
+  bg-black/60
   px-3
   py-1.5
   text-xs
@@ -316,8 +314,6 @@ const LightboxCaption = tiwi.div`
   py-2
   text-xs
   text-white/90
-  ring-1
-  ring-white/15
   backdrop-blur-md
 `;
 
