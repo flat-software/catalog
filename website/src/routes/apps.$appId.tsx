@@ -72,6 +72,7 @@ import {
 import {useLocalCurrency} from "../lib/currency";
 import {
   formatMaintenanceDetail,
+  formatMaintenanceLines,
   MAINTENANCE_LABELS,
   MAINTENANCE_TONES,
 } from "../lib/maintenance";
@@ -1273,12 +1274,15 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   <span className={`mt-0.5 shrink-0 ${MAINTENANCE_TONES[app.maintenance.tier].icon}`}>
                     <Activity size={16} />
                   </span>
-                  <span>
-                    <strong className={`font-semibold ${MAINTENANCE_TONES[app.maintenance.tier].text}`}>
+                  <span className="min-w-0">
+                    <strong className={`block font-semibold ${MAINTENANCE_TONES[app.maintenance.tier].text}`}>
                       {i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}
                     </strong>
-                    {" — "}
-                    {formatMaintenanceDetail(i18n, app.maintenance)}
+                    {formatMaintenanceLines(i18n, app.maintenance).map((line, i) => (
+                      <span key={i} className="mt-0.5 block text-xs leading-snug text-muted">
+                        {line}
+                      </span>
+                    ))}
                   </span>
                 </TrustItem>
               ) : null}
