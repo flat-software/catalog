@@ -131,6 +131,31 @@ jobs:
               exec /app/flatpak-external-data-checker --edit-only apps/${{ matrix.app.id }}/${{ matrix.app.manifest }}
             "
 
+      - name: Normalize metainfo and exclude shared modules
+        run: |
+          # Shared module updates are handled by the dedicated check-shared job.
+          git checkout -- shared/ 2>/dev/null || true
+
+          METAINFO="apps/${{ matrix.app.id }}/${{ matrix.app.id }}.metainfo.xml"
+          if [ -n "$(git status --porcelain -- "$METAINFO")" ]; then
+            python3 - "$METAINFO" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          p = Path(sys.argv[1])
+          tree = ET.parse(p)
+          root = tree.getroot()
+          for rel in root.findall("./releases/release"):
+              rdesc = rel.find("description")
+              if rdesc is not None and len(list(rdesc)) == 0 and not (rdesc.text or "").strip():
+                  rel.remove(rdesc)
+          ET.indent(tree, space="  ")
+          p.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+          PY
+            python3 tools/compile-i18n.py --app "${{ matrix.app.id }}"
+            python3 tools/sync-metainfo-custom.py --app "${{ matrix.app.id }}"
+          fi
+
       - name: Open update PR
         uses: peter-evans/create-pull-request@v8
         with:
