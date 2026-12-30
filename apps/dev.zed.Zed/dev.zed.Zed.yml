@@ -29,6 +29,8 @@ modules:
       - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
       - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icon256-dark.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}-dark.png
+      - install -Dm644 icon512-dark.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}-dark.png
     sources:
       - type: archive
         url: https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-x86_64.tar.gz
@@ -68,6 +70,12 @@ modules:
 
       - type: file
         path: icons/icon512.png
+
+      - type: file
+        path: icons/icon256-dark.png
+
+      - type: file
+        path: icons/icon512-dark.png
 
   - name: host-spawn
     buildsystem: simple

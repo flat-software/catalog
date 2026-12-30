@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-dark-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#23262D"/>
+      <stop offset="100%" stop-color="#17191E"/>
+    </linearGradient>
+    <radialGradient id="fp-dark-sheen" cx="512" cy="140" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    
+    <linearGradient id="fp-dark-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.19)"/>
+      <stop offset="32%" stop-color="rgba(255,255,255,0.065)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+    </linearGradient>
+    <filter id="fp-glyph-shadow" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.46"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-sheen)"/>
+    
+    <g filter="url(#fp-glyph-shadow)">
+      <svg x="208.00" y="154.56" width="608.00" height="608.00" viewBox="0 0 15 17" overflow="visible">
+        <path fill="#FF7B4A" d="M1.605 12.508l4.958 2.318c.503.229 1.348.229 1.874 0l4.936-2.307 1.188.557c.525.252.525.641 0 .87l-6.169 2.883c-.48.229-1.325.229-1.828 0L.394 13.945c-.526-.252-.526-.641 0-.87l1.21-.568z"/>
+        <path fill="#A1D240" d="M1.555 8.985l5.008 2.341c.503.229 1.348.229 1.874 0l5.008-2.341 1.161.544c.526.252.526.641 0 .87l-6.169 2.883c-.526.252-1.371.252-1.874 0L.394 10.398c-.526-.252-.526-.641 0-.87l1.161-.543z"/>
+        <path fill="#66CCF2" d="M6.563 9.825L.394 6.942c-.526-.252-.526-.641 0-.87l6.169-2.883c.525-.252 1.371-.252 1.874 0l6.169 2.883c.525.252.525.641 0 .87L8.437 9.825c-.526.229-1.371.229-1.874 0z"/>
+      </svg>
+    </g>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-dark-rim)" stroke-width="7"/>
+  </g>
+</svg>

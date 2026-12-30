@@ -26,6 +26,7 @@ modules:
       - |
         for s in 64 128 256 512; do
           install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/email.hyperbox.Hyperbox.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/email.hyperbox.Hyperbox-dark.png"
         done
       - rm -rf stage
     sources:

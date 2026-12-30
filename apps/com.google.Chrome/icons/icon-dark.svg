@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-dark-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#242529"/>
+      <stop offset="100%" stop-color="#18191C"/>
+    </linearGradient>
+    <radialGradient id="fp-dark-sheen" cx="512" cy="140" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    
+    <linearGradient id="fp-dark-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.19)"/>
+      <stop offset="32%" stop-color="rgba(255,255,255,0.065)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+    </linearGradient>
+    <filter id="fp-glyph-shadow" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+    <linearGradient id="chrome-red" x1="3.2173" y1="15" x2="44.7812" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E0382C"/>
+      <stop offset="1" stop-color="#F24B3E"/>
+    </linearGradient>
+    <linearGradient id="chrome-yellow" x1="20.7219" y1="47.6791" x2="41.5039" y2="11.6837" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDD042"/>
+      <stop offset="1" stop-color="#FBC012"/>
+    </linearGradient>
+    <linearGradient id="chrome-green" x1="26.5981" y1="46.5015" x2="5.8161" y2="10.506" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#229944"/>
+      <stop offset="1" stop-color="#3BB65B"/>
+    </linearGradient>
+    <linearGradient id="chrome-blue" x1="24" y1="14.5" x2="24" y2="33.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#428AF5"/>
+      <stop offset="1" stop-color="#1A73E8"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-sheen)"/>
+    
+    <g filter="url(#fp-glyph-shadow)">
+      <svg x="204" y="204" width="616" height="616" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="12.1" fill="#F8F9FA"/>
+        <path d="M24,12H44.7812a23.9939,23.9939,0,0,0-41.5639.0029L13.6079,30l.0093-.0024A11.9852,11.9852,0,0,1,24,12Z" fill="url(#chrome-red)"/>
+        <path d="M34.3913,30.0029,24.0007,48A23.994,23.994,0,0,0,44.78,12.0031H23.9989l-.0025.0093A11.985,11.985,0,0,1,34.3913,30.0029Z" fill="url(#chrome-yellow)"/>
+        <path d="M13.6086,30.0031,3.218,12.006A23.994,23.994,0,0,0,24.0025,48L34.3931,30.0029l-.0067-.0068a11.9852,11.9852,0,0,1-20.7778.007Z" fill="url(#chrome-green)"/>
+        <circle cx="24" cy="24" r="9.45" fill="url(#chrome-blue)"/>
+      </svg>
+    </g>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-dark-rim)" stroke-width="7"/>
+  </g>
+</svg>

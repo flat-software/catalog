@@ -37,6 +37,7 @@ modules:
       - |
         for s in 16 24 36 48 64 72 96 128 192 256 384 512; do
           install -Dm644 ${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
+          install -Dm644 ${s}-dark.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}-dark.png
         done
       - install -Dm644 symbolic.png /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.png
 
@@ -119,6 +120,42 @@ modules:
 
       - type: file
         path: icons/512.png
+
+      - type: file
+        path: icons/16-dark.png
+
+      - type: file
+        path: icons/24-dark.png
+
+      - type: file
+        path: icons/36-dark.png
+
+      - type: file
+        path: icons/48-dark.png
+
+      - type: file
+        path: icons/64-dark.png
+
+      - type: file
+        path: icons/72-dark.png
+
+      - type: file
+        path: icons/96-dark.png
+
+      - type: file
+        path: icons/128-dark.png
+
+      - type: file
+        path: icons/192-dark.png
+
+      - type: file
+        path: icons/256-dark.png
+
+      - type: file
+        path: icons/384-dark.png
+
+      - type: file
+        path: icons/512-dark.png
 
       - type: file
         path: icons/symbolic.png

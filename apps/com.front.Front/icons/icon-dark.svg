@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-dark-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24212E"/>
+      <stop offset="100%" stop-color="#17151F"/>
+    </linearGradient>
+    <radialGradient id="fp-dark-sheen" cx="512" cy="140" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fp-dark-glow" cx="512" cy="512" r="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B76EFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#B76EFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fp-dark-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(228,210,255,0.20)"/>
+      <stop offset="32%" stop-color="rgba(220,200,255,0.065)"/>
+      <stop offset="100%" stop-color="rgba(220,200,255,0.03)"/>
+    </linearGradient>
+    <filter id="fp-glyph-shadow" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <linearGradient id="fp-front-dark-0" x1="127.5" y1="69" x2="127.5" y2="186" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C98BFF"/>
+      <stop offset="100%" stop-color="#9A4DF2"/>
+    </linearGradient>
+    <linearGradient id="fp-front-dark-1" x1="151.5" y1="115" x2="151.5" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D29BFF"/>
+      <stop offset="100%" stop-color="#9F55F5"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-sheen)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-glow)"/>
+    <g filter="url(#fp-glyph-shadow)">
+      <g transform="translate(512 512) scale(4.321553) translate(-128 -128)">
+        <path d="M186 108H108V186H69V69H186V108Z" fill="url(#fp-front-dark-0)"/>
+        <circle cx="151.5" cy="151.5" r="36.5" fill="url(#fp-front-dark-1)"/>
+      </g>
+    </g>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-dark-rim)" stroke-width="7"/>
+  </g>
+</svg>
