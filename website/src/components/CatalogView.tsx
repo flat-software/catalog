@@ -97,8 +97,8 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const Hero = tiwi.section`
-  surface harbor-banner relative isolate mt-4 flex items-center overflow-hidden
-  rounded-[10px] p-5 pt-[47%] sm:mt-5 sm:p-7 sm:pt-[44%]
+  surface harbor-banner relative isolate mt-6 flex items-center overflow-hidden
+  rounded-[10px] p-5 pt-[47%] sm:mt-7 sm:p-7 sm:pt-[44%]
   md:min-h-[min(23vw,17rem)] md:py-7 lg:px-8 xl:px-9
 `;
 
