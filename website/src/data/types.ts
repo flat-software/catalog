@@ -167,6 +167,13 @@ export interface CatalogContentRating {
   attributes: Record<string, OarsIntensity>;
 }
 
+export type InputSupportLevel = "required" | "recommended" | "supported";
+
+export interface CatalogInputSupport {
+  gamepad?: InputSupportLevel;
+  tablet?: InputSupportLevel;
+}
+
 export interface CatalogApp {
   id: string;
   slug: string;
@@ -195,6 +202,7 @@ export interface CatalogApp {
   pricing?: CatalogPricing | null;
   system_requirements?: CatalogSystemRequirements | null;
   content_rating?: CatalogContentRating | null;
+  input_support?: CatalogInputSupport | null;
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;

@@ -4,6 +4,7 @@ import {
   Activity,
   ArrowLeft,
   BadgeCheck,
+  Banknote,
   Check,
   ChevronDown,
   ChevronUp,
@@ -12,17 +13,24 @@ import {
   Download,
   ExternalLink,
   FileCheck2,
+  Gamepad2,
+  Heart,
   Info,
   Languages,
   Layers,
   Lock,
+  MessageSquareWarning,
   Monitor,
   Package,
+  PenTool,
   Scale,
   ShieldCheck,
   Star,
+  Swords,
   Tag,
+  Users,
   WifiOff,
+  Wine,
   X,
 } from "lucide-react";
 import {useEffect, useRef, useState} from "react";
@@ -64,9 +72,15 @@ import {
 } from "../data/types";
 import {isCatalogTier, toCategorySlug} from "../lib/catalogRoutes";
 import {
+  AGE_BRACKET_TONES,
+  buildOarsCategoryBreakdown,
   describeOarsAttributes,
   formatAgeBracket,
+  formatAgeRatingHeading,
   getAgeBracketSummary,
+  OARS_LEVEL_LABELS,
+  OARS_LEVEL_TONES,
+  type OarsCategoryId,
   toAgeBracket,
 } from "../lib/contentRating";
 import {useLocalCurrency} from "../lib/currency";
@@ -678,8 +692,23 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
   const ageBracketLabel = ageRating ? formatAgeBracket(i18n, ageRating.age) : null;
   const ageBracket = ageRating ? toAgeBracket(ageRating.age) : 0;
   const ageDescriptors = describeOarsAttributes(i18n, ageRating);
+  const ageCategories = ageRating ? buildOarsCategoryBreakdown(i18n, ageRating) : [];
   const isGameApp = categoryKey === "Games";
   const showHeaderAgeChip = Boolean(ageBracketLabel && (isGameApp || ageBracket >= 12));
+  const gamepadSupport = app.input_support?.gamepad ?? null;
+  const tabletSupport = app.input_support?.tablet ?? null;
+  const gamepadTitle =
+    gamepadSupport === "required"
+      ? t`Requires a game controller`
+      : gamepadSupport === "recommended"
+        ? t`Recommends a game controller`
+        : t`Supports game controllers`;
+  const tabletTitle =
+    tabletSupport === "required"
+      ? t`Requires a graphics tablet`
+      : tabletSupport === "recommended"
+        ? t`Recommends a graphics tablet`
+        : t`Supports graphics tablets`;
 
   return (
     <Page layout="detail">
@@ -804,6 +833,22 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               <WifiOff size={12} />
               <span>
                 <Trans>Works offline</Trans>
+              </span>
+            </span>
+          ) : null}
+          {gamepadSupport ? (
+            <span title={gamepadTitle}>
+              <Gamepad2 size={12} />
+              <span>
+                <Trans>Controller</Trans>
+              </span>
+            </span>
+          ) : null}
+          {tabletSupport ? (
+            <span title={tabletTitle}>
+              <PenTool size={12} />
+              <span>
+                <Trans>Graphics tablet</Trans>
               </span>
             </span>
           ) : null}
@@ -1343,18 +1388,18 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 <SectionTitle>
                   <Trans>Age rating</Trans>
                 </SectionTitle>
-                {ageDescriptors.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => setAgeRatingModalOpen(true)}
-                    className="cursor-pointer text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
-                  >
-                    <Trans>Details</Trans>
-                  </button>
-                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setAgeRatingModalOpen(true)}
+                  className="cursor-pointer text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
+                >
+                  <Trans>Details</Trans>
+                </button>
               </div>
               <div className="mt-3 flex items-center gap-3.5">
-                <span className="inline-flex shrink-0 items-center justify-center rounded-[8px] bg-zinc-950 px-3 py-2 text-2xl font-semibold tracking-tight text-white dark:bg-zinc-100 dark:text-zinc-950">
+                <span
+                  className={`inline-flex shrink-0 items-center justify-center rounded-[8px] px-3 py-2 text-2xl font-semibold tracking-tight ${AGE_BRACKET_TONES[ageBracket]}`}
+                >
                   {ageBracketLabel}
                 </span>
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -1365,7 +1410,11 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 <p className="mt-3 border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                   {ageDescriptors.map((d) => d.label).join(" · ")}
                 </p>
-              ) : null}
+              ) : (
+                <p className="mt-3 border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                  <Trans>No violence, mature themes, or online chat declared.</Trans>
+                </p>
+              )}
             </Section>
           ) : null}
 
@@ -1389,6 +1438,39 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   </DetailTerm>
                   <DetailVal title={installSizeTitle}>
                     {installSizeFormatted}
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
+              {gamepadSupport || tabletSupport ? (
+                <DetailRow>
+                  <DetailTerm>
+                    <Trans>Input</Trans>
+                  </DetailTerm>
+                  <DetailVal>
+                    <span className="inline-flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
+                      {gamepadSupport ? (
+                        <span
+                          className="inline-flex items-center gap-1"
+                          title={gamepadTitle}
+                        >
+                          <Gamepad2 size={13} className="shrink-0 text-muted" />
+                          <span>
+                            <Trans>Controller</Trans>
+                          </span>
+                        </span>
+                      ) : null}
+                      {tabletSupport ? (
+                        <span
+                          className="inline-flex items-center gap-1"
+                          title={tabletTitle}
+                        >
+                          <PenTool size={13} className="shrink-0 text-muted" />
+                          <span>
+                            <Trans>Graphics tablet</Trans>
+                          </span>
+                        </span>
+                      ) : null}
+                    </span>
                   </DetailVal>
                 </DetailRow>
               ) : null}
@@ -1637,37 +1719,49 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
           </DialogHeader>
           <DialogBody>
             <div className="space-y-4">
-              <ModalCard>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 min-w-12 shrink-0 items-center justify-center rounded-[8px] bg-zinc-950 px-2.5 text-base font-semibold tracking-tight text-white dark:bg-zinc-100 dark:text-zinc-950">
-                    {ageBracketLabel}
-                  </span>
-                  <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                    {getAgeBracketSummary(i18n, ageRating.age)}
-                  </p>
-                </div>
-              </ModalCard>
-
-              {ageDescriptors.length > 0 ? (
-                <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    <Trans>Content advisories</Trans>
-                  </h3>
-                  <ul className="space-y-2">
-                    {ageDescriptors.map((item) => (
-                      <li key={item.id} className="border-t border-rule py-2.5 text-sm">
-                        <span>{item.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  <Trans>
-                    No violence, mature themes, online chat, or in-app purchases declared.
-                  </Trans>
+              <div className="flex flex-col items-center text-center">
+                <span
+                  className={`inline-flex h-14 min-w-16 items-center justify-center rounded-2xl px-4 text-xl font-bold tracking-tight ${AGE_BRACKET_TONES[ageBracket]}`}
+                >
+                  {ageBracketLabel}
+                </span>
+                <h3 className="mt-3 text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                  {formatAgeRatingHeading(i18n, appName, ageRating.age)}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  {getAgeBracketSummary(i18n, ageRating.age)}
                 </p>
-              )}
+              </div>
+
+              <div className="well divide-y divide-rule overflow-hidden">
+                {ageCategories.map((cat) => (
+                  <div key={cat.id} className="flex items-start gap-3 px-3.5 py-3">
+                    <span
+                      className={`mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full ${OARS_LEVEL_TONES[cat.level].icon}`}
+                      aria-hidden="true"
+                    >
+                      <OarsCategoryIcon category={cat.id} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                          {cat.title}
+                        </span>
+                        {cat.level !== "none" ? (
+                          <span
+                            className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold leading-none ${OARS_LEVEL_TONES[cat.level].pill}`}
+                          >
+                            {i18n._(OARS_LEVEL_LABELS[cat.level])}
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                        {cat.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 <Trans>Based on standard OARS 1.1 metadata used by Linux parental controls.</Trans>
@@ -1806,6 +1900,23 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
       ) : null}
     </Page>
   );
+}
+
+function OarsCategoryIcon({category}: {category: OarsCategoryId}) {
+  switch (category) {
+    case "violence":
+      return <Swords size={18} />;
+    case "drugs":
+      return <Wine size={18} />;
+    case "sex":
+      return <Heart size={18} />;
+    case "language":
+      return <MessageSquareWarning size={18} />;
+    case "social":
+      return <Users size={18} />;
+    case "money":
+      return <Banknote size={18} />;
+  }
 }
 
 function estimateDescriptionCutoff(paragraphs: readonly string[]): number {
