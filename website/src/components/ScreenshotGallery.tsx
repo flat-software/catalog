@@ -104,6 +104,7 @@ const TrailerBadge = tiwi.div`
   items-center
   gap-1.5
   rounded-md
+  border border-white/20
   bg-black/60
   px-2.5
   py-1.5
@@ -182,6 +183,7 @@ const NavArrow = tiwi(ButtonBase)`
   z-10
   size-9
   rounded-full
+  border border-white/20
   bg-black/60
   text-white
   backdrop-blur-sm
@@ -207,6 +209,7 @@ const ExpandButton = tiwi(ButtonBase)`
   z-10
   gap-1.5
   rounded-md
+  border border-white/20
   bg-black/60
   px-3
   py-1.5
@@ -309,6 +312,7 @@ const LightboxCaption = tiwi.div`
   items-center
   gap-3
   rounded-full
+  border border-white/20
   bg-black/65
   px-4
   py-2
