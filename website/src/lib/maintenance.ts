@@ -63,17 +63,21 @@ export function formatRecencyPhrase(i18n: I18n, days: number): string {
   return i18n._(msg`Not updated in ${years}+ years`);
 }
 
-export function formatMaintenanceDetail(i18n: I18n, activity: MaintenanceActivity): string {
+export function formatMaintenanceLines(i18n: I18n, activity: MaintenanceActivity): string[] {
   const recency = formatRecencyPhrase(i18n, activity.days_since_last);
   if (activity.releases_30d >= 2) {
     const count = activity.releases_30d;
-    return `${recency} · ${i18n._(msg`${count} releases in 30 days`)}`;
+    return [recency, i18n._(msg`${count} releases in 30 days`)];
   }
   if (activity.releases_90d >= 3) {
     const count = activity.releases_90d;
-    return `${recency} · ${i18n._(msg`${count} releases in 90 days`)}`;
+    return [recency, i18n._(msg`${count} releases in 90 days`)];
   }
-  return recency;
+  return [recency];
+}
+
+export function formatMaintenanceDetail(i18n: I18n, activity: MaintenanceActivity): string {
+  return formatMaintenanceLines(i18n, activity).join(" · ");
 }
 
 export function formatMaintenanceTooltip(i18n: I18n, activity: MaintenanceActivity): string {
