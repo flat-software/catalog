@@ -84,16 +84,13 @@ const VideoPosterSurface = tiwi.div`
 `;
 
 const VideoPlayBtn = tiwi(ButtonBase)`
+  action-primary
   z-10
   size-14
   sm:size-17
   rounded-full
-  ring-1 ring-inset ring-white/25
-  bg-coral-600
-  text-white
-  hover:bg-coral-500
   hover:scale-105
-  transition-[transform,background-color]
+  transition-[transform,background-color,box-shadow]
   duration-150
 `;
 
@@ -127,14 +124,12 @@ const ThumbPlayOverlay = tiwi.span`
 `;
 
 const ThumbPlayDot = tiwi.span`
+  action-primary
   flex
   size-6
   items-center
   justify-center
   rounded-full
-  ring-1 ring-inset ring-white/25
-  bg-coral-600
-  text-white
 `;
 
 const ThumbDurationChip = tiwi.span`
