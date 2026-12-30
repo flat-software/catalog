@@ -1344,7 +1344,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 ) : null}
               </div>
               <div className="mt-3 flex items-center gap-3.5">
-                <span className="well inline-flex shrink-0 items-center px-3 py-2 text-2xl font-semibold tracking-tight">
+                <span className="inline-flex shrink-0 items-center justify-center rounded-[8px] bg-zinc-950 px-3 py-2 text-2xl font-semibold tracking-tight text-white dark:bg-zinc-100 dark:text-zinc-950">
                   {ageBracketLabel}
                 </span>
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -1629,7 +1629,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <div className="space-y-4">
               <ModalCard>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 min-w-12 items-center justify-center rounded-xl border border-stone-200 bg-white px-2.5 font-mono text-base font-semibold text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
+                  <span className="inline-flex h-10 min-w-12 shrink-0 items-center justify-center rounded-[8px] bg-zinc-950 px-2.5 text-base font-semibold tracking-tight text-white dark:bg-zinc-100 dark:text-zinc-950">
                     {ageBracketLabel}
                   </span>
                   <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
