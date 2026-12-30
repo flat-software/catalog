@@ -1,6 +1,7 @@
 import {Plural, Trans, useLingui} from "@lingui/react/macro";
 import {createFileRoute, Link, notFound} from "@tanstack/react-router";
 import {
+  Activity,
   ArrowLeft,
   BadgeCheck,
   Check,
@@ -69,6 +70,11 @@ import {
   toAgeBracket,
 } from "../lib/contentRating";
 import {useLocalCurrency} from "../lib/currency";
+import {
+  formatMaintenanceDetail,
+  MAINTENANCE_LABELS,
+  MAINTENANCE_TONES,
+} from "../lib/maintenance";
 import {
   formatPlanPrimaryPrice,
   getPricingTagLabel,
@@ -1070,9 +1076,23 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   : latestRelease.notes;
                 return (
                   <Section>
-                    <SectionTitle>
-                      <Trans>Release Notes</Trans>
-                    </SectionTitle>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <SectionTitle>
+                        <Trans>Release Notes</Trans>
+                      </SectionTitle>
+                      {app.maintenance ? (
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-[6px] px-2 py-0.5 text-xs font-medium ${MAINTENANCE_TONES[app.maintenance.tier].pill}`}
+                          title={formatMaintenanceDetail(i18n, app.maintenance)}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`size-1.5 rounded-full ${MAINTENANCE_TONES[app.maintenance.tier].dot}`}
+                          />
+                          <span>{i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}</span>
+                        </span>
+                      ) : null}
+                    </div>
                     <div className="well mt-4 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-accent">
                         <span className="text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
@@ -1237,6 +1257,21 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 </TrustIcon>
                 <span>{i18n._(PROVENANCE_TRUST[app.provenance])}</span>
               </TrustItem>
+
+              {app.maintenance ? (
+                <TrustItem>
+                  <span className={`mt-0.5 shrink-0 ${MAINTENANCE_TONES[app.maintenance.tier].icon}`}>
+                    <Activity size={16} />
+                  </span>
+                  <span>
+                    <strong className={`font-semibold ${MAINTENANCE_TONES[app.maintenance.tier].text}`}>
+                      {i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}
+                    </strong>
+                    {" — "}
+                    {formatMaintenanceDetail(i18n, app.maintenance)}
+                  </span>
+                </TrustItem>
+              ) : null}
             </ul>
 
             {localizedDisclosures.length > 0 ? (

@@ -39,6 +39,7 @@ import {
   type TierBadgeId,
 } from "../data/types.ts";
 
+import {computeMaintenanceActivity} from "../lib/maintenance.ts";
 import {computeOarsMinAge} from "../lib/oars.ts";
 import {extractIconAccent} from "./iconAccent.ts";
 
@@ -756,7 +757,7 @@ function parseMetainfo(filePath: string) {
     } else if (tag === "releases") {
       for (const rk of kids) {
         if (nodeTag(rk) !== "release") continue;
-        if (releases.length >= 10) break;
+        if (releases.length >= 30) break;
         const rattrs = nodeAttrs(rk);
         const notesByLang: Record<string, string[]> = {};
         for (const rChild of nodeChildren(rk, "release")) {
@@ -1700,6 +1701,9 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,
+      ...(computeMaintenanceActivity(info.releases)
+        ? {maintenance: computeMaintenanceActivity(info.releases)}
+        : {}),
       ...(installedSize !== null ? {installed_size: installedSize} : {}),
       ...(downloadSize !== null ? {download_size: downloadSize} : {}),
       ...(buildReports.length > 0 ? {build_reports: buildReports} : {}),
@@ -1794,6 +1798,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
+      ...(app.maintenance ? {maintenance: app.maintenance} : {}),
     };
   });
 
@@ -1856,6 +1861,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     ...(app.pricing ? {pricing: app.pricing} : {}),
     latest_version: app.latest_release?.version ?? null,
     latest_release_date: app.latest_release?.date || null,
+    ...(app.maintenance ? {maintenance: app.maintenance} : {}),
   };
 }
 
@@ -1969,6 +1975,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
+      ...(app.maintenance ? {maintenance: app.maintenance} : {}),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 

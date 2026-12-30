@@ -10,6 +10,11 @@ import {
   hasDisplayableInstalls,
 } from "../data/types";
 import {CATEGORY_LABELS, useLocale} from "../lib/i18n";
+import {
+  formatMaintenanceTooltip,
+  MAINTENANCE_LABELS,
+  MAINTENANCE_TONES,
+} from "../lib/maintenance";
 import {getPricingTagLabel} from "../lib/pricing";
 import {formatShortVersion} from "../lib/version";
 import {AppIcon} from "./AppIcon";
@@ -98,10 +103,20 @@ export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
           {!recent && <AppMetrics app={app} />}
           {app.latest_version ? (
             <span
-              className={recent ? "md:max-[74rem]:ml-auto" : "ml-auto [overflow-wrap:anywhere]"}
-              title={`v${app.latest_version}`}
+              className={`inline-flex items-center gap-1.5 ${recent ? "md:max-[74rem]:ml-auto" : "ml-auto [overflow-wrap:anywhere]"}`}
+              title={
+                app.maintenance
+                  ? `v${app.latest_version} · ${formatMaintenanceTooltip(i18n, app.maintenance)}`
+                  : `v${app.latest_version}`
+              }
             >
-              v{formatShortVersion(app.latest_version)}
+              {app.maintenance ? (
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 shrink-0 rounded-full ${MAINTENANCE_TONES[app.maintenance.tier].dot}`}
+                />
+              ) : null}
+              <span>v{formatShortVersion(app.latest_version)}</span>
             </span>
           ) : null}
           {recent && (
@@ -153,6 +168,15 @@ function AppMetrics({app}: {app: CatalogAppSummary}) {
           <Star size={12} className="text-amber-500 fill-amber-400/30 dark:text-amber-400 dark:fill-amber-400/25" />
           <span>{formatStarCount(app.github_stars)}</span>
         </StarMetric>
+      ) : null}
+      {app.maintenance &&
+      (app.maintenance.tier === "infrequent" || app.maintenance.tier === "inactive") ? (
+        <span
+          className={`inline-flex items-center gap-1 rounded-[5px] px-1.5 py-0.5 text-[11px] font-medium ${MAINTENANCE_TONES[app.maintenance.tier].pill}`}
+          title={formatMaintenanceTooltip(i18n, app.maintenance)}
+        >
+          {i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}
+        </span>
       ) : null}
     </>
   );
