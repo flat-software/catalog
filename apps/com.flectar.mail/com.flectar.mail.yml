@@ -2,6 +2,8 @@ app-id: com.flectar.mail
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
 command: flectar-mail
 separate-locales: false
 
@@ -13,45 +15,54 @@ finish-args:
   - --talk-name=com.canonical.Unity
   - --talk-name=org.a11y.Bus
 
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/man
+  - '*.a'
+  - '*.la'
+
 modules:
+  # PDFium built from source; the app checks the PDF preview against it below.
+  - pdfium.yml
+
   - name: flectar-mail
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_BUILD_JOBS: "1"
+        CARGO_HOME: /run/build/flectar-mail/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_LTO: "off"
     build-commands:
-      - mkdir -p stage
-      - bsdtar -xOf flectar-mail.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
-      - install -Dm755 stage/usr/bin/flectar-mail /app/libexec/flectar-mail
-      - mkdir -p /app/lib/flectar-mail
-      - cp -a stage/usr/lib/flectar-mail/. /app/lib/flectar-mail/
+      - cargo rustc --offline --locked --release --no-default-features --features remote-content,gpu-renderer,flatpak --bin flectar-mail -- -C link-arg=-Wl,-z,pack-relative-relocs -C linker=scripts/link-in-order.py
+      - install -Dm755 target/release/flectar-mail /app/libexec/flectar-mail
       - ln -sf flectar-mail/libpdfium.so /app/lib/libpdfium.so
+      - python3 scripts/test-pdf-preview.py /app/libexec/flectar-mail
+      - python3 scripts/linux-elf.py verify /app/libexec/flectar-mail /app/lib/flectar-mail
       - install -Dm755 flectar-mail.sh /app/bin/flectar-mail
       - install -Dm644 com.flectar.mail.desktop /app/share/applications/com.flectar.mail.desktop
       - install -Dm644 com.flectar.mail.metainfo.xml /app/share/metainfo/com.flectar.mail.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.flectar.mail.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.flectar.mail.png
-      - rm -rf stage
+      - install -Dm644 LICENSE /app/share/licenses/flectar-mail/LICENSE
+      - cp -a LICENSES /app/share/licenses/flectar-mail/LICENSES
+      - install -Dm644 THIRD_PARTY_NOTICES.md /app/share/doc/flectar-mail/THIRD_PARTY_NOTICES.md
+      - install -Dm644 resources/fonts/google-sans-flex/OFL.txt /app/share/licenses/flectar-mail/google-sans-flex/OFL.txt
+      - install -Dm644 resources/fonts/google-sans-flex/README.md /app/share/doc/flectar-mail/google-sans-flex/README.md
     sources:
-      - type: file
-        dest-filename: flectar-mail.deb
-        only-arches:
-          - x86_64
-        url: https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-linux-x64.deb
-        sha256: 61f654b17b7b4efbed23fdcd4e574f9f44318eb125fa4bb55f13f41246eaa9cc
+      - type: archive
+        url: https://github.com/flectar/mail/archive/refs/tags/v0.1.0-beta.2.tar.gz
+        sha256: fe32e9bca63c1382e1c1aa18d425a20496832d0e195e77806e0cc1c75d1ed34f
         x-checker-data:
           type: json
           url: https://api.github.com/repos/flectar/mail/releases/latest
           version-query: .tag_name | ltrimstr("v")
-          url-query: .assets[] | select(.name | test("^flectar-mail-[0-9].*-linux-x64\\.deb$")) | .browser_download_url
-      - type: file
-        dest-filename: flectar-mail.deb
-        only-arches:
-          - aarch64
-        url: https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-linux-arm64.deb
-        sha256: ca0648211b7cd0d82c6e50e8834995b16aa39a5139adc64f15ead0d37d891b22
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/flectar/mail/releases/latest
-          version-query: .tag_name | ltrimstr("v")
-          url-query: .assets[] | select(.name | test("^flectar-mail-[0-9].*-linux-arm64\\.deb$")) | .browser_download_url
+          url-query: '"https://github.com/flectar/mail/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - cargo-sources.json
       - type: file
         path: flectar-mail.sh
       - type: file

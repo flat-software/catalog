@@ -4,6 +4,8 @@ runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node22
 command: standard-notes
 separate-locales: false
 
@@ -22,12 +24,38 @@ finish-args:
 modules:
   - name: standard-notes
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node22/bin
+      env:
+        XDG_CACHE_HOME: /run/build/standard-notes/flatpak-node/cache
+        npm_config_nodedir: /usr/lib/sdk/node22
+        YARN_ENABLE_INLINE_BUILDS: "1"
+        YARN_ENABLE_TELEMETRY: "0"
+        YARN_ENABLE_NETWORK: "0"
+        YARN_ENABLE_GLOBAL_CACHE: "0"
+        YARN_GLOBAL_FOLDER: /run/build/standard-notes/flatpak-node/yarn-berry
+        electron_config_cache: /run/build/standard-notes/flatpak-node/cache/electron
+        ELECTRON_BUILDER_OFFLINE: "true"
     build-commands:
-      - mkdir -p stage
-      - bsdtar -xOf standard-notes.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
-      - cp -a "stage/opt/Standard Notes" /app/standard-notes
-      - test -x /app/standard-notes/standard-notes
-      - rm -f /app/standard-notes/resources/app-update.yml
+      - yarn install --immutable
+      - yarn workspace @standardnotes/desktop rebuild:home-server
+      - yarn build:desktop
+      - |
+        case "${FLATPAK_ARCH}" in
+          x86_64)  ARCH_FLAG="--x64" ;;
+          aarch64) ARCH_FLAG="--arm64" ;;
+          *) echo "Unsupported architecture ${FLATPAK_ARCH}" && exit 1 ;;
+        esac
+        APP_VERSION="$(node -p "require('./packages/web/package.json').version")"
+        cd packages/desktop
+        yarn run webpack --config desktop.webpack.prod.js
+        yarn run electron-builder --linux --dir "${ARCH_FLAG}" \
+          --publish=never "-c.extraMetadata.version=${APP_VERSION}"
+      - |
+        rm -rf /app/standard-notes
+        cp -a packages/desktop/dist/linux*-unpacked /app/standard-notes
+        test -x /app/standard-notes/standard-notes
+        rm -f /app/standard-notes/resources/app-update.yml /app/standard-notes/chrome-sandbox
       - install -Dm755 standard-notes.sh /app/bin/standard-notes
       - install -Dm644 org.standardnotes.standardnotes.desktop /app/share/applications/org.standardnotes.standardnotes.desktop
       - install -Dm644 org.standardnotes.standardnotes.metainfo.xml /app/share/metainfo/org.standardnotes.standardnotes.metainfo.xml
@@ -35,30 +63,19 @@ modules:
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes.png
       - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.standardnotes.standardnotes-dark.png
       - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes-dark.png
-      - rm -rf stage
     sources:
-      - type: file
-        dest-filename: standard-notes.deb
-        only-arches:
-          - x86_64
-        url: https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-linux-amd64.deb
-        sha256: 1df9d72c8f414824f7cec1ca0a0adcd69ca3ae102459e94d0b82461f45ba5b19
+      - type: git
+        url: https://github.com/standardnotes/app.git
+        tag: "@standardnotes/desktop@3.203.7"
+        commit: 9cd8ddcf6aca08cca504310ad3b3aa144dc93079
         x-checker-data:
-          type: json
-          url: https://api.github.com/repos/standardnotes/app/releases/latest
-          version-query: .tag_name | split("@")[-1]
-          url-query: .assets[] | select(.name | test("^standard-notes-[0-9].*-linux-amd64\\.deb$")) | .browser_download_url
-      - type: file
-        dest-filename: standard-notes.deb
-        only-arches:
-          - aarch64
-        url: https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.0/standard-notes-3.203.0-linux-arm64.deb
-        sha256: b530123621789f9b39d3ca75234dc34851a3cc8e2b168bf41efe863bc01e0e70
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/standardnotes/app/releases/latest
-          version-query: .tag_name | split("@")[-1]
-          url-query: .assets[] | select(.name | test("^standard-notes-[0-9].*-linux-arm64\\.deb$")) | .browser_download_url
+          type: anitya
+          project-id: 146681
+          tag-template: "@standardnotes/desktop@$version"
+          stable-only: true
+      - node-sources.json
+      - type: patch
+        path: patches/add_fallback_revealer_for_linux.patch
       - type: file
         path: standard-notes.sh
       - type: file

@@ -4,6 +4,10 @@ runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node22
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.llvm22
 command: openscreen
 separate-locales: false
 
@@ -18,12 +22,113 @@ finish-args:
   - --env=ELECTRON_TRASH=gio
 
 modules:
+  - name: patchelf
+    buildsystem: autotools
+    cleanup:
+      - /bin/patchelf
+      - /share/doc/patchelf
+      - /share/man
+    sources:
+      - type: archive
+        url: https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0.tar.gz
+        sha256: 64de10e4c6b8b8379db7e87f58030f336ea747c0515f381132e810dbf84a86e7
+
+  - name: openh264
+    buildsystem: meson
+    config-opts:
+      - -Dtests=disabled
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
+        sha256: 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+
+  - name: ffmpeg
+    buildsystem: simple
+    cleanup:
+      - /ffmpeg-sdk
+    build-commands:
+      - |
+        ./configure \
+          --prefix=/app/ffmpeg-sdk \
+          --enable-shared \
+          --disable-static \
+          --disable-doc \
+          --disable-debug \
+          --enable-vaapi \
+          --enable-vulkan \
+          --enable-libdrm \
+          --enable-libopenh264 \
+          --enable-libvpx \
+          --enable-libopus \
+          --enable-libdav1d \
+          --extra-cflags="-I/app/include" \
+          --extra-ldflags="-L/app/lib -Wl,-rpath,/app/lib"
+      - make -j${FLATPAK_BUILDER_N_JOBS}
+      - make install
+    sources:
+      - type: archive
+        url: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+        sha256: 464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+
   - name: openscreen
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node22/bin:/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm22/bin
+      env:
+        npm_config_cache: /run/build/openscreen/flatpak-node/npm-cache
+        npm_config_offline: "true"
+        XDG_CACHE_HOME: /run/build/openscreen/flatpak-node/cache
+        ELECTRON_CACHE: /run/build/openscreen/flatpak-node/cache/electron
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        HUSKY: "0"
+        CARGO_HOME: /run/build/openscreen/cargo
+        CARGO_NET_OFFLINE: "true"
+        FFMPEG_DIR: /app/ffmpeg-sdk
+        LIBCLANG_PATH: /usr/lib/sdk/llvm22/lib
+        PATCHELF: /app/bin/patchelf
     build-commands:
-      - mkdir -p stage
-      - bsdtar -xOf openscreen.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
-      - cp -a stage/opt/Openscreen /app/openscreen
+      - mkdir -p crates/thirdparty
+      - ln -sfn /app/ffmpeg-sdk crates/thirdparty/ffmpeg-linux64-lgpl-shared
+      - npm ci --offline --cache=/run/build/openscreen/flatpak-node/npm-cache
+      - |
+        set -euo pipefail
+        ARCH_TAG=$(node -p 'process.arch === "arm64" ? "linux-arm64" : "linux-x64"')
+        OUT_DIR="$PWD/electron/native/bin/$ARCH_TAG"
+        mkdir -p "$OUT_DIR"
+        cmake -S electron/native/whisper-stt -B build-whisper \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DOSC_ENABLE_VULKAN=ON \
+          -DFETCHCONTENT_SOURCE_DIR_WHISPER="$PWD/thirdparty-src/whisper" \
+          -DFETCHCONTENT_SOURCE_DIR_HTTPLIB="$PWD/thirdparty-src/httplib" \
+          -DFETCHCONTENT_SOURCE_DIR_JSON="$PWD/thirdparty-src/json"
+        cmake --build build-whisper --config Release -j"${FLATPAK_BUILDER_N_JOBS}"
+        cp -P build-whisper/whisper-stt-server "$OUT_DIR/"
+        for lib_dir in build-whisper/bin build-whisper; do
+          if [ -d "$lib_dir" ]; then
+            for f in "$lib_dir"/libggml*.so* "$lib_dir"/libwhisper*.so*; do
+              if [ -f "$f" ] || [ -L "$f" ]; then
+                rm -f "$OUT_DIR/$(basename "$f")"
+                cp -P "$f" "$OUT_DIR/"
+              fi
+            done
+          fi
+        done
+      - node scripts/build-linux-pipewire-helper.mjs
+      - node scripts/build-linux-compositor-addon.mjs
+      - npx tsc
+      - npx vite build
+      - node scripts/generate-third-party-licenses.mjs
+      - |
+        # Disable upstream distro-floor and updater-artifact pack hooks for Flatpak runtime
+        printf 'module.exports = async () => {};\n' > scripts/before-pack.cjs
+        printf 'module.exports = async () => {};\n' > scripts/after-pack.cjs
+        npx electron-builder --linux dir --publish=never \
+          --config.npmRebuild=false \
+          --config.electronDist="$PWD/node_modules/electron/dist"
+      - cp -a release/*/linux*-unpacked /app/openscreen
       - rm -f /app/openscreen/resources/app-update.yml
       - install -Dm755 openscreen.sh /app/bin/openscreen
       - install -Dm644 com.etiennelescot.openscreen.desktop /app/share/applications/com.etiennelescot.openscreen.desktop
@@ -32,19 +137,29 @@ modules:
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.etiennelescot.openscreen.png
       - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/com.etiennelescot.openscreen-dark.png
       - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/com.etiennelescot.openscreen-dark.png
-      - rm -rf stage
     sources:
-      - type: file
-        dest-filename: openscreen.deb
-        only-arches:
-          - x86_64
-        url: https://github.com/getopenscreen/openscreen/releases/download/v2.5.0/Openscreen-Linux-2.5.0.deb
-        sha256: 49bbf564131bb534ed18126849f0eba0ab823e68c07b595de59bf6d941a1954c
+      - type: archive
+        url: https://github.com/getopenscreen/openscreen/archive/refs/tags/v2.5.0.tar.gz
+        sha256: d41f713b2b601d86e43fa1032a559b02def88d9a8b50050613fddfc791a7772b
         x-checker-data:
           type: json
           url: https://api.github.com/repos/getopenscreen/openscreen/releases/latest
           version-query: .tag_name | ltrimstr("v")
-          url-query: .assets[] | select(.name | test("^Openscreen-Linux-[0-9].*\\.deb$")) | .browser_download_url
+          url-query: '"https://github.com/getopenscreen/openscreen/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: archive
+        dest: thirdparty-src/whisper
+        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.1.tar.gz
+        sha256: 147267177eef7b22ec3d2476dd514d1b12e160e176230b740e3d1bd600118447
+      - type: archive
+        dest: thirdparty-src/httplib
+        url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.18.1.tar.gz
+        sha256: 405abd8170f2a446fc8612ac635d0db5947c0d2e156e32603403a4496255ff00
+      - type: archive
+        dest: thirdparty-src/json
+        url: https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.tar.gz
+        sha256: 0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406
+      - generated-sources.json
+      - cargo-sources.json
       - type: file
         path: openscreen.sh
       - type: file

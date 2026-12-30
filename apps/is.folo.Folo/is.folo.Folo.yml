@@ -2,10 +2,19 @@ app-id: is.folo.Folo
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node22
 base: org.electronjs.Electron2.BaseApp
 base-version: "26.08"
 command: folo
 separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/node22/bin
+  env:
+    CI: "true"
+    NODE_OPTIONS: "--max-old-space-size=6144"
+    npm_config_manage_package_manager_versions: "false"
 
 finish-args:
   - --share=network
@@ -23,29 +32,129 @@ modules:
   - name: folo
     buildsystem: simple
     build-commands:
-      - mkdir -p stage
-      - bsdtar -xOf folo.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
-      - cp -a stage/usr/lib/folo /app/folo
-      - test -x /app/folo/Folo
-      - rm -f /app/folo/resources/app-update.yml
+      - mkdir -p pnpm-exe
+      - tar -xzf pnpm-exe.tgz -C pnpm-exe
+      - |
+        set -euo pipefail
+        python3 - <<'PY' &
+        import http.server, socketserver
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory="pnpm-tarballs", **kwargs)
+            def log_message(self, *args):
+                pass
+        class ThreadedHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+            daemon_threads = True
+        srv = ThreadedHTTPServer(("127.0.0.1", 0), QuietHandler)
+        with open(".pnpm-registry-port", "w") as f:
+            f.write(str(srv.server_address[1]))
+        srv.serve_forever()
+        PY
+        SRV_PID=$!
+        trap 'kill "$SRV_PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 50); do
+          [ -s .pnpm-registry-port ] && break
+          sleep 0.1
+        done
+        PORT="$(cat .pnpm-registry-port)"
+        python3 - "$PORT" <<'PY'
+        import base64, hashlib, sys
+        from pathlib import Path
+        port = sys.argv[1]
+        tgz = Path("pnpm-tarballs/_external/wa-sqlite-03c00ed67cd934bd664ae310234bba317928f851.tar.gz").read_bytes()
+        sri = "sha512-" + base64.b64encode(hashlib.sha512(tgz).digest()).decode("ascii")
+        p = Path("pnpm-lock.yaml")
+        old = "https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/03c00ed67cd934bd664ae310234bba317928f851"
+        new = f"http://127.0.0.1:{port}/_external/wa-sqlite-03c00ed67cd934bd664ae310234bba317928f851.tar.gz"
+        src = p.read_text(encoding="utf-8")
+        assert old in src, "wa-sqlite URL not found in pnpm-lock.yaml"
+        src = src.replace(f"resolution: {{tarball: {old}}}", f"resolution: {{integrity: {sri}, tarball: {new}}}")
+        src = src.replace(old, new)
+        p.write_text(src, encoding="utf-8")
+        PY
+        export PATH="$PWD/pnpm-exe/package:$PATH"
+        pnpm install \
+          --frozen-lockfile \
+          --ignore-scripts \
+          --trust-lockfile \
+          --registry="http://127.0.0.1:${PORT}/" \
+          --store-dir="$PWD/pnpm-store" \
+          --config.package-import-method=hardlink \
+          --config.fetch-retries=1
+        kill "$SRV_PID" 2>/dev/null || true
+        wait "$SRV_PID" 2>/dev/null || true
+        rm -rf pnpm-tarballs pnpm-store .pnpm-registry-port
+      - ./pnpm-exe/package/pnpm --filter @follow-app/readability run build
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("apps/desktop/forge.config.cts")
+        src = p.read_text(encoding="utf-8")
+        target = "  packagerConfig: {\n"
+        replacement = "  packagerConfig: {\n    electronZipDir: process.env.ELECTRON_ZIP_DIR || undefined,\n"
+        assert target in src, "packagerConfig not found in forge.config.cts"
+        p.write_text(src.replace(target, replacement, 1), encoding="utf-8")
+        PY
+      - |
+        set -euo pipefail
+        case "$(uname -m)" in
+          x86_64) ELECTRON_ARCH=x64 ;;
+          aarch64) ELECTRON_ARCH=arm64 ;;
+          *) echo "Unsupported arch: $(uname -m)" >&2; exit 1 ;;
+        esac
+        export PATH="$PWD/pnpm-exe/package:$PWD/node_modules/.bin:$PATH"
+        export ELECTRON_ZIP_DIR="$PWD/electron-zips"
+        export VERCEL_GIT_COMMIT_SHA="desktop/v1.20.0"
+        cd apps/desktop
+        pnpm run build:electron-vite
+        pnpm exec electron-forge package --platform=linux --arch="${ELECTRON_ARCH}"
+        cp -a "out/Folo-linux-${ELECTRON_ARCH}" /app/folo
+        chmod -R a+rX /app/folo
+        test -x /app/folo/Folo
+        test -f /app/folo/resources/app.asar
+        rm -f /app/folo/resources/app-update.yml
+      - rm -rf node_modules apps/desktop/out pnpm-exe electron-zips
       - install -Dm755 folo.sh /app/bin/folo
       - install -Dm644 is.folo.Folo.desktop /app/share/applications/is.folo.Folo.desktop
       - install -Dm644 is.folo.Folo.metainfo.xml /app/share/metainfo/is.folo.Folo.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/is.folo.Folo.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/is.folo.Folo.png
-      - rm -rf stage
     sources:
-      - type: file
-        dest-filename: folo.deb
-        only-arches:
-          - x86_64
-        url: https://github.com/RSSNext/Folo/releases/download/desktop/v1.20.0/Folo-1.20.0-linux-x64.deb
-        sha256: 33fbd742281c644c60bcc378eb1b417b9fcd11dd5c1ad04636686f9f59b089cb
+      - type: archive
+        url: https://github.com/RSSNext/Folo/archive/refs/tags/desktop/v1.20.0.tar.gz
+        sha256: 194e23fbdff5d54843451c900ab72e36ccf83b614c59a719d741605be556785f
         x-checker-data:
           type: json
           url: https://api.github.com/repos/RSSNext/Folo/releases/latest
           version-query: .tag_name | ltrimstr("desktop/v")
-          url-query: .assets[] | select(.name | test("^Folo-[0-9].*-linux-x64\\.deb$")) | .browser_download_url
+          url-query: '"https://github.com/RSSNext/Folo/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: file
+        dest-filename: pnpm-exe.tgz
+        only-arches:
+          - x86_64
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.5.1.tgz
+        sha512: dcf914058a39cf8760b659d3348163ed01a9703500baa5f3f561958a03c309e71c127846891916980e75d364e66091edc093f72df984f9917d3c6796867f29f5
+      - type: file
+        dest-filename: pnpm-exe.tgz
+        only-arches:
+          - aarch64
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.5.1.tgz
+        sha512: ea16cc596dbf790a356f9c2f40f7bf9dd2c75531fcf116afe8df9f7c3e3f87a22e14c8d60a06ac15862c16fd06aefa6a444031dd2c26652be58bed0d157a9bc4
+      - type: file
+        dest: electron-zips
+        dest-filename: electron-v44.4.3-linux-x64.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/electron/electron/releases/download/v44.4.3/electron-v44.4.3-linux-x64.zip
+        sha256: fe880a7e37160cfd4e00193bc4c713ead7a778abfe74860a2d36d86fd0be48a8
+      - type: file
+        dest: electron-zips
+        dest-filename: electron-v44.4.3-linux-arm64.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/electron/electron/releases/download/v44.4.3/electron-v44.4.3-linux-arm64.zip
+        sha256: 61f084a5ac0f1835efc12b9db17042d92c8c617b03578f96a888acd4a05a0b10
+      - pnpm-sources.json
       - type: file
         path: folo.sh
       - type: file

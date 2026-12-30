@@ -15,8 +15,10 @@ finish-args:
   - --env=JAVA_HOME=/app/jre
 
 build-options:
+  append-path: /usr/lib/sdk/openjdk21/bin
   env:
-    JAVA_HOME: /usr/lib/sdk/openjdk21/
+    JAVA_HOME: /usr/lib/sdk/openjdk21/jvm/openjdk-21
+    GRADLE_USER_HOME: /run/build/mindustry/gradle-home
 
 modules:
   - name: openjdk
@@ -27,7 +29,58 @@ modules:
   - name: mindustry
     buildsystem: simple
     build-commands:
-      - install -Dm644 Mindustry.jar /app/bin/Mindustry.jar
+      - |
+        set -euo pipefail
+        export JAVA_HOME=$(find /usr/lib/sdk/openjdk21/jvm -maxdepth 1 -mindepth 1 -type d | head -n 1)
+        export PATH="$JAVA_HOME/bin:$PATH"
+        GRADLE_BIN="$PWD/gradle-dist/bin/gradle"
+
+        # Pre-populate jnigen staging markers so preJni stays 100% offline
+        mkdir -p Arc/backends/backend-sdl/build/jnigen/sources
+        cp -a glew Arc/backends/backend-sdl/build/jnigen/sources/glew-2.2.0
+        touch Arc/backends/backend-sdl/build/jnigen/sources/glew.zip \
+              Arc/backends/backend-sdl/build/jnigen/sources/sdlmingw.tar.gz
+
+        # Generate SDL JNI C++ bindings from Arc source offline
+        (cd Arc && "$GRADLE_BIN" --offline --no-daemon \
+          --init-script "$PWD/../offline-repos.gradle" \
+          :backends:backend-sdl:jnigen)
+
+        # Compile native libsdl-arc for the target architecture against the runtime SDL2 + GL
+        case "$(uname -m)" in
+          aarch64) SDL_LIB_NAME="libsdl-arcarm64.so" ;;
+          x86_64)  SDL_LIB_NAME="libsdl-arc64.so" ;;
+          *)       echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+        esac
+        rm -f Arc/backends/backend-sdl/libs/linux64/libSDL2.so \
+              Arc/backends/backend-sdl/libs/linux64/libsdl-arc64.so \
+              Arc/backends/backend-sdl/libs/linux64/libsdl-arcarm64.so
+        mkdir -p sdl-native-build
+        gcc -O2 -fPIC -DGLEW_STATIC -DGLEW_NO_GLU -Iglew/include -c glew/src/glew.c -o sdl-native-build/glew.o
+        JNI_DIR="Arc/backends/backend-sdl/build/jnigen/jni"
+        JNI_OBJS="sdl-native-build/glew.o"
+        for src in "$JNI_DIR"/*.cpp; do
+          obj="sdl-native-build/$(basename "$src" .cpp).o"
+          g++ -O2 -fPIC -DGLEW_NO_GLU \
+            -I"$JAVA_HOME/include" \
+            -I"$JAVA_HOME/include/linux" \
+            -Iglew/include \
+            -I"$JNI_DIR" \
+            $(sdl2-config --cflags) \
+            -c "$src" -o "$obj"
+          JNI_OBJS="$JNI_OBJS $obj"
+        done
+        g++ -shared $JNI_OBJS $(sdl2-config --libs) -lGL \
+          -o "Arc/backends/backend-sdl/libs/linux64/$SDL_LIB_NAME"
+        ls -lh "Arc/backends/backend-sdl/libs/linux64/$SDL_LIB_NAME"
+
+        # Build Mindustry fat JAR completely offline using localArc
+        (cd Mindustry && "$GRADLE_BIN" --offline --no-daemon \
+          --init-script "$PWD/../offline-repos.gradle" \
+          -Pbuildversion=160.9 \
+          :desktop:dist)
+
+        install -Dm644 Mindustry/desktop/build/libs/Mindustry.jar /app/bin/Mindustry.jar
       - install -Dm755 mindustry.sh /app/bin/mindustry
       - install -d /app/lib
       - gcc -O2 -shared -fPIC -Wall -Wextra wayland-glew-shim.c -ldl -o /app/lib/libwayland-glew-shim.so
@@ -37,14 +90,30 @@ modules:
       - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.github.Anuken.Mindustry.png
       - install -Dm644 app-data.json /app/share/app-data/app-data.json
     sources:
-      - type: file
-        url: https://github.com/Anuken/Mindustry/releases/download/v160.9/Mindustry.jar
-        sha256: 6ba1e7d9464d212eba7b1aa1808a1812b9924c0be766faa4a54a2f1511fb31a1
+      - type: archive
+        dest: Mindustry
+        url: https://github.com/Anuken/Mindustry/archive/refs/tags/v160.9.tar.gz
+        sha256: 93ac5d18c26e285fbeb5dc72cd6713cc168c60b60e6522020c2886ca35d53395
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Anuken/Mindustry/releases/latest
           version-query: .tag_name
-          url-query: .assets[] | select(.name=="Mindustry.jar") | .browser_download_url
+          url-query: '"https://github.com/Anuken/Mindustry/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: archive
+        dest: Arc
+        url: https://github.com/Anuken/Arc/archive/refs/tags/v160.9.tar.gz
+        sha256: 12181b330037c92f3495967ff9f564b84b26747e0b28271edc212d34a0ae6252
+      - type: archive
+        dest: gradle-dist
+        url: https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+        sha256: b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06
+      - type: archive
+        dest: glew
+        url: https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0.tgz
+        sha256: d4fc82893cfb00109578d0a1a2337fb8ca335b3ceccf97b97e5cc7f08e4353e1
+      - gradle-sources.json
+      - type: file
+        path: offline-repos.gradle
       - type: file
         path: mindustry.sh
       - type: file
