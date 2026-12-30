@@ -403,7 +403,7 @@ function TiersPage() {
         </SafetyGrid>
 
         <BaselineFooter>
-          <Button variant="solid" size="md" render={<Link to="/browse" />}>
+          <Button variant="secondary" size="md" render={<Link to="/browse" />}>
             <span>
               <Trans>Browse all {totalCount} apps</Trans>
             </span>
