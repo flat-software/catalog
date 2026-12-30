@@ -79,7 +79,7 @@ function fitTitle(name, width, maxSize) {
   return best;
 }
 
-function summaryLines(summary, width, size = 26) {
+function summaryLines(summary, width, size = 31) {
   const words = summary.trim().split(/\s+/);
   const fits = text => measure(text, size, 400, -.012) <= width;
   const lines = [];
@@ -87,7 +87,7 @@ function summaryLines(summary, width, size = 26) {
     const line = [];
     while (words.length && fits([...line, words[0]].join(" "))) line.push(words.shift());
     if (words.length && (row === 1 || !line.length)) {
-      if (size > 23) return summaryLines(summary, width, size - 1);
+      if (size > 26) return summaryLines(summary, width, size - 1);
       while (line.length && !fits(line.join(" ") + "…")) line.pop();
       while (line.length > 1 && /^(a|an|and|for|in|of|or|to|with)$/i.test(line.at(-1))) line.pop();
       lines.push(line.join(" ").replace(/[,.;:–—-]+$/, "") + "…");
@@ -171,7 +171,6 @@ function warmStage(accent, content) {
       <stop stop-color="${tint || "#f2644c"}" stop-opacity=".08"/>
       <stop offset="1" stop-color="${tint || "#f2644c"}" stop-opacity="0"/>
     </radialGradient>
-    <rect id="panel" x="24" y="24" width="1152" height="582" rx="24"/>
     <filter id="lift" x="-40%" y="-40%" width="180%" height="200%">
       <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#14120f" flood-opacity=".13"/>
     </filter>
@@ -179,11 +178,10 @@ function warmStage(accent, content) {
       <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#14120f" flood-opacity=".18"/>
     </filter>
   </defs>
-  <rect width="1200" height="630" fill="#e8e6de"/>
-  <use href="#panel" fill="white" stroke="#14120f" stroke-opacity=".05" />
-  <use href="#panel" fill="url(#top)"/>
-  <use href="#panel" fill="url(#bottom)"/>
-  ${brand(74, 82)}
+  <rect width="1200" height="630" fill="white"/>
+  <rect width="1200" height="630" fill="url(#top)"/>
+  <rect width="1200" height="630" fill="url(#bottom)"/>
+  ${brand(60, 68, 1.08)}
   ${content}`;
 }
 
@@ -213,26 +211,37 @@ function appIcon(uri, x, y, size, index = 0) {
   </g>`;
 }
 
-function tierBadge(tier, x, cy, prefix = "") {
+function tierBadge(tier, x, cy, prefix = "", size = 27) {
   const {icon, name, color, fill, opacity} = tier;
-  return symbol(icon, x, cy - 15, 30, color, fill, opacity)
-    + label(prefix + name, x + 36, cy + 8, 24, color, 600, -.018);
+  const iconSize = Math.round(size * 1.2);
+  return symbol(icon, x, cy - iconSize / 2, iconSize, color, fill, opacity)
+    + label(prefix + name, x + iconSize + 7, cy + Math.round(size * 0.33), size, color, 600, -.018);
 }
 
-function tag(text, x, cy, background, color, icon) {
-  const width = measure(text, 21, 500, -.012) + 26 + (icon ? 29 : 0);
-  return `<rect x="${x}" y="${cy - 20}" width="${width}" height="40" rx="9" fill="${background}"/>
-    ${icon ? symbol(icon, x + 12, cy - 11, 22, color) : ""}
-    ${label(text, x + (icon ? 42 : 13), cy + 7, 21, color, 500, -.012)}`;
+function tagWidth(text, size = 23, hasIcon = false) {
+  const padX = Math.round(size * 0.62);
+  const iconGap = hasIcon ? Math.round(size * 1.32) : 0;
+  return measure(text, size, 500, -.012) + padX * 2 + iconGap;
+}
+
+function tag(text, x, cy, background, color, icon, size = 23) {
+  const padX = Math.round(size * 0.62);
+  const iconSize = Math.round(size * 1.04);
+  const iconGap = icon ? Math.round(size * 1.32) : 0;
+  const height = Math.round(size * 1.9);
+  const width = tagWidth(text, size, Boolean(icon));
+  return `<rect x="${x}" y="${cy - height / 2}" width="${width}" height="${height}" rx="9" fill="${background}"/>
+    ${icon ? symbol(icon, x + padX, cy - iconSize / 2, iconSize, color) : ""}
+    ${label(text, x + padX + iconGap, cy + Math.round(size * 0.32), size, color, 500, -.012)}`;
 }
 
 async function screenshot(file) {
   // Downsample once, without cropping or re-encoding fine UI text as JPEG.
   const {data, info: {width, height, channels}} = await sharp(file)
-    .resize(570, 464, {fit: "inside", withoutEnlargement: true})
+    .resize(564, 492, {fit: "inside", withoutEnlargement: true})
     .raw().toBuffer({resolveWithObject: true});
   const png = await sharp(data, {raw: {width, height, channels}}).png({compressionLevel: 2}).toBuffer();
-  const x = Math.round(843 - width / 2);
+  const x = Math.round(868 - width / 2);
   const y = Math.round(315 - height / 2);
   // Some captures already include the native window shadow and transparent
   // margins. Let them sit directly on the stage without a second frame.
@@ -249,34 +258,31 @@ async function screenshot(file) {
 }
 
 async function appCard(app, shot) {
-  const width = 448;
-  const title = fitTitle(app.name, width, 70);
+  const left = 60;
+  const width = 492;
+  const title = fitTitle(app.name, width, 82);
   const twoLines = title.lines.length === 2;
-  const developerWidth = width - (app.approved ? 38 : 0);
-  const developerSize = Math.min(27, developerWidth / measure(app.developer, 1, 500, -.015));
-  const developerEnd = measure(app.developer, developerSize, 500, -.015) + 74;
+  const developerWidth = width - (app.approved ? 42 : 0);
+  const developerSize = Math.min(32, developerWidth / measure(app.developer, 1, 500, -.015));
+  const developerEnd = left + measure(app.developer, developerSize, 500, -.015);
   const tier = TIERS[app.badge];
-  const categoryX = tier ? 74 + 56 + measure(tier.name, 24, 600, -.018) : 74;
-  const archX = categoryX + measure(app.category, 21, 500, -.012) + 36;
-  const summary = summaryLines(app.summary, width);
-  const iconSize = twoLines ? 76 : 108;
-  const icon = await iconUri(app.id, shot ? iconSize : 306);
-  const bundle = app.bundle === 1 ? "1 app" : `${app.bundle} apps`;
-  const bundleX = shot ? 74 + iconSize + 22 : 74;
+  const summary = summaryLines(app.summary, width, 31);
+  const iconSize = twoLines ? 92 : 116;
+  const iconY = twoLines ? 116 : 124;
+  const icon = await iconUri(app.id, shot ? iconSize : 320);
+  const bundleText = app.bundle ? (app.bundle === 1 ? "1 app included" : `${app.bundle} apps included`) : "";
+  const tierX = shot ? left + iconSize + 26 : left;
+  const iconCenterY = iconY + iconSize / 2;
 
-  // Keep metadata clear of the title overlay on compact link previews.
   return warmStage(app.accent, `
-    ${shot ? appIcon(icon, 74, twoLines ? 116 : 121, iconSize) : appIcon(icon, 690, 162, 306)}
-    <g transform="translate(0 ${shot ? 0 : -46})">
-      ${app.bundle ? tag(bundle, bundleX, 175, "#eeedff", "#4338ca", Layers) : ""}
-      ${title.lines.map((line, i) => label(line, 71, 306 - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
-      ${label(app.developer, 74, 347, developerSize, MUTED, 500, -.015)}
-      ${app.approved ? symbol(BadgeCheck, developerEnd + 8, 323, 28, "#2563eb") : ""}
-      ${summary.lines.map((line, i) => label(line, 74, 391 + i * 34, summary.size, "#3e4043", 400, -.012)).join("")}
-      <path d="M74 449H520" stroke="#14120f" stroke-opacity=".1"/>
-      ${tier ? tierBadge(tier, 74, 485) : ""}
-      ${tag(app.category, categoryX, 485, "#f3f3f1", "#555657")}
-      ${app.arm64 ? tag("ARM64", archX, 485, "#e3f6ee", "#065f46") : tag("x86_64", archX, 485, "#f3f3f1", "#555657")}
+    ${shot ? appIcon(icon, left, iconY, iconSize) : appIcon(icon, 710, 155, 320)}
+    <g transform="translate(0 ${shot ? 0 : -26})">
+      ${tier ? tierBadge(tier, tierX, shot ? (bundleText ? iconCenterY - 14 : iconCenterY) : 200, "", 30) : ""}
+      ${bundleText ? label(bundleText, tierX + 2, shot ? (tier ? iconCenterY + 26 : iconCenterY + 9) : 244, 24, MUTED, 500, -.015) : ""}
+      ${title.lines.map((line, i) => label(line, left - 3, 356 - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
+      ${label(app.developer, left, 408, developerSize, MUTED, 500, -.015)}
+      ${app.approved ? symbol(BadgeCheck, developerEnd + 10, 380, 32, "#2563eb") : ""}
+      ${summary.lines.map((line, i) => label(line, left, 464 + i * 42, summary.size, "#3e4043", 400, -.012)).join("")}
     </g>
     ${shot ? await screenshot(shot) : ""}
   `);
@@ -286,43 +292,34 @@ async function publisherIcons(apps) {
   const count = apps.length;
   const columns = count <= 4 ? Math.min(2, count) : 3;
   const rows = Math.ceil(count / columns);
-  const size = count === 1 ? 268 : columns === 2 ? 184 : 128;
+  const size = count === 1 ? 276 : columns === 2 ? 190 : 134;
   const gap = 26;
   const icons = await Promise.all(apps.map(async (app, i) => {
     const row = Math.floor(i / columns);
     const inRow = Math.min(columns, count - row * columns);
-    const x = 888 - size / 2 + (i % columns - (inRow - 1) / 2) * (size + gap);
-    const y = (count === 1 ? 283 : 315) - size / 2 + (row - (rows - 1) / 2) * (size + gap);
+    const x = 900 - size / 2 + (i % columns - (inRow - 1) / 2) * (size + gap);
+    const y = (count === 1 ? 278 : 315) - size / 2 + (row - (rows - 1) / 2) * (size + gap);
     return appIcon(await iconUri(app.id, size), x, y, size, i);
   }));
   if (count === 1) {
     const name = apps[0].name;
-    const size = Math.min(32, 440 / measure(name, 1));
-    icons.push(label(name, 888 - measure(name, size) / 2, 477, size));
+    const size = Math.min(36, 450 / measure(name, 1));
+    icons.push(label(name, 900 - measure(name, size) / 2, 480, size));
   }
   return icons.join("");
 }
 
-async function publisherCard({name, count, apps, tiers, arm64}) {
-  const title = fitTitle(name, 538, 80);
-  const baseline = title.lines.length === 1 ? 321 : 360;
-  let x = 74;
-  const badges = Object.entries(tiers).map(([key, total]) => {
-    if (!total) return "";
-    const tier = TIERS[key];
-    const prefix = count === 1 ? "" : `${total} `;
-    const badge = tierBadge(tier, x, baseline + 129, prefix);
-    x += measure(prefix + tier.name, 24, 600, -.018) + 64;
-    return badge;
-  });
+async function publisherCard({name, count, apps, tiers}) {
+  const left = 60;
+  const title = fitTitle(name, 560, 92);
+  const twoLines = title.lines.length === 2;
+  const baseline = twoLines ? 378 : 344;
+  const countText = `${count} ${count === 1 ? "app" : "apps"}`;
   return warmStage(apps[0].accent, `
-    ${label("Publisher", 74, title.lines.length === 1 ? 223 : 205, 30, "#b63d2e", 600, -.022)}
-    ${title.lines.map((line, i) => label(line, 70, baseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
-    ${symbol(Object.values(tiers).some(Boolean) ? ShieldCheck : Layers, 73, baseline + 36, 35, CORAL)}
-    ${label(`${count} ${count === 1 ? "app" : "apps"}`, 119, baseline + 64, 31, INK, 500, -.02)}
-    ${arm64 ? symbol(Cpu, 276, baseline + 38, 32, MUTED)
-      + label(count === 1 ? "ARM64" : `${arm64} on ARM`, 320, baseline + 64, 30, MUTED, 500, -.02) : ""}
-    ${badges.join("")}
+    ${label("Publisher", left, twoLines ? 202 : 228, 34, "#b63d2e", 600, -.022)}
+    ${title.lines.map((line, i) => label(line, left - 4, baseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
+    ${symbol(Object.values(tiers).some(Boolean) ? ShieldCheck : Layers, left - 1, baseline + 40, 40, CORAL)}
+    ${label(countText, left + 52, baseline + 72, 38, MUTED, 500, -.02)}
     ${await publisherIcons(apps)}
   `);
 }
