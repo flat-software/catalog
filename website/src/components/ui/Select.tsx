@@ -95,9 +95,9 @@ const SelectItemRow = tiwi(BaseSelect.Item)`
   items-center
   gap-3
   rounded-md
-  px-2.5
-  py-1.5
-  text-xs
+  px-3
+  py-2
+  text-[13.5px]
   font-medium
   text-zinc-700
   outline-none
