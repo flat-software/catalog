@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       apps: ${{ steps.plan.outputs.apps }}
+      shared_modules: ${{ steps.shared.outputs.modules }}
+      has_shared: ${{ steps.shared.outputs.has_shared }}
     steps:
       - uses: actions/checkout@v7
       - id: plan
@@ -25,6 +27,57 @@ jobs:
             PLAN=$(python3 tools/changed-apps.py --all --mode check)
           fi
           echo "apps=$(echo "$PLAN" | jq -c '.all')" >> "$GITHUB_OUTPUT"
+      - id: shared
+        run: |
+          if [ -n "${{ inputs.app_id }}" ]; then
+            echo "modules=[]" >> "$GITHUB_OUTPUT"
+            echo "has_shared=false" >> "$GITHUB_OUTPUT"
+          else
+            MODS=$(python3 - <<'PY'
+          import glob, json
+          out = []
+          for p in sorted(glob.glob("shared/modules/*.json") + glob.glob("shared/modules/*/*.json")):
+              txt = open(p, encoding="utf-8").read()
+              if "x-checker-data" in txt:
+                  slug = p.removeprefix("shared/modules/").removesuffix(".json").replace("/", "-")
+                  out.append({"path": p, "slug": slug})
+          print(json.dumps(out))
+          PY
+            )
+            echo "modules=$MODS" >> "$GITHUB_OUTPUT"
+            echo "has_shared=$(echo "$MODS" | jq 'length > 0')" >> "$GITHUB_OUTPUT"
+          fi
+
+  check-shared:
+    needs: list
+    if: needs.list.outputs.has_shared == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: ${{ fromJson(needs.list.outputs.shared_modules) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run flatpak-external-data-checker on shared module
+        uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: --edit-only ${{ matrix.mod.path }}
+
+      - name: Open update PR
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update/shared-${{ matrix.mod.slug }}
+          delete-branch: true
+          commit-message: "Update shared module ${{ matrix.mod.slug }}"
+          title: "Update shared module ${{ matrix.mod.slug }}"
+          body: "Automated upstream dependency update detected for `${{ matrix.mod.path }}`."
 
   check:
     needs: list

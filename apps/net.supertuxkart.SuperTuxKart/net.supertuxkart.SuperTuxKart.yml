@@ -27,6 +27,9 @@ modules:
         url: https://github.com/Benau/libopenglrecorder.git
         tag: v0.1.0
         commit: 15b1958a073b89cdd01b2532152c6be5f0b93c13
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   - name: supertuxkart
     buildsystem: cmake-ninja
@@ -47,6 +50,11 @@ modules:
       - type: archive
         url: https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5-src.tar.gz
         sha256: 33cf8841e4ff4082d80b9248014295bbbea61d14683e86dff100e3ab8f7b27cb
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/supertuxkart/stk-code/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^SuperTuxKart-[0-9].*-src\\.tar\\.(gz|xz)$")) | .browser_download_url
       - type: patch
         path: disable-largest-icon.patch
       - type: file
