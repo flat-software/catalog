@@ -104,6 +104,10 @@ function symbol(icon, x, y, size, color, fill = "none", opacity = 1) {
   }));
 }
 
+function brandWidth(scale = 1) {
+  return (46 + measure("Flatport", 34)) * scale;
+}
+
 function brand(x, cy, scale = 1, color = INK) {
   // The visible disc in repo.svg spans 33..223, inside a 256px viewBox.
   return `<g transform="translate(${x} ${cy}) scale(${scale})">
@@ -129,16 +133,18 @@ function harborArtwork() {
 }
 
 function siteCard({total, arm64, harbor}) {
+  const left = 64;
   const verified = `${total} verified apps`;
-  const cpuX = 144 + measure(verified, 29, 600, -.022);
+  const statSize = 32;
+  const cpuX = left + 46 + measure(verified, statSize, 600, -.022) + 34;
   return `<defs>
     <linearGradient id="cream" x1="0" y1="0" x2="1" y2=".25">
       <stop offset=".26" stop-color="#fffaf0"/><stop offset=".68" stop-color="#fff3d6"/>
     </linearGradient>
     <linearGradient id="fade">
-      <stop offset=".39" stop-color="white" stop-opacity="0"/>
-      <stop offset=".45" stop-color="white" stop-opacity=".1"/>
-      <stop offset=".55" stop-color="white"/>
+      <stop offset=".44" stop-color="white" stop-opacity="0"/>
+      <stop offset=".50" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".60" stop-color="white"/>
     </linearGradient>
     <linearGradient id="skyFade" x2="0" y2="1">
       <stop offset=".28" stop-color="white" stop-opacity="0"/>
@@ -149,18 +155,18 @@ function siteCard({total, arm64, harbor}) {
   </defs>
   <rect width="1200" height="630" fill="url(#cream)"/>
   <g mask="url(#skyMask)"><g mask="url(#coastFade)">${harbor}</g></g>
-  ${brand(72, 82, 1.34, NAVY)}
-  ${label("Trusted Linux", 68, 194, 73, NAVY)}
-  ${label("desktop apps,", 68, 270, 73, NAVY)}
-  ${label("tested on real", 68, 346, 73, "#b44936")}
-  ${label("hardware.", 68, 422, 73, "#b44936")}
-  ${symbol(ShieldCheck, 70, 469, 34, CORAL)}
-  ${label(verified, 114, 496, 29, NAVY, 600, -.022)}
-  ${symbol(Cpu, cpuX, 470, 32, "#53565b")}
-  ${label(`${arm64} on ARM`, cpuX + 43, 496, 29, NAVY, 600, -.022)}`;
+  ${brand(left, 76, 1.52, NAVY)}
+  ${label("Trusted Linux", left - 4, 202, 84, NAVY)}
+  ${label("desktop apps,", left - 4, 288, 84, NAVY)}
+  ${label("tested on real", left - 4, 374, 84, "#b44936")}
+  ${label("hardware.", left - 4, 460, 84, "#b44936")}
+  ${symbol(ShieldCheck, left - 2, 526, 38, CORAL)}
+  ${label(verified, left + 46, 556, statSize, NAVY, 600, -.022)}
+  ${symbol(Cpu, cpuX, 527, 36, "#53565b")}
+  ${label(`${arm64} on ARM`, cpuX + 46, 556, statSize, NAVY, 600, -.022)}`;
 }
 
-function warmStage(accent, content) {
+function warmStage(accent, content, showTopBrand = true) {
   const tint = accent && `rgb(${accent.split(" ").join(",")})`;
   return `<defs>
     <radialGradient id="top" cx=".05" cy="0" r=".78">
@@ -181,7 +187,7 @@ function warmStage(accent, content) {
   <rect width="1200" height="630" fill="white"/>
   <rect width="1200" height="630" fill="url(#top)"/>
   <rect width="1200" height="630" fill="url(#bottom)"/>
-  ${brand(60, 68, 1.08)}
+  ${showTopBrand ? brand(60, 68, 1.08) : ""}
   ${content}`;
 }
 
@@ -211,6 +217,11 @@ function appIcon(uri, x, y, size, index = 0) {
   </g>`;
 }
 
+function tierBadgeWidth(tier, prefix = "", size = 27) {
+  const iconSize = Math.round(size * 1.2);
+  return iconSize + 7 + measure(prefix + tier.name, size, 600, -.018);
+}
+
 function tierBadge(tier, x, cy, prefix = "", size = 27) {
   const {icon, name, color, fill, opacity} = tier;
   const iconSize = Math.round(size * 1.2);
@@ -218,30 +229,14 @@ function tierBadge(tier, x, cy, prefix = "", size = 27) {
     + label(prefix + name, x + iconSize + 7, cy + Math.round(size * 0.33), size, color, 600, -.018);
 }
 
-function tagWidth(text, size = 23, hasIcon = false) {
-  const padX = Math.round(size * 0.62);
-  const iconGap = hasIcon ? Math.round(size * 1.32) : 0;
-  return measure(text, size, 500, -.012) + padX * 2 + iconGap;
-}
-
-function tag(text, x, cy, background, color, icon, size = 23) {
-  const padX = Math.round(size * 0.62);
-  const iconSize = Math.round(size * 1.04);
-  const iconGap = icon ? Math.round(size * 1.32) : 0;
-  const height = Math.round(size * 1.9);
-  const width = tagWidth(text, size, Boolean(icon));
-  return `<rect x="${x}" y="${cy - height / 2}" width="${width}" height="${height}" rx="9" fill="${background}"/>
-    ${icon ? symbol(icon, x + padX, cy - iconSize / 2, iconSize, color) : ""}
-    ${label(text, x + padX + iconGap, cy + Math.round(size * 0.32), size, color, 500, -.012)}`;
-}
-
 async function screenshot(file) {
   // Downsample once, without cropping or re-encoding fine UI text as JPEG.
+  // Keep vertical clearance for top-right tier badge and bottom-right Flatport mark.
   const {data, info: {width, height, channels}} = await sharp(file)
-    .resize(564, 492, {fit: "inside", withoutEnlargement: true})
+    .resize(556, 404, {fit: "inside", withoutEnlargement: true})
     .raw().toBuffer({resolveWithObject: true});
   const png = await sharp(data, {raw: {width, height, channels}}).png({compressionLevel: 2}).toBuffer();
-  const x = Math.round(868 - width / 2);
+  const x = Math.round(862 - width / 2);
   const y = Math.round(315 - height / 2);
   // Some captures already include the native window shadow and transparent
   // margins. Let them sit directly on the stage without a second frame.
@@ -259,33 +254,40 @@ async function screenshot(file) {
 
 async function appCard(app, shot) {
   const left = 60;
+  const right = 1140;
   const width = 492;
-  const title = fitTitle(app.name, width, 82);
+  const title = fitTitle(app.name, width, 84);
   const twoLines = title.lines.length === 2;
   const developerWidth = width - (app.approved ? 42 : 0);
   const developerSize = Math.min(32, developerWidth / measure(app.developer, 1, 500, -.015));
   const developerEnd = left + measure(app.developer, developerSize, 500, -.015);
   const tier = TIERS[app.badge];
   const summary = summaryLines(app.summary, width, 31);
-  const iconSize = twoLines ? 92 : 116;
-  const iconY = twoLines ? 116 : 124;
+  const iconSize = twoLines ? 132 : 156;
+  const iconY = twoLines ? 66 : 74;
   const icon = await iconUri(app.id, shot ? iconSize : 320);
   const bundleText = app.bundle ? (app.bundle === 1 ? "1 app included" : `${app.bundle} apps included`) : "";
-  const tierX = shot ? left + iconSize + 26 : left;
-  const iconCenterY = iconY + iconSize / 2;
+  const tierSize = 30;
+  const tierX = tier ? right - tierBadgeWidth(tier, "", tierSize) : right;
+  const logoScale = 1.04;
+  const logoX = right - brandWidth(logoScale);
+  const titleBaseline = twoLines ? 344 : 332;
+  const devBaseline = titleBaseline + 54;
+  const summaryStart = devBaseline + 58;
 
   return warmStage(app.accent, `
+    ${tier ? tierBadge(tier, tierX, 64, "", tierSize) : ""}
+    ${brand(logoX, 568, logoScale)}
     ${shot ? appIcon(icon, left, iconY, iconSize) : appIcon(icon, 710, 155, 320)}
     <g transform="translate(0 ${shot ? 0 : -26})">
-      ${tier ? tierBadge(tier, tierX, shot ? (bundleText ? iconCenterY - 14 : iconCenterY) : 200, "", 30) : ""}
-      ${bundleText ? label(bundleText, tierX + 2, shot ? (tier ? iconCenterY + 26 : iconCenterY + 9) : 244, 24, MUTED, 500, -.015) : ""}
-      ${title.lines.map((line, i) => label(line, left - 3, 356 - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
-      ${label(app.developer, left, 408, developerSize, MUTED, 500, -.015)}
-      ${app.approved ? symbol(BadgeCheck, developerEnd + 10, 380, 32, "#2563eb") : ""}
-      ${summary.lines.map((line, i) => label(line, left, 464 + i * 42, summary.size, "#3e4043", 400, -.012)).join("")}
+      ${title.lines.map((line, i) => label(line, left - 3, titleBaseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
+      ${label(app.developer, left, devBaseline, developerSize, MUTED, 500, -.015)}
+      ${app.approved ? symbol(BadgeCheck, developerEnd + 10, devBaseline - 28, 32, "#2563eb") : ""}
+      ${summary.lines.map((line, i) => label(line, left, summaryStart + i * 42, summary.size, "#3e4043", 400, -.012)).join("")}
+      ${bundleText ? label(bundleText, left, summaryStart + summary.lines.length * 42 + 12, 24, MUTED, 500, -.015) : ""}
     </g>
     ${shot ? await screenshot(shot) : ""}
-  `);
+  `, false);
 }
 
 async function publisherIcons(apps) {
