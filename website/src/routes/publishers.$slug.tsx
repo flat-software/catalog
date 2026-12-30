@@ -215,12 +215,19 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
           <Identity>
             {isMulti ? (
               <MosaicWrap $multi $single={false}>
-                {pub.icons.slice(0, 4).map((icon) => (
-                  <AppIcon key={icon} src={icon} name={pub.name} size="sm" className="size-full!" />
+                {pub.icons.slice(0, 4).map((icon, idx) => (
+                  <AppIcon
+                    key={icon}
+                    src={icon}
+                    darkSrc={pub.darkIcons?.[idx]}
+                    name={pub.name}
+                    size="sm"
+                    className="size-full!"
+                  />
                 ))}
               </MosaicWrap>
             ) : (
-              <AppIcon src={pub.icons[0]} name={pub.name} size="lg" />
+              <AppIcon src={pub.icons[0]} darkSrc={pub.darkIcons?.[0]} name={pub.name} size="lg" />
             )}
             <div className="min-w-0">
               <PubTitle>{pub.name}</PubTitle>

@@ -3,6 +3,7 @@ import tiwi from "tiwi";
 
 interface AppIconProps {
   src: string | null | undefined;
+  darkSrc?: string | null;
   name: string;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -35,6 +36,7 @@ const Frame = tiwi.span`
 
 export const AppIcon: FC<AppIconProps> = ({
   src,
+  darkSrc,
   name,
   size = "md",
   className,
@@ -60,14 +62,37 @@ export const AppIcon: FC<AppIconProps> = ({
           {src ? (
             /* Standardized catalog icons place their 81.25% tile at 96..928 on 1024.
                Mapping 96..928 -> 0..100 aligns the tile edge-to-edge at optical size. */
-            <image
-              href={src}
-              x="-11.5385"
-              y="-11.5385"
-              width="123.0769"
-              height="123.0769"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            darkSrc ? (
+              <>
+                <image
+                  href={src}
+                  x="-11.5385"
+                  y="-11.5385"
+                  width="123.0769"
+                  height="123.0769"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="dark:hidden"
+                />
+                <image
+                  href={darkSrc}
+                  x="-11.5385"
+                  y="-11.5385"
+                  width="123.0769"
+                  height="123.0769"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="hidden dark:block"
+                />
+              </>
+            ) : (
+              <image
+                href={src}
+                x="-11.5385"
+                y="-11.5385"
+                width="123.0769"
+                height="123.0769"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            )
           ) : (
             <>
               <rect x="0" y="0" width="100" height="100" className="fill-stone-100 dark:fill-zinc-800" />

@@ -53,6 +53,7 @@ const BrandLink = tiwi(Link)`
 `;
 
 const BrandWordmark = tiwi.span`
+  -translate-y-px
   text-[17px]
   font-semibold
   tracking-[-0.03em]
@@ -270,7 +271,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               variant="ghost"
               size="icon"
               className="size-8!"
-              onClick={cycle}
+              onClick={(event) => cycle(event.currentTarget)}
               aria-label={t`Toggle dark mode`}
               title={t`Toggle dark mode`}
             >
