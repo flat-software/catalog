@@ -21,6 +21,74 @@ modules:
   - name: helion-docs
     buildsystem: simple
     build-commands:
+      # Follow system locale (LANGUAGE/LC_ALL/LC_MESSAGES/LANG) when no explicit in-app language is saved, falling back to English
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("src/i18n.rs")
+        src = p.read_text(encoding="utf-8")
+        old_tr = (
+            "pub fn tr(s: &str) -> &str {\n"
+            "    static M: OnceLock<Catalog> = OnceLock::new();\n"
+            "    M.get_or_init(|| catalog(fs::read_to_string(path()).unwrap_or_default().trim()))\n"
+            "        .get(s)\n"
+            "        .map_or(s, String::as_str)\n"
+            "}"
+        )
+        new_tr = (
+            "fn match_locale(raw: &str) -> Option<&'static str> {\n"
+            "    let tag = raw.split(['.', '@']).next()?.trim();\n"
+            "    if tag.is_empty() || tag.eq_ignore_ascii_case(\"C\") || tag.eq_ignore_ascii_case(\"POSIX\") {\n"
+            "        return None;\n"
+            "    }\n"
+            "    let primary = tag.split(['_', '-']).next()?.to_ascii_lowercase();\n"
+            "    LANGUAGES.iter().find(|(k, _)| *k == primary).map(|(k, _)| *k)\n"
+            "}\n"
+            "fn system_language() -> &'static str {\n"
+            "    let primary = std::env::var(\"LC_ALL\")\n"
+            "        .ok()\n"
+            "        .filter(|v| !v.is_empty())\n"
+            "        .or_else(|| std::env::var(\"LC_MESSAGES\").ok().filter(|v| !v.is_empty()))\n"
+            "        .or_else(|| std::env::var(\"LANG\").ok().filter(|v| !v.is_empty()))\n"
+            "        .unwrap_or_default();\n"
+            "    let is_c = {\n"
+            "        let t = primary.split(['.', '@']).next().unwrap_or(\"\").trim();\n"
+            "        t.eq_ignore_ascii_case(\"C\") || t.eq_ignore_ascii_case(\"POSIX\")\n"
+            "    };\n"
+            "    if !is_c {\n"
+            "        if let Ok(langs) = std::env::var(\"LANGUAGE\") {\n"
+            "            for entry in langs.split(':') {\n"
+            "                if let Some(code) = match_locale(entry) {\n"
+            "                    return code;\n"
+            "                }\n"
+            "            }\n"
+            "        }\n"
+            "    }\n"
+            "    match_locale(&primary).unwrap_or(\"en\")\n"
+            "}\n"
+            "fn effective_language() -> String {\n"
+            "    let saved = fs::read_to_string(path()).unwrap_or_default();\n"
+            "    let saved = saved.trim();\n"
+            "    if LANGUAGES.iter().any(|(k, _)| *k == saved) {\n"
+            "        saved.to_string()\n"
+            "    } else {\n"
+            "        system_language().to_string()\n"
+            "    }\n"
+            "}\n"
+            "pub fn tr(s: &str) -> &str {\n"
+            "    static M: OnceLock<Catalog> = OnceLock::new();\n"
+            "    M.get_or_init(|| catalog(&effective_language()))\n"
+            "        .get(s)\n"
+            "        .map_or(s, String::as_str)\n"
+            "}"
+        )
+        old_dlg = "        let current = fs::read_to_string(path()).unwrap_or_default();"
+        new_dlg = "        let current = effective_language();"
+        assert old_tr in src, "tr() target not found in src/i18n.rs"
+        assert old_dlg in src, "language_dialog() target not found in src/i18n.rs"
+        src = src.replace(old_tr, new_tr, 1).replace(old_dlg, new_dlg, 1)
+        p.write_text(src, encoding="utf-8")
+        PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
       - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline

@@ -47,6 +47,17 @@ modules:
           version-query: .tag_name | ltrimstr("v")
           url-query: .assets[] | select(.name | test("^affine-[0-9].*-stable-linux-x64\\.deb$")) | .browser_download_url
       - type: file
+        dest-filename: affine.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/toeverything/AFFiNE/releases/download/v0.27.5/affine-0.27.5-stable-linux-arm64.deb
+        sha256: 4dadd56e13998e3953c953877e0048c3df2c68ad8d2d8d230484fa4c8edfaf46
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/toeverything/AFFiNE/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^affine-[0-9].*-stable-linux-arm64\\.deb$")) | .browser_download_url
+      - type: file
         path: affine.sh
       - type: file
         path: pro.affine.AFFiNE.desktop
