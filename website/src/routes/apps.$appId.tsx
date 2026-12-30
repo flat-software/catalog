@@ -85,7 +85,6 @@ import {
   CATEGORY_LABELS,
   DISCLOSURE_DETAILS,
   LOCALE_LABELS,
-  PROVENANCE_LABELS,
   PROVENANCE_TRUST,
   TIER_SUMMARIES,
   useLocale,
@@ -394,7 +393,7 @@ const DisclosureBox = tiwi.div`
 `;
 
 const DetailList = tiwi.dl`
-  mt-3
+  mt-2.5
   divide-y
   divide-rule
   text-[13px]
@@ -405,7 +404,8 @@ const DetailRow = tiwi.div`
   items-baseline
   justify-between
   gap-3
-  py-3
+  py-2.5
+  last:pb-0
 `;
 
 const DetailTerm = tiwi.dt`
@@ -682,7 +682,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
 
   return (
     <Page layout="detail">
-      <BackLink to="/">
+      <BackLink to="/browse">
         <ArrowLeft size={15} />
         <span>
           <Trans>Back to Catalog</Trans>
@@ -775,15 +775,6 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               </span>
             </a>
           ) : null}
-          {app.pricing ? (
-            <a
-              href="#pricing"
-              className="bg-coral-50! text-coral-700! dark:bg-coral-500/18! dark:text-coral-300!"
-            >
-              <Tag size={12} />
-              <span>{getPricingTagLabel(i18n, app.pricing)}</span>
-            </a>
-          ) : null}
           {showHeaderAgeChip && ageBracketLabel ? (
             <button
               type="button"
@@ -844,6 +835,19 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               <Scale size={12} />
               <span>{licenseLabel}</span>
             </ButtonBase>
+          ) : null}
+          {app.pricing ? (
+            <a
+              href="#pricing"
+              className={
+                app.pricing.free_tier
+                  ? "bg-amber-700! text-white! hover:bg-amber-800! hover:text-white! shadow-[0_1px_2px_rgb(20_18_15/14%),inset_0_1px_rgb(255_255_255/18%)]! dark:bg-amber-400/18! dark:text-amber-200! dark:hover:bg-amber-400/26! dark:hover:text-amber-100! dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]!"
+                  : "bg-rose-600! text-white! hover:bg-rose-700! hover:text-white! shadow-[0_1px_2px_rgb(20_18_15/14%),inset_0_1px_rgb(255_255_255/18%)]! dark:bg-rose-400/18! dark:text-rose-200! dark:hover:bg-rose-400/26! dark:hover:text-rose-100! dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]!"
+              }
+            >
+              <Tag size={12} />
+              <span>{getPricingTagLabel(i18n, app.pricing)}</span>
+            </a>
           ) : null}
         </MetaBar>
       </section>
@@ -1081,15 +1085,25 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                         <Trans>Release Notes</Trans>
                       </SectionTitle>
                       {app.maintenance ? (
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-[6px] px-2 py-0.5 text-xs font-medium ${MAINTENANCE_TONES[app.maintenance.tier].pill}`}
-                          title={formatMaintenanceDetail(i18n, app.maintenance)}
-                        >
+                        <span className="group/maint relative inline-flex">
+                          <button
+                            type="button"
+                            className={`inline-flex cursor-help items-center gap-1.5 rounded-[6px] px-2 py-0.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-coral-500/40 ${MAINTENANCE_TONES[app.maintenance.tier].pill}`}
+                            aria-describedby="maintenance-activity-tooltip"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`size-1.5 rounded-full ${MAINTENANCE_TONES[app.maintenance.tier].dot}`}
+                            />
+                            <span>{i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}</span>
+                          </button>
                           <span
-                            aria-hidden="true"
-                            className={`size-1.5 rounded-full ${MAINTENANCE_TONES[app.maintenance.tier].dot}`}
-                          />
-                          <span>{i18n._(MAINTENANCE_LABELS[app.maintenance.tier])}</span>
+                            id="maintenance-activity-tooltip"
+                            role="tooltip"
+                            className="pointer-events-none invisible absolute right-0 bottom-full z-40 mb-2 w-max max-w-[16rem] rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs font-medium leading-snug text-white opacity-0 shadow-md transition-[opacity,visibility] duration-150 group-hover/maint:visible group-hover/maint:opacity-100 group-focus-within/maint:visible group-focus-within/maint:opacity-100 dark:bg-zinc-100 dark:text-zinc-950"
+                          >
+                            {formatMaintenanceDetail(i18n, app.maintenance)}
+                          </span>
                         </span>
                       ) : null}
                     </div>
@@ -1345,37 +1359,11 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             </Section>
           ) : null}
 
-          <Section>
+          <Section className="pb-4!">
             <SectionTitle>
               <Trans>Package Details</Trans>
             </SectionTitle>
             <DetailList>
-              <DetailRow>
-                <DetailTerm>
-                  <Trans>App ID</Trans>
-                </DetailTerm>
-                <DetailVal className="font-mono text-xs">{app.id}</DetailVal>
-              </DetailRow>
-              <DetailRow>
-                <DetailTerm>
-                  <Trans>Packaging</Trans>
-                </DetailTerm>
-                <DetailVal>
-                  {app.packaging === "extra-data" ? (
-                    <Trans>Verified Vendor Download</Trans>
-                  ) : (
-                    <Trans>Flatport Hosted</Trans>
-                  )}
-                </DetailVal>
-              </DetailRow>
-              <DetailRow>
-                <DetailTerm>
-                  <Trans>Provenance</Trans>
-                </DetailTerm>
-                <DetailVal title={i18n._(PROVENANCE_TRUST[app.provenance])}>
-                  {i18n._(PROVENANCE_LABELS[app.provenance])}
-                </DetailVal>
-              </DetailRow>
               <DetailRow>
                 <DetailTerm>
                   <Trans>Architectures</Trans>
@@ -1383,12 +1371,6 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 <DetailVal>
                   {app.arches.map((a) => (a === "aarch64" ? "ARM64" : a)).join(", ")}
                 </DetailVal>
-              </DetailRow>
-              <DetailRow>
-                <DetailTerm>
-                  <Trans>Runtime</Trans>
-                </DetailTerm>
-                <DetailVal className="font-mono text-xs">{app.runtime}</DetailVal>
               </DetailRow>
               {installSizeFormatted ? (
                 <DetailRow>
@@ -1460,7 +1442,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             </DetailList>
           </Section>
 
-          <Section>
+          <Section className="py-2.5!">
             <div className="divide-y divide-rule">
               {app.urls.homepage ? (
                 <ExtLinkBtn href={app.urls.homepage} target="_blank" rel="noreferrer">
@@ -1548,7 +1530,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               <Trans>Similar apps</Trans>
             </h2>
             <Link
-              to="/"
+              to="/browse"
               className="text-xs font-medium text-accent hover:underline underline-offset-4"
             >
               <Trans>Browse full catalog →</Trans>

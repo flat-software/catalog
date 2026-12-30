@@ -110,17 +110,17 @@ const Tag = tiwi.span`
   shrink-0
   whitespace-nowrap
   rounded-[5px]
-  bg-wash/80
+  bg-black/[0.05]
   px-1.5
   py-0.5
   text-[11px]
   font-medium
   text-zinc-600
-  dark:bg-(--well)
+  dark:bg-white/[0.08]
   dark:text-zinc-300
   ${{
     truncate: `shrink min-w-0 truncate`,
-    accent: `bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300`,
+    accent: `bg-emerald-500/[0.11] text-emerald-800 dark:bg-emerald-400/[0.14] dark:text-emerald-300`,
   }}
 `;
 
@@ -131,31 +131,60 @@ const BundleTag = tiwi.span`
   items-center
   gap-1
   rounded-[5px]
-  bg-indigo-50
+  bg-indigo-500/[0.11]
   px-1.5
   py-0.5
   text-[11px]
   font-medium
   text-indigo-700
-  dark:bg-indigo-500/15
+  dark:bg-indigo-400/[0.15]
   dark:text-indigo-300
 `;
 
 const PricingTag = tiwi.span`
+  group/pricing
+  relative
   inline-flex
   h-[20px]
   shrink-0
   items-center
   justify-center
   rounded-[5px]
-  bg-amber-50
+  bg-amber-500/[0.16]
   px-1.5
   text-amber-800
-  dark:bg-amber-500/15
+  dark:bg-amber-400/[0.16]
   dark:text-amber-300
   ${{
-    paid: `bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300`,
+    paid: `bg-rose-500/[0.14] text-rose-700 dark:bg-rose-400/[0.16] dark:text-rose-300`,
   }}
+`;
+
+const PricingTooltip = tiwi.span`
+  pointer-events-none
+  invisible
+  absolute
+  bottom-full
+  left-1/2
+  z-40
+  mb-1.5
+  -translate-x-1/2
+  whitespace-nowrap
+  rounded-md
+  bg-zinc-900
+  px-2
+  py-1
+  text-[11px]
+  font-medium
+  text-white
+  opacity-0
+  shadow-md
+  transition-[opacity,visibility]
+  duration-150
+  group-hover/pricing:visible
+  group-hover/pricing:opacity-100
+  dark:bg-zinc-100
+  dark:text-zinc-950
 `;
 
 const RightMeta = tiwi.div`
@@ -253,10 +282,10 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
               return (
                 <PricingTag
                   $paid={!app.pricing.free_tier}
-                  title={pricingLabel}
                   aria-label={pricingLabel}
                 >
                   <TagIcon size={11} />
+                  <PricingTooltip role="tooltip">{pricingLabel}</PricingTooltip>
                 </PricingTag>
               );
             })() : null}

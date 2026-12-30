@@ -80,12 +80,33 @@ export const CopyCommand: FC<CopyCommandProps> = ({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(command);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(command);
+        ok = true;
+      }
+    } catch {
+      // Fallback below for non-secure (HTTP) or restricted clipboard contexts
+    }
+    if (!ok) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = command;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard API unavailable in non-secure contexts
     }
   };
 

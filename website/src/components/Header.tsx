@@ -147,7 +147,6 @@ export const Header: FC<HeaderProps> = ({apps}) => {
   const [searchOpen, setSearchOpen] = useState(false);
   const {pathname} = useLocation();
   const isCatalogRoute =
-    pathname === "/" ||
     pathname === "/browse" ||
     pathname.startsWith("/categories/") ||
     /^\/tiers\/(gold|silver|compatible)\/?$/.test(pathname);
@@ -194,7 +193,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
 
           <Nav aria-label="Primary">
             <NavLink
-              to="/"
+              to="/browse"
               activeOptions={{exact: true}}
               className={isCatalogRoute ? "active" : undefined}
             >
