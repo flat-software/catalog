@@ -33,13 +33,13 @@ const Bar = tiwi.header`
 const Inner = tiwi.div`
   page-width
   flex
-  h-16
+  h-14
   items-center
   gap-2
   max-sm:px-3
-  md:gap-6
-  lg:gap-7
-  xl:gap-10
+  md:gap-5
+  lg:gap-6
+  xl:gap-8
 `;
 
 const BrandLink = tiwi(Link)`
@@ -53,7 +53,7 @@ const BrandLink = tiwi(Link)`
 `;
 
 const BrandWordmark = tiwi.span`
-  text-[19px]
+  text-[17px]
   font-semibold
   tracking-[-0.03em]
 `;

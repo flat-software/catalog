@@ -64,17 +64,17 @@ const Wrapper = tiwi.div`
 const SplitGroup = tiwi.div`
   relative
   inline-flex
-  h-11
+  h-10
   items-stretch
   overflow-hidden
-  rounded-lg
+  rounded-[7px]
   bg-coral-600
   dark:bg-coral-500
   shadow-[0_1px_1px_rgb(74_25_6/10%)]
   after:pointer-events-none
   after:absolute
   after:inset-0
-  after:rounded-lg
+  after:rounded-[7px]
   after:shadow-[inset_0_0_0_1px_rgb(74_25_6/12%),inset_0_2px_rgb(255_255_255/18%)]
   max-md:w-full
 `;
@@ -84,11 +84,11 @@ const PrimaryHalf = tiwi(ButtonBase)`
   h-full
   flex-1
   gap-2
-  rounded-l-lg
+  rounded-l-[7px]
   shadow-none!
   active:shadow-[inset_0_1px_3px_rgb(74_25_6/22%)]!
-  px-6
-  text-sm
+  px-5
+  text-[13px]
   font-semibold
   whitespace-nowrap
   [&_svg]:shrink-0
@@ -104,8 +104,8 @@ const SplitDivider = tiwi.span`
 const ChevronHalf = tiwi(ButtonBase)`
   action-primary
   h-full
-  w-11
-  rounded-r-lg
+  w-10
+  rounded-r-[7px]
   shadow-none!
   active:shadow-[inset_0_1px_3px_rgb(74_25_6/22%)]!
   data-popup-open:bg-coral-500

@@ -111,7 +111,7 @@ const Identity = tiwi.div`
 `;
 
 const MosaicWrap = tiwi.div`
-  rounded-2xl bg-panel/80 p-1.5
+  rounded-[10px] bg-panel/80 p-1.5
   size-18
   sm:size-20
   shrink-0

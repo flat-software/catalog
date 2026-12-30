@@ -39,7 +39,7 @@ const StageFrame = tiwi.div`
   aspect-[16/10]
   w-full
   overflow-hidden
-  rounded-xl
+  rounded-[8px]
   bg-wash
 `;
 

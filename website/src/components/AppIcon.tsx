@@ -26,9 +26,9 @@ const Frame = tiwi.span`
   [&>svg]:drop-shadow-[0_2px_4px_rgb(20_18_15/0.10)]
   ${{
     size: {
-      sm: `size-10`,
-      md: `size-14`,
-      lg: `size-18 sm:size-26`,
+      sm: `size-9`,
+      md: `size-11`,
+      lg: `size-16 sm:size-20`,
     },
   }}
 `;

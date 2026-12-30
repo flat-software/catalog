@@ -83,23 +83,23 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const Hero = tiwi.section`
-  surface harbor-banner relative isolate mt-5 flex items-center overflow-hidden
-  rounded-[1.375rem] p-5 pb-[50%] sm:mt-7 sm:p-8 sm:pb-[48%]
-  md:min-h-[min(28vw,22rem)] md:py-8 lg:px-10 xl:px-12
+  surface harbor-banner relative isolate mt-4 flex items-center overflow-hidden
+  rounded-[10px] p-5 pb-[48%] sm:mt-5 sm:p-7 sm:pb-[44%]
+  md:min-h-[min(23vw,17rem)] md:py-7 lg:px-8 xl:px-9
 `;
 
 const HeroTitle = tiwi.h1`
-  display-title mt-3 text-[1.875rem] text-[#1c3147] dark:text-[#fff6e6]
-  sm:text-[clamp(2rem,3.5vw,2.75rem)]!
+  display-title mt-2.5 text-[1.625rem] text-[#1c3147] dark:text-[#fff6e6]
+  sm:text-[clamp(1.75rem,3vw,2.25rem)]!
 `;
 
 const HeroSubtitle = tiwi.p`
-  mt-3 max-w-[55ch] text-[15px] leading-[1.6] text-[#53565b] dark:text-[#cacbde] lg:text-base
+  mt-2.5 max-w-[52ch] text-sm leading-[1.55] text-[#53565b] dark:text-[#cacbde] lg:text-[15px]
 `;
 
 const HeroActions = tiwi.div`
-  mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-[13px] font-medium
-  max-sm:justify-center max-sm:[&>a]:w-full sm:mt-6
+  mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-[13px] font-medium
+  max-sm:justify-center max-sm:[&>a]:w-full sm:mt-5
   [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5
 `;
 
@@ -117,22 +117,22 @@ const StatValue = tiwi.span`
 
 const CatalogLayout = tiwi.div`
   mt-4 grid grid-cols-1 items-start gap-4
-  lg:mt-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6
+  lg:mt-5 lg:grid-cols-[12.75rem_minmax(0,1fr)] lg:gap-5
 `;
 
 const SearchRow = tiwi.div`
-  flex flex-wrap items-center justify-between gap-x-5 gap-y-3
+  flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5
 `;
 
 const SearchBox = tiwi.div`
-  relative min-w-0 grow basis-72
+  relative min-w-0 grow basis-64
 `;
 
 const SearchInput = tiwi.input`
-  h-11 w-full rounded-xl bg-panel shadow-[var(--surface-shadow)] pl-10 pr-9
-  text-base text-ink text-ellipsis placeholder:text-sm placeholder:text-muted transition-shadow
+  h-9.5 w-full rounded-[8px] bg-panel shadow-[var(--surface-shadow)] pl-9 pr-8
+  text-sm text-ink text-ellipsis placeholder:text-[13px] placeholder:text-muted transition-shadow
   focus:outline-none focus:ring-2 focus:ring-coral-500/35
-  sm:text-sm [&::-webkit-search-cancel-button]:hidden
+  [&::-webkit-search-cancel-button]:hidden
 `;
 
 const ClearSearch = tiwi(ButtonBase)`
@@ -225,36 +225,36 @@ const CategoryBar = tiwi.div`
 `;
 
 const TierBar = tiwi.div`
-  tier-list flex max-w-full flex-wrap items-center rounded-xl bg-wash p-1 max-sm:grow max-sm:justify-between
+  tier-list flex max-w-full flex-wrap items-center rounded-[8px] bg-wash p-0.5 max-sm:grow max-sm:justify-between
 `;
 
 const ResultsHeader = tiwi.div`
-  mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border-0 [&_button]:bg-panel [&_button]:shadow-[var(--surface-shadow)]
-  text-[13px] font-medium text-muted
+  mt-4 mb-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border-0 [&_button]:bg-panel [&_button]:shadow-[var(--surface-shadow)]
+  text-xs font-medium text-muted
 `;
 
 const DiscoverySection = tiwi.section`
-  mt-6
+  mt-5
 `;
 
 const DiscoveryHeader = tiwi.div`
-  mb-3 flex flex-wrap items-center justify-between gap-2
+  mb-2.5 flex flex-wrap items-center justify-between gap-2
 `;
 
 const DiscoveryTitleRow = tiwi.div`
-  flex flex-wrap items-baseline gap-x-3 gap-y-1
+  flex flex-wrap items-baseline gap-x-2.5 gap-y-1
 `;
 
 const DiscoverySubtitle = tiwi.span`
-  hidden xl:inline text-[13px] text-muted
+  hidden xl:inline text-xs text-muted
 `;
 
 const DiscoveryActionBtn = tiwi(ButtonBase)`
-  gap-1.5 whitespace-nowrap rounded-sm text-[13px] font-medium text-muted hover:text-accent
+  gap-1.5 whitespace-nowrap rounded-sm text-xs font-medium text-muted hover:text-accent
 `;
 
 const DiscoveryGrid = tiwi.div`
-  recent-apps grid grid-cols-1 gap-4 md:grid-cols-3
+  recent-apps grid grid-cols-1 gap-3.5 md:grid-cols-3
 `;
 
 const EmptyState = tiwi.div`
@@ -518,7 +518,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
       </Hero>
 
       <CatalogLayout>
-        <aside className="min-w-0 lg:sticky lg:top-[5.25rem] lg:surface lg:p-2.5 lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto">
+        <aside className="min-w-0 lg:sticky lg:top-[4.5rem] lg:surface lg:p-2 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto">
           <CategoryBar ref={categoryBar}>
             <CatalogFilterLink
               target={allCategoriesTarget}
