@@ -116,16 +116,6 @@
         </ul>
       </description>
     </release>
-    <release version="0.6.5" date="2026-12-27">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.5</url>
-      <description>
-        <ul>
-          <li>Unfollow, edit, move and rename feeds and categories without a connection; the changes are sent when it is back</li>
-          <li>When a change can't be saved, the app says so and undoes it, also for categories</li>
-          <li>The notice about used-up AI summaries opens the plan that lifts the limit</li>
-        </ul>
-      </description>
-    </release>
     <release version="1.19.0" date="2026-12-11">
       <url>https://github.com/RSSNext/Folo/releases/tag/desktop/v1.19.0</url>
       <description>
@@ -138,26 +128,6 @@
         <p xml:lang="zh-Hans">Folo 1.19.0 桌面版，带来订阅阅读体验增强与 Electron Wayland 适配优化。</p>
       </description>
     </release>
-    <release version="0.6.4" date="2026-12-11">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.4</url>
-      <description>
-        <ul>
-          <li>Share a link from another Android app to Folo to follow its feed</li>
-          <li>When your plan stops an action, a dialog says which limit was reached and which plan lifts it, and opens the plan screen with that plan selected</li>
-          <li>Free accounts in the AI translation trial get the articles they open translated, two a day; it is on by default and can be turned off in Settings → General</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.6.3" date="2026-11-15">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.3</url>
-      <description>
-        <ul>
-          <li>New setting in General to turn off haptic feedback</li>
-          <li>Removed plural variants the Japanese and Chinese translations never use</li>
-          <li>Fixed being signed out after iOS ran the app in the background while the device was locked</li>
-        </ul>
-      </description>
-    </release>
     <release version="1.18.0" date="2026-11-15">
       <url type="details">https://github.com/RSSNext/Folo/releases/tag/desktop/v1.18.0</url>
       <description>
@@ -165,16 +135,6 @@
           <li>Save articles to Notion: connect a Notion integration in Settings → Integrations, pick a database and map its fields; the credentials stay on this device and are not synced to...</li>
           <li>Removed plural variants the Japanese and Chinese translations never use</li>
           <li>Fixed the autoplay setting not applying to video players embedded in entry bodies</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.6.2" date="2026-11-02">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.2</url>
-      <description>
-        <ul>
-          <li>On iPad, entries open next to the list in full-screen windows: the timeline stays on the left and the reader on the right, and the inner display of iPhone Duo uses the same layout</li>
-          <li>Previous and next buttons at the bottom of the reader step through the entries of the list without going back to it</li>
-          <li>RSSHub routes that need a paid plan, such as X (Twitter), show an upgrade button in the follow form instead of a fetch error</li>
         </ul>
       </description>
     </release>
@@ -188,26 +148,6 @@
         </ul>
       </description>
     </release>
-    <release version="0.6.1" date="2026-10-19">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.1</url>
-      <description>
-        <ul>
-          <li>Subscriptions in the Google Play version of Folo are now purchased through Google Play, with Play prices, Restore Purchases and management in the Play Store</li>
-          <li>Changes made offline or while the server is unreachable are kept and sent once the connection is back; only changes the server refuses are undone, and the app tells you</li>
-          <li>The timeline shows stored entries while its first page loads, and entry content that could not load offline appears once you are back online</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.6.0" date="2026-10-16">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.6.0</url>
-      <description>
-        <ul>
-          <li>Folo now lets you know when the App Store or Google Play has a newer version</li>
-          <li>Two-factor authentication setup has a "Copy setup key" action for an authenticator app on the same phone</li>
-          <li>The image viewer opens on the thumbnail that is already loaded, and thumbnails are sized to their card</li>
-        </ul>
-      </description>
-    </release>
     <release version="1.16.0" date="2026-10-16">
       <url type="details">https://github.com/RSSNext/Folo/releases/tag/desktop/v1.16.0</url>
       <description>
@@ -218,16 +158,6 @@
         </ul>
       </description>
     </release>
-    <release version="0.5.11" date="2026-10-02">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.5.11</url>
-      <description>
-        <ul>
-          <li>Text-to-speech starts reliably on long articles, and stopping it or switching articles no longer leaves audio playing in the background</li>
-          <li>The player bar now also shows on article and folder screens on iPad, Android and iOS before 26, so text-to-speech can be paused or stopped there</li>
-          <li>Settings sync covers every appearance, general and AI setting again; only device-specific ones such as the interface language stay on each device</li>
-        </ul>
-      </description>
-    </release>
     <release version="1.15.0" date="2026-10-02">
       <url type="details">https://github.com/RSSNext/Folo/releases/tag/desktop/v1.15.0</url>
       <description>
@@ -235,16 +165,6 @@
           <li>Upgraded to Electron 44</li>
           <li>Settings sync covers every appearance, general and AI setting again; only device-specific ones such as the interface language, fonts and launch at login stay on each device</li>
           <li>The action language and the AI personalization prompt now sync, so AI chat answers in the action language you picked</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.5.10" date="2026-09-18">
-      <url type="details">https://github.com/RSSNext/Folo/releases/tag/mobile/v0.5.10</url>
-      <description>
-        <ul>
-          <li>New Reading settings to pick the article font, line height and text color, reachable from Settings &gt; Appearance and from the article "more" menu</li>
-          <li>Theme can now be set to System, Light or Dark manually in Settings &gt; Appearance</li>
-          <li>Optional immersive reading mode that hides the header while scrolling down and brings it back when scrolling up</li>
         </ul>
       </description>
     </release>
