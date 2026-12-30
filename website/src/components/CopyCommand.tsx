@@ -43,8 +43,10 @@ const PromptIcon = tiwi.span`
 const CodeText = tiwi.code`
   flex-1
   min-w-0
-  whitespace-pre-wrap
-  [overflow-wrap:anywhere]
+  whitespace-nowrap
+  overflow-x-auto
+  [scrollbar-width:none]
+  [&::-webkit-scrollbar]:hidden
   font-mono
   text-xs
   sm:text-[13px]

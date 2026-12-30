@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:151
+#: src/components/AppCard.tsx:247
 #: src/components/SearchModal.tsx:710
 #: src/routes/publishers.$slug.tsx:230
 #: src/routes/publishers.index.tsx:125
@@ -42,11 +42,11 @@ msgstr "{appName} License"
 msgid "{appName} trailer"
 msgstr "{appName} trailer"
 
-#: src/lib/maintenance.ts:129
+#: src/lib/maintenance.ts:70
 msgid "{count} releases in 30 days"
 msgstr "{count} releases in 30 days"
 
-#: src/lib/maintenance.ts:133
+#: src/lib/maintenance.ts:74
 msgid "{count} releases in 90 days"
 msgstr "{count} releases in 90 days"
 
@@ -62,7 +62,7 @@ msgstr "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} installs / 30d"
 
-#: src/components/AppCard.tsx:161
+#: src/components/AppCard.tsx:266
 #: src/routes/apps.$appId.tsx:820
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "{installsFormatted} installs in the last 30 days"
@@ -83,8 +83,8 @@ msgstr "/mo"
 msgid "/yr"
 msgstr "/yr"
 
-#: src/components/CatalogView.tsx:356
-#: src/components/CatalogView.tsx:681
+#: src/components/CatalogView.tsx:514
+#: src/components/CatalogView.tsx:906
 msgid "A–Z"
 msgstr "A–Z"
 
@@ -92,7 +92,7 @@ msgstr "A–Z"
 msgid "About {appName}"
 msgstr "About {appName}"
 
-#: src/lib/maintenance.ts:7
+#: src/lib/maintenance.ts:8
 msgid "Active"
 msgstr "Active"
 
@@ -104,13 +104,13 @@ msgstr "Add an official Flatport badge to {targetName}'s README or website."
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 
-#: src/components/CatalogView.tsx:502
+#: src/components/CatalogView.tsx:719
 msgid "Add Flatport Repository"
 msgstr "Add Flatport Repository"
 
-#: src/components/Header.tsx:263
 #: src/components/Header.tsx:264
-#: src/components/Header.tsx:269
+#: src/components/Header.tsx:265
+#: src/components/Header.tsx:270
 msgid "Add Repo"
 msgstr "Add Repo"
 
@@ -123,7 +123,8 @@ msgstr "Add the Flatport repository"
 msgid "Age rating"
 msgstr "Age rating"
 
-#: src/components/CatalogView.tsx:543
+#: src/components/CatalogView.tsx:751
+#: src/components/CatalogView.tsx:778
 msgid "All"
 msgstr "All"
 
@@ -136,8 +137,8 @@ msgid "All automated checks passed"
 msgstr "All automated checks passed"
 
 #: src/components/CatalogView.tsx:591
-msgid "All Categories"
-msgstr "All Categories"
+#~ msgid "All Categories"
+#~ msgstr "All Categories"
 
 #: src/routes/publishers.$slug.tsx:209
 msgid "All Publishers"
@@ -211,6 +212,7 @@ msgstr "Before any app receives a Gold, Silver, or Compatible badge, it passes o
 msgid "Blood and combat injuries"
 msgstr "Blood and combat injuries"
 
+#: src/components/CatalogView.tsx:938
 #: src/routes/tiers.index.tsx:408
 msgid "Browse all {totalCount} apps"
 msgstr "Browse all {totalCount} apps"
@@ -256,16 +258,17 @@ msgstr "Can run commands and developer tools outside its sandbox—such as local
 msgid "Cartoon violence"
 msgstr "Cartoon violence"
 
+#: src/components/CatalogView.tsx:666
 #: src/components/Footer.tsx:83
-#: src/components/Header.tsx:200
+#: src/components/Header.tsx:201
 msgid "Catalog"
 msgstr "Catalog"
 
-#: src/routes/setup.tsx:195
+#: src/routes/setup.tsx:194
 msgid "Catalog JSON:"
 msgstr "Catalog JSON:"
 
-#: src/components/CatalogView.tsx:534
+#: src/components/CatalogView.tsx:865
 #: src/components/SearchModal.tsx:572
 msgid "Clear search"
 msgstr "Clear search"
@@ -314,15 +317,15 @@ msgid "Content advisories"
 msgstr "Content advisories"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:241
 msgid "Copied"
 msgstr "Copied"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:101
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:103
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:237
@@ -379,8 +382,8 @@ msgstr "Details"
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "Detects your physical hardware license key connected over USB to unlock pro features."
 
-#: src/components/AppCard.tsx:86
-#: src/components/AppCard.tsx:87
+#: src/components/AppCard.tsx:220
+#: src/components/AppCard.tsx:221
 #: src/routes/apps.$appId.tsx:725
 #: src/routes/apps.$appId.tsx:726
 #: src/routes/apps.$appId.tsx:731
@@ -453,7 +456,7 @@ msgstr "Every app updates together cleanly in one place, without separate pop-up
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 
-#: src/routes/setup.tsx:171
+#: src/routes/setup.tsx:170
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 
@@ -469,8 +472,8 @@ msgstr "Example: install Helium Browser"
 msgid "Fantasy violence"
 msgstr "Fantasy violence"
 
-#: src/components/CatalogView.tsx:352
-#: src/components/CatalogView.tsx:667
+#: src/components/CatalogView.tsx:510
+#: src/components/CatalogView.tsx:892
 msgid "Featured"
 msgstr "Featured"
 
@@ -568,7 +571,7 @@ msgstr "Historical references to conflict"
 msgid "Historical references to slavery"
 msgstr "Historical references to slavery"
 
-#: src/components/CatalogView.tsx:507
+#: src/components/CatalogView.tsx:724
 msgid "How tiers work"
 msgstr "How tiers work"
 
@@ -586,7 +589,7 @@ msgstr "In-app purchases"
 msgid "In-app purchases or digital storefront"
 msgstr "In-app purchases or digital storefront"
 
-#: src/lib/maintenance.ts:10
+#: src/lib/maintenance.ts:11
 msgid "Inactive"
 msgstr "Inactive"
 
@@ -598,7 +601,7 @@ msgstr "Included in this package"
 msgid "Included with every app"
 msgstr "Included with every app"
 
-#: src/lib/maintenance.ts:9
+#: src/lib/maintenance.ts:10
 msgid "Infrequent"
 msgstr "Infrequent"
 
@@ -692,7 +695,7 @@ msgstr "Isolated sandbox, plus direct access to the specific items listed below"
 msgid "Issues"
 msgstr "Issues"
 
-#: src/components/Header.tsx:231
+#: src/components/Header.tsx:232
 msgid "Language"
 msgstr "Language"
 
@@ -700,7 +703,7 @@ msgstr "Language"
 msgid "Languages"
 msgstr "Languages"
 
-#: src/components/CatalogView.tsx:617
+#: src/components/CatalogView.tsx:829
 msgid "Latest verified releases across Flatport"
 msgstr "Latest verified releases across Flatport"
 
@@ -723,6 +726,10 @@ msgstr "Limited online chat"
 #: src/lib/contentRating.ts:80
 msgid "Limited voice chat"
 msgstr "Limited voice chat"
+
+#: src/components/CatalogView.tsx:948
+msgid "Load more"
+msgstr "Load more"
 
 #: src/components/EmbedBadgeModal.tsx:206
 msgid "Markdown (GitHub README)"
@@ -781,13 +788,13 @@ msgstr "More by {developerName}"
 msgid "More install options"
 msgstr "More install options"
 
-#: src/components/CatalogView.tsx:354
-#: src/components/CatalogView.tsx:674
+#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:899
 msgid "Most installed"
 msgstr "Most installed"
 
-#: src/components/CatalogView.tsx:355
-#: src/components/CatalogView.tsx:678
+#: src/components/CatalogView.tsx:513
+#: src/components/CatalogView.tsx:903
 msgid "Most Starred"
 msgstr "Most Starred"
 
@@ -808,7 +815,7 @@ msgstr "Newly packaged; awaiting hands-on verification."
 msgid "Next item"
 msgstr "Next item"
 
-#: src/components/CatalogView.tsx:696
+#: src/components/CatalogView.tsx:921
 msgid "No apps match those filters."
 msgstr "No apps match those filters."
 
@@ -820,7 +827,7 @@ msgstr "No matching apps or publishers"
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "No violence, mature themes, online chat, or in-app purchases declared."
 
-#: src/lib/maintenance.ts:122
+#: src/lib/maintenance.ts:63
 msgid "Not updated in {years}+ years"
 msgstr "Not updated in {years}+ years"
 
@@ -840,7 +847,7 @@ msgstr "Official listed pricing; final price may vary by region or tax."
 msgid "Official pricing"
 msgstr "Official pricing"
 
-#: src/components/CatalogView.tsx:474
+#: src/components/CatalogView.tsx:689
 msgid "on ARM"
 msgstr "on ARM"
 
@@ -868,7 +875,7 @@ msgstr "Optional paid upgrades"
 msgid "OSTree commit"
 msgstr "OSTree commit"
 
-#: src/routes/setup.tsx:183
+#: src/routes/setup.tsx:182
 msgid "OSTree Remote:"
 msgstr "OSTree Remote:"
 
@@ -959,7 +966,7 @@ msgid "Publisher Website"
 msgstr "Publisher Website"
 
 #: src/components/Footer.tsx:86
-#: src/components/Header.tsx:203
+#: src/components/Header.tsx:204
 #: src/components/SearchModal.tsx:649
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
@@ -973,7 +980,7 @@ msgstr "Randomized paid items or loot boxes"
 msgid "Reading & Notes"
 msgstr "Reading & Notes"
 
-#: src/components/CatalogView.tsx:487
+#: src/components/CatalogView.tsx:704
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 
@@ -985,13 +992,13 @@ msgstr "Real-money gambling"
 msgid "Realistic combat and violence"
 msgstr "Realistic combat and violence"
 
-#: src/components/CatalogView.tsx:353
-#: src/components/CatalogView.tsx:670
+#: src/components/CatalogView.tsx:511
+#: src/components/CatalogView.tsx:895
 msgid "Recently updated"
 msgstr "Recently updated"
 
-#: src/components/CatalogView.tsx:610
-#: src/components/CatalogView.tsx:614
+#: src/components/CatalogView.tsx:822
+#: src/components/CatalogView.tsx:826
 msgid "Recently Updated"
 msgstr "Recently Updated"
 
@@ -1007,7 +1014,7 @@ msgstr "Release Notes"
 msgid "Repackaged upstream"
 msgstr "Repackaged upstream"
 
-#: src/routes/setup.tsx:189
+#: src/routes/setup.tsx:188
 msgid "Repo Manifest:"
 msgstr "Repo Manifest:"
 
@@ -1019,7 +1026,7 @@ msgstr "Report an Issue"
 msgid "Report packaging issue"
 msgstr "Report packaging issue"
 
-#: src/components/CatalogView.tsx:652
+#: src/components/CatalogView.tsx:877
 msgid "Reset filters"
 msgstr "Reset filters"
 
@@ -1069,26 +1076,26 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "Screenshot {shotNum}"
 
-#: src/components/Header.tsx:217
-#: src/components/Header.tsx:219
+#: src/components/Header.tsx:218
+#: src/components/Header.tsx:220
 #: src/components/SearchModal.tsx:538
 msgid "Search apps and publishers"
 msgstr "Search apps and publishers"
 
 #: src/components/CatalogView.tsx:444
-msgid "Search apps, developers, or App IDs..."
-msgstr "Search apps, developers, or App IDs..."
+#~ msgid "Search apps, developers, or App IDs..."
+#~ msgstr "Search apps, developers, or App IDs..."
 
 #: src/components/SearchModal.tsx:539
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "Search apps, publishers, categories, or App IDs…"
 
-#: src/components/Header.tsx:223
+#: src/components/Header.tsx:224
 msgid "Search…"
 msgstr "Search…"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:209
+#: src/components/Header.tsx:210
 msgid "Setup"
 msgstr "Setup"
 
@@ -1113,15 +1120,15 @@ msgstr "Shares contacts and collaboration invites"
 msgid "Shares user profile info with other users"
 msgstr "Shares user profile info with other users"
 
-#: src/components/CatalogView.tsx:641
+#: src/components/CatalogView.tsx:860
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "Showing {shownCount} of {totalCount} apps"
 
-#: src/routes/setup.tsx:201
+#: src/routes/setup.tsx:200
 msgid "Signing Key 1:"
 msgstr "Signing Key 1:"
 
-#: src/routes/setup.tsx:207
+#: src/routes/setup.tsx:206
 msgid "Signing Key 2:"
 msgstr "Signing Key 2:"
 
@@ -1145,11 +1152,11 @@ msgstr "Simulated gambling mechanics"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 
-#: src/components/CatalogView.tsx:660
+#: src/components/CatalogView.tsx:885
 msgid "Sort apps"
 msgstr "Sort apps"
 
-#: src/components/CatalogView.tsx:623
+#: src/components/CatalogView.tsx:838
 msgid "Sort by recent"
 msgstr "Sort by recent"
 
@@ -1157,7 +1164,7 @@ msgstr "Sort by recent"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "Stays up to date automatically alongside your other apps—no extra update popups."
 
-#: src/lib/maintenance.ts:8
+#: src/lib/maintenance.ts:9
 msgid "Steady"
 msgstr "Steady"
 
@@ -1202,7 +1209,7 @@ msgstr "Suitable for all ages."
 msgid "Supported"
 msgstr "Supported"
 
-#: src/components/CatalogView.tsx:577
+#: src/components/CatalogView.tsx:812
 #: src/routes/apps.$appId.tsx:801
 msgid "Supports {currentLangName}"
 msgstr "Supports {currentLangName}"
@@ -1211,7 +1218,7 @@ msgstr "Supports {currentLangName}"
 msgid "System Requirements"
 msgstr "System Requirements"
 
-#: src/routes/setup.tsx:167
+#: src/routes/setup.tsx:166
 msgid "Technical Details & Signing Keys"
 msgstr "Technical Details & Signing Keys"
 
@@ -1223,7 +1230,7 @@ msgstr "Terminal command"
 msgid "Terminal install instructions…"
 msgstr "Terminal install instructions…"
 
-#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:729
 msgid "Terminal setup"
 msgstr "Terminal setup"
 
@@ -1249,12 +1256,12 @@ msgid "This application is proprietary software distributed under the vendor's o
 msgstr "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:206
+#: src/components/Header.tsx:207
 msgid "Tiers"
 msgstr "Tiers"
 
-#: src/components/Header.tsx:253
 #: src/components/Header.tsx:254
+#: src/components/Header.tsx:255
 msgid "Toggle dark mode"
 msgstr "Toggle dark mode"
 
@@ -1270,7 +1277,7 @@ msgstr "Trailer {trailerNum}"
 msgid "Trust & Verification"
 msgstr "Trust & Verification"
 
-#: src/components/CatalogView.tsx:480
+#: src/components/CatalogView.tsx:695
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 
@@ -1282,7 +1289,7 @@ msgstr "Trusted Linux desktop apps, tested on real hardware"
 msgid "Try another name, category, or App ID."
 msgstr "Try another name, category, or App ID."
 
-#: src/components/CatalogView.tsx:699
+#: src/components/CatalogView.tsx:924
 msgid "Try clearing your search or switching tiers."
 msgstr "Try clearing your search or switching tiers."
 
@@ -1298,23 +1305,23 @@ msgstr "Unrestricted online voice chat"
 msgid "Update all installed apps"
 msgstr "Update all installed apps"
 
-#: src/lib/maintenance.ts:112
+#: src/lib/maintenance.ts:53
 msgid "Updated {days} days ago"
 msgstr "Updated {days} days ago"
 
-#: src/lib/maintenance.ts:119
+#: src/lib/maintenance.ts:60
 msgid "Updated {months} months ago"
 msgstr "Updated {months} months ago"
 
-#: src/lib/maintenance.ts:115
+#: src/lib/maintenance.ts:56
 msgid "Updated {weeks} weeks ago"
 msgstr "Updated {weeks} weeks ago"
 
-#: src/lib/maintenance.ts:110
+#: src/lib/maintenance.ts:51
 msgid "Updated today"
 msgstr "Updated today"
 
-#: src/lib/maintenance.ts:111
+#: src/lib/maintenance.ts:52
 msgid "Updated yesterday"
 msgstr "Updated yesterday"
 
@@ -1354,7 +1361,7 @@ msgstr "Verified {verifiedDate}"
 msgid "Verified & signed"
 msgstr "Verified & signed"
 
-#: src/components/CatalogView.tsx:466
+#: src/components/CatalogView.tsx:681
 msgid "verified apps"
 msgstr "verified apps"
 
@@ -1367,7 +1374,7 @@ msgstr "Verified on real hardware"
 msgid "Verified Vendor Download"
 msgstr "Verified Vendor Download"
 
-#: src/lib/maintenance.ts:6
+#: src/lib/maintenance.ts:7
 msgid "Very Active"
 msgstr "Very Active"
 

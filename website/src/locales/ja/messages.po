@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:151
+#: src/components/AppCard.tsx:247
 #: src/components/SearchModal.tsx:710
 #: src/routes/publishers.$slug.tsx:230
 #: src/routes/publishers.index.tsx:125
@@ -42,11 +42,11 @@ msgstr "{appName} のライセンス"
 msgid "{appName} trailer"
 msgstr "{appName} のトレーラー"
 
-#: src/lib/maintenance.ts:129
+#: src/lib/maintenance.ts:70
 msgid "{count} releases in 30 days"
 msgstr "直近30日間で{count}回リリース"
 
-#: src/lib/maintenance.ts:133
+#: src/lib/maintenance.ts:74
 msgid "{count} releases in 90 days"
 msgstr "直近90日間で{count}回リリース"
 
@@ -62,7 +62,7 @@ msgstr "{includedCount, plural, other {#本のアプリを収録}}"
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} 導入 / 30日"
 
-#: src/components/AppCard.tsx:161
+#: src/components/AppCard.tsx:266
 #: src/routes/apps.$appId.tsx:820
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "過去30日間に {installsFormatted} 件インストール"
@@ -83,8 +83,8 @@ msgstr "/月"
 msgid "/yr"
 msgstr "/年"
 
-#: src/components/CatalogView.tsx:356
-#: src/components/CatalogView.tsx:681
+#: src/components/CatalogView.tsx:514
+#: src/components/CatalogView.tsx:906
 msgid "A–Z"
 msgstr "名前順 (A–Z)"
 
@@ -92,7 +92,7 @@ msgstr "名前順 (A–Z)"
 msgid "About {appName}"
 msgstr "{appName} について"
 
-#: src/lib/maintenance.ts:7
+#: src/lib/maintenance.ts:8
 msgid "Active"
 msgstr "活発"
 
@@ -104,13 +104,13 @@ msgstr "{targetName} の README や公式サイトに公式 Flatport バッジ�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Flatport を一度追加するだけで、{totalCount} 本の検証済みアプリをソフトウェアセンターや端末から Flathub と並べてインストール・自動更新できます。"
 
-#: src/components/CatalogView.tsx:502
+#: src/components/CatalogView.tsx:719
 msgid "Add Flatport Repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/components/Header.tsx:263
 #: src/components/Header.tsx:264
-#: src/components/Header.tsx:269
+#: src/components/Header.tsx:265
+#: src/components/Header.tsx:270
 msgid "Add Repo"
 msgstr "リポジトリ追加"
 
@@ -123,7 +123,8 @@ msgstr "Flatportリポジトリを追加"
 msgid "Age rating"
 msgstr "対象年齢"
 
-#: src/components/CatalogView.tsx:543
+#: src/components/CatalogView.tsx:751
+#: src/components/CatalogView.tsx:778
 msgid "All"
 msgstr "すべて"
 
@@ -136,8 +137,8 @@ msgid "All automated checks passed"
 msgstr "すべての自動チェックに合格しました"
 
 #: src/components/CatalogView.tsx:591
-msgid "All Categories"
-msgstr "すべてのカテゴリ"
+#~ msgid "All Categories"
+#~ msgstr "すべてのカテゴリ"
 
 #: src/routes/publishers.$slug.tsx:209
 msgid "All Publishers"
@@ -211,6 +212,7 @@ msgstr "ゴールド、シルバー、または互換バッジが付与される
 msgid "Blood and combat injuries"
 msgstr "出血および戦闘による負傷描写"
 
+#: src/components/CatalogView.tsx:938
 #: src/routes/tiers.index.tsx:408
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
@@ -256,16 +258,17 @@ msgstr "ローカルのコンパイラ、Git、ターミナルなど、隔離環
 msgid "Cartoon violence"
 msgstr "アニメ調の暴力表現"
 
+#: src/components/CatalogView.tsx:666
 #: src/components/Footer.tsx:83
-#: src/components/Header.tsx:200
+#: src/components/Header.tsx:201
 msgid "Catalog"
 msgstr "カタログ"
 
-#: src/routes/setup.tsx:195
+#: src/routes/setup.tsx:194
 msgid "Catalog JSON:"
 msgstr "カタログJSON:"
 
-#: src/components/CatalogView.tsx:534
+#: src/components/CatalogView.tsx:865
 #: src/components/SearchModal.tsx:572
 msgid "Clear search"
 msgstr "検索をクリア"
@@ -314,15 +317,15 @@ msgid "Content advisories"
 msgstr "コンテンツに関する注意"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:241
 msgid "Copied"
 msgstr "コピー済み"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:101
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:103
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:237
@@ -379,8 +382,8 @@ msgstr "詳細"
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "USB接続された物理ライセンスキーを認識してプロ機能を有効にします。"
 
-#: src/components/AppCard.tsx:86
-#: src/components/AppCard.tsx:87
+#: src/components/AppCard.tsx:220
+#: src/components/AppCard.tsx:221
 #: src/routes/apps.$appId.tsx:725
 #: src/routes/apps.$appId.tsx:726
 #: src/routes/apps.$appId.tsx:731
@@ -453,7 +456,7 @@ msgstr "すべてのアプリが 1 か所でまとめてきれいに更新され
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "追加の権限はすべて Flatport が審査し、アプリページ上で分かりやすく説明しています。"
 
-#: src/routes/setup.tsx:171
+#: src/routes/setup.tsx:170
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Flatport のすべてのリリースとカタログ更新は、無停止の鍵ローテーションのため 2 つの独立した鍵で署名されています。両方の公開鍵は <0>repo.flatpakrepo</0> に含まれています。"
 
@@ -469,8 +472,8 @@ msgstr "例：Helium Browserをインストール"
 msgid "Fantasy violence"
 msgstr "ファンタジー暴力表現"
 
-#: src/components/CatalogView.tsx:352
-#: src/components/CatalogView.tsx:667
+#: src/components/CatalogView.tsx:510
+#: src/components/CatalogView.tsx:892
 msgid "Featured"
 msgstr "おすすめ順"
 
@@ -568,7 +571,7 @@ msgstr "歴史的紛争への言及"
 msgid "Historical references to slavery"
 msgstr "奴隷制に関する歴史的言及"
 
-#: src/components/CatalogView.tsx:507
+#: src/components/CatalogView.tsx:724
 msgid "How tiers work"
 msgstr "信頼レベルを見る"
 
@@ -586,7 +589,7 @@ msgstr "アプリ内課金"
 msgid "In-app purchases or digital storefront"
 msgstr "アプリ内課金またはデジタルストア"
 
-#: src/lib/maintenance.ts:10
+#: src/lib/maintenance.ts:11
 msgid "Inactive"
 msgstr "更新停止"
 
@@ -598,7 +601,7 @@ msgstr "収録アプリ"
 msgid "Included with every app"
 msgstr "全アプリ共通"
 
-#: src/lib/maintenance.ts:9
+#: src/lib/maintenance.ts:10
 msgid "Infrequent"
 msgstr "更新少なめ"
 
@@ -692,7 +695,7 @@ msgstr "分離されたサンドボックスに加え、下記の項目への直
 msgid "Issues"
 msgstr "問題あり"
 
-#: src/components/Header.tsx:231
+#: src/components/Header.tsx:232
 msgid "Language"
 msgstr "言語"
 
@@ -700,7 +703,7 @@ msgstr "言語"
 msgid "Languages"
 msgstr "対応言語"
 
-#: src/components/CatalogView.tsx:617
+#: src/components/CatalogView.tsx:829
 msgid "Latest verified releases across Flatport"
 msgstr "Flatportで新しく検証されたリリース"
 
@@ -723,6 +726,10 @@ msgstr "制限付きオンラインチャット"
 #: src/lib/contentRating.ts:80
 msgid "Limited voice chat"
 msgstr "制限付きボイスチャット"
+
+#: src/components/CatalogView.tsx:948
+msgid "Load more"
+msgstr "もっと読み込む"
 
 #: src/components/EmbedBadgeModal.tsx:206
 msgid "Markdown (GitHub README)"
@@ -781,13 +788,13 @@ msgstr "{developerName} のほかのアプリ"
 msgid "More install options"
 msgstr "その他のインストール方法"
 
-#: src/components/CatalogView.tsx:354
-#: src/components/CatalogView.tsx:674
+#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:899
 msgid "Most installed"
 msgstr "インストール数順"
 
-#: src/components/CatalogView.tsx:355
-#: src/components/CatalogView.tsx:678
+#: src/components/CatalogView.tsx:513
+#: src/components/CatalogView.tsx:903
 msgid "Most Starred"
 msgstr "スター数順"
 
@@ -808,7 +815,7 @@ msgstr "パッケージ化済み。実機での動作検証待ちです。"
 msgid "Next item"
 msgstr "次の項目"
 
-#: src/components/CatalogView.tsx:696
+#: src/components/CatalogView.tsx:921
 msgid "No apps match those filters."
 msgstr "条件に合うアプリが見つかりません。"
 
@@ -820,7 +827,7 @@ msgstr "該当する結果がありません"
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "暴力表現、成人向けテーマ、オンラインチャット、アプリ内課金は申告されていません。"
 
-#: src/lib/maintenance.ts:122
+#: src/lib/maintenance.ts:63
 msgid "Not updated in {years}+ years"
 msgstr "{years}年以上更新なし"
 
@@ -840,7 +847,7 @@ msgstr "公式の掲載価格です。地域や税金により実際の価格が
 msgid "Official pricing"
 msgstr "公式料金ページ"
 
-#: src/components/CatalogView.tsx:474
+#: src/components/CatalogView.tsx:689
 msgid "on ARM"
 msgstr "ARM対応"
 
@@ -868,7 +875,7 @@ msgstr "任意の有料アップグレード"
 msgid "OSTree commit"
 msgstr "OSTree コミット"
 
-#: src/routes/setup.tsx:183
+#: src/routes/setup.tsx:182
 msgid "OSTree Remote:"
 msgstr "OSTreeリモート:"
 
@@ -959,7 +966,7 @@ msgid "Publisher Website"
 msgstr "公式サイト"
 
 #: src/components/Footer.tsx:86
-#: src/components/Header.tsx:203
+#: src/components/Header.tsx:204
 #: src/components/SearchModal.tsx:649
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
@@ -973,7 +980,7 @@ msgstr "有料のランダムアイテム・ルートボックス"
 msgid "Reading & Notes"
 msgstr "読書・ノート"
 
-#: src/components/CatalogView.tsx:487
+#: src/components/CatalogView.tsx:704
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "すぐにインストールでき、自動で最新に保たれ、明確なプライバシー保護を備えたアプリを Intel・AMD・ARM のパソコンへ。"
 
@@ -985,13 +992,13 @@ msgstr "現金を賭けるギャンブル"
 msgid "Realistic combat and violence"
 msgstr "写実的な戦闘・暴力表現"
 
-#: src/components/CatalogView.tsx:353
-#: src/components/CatalogView.tsx:670
+#: src/components/CatalogView.tsx:511
+#: src/components/CatalogView.tsx:895
 msgid "Recently updated"
 msgstr "最近の更新順"
 
-#: src/components/CatalogView.tsx:610
-#: src/components/CatalogView.tsx:614
+#: src/components/CatalogView.tsx:822
+#: src/components/CatalogView.tsx:826
 msgid "Recently Updated"
 msgstr "最近のアップデート"
 
@@ -1007,7 +1014,7 @@ msgstr "リリースノート"
 msgid "Repackaged upstream"
 msgstr "公式リリース"
 
-#: src/routes/setup.tsx:189
+#: src/routes/setup.tsx:188
 msgid "Repo Manifest:"
 msgstr "リポジトリ定義:"
 
@@ -1019,7 +1026,7 @@ msgstr "問題を報告"
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
-#: src/components/CatalogView.tsx:652
+#: src/components/CatalogView.tsx:877
 msgid "Reset filters"
 msgstr "条件をリセット"
 
@@ -1069,26 +1076,26 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "スクリーンショット {shotNum}"
 
-#: src/components/Header.tsx:217
-#: src/components/Header.tsx:219
+#: src/components/Header.tsx:218
+#: src/components/Header.tsx:220
 #: src/components/SearchModal.tsx:538
 msgid "Search apps and publishers"
 msgstr "アプリとパブリッシャーを検索"
 
 #: src/components/CatalogView.tsx:444
-msgid "Search apps, developers, or App IDs..."
-msgstr "アプリ名・開発元・App IDで検索…"
+#~ msgid "Search apps, developers, or App IDs..."
+#~ msgstr "アプリ名・開発元・App IDで検索…"
 
 #: src/components/SearchModal.tsx:539
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "アプリ名・パブリッシャー・カテゴリ・App IDで検索…"
 
-#: src/components/Header.tsx:223
+#: src/components/Header.tsx:224
 msgid "Search…"
 msgstr "検索…"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:209
+#: src/components/Header.tsx:210
 msgid "Setup"
 msgstr "セットアップ"
 
@@ -1113,15 +1120,15 @@ msgstr "連絡先および共同作業の招待を共有"
 msgid "Shares user profile info with other users"
 msgstr "他のユーザーにプロフィール情報を共有"
 
-#: src/components/CatalogView.tsx:641
+#: src/components/CatalogView.tsx:860
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{totalCount}件中 {shownCount}件を表示"
 
-#: src/routes/setup.tsx:201
+#: src/routes/setup.tsx:200
 msgid "Signing Key 1:"
 msgstr "署名鍵 1:"
 
-#: src/routes/setup.tsx:207
+#: src/routes/setup.tsx:206
 msgid "Signing Key 2:"
 msgstr "署名鍵 2:"
 
@@ -1145,11 +1152,11 @@ msgstr "擬似ギャンブル要素"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "高解像度ディスプレイでのスケーリングやクリップボード共有など、細かな挙動が一部異なる場合があります。"
 
-#: src/components/CatalogView.tsx:660
+#: src/components/CatalogView.tsx:885
 msgid "Sort apps"
 msgstr "並び替え"
 
-#: src/components/CatalogView.tsx:623
+#: src/components/CatalogView.tsx:838
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
@@ -1157,7 +1164,7 @@ msgstr "更新順で見る"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "他のアプリと一緒に自動で最新に保たれ、余計な更新ポップアップは出ません。"
 
-#: src/lib/maintenance.ts:8
+#: src/lib/maintenance.ts:9
 msgid "Steady"
 msgstr "安定的"
 
@@ -1202,7 +1209,7 @@ msgstr "すべての年齢層に適しています。"
 msgid "Supported"
 msgstr "サポート中"
 
-#: src/components/CatalogView.tsx:577
+#: src/components/CatalogView.tsx:812
 #: src/routes/apps.$appId.tsx:801
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName}対応"
@@ -1211,7 +1218,7 @@ msgstr "{currentLangName}対応"
 msgid "System Requirements"
 msgstr "システム要件"
 
-#: src/routes/setup.tsx:167
+#: src/routes/setup.tsx:166
 msgid "Technical Details & Signing Keys"
 msgstr "技術詳細と署名鍵"
 
@@ -1223,7 +1230,7 @@ msgstr "端末コマンド"
 msgid "Terminal install instructions…"
 msgstr "ターミナルでの導入手順…"
 
-#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:729
 msgid "Terminal setup"
 msgstr "ターミナルで設定"
 
@@ -1249,12 +1256,12 @@ msgid "This application is proprietary software distributed under the vendor's o
 msgstr "このアプリは開発元の公式ライセンスと利用規約のもと提供されるプロプライエタリソフトウェアです。ソースコードはオープンソースとして公開されていません。"
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:206
+#: src/components/Header.tsx:207
 msgid "Tiers"
 msgstr "信頼レベル"
 
-#: src/components/Header.tsx:253
 #: src/components/Header.tsx:254
+#: src/components/Header.tsx:255
 msgid "Toggle dark mode"
 msgstr "テーマ切替"
 
@@ -1270,7 +1277,7 @@ msgstr "トレーラー {trailerNum}"
 msgid "Trust & Verification"
 msgstr "信頼性と安全性"
 
-#: src/components/CatalogView.tsx:480
+#: src/components/CatalogView.tsx:695
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 
@@ -1282,7 +1289,7 @@ msgstr "実機テスト済みの信頼できる Linux デスクトップアプ�
 msgid "Try another name, category, or App ID."
 msgstr "別のキーワードやカテゴリ、App IDでお試しください。"
 
-#: src/components/CatalogView.tsx:699
+#: src/components/CatalogView.tsx:924
 msgid "Try clearing your search or switching tiers."
 msgstr "検索語をクリアするか、別の条件をお試しください。"
 
@@ -1298,23 +1305,23 @@ msgstr "制限のないオンラインボイスチャット"
 msgid "Update all installed apps"
 msgstr "すべてのアプリを更新"
 
-#: src/lib/maintenance.ts:112
+#: src/lib/maintenance.ts:53
 msgid "Updated {days} days ago"
 msgstr "{days}日前に更新"
 
-#: src/lib/maintenance.ts:119
+#: src/lib/maintenance.ts:60
 msgid "Updated {months} months ago"
 msgstr "{months}か月前に更新"
 
-#: src/lib/maintenance.ts:115
+#: src/lib/maintenance.ts:56
 msgid "Updated {weeks} weeks ago"
 msgstr "{weeks}週間前に更新"
 
-#: src/lib/maintenance.ts:110
+#: src/lib/maintenance.ts:51
 msgid "Updated today"
 msgstr "本日更新"
 
-#: src/lib/maintenance.ts:111
+#: src/lib/maintenance.ts:52
 msgid "Updated yesterday"
 msgstr "昨日更新"
 
@@ -1354,7 +1361,7 @@ msgstr "{verifiedDate} に検証"
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
-#: src/components/CatalogView.tsx:466
+#: src/components/CatalogView.tsx:681
 msgid "verified apps"
 msgstr "検証済みアプリ"
 
@@ -1367,7 +1374,7 @@ msgstr "Linux実機での検証"
 msgid "Verified Vendor Download"
 msgstr "公式バイナリ検証取得"
 
-#: src/lib/maintenance.ts:6
+#: src/lib/maintenance.ts:7
 msgid "Very Active"
 msgstr "非常に活発"
 

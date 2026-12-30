@@ -57,6 +57,8 @@ function HomePage() {
       initialCategory="all"
       initialTier="all"
       search={search}
+      showHero
+      paginateHome
     />
   );
 }

@@ -10,7 +10,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:151
+#: src/components/AppCard.tsx:247
 #: src/components/SearchModal.tsx:710
 #: src/routes/publishers.$slug.tsx:230
 #: src/routes/publishers.index.tsx:125
@@ -43,11 +43,11 @@ msgstr "{appName} 라이선스"
 msgid "{appName} trailer"
 msgstr "{appName} 소개 영상"
 
-#: src/lib/maintenance.ts:129
+#: src/lib/maintenance.ts:70
 msgid "{count} releases in 30 days"
 msgstr "최근 30일간 {count}회 출시"
 
-#: src/lib/maintenance.ts:133
+#: src/lib/maintenance.ts:74
 msgid "{count} releases in 90 days"
 msgstr "최근 90일간 {count}회 출시"
 
@@ -63,7 +63,7 @@ msgstr "{includedCount, plural, other {앱 #개 포함}}"
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact}회 설치 / 30일"
 
-#: src/components/AppCard.tsx:161
+#: src/components/AppCard.tsx:266
 #: src/routes/apps.$appId.tsx:820
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "최근 30일간 {installsFormatted}회 설치"
@@ -84,8 +84,8 @@ msgstr "/월"
 msgid "/yr"
 msgstr "/년"
 
-#: src/components/CatalogView.tsx:356
-#: src/components/CatalogView.tsx:681
+#: src/components/CatalogView.tsx:514
+#: src/components/CatalogView.tsx:906
 msgid "A–Z"
 msgstr "이름순 (A–Z)"
 
@@ -93,7 +93,7 @@ msgstr "이름순 (A–Z)"
 msgid "About {appName}"
 msgstr "{appName} 소개"
 
-#: src/lib/maintenance.ts:7
+#: src/lib/maintenance.ts:8
 msgid "Active"
 msgstr "활발"
 
@@ -105,13 +105,13 @@ msgstr "{targetName}의 README나 공식 웹사이트에 Flatport 공식 배지�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Flatport를 한 번만 추가하면 Flathub와 함께 소프트웨어 센터나 터미널에서 검증된 앱 {totalCount}개를 모두 설치하고 자동으로 업데이트할 수 있습니다."
 
-#: src/components/CatalogView.tsx:502
+#: src/components/CatalogView.tsx:719
 msgid "Add Flatport Repository"
 msgstr "Flatport 저장소 추가"
 
-#: src/components/Header.tsx:263
 #: src/components/Header.tsx:264
-#: src/components/Header.tsx:269
+#: src/components/Header.tsx:265
+#: src/components/Header.tsx:270
 msgid "Add Repo"
 msgstr "저장소 추가"
 
@@ -124,7 +124,8 @@ msgstr "Flatport 저장소 추가"
 msgid "Age rating"
 msgstr "연령 등급"
 
-#: src/components/CatalogView.tsx:543
+#: src/components/CatalogView.tsx:751
+#: src/components/CatalogView.tsx:778
 msgid "All"
 msgstr "전체"
 
@@ -137,8 +138,8 @@ msgid "All automated checks passed"
 msgstr "모든 자동 검사를 통과했습니다"
 
 #: src/components/CatalogView.tsx:591
-msgid "All Categories"
-msgstr "모든 카테고리"
+#~ msgid "All Categories"
+#~ msgstr "모든 카테고리"
 
 #: src/routes/publishers.$slug.tsx:209
 msgid "All Publishers"
@@ -212,6 +213,7 @@ msgstr "모든 앱은 골드, 실버 또는 호환 배지를 받기 전에 자�
 msgid "Blood and combat injuries"
 msgstr "출혈 및 전투 부상 묘사"
 
+#: src/components/CatalogView.tsx:938
 #: src/routes/tiers.index.tsx:408
 msgid "Browse all {totalCount} apps"
 msgstr "전체 앱 {totalCount}개 둘러보기"
@@ -257,16 +259,17 @@ msgstr "로컬 컴파일러, Git, 터미널 등 격리 환경 밖의 명령과 �
 msgid "Cartoon violence"
 msgstr "만화적 폭력 표현"
 
+#: src/components/CatalogView.tsx:666
 #: src/components/Footer.tsx:83
-#: src/components/Header.tsx:200
+#: src/components/Header.tsx:201
 msgid "Catalog"
 msgstr "카탈로그"
 
-#: src/routes/setup.tsx:195
+#: src/routes/setup.tsx:194
 msgid "Catalog JSON:"
 msgstr "카탈로그 JSON:"
 
-#: src/components/CatalogView.tsx:534
+#: src/components/CatalogView.tsx:865
 #: src/components/SearchModal.tsx:572
 msgid "Clear search"
 msgstr "검색어 지우기"
@@ -315,15 +318,15 @@ msgid "Content advisories"
 msgstr "콘텐츠 안내"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:241
 msgid "Copied"
 msgstr "복사됨"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:101
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:103
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:237
@@ -380,8 +383,8 @@ msgstr "자세히"
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "USB로 연결된 물리적 하드웨어 라이선스 키를 인식해 전문가 기능을 잠금 해제합니다."
 
-#: src/components/AppCard.tsx:86
-#: src/components/AppCard.tsx:87
+#: src/components/AppCard.tsx:220
+#: src/components/AppCard.tsx:221
 #: src/routes/apps.$appId.tsx:725
 #: src/routes/apps.$appId.tsx:726
 #: src/routes/apps.$appId.tsx:731
@@ -454,7 +457,7 @@ msgstr "백그라운드에서 제각각 뜨는 업데이트 팝업 없이, 모�
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "추가 권한은 모두 Flatport가 직접 검토하며, 앱 페이지에 알기 쉽게 설명합니다."
 
-#: src/routes/setup.tsx:171
+#: src/routes/setup.tsx:170
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Flatport의 모든 릴리스와 카탈로그 업데이트는 중단 없는 키 교체를 위해 두 개의 독립된 키로 서명됩니다. 두 공개 키 모두 <0>repo.flatpakrepo</0>에 포함되어 있습니다."
 
@@ -470,8 +473,8 @@ msgstr "예시: Helium Browser 설치"
 msgid "Fantasy violence"
 msgstr "판타지 폭력 표현"
 
-#: src/components/CatalogView.tsx:352
-#: src/components/CatalogView.tsx:667
+#: src/components/CatalogView.tsx:510
+#: src/components/CatalogView.tsx:892
 msgid "Featured"
 msgstr "추천순"
 
@@ -569,7 +572,7 @@ msgstr "역사적 분쟁에 대한 언급"
 msgid "Historical references to slavery"
 msgstr "노예제에 대한 역사적 언급"
 
-#: src/components/CatalogView.tsx:507
+#: src/components/CatalogView.tsx:724
 msgid "How tiers work"
 msgstr "등급 기준 보기"
 
@@ -587,7 +590,7 @@ msgstr "인앱 결제"
 msgid "In-app purchases or digital storefront"
 msgstr "인앱 결제 또는 디지털 스토어"
 
-#: src/lib/maintenance.ts:10
+#: src/lib/maintenance.ts:11
 msgid "Inactive"
 msgstr "비활성"
 
@@ -599,7 +602,7 @@ msgstr "이 패키지에 포함된 앱"
 msgid "Included with every app"
 msgstr "모든 앱 공통"
 
-#: src/lib/maintenance.ts:9
+#: src/lib/maintenance.ts:10
 msgid "Infrequent"
 msgstr "드문 업데이트"
 
@@ -693,7 +696,7 @@ msgstr "격리된 샌드박스 환경이며 아래에 명시된 항목에 직접
 msgid "Issues"
 msgstr "문제 발견"
 
-#: src/components/Header.tsx:231
+#: src/components/Header.tsx:232
 msgid "Language"
 msgstr "언어"
 
@@ -701,7 +704,7 @@ msgstr "언어"
 msgid "Languages"
 msgstr "지원 언어"
 
-#: src/components/CatalogView.tsx:617
+#: src/components/CatalogView.tsx:829
 msgid "Latest verified releases across Flatport"
 msgstr "Flatport에 새로 등록된 검증 버전"
 
@@ -724,6 +727,10 @@ msgstr "제한된 온라인 채팅"
 #: src/lib/contentRating.ts:80
 msgid "Limited voice chat"
 msgstr "제한된 음성 채팅"
+
+#: src/components/CatalogView.tsx:948
+msgid "Load more"
+msgstr "더 보기"
 
 #: src/components/EmbedBadgeModal.tsx:206
 msgid "Markdown (GitHub README)"
@@ -782,13 +789,13 @@ msgstr "{developerName}의 다른 앱"
 msgid "More install options"
 msgstr "추가 설치 옵션"
 
-#: src/components/CatalogView.tsx:354
-#: src/components/CatalogView.tsx:674
+#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:899
 msgid "Most installed"
 msgstr "설치 많은순"
 
-#: src/components/CatalogView.tsx:355
-#: src/components/CatalogView.tsx:678
+#: src/components/CatalogView.tsx:513
+#: src/components/CatalogView.tsx:903
 msgid "Most Starred"
 msgstr "스타 많은순"
 
@@ -809,7 +816,7 @@ msgstr "새로 패키징되었으며 실기기 검증을 기다리고 있습니�
 msgid "Next item"
 msgstr "다음 항목"
 
-#: src/components/CatalogView.tsx:696
+#: src/components/CatalogView.tsx:921
 msgid "No apps match those filters."
 msgstr "조건에 맞는 앱이 없습니다."
 
@@ -821,7 +828,7 @@ msgstr "일치하는 앱이나 개발사가 없습니다"
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "신고된 폭력성, 성인용 주제, 온라인 채팅 또는 인앱 결제가 없습니다."
 
-#: src/lib/maintenance.ts:122
+#: src/lib/maintenance.ts:63
 msgid "Not updated in {years}+ years"
 msgstr "{years}년 이상 업데이트 없음"
 
@@ -841,7 +848,7 @@ msgstr "공식 안내 가격이며 지역이나 세금에 따라 실제 가격�
 msgid "Official pricing"
 msgstr "공식 가격"
 
-#: src/components/CatalogView.tsx:474
+#: src/components/CatalogView.tsx:689
 msgid "on ARM"
 msgstr "ARM 지원"
 
@@ -869,7 +876,7 @@ msgstr "선택적 유료 업그레이드"
 msgid "OSTree commit"
 msgstr "OSTree 커밋"
 
-#: src/routes/setup.tsx:183
+#: src/routes/setup.tsx:182
 msgid "OSTree Remote:"
 msgstr "OSTree 원격 주소:"
 
@@ -960,7 +967,7 @@ msgid "Publisher Website"
 msgstr "개발사 웹사이트"
 
 #: src/components/Footer.tsx:86
-#: src/components/Header.tsx:203
+#: src/components/Header.tsx:204
 #: src/components/SearchModal.tsx:649
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
@@ -974,7 +981,7 @@ msgstr "유료 확률형 아이템 또는 전리품 상자"
 msgid "Reading & Notes"
 msgstr "독서 및 메모"
 
-#: src/components/CatalogView.tsx:487
+#: src/components/CatalogView.tsx:704
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "설치만 하면 자동으로 최신 상태를 유지하고, 투명한 개인정보 보호 기준을 지킵니다. Intel, AMD, ARM 컴퓨터를 모두 지원합니다."
 
@@ -986,13 +993,13 @@ msgstr "실제 현금 도박"
 msgid "Realistic combat and violence"
 msgstr "사실적인 전투 및 폭력 표현"
 
-#: src/components/CatalogView.tsx:353
-#: src/components/CatalogView.tsx:670
+#: src/components/CatalogView.tsx:511
+#: src/components/CatalogView.tsx:895
 msgid "Recently updated"
 msgstr "최근 업데이트순"
 
-#: src/components/CatalogView.tsx:610
-#: src/components/CatalogView.tsx:614
+#: src/components/CatalogView.tsx:822
+#: src/components/CatalogView.tsx:826
 msgid "Recently Updated"
 msgstr "최근 업데이트"
 
@@ -1008,7 +1015,7 @@ msgstr "릴리스 노트"
 msgid "Repackaged upstream"
 msgstr "공식 릴리스 패키징"
 
-#: src/routes/setup.tsx:189
+#: src/routes/setup.tsx:188
 msgid "Repo Manifest:"
 msgstr "저장소 매니페스트:"
 
@@ -1020,7 +1027,7 @@ msgstr "문제 신고"
 msgid "Report packaging issue"
 msgstr "패키징 문제 신고"
 
-#: src/components/CatalogView.tsx:652
+#: src/components/CatalogView.tsx:877
 msgid "Reset filters"
 msgstr "필터 초기화"
 
@@ -1070,26 +1077,26 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "스크린샷 {shotNum}"
 
-#: src/components/Header.tsx:217
-#: src/components/Header.tsx:219
+#: src/components/Header.tsx:218
+#: src/components/Header.tsx:220
 #: src/components/SearchModal.tsx:538
 msgid "Search apps and publishers"
 msgstr "앱 및 개발사 검색"
 
 #: src/components/CatalogView.tsx:444
-msgid "Search apps, developers, or App IDs..."
-msgstr "앱, 개발사 또는 App ID 검색..."
+#~ msgid "Search apps, developers, or App IDs..."
+#~ msgstr "앱, 개발사 또는 App ID 검색..."
 
 #: src/components/SearchModal.tsx:539
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "앱, 개발사, 카테고리 또는 App ID 검색…"
 
-#: src/components/Header.tsx:223
+#: src/components/Header.tsx:224
 msgid "Search…"
 msgstr "검색…"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:209
+#: src/components/Header.tsx:210
 msgid "Setup"
 msgstr "설치"
 
@@ -1114,15 +1121,15 @@ msgstr "연락처 및 협업 초대 공유"
 msgid "Shares user profile info with other users"
 msgstr "다른 사용자와 프로필 정보 공유"
 
-#: src/components/CatalogView.tsx:641
+#: src/components/CatalogView.tsx:860
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "전체 {totalCount}개 중 {shownCount}개 표시"
 
-#: src/routes/setup.tsx:201
+#: src/routes/setup.tsx:200
 msgid "Signing Key 1:"
 msgstr "서명 키 1:"
 
-#: src/routes/setup.tsx:207
+#: src/routes/setup.tsx:206
 msgid "Signing Key 2:"
 msgstr "서명 키 2:"
 
@@ -1146,11 +1153,11 @@ msgstr "모의 사행성 게임 요소"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "고해상도 화면의 배율 조정이나 클립보드 공유 같은 세부 동작이 다소 다르게 작동할 수 있습니다."
 
-#: src/components/CatalogView.tsx:660
+#: src/components/CatalogView.tsx:885
 msgid "Sort apps"
 msgstr "앱 정렬"
 
-#: src/components/CatalogView.tsx:623
+#: src/components/CatalogView.tsx:838
 msgid "Sort by recent"
 msgstr "최신순 정렬"
 
@@ -1158,7 +1165,7 @@ msgstr "최신순 정렬"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "별도의 업데이트 팝업 없이 다른 앱들과 함께 자동으로 최신 상태를 유지합니다."
 
-#: src/lib/maintenance.ts:8
+#: src/lib/maintenance.ts:9
 msgid "Steady"
 msgstr "꾸준함"
 
@@ -1203,7 +1210,7 @@ msgstr "모든 연령이 이용할 수 있습니다."
 msgid "Supported"
 msgstr "지원 중"
 
-#: src/components/CatalogView.tsx:577
+#: src/components/CatalogView.tsx:812
 #: src/routes/apps.$appId.tsx:801
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName} 지원"
@@ -1212,7 +1219,7 @@ msgstr "{currentLangName} 지원"
 msgid "System Requirements"
 msgstr "시스템 요구 사항"
 
-#: src/routes/setup.tsx:167
+#: src/routes/setup.tsx:166
 msgid "Technical Details & Signing Keys"
 msgstr "기술 세부 정보 및 서명 키"
 
@@ -1224,7 +1231,7 @@ msgstr "터미널 명령"
 msgid "Terminal install instructions…"
 msgstr "터미널 설치 방법…"
 
-#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:729
 msgid "Terminal setup"
 msgstr "터미널 설치"
 
@@ -1250,12 +1257,12 @@ msgid "This application is proprietary software distributed under the vendor's o
 msgstr "이 앱은 개발사의 공식 약관과 라이선스 계약에 따라 배포되는 독점 소프트웨어입니다. 소스 코드는 수정이나 재배포용으로 공개되지 않았습니다."
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:206
+#: src/components/Header.tsx:207
 msgid "Tiers"
 msgstr "등급"
 
-#: src/components/Header.tsx:253
 #: src/components/Header.tsx:254
+#: src/components/Header.tsx:255
 msgid "Toggle dark mode"
 msgstr "다크 모드 전환"
 
@@ -1271,7 +1278,7 @@ msgstr "소개 영상 {trailerNum}"
 msgid "Trust & Verification"
 msgstr "신뢰 및 검증"
 
-#: src/components/CatalogView.tsx:480
+#: src/components/CatalogView.tsx:695
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "믿을 수 있는 Linux 데스크톱 앱, <0>실제 기기에서 검증했습니다.</0>"
 
@@ -1283,7 +1290,7 @@ msgstr "실제 기기에서 검증된 믿을 수 있는 Linux 데스크톱 앱"
 msgid "Try another name, category, or App ID."
 msgstr "다른 앱 이름, 카테고리 또는 App ID로 검색해 보세요."
 
-#: src/components/CatalogView.tsx:699
+#: src/components/CatalogView.tsx:924
 msgid "Try clearing your search or switching tiers."
 msgstr "검색어를 지우거나 다른 등급을 선택해 보세요."
 
@@ -1299,23 +1306,23 @@ msgstr "제한 없는 온라인 음성 채팅"
 msgid "Update all installed apps"
 msgstr "설치된 모든 앱 업데이트"
 
-#: src/lib/maintenance.ts:112
+#: src/lib/maintenance.ts:53
 msgid "Updated {days} days ago"
 msgstr "{days}일 전 업데이트됨"
 
-#: src/lib/maintenance.ts:119
+#: src/lib/maintenance.ts:60
 msgid "Updated {months} months ago"
 msgstr "{months}개월 전 업데이트됨"
 
-#: src/lib/maintenance.ts:115
+#: src/lib/maintenance.ts:56
 msgid "Updated {weeks} weeks ago"
 msgstr "{weeks}주 전 업데이트됨"
 
-#: src/lib/maintenance.ts:110
+#: src/lib/maintenance.ts:51
 msgid "Updated today"
 msgstr "오늘 업데이트됨"
 
-#: src/lib/maintenance.ts:111
+#: src/lib/maintenance.ts:52
 msgid "Updated yesterday"
 msgstr "어제 업데이트됨"
 
@@ -1355,7 +1362,7 @@ msgstr "{verifiedDate} 검증"
 msgid "Verified & signed"
 msgstr "검증 및 서명 완료"
 
-#: src/components/CatalogView.tsx:466
+#: src/components/CatalogView.tsx:681
 msgid "verified apps"
 msgstr "검증된 앱"
 
@@ -1368,7 +1375,7 @@ msgstr "실기기 직접 검증"
 msgid "Verified Vendor Download"
 msgstr "검증된 공식 다운로드"
 
-#: src/lib/maintenance.ts:6
+#: src/lib/maintenance.ts:7
 msgid "Very Active"
 msgstr "매우 활발"
 

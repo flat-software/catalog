@@ -148,6 +148,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
   const {pathname} = useLocation();
   const isCatalogRoute =
     pathname === "/" ||
+    pathname === "/browse" ||
     pathname.startsWith("/categories/") ||
     /^\/tiers\/(gold|silver|compatible)\/?$/.test(pathname);
 
