@@ -8,7 +8,9 @@ tags:
   - proprietary
 
 finish-args:
+  - --share=ipc
   - --share=network
+  - --socket=x11
   - --socket=wayland
   - --socket=pulseaudio
   - --device=dri
