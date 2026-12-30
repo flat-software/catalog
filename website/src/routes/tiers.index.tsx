@@ -1,4 +1,4 @@
-import {Trans, useLingui} from "@lingui/react/macro";
+import {Plural, Trans} from "@lingui/react/macro";
 import {createFileRoute, Link} from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -15,7 +15,6 @@ import {Page} from "../components/Page";
 import {TierBadge} from "../components/TierBadge";
 import {Button} from "../components/ui/Button";
 import {SITE_ORIGIN} from "../data/types";
-import {TIER_LABELS} from "../lib/i18n";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
@@ -176,20 +175,14 @@ const BaselineFooter = tiwi.div`
 
 function TiersPage() {
   const {stats} = Route.useLoaderData();
-  const {i18n} = useLingui();
 
-  const goldLabel = i18n._(TIER_LABELS.gold);
-  const silverLabel = i18n._(TIER_LABELS.silver);
-  const compatibleLabel = i18n._(TIER_LABELS.compatible);
   const count = stats.gold;
   const silverCount = stats.silver;
   const compatibleCount = stats.compatible;
   const totalCount = stats.total;
 
-  const renderTierCount = (tierCount: number, tier: string) => (
-    <Trans>
-      {tierCount} apps currently {tier}
-    </Trans>
+  const renderTierCount = (tierCount: number) => (
+    <Plural value={tierCount} one="# app" other="# apps" />
   );
 
   return (
@@ -209,7 +202,7 @@ function TiersPage() {
         <TierSection>
           <TierTop>
             <TierBadge tier="gold" size="md" />
-            <TierCount>{renderTierCount(count, goldLabel)}</TierCount>
+            <TierCount>{renderTierCount(count)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
@@ -250,7 +243,7 @@ function TiersPage() {
         <TierSection>
           <TierTop>
             <TierBadge tier="silver" size="md" />
-            <TierCount>{renderTierCount(silverCount, silverLabel)}</TierCount>
+            <TierCount>{renderTierCount(silverCount)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
@@ -289,7 +282,7 @@ function TiersPage() {
         <TierSection>
           <TierTop>
             <TierBadge tier="compatible" size="md" />
-            <TierCount>{renderTierCount(compatibleCount, compatibleLabel)}</TierCount>
+            <TierCount>{renderTierCount(compatibleCount)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">

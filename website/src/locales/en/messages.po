@@ -71,9 +71,13 @@ msgstr "{installsFormatted} installs in the last 30 days"
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, one {# language} other {# languages}}"
 
+#: src/routes/tiers.index.tsx:185
+msgid "{tierCount, plural, one {# app} other {# apps}}"
+msgstr "{tierCount, plural, one {# app} other {# apps}}"
+
 #: src/routes/tiers.index.tsx:190
-msgid "{tierCount} apps currently {tier}"
-msgstr "{tierCount} apps currently {tier}"
+#~ msgid "{tierCount} apps currently {tier}"
+#~ msgstr "{tierCount} apps currently {tier}"
 
 #: src/lib/pricing.ts:47
 msgid "/mo"
@@ -171,7 +175,7 @@ msgstr "Apps"
 msgid "Apps by {pubName}"
 msgstr "Apps by {pubName}"
 
-#: src/routes/tiers.index.tsx:350
+#: src/routes/tiers.index.tsx:343
 msgid "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page."
 
@@ -191,7 +195,7 @@ msgstr "Automated build checks and SBOM artifacts for {appName} will appear here
 msgid "Automated build verification, SBOM, and provenance details for {appName}."
 msgstr "Automated build verification, SBOM, and provenance details for {appName}."
 
-#: src/routes/tiers.index.tsx:378
+#: src/routes/tiers.index.tsx:371
 msgid "Automatic, unified updates"
 msgstr "Automatic, unified updates"
 
@@ -203,7 +207,7 @@ msgstr "Back to Catalog"
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Based on standard OARS 1.1 metadata used by Linux parental controls."
 
-#: src/routes/tiers.index.tsx:334
+#: src/routes/tiers.index.tsx:327
 msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 msgstr "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 
@@ -212,7 +216,7 @@ msgid "Blood and combat injuries"
 msgstr "Blood and combat injuries"
 
 #: src/components/CatalogView.tsx:939
-#: src/routes/tiers.index.tsx:408
+#: src/routes/tiers.index.tsx:401
 msgid "Browse all {totalCount} apps"
 msgstr "Browse all {totalCount} apps"
 
@@ -241,7 +245,7 @@ msgstr "Built from source"
 msgid "Built transparently from public open-source code"
 msgstr "Built transparently from public open-source code"
 
-#: src/routes/tiers.index.tsx:331
+#: src/routes/tiers.index.tsx:324
 msgid "Built-in safety standards across all tiers"
 msgstr "Built-in safety standards across all tiers"
 
@@ -307,7 +311,7 @@ msgstr "Compatibility Display Mode"
 msgid "Compatible"
 msgstr "Compatible"
 
-#: src/routes/tiers.index.tsx:298
+#: src/routes/tiers.index.tsx:291
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 
@@ -439,19 +443,19 @@ msgstr "EOL"
 msgid "Errors"
 msgstr "Errors"
 
-#: src/routes/tiers.index.tsx:366
+#: src/routes/tiers.index.tsx:359
 msgid "Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch."
 msgstr "Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch."
 
-#: src/routes/tiers.index.tsx:202
+#: src/routes/tiers.index.tsx:195
 msgid "Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs."
 msgstr "Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs."
 
-#: src/routes/tiers.index.tsx:382
+#: src/routes/tiers.index.tsx:375
 msgid "Every app updates together cleanly in one place, without separate pop-up updaters running in the background."
 msgstr "Every app updates together cleanly in one place, without separate pop-up updaters running in the background."
 
-#: src/routes/tiers.index.tsx:273
+#: src/routes/tiers.index.tsx:266
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 
@@ -459,7 +463,7 @@ msgstr "Every extra permission is reviewed by Flatport and explained in plain la
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 
-#: src/routes/tiers.index.tsx:398
+#: src/routes/tiers.index.tsx:391
 msgid "Every tier badge is backed by hands-on testing on real Linux computers, never self-declared."
 msgstr "Every tier badge is backed by hands-on testing on real Linux computers, never self-declared."
 
@@ -518,7 +522,7 @@ msgstr "GitHub Attestations"
 msgid "Gold"
 msgstr "Gold"
 
-#: src/routes/tiers.index.tsx:218
+#: src/routes/tiers.index.tsx:211
 msgid "Gold apps feel right at home on modern Linux displays with sharp scaling and need no permanent access to your personal folders, hardware, or developer tools."
 msgstr "Gold apps feel right at home on modern Linux displays with sharp scaling and need no permanent access to your personal folders, hardware, or developer tools."
 
@@ -596,7 +600,7 @@ msgstr "Inactive"
 msgid "Included in this package"
 msgstr "Included in this package"
 
-#: src/routes/tiers.index.tsx:327
+#: src/routes/tiers.index.tsx:320
 msgid "Included with every app"
 msgstr "Included with every app"
 
@@ -931,7 +935,7 @@ msgstr "Previous item"
 msgid "Pricing"
 msgstr "Pricing"
 
-#: src/routes/tiers.index.tsx:346
+#: src/routes/tiers.index.tsx:339
 msgid "Private by default"
 msgstr "Private by default"
 
@@ -947,7 +951,7 @@ msgstr "Productivity"
 msgid "Project Website"
 msgstr "Project Website"
 
-#: src/routes/tiers.index.tsx:281
+#: src/routes/tiers.index.tsx:274
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "Promoted to Gold automatically once the app no longer needs extra permissions."
 
@@ -1058,7 +1062,7 @@ msgid "Runs in display compatibility mode (XWayland)"
 msgstr "Runs in display compatibility mode (XWayland)"
 
 #: src/lib/i18n.tsx:48
-#: src/routes/tiers.index.tsx:257
+#: src/routes/tiers.index.tsx:250
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 
@@ -1146,7 +1150,7 @@ msgstr "Signing Key 2:"
 msgid "Silver"
 msgstr "Silver"
 
-#: src/routes/tiers.index.tsx:259
+#: src/routes/tiers.index.tsx:252
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox—such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox—such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 
@@ -1158,7 +1162,7 @@ msgstr "Similar apps"
 msgid "Simulated gambling mechanics"
 msgstr "Simulated gambling mechanics"
 
-#: src/routes/tiers.index.tsx:314
+#: src/routes/tiers.index.tsx:307
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 
@@ -1170,7 +1174,7 @@ msgstr "Sort apps"
 msgid "Sort by recent"
 msgstr "Sort by recent"
 
-#: src/routes/tiers.index.tsx:242
+#: src/routes/tiers.index.tsx:235
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "Stays up to date automatically alongside your other apps—no extra update popups."
 
@@ -1190,7 +1194,7 @@ msgstr "Strong language"
 msgid "Strongest privacy protection—only accesses files you choose to open"
 msgstr "Strongest privacy protection—only accesses files you choose to open"
 
-#: src/routes/tiers.index.tsx:234
+#: src/routes/tiers.index.tsx:227
 msgid "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 msgstr "Strongest privacy: only accesses files you explicitly choose through the system file picker."
 
@@ -1245,19 +1249,19 @@ msgstr "Terminal install instructions…"
 #~ msgstr "Terminal setup"
 
 #: src/lib/i18n.tsx:49
-#: src/routes/tiers.index.tsx:296
+#: src/routes/tiers.index.tsx:289
 msgid "Tested and works reliably using compatibility mode."
 msgstr "Tested and works reliably using compatibility mode."
 
-#: src/routes/tiers.index.tsx:226
+#: src/routes/tiers.index.tsx:219
 msgid "Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland)."
 msgstr "Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland)."
 
-#: src/routes/tiers.index.tsx:267
+#: src/routes/tiers.index.tsx:260
 msgid "Tested on real hardware on modern Linux displays (Wayland)."
 msgstr "Tested on real hardware on modern Linux displays (Wayland)."
 
-#: src/routes/tiers.index.tsx:306
+#: src/routes/tiers.index.tsx:299
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "Tested to install and launch reliably right out of the box."
 
@@ -1351,7 +1355,7 @@ msgstr "Uses your graphics card directly for hardware-accelerated graphics, vide
 msgid "Utilities"
 msgstr "Utilities"
 
-#: src/routes/tiers.index.tsx:199
+#: src/routes/tiers.index.tsx:192
 msgid "Validation Tiers"
 msgstr "Validation Tiers"
 
@@ -1367,7 +1371,7 @@ msgstr "Vendor binary (SHA-256)"
 msgid "Verified {verifiedDate}"
 msgstr "Verified {verifiedDate}"
 
-#: src/routes/tiers.index.tsx:362
+#: src/routes/tiers.index.tsx:355
 msgid "Verified & signed"
 msgstr "Verified & signed"
 
@@ -1375,7 +1379,7 @@ msgstr "Verified & signed"
 msgid "verified apps"
 msgstr "verified apps"
 
-#: src/routes/tiers.index.tsx:394
+#: src/routes/tiers.index.tsx:387
 msgid "Verified on real hardware"
 msgstr "Verified on real hardware"
 
@@ -1449,7 +1453,7 @@ msgid "Works offline—no internet access required or granted"
 msgstr "Works offline—no internet access required or granted"
 
 #: src/lib/i18n.tsx:47
-#: src/routes/tiers.index.tsx:216
+#: src/routes/tiers.index.tsx:209
 msgid "Works seamlessly out of the box with our strongest privacy protection."
 msgstr "Works seamlessly out of the box with our strongest privacy protection."
 

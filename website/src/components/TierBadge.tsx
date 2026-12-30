@@ -18,8 +18,14 @@ const Label = tiwi.span`
   font-medium
   ${{
     size: {
-      sm: `text-xs gap-1 text-muted`,
-      md: `text-sm gap-1.5 text-ink`,
+      sm: `text-xs gap-0.5 text-muted`,
+      md: `text-sm gap-1`,
+    },
+    coloredText: {
+      gold: `text-[#aa6c0c] dark:text-[#e7b75f]`,
+      silver: `text-[#5c6782] dark:text-[#b4c0d8]`,
+      compatible: `text-[#2b7973] dark:text-[#78bbb9]`,
+      pending: `text-stone-400 dark:text-zinc-500`,
     },
   }}
 `;
@@ -31,7 +37,7 @@ const Dot = tiwi.span`
   ${{
     tier: {
       gold: `text-[#aa6c0c] dark:text-[#e7b75f] [&_svg]:fill-[#f6b649]/25`,
-      silver: `text-[#636e88] dark:text-[#b4c0d8] [&_svg]:fill-[#8694ac]/22`,
+      silver: `text-[#5c6782] dark:text-[#b4c0d8] [&_svg]:fill-[#8694ac]/22`,
       compatible: `text-[#2b7973] dark:text-[#78bbb9]`,
       pending: `text-stone-400 dark:text-zinc-500`,
     },
@@ -42,7 +48,7 @@ export const TierBadge: FC<TierBadgeProps> = ({tier, size = "sm"}) => {
   const {i18n} = useLingui();
   const iconSize = size === "md" ? 17 : 14;
   return (
-    <Label $size={size}>
+    <Label $size={size} $coloredText={size === "md" ? tier : undefined}>
       <Dot $tier={tier}>
         {tier === "gold" || tier === "silver" ? (
           <Award size={iconSize} strokeWidth={2.25} />
