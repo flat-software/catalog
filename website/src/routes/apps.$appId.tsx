@@ -841,7 +841,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               href="#pricing"
               className={
                 app.pricing.free_tier
-                  ? "bg-amber-300/90! text-amber-950! hover:bg-amber-300! hover:text-amber-950! shadow-[0_1px_2px_rgb(20_18_15/10%),inset_0_1px_rgb(255_255_255/45%)]! dark:bg-amber-400/18! dark:text-amber-200! dark:hover:bg-amber-400/26! dark:hover:text-amber-100! dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]!"
+                  ? "bg-amber-300/90! text-amber-950! hover:bg-amber-400! hover:text-amber-950! shadow-[0_1px_2px_rgb(20_18_15/10%),inset_0_1px_rgb(255_255_255/45%)]! dark:bg-amber-400/18! dark:text-amber-200! dark:hover:bg-amber-400/26! dark:hover:text-amber-100! dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]!"
                   : "bg-rose-200! text-rose-950! hover:bg-rose-300/80! hover:text-rose-950! shadow-[0_1px_2px_rgb(20_18_15/10%),inset_0_1px_rgb(255_255_255/45%)]! dark:bg-rose-400/18! dark:text-rose-200! dark:hover:bg-rose-400/26! dark:hover:text-rose-100! dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]!"
               }
             >
