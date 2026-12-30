@@ -68,6 +68,8 @@ const SplitGroup = tiwi.div`
   items-stretch
   overflow-hidden
   rounded-lg
+  bg-coral-600
+  dark:bg-coral-500
   shadow-[0_1px_1px_rgb(74_25_6/10%)]
   after:pointer-events-none
   after:absolute
@@ -95,8 +97,8 @@ const PrimaryHalf = tiwi(ButtonBase)`
 const SplitDivider = tiwi.span`
   w-px
   self-stretch
-  bg-black/12
-  dark:bg-black/20
+  bg-black/15
+  dark:bg-black/22
 `;
 
 const ChevronHalf = tiwi(ButtonBase)`
