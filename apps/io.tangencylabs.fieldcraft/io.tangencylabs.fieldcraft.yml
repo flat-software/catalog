@@ -12,6 +12,8 @@ build-options:
   env:
     CARGO_HOME: /run/build/fieldcraft/cargo
     CARGO_NET_OFFLINE: "true"
+    CARGO_PROFILE_RELEASE_LTO: "off"
+    CARGO_PROFILE_RELEASE_DEBUG: "0"
     FIELDCRAFT_VERSION: "0.11.0"
   strip: true
   no-debuginfo: true
@@ -51,7 +53,8 @@ modules:
             assert old in src, f"Patch target not found in {path_str}"
             p.write_text(src.replace(old, new, 1), encoding="utf-8")
         PY
-      - cargo build --release --locked --offline -p fieldcraft -p fieldcraft-cli
+      - cargo build --release --locked --offline -p fieldcraft
+      - cargo build --release --locked --offline -p fieldcraft-cli
       - install -Dm755 target/release/fieldcraft /app/libexec/fieldcraft
       - install -Dm755 target/release/fieldcraft-cli /app/bin/fieldcraft-cli
       - install -Dm755 fieldcraft.sh /app/bin/fieldcraft

@@ -73,6 +73,17 @@ modules:
         url: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
         sha256: 464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
 
+  - name: spirv-headers
+    buildsystem: cmake-ninja
+    cleanup:
+      - /include
+      - /share/cmake
+      - /share/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz
+        sha256: 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07
+
   - name: openscreen
     buildsystem: simple
     build-options:
