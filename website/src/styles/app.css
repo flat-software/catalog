@@ -145,11 +145,6 @@
 
 @utility product-card {
   @apply surface h-full min-w-0 p-4.5 sm:p-5;
-  background-image: radial-gradient(
-    ellipse at top left,
-    rgb(var(--glow-rgb, 148 152 162) / var(--glow-alpha, 12%)),
-    transparent 68%
-  );
   transition: background-color 160ms, box-shadow 160ms, translate 160ms;
 
   &:hover, :focus-visible > & {
@@ -178,10 +173,6 @@
 }
 
 @layer components {
-  html.dark .product-card {
-    --glow-alpha: 13%;
-  }
-
   .catalog-filter {
     @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px]
       px-2 py-1 text-[12.5px] font-medium text-muted
