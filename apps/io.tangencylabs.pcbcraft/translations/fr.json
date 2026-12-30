@@ -1,0 +1,29 @@
+{
+  "summary": "Éditeur open source de schémas et de circuits imprimés écrit en Rust",
+  "description": [
+    "PCBCraft est un éditeur de conception électronique open source écrit en Rust pour dessiner des schémas, router des circuits imprimés et collaborer avec des agents d'IA grâce à des commandes d'édition et un historique d'annulation partagés.",
+    "Créez des schémas multi-feuilles avec simulation SPICE interactive, routez des pistes de cuivre et des paires différentielles avec vérification des règles de conception en direct, inspectez les cartes assemblées dans une vue 3D par lancer de rayons et exportez en Gerber X2, perçage Excellon, IPC-2581 et assemblages STEP AP242 avec l'outil pcbcraft-cli intégré."
+  ],
+  "captions": [
+    "Éditeur de schémas affichant un circuit de nœud capteur STM32 et ses étiquettes de réseau",
+    "Espace de routage PCB interactif avec pistes de cuivre, couches et filtres de sélection",
+    "Rendu 3D de carte accéléré par matériel avec lancer de rayons et composants STEP assemblés",
+    "Bibliothèque de composants affichant les aperçus de symbole, d'empreinte et de modèle 3D STEP"
+  ],
+  "releases": {
+    "0.4.0": [
+      "• Ajout de l'inspecteur de réseaux 3D avec réglages d'opacité par couche et objet, des blocs schématiques réutilisables .pcblock, des commentaires de revue épinglés et de la comparaison de révisions de carte.",
+      "• Ajout des suggestions d'échange de broches, portes et unités, des indicateurs de couplage et de décalage pour paires différentielles, du surlignage des îlots de cuivre flottants, des contrôles de découplage, des contrôles de tension nominale et des dérogations ERC.",
+      "• Ajout de l'export d'assemblage STEP AP242, des rapports de masse par variante d'assemblage, d'un meilleur échange KiCad et IPC-2581/Specctra DSN, ainsi que de l'export d'archives de fabrication via MCP."
+    ],
+    "0.3.0": [
+      "• Ajout de la simulation SPICE interactive sur les schémas avec analyses DC, AC et transitoires, sondes en direct et configurations .pcsim enregistrables.",
+      "• Ajout des espaces scindés pour afficher schéma, routage et vue 3D côte à côte, ainsi que des pistes courbes, du routage de paires différentielles, du routage de groupes de pistes et de l'ajustement de longueur par méandres.",
+      "• Ajout de l'import et de l'alignement de modèles STEP dans la bibliothèque de composants, des vérifications d'empreintes IPC-7351, de diagnostics étendus d'import KiCad et de commandes d'automatisation CLI/MCP."
+    ],
+    "0.2.0": [
+      "• Ajout de la recherche de commandes par Ctrl+K, de projets d'exemple intégrés avec vignettes 3D et de routage sur l'accueil, ainsi que d'un meilleur déplacement des pistes connectées et des aperçus de poussée.",
+      "• Ajout de l'import des textes et zones de texte de schémas KiCad, de réimports KiCad déterministes, de rapports DRC plus clairs sur les réseaux et de résultats structurés pour les commandes MCP."
+    ]
+  }
+}

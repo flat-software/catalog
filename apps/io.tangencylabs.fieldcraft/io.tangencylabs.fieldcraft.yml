@@ -1,0 +1,87 @@
+app-id: io.tangencylabs.fieldcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: fieldcraft
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/fieldcraft/cargo
+    CARGO_NET_OFFLINE: "true"
+    FIELDCRAFT_VERSION: "0.11.0"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: fieldcraft
+    buildsystem: simple
+    build-commands:
+      # Align Wayland app_id with io.tangencylabs.fieldcraft, detect Flatpak from /app/libexec, and disable automatic background update checks inside Flatpak
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        patches = [
+            (
+                "apps/fieldcraft/src/main.rs",
+                'const APP_ID: &str = "io.github.tangencylabs.fieldcraft";',
+                'const APP_ID: &str = "io.tangencylabs.fieldcraft";',
+            ),
+            (
+                "crates/update/src/install.rs",
+                'dir == Path::new("/app/bin") && (f.exists)(Path::new("/.flatpak-info"))',
+                '(dir == Path::new("/app/bin") || dir == Path::new("/app/libexec")) && (f.exists)(Path::new("/.flatpak-info"))',
+            ),
+            (
+                "apps/fieldcraft/src/update.rs",
+                'let automatic = env(fieldcraft_update::HOST_ENV) || !(automation || env("CI"));',
+                'let automatic = !matches!(here, Install::Flatpak) && (env(fieldcraft_update::HOST_ENV) || !(automation || env("CI")));',
+            ),
+        ]
+        for path_str, old, new in patches:
+            p = Path(path_str)
+            src = p.read_text(encoding="utf-8")
+            assert old in src, f"Patch target not found in {path_str}"
+            p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        PY
+      - cargo build --release --locked --offline -p fieldcraft -p fieldcraft-cli
+      - install -Dm755 target/release/fieldcraft /app/libexec/fieldcraft
+      - install -Dm755 target/release/fieldcraft-cli /app/bin/fieldcraft-cli
+      - install -Dm755 fieldcraft.sh /app/bin/fieldcraft
+      - install -Dm644 io.tangencylabs.fieldcraft.mime.xml /app/share/mime/packages/io.tangencylabs.fieldcraft.xml
+      - install -Dm644 io.tangencylabs.fieldcraft.desktop /app/share/applications/io.tangencylabs.fieldcraft.desktop
+      - install -Dm644 io.tangencylabs.fieldcraft.metainfo.xml /app/share/metainfo/io.tangencylabs.fieldcraft.metainfo.xml
+      - |
+        for s in 16 24 32 48 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.fieldcraft.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.fieldcraft-dark.png"
+        done
+      - install -Dm644 -t /app/share/doc/fieldcraft README.md LICENSE-MIT LICENSE-APACHE NOTICE
+    sources:
+      - type: archive
+        url: https://github.com/tangency-labs/fieldcraft/archive/refs/tags/v0.11.0.tar.gz
+        sha256: 270d9c1f2d7316791ae8f536866a555e977d31d3fe1cd1e24c36930e54eb7657
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tangency-labs/fieldcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/tangency-labs/fieldcraft/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: fieldcraft.sh
+      - type: file
+        path: io.tangencylabs.fieldcraft.mime.xml
+      - type: file
+        path: io.tangencylabs.fieldcraft.desktop
+      - type: file
+        path: io.tangencylabs.fieldcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

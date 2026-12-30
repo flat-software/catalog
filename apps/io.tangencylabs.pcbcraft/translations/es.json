@@ -1,0 +1,29 @@
+{
+  "summary": "Editor de esquemas y placas PCB de código abierto escrito en Rust",
+  "description": [
+    "PCBCraft es un editor de diseño electrónico de código abierto escrito en Rust para dibujar esquemas, enrutar placas de circuito impreso y colaborar con agentes de IA mediante comandos compartidos e historial de deshacer.",
+    "Crea esquemas de varias hojas con simulación SPICE interactiva, enruta pistas de cobre y pares diferenciales con comprobaciones de reglas de diseño en vivo, inspecciona placas montadas en una vista 3D con trazado de rayos y exporta Gerber X2, taladros Excellon, IPC-2581 y ensamblajes STEP AP242 junto con la herramienta pcbcraft-cli incluida."
+  ],
+  "captions": [
+    "Editor de esquemas con un circuito de nodo sensor STM32 y etiquetas de red",
+    "Espacio de diseño PCB interactivo con enrutado de cobre, capas y filtros de selección",
+    "Vista 3D de placa acelerada por hardware con trazado de rayos y componentes STEP montados",
+    "Biblioteca de componentes con vista previa de símbolo, huella y modelo 3D STEP"
+  ],
+  "releases": {
+    "0.4.0": [
+      "• Se añadieron el Inspector de redes 3D con controles de opacidad por capa y objeto, bloques de esquema reutilizables .pcblock, comentarios de revisión fijados y comparación de revisiones de placa.",
+      "• Se añadieron sugerencias de intercambio de pines, puertas y unidades, indicadores de acoplamiento y desfase para pares diferenciales, resaltado de islas de cobre flotantes, comprobaciones de desacoplo, comprobaciones de tensión nominal y exenciones de ERC.",
+      "• Se añadieron la exportación de ensamblajes STEP AP242, informes de masa por variante de montaje, intercambio mejorado con KiCad e IPC-2581/Specctra DSN y exportación de archivos de fabricación mediante MCP."
+    ],
+    "0.3.0": [
+      "• Se añadió simulación SPICE interactiva en esquemas con análisis DC, AC y transitorios, sondas en vivo y configuraciones .pcsim guardadas.",
+      "• Se añadieron espacios divididos para ver esquema, diseño y vista 3D en paralelo, además de pistas curvas, enrutado de pares diferenciales, enrutado en grupo y ajuste de longitud con meandros.",
+      "• Se añadieron importación y alineación de modelos STEP en la biblioteca de componentes, comprobaciones de huellas IPC-7351, diagnósticos ampliados de importación KiCad y comandos de automatización CLI/MCP."
+    ],
+    "0.2.0": [
+      "• Se añadieron búsqueda de comandos con Ctrl+K, proyectos de ejemplo incluidos con miniaturas 3D y de diseño en Inicio, y mejoras al arrastrar pistas conectadas y previsualizaciones de empuje.",
+      "• Se añadieron importación de textos y cuadros de texto de hojas KiCad, reimportaciones deterministas de KiCad, informes DRC de redes más claros y resultados estructurados en comandos MCP."
+    ]
+  }
+}

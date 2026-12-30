@@ -1,0 +1,77 @@
+app-id: io.tangencylabs.pcbcraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: pcbcraft
+separate-locales: false
+
+build-options:
+  env:
+    CARGO_HOME: /run/build/pcbcraft/cargo
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: pcbcraft
+    buildsystem: simple
+    build-commands:
+      - |
+        ./_rust-toolchain/install.sh \
+          --prefix="$PWD/_rust-prefix" \
+          --disable-ldconfig \
+          --components="rustc,cargo,rust-std-$(uname -m)-unknown-linux-gnu"
+      - |
+        export PATH="$PWD/_rust-prefix/bin:$PATH"
+        rustc --version
+        cargo --version
+        cargo build --release --locked --offline -p pcbcraft -p pcbcraft-cli-bundle
+      - install -Dm755 target/release/pcbcraft /app/libexec/pcbcraft
+      - install -Dm755 target/release/pcbcraft-cli-bundle /app/bin/pcbcraft-cli
+      - install -Dm755 pcbcraft.sh /app/bin/pcbcraft
+      - install -Dm644 io.tangencylabs.pcbcraft.desktop /app/share/applications/io.tangencylabs.pcbcraft.desktop
+      - install -Dm644 io.tangencylabs.pcbcraft.metainfo.xml /app/share/metainfo/io.tangencylabs.pcbcraft.metainfo.xml
+      - |
+        for s in 16 24 32 48 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.pcbcraft.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.pcbcraft-dark.png"
+        done
+      - install -Dm644 LICENSE-MIT /app/share/licenses/pcbcraft/LICENSE-MIT
+      - install -Dm644 LICENSE-APACHE /app/share/licenses/pcbcraft/LICENSE-APACHE
+      - install -Dm644 ATTRIBUTION.md /app/share/licenses/pcbcraft/ATTRIBUTION.md
+    sources:
+      - type: archive
+        url: https://github.com/tangency-labs/pcbcraft/archive/refs/tags/v0.4.0.tar.gz
+        sha256: 0a41999345256e0a489cec86abadf1f2752c3c2758882d8a45f9ea1820ed96ac
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tangency-labs/pcbcraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/tangency-labs/pcbcraft/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      # PCBCraft v0.4.0 requires rust-version = "1.101", while Freedesktop SDK 26.08
+      # ships rust-stable 1.100.1. Install official Rust 1.101.0 into the build
+      # directory only so zero toolchain bytes ever enter /app.
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://static.rust-lang.org/dist/rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz
+        sha256: 1ca5a637c974ee38f38baf6d2bc697d87dc9c221579982d00b44a179f67a8858
+        dest: _rust-toolchain
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://static.rust-lang.org/dist/rust-1.101.0-aarch64-unknown-linux-gnu.tar.xz
+        sha256: e220bb96590b2916669dc431dda267366907fdedfc5a9e6877cf47cb70e93d17
+        dest: _rust-toolchain
+      - cargo-sources.json
+      - type: file
+        path: pcbcraft.sh
+      - type: file
+        path: io.tangencylabs.pcbcraft.desktop
+      - type: file
+        path: io.tangencylabs.pcbcraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

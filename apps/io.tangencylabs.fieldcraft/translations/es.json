@@ -1,0 +1,39 @@
+{
+  "summary": "Análisis por elementos finitos y modelado CAE de código abierto en Rust",
+  "description": [
+    "FieldCraft es una aplicación rápida de ingeniería asistida por ordenador de código abierto escrita en Rust puro con un visor Vulkan acelerado por hardware.",
+    "Importa archivos de SolidCraft, STEP, IGES, FreeCAD, Rhino y mallas, genera mallas tetraédricas y hexaédricas estructuradas o por octree, define materiales, cargas y condiciones de contorno, y resuelve estática lineal y no lineal, análisis modal, térmico, dinámica explícita y flujo Lattice Boltzmann sin conexión.",
+    "Exporta archivos verificados para Abaqus, Nastran y LS-DYNA, o automatiza flujos completos de modelado y análisis con la herramienta fieldcraft-cli y el servidor MCP integrados."
+  ],
+  "captions": [
+    "Malla hexaédrica conforme y contornos de tensión de von Mises en una escuadra con redondeo",
+    "Análisis no lineal hiperelástico de tensiones en una junta de goma comprimida",
+    "Análisis térmico estacionario con contornos de temperatura sobre una malla tetraédrica",
+    "Espacio de modelado con apoyos fijos, cargas de presión distribuida y acoplamiento de punto de referencia"
+  ],
+  "releases": {
+    "0.11.0": [
+      "• Interfaz rediseñada con cintas agrupadas por tarea, paneles acoplables, panel de Estudio unificado y un conjunto completo de iconos originales.",
+      "• Almacenamiento de resultados en un almacén Zarr integrado dentro de los archivos .fc, manteniendo compatibilidad con los archivos .fieldcraft anteriores.",
+      "• Se añadieron mallas de láminas cuadriláteras (quad4), factor de seguridad frente a fluencia, barras y vigas de dos nodos, resolución estática multicuerpo con uniones, simetría cíclica y dinámica explícita axisimétrica 2D.",
+      "• Reducción modal y superposición PSD más rápidas en paralelo, junto con importación geométrica actualizada a SolidCraft v0.65.0."
+    ],
+    "0.10.1": [
+      "• Ahora cualquier cara o curva seleccionada sirve directamente como destino de una carga o condición de contorno desde cualquier punto del espacio de trabajo.",
+      "• Las tarjetas laterales plegadas liberan su columna y la leyenda de resultados puede moverse libremente en el visor."
+    ],
+    "0.10.0": [
+      "• Se añadieron apoyos sin fricción, cilíndricos y de desplazamiento remoto, junto con amplitudes temporales tabulares, escalón suave y periódicas.",
+      "• Se incorporaron importación de resultados VTU con series temporales y deformación escalada, exportación de mallas Netgen VOL y lectura de archivos Abaqus de hasta 512 MiB.",
+      "• Se añadieron láminas axisimétricas de dos nodos, vigas Timoshenko de tres nodos, cálculo de matriz S para puertos de guía de ondas y refinamiento adaptativo de celdas finitas."
+    ],
+    "0.9.1": [
+      "• Se añadieron vista de sección, visualización suave de B-rep junto a la malla, un tipo de resultado dedicado para pandeo y un solucionador de celdas finitas en mallas uniformes.",
+      "• Se incorporó traducción al coreano, mejora en la búsqueda de comandos en ventanas estrechas y corrección de autocontacto explícito en capas delgadas."
+    ],
+    "0.9.0": [
+      "• Se añadió apertura de diseños .sc de SolidCraft, lectura de pasos lineales y cargas desde archivos de solucionadores y planos de simetría en un clic para flujo y calor.",
+      "• Se añadió un solucionador simétrico complejo para respuesta armónica, entradas de velocidad y salidas de presión estabilizadas en Lattice Boltzmann y localización al hebreo con soporte RTL."
+    ]
+  }
+}

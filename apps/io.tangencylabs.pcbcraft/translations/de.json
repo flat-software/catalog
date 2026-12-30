@@ -1,0 +1,29 @@
+{
+  "summary": "Open-Source-Editor für Schaltpläne und Leiterplatten in Rust",
+  "description": [
+    "PCBCraft ist ein quelloffener Elektronik-Design-Editor in Rust zum Zeichnen von Schaltplänen, Entwerfen von Leiterplatten und zur Zusammenarbeit mit KI-Agenten über gemeinsame Bearbeitungsbefehle und Rückgängig-Verlauf.",
+    "Erstellen Sie mehrseitige Schaltpläne mit interaktiver SPICE-Simulation, routen Sie Leiterbahnen und Differenzialpaare mit Live-Designregelprüfungen, prüfen Sie bestückte Platinen in einer 3D-Ansicht mit Raytracing und exportieren Sie Gerber X2, Excellon-Bohrdaten, IPC-2581 und AP242-STEP-Baugruppen zusammen mit dem enthaltenen pcbcraft-cli-Werkzeug."
+  ],
+  "captions": [
+    "Schaltplaneditor mit einer STM32-Sensorknoten-Schaltung und Netzbezeichnungen",
+    "Interaktiver PCB-Layout-Arbeitsbereich mit Kupfer-Routing, Lagen und Auswahlfiltern",
+    "Hardwarebeschleunigte 3D-Platinenansicht mit Raytracing und bestückten STEP-Bauteilen",
+    "Bauteilbibliothek mit Vorschau für Schaltzeichen, Footprint und 3D-STEP-Modell"
+  ],
+  "releases": {
+    "0.4.0": [
+      "• Neu hinzugefügt: 3D-Net-Inspector mit Deckkraftreglern für Lagen und Objekte, wiederverwendbare .pcblock-Schaltplanblöcke, angeheftete Review-Kommentare und Platinen-Revisionsvergleiche.",
+      "• Neu hinzugefügt: Vorschläge zum Pin-, Gatter- und Einheitentausch, Kopplungs- und Skew-Anzeigen für Differenzialpaare, Hervorhebung isolierter Kupferinseln, Entkopplungsprüfungen, Spannungsfestigkeitsprüfungen und ERC-Ausnahmen.",
+      "• Neu hinzugefügt: AP242-STEP-Baugruppenexport, Masseberichte nach Bestückungsvariante, verbesserter KiCad- sowie IPC-2581-/Specctra-DSN-Austausch und Fertigungsarchiv-Exporte über MCP."
+    ],
+    "0.3.0": [
+      "• Neu hinzugefügt: Interaktive SPICE-Simulation im Schaltplan mit DC-, AC- und Transientenanalysen, Live-Messsonden und speicherbaren .pcsim-Konfigurationen.",
+      "• Neu hinzugefügt: Geteilte Arbeitsbereiche für Schaltplan, Layout und 3D-Ansicht nebeneinander sowie gerundete Leiterbahnen, Differenzialpaar-Routing, Leitergruppen-Routing und Mäander-Längenabgleich.",
+      "• Neu hinzugefügt: STEP-Modellimport und -ausrichtung in der Bauteilbibliothek, IPC-7351-Land-Pattern-Prüfungen, erweiterte KiCad-Importdiagnosen und CLI-/MCP-Automatisierungsbefehle."
+    ],
+    "0.2.0": [
+      "• Neu hinzugefügt: Befehlssuche per Strg+K, mitgelieferte Beispielprojekte mit 3D- und Layout-Vorschaubildern auf der Startseite sowie verbessertes Ziehen verbundener Leiterbahnen und Shove-Vorschauen.",
+      "• Neu hinzugefügt: Import von KiCad-Schaltplantexten und Textfeldern, deterministische KiCad-Reimporte, klarere DRC-Netzmeldungen und strukturierte MCP-Befehlsergebnisse."
+    ]
+  }
+}

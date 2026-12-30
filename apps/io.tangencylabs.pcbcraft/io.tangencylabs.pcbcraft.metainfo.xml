@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.tangencylabs.pcbcraft</id>
+  <launchable type="desktop-id">io.tangencylabs.pcbcraft.desktop</launchable>
+  <name>PCBCraft</name>
+  <summary>Open-source schematic and PCB design editor built in Rust</summary>
+  <summary xml:lang="de">Open-Source-Editor für Schaltpläne und Leiterplatten in Rust</summary>
+  <summary xml:lang="es">Editor de esquemas y placas PCB de código abierto escrito en Rust</summary>
+  <summary xml:lang="fr">Éditeur open source de schémas et de circuits imprimés écrit en Rust</summary>
+  <summary xml:lang="ja">Rust製のオープンソース回路図・PCB設計エディタ</summary>
+  <summary xml:lang="ko">Rust로 만든 오픈소스 회로도 및 PCB 설계 편집기</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 开发的开源原理图与 PCB 设计编辑器</summary>
+  <developer id="io.tangencylabs">
+    <name>Tangency Labs</name>
+  </developer>
+  <url type="homepage">https://github.com/tangency-labs/pcbcraft</url>
+  <url type="help">https://github.com/tangency-labs/pcbcraft/blob/v0.4.0/docs/README.md</url>
+  <url type="bugtracker">https://github.com/tangency-labs/pcbcraft/issues</url>
+  <url type="vcs-browser">https://github.com/tangency-labs/pcbcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>PCBCraft is an open-source electronics design editor built in Rust for drawing schematics, routing printed circuit boards, and collaborating with AI agents through shared editing commands and undo history.</p>
+    <p>Capture multi-sheet schematics with interactive SPICE simulation, route copper tracks and differential pairs with live design-rule checks, inspect populated boards in a ray-traced 3D viewport, and export Gerber X2, Excellon drill, IPC-2581, and AP242 STEP assemblies alongside the bundled pcbcraft-cli tool.</p>
+    <p xml:lang="de">PCBCraft ist ein quelloffener Elektronik-Design-Editor in Rust zum Zeichnen von Schaltplänen, Entwerfen von Leiterplatten und zur Zusammenarbeit mit KI-Agenten über gemeinsame Bearbeitungsbefehle und Rückgängig-Verlauf.</p>
+    <p xml:lang="de">Erstellen Sie mehrseitige Schaltpläne mit interaktiver SPICE-Simulation, routen Sie Leiterbahnen und Differenzialpaare mit Live-Designregelprüfungen, prüfen Sie bestückte Platinen in einer 3D-Ansicht mit Raytracing und exportieren Sie Gerber X2, Excellon-Bohrdaten, IPC-2581 und AP242-STEP-Baugruppen zusammen mit dem enthaltenen pcbcraft-cli-Werkzeug.</p>
+    <p xml:lang="es">PCBCraft es un editor de diseño electrónico de código abierto escrito en Rust para dibujar esquemas, enrutar placas de circuito impreso y colaborar con agentes de IA mediante comandos compartidos e historial de deshacer.</p>
+    <p xml:lang="es">Crea esquemas de varias hojas con simulación SPICE interactiva, enruta pistas de cobre y pares diferenciales con comprobaciones de reglas de diseño en vivo, inspecciona placas montadas en una vista 3D con trazado de rayos y exporta Gerber X2, taladros Excellon, IPC-2581 y ensamblajes STEP AP242 junto con la herramienta pcbcraft-cli incluida.</p>
+    <p xml:lang="fr">PCBCraft est un éditeur de conception électronique open source écrit en Rust pour dessiner des schémas, router des circuits imprimés et collaborer avec des agents d'IA grâce à des commandes d'édition et un historique d'annulation partagés.</p>
+    <p xml:lang="fr">Créez des schémas multi-feuilles avec simulation SPICE interactive, routez des pistes de cuivre et des paires différentielles avec vérification des règles de conception en direct, inspectez les cartes assemblées dans une vue 3D par lancer de rayons et exportez en Gerber X2, perçage Excellon, IPC-2581 et assemblages STEP AP242 avec l'outil pcbcraft-cli intégré.</p>
+    <p xml:lang="ja">PCBCraftは、回路図の作成、プリント基板の配線、そして共通の編集コマンドとアンドゥ履歴を通じたAIエージェントとの共同設計のためにRustで構築されたオープンソースの電子回路設計エディタです。</p>
+    <p xml:lang="ja">対話型SPICEシミュレーションを備えたマルチシート回路図入力、ライブDRC付きの銅配線と差動ペア配線、レイトレーシング対応の3D実装基板ビューに加え、同梱のpcbcraft-cliとともにGerber X2、Excellonドリル、IPC-2581、AP242 STEPアセンブリを書き出せます。</p>
+    <p xml:lang="ko">PCBCraft는 회로도 작성, 인쇄회로기판(PCB) 배선, 그리고 공유 편집 명령과 실행 취소 기록을 통한 AI 에이전트 협업을 위해 Rust로 개발된 오픈소스 전자 설계 편집기입니다.</p>
+    <p xml:lang="ko">대화형 SPICE 시뮬레이션을 지원하는 다중 시트 회로도 설계, 실시간 설계 규칙 검사(DRC)가 포함된 동박 배선 및 차동 쌍 배선, 레이 트레이싱 3D 보드 미리보기를 제공하며, 함께 포함된 pcbcraft-cli로 Gerber X2, Excellon 드릴, IPC-2581, AP242 STEP 어셈블리를 내보낼 수 있습니다.</p>
+    <p xml:lang="zh-Hans">PCBCraft 是一款采用 Rust 编写的开源电子设计编辑器，支持绘制原理图、布线印制电路板，并通过共享编辑命令与撤销历史与 AI 智能体协同工作。</p>
+    <p xml:lang="zh-Hans">支持带交互式 SPICE 仿真的多页原理图设计、带实时设计规则检查的铜箔与差分对布线、带光线追踪的 3D 装配板预览，并可配合内置的 pcbcraft-cli 导出 Gerber X2、Excellon 钻孔、IPC-2581 与 AP242 STEP 装配体。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>Electronics</category>
+    <category>Engineering</category>
+  </categories>
+  <provides>
+    <binary>pcbcraft</binary>
+    <binary>pcbcraft-cli</binary>
+  </provides>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://flatport.org/media/io.tangencylabs.pcbcraft/screenshots/screenshot1.png</image>
+      <caption>Schematic editor with an STM32 sensor node circuit and net labels</caption>
+      <caption xml:lang="de">Schaltplaneditor mit einer STM32-Sensorknoten-Schaltung und Netzbezeichnungen</caption>
+      <caption xml:lang="es">Editor de esquemas con un circuito de nodo sensor STM32 y etiquetas de red</caption>
+      <caption xml:lang="fr">Éditeur de schémas affichant un circuit de nœud capteur STM32 et ses étiquettes de réseau</caption>
+      <caption xml:lang="ja">STM32センサーノード回路とネットラベルを表示する回路図エディタ</caption>
+      <caption xml:lang="ko">STM32 센서 노드 회로와 넷 라벨이 표시된 회로도 편집기</caption>
+      <caption xml:lang="zh-Hans">展示 STM32 传感器节点电路与网络标签的原理图编辑器</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/io.tangencylabs.pcbcraft/screenshots/screenshot2.png</image>
+      <caption>Interactive PCB layout workspace with copper routing, layers, and selection filters</caption>
+      <caption xml:lang="de">Interaktiver PCB-Layout-Arbeitsbereich mit Kupfer-Routing, Lagen und Auswahlfiltern</caption>
+      <caption xml:lang="es">Espacio de diseño PCB interactivo con enrutado de cobre, capas y filtros de selección</caption>
+      <caption xml:lang="fr">Espace de routage PCB interactif avec pistes de cuivre, couches et filtres de sélection</caption>
+      <caption xml:lang="ja">銅配線、レイヤー、選択フィルターを備えた対話型PCBレイアウト画面</caption>
+      <caption xml:lang="ko">동박 배선, 레이어, 선택 필터를 갖춘 대화형 PCB 레이아웃 작업 공간</caption>
+      <caption xml:lang="zh-Hans">包含铜箔布线、图层管理与选择过滤器的交互式 PCB 布局工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/io.tangencylabs.pcbcraft/screenshots/screenshot3.png</image>
+      <caption>Hardware-accelerated 3D board render with ray tracing and populated STEP components</caption>
+      <caption xml:lang="de">Hardwarebeschleunigte 3D-Platinenansicht mit Raytracing und bestückten STEP-Bauteilen</caption>
+      <caption xml:lang="es">Vista 3D de placa acelerada por hardware con trazado de rayos y componentes STEP montados</caption>
+      <caption xml:lang="fr">Rendu 3D de carte accéléré par matériel avec lancer de rayons et composants STEP assemblés</caption>
+      <caption xml:lang="ja">レイトレーシングとSTEP実装部品によるハードウェア加速3D基板レンダリング</caption>
+      <caption xml:lang="ko">레이 트레이싱과 실장된 STEP 부품을 보여주는 하드웨어 가속 3D 보드 렌더링</caption>
+      <caption xml:lang="zh-Hans">支持光线追踪与已装配 STEP 器件的硬件加速 3D 电路板渲染</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/io.tangencylabs.pcbcraft/screenshots/screenshot4.png</image>
+      <caption>Parts Library workspace displaying symbol, footprint, and 3D STEP model previews</caption>
+      <caption xml:lang="de">Bauteilbibliothek mit Vorschau für Schaltzeichen, Footprint und 3D-STEP-Modell</caption>
+      <caption xml:lang="es">Biblioteca de componentes con vista previa de símbolo, huella y modelo 3D STEP</caption>
+      <caption xml:lang="fr">Bibliothèque de composants affichant les aperçus de symbole, d'empreinte et de modèle 3D STEP</caption>
+      <caption xml:lang="ja">シンボル、フットプリント、3D STEPモデルを一覧表示する部品ライブラリ</caption>
+      <caption xml:lang="ko">심볼, 풋프린트, 3D STEP 모델 미리보기를 함께 표시하는 부품 라이브러리</caption>
+      <caption xml:lang="zh-Hans">同时展示符号、封装与 3D STEP 模型预览的元器件库工作区</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.4.0" date="2026-12-29">
+      <url type="details">https://github.com/tangency-labs/pcbcraft/releases/tag/v0.4.0</url>
+      <description>
+        <ul>
+          <li>Added the 3D Net Inspector with layer and object opacity controls, reusable .pcblock schematic blocks, pinned review comments, and board revision diffs.</li>
+          <li xml:lang="de">Neu hinzugefügt: 3D-Net-Inspector mit Deckkraftreglern für Lagen und Objekte, wiederverwendbare .pcblock-Schaltplanblöcke, angeheftete Review-Kommentare und Platinen-Revisionsvergleiche.</li>
+          <li xml:lang="es">Se añadieron el Inspector de redes 3D con controles de opacidad por capa y objeto, bloques de esquema reutilizables .pcblock, comentarios de revisión fijados y comparación de revisiones de placa.</li>
+          <li xml:lang="fr">Ajout de l'inspecteur de réseaux 3D avec réglages d'opacité par couche et objet, des blocs schématiques réutilisables .pcblock, des commentaires de revue épinglés et de la comparaison de révisions de carte.</li>
+          <li xml:lang="ja">レイヤーやオブジェクトの不透明度を調整できる3Dネットインスペクタ、再利用可能な.pcblock回路図ブロック、ピン留めレビューコメント、基板リビジョン差分比較を追加しました。</li>
+          <li xml:lang="ko">레이어와 객체 불투명도 조절이 가능한 3D 넷 인스펙터, 재사용 가능한 .pcblock 회로도 블록, 고정 리뷰 댓글, 보드 리비전 비교 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增带图层与对象不透明度调节的 3D 网络检查器、可复用 .pcblock 原理图模块、固定评审批注以及电路板版本差异对比。</li>
+          <li>Added pin, gate, and unit swap suggestions, differential-pair coupling and skew indicators, floating copper island highlights, decoupling checks, voltage-rating checks, and ERC waivers.</li>
+          <li xml:lang="de">Neu hinzugefügt: Vorschläge zum Pin-, Gatter- und Einheitentausch, Kopplungs- und Skew-Anzeigen für Differenzialpaare, Hervorhebung isolierter Kupferinseln, Entkopplungsprüfungen, Spannungsfestigkeitsprüfungen und ERC-Ausnahmen.</li>
+          <li xml:lang="es">Se añadieron sugerencias de intercambio de pines, puertas y unidades, indicadores de acoplamiento y desfase para pares diferenciales, resaltado de islas de cobre flotantes, comprobaciones de desacoplo, comprobaciones de tensión nominal y exenciones de ERC.</li>
+          <li xml:lang="fr">Ajout des suggestions d'échange de broches, portes et unités, des indicateurs de couplage et de décalage pour paires différentielles, du surlignage des îlots de cuivre flottants, des contrôles de découplage, des contrôles de tension nominale et des dérogations ERC.</li>
+          <li xml:lang="ja">ピン・ゲート・ユニットのスワップ提案、差動ペアの結合長とスキュー表示、浮遊銅アイランドの強調表示、デカップリング検査、定格電圧検査、ERC免除記録を追加しました。</li>
+          <li xml:lang="ko">핀·게이트·유닛 스왑 제안, 차동 쌍 결합 길이와 스큐 표시, 부유 동박 아일랜드 강조, 디커플링 검사, 정격 전압 검사, ERC 예외 기록 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增引脚、门电路与单元互换建议、差分对耦合长度与偏斜指示、孤立铜岛高亮、去耦距离检查、额定电压检查以及 ERC 豁免记录。</li>
+          <li>Added AP242 STEP assembly export, mass reports by assembly variant, improved KiCad and IPC-2581/Specctra DSN exchange, and MCP manufacturing archive exports.</li>
+          <li xml:lang="de">Neu hinzugefügt: AP242-STEP-Baugruppenexport, Masseberichte nach Bestückungsvariante, verbesserter KiCad- sowie IPC-2581-/Specctra-DSN-Austausch und Fertigungsarchiv-Exporte über MCP.</li>
+          <li xml:lang="es">Se añadieron la exportación de ensamblajes STEP AP242, informes de masa por variante de montaje, intercambio mejorado con KiCad e IPC-2581/Specctra DSN y exportación de archivos de fabricación mediante MCP.</li>
+          <li xml:lang="fr">Ajout de l'export d'assemblage STEP AP242, des rapports de masse par variante d'assemblage, d'un meilleur échange KiCad et IPC-2581/Specctra DSN, ainsi que de l'export d'archives de fabrication via MCP.</li>
+          <li xml:lang="ja">AP242 STEPアセンブリ書き出し、実装バリエーション別の質量レポート、KiCadおよびIPC-2581/Specctra DSN連携の改善、MCPからの製造アーカイブ出力を追加しました。</li>
+          <li xml:lang="ko">AP242 STEP 어셈블리 내보내기, 조립 변형별 질량 보고서, 향상된 KiCad 및 IPC-2581/Specctra DSN 교환, MCP 제조 아카이브 내보내기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 AP242 STEP 装配体导出、按装配变体统计的质量报告、增强的 KiCad 与 IPC-2581/Specctra DSN 交换以及通过 MCP 导出制造归档。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-12-18">
+      <url type="details">https://github.com/tangency-labs/pcbcraft/releases/tag/v0.3.0</url>
+      <description>
+        <ul>
+          <li>Added interactive SPICE simulation on schematics with DC, AC, and transient analyses, live probes, and saved .pcsim setups.</li>
+          <li xml:lang="de">Neu hinzugefügt: Interaktive SPICE-Simulation im Schaltplan mit DC-, AC- und Transientenanalysen, Live-Messsonden und speicherbaren .pcsim-Konfigurationen.</li>
+          <li xml:lang="es">Se añadió simulación SPICE interactiva en esquemas con análisis DC, AC y transitorios, sondas en vivo y configuraciones .pcsim guardadas.</li>
+          <li xml:lang="fr">Ajout de la simulation SPICE interactive sur les schémas avec analyses DC, AC et transitoires, sondes en direct et configurations .pcsim enregistrables.</li>
+          <li xml:lang="ja">回路図上での対話型SPICEシミュレーションを追加し、DC、AC、過渡解析、ライブプローブ、.pcsim設定保存に対応しました。</li>
+          <li xml:lang="ko">DC, AC, 과도 해석과 실시간 프로브, .pcsim 설정 저장을 지원하는 회로도 대화형 SPICE 시뮬레이션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增原理图交互式 SPICE 仿真，支持直流、交流与瞬态分析、实时探针以及 .pcsim 仿真配置保存。</li>
+          <li>Added split workspaces for schematic, layout, and 3D views side by side, plus curved traces, differential-pair routing, track-group routing, and meander length tuning.</li>
+          <li xml:lang="de">Neu hinzugefügt: Geteilte Arbeitsbereiche für Schaltplan, Layout und 3D-Ansicht nebeneinander sowie gerundete Leiterbahnen, Differenzialpaar-Routing, Leitergruppen-Routing und Mäander-Längenabgleich.</li>
+          <li xml:lang="es">Se añadieron espacios divididos para ver esquema, diseño y vista 3D en paralelo, además de pistas curvas, enrutado de pares diferenciales, enrutado en grupo y ajuste de longitud con meandros.</li>
+          <li xml:lang="fr">Ajout des espaces scindés pour afficher schéma, routage et vue 3D côte à côte, ainsi que des pistes courbes, du routage de paires différentielles, du routage de groupes de pistes et de l'ajustement de longueur par méandres.</li>
+          <li xml:lang="ja">回路図、レイアウト、3Dビューを並べて表示できる分割ワークスペースに加え、曲線配線、差動ペア配線、トラックグループ配線、ミアンダ長調整を追加しました。</li>
+          <li xml:lang="ko">회로도, 레이아웃, 3D 뷰를 나란히 보는 분할 작업 공간과 곡선 배선, 차동 쌍 배선, 트랙 그룹 배선, 미앤더 길이 맞춤 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增并排查看原理图、PCB 布局与 3D 视图的分屏工作区，以及圆弧走线、差分对布线、线组布线与蛇形线等长调节。</li>
+          <li>Added STEP model import and alignment in the Parts Library, IPC-7351 land-pattern checks, expanded KiCad import diagnostics, and CLI/MCP automation commands.</li>
+          <li xml:lang="de">Neu hinzugefügt: STEP-Modellimport und -ausrichtung in der Bauteilbibliothek, IPC-7351-Land-Pattern-Prüfungen, erweiterte KiCad-Importdiagnosen und CLI-/MCP-Automatisierungsbefehle.</li>
+          <li xml:lang="es">Se añadieron importación y alineación de modelos STEP en la biblioteca de componentes, comprobaciones de huellas IPC-7351, diagnósticos ampliados de importación KiCad y comandos de automatización CLI/MCP.</li>
+          <li xml:lang="fr">Ajout de l'import et de l'alignement de modèles STEP dans la bibliothèque de composants, des vérifications d'empreintes IPC-7351, de diagnostics étendus d'import KiCad et de commandes d'automatisation CLI/MCP.</li>
+          <li xml:lang="ja">部品ライブラリへのSTEPモデル読み込みと位置合わせ、IPC-7351ランドパターン検証、KiCadインポート診断の拡充、CLI/MCP自動化コマンドを追加しました。</li>
+          <li xml:lang="ko">부품 라이브러리의 STEP 모델 가져오기 및 정렬, IPC-7351 랜드 패턴 검사, 확장된 KiCad 가져오기 진단, CLI/MCP 자동화 명령을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增元器件库 STEP 模型导入与对齐、IPC-7351 焊盘图形检查、扩展的 KiCad 导入诊断以及 CLI/MCP 自动化命令。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-12-05">
+      <url type="details">https://github.com/tangency-labs/pcbcraft/releases/tag/v0.2.0</url>
+      <description>
+        <ul>
+          <li>Added Ctrl+K command search, bundled example projects with 3D and layout thumbnails on Home, and improved connected-track dragging and shove previews.</li>
+          <li xml:lang="de">Neu hinzugefügt: Befehlssuche per Strg+K, mitgelieferte Beispielprojekte mit 3D- und Layout-Vorschaubildern auf der Startseite sowie verbessertes Ziehen verbundener Leiterbahnen und Shove-Vorschauen.</li>
+          <li xml:lang="es">Se añadieron búsqueda de comandos con Ctrl+K, proyectos de ejemplo incluidos con miniaturas 3D y de diseño en Inicio, y mejoras al arrastrar pistas conectadas y previsualizaciones de empuje.</li>
+          <li xml:lang="fr">Ajout de la recherche de commandes par Ctrl+K, de projets d'exemple intégrés avec vignettes 3D et de routage sur l'accueil, ainsi que d'un meilleur déplacement des pistes connectées et des aperçus de poussée.</li>
+          <li xml:lang="ja">Ctrl+Kコマンド検索、ホーム画面の3Dおよびレイアウトサムネイル付きサンプルプロジェクトを追加し、接続トラックのドラッグと押し退けプレビューを改善しました。</li>
+          <li xml:lang="ko">Ctrl+K 명령 검색, 홈 화면의 3D 및 레이아웃 미리보기 썸네일이 포함된 기본 예제 프로젝트를 추가하고 연결 트랙 드래그와 밀어내기 미리보기를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Ctrl+K 命令搜索、主页带 3D 与布局缩略图的内置示例项目，并改进了相连走线拖动与推挤预览。</li>
+          <li>Added KiCad sheet text and text-box import, deterministic KiCad re-imports, clearer DRC net reporting, and structured MCP command results.</li>
+          <li xml:lang="de">Neu hinzugefügt: Import von KiCad-Schaltplantexten und Textfeldern, deterministische KiCad-Reimporte, klarere DRC-Netzmeldungen und strukturierte MCP-Befehlsergebnisse.</li>
+          <li xml:lang="es">Se añadieron importación de textos y cuadros de texto de hojas KiCad, reimportaciones deterministas de KiCad, informes DRC de redes más claros y resultados estructurados en comandos MCP.</li>
+          <li xml:lang="fr">Ajout de l'import des textes et zones de texte de schémas KiCad, de réimports KiCad déterministes, de rapports DRC plus clairs sur les réseaux et de résultats structurés pour les commandes MCP.</li>
+          <li xml:lang="ja">KiCadシートテキストとテキストボックスの読み込み、決定論的なKiCad再インポート、より分かりやすいDRCネット報告、構造化MCPコマンド結果を追加しました。</li>
+          <li xml:lang="ko">KiCad 시트 텍스트 및 텍스트 상자 가져오기, 결정적 KiCad 다시 가져오기, 더 명확한 DRC 넷 보고, 구조화된 MCP 명령 결과를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 KiCad 原理图文本与文本框导入、确定性 KiCad 重新导入、更清晰的 DRC 网络报告以及结构化 MCP 命令输出。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>
