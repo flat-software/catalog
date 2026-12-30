@@ -71,7 +71,7 @@ export const AppIcon: FC<AppIconProps> = ({
                   width="123.0769"
                   height="123.0769"
                   preserveAspectRatio="xMidYMid meet"
-                  className="dark:hidden"
+                  className="opacity-100 dark:opacity-0"
                 />
                 <image
                   href={darkSrc}
@@ -80,7 +80,7 @@ export const AppIcon: FC<AppIconProps> = ({
                   width="123.0769"
                   height="123.0769"
                   preserveAspectRatio="xMidYMid meet"
-                  className="hidden dark:block"
+                  className="opacity-0 dark:opacity-100"
                 />
               </>
             ) : (
