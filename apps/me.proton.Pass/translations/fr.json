@@ -1,0 +1,42 @@
+{
+  "summary": "Gestionnaire de mots de passe chiffré open source, coffre de clés d'accès et outil d'alias",
+  "description": [
+    "Proton Pass est un gestionnaire de mots de passe open source chiffré de bout en bout, conçu par l'équipe de Proton Mail et protégé par les lois suisses sur la vie privée. Chaque détail de connexion, y compris les identifiants, adresses web, notes et métadonnées, est chiffré localement avant toute synchronisation entre vos appareils.",
+    "Organisez des identifiants illimités, des clés d'accès, des notes sécurisées, des cartes bancaires et des identités dans des coffres dédiés. Générez des mots de passe robustes, utilisez les codes TOTP 2FA intégrés, partagez des éléments ou des coffres en toute sécurité avec vos proches et collègues, et protégez votre véritable boîte mail grâce aux alias.",
+    "Pass Monitor détecte les mots de passe faibles ou réutilisés et vous alerte en cas d'identifiants compromis, tandis que l'accès hors ligne optionnel vous permet de déverrouiller et parcourir vos coffres sans connexion internet."
+  ],
+  "captions": [
+    "Coffre-fort chiffré sur le bureau avec identifiants enregistrés, mots de passe masqués et codes TOTP intégrés",
+    "Partage de coffres chiffré de bout en bout pour les familles et les équipes",
+    "Connexion sans mot de passe avec gestion des clés d'accès sur tous vos appareils",
+    "Alias d'adresse e-mail qui transfèrent vos messages tout en protégeant votre véritable adresse"
+  ],
+  "releases": {
+    "1.46.0": [
+      "Tri par pertinence activé par défaut pour les résultats de recherche dans les coffres",
+      "Importation d'identités étendue pour conserver tous les champs depuis 1Password, LastPass et NordPass",
+      "Suggestions intelligentes de l'adresse e-mail du compte lors de la saisie d'un identifiant",
+      "Correction de la troncature des notes importées depuis LastPass après la première ligne"
+    ],
+    "1.45.0": [
+      "Copie automatique dans le presse-papiers des liens de partage sécurisés nouvellement créés",
+      "Prise en charge des rôles par coffre pour les jetons d'accès et des offres professionnelles Pass Basic",
+      "Correction des paramètres de verrouillage apparaissant désactivés sur petits écrans et du tri des dossiers de droite à gauche"
+    ],
+    "1.44.1": [
+      "Enregistrement direct des nouveaux alias d'e-mail en appuyant sur Entrée après avoir saisi un titre",
+      "Correctifs de stabilité et améliorations de maintenance sur le bureau"
+    ],
+    "1.44.0": [
+      "Prise en charge de l'importation directe depuis les coffres mSecure",
+      "Choix à la connexion sur le bureau entre saisie directe des identifiants et authentification par le navigateur par défaut",
+      "Organisation des dossiers améliorée et conservation de l'état déplié des coffres après redémarrage",
+      "Possibilité d'exclure une vérification de sécurité précise d'un élément dans Pass Monitor"
+    ],
+    "1.43.0": [
+      "Importation de dossiers étendue pour Bitwarden, KeePass, LastPass, NordPass, Keeper et RoboForm",
+      "Ajout d'une fenêtre avec code QR pour connecter rapidement les applications mobiles",
+      "Correction d'un bug empêchant l'ouverture d'éléments épinglés en dehors des vues sélectionnées"
+    ]
+  }
+}

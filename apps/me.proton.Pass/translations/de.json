@@ -1,0 +1,42 @@
+{
+  "summary": "Verschlüsselter Open-Source-Passwortmanager, Passkey-Tresor und E-Mail-Alias-Tool",
+  "description": [
+    "Proton Pass ist ein Ende-zu-Ende-verschlüsselter Open-Source-Passwortmanager vom Team hinter Proton Mail und unterliegt dem Schweizer Datenschutzrecht. Alle Anmeldedaten einschließlich Benutzernamen, Webadressen, Notizen und Metadaten werden lokal verschlüsselt, bevor sie zwischen deinen Geräten synchronisiert werden.",
+    "Organisiere unbegrenzte Zugangsdaten, Passkeys, sichere Notizen, Zahlungskarten und Identitäten in eigenen Tresoren. Erstelle starke Passwörter, nutze integrierte 2FA-TOTP-Codes, teile Einträge oder ganze Tresore sicher mit Familie und Kollegen und schütze dein echtes Postfach mit Hide-my-Email-Aliasen.",
+    "Pass Monitor prüft auf schwache oder wiederverwendete Passwörter und warnt bei Datenlecks, während der optionale Offline-Modus das Entsperren und Durchsuchen deiner Tresore auch ohne Internetverbindung ermöglicht."
+  ],
+  "captions": [
+    "Verschlüsselter Desktop-Tresor mit gespeicherten Zugangsdaten, maskierten Passwörtern und integrierten TOTP-Codes",
+    "Ende-zu-Ende-verschlüsselte Tresorfreigabe für Familie und Teams",
+    "Passwortloses Anmelden mit geräteübergreifender Passkey-Verwaltung",
+    "Hide-my-Email-Aliase, die E-Mails weiterleiten und deine echte Adresse schützen"
+  ],
+  "releases": {
+    "1.46.0": [
+      "Suchergebnisse im Tresor werden standardmäßig nach Relevanz sortiert",
+      "Identitätsimporte erweitert, um alle Felder aus 1Password, LastPass und NordPass zu übernehmen",
+      "Intelligente Vorschläge für die Konto-E-Mail beim Ausfüllen von Anmeldefeldern hinzugefügt",
+      "Fehler behoben, bei dem LastPass-Notizimporte Text nach der ersten Zeile abgeschnitten haben"
+    ],
+    "1.45.0": [
+      "Neu erstellte sichere Freigabelinks werden automatisch in die Zwischenablage kopiert",
+      "Rollen pro Tresor für Zugriffstoken sowie Unterstützung für Pass-Basic-Geschäftstarife hinzugefügt",
+      "Fehler bei deaktiviert wirkenden Sperreinstellungen auf kleineren Bildschirmen und bei der Sortierung von Rechts-nach-links-Ordnern behoben"
+    ],
+    "1.44.1": [
+      "Neue Hide-my-Email-Aliase lassen sich direkt nach Eingabe des Titels mit der Eingabetaste speichern",
+      "Stabilitätskorrekturen und allgemeine Wartungsverbesserungen für den Desktop"
+    ],
+    "1.44.0": [
+      "Direkter Datenimport für mSecure-Tresore hinzugefügt",
+      "Auswahl bei der Desktop-Anmeldung zwischen direkten Zugangsdaten und Anmeldung über den Standardbrowser ergänzt",
+      "Verbesserte Ordnerorganisation sowie Speicherung des aufgeklappten Tresorstatus über Neustarts hinweg",
+      "Einzelne Sicherheitsprüfungen eines Eintrags lassen sich nun im Pass Monitor ausschließen"
+    ],
+    "1.43.0": [
+      "Ordnerimport für Bitwarden, KeePass, LastPass, NordPass, Keeper und RoboForm erweitert",
+      "QR-Code-Dialog zum schnellen Verbinden mobiler Apps hinzugefügt",
+      "Fehler behoben, durch den angeheftete Einträge außerhalb ausgewählter Ansichten nicht geöffnet wurden"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "me.proton.Authenticator",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "me.proton.Authenticator.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland rendering and a strict sandbox. Keeps your 2FA storage key isolated through the per-app Secret portal bridge, opens imports via system file dialogs without home folder access, and stays current automatically.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport direkt aus dem Quellcode für Intel-, AMD- und ARM-Computer mit nativer Wayland-Darstellung und strenger Sandbox gebaut. Isoliert deinen 2FA-Schlüssel über die App-eigene Secret-Portal-Brücke, nutzt System-Dateidialoge ohne Zugriff auf den persönlichen Ordner und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con renderizado nativo en Wayland y un entorno aislado estricto. Protege tu clave de almacenamiento 2FA mediante el puente aislado del portal Secret, abre importaciones con diálogos del sistema sin acceder a tu carpeta personal y se actualiza automáticamente.",
+      "fr": "Compilé depuis le code source sur Flatport pour ordinateurs Intel, AMD et ARM avec rendu Wayland natif et bac à sable strict. Isole votre clé de stockage 2FA via le pont dédié du portail Secret, ouvre les imports par les boîtes de dialogue système sans accès au dossier personnel et reste à jour automatiquement.",
+      "ja": "Intel・AMD・ARM 向けに Flatport でソースからビルドされ、ネイティブ Wayland 描画と厳格なサンドボックスに対応しています。アプリ専用の Secret ポータルブリッジで 2FA 保管鍵を分離し、ホームフォルダへの権限なしでファイル選択ダイアログからインポートでき、自動で最新に保たれます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스 코드부터 직접 빌드되어 네이티브 Wayland 렌더링과 엄격한 샌드박스를 제공합니다. 앱별 격리 Secret 포털 브리지로 2FA 저장 키를 보호하고, 홈 폴더 접근 없이 시스템 파일 대화상자로 토큰을 가져오며, 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源代码直接构建，提供原生 Wayland 渲染与严格沙盒隔离。通过按应用隔离的 Secret 门户桥接保护你的两步验证密钥，借助系统文件选择器导入数据而无需访问主目录，并自动保持版本更新。"
+    },
+    "screenshots": [
+      "screenshots/01-desktop-codes.png",
+      "screenshots/02-privacy-by-default.png",
+      "screenshots/03-cross-device-sync.png"
+    ]
+  }
+}

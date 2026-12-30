@@ -21,7 +21,6 @@ modules:
     post-install:
       - rm -f /app/share/icons/hicolor/scalable/apps/com.github.johnfactotum.Foliate.svg
       - rmdir --ignore-fail-on-non-empty -p /app/share/icons/hicolor/scalable/apps || true
-      - install -Dm644 COPYING /app/share/licenses/foliate/COPYING
     sources:
       - type: git
         url: https://github.com/johnfactotum/foliate.git

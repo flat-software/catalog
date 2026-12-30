@@ -1,0 +1,38 @@
+{
+  "summary": "Gestor de contraseñas y bóveda cifrada sin conexión",
+  "description": [
+    "KeePassXC es un gestor de contraseñas moderno y de código abierto que guarda nombres de usuario, contraseñas, llaves de acceso, códigos TOTP, archivos adjuntos y notas en una bóveda local KDBX cifrada. Creado con Qt6 y cifrado robusto Argon2 con AES-256 o ChaCha20, mantiene tus credenciales bajo tu control total sin depender de cuentas en la nube.",
+    "Incluye un generador configurable de contraseñas y frases de paso, informes de estado de la base de datos, búsqueda avanzada y etiquetas, uso compartido de grupos KeeShare, Autoescritura en Wayland mediante portales del escritorio y la herramienta de consola keepassxc-cli. Funciona en un entorno aislado sin acceso a la red y abre solo los archivos de bóveda que selecciones."
+  ],
+  "captions": [
+    "Vista principal de la bóveda con grupos, entradas, códigos de un solo uso y detalles",
+    "Generador de contraseñas y frases de paso con reglas de caracteres y medidor de entropía",
+    "Informe de salud de la base de datos que resalta contraseñas débiles y reutilizadas"
+  ],
+  "releases": {
+    "2.8.0": [
+      "• Se migró la aplicación de escritorio a Qt 6 con soporte nativo de Autoescritura en Wayland mediante portales de escritorio XDG",
+      "• Se añadieron atajos de teclado configurables, generación de claves SSH RSA, ECDSA y Ed25519, y desbloqueo rápido con Polkit en Linux",
+      "• Se incorporaron contadores de llaves de acceso y TOTP en las estadísticas y soporte de claves Wi-Fi y SSH al importador de Proton Pass",
+      "• Se corrigieron vulnerabilidades de seguridad en la importación KDB y mensajería del navegador y se mejoró la limpieza en memoria"
+    ],
+    "2.7.12": [
+      "• Se añadió soporte de TIMEOTP para Autoescritura y marcadores de posición junto con carpetas anidadas en la importación de Bitwarden",
+      "• Se actualizaron las respuestas de llaves de acceso con publicKey e indicadores de respaldo y se mostraron URL en el diálogo del navegador",
+      "• Se reforzó el manejo de configuraciones de OpenSSL y se sanearon los nombres de archivos adjuntos antes de guardarlos",
+      "• Se corrigió una condición de carrera de Autoescritura en Linux, la validación de URL con marcadores y fallos menores de temas"
+    ],
+    "2.7.11": [
+      "• Se añadió vista previa integrada de imágenes, HTML y Markdown, edición de texto para adjuntos y confirmación al combinar bases de datos",
+      "• Se añadió generación automática opcional de contraseñas en nuevas entradas, sincronización de grupos en KeeShare y búsqueda predefinida de TOTP",
+      "• Se activó por defecto el bloqueo tras 900 segundos de inactividad y se hicieron configurables las acciones de doble clic",
+      "• Se corrigieron posibles truncamientos al guardar directamente con llaves de hardware, bloqueos al iniciar con pestañas y limpieza del portapapeles al salir"
+    ],
+    "2.7.10": [
+      "• Se añadió importador de Proton Pass, compatibilidad con ajustes TOTP de KeePass2 y soporte de llaves de acceso al importar de Bitwarden",
+      "• Se añadieron diálogos para crear y previsualizar adjuntos, tamaño de fuente ajustable y colores e iconos propios en la vista de desbloqueo",
+      "• Se añadió generación de frases de paso en mayúsculas y minúsculas mezcladas, columnas de color y ruta de grupo y exportación HTML por CLI",
+      "• Se refactorizó el manejo de llaves de hardware para evitar bloqueos y se mejoró la recarga externa de bases de datos y la importación CSV"
+    ]
+  }
+}

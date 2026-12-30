@@ -1,0 +1,38 @@
+{
+  "summary": "Ende-zu-Ende-verschlüsselte E-Mail- und Kalender-Desktop-App aus der Schweiz",
+  "description": [
+    "Proton Mail ist eine quelloffene, Ende-zu-Ende-verschlüsselte E-Mail- und Kalender-Desktop-App aus der Schweiz. Nachrichten, Anhänge und Termine werden durch Zero-Access-Verschlüsselung geschützt, sodass nur du und die vorgesehenen Empfänger sie lesen können.",
+    "Arbeite in einer aufgeräumten Desktop-Umgebung, die Proton Mail und Proton Calendar mit nativen Desktop-Benachrichtigungen, hellem und dunklem Design, Postfach-Kategorien, eigenen Ordnern und Labels sowie passwortgeschützten E-Mails für externe Empfänger vereint.",
+    "Auf Basis von Open-Source-OpenPGP-Kryptografie mit integriertem Tracker-Blocker, Phishing-Schutz und Spam-Filter bleiben deine Gespräche ohne Werbung oder Profiling privat."
+  ],
+  "captions": [
+    "Proton-Mail-Postfach auf dem Desktop im Dunkelmodus mit verschlüsselten Konversationen und Ordnern",
+    "Integrierte Wochenansicht von Proton Calendar mit verschlüsselter Terminverwaltung",
+    "Verwaltung von Postfach-Kategorien und Benachrichtigungen je Kategorie"
+  ],
+  "releases": {
+    "1.17.0": [
+      "Electron-Laufzeitumgebung und Abhängigkeiten aktualisiert sowie Start- und Fensterverwaltung überarbeitet.",
+      "Zuverlässigkeit von Linux-Benachrichtigungen verbessert durch sicheres Überspringen nicht reagierender Benachrichtigungsdienste und Entfernen bidirektionaler Steuerzeichen.",
+      "Unterstützung zum direkten Öffnen von Proton-Meet-Links in Meet Desktop hinzugefügt und Übersetzungen aktualisiert."
+    ],
+    "1.16.1": [
+      "Sicherheitsbefunde in gebündelten JavaScript-Abhängigkeiten behoben.",
+      "Fehlerberichte und allgemeine Stabilität von Desktop-Sitzungen weiter verbessert."
+    ],
+    "1.16.0": [
+      "IPC-Kommunikation zwischen Renderer- und Hauptprozess auf vertrauenswürdige Quellen beschränkt.",
+      "Automatische Wiederherstellung bei hängenden Ladevorgängen hinzugefügt und Netzwerkfehlerdiagnose verbessert.",
+      "Prüfung für den Standard-mailto-Handler in die Menüleiste verschoben und Fehlerbehebung beim Laden lokaler Einstellungen verbessert."
+    ],
+    "1.14.0": [
+      "Build-Nummer sowie überarbeitete Hilfe- und Über-Bereiche für Linux hinzugefügt.",
+      "Tastenkürzel zum Vergrößern repariert und doppelte Vollbild-Tastenkürzel unter Linux verhindert.",
+      "Anmeldestatus direkt zwischen Mail-, Kalender- und Kontoansicht synchronisiert."
+    ],
+    "1.13.4": [
+      "Ereignisschleifen von Mail und Kalender beim Zurückkehren aus den Einstellungen sauber aktualisiert.",
+      "Dateiberechtigungen für lokale Konfigurationsspeicher verschärft und externe Link-Aufrufe auf erlaubte Protokolle begrenzt."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "summary": "Lecteur de musique moderne pour Jellyfin, Navidrome et Subsonic",
+  "description": [
+    "Feishin est un lecteur de musique de bureau open source conçu pour les bibliothèques auto-hébergées Jellyfin, Navidrome et OpenSubsonic. Parcourez vos albums, artistes, genres et listes de lecture dans une interface rapide et personnalisable adaptée aux grandes collections.",
+    "Écoutez votre musique avec le moteur audio MPV intégré ou le lecteur web, avec paroles synchronisées, égaliseur graphique, diffusion DLNA, éditeur de listes intelligentes Navidrome, scrobbling vers le serveur et commandes multimédias natives."
+  ],
+  "captions": [
+    "Accueil avec albums mis en avant, filtres par genre, listes de lecture et contrôles audio",
+    "Lecteur plein écran avec pochette d'album, paroles synchronisées, file d'attente et visualiseur",
+    "Éditeur de requêtes pour listes intelligentes avec règles personnalisées, tri et aperçu en direct"
+  ],
+  "releases": {
+    "1.17.0": [
+      "• Comportement d'édition unifié entre les listes intelligentes et les listes de lecture classiques.",
+      "• Correction de la réinitialisation du lecteur MPV après la mise en veille et des problèmes de zone de notification sous Linux.",
+      "• Correction des transitions en fondu enchaîné du lecteur web, de la barre de forme d'onde et du défilement rapide dans les tableaux."
+    ],
+    "1.16.0": [
+      "• Ajout de la diffusion DLNA locale et de la connexion rapide Jellyfin Quick Connect.",
+      "• Refonte du lecteur plein écran avec davantage de personnalisation et ajout des listes de lecture sur l'accueil.",
+      "• Refonte de Feishin Remote avec navigation dans la bibliothèque, gestion de la file d'attente et menus d'actions."
+    ],
+    "1.15.1": [
+      "• Correction des régressions de scrobbling sur les serveurs Jellyfin, Navidrome et Subsonic.",
+      "• Correction des commandes multimédias après l'arrêt de la lecture ou la fin de la file d'attente.",
+      "• Amélioration du style du formulaire de recherche de paroles et des réglages par défaut de l'éditeur de balises."
+    ],
+    "1.15.0": [
+      "• Ajout d'un éditeur local de balises et métadonnées accessible depuis le menu contextuel des morceaux et albums.",
+      "• Ajout du chargement de thèmes personnalisés depuis des fichiers, de la création de listes depuis la file d'attente et de raccourcis d'album.",
+      "• Amélioration du volume maximal MPV et correction du défilement lors du redimensionnement ou du réordonnancement des colonnes."
+    ],
+    "1.14.0": [
+      "• Ajout des paroles synchronisées façon karaoké OpenSubsonic ainsi que de l'affichage japonais en furigana et romaji.",
+      "• Ajout d'un égaliseur graphique et d'un compresseur avec préréglages, plus des contrôles musicaux de vitesse et de hauteur.",
+      "• Ajout du moteur jukebox OpenSubsonic et du changement de périphérique de sortie audio par clic droit."
+    ]
+  }
+}

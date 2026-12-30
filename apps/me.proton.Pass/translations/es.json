@@ -1,0 +1,42 @@
+{
+  "summary": "Gestor de contraseñas cifrado de código abierto, bóveda de passkeys y herramienta de alias",
+  "description": [
+    "Proton Pass es un gestor de contraseñas de código abierto con cifrado de extremo a extremo creado por el equipo detrás de Proton Mail y protegido por las leyes suizas de privacidad. Todos los campos de acceso, incluidos usuarios, sitios web, notas y metadatos, se cifran localmente antes de sincronizarse entre tus dispositivos.",
+    "Organiza accesos ilimitados, llaves de acceso, notas seguras, tarjetas de pago e identidades en bóvedas dedicadas. Genera contraseñas seguras, utiliza códigos TOTP 2FA integrados, comparte elementos o bóvedas de forma segura con familia y compañeros y mantén privada tu bandeja real con alias de correo.",
+    "Pass Monitor analiza contraseñas débiles o reutilizadas y te avisa sobre credenciales filtradas, mientras que el acceso sin conexión opcional te permite desbloquear y buscar en tus bóvedas sin internet."
+  ],
+  "captions": [
+    "Bóveda cifrada de escritorio con accesos guardados, contraseñas ocultas y códigos TOTP integrados",
+    "Compartición de bóvedas cifrada de extremo a extremo para familias y equipos",
+    "Inicio de sesión sin contraseña con gestión de llaves de acceso entre dispositivos",
+    "Alias de correo que reenvían mensajes mientras protegen tu dirección real"
+  ],
+  "releases": {
+    "1.46.0": [
+      "Los resultados de búsqueda en la bóveda ahora se ordenan por relevancia de forma predeterminada",
+      "Se amplió la importación de identidades para conservar todos los campos de 1Password, LastPass y NordPass",
+      "Se agregaron sugerencias inteligentes del correo de tu cuenta al completar campos de inicio de sesión",
+      "Se corrigió un error donde las notas importadas de LastPass se truncaban tras la primera línea"
+    ],
+    "1.45.0": [
+      "Los enlaces seguros recién creados ahora se copian automáticamente al portapapeles",
+      "Se agregó soporte de roles por bóveda para tokens de acceso y compatibilidad con el plan Pass Basic",
+      "Se corrigieron los ajustes de bloqueo que aparecían desactivados en pantallas pequeñas y el orden de carpetas de derecha a izquierda"
+    ],
+    "1.44.1": [
+      "Ahora es posible guardar nuevos alias de correo directamente pulsando Intro tras escribir el título",
+      "Correcciones de estabilidad y mejoras de mantenimiento para escritorio"
+    ],
+    "1.44.0": [
+      "Se agregó soporte de importación directa para bóvedas de mSecure",
+      "Se incorporó la opción de iniciar sesión en escritorio con credenciales directas o mediante el navegador predeterminado",
+      "Se mejoró la organización de carpetas y se conserva el estado expandido de las bóvedas al reiniciar",
+      "Ahora se puede excluir una comprobación de seguridad individual de un elemento en Pass Monitor"
+    ],
+    "1.43.0": [
+      "Se amplió la importación de carpetas desde Bitwarden, KeePass, LastPass, NordPass, Keeper y RoboForm",
+      "Se añadió un cuadro con código QR para conectar rápidamente las aplicaciones móviles",
+      "Se corrigió un error que impedía abrir elementos fijados fuera de las vistas seleccionadas"
+    ]
+  }
+}

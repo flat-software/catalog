@@ -1,0 +1,145 @@
+app-id: org.jeffvli.feishin
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: feishin
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.mpris.MediaPlayer2.Feishin
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+cleanup:
+  - /share/applications/mpv.desktop
+  - /share/icons/*/*/apps/mpv*
+  - /share/metainfo/mpv.metainfo.xml
+  - /share/bash-completion
+  - /share/doc
+  - /share/fish
+  - /share/zsh
+  - /include
+  - /lib/pkgconfig
+  - /lib/*.la
+
+modules:
+  - name: mpv
+    buildsystem: meson
+    config-opts:
+      - -Dbuildtype=release
+      - -Ddebug=false
+      - -Dstrip=true
+      - -Dbuild-date=false
+      - -Dmanpage-build=disabled
+    sources:
+      - type: git
+        url: https://github.com/mpv-player/mpv.git
+        tag: v0.41.0
+        commit: 41f6a645068483470267271e1d09966ca3b9f413
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+    post-install:
+      - install -Dm644 ../LICENSE.LGPL -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/mpv
+    modules:
+      - name: libplacebo
+        buildsystem: meson
+        config-opts:
+          - -Ddemos=false
+          - -Dshaderc=disabled
+        sources:
+          - type: git
+            url: https://github.com/haasn/libplacebo.git
+            tag: v7.360.1
+            commit: cee9b076f2c63104ccfd497fa79c39a867293ec4
+            x-checker-data:
+              type: git
+              tag-pattern: ^v([\d.]+)$
+        post-install:
+          - install -Dm644 ../LICENSE -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/libplacebo
+      - name: libass
+        config-opts:
+          - --enable-shared
+          - --disable-static
+        sources:
+          - type: git
+            url: https://github.com/libass/libass.git
+            tag: "0.17.5"
+            commit: 4a05d8127f525943ebf45fdc6497c9e665947f0d
+            x-checker-data:
+              type: git
+              tag-pattern: ^([\d.]+)$
+        post-install:
+          - install -Dm644 COPYING -t ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/libass
+
+  - name: feishin
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node24/bin:/run/build/feishin/pnpm/bin
+      env:
+        XDG_CACHE_HOME: /run/build/feishin/flatpak-node/cache
+        PNPM_CONFIG_STORE_DIR: /run/build/feishin/flatpak-node/pnpm-store
+        npm_config_nodedir: /usr/lib/sdk/node24
+    subdir: main
+    build-commands:
+      - ln -sf ../pnpm/bin/pnpm.cjs ../pnpm/bin/pnpm
+      - chmod +x ../pnpm/bin/pnpm
+      - pnpm install --frozen-lockfile --offline --config.trustLockfile=true
+      - pnpm run build
+      - |
+        set -euo pipefail
+        . ../flatpak-node/electron-builder-arch-args.sh
+        npx electron-builder --linux dir $ELECTRON_BUILDER_ARCH_ARGS --config.electronDist=../flatpak-node/cache/electron
+      - |
+        set -euo pipefail
+        build_dir="$(ls -d dist/linux*unpacked | head -n 1)"
+        test -d "$build_dir"
+        cp -a "$build_dir" /app/feishin
+        chmod -R u+w,a+rX,a-s /app/feishin
+        test -x /app/feishin/feishin
+        test -f /app/feishin/resources/app.asar
+        rm -f /app/feishin/resources/app-update.yml
+      - |
+        if command -v patch-electron-desktop-filename >/dev/null 2>&1 && [ -f /app/feishin/resources/app.asar ]; then
+          patch-electron-desktop-filename /app/feishin/resources/app.asar || true
+        fi
+      - install -Dm755 ../feishin.sh /app/bin/feishin
+      - install -Dm644 ../org.jeffvli.feishin.desktop /app/share/applications/org.jeffvli.feishin.desktop
+      - install -Dm644 ../org.jeffvli.feishin.metainfo.xml /app/share/metainfo/org.jeffvli.feishin.metainfo.xml
+      - install -Dm644 ../icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.jeffvli.feishin.png
+      - install -Dm644 ../icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.jeffvli.feishin.png
+    sources:
+      - type: git
+        url: https://github.com/jeffvli/feishin.git
+        dest: main
+        tag: v1.17.0
+        commit: 5c169aca8d550032c9aa6e8e2b9f624d03d42fec
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+      - type: archive
+        dest: pnpm
+        url: https://registry.npmjs.org/pnpm/-/pnpm-11.5.2.tgz
+        sha256: 749dc54fbd3dcde9e414baae32c177ca84770d3fcd69c8816d579adc3e6a2c99
+      - generated-sources.json
+      - type: file
+        path: feishin.sh
+      - type: file
+        path: org.jeffvli.feishin.desktop
+      - type: file
+        path: org.jeffvli.feishin.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

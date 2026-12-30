@@ -1,0 +1,124 @@
+app-id: me.proton.Pass
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: proton-pass
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.gnome.ScreenSaver
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --system-talk-name=org.freedesktop.login1
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: proton-pass
+    buildsystem: simple
+    build-options:
+      prepend-path: /usr/lib/sdk/node24/bin:/usr/lib/sdk/rust-stable/bin:/run/build/proton-pass/.bin:/run/build/proton-pass/node_modules/.bin
+      env:
+        HOME: /run/build/proton-pass
+        CI: "true"
+        SENTRY_CLI_SKIP_DOWNLOAD: "1"
+        RUSTUP_HOME: /usr/lib/sdk/rust-stable
+        CARGO_HOME: /run/build/proton-pass/cargo
+        CARGO_NET_OFFLINE: "true"
+        FLATPAK_ELECTRON_ZIP_DIR: /run/build/proton-pass/flatpak-node/cache/electron
+        XDG_CACHE_HOME: /run/build/proton-pass/flatpak-node/cache
+        npm_config_nodedir: /usr/lib/sdk/node24
+        NODE_ENV: production
+        SWC_NATIVE_BINDING_CACHE: /tmp/swc
+    build-commands:
+      - rm -f .npmrc
+      - install -Dm755 pnpm-exe/pnpm .bin/pnpm
+      - |
+        python3 -c "
+        import pathlib, re
+        text = pathlib.Path('pnpm-workspace.yaml').read_text()
+        text = re.sub(r'minimumReleaseAge:\s*\d+\s*\n', '', text)
+        text = re.sub(r'minimumReleaseAgeExclude:\s*\n(?:\s*-\s*.*\n)*', '', text)
+        text += '\ntrustLockfile: true\npmOnFail: ignore\n'
+        pathlib.Path('pnpm-workspace.yaml').write_text(text)
+        "
+      - pnpm --filter proton-pass-desktop... --filter @proton-pass-desktop/native... install --offline --frozen-lockfile --trust-lockfile --ignore-scripts
+      - |
+        mkdir -p applications/pass-desktop/native/.cargo
+        cat > applications/pass-desktop/native/.cargo/config.toml << 'CARGOEOF'
+        [source.crates-io]
+        replace-with = "vendored-sources"
+
+        [source.vendored-sources]
+        directory = "/run/build/proton-pass/cargo/vendor"
+        CARGOEOF
+      - cd applications/pass-desktop && pnpm run build:native
+      - cd applications/pass-desktop && pnpm exec electron-forge package
+      - |
+        case "$FLATPAK_ARCH" in
+          aarch64) ELECTRON_ARCH="arm64" ;;
+          x86_64)  ELECTRON_ARCH="x64" ;;
+          *) echo "Unsupported architecture ${FLATPAK_ARCH}" && exit 1 ;;
+        esac
+        rm -rf "${FLATPAK_DEST}/proton-pass"
+        cp -a "applications/pass-desktop/out/Proton Pass-linux-${ELECTRON_ARCH}" "${FLATPAK_DEST}/proton-pass"
+        test -x "${FLATPAK_DEST}/proton-pass/Proton Pass"
+        rm -f "${FLATPAK_DEST}/proton-pass/resources/app-update.yml" "${FLATPAK_DEST}/proton-pass/chrome-sandbox"
+      - patch-electron-desktop-filename "${FLATPAK_DEST}/proton-pass/resources/app.asar"
+      - install -Dm755 proton-pass.sh /app/bin/proton-pass
+      - install -Dm644 me.proton.Pass.desktop /app/share/applications/me.proton.Pass.desktop
+      - install -Dm644 me.proton.Pass.metainfo.xml /app/share/metainfo/me.proton.Pass.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/me.proton.Pass/LICENSE
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/me.proton.Pass.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/me.proton.Pass.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/me.proton.Pass-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/me.proton.Pass-dark.png
+    sources:
+      - type: git
+        url: https://github.com/ProtonMail/WebClients.git
+        tag: proton-pass@1.46.0
+        commit: f3dd084bcdceaae3e6d6101a2bd08d7e9168fdf5
+        x-checker-data:
+          type: json
+          url: https://proton.me/download/PassDesktop/linux/x64/version.json
+          version-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].Version
+          tag-query: '"proton-pass@" + (.Releases | map(select(.CategoryName == "Stable")) | .[0].Version)'
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.8.1.tgz
+        sha512: f1b0d9d2566509d8b6aef9c5ba5ec4620702ef329e5927bbeb2f09576a17a1b692f29f62f5de8f49fe8b80bb533347c8ed1f4e87878b09bbde5f2343326bd9fa
+        dest: pnpm-exe
+        only-arches:
+          - x86_64
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.8.1.tgz
+        sha512: ab8b3d6bd5f63b737d69e505a285b6e28acdaf1beedb4fa3c9550547945a9cf0aa38a28f06b82cda2cb0324041c75697924cdd593e78fe67f3f017bcb0995613
+        dest: pnpm-exe
+        only-arches:
+          - aarch64
+      - generated-sources.json
+      - cargo-sources.json
+      - type: patch
+        path: fix-native-build.patch
+      - type: patch
+        path: fix-forge-electron-cache.patch
+      - type: patch
+        path: fix-wayland-clipboard.patch
+      - type: file
+        path: proton-pass.sh
+      - type: file
+        path: me.proton.Pass.desktop
+      - type: file
+        path: me.proton.Pass.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

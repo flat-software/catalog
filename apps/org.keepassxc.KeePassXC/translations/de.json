@@ -1,0 +1,38 @@
+{
+  "summary": "Verschlüsselte Offline-Passwortverwaltung und Tresor",
+  "description": [
+    "KeePassXC ist ein moderner Open-Source-Passwortmanager, der Benutzernamen, Passwörter, Passkeys, TOTP-Codes, Anhänge und Notizen in einer verschlüsselten lokalen KDBX-Datenbank speichert. Mit Qt6 sowie starker Argon2- und AES-256- oder ChaCha20-Verschlüsselung bleiben deine sensiblen Zugangsdaten ohne Cloud-Konto vollständig unter deiner Kontrolle.",
+    "Enthält einen konfigurierbaren Passwort- und Passphrasengenerator, Sicherheitsberichte zur Datenbankprüfung, erweiterte Suche und Schlagwörter, KeeShare-Gruppenfreigabe, Wayland-Auto-Type über Desktop-Portale sowie das Kommandozeilenwerkzeug keepassxc-cli. Läuft in einer strengen Offline-Sandbox ohne Netzwerkzugriff und öffnet nur die Tresordateien, die du ausdrücklich auswählst."
+  ],
+  "captions": [
+    "Hauptansicht des Tresors mit Gruppen, Einträgen, Einmalcodes und Zugangsdetails",
+    "Passwort- und Passphrasengenerator mit Zeichenregeln und Entropieanzeige",
+    "Sicherheitsbericht der Datenbank zur Hervorhebung schwacher und doppelt verwendeter Passwörter"
+  ],
+  "releases": {
+    "2.8.0": [
+      "• Desktop-Anwendung auf Qt 6 umgestellt, mit nativem Wayland-Auto-Type über XDG-Desktop-Portale",
+      "• Konfigurierbare Tastenkürzel, SSH-Schlüsselerzeugung für RSA, ECDSA und Ed25519 sowie Polkit-Schnellentsperrung unter Linux hinzugefügt",
+      "• Passkey- und TOTP-Zähler in den Datenbankstatistiken ergänzt und den Proton-Pass-Importer um WLAN- und SSH-Schlüssel erweitert",
+      "• Sicherheitslücken beim Import alter KDB-Dateien und in der Browser-Kommunikation behoben sowie das Löschen entschlüsselter Daten im Speicher verbessert"
+    ],
+    "2.7.12": [
+      "• TIMEOTP-Unterstützung für Auto-Type und Eintragsplatzhalter sowie Unterstützung verschachtelter Ordner beim Bitwarden-Import hinzugefügt",
+      "• Passkey-Antworten um publicKey und Backup-Flags aktualisiert und URLs im Browser-Zugriffsdialog angezeigt",
+      "• Umgang mit OpenSSL-Konfigurationen gehärtet und Dateinamen von Anhängen vor dem Speichern bereinigt",
+      "• Race Condition bei Auto-Type unter Linux, Prüfung von URL-Platzhaltern und Darstellungsfehler in Themes behoben"
+    ],
+    "2.7.11": [
+      "• Inline-Vorschau für Bilder, HTML und Markdown sowie Textbearbeitung im Anhangsbetrachter und einen Bestätigungsdialog beim Zusammenführen ergänzt",
+      "• Optionale automatische Passwortgenerierung für neue Einträge, KeeShare-Gruppensynchronisation und eine vordefinierte Suche für TOTP-Einträge hinzugefügt",
+      "• Automatische Datenbanksperre nach 900 Sekunden Inaktivität standardmäßig aktiviert und Doppelklick-Aktionen konfigurierbar gemacht",
+      "• Mögliche Dateikürzung beim direkten Speichern mit Hardware-Schlüsseln, Start-Hänger mit mehreren Tabs und Zwischenablage-Bereinigung beim Beenden behoben"
+    ],
+    "2.7.10": [
+      "• Proton-Pass-Importer, Kompatibilität mit KeePass2-TOTP-Einstellungen und Passkey-Unterstützung für Bitwarden-Importe hinzugefügt",
+      "• Dialoge zum Erstellen und Ansehen von Anhängen, anpassbare Schriftgröße sowie individuelle Farben und Symbole für die Entsperransicht ergänzt",
+      "• Passphrasengenerierung mit gemischter Groß- und Kleinschreibung, Spalten für Hintergrundfarbe und Gruppenpfad sowie HTML-Export per CLI hinzugefügt",
+      "• Verwaltung von Hardware-Schlüsseln zur Vermeidung von Deadlocks überarbeitet und das Neuladen externer Datenbanken sowie den CSV-Import verbessert"
+    ]
+  }
+}

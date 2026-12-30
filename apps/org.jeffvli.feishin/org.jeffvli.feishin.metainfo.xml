@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.jeffvli.feishin</id>
+  <launchable type="desktop-id">org.jeffvli.feishin.desktop</launchable>
+  <name>Feishin</name>
+  <summary>Modern music player for Jellyfin, Navidrome, and Subsonic</summary>
+  <summary xml:lang="de">Moderner Musikplayer für Jellyfin, Navidrome und Subsonic</summary>
+  <summary xml:lang="es">Reproductor de música moderno para Jellyfin, Navidrome y Subsonic</summary>
+  <summary xml:lang="fr">Lecteur de musique moderne pour Jellyfin, Navidrome et Subsonic</summary>
+  <summary xml:lang="ja">Jellyfin、Navidrome、Subsonic 対応のモダンな音楽プレーヤー</summary>
+  <summary xml:lang="ko">Jellyfin, Navidrome, Subsonic용 모던 음악 플레이어</summary>
+  <summary xml:lang="zh-Hans">适用于 Jellyfin、Navidrome 与 Subsonic 的现代音乐播放器</summary>
+  <developer id="org.jeffvli">
+    <name>jeffvli</name>
+  </developer>
+  <url type="homepage">https://github.com/jeffvli/feishin</url>
+  <url type="bugtracker">https://github.com/jeffvli/feishin/issues</url>
+  <url type="vcs-browser">https://github.com/jeffvli/feishin</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Feishin is a modern open-source desktop music player built for self-hosted Jellyfin, Navidrome, and OpenSubsonic libraries. Browse albums, artists, genres, and playlists in a fast, customizable interface designed for large music collections.</p>
+    <p>Play your library with either the bundled MPV audio engine or the built-in web player, with synchronized lyrics, graphic equalizer, DLNA casting, Navidrome smart playlist editing, server scrobbling, and native desktop media controls.</p>
+    <p xml:lang="de">Feishin ist ein moderner Open-Source-Desktop-Musikplayer für selbst gehostete Jellyfin-, Navidrome- und OpenSubsonic-Bibliotheken. Durchsuche Alben, Künstler, Genres und Playlists in einer schnellen, anpassbaren Oberfläche für große Musiksammlungen.</p>
+    <p xml:lang="de">Spiele deine Musik wahlweise über die integrierte MPV-Audio-Engine oder den Web-Player ab, mit synchronisierten Liedtexten, grafischem Equalizer, DLNA-Wiedergabe, Navidrome-Smart-Playlist-Editor, Scrobbling und nativer Mediensteuerung.</p>
+    <p xml:lang="es">Feishin es un reproductor de música de escritorio de código abierto diseñado para bibliotecas autoalojadas de Jellyfin, Navidrome y OpenSubsonic. Explora álbumes, artistas, géneros y listas en una interfaz rápida y personalizable pensada para colecciones grandes.</p>
+    <p xml:lang="es">Reproduce tu biblioteca con el motor de audio MPV integrado o con el reproductor web, con letras sincronizadas, ecualizador gráfico, envío por DLNA, editor de listas inteligentes para Navidrome, scrobbling al servidor y controles multimedia nativos.</p>
+    <p xml:lang="fr">Feishin est un lecteur de musique de bureau open source conçu pour les bibliothèques auto-hébergées Jellyfin, Navidrome et OpenSubsonic. Parcourez vos albums, artistes, genres et listes de lecture dans une interface rapide et personnalisable adaptée aux grandes collections.</p>
+    <p xml:lang="fr">Écoutez votre musique avec le moteur audio MPV intégré ou le lecteur web, avec paroles synchronisées, égaliseur graphique, diffusion DLNA, éditeur de listes intelligentes Navidrome, scrobbling vers le serveur et commandes multimédias natives.</p>
+    <p xml:lang="ja">Feishin は、セルフホスト型の Jellyfin、Navidrome、OpenSubsonic ライブラリ向けに作られたオープンソースのデスクトップ音楽プレーヤーです。大規模な音楽コレクションでも快適に使える高速でカスタマイズ性の高い画面で、アルバム、アーティスト、ジャンル、プレイリストを自在に閲覧できます。</p>
+    <p xml:lang="ja">同梱の MPV オーディオエンジンまたは内蔵 Web プレーヤーで再生でき、同期歌詞、グラフィックイコライザー、DLNA キャスト、Navidrome スマートプレイリスト編集、サーバーへのスクロブル、ネイティブなデスクトップメディア操作に対応しています。</p>
+    <p xml:lang="ko">Feishin은 셀프 호스팅 Jellyfin, Navidrome, OpenSubsonic 라이브러리를 위한 오픈소스 데스크톱 음악 플레이어입니다. 방대한 음악 컬렉션에 맞춰 설계된 빠르고 자유롭게 꾸밀 수 있는 화면에서 앨범, 아티스트, 장르, 재생목록을 간편하게 탐색할 수 있습니다.</p>
+    <p xml:lang="ko">내장된 MPV 오디오 엔진이나 웹 플레이어로 라이브러리를 재생하며 동기화된 가사, 그래픽 이퀄라이저, DLNA 캐스팅, Navidrome 스마트 재생목록 편집, 서버 스크로블링, 네이티브 데스크톱 미디어 제어를 지원합니다.</p>
+    <p xml:lang="zh-Hans">Feishin 是一款面向自托管 Jellyfin、Navidrome 与 OpenSubsonic 曲库的现代开源桌面音乐播放器。专为大型音乐收藏打造，提供流畅且高度可定制的界面，轻松浏览专辑、艺术家、流派与歌单。</p>
+    <p xml:lang="zh-Hans">支持内置 MPV 音频引擎与网页播放器双后端，具备同步歌词、图形均衡器、DLNA 投屏、Navidrome 智能歌单编辑、听歌记录同步与原生桌面媒体控制功能。</p>
+  </description>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Player</category>
+    <category>Music</category>
+  </categories>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <caption>Home dashboard with featured albums, genre filters, playlists, and playback controls</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.jeffvli.feishin/screenshots/01-home.png</image>
+      <caption xml:lang="de">Startseite mit hervorgehobenen Alben, Genrefiltern, Playlists und Wiedergabesteuerung</caption>
+      <caption xml:lang="es">Panel de inicio con álbumes destacados, filtros de género, listas y controles de reproducción</caption>
+      <caption xml:lang="fr">Accueil avec albums mis en avant, filtres par genre, listes de lecture et contrôles audio</caption>
+      <caption xml:lang="ja">おすすめアルバム、ジャンルフィルター、プレイリスト、再生コントロールを備えたホーム画面</caption>
+      <caption xml:lang="ko">추천 앨범, 장르 필터, 재생목록, 재생 제어 막대가 있는 홈 대시보드</caption>
+      <caption xml:lang="zh-Hans">包含精选专辑、流派筛选、歌单列表与播放控制的首页视图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Full-screen player with album artwork, synchronized lyrics, queue, and visualizer tabs</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.jeffvli.feishin/screenshots/02-fullscreen-player.png</image>
+      <caption xml:lang="de">Vollbildplayer mit Albumcover, synchronisierten Liedtexten, Warteschlange und Visualizer</caption>
+      <caption xml:lang="es">Reproductor a pantalla completa con carátula, letras sincronizadas, cola y visualizador</caption>
+      <caption xml:lang="fr">Lecteur plein écran avec pochette d'album, paroles synchronisées, file d'attente et visualiseur</caption>
+      <caption xml:lang="ja">アルバムアートワーク、同期歌詞、再生キュー、ビジュアライザータブを備えた全画面プレーヤー</caption>
+      <caption xml:lang="ko">앨범 아트워크, 동기화된 가사, 대기열, 비주얼라이저 탭이 있는 전체 화면 플레이어</caption>
+      <caption xml:lang="zh-Hans">带有专辑封面、同步歌词、播放队列与可视化标签页的全屏播放器</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Smart playlist query editor with custom rules, sorting, and live track preview</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.jeffvli.feishin/screenshots/03-smart-playlist.png</image>
+      <caption xml:lang="de">Smart-Playlist-Abfrageeditor mit eigenen Regeln, Sortierung und Live-Vorschau</caption>
+      <caption xml:lang="es">Editor de consultas para listas inteligentes con reglas personalizadas, ordenación y vista previa</caption>
+      <caption xml:lang="fr">Éditeur de requêtes pour listes intelligentes avec règles personnalisées, tri et aperçu en direct</caption>
+      <caption xml:lang="ja">独自ルール、並び替え、リアルタイムプレビューを備えたスマートプレイリスト編集画面</caption>
+      <caption xml:lang="ko">사용자 지정 규칙, 정렬, 실시간 트랙 미리보기를 갖춘 스마트 재생목록 편집기</caption>
+      <caption xml:lang="zh-Hans">支持自定义规则、排序方式与实时曲目预览的智能歌单查询编辑器</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="1.17.0" date="2026-09-15">
+      <url type="details">https://github.com/jeffvli/feishin/releases/tag/v1.17.0</url>
+      <description>
+        <ul>
+          <li>Unified playlist editing behavior across smart playlists and standard playlists.</li>
+          <li xml:lang="de">Einheitliches Bearbeitungsverhalten für Smart-Playlists und reguläre Playlists eingeführt.</li>
+          <li xml:lang="es">Se unificó la edición entre listas inteligentes y listas de reproducción estándar.</li>
+          <li xml:lang="fr">Comportement d'édition unifié entre les listes intelligentes et les listes de lecture classiques.</li>
+          <li xml:lang="ja">スマートプレイリストと通常プレイリストの編集操作を統一しました。</li>
+          <li xml:lang="ko">스마트 재생목록과 일반 재생목록의 편집 동작을 일관되게 통합했습니다.</li>
+          <li xml:lang="zh-Hans">统一了智能歌单与普通歌单的编辑交互方式。</li>
+          <li>Fixed MPV player reinitialization after system wake and resolved Linux system tray and minimize-to-tray issues.</li>
+          <li xml:lang="de">Neuinitialisierung des MPV-Players nach dem Aufwachen aus dem Ruhezustand sowie Linux-Tray-Probleme behoben.</li>
+          <li xml:lang="es">Se corrigió la reinicialización de MPV tras suspender el equipo y problemas con la bandeja del sistema en Linux.</li>
+          <li xml:lang="fr">Correction de la réinitialisation du lecteur MPV après la mise en veille et des problèmes de zone de notification sous Linux.</li>
+          <li xml:lang="ja">スリープ復帰後の MPV プレーヤー再初期化と Linux システムトレイおよびトレイ最小化の不具合を修正しました。</li>
+          <li xml:lang="ko">절전 해제 후 MPV 플레이어 재초기화 문제와 리눅스 시스템 트레이 및 트레이 최소화 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复系统休眠唤醒后 MPV 播放器未能重新初始化，以及 Linux 系统托盘与最小化到托盘问题。</li>
+          <li>Fixed web player crossfade transitions, waveform seekbar errors, and fast-scroll stability in item tables.</li>
+          <li xml:lang="de">Fehler bei Crossfade-Übergängen im Web-Player, bei der Wellenform-Suchleiste und beim schnellen Scrollen in Tabellen behoben.</li>
+          <li xml:lang="es">Se resolvieron fallos en el fundido cruzado del reproductor web, la barra de onda y el desplazamiento rápido en tablas.</li>
+          <li xml:lang="fr">Correction des transitions en fondu enchaîné du lecteur web, de la barre de forme d'onde et du défilement rapide dans les tableaux.</li>
+          <li xml:lang="ja">Web プレーヤーのクロスフェード遷移、波形シークバーのエラー、テーブル高速スクロール時の安定性を修正しました。</li>
+          <li xml:lang="ko">웹 플레이어 크로스페이드 전환, 파형 탐색 막대 오류, 항목 표 빠른 스크롤 안정성을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复网页播放器淡入淡出过渡异常、波形进度条报错及列表快速滚动时的稳定性问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.16.0" date="2026-09-14">
+      <url type="details">https://github.com/jeffvli/feishin/releases/tag/v1.16.0</url>
+      <description>
+        <ul>
+          <li>Added local DLNA casting support and Jellyfin Quick Connect authentication.</li>
+          <li xml:lang="de">Unterstützung für lokales DLNA-Casting sowie Jellyfin Quick Connect hinzugefügt.</li>
+          <li xml:lang="es">Se añadió soporte para transmisión DLNA local y autenticación con Jellyfin Quick Connect.</li>
+          <li xml:lang="fr">Ajout de la diffusion DLNA locale et de la connexion rapide Jellyfin Quick Connect.</li>
+          <li xml:lang="ja">ローカル DLNA キャスト機能と Jellyfin Quick Connect 認証を追加しました。</li>
+          <li xml:lang="ko">로컬 DLNA 캐스팅 지원과 Jellyfin Quick Connect 인증을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增本地 DLNA 设备投屏支持与 Jellyfin Quick Connect 快速连接登录。</li>
+          <li>Redesigned the full-screen player with expanded customization options and added playlists to the home page.</li>
+          <li xml:lang="de">Vollbildplayer mit erweiterten Anpassungsoptionen neu gestaltet und Playlists zur Startseite hinzugefügt.</li>
+          <li xml:lang="es">Se rediseñó el reproductor a pantalla completa con más personalización y se añadió una sección de listas al inicio.</li>
+          <li xml:lang="fr">Refonte du lecteur plein écran avec davantage de personnalisation et ajout des listes de lecture sur l'accueil.</li>
+          <li xml:lang="ja">カスタマイズ性を高めた新デザインの全画面プレーヤーを導入し、ホーム画面にプレイリスト欄を追加しました。</li>
+          <li xml:lang="ko">맞춤 설정 옵션이 확장된 새 전체 화면 플레이어를 도입하고 홈 화면에 재생목록 섹션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">全新设计全屏播放器并提供更多自定义选项，同时在首页新增歌单分区。</li>
+          <li>Overhauled Feishin Remote with library browsing, queue management, and action sheets.</li>
+          <li xml:lang="de">Feishin Remote mit Bibliotheksansicht, Warteschlangenverwaltung und Aktionsmenüs grundlegend überarbeitet.</li>
+          <li xml:lang="es">Se renovó Feishin Remote con exploración de biblioteca, gestión de cola y menús de acciones.</li>
+          <li xml:lang="fr">Refonte de Feishin Remote avec navigation dans la bibliothèque, gestion de la file d'attente et menus d'actions.</li>
+          <li xml:lang="ja">Feishin Remote を刷新し、ライブラリ閲覧、再生キュー管理、アクションシートに対応しました。</li>
+          <li xml:lang="ko">라이브러리 탐색, 대기열 관리, 액션 시트를 포함해 Feishin Remote를 전면 개편했습니다.</li>
+          <li xml:lang="zh-Hans">全面重构 Feishin Remote，新增曲库浏览、队列管理与操作菜单。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.1" date="2026-07-19">
+      <url type="details">https://github.com/jeffvli/feishin/releases/tag/v1.15.1</url>
+      <description>
+        <ul>
+          <li>Fixed scrobbling regressions for Jellyfin, Navidrome, and Subsonic servers.</li>
+          <li xml:lang="de">Regressionen beim Scrobbling für Jellyfin-, Navidrome- und Subsonic-Server behoben.</li>
+          <li xml:lang="es">Se corrigieron regresiones de scrobbling en servidores Jellyfin, Navidrome y Subsonic.</li>
+          <li xml:lang="fr">Correction des régressions de scrobbling sur les serveurs Jellyfin, Navidrome et Subsonic.</li>
+          <li xml:lang="ja">Jellyfin、Navidrome、Subsonic サーバーへのスクロブル送信におけるリグレッションを修正しました。</li>
+          <li xml:lang="ko">Jellyfin, Navidrome, Subsonic 서버의 스크로블링 회귀 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复 Jellyfin、Navidrome 与 Subsonic 服务器听歌记录提交回退问题。</li>
+          <li>Fixed media session handlers after stopping playback or reaching the end of the queue.</li>
+          <li xml:lang="de">Media-Session-Steuerung nach dem Stoppen der Wiedergabe oder am Ende der Warteschlange repariert.</li>
+          <li xml:lang="es">Se solucionó el fallo de los controles multimedia al detener la reproducción o terminar la cola.</li>
+          <li xml:lang="fr">Correction des commandes multimédias après l'arrêt de la lecture ou la fin de la file d'attente.</li>
+          <li xml:lang="ja">再生停止後やキュー終了後にメディアセッション操作が機能しなくなる問題を修正しました。</li>
+          <li xml:lang="ko">재생 정지나 대기열 종료 후 미디어 세션 제어가 중단되는 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复停止播放或到达队列末尾后媒体会话控制失效的问题。</li>
+          <li>Improved lyrics search form styling and refined tag editor default settings.</li>
+          <li xml:lang="de">Darstellung der Liedtextsuche verbessert und Standardwerte im Tag-Editor verfeinert.</li>
+          <li xml:lang="es">Se mejoró el estilo de la búsqueda de letras y los valores predeterminados del editor de etiquetas.</li>
+          <li xml:lang="fr">Amélioration du style du formulaire de recherche de paroles et des réglages par défaut de l'éditeur de balises.</li>
+          <li xml:lang="ja">歌詞検索フォームの表示スタイルを改善し、タグエディターの初期設定を調整しました。</li>
+          <li xml:lang="ko">가사 검색 양식 스타일을 개선하고 태그 편집기 기본 설정을 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">优化歌词搜索表单样式并调整标签编辑器的默认设置。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.0" date="2026-07-19">
+      <url type="details">https://github.com/jeffvli/feishin/releases/tag/v1.15.0</url>
+      <description>
+        <ul>
+          <li>Added a local file tag and metadata editor accessible from song and album context menus.</li>
+          <li xml:lang="de">Lokalen Tag- und Metadaten-Editor über die Kontextmenüs von Titeln und Alben hinzugefügt.</li>
+          <li xml:lang="es">Se añadió un editor local de etiquetas y metadatos accesible desde los menús contextuales de canciones y álbumes.</li>
+          <li xml:lang="fr">Ajout d'un éditeur local de balises et métadonnées accessible depuis le menu contextuel des morceaux et albums.</li>
+          <li xml:lang="ja">楽曲やアルバムのコンテキストメニューから開けるローカルファイルのタグおよびメタデータエディターを追加しました。</li>
+          <li xml:lang="ko">곡 및 앨범 컨텍스트 메뉴에서 열 수 있는 로컬 파일 태그 및 메타데이터 편집기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增本地音频文件标签与元数据编辑器，可从歌曲和专辑右键菜单直接打开。</li>
+          <li>Added custom theme loading from files, playlist creation directly from the play queue, and album-jump shortcuts.</li>
+          <li xml:lang="de">Laden eigener Themes aus Dateien, Erstellen von Playlists direkt aus der Warteschlange und Albumsprung-Kürzel ergänzt.</li>
+          <li xml:lang="es">Se añadió la carga de temas personalizados desde archivos, creación de listas desde la cola y atajos para cambiar de álbum.</li>
+          <li xml:lang="fr">Ajout du chargement de thèmes personnalisés depuis des fichiers, de la création de listes depuis la file d'attente et de raccourcis d'album.</li>
+          <li xml:lang="ja">ファイルからのカスタムテーマ読み込み、再生キューからのプレイリスト作成、アルバム単位の移動ショートカットを追加しました。</li>
+          <li xml:lang="ko">파일 기반 사용자 지정 테마 불러오기, 재생 대기열에서 재생목록 만들기, 앨범 단위 이동 단축키를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">支持从文件加载自定义主题、直接从播放队列创建歌单以及按专辑跳转快捷键。</li>
+          <li>Improved MPV maximum volume handling and fixed table scrolling on column resize and reorder.</li>
+          <li xml:lang="de">Umgang mit der maximalen MPV-Lautstärke verbessert und Scrollfehler beim Ändern und Umsortieren von Spalten behoben.</li>
+          <li xml:lang="es">Se mejoró el límite máximo de volumen de MPV y se corrigió el desplazamiento al redimensionar o reordenar columnas.</li>
+          <li xml:lang="fr">Amélioration du volume maximal MPV et correction du défilement lors du redimensionnement ou du réordonnancement des colonnes.</li>
+          <li xml:lang="ja">MPV の最大音量設定への追従を改善し、列の幅変更や並び替え時のテーブルスクロール不具合を修正しました。</li>
+          <li xml:lang="ko">MPV 최대 볼륨 제한 처리를 개선하고 열 크기 조정 및 순서 변경 시 표 스크롤 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">改进 MPV 最大音量限制处理，并修复调整列宽与列顺序后的表格滚动异常。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.14.0" date="2026-07-12">
+      <url type="details">https://github.com/jeffvli/feishin/releases/tag/v1.14.0</url>
+      <description>
+        <ul>
+          <li>Added OpenSubsonic karaoke-style time-synced lyrics plus Japanese Furigana and Romaji lyrics display.</li>
+          <li xml:lang="de">Zeitlich synchronisierte OpenSubsonic-Karaoke-Liedtexte sowie japanische Furigana- und Romaji-Anzeige hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron letras sincronizadas estilo karaoke de OpenSubsonic y visualización de furigana y romaji en japonés.</li>
+          <li xml:lang="fr">Ajout des paroles synchronisées façon karaoké OpenSubsonic ainsi que de l'affichage japonais en furigana et romaji.</li>
+          <li xml:lang="ja">OpenSubsonic のカラオケ形式タイムシンク歌詞と日本語のふりがなおよびローマ字表示を追加しました。</li>
+          <li xml:lang="ko">OpenSubsonic 노래방 스타일 시간 동기화 가사와 일본어 후리가나 및 로마자 가사 표시를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 OpenSubsonic 逐字卡拉 OK 同步歌词，以及日语假名注音与罗马音歌词显示。</li>
+          <li>Added a graphic equalizer and compressor with presets, plus musical speed and pitch controls.</li>
+          <li xml:lang="de">Grafischen Equalizer und Kompressor mit Presets sowie musikalische Geschwindigkeits- und Tonhöhenregler ergänzt.</li>
+          <li xml:lang="es">Se incluyó un ecualizador gráfico y compresor con preajustes, además de controles de velocidad y tono musical.</li>
+          <li xml:lang="fr">Ajout d'un égaliseur graphique et d'un compresseur avec préréglages, plus des contrôles musicaux de vitesse et de hauteur.</li>
+          <li xml:lang="ja">プリセット付きグラフィックイコライザーとコンプレッサー、さらに音楽的な再生速度とピッチ調整機能を追加しました。</li>
+          <li xml:lang="ko">프리셋이 포함된 그래픽 이퀄라이저와 컴프레서, 음악적 재생 속도 및 음높이 제어 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增带预设的图形均衡器与压缩器，以及音乐播放速度与音调调节控制。</li>
+          <li>Added OpenSubsonic jukebox engine support and right-click audio output device switching.</li>
+          <li xml:lang="de">OpenSubsonic-Jukebox-Engine und Wechsel des Audioausgabegeräts per Rechtsklick hinzugefügt.</li>
+          <li xml:lang="es">Se añadió soporte para el motor jukebox de OpenSubsonic y cambio rápido de dispositivo de salida con clic derecho.</li>
+          <li xml:lang="fr">Ajout du moteur jukebox OpenSubsonic et du changement de périphérique de sortie audio par clic droit.</li>
+          <li xml:lang="ja">OpenSubsonic ジュークボックスエンジン対応と音量アイコンの右クリックによる出力デバイス切替を追加しました。</li>
+          <li xml:lang="ko">OpenSubsonic 주크박스 엔진 지원과 볼륨 아이콘 우클릭 오디오 출력 장치 전환을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 OpenSubsonic 点唱机播放引擎支持，并支持右键音量图标切换音频输出设备。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

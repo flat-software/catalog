@@ -1,0 +1,35 @@
+{
+  "summary": "Autenticador 2FA TOTP de código abierto y cifrado de extremo a extremo de Proton",
+  "description": [
+    "Proton Authenticator es una aplicación gratuita y de código abierto de autenticación en dos pasos (2FA) de Proton que genera contraseñas temporales basadas en tiempo (TOTP) para tus cuentas en línea con privacidad predeterminada.",
+    "Úsala totalmente sin conexión como bóveda TOTP local sin cuenta, o inicia sesión con una cuenta gratuita de Proton para disfrutar de sincronización cifrada de extremo a extremo y copias de seguridad cifradas automáticas en Linux, Windows, macOS, Android e iOS.",
+    "Importa tokens 2FA existentes desde otras aplicaciones de autenticación, organiza y busca tus códigos rápidamente, protege el acceso con un bloqueo de aplicación y exporta copias de seguridad cifradas cuando lo necesites."
+  ],
+  "captions": [
+    "Gestiona y busca tus códigos 2FA TOTP de forma clara en escritorio y dispositivos móviles",
+    "Autenticación en dos pasos centrada en la privacidad con generación sin conexión y cifrado local",
+    "Sincronización y copias de seguridad opcionales con cifrado de extremo a extremo en todos tus dispositivos"
+  ],
+  "releases": {
+    "1.1.7": [
+      "Se corrigió el acceso al llavero en KDE Plasma.",
+      "Se corrigió el selector de archivos de importación que no se abría dentro de entornos Flatpak.",
+      "Se actualizaron las dependencias de la aplicación y de seguridad."
+    ],
+    "1.1.6": [
+      "Se añadió un polyfill de JavaScript para mejorar la compatibilidad con versiones anteriores de WebView."
+    ],
+    "1.1.5": [
+      "Se corrigió un cierre inesperado de WebKitGTK en Linux al iniciar sesión o configurar un bloqueo por contraseña.",
+      "Se actualizaron las dependencias del framework Tauri."
+    ],
+    "1.1.4": [
+      "Se corrigió un caso límite que podía crear entradas duplicadas en el llavero."
+    ],
+    "1.1.3": [
+      "Se migraron las copias de seguridad locales automáticas a cifrado de extremo a extremo.",
+      "Se corrigió un cierre inesperado provocado por errores al generar códigos.",
+      "Se corrigió la limpieza automática de copias de seguridad antiguas."
+    ]
+  }
+}
