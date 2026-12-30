@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>sh.ppy.osu</id>
   <launchable type="desktop-id">sh.ppy.osu.desktop</launchable>
@@ -168,8 +168,92 @@
         </ul>
       </description>
     </release>
+    <release version="2026.1117.0-lazer" date="2026-11-17">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.1117.0-lazer</url>
+      <description>
+        <ul>
+          <li>Move matchmaking pool fetching to QueueController</li>
+          <li>Add store component for ranked play division data</li>
+          <li>Update framework</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.1115.0-lazer" date="2026-11-15">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.1115.0-lazer</url>
+      <description>
+        <ul>
+          <li>Fix radians/degrees mismatch in static storyboard rotation commands decode and encode</li>
+          <li>Prevent /watch command from spectating the local user</li>
+          <li>Fix ConfirmExitDialog localisation</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.1005.0-lazer" date="2026-10-05">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.1005.0-lazer</url>
+      <description>
+        <p>Upstream release 2026.1005.0-lazer.</p>
+      </description>
+    </release>
+    <release version="2026.921.0-lazer" date="2026-09-21">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.921.0-lazer</url>
+      <description>
+        <ul>
+          <li>Hotfix to fix startup crashes for some users on windows.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.920.0-lazer" date="2026-09-20">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.920.0-lazer</url>
+      <description>
+        <ul>
+          <li>Implement legacy bar hit error meter</li>
+          <li>RankedPlay / Quickplay queue NullReferenceException</li>
+          <li>Move inlined usages of "stable magic ratio" to constant</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.804.2-lazer" date="2026-08-04">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.804.2-lazer</url>
+      <description>
+        <ul>
+          <li>Replace objectList by calculating reduced note count during processing</li>
+          <li>Show informational note when running non-stable release</li>
+          <li>Fix accuracy and combo proportions being back-to-front in mania standardised score conversion algorithm</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.726.0-lazer" date="2026-07-26">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.726.0-lazer</url>
+      <description>
+        <ul>
+          <li>Clamp pp score params where possible</li>
+          <li>Make Mania mods "Invert" and "No Release" mutually incompatible</li>
+          <li>Unify right toolbox velocity control with difficulty pieces</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.711.0-lazer" date="2026-07-10">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.711.0-lazer</url>
+      <description>
+        <ul>
+          <li>Add localisation support to various context menus</li>
+          <li>Use markdown container for changelog entry description</li>
+          <li>Add localisation support to SoloSpectatorScreen</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.624.0-lazer" date="2026-06-24">
+      <url type="details">https://github.com/ppy/osu/releases/tag/2026.624.0-lazer</url>
+      <description>
+        <ul>
+          <li>Prevent legacy beatmap encoder from outputting kiai time flag on first control point of beatmap</li>
+          <li>Implement legacy skin encoder</li>
+          <li>Add localisation support to various pluralisable strings</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>ar</lang>
     <lang>be</lang>
     <lang>bg</lang>

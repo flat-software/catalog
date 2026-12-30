@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.pdfcraft</id>
   <launchable type="desktop-id">ai.storyteller.pdfcraft.desktop</launchable>
@@ -98,8 +98,144 @@
         <p xml:lang="zh-Hans">PdfCraft v0.23.2 恢复了对希腊文和西里尔文文本的编辑支持，稳妥保留表单与 OCR 修改内容，新增 F11 全屏编辑工作区，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
+    <release version="0.23.1" date="2026-12-01">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.23.1</url>
+      <description>
+        <ul>
+          <li>PdfCraft 0.23.1 updates the Windows installer, restores floating page scrollbars and fixes edits that could disappear when you clicked away.</li>
+          <li>The x64 and Arm64 installers remove the PowerShell action that triggered Microsoft Defender alerts while refreshing PDF file associations. Upgrading from 0.23.0 can still run...</li>
+          <li>Older GPUs that expose only OpenGL now use the native OpenGL renderer. On Windows 10, that renderer uses the system title bar to align clicks with the controls on screen. The...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-11-30">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.23.0</url>
+      <description>
+        <ul>
+          <li>PdfCraft 0.23.0 improves desktop workflows, PDF editing and automation.</li>
+          <li>Restored macOS Finder/Open With/Dock opening, command-palette actions and toolbar icons.</li>
+          <li>Improved tab groups, split panes, attachment handling, text layout and highlighting.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-11-23">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.22.0</url>
+      <description>
+        <ul>
+          <li>Print colour management: the app converts printed pictures into a printer profile</li>
+          <li>fix(render): an RGB colour in an isolated DeviceCMYK group blends in CMYK, as its ink</li>
+          <li>prc: rebuild compressed tessellations whose normals are recalculated</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.21.1</url>
+      <description>
+        <ul>
+          <li>ci: run Harden-Runner on every job</li>
+          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
+          <li>fix(sign): a widget removed from a page's inline Annots is not a comment change</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Fix main's Windows build: xtask's temp folder builder is mutable only on Unix</li>
+          <li>Land renderer patches, layer auto state, auto-tag artifacts, export clips and print page lookup (#3969, #4393, #4396, #4410, #4433, #4459, #4159, #5075, #5973)</li>
+          <li>fix(a11y): mark vector graphics and images as artifacts in autotagtext</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>perf(cos): an object that can't be read is searched for once, not on every read</li>
+          <li>M3: copy keeps formatting as HTML (Copy with formatting)</li>
+          <li>Add text: gray or CMYK colour, painted with g or k</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>fix(ui): size the whole-page raster allowance to the pages on screen</li>
+          <li>fix(ui): continuous view renders the pages ahead of the scroll</li>
+          <li>Scroll: smooth wheel bursts and preserve precise movement</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.2" date="2026-11-05">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.18.2</url>
+      <description>
+        <p>Upstream release 0.18.2.</p>
+      </description>
+    </release>
+    <release version="0.18.1" date="2026-11-04">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.18.1</url>
+      <description>
+        <ul>
+          <li>fix(ui): prevent wheel lockup at edge in non-continuous view</li>
+          <li>fix(redact): rewritten form XObjects drop /PCAdded</li>
+          <li>fix(redact): structure titles go with the descriptions of removed content</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>M2: a reference in a colour space or array isn't lost: Indexed tables, Pattern spaces, /Decode, /W and functions</li>
+          <li>fix(render): a JBIG2 page's segments are bounded in what they hold and refer to (hayro-jbig2 patches 5 to 9, hayro-syntax 29)</li>
+          <li>Reject signed and empty arcs in tryoid</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and asset docs</li>
+          <li>Draft: Add Flatpak OCI image build and GHCR packaging helper</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.1" date="2026-10-31">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.16.1</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Issue #2368: flattening keeps a NoRotate widget upright on a rotated page</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Reject non-hex characters in XFA image hash parsing</li>
+          <li>Fix AFNumber format printing "inf" for large finite values</li>
+          <li>Reject '+' as a hex digit in FormCalc url Decode escapes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-10-25">
+      <url type="details">https://github.com/storytold/pdfcraft/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>fix(cos): one decode budget per page walk, so repeated stream references cannot multiply decoding</li>
+          <li>fix(cos, content, filters, crypt, model, render, print, a11y): bound the work that repeated keys, streams and page values multiply</li>
+          <li>fix(limits): bound the decoding and listing work that repeated references and small inputs multiply</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bg</lang>

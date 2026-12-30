@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.texturecraft</id>
   <launchable type="desktop-id">ai.storyteller.texturecraft.desktop</launchable>
@@ -112,8 +112,134 @@
         <p xml:lang="zh-Hans">TextureCraft v0.7.4 新增独立自动保存副本恢复、多材质集烘焙设置批量编辑、资源拖拽导入、可自定义视口缩放与快捷键，以及更快的 GPU 加速打包 glTF ORM 导出。</p>
       </description>
     </release>
+    <release version="0.7.3" date="2026-12-10">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.3</url>
+      <description>
+        <ul>
+          <li>Large projects open about 8x as fast</li>
+          <li>Show GPU cache usage in the status bar</li>
+          <li>Small-heap Vulkan GPUs no longer crash, a GPU driver reset saves and restarts, and seam-padded sets composite on the GPU</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.7.2" date="2026-12-08">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.2</url>
+      <description>
+        <ul>
+          <li>Integration batch integration-texturecraft-20261207-2 by @autocraft-bot[bot] in</li>
+          <li>fix(texturecraft-cli): redact the control token in McpArgs Debug output</li>
+          <li>fix(automation): log RPC errors instead of dropping them</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.7.1" date="2026-12-07">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.1</url>
+      <description>
+        <ul>
+          <li>feat(automation): agents in the open window without the AI-MCP flag, and MCP setup with the CLI in the docs</li>
+          <li>Smooth out 8K painting, masking and filter edits with GPU layer caching and fix full-resolution previews</li>
+          <li>Add a portable playbook for project-wide optimization refactors</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.7.0" date="2026-12-06">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.0</url>
+      <description>
+        <ul>
+          <li>Add an offset slider to mesh-map generators</li>
+          <li>Migrate TextureCraft UI translations to shared craft-i18n</li>
+          <li>fix(engine): reject unparseable colour parameters with an error</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.6.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.6.1</url>
+      <description>
+        <ul>
+          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
+          <li>CI: nightly release dry run</li>
+          <li>Fix Flatpak updates and bump to 0.6.1</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.6.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.6.0</url>
+      <description>
+        <ul>
+          <li>docs: add SonarCloud badge to README</li>
+          <li>Tidy the Shader, Display, History and Log panels</li>
+          <li>Updated helpful PR guide to be more defense against memory leakages</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.5.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.5.0</url>
+      <description>
+        <ul>
+          <li>Bake: curvature from the normal map follows the surface, with one band per edge</li>
+          <li>Right-click in a view opens the Properties panel's contents at the cursor</li>
+          <li>Bake curvature from the mesh by default</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.4.0</url>
+      <description>
+        <ul>
+          <li>Little helper for AGENTS.md to prevent any application name leakage</li>
+          <li>Pass the Linux signing key to the release workflow</li>
+          <li>Recover older projects with incompatible bake settings</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.3.2" date="2026-11-05">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.3.2</url>
+      <description>
+        <p>Upstream release 0.3.2.</p>
+      </description>
+    </release>
+    <release version="0.3.1" date="2026-11-04">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.3.1</url>
+      <description>
+        <ul>
+          <li>Name unnamed OBJ parts after the file stem</li>
+          <li>Six more smart masks</li>
+          <li>geom: prevent degenerate BVH leaves when large and small triangles overlap</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.3.0</url>
+      <description>
+        <ul>
+          <li>Retry macOS stapling and validation</li>
+          <li>New README showcase renders: storm lantern and rangefinder camera</li>
+          <li>Camera render: brassing only on edges and corners</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.2.0</url>
+      <description>
+        <ul>
+          <li>Use shared Craft workflows and support cross packaging</li>
+          <li>More filters: High Pass, Edge Detect, Warp Directional, Grayscale, Normal Invert</li>
+          <li>Clear coat in USD export</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-10-24">
+      <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.1.0</url>
+      <description>
+        <ul>
+          <li>Skip CodeRabbit reviews on Dependabot PRs</li>
+          <li>README: the app icon above the title</li>
+          <li>New app icon: an engraved zebra, vectorized</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>de</lang>

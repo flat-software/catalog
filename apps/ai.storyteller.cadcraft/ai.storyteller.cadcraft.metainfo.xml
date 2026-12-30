@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.cadcraft</id>
   <launchable type="desktop-id">ai.storyteller.cadcraft.desktop</launchable>
@@ -98,8 +98,62 @@
         <p xml:lang="zh-Hans">CADCraft v0.22.1 新增外部参照在位编辑（REFEDIT）、多段线 FILLET/CHAMFER 与 OFFSETGAPTYPE 拐角处理、图纸锁定与 WHOHAS、JIS 及日本绘图纸张尺寸、支持复制的 SCALE Reference，以及响应更快的 Linux 文件对话框。</p>
       </description>
     </release>
+    <release version="0.21.0" date="2026-11-28">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>fix(fonts): one retained-point allowance per MTEXT layout and per stroke line</li>
+          <li>fix(engine): an atomic replacement keeps the old file's group, or drops the group bits</li>
+          <li>fix: bound or confine seven name, path and file inputs</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>Release 0.20.1: repair Flatpak update checks and self-updates</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Fonts: the MTEXT strip test expects a short \U+ escape to keep its digits</li>
+          <li>macOS: file dialogs no longer run inside the window's event handler (fixes #1527)</li>
+          <li>Fonts: backport the MTEXT strip test fix (#2954) to release</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Stage 1 stack 3: land #2403, #1105, #1002, #1908, #1907, #2134, #2371</li>
+          <li>TEXTEDIT on an MTEXT opens it in the in-place editor (part of #842)</li>
+          <li>Let multileader text be edited (double-click, TEXTEDIT, Properties)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Autosave: failures are shown, and a crash is recovered at the first relaunch</li>
+          <li>A panic in the interface saves the work and reports it (E4)</li>
+          <li>Add a security policy (E33)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.17.1</url>
+      <description>
+        <p>Upstream release 0.17.1.</p>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bs</lang>

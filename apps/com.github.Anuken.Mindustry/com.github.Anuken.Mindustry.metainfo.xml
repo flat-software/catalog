@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.github.Anuken.Mindustry</id>
   <metadata_license>CC0-1.0</metadata_license>
@@ -217,8 +217,147 @@
         </ul>
       </description>
     </release>
+    <release version="160.8" date="2026-11-18">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.8</url>
+      <description>
+        <ul>
+          <li>Fixed possible lag on Steam version in campaign caused by achievement/stat tracking</li>
+          <li>Fixed Foreshadow hit effect being offset</li>
+          <li>Fixed a variety of bugs relating to core/vault item duplication or removal when cores are destroyed or captured</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.7" date="2026-10-08">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.7</url>
+      <description>
+        <ul>
+          <li>Fixed command/stance changes not working on servers</li>
+          <li>Fixed shield break effect spam appearing when a shielded unit is hit by Parallax turrets</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.6" date="2026-10-06">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.6</url>
+      <description>
+        <ul>
+          <li>Updated app icon</li>
+          <li>Fixed units stuttering when pathfinding towards a moving target</li>
+          <li>Fixed client disconnect when commanding large numbers of units</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.5" date="2026-09-20">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.5</url>
+      <description>
+        <ul>
+          <li>Fixed certain popups still displaying on servers when UI is hidden</li>
+          <li>Fixed some bugs relating to chain lightning snapping</li>
+          <li>Fixed hex/binary values of numbers in logic processors not parsing when above Long.MAXVALUE</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.4" date="2026-09-14">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.4</url>
+      <description>
+        <ul>
+          <li>It's still not over yet.</li>
+          <li>Fixed yet another target dummy bug relating to parameter validation on servers</li>
+          <li>Fixed high memory usage in pathfinder when large amounts of units target a dummy</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.3" date="2026-09-13">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.3</url>
+      <description>
+        <ul>
+          <li>The target dummy bugs continue.</li>
+          <li>Fixed dummy block crashing or disconnecting clients when configured in multiplayer</li>
+          <li>Fixed dummy block being overdriveable</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.2" date="2026-09-12">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.2</url>
+      <description>
+        <ul>
+          <li>Reverted fix to logic setblock rouding; coordinates are no longer rounded</li>
+          <li>Made data patch sounds only use streaming when above 100kb</li>
+          <li>Fixed weather appearing twice in rules dialog</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160.1" date="2026-09-11">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160.1</url>
+      <description>
+        <ul>
+          <li>Fixed modded particle effects being double the size</li>
+          <li>Fixed crash caused by API changes with some mods</li>
+          <li>Fixed some audio-related crashes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="160" date="2026-09-11">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v160</url>
+      <description>
+        <ul>
+          <li>Added a system for plugins to display custom UI on clients (see</li>
+          <li>Added support for servers sending dynamic textures to clients via Vars.netServer.sendTexture</li>
+          <li>Added server remote methods for bulk-filling tiles</li>
+        </ul>
+      </description>
+    </release>
+    <release version="159.7" date="2026-07-19">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v159.7</url>
+      <description>
+        <ul>
+          <li>Fixed conveyors not appearing in schematic previews under certain conditions</li>
+          <li>Fixed Android file browser not exporting with correct extension</li>
+          <li>Fixed data audio view file name going out of bounds</li>
+        </ul>
+      </description>
+    </release>
+    <release version="159.6" date="2026-07-15">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v159.6</url>
+      <description>
+        <ul>
+          <li>Something broke again.</li>
+          <li>Fixed custom music rules not updating when editing rules before playing a map</li>
+          <li>Fixed Littoral Shipyard not having waves</li>
+        </ul>
+      </description>
+    </release>
+    <release version="159.5" date="2026-07-13">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v159.5</url>
+      <description>
+        <ul>
+          <li>Added logic variable for currently playing music</li>
+          <li>Added logic rule for music volume</li>
+          <li>Made Corvus/Vela attempt to shoot at targets even when commanded to move - this was previously disabled as the 'hold fire' stance did not exist</li>
+        </ul>
+      </description>
+    </release>
+    <release version="159.3" date="2026-07-11">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v159.3</url>
+      <description>
+        <ul>
+          <li>Fixed generated icons for data patch content not loading</li>
+          <li>Fixed crash related to plastanium conveyor spam</li>
+          <li>Fixed dedicated server crashing or having incorrect output when a proper terminal is not available</li>
+        </ul>
+      </description>
+    </release>
+    <release version="159.2" date="2026-07-08">
+      <url type="details">https://github.com/Anuken/Mindustry/releases/tag/v159.2</url>
+      <description>
+        <ul>
+          <li>Fixed naval units not pathfinding correctly when commanded</li>
+          <li>Fixed turrets sometimes shooting twice</li>
+          <li>Fixed data patch content displaying as modded</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <custom>
+<custom>
     <value key="FlatPort::tier">gold</value>
     <value key="FlatPort::wayland">native</value>
     <value key="FlatPort::sandbox">strict</value>

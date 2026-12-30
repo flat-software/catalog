@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>org.standardnotes.standardnotes</id>
   <launchable type="desktop-id">org.standardnotes.standardnotes.desktop</launchable>
@@ -92,8 +92,92 @@
         <p xml:lang="zh-Hans">Standard Notes 3.203.0 桌面版支持 x86_64 与 aarch64 架构，并改进了同步机制与编辑器体验。</p>
       </description>
     </release>
+    <release version="@standardnotes/desktop@3.203.0" date="2026-11-02">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.203.0</url>
+      <description>
+        <ul>
+          <li>Introduces localization with support for multiple languages (#3073) (b2f812b)</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.202.11" date="2026-10-23">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.202.11</url>
+      <description>
+        <ul>
+          <li>Improves errors on file attachments for expired subs (#3069) (7f9b07f)</li>
+          <li>Potentially fixes keyboard hiding when editing misspelt words (#3070) (08ed33b)</li>
+          <li>Uses default note type setting when creating note by sharing content on Android (#3071) (72b05ff)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.202.10" date="2026-10-17">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.202.10</url>
+      <description>
+        <ul>
+          <li>Fixes backups copy styling (#3065) (7a6f8b8)</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.202.7" date="2026-09-17">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.202.7</url>
+      <description>
+        <ul>
+          <li>Version bump only for package @standardnotes/web</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.202.0" date="2026-08-17">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.202.0</url>
+      <description>
+        <ul>
+          <li>Adds in-note search for plain text notes (#3038) (1ea8da6)</li>
+          <li>Adds new search filter options: search titles only and tag filters (#3039) (f7f947a)</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.201.21" date="2026-03-06">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.201.21</url>
+      <description>
+        <ul>
+          <li>Version bump only for package @standardnotes/web</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.201.19" date="2026-02-24">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.201.19</url>
+      <description>
+        <ul>
+          <li>Fixes Import button staying disabled after untoggling option to add notes to a tag (#2981) (75c3e2e)</li>
+          <li>Fixes lists left margin on Super editor on mobile (#2983) (0c4ce38)</li>
+          <li>Fixes multiple selection checkbox not working when only one note is selected (99c7cb9)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.201.18" date="2026-02-07">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.201.18</url>
+      <description>
+        <ul>
+          <li>Version bump only for package @standardnotes/web</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
+    <release version="@standardnotes/desktop@3.201.10" date="2026-01-27">
+      <url type="details">https://github.com/standardnotes/app/releases/tag/%40standardnotes/desktop%403.201.10</url>
+      <description>
+        <ul>
+          <li>Fixes issue where accessing a note from the command palette when not on the home list view causes view to switch to a different note when syncing (#2972) (dd014c8)</li>
+          <li>Version bump only for package @standardnotes/desktop</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>de</lang>
     <lang>es</lang>

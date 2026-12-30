@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.effectcraft</id>
   <launchable type="desktop-id">ai.storyteller.effectcraft.desktop</launchable>
@@ -98,8 +98,104 @@
         <p xml:lang="zh-Hans">EffectCraft v0.27.0 优化了嵌套合成导出的稳定性、MPEG 时序与 MP4 AAC 裁切、Roto Brush 追踪速度与内存占用、Classic 3D 摄像机与灯光工作流以及 After Effects 项目互操作性，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
+    <release version="0.26.0" date="2026-11-29">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.26.0</url>
+      <description>
+        <ul>
+          <li>More reliable shutdown, GPU recovery, and export cleanup, including fixes for crashes while preview frames are rendering.</li>
+          <li>Smoother long-GOP playback by retaining shared video decoders across frames already in flight.</li>
+          <li>Better preservation of layer property targets and frozen Object Matte data when duplicating or importing projects.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.1" date="2026-11-23">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.25.1</url>
+      <description>
+        <ul>
+          <li>After Effects compatibility: .aep import is twice as fast and handles huge or hostile files without stalling, keeps effects it can't map as placeholders, and imports text...</li>
+          <li>Media: video and audio decoding moved to the shared Craft media libraries, with many import fixes (ProRes alpha, MOV timecode and audio edits, Matroska aspect and duration...</li>
+          <li>Caching rebuilt: footage is decoded once, all caches share one memory budget, and idle caching is on. Closing a project frees its memory.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.24.1</url>
+      <description>
+        <ul>
+          <li>.aep import: every loss detail in the prompt; no false shape loss; Orientation expressions (#3365, #3087)</li>
+          <li>ci: run Harden-Runner on every job</li>
+          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.24.0</url>
+      <description>
+        <ul>
+          <li>File ▸ Import: drop or pick After Effects projects to import them; name the project imports alike</li>
+          <li>Timeline: keep marquee selection anchored while scrolling</li>
+          <li>Build: take craft-libs at e11f9d9a so its workspace loads with current Cargo</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.1" date="2026-11-10">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.23.1</url>
+      <description>
+        <ul>
+          <li>Preview: the window stays smooth while lanes render on the GPU</li>
+          <li>3357: avoid whole-layer cover for Drop Shadow</li>
+          <li>GPU render speed: footage uploaded once per frame, single-copy readback, Render Queue picks the faster renderer (2.6× on a 1080p EXR job)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.23.0</url>
+      <description>
+        <ul>
+          <li>Roto Brush: per-split scratch vectors in the parallel distance transform</li>
+          <li>Roto Brush: propagate on the band bounding box</li>
+          <li>Subspace Warp: a symmetric QR eigen solver and a banded mesh solve make plan() 5x cheaper</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.22.0</url>
+      <description>
+        <ul>
+          <li>OCIO config: a mismatched closing bracket ends a flow collection; multiline flows parse in linear time</li>
+          <li>Roto Brush: keep frozen mattes in a session without their model</li>
+          <li>Import: EDL source timecodes land on each file's own time</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.21.1</url>
+      <description>
+        <p>Upstream release 0.21.1.</p>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Export: write a colr atom in ProRes MOVs</li>
+          <li>Shortcuts: panel and context scopes, one chord per scope</li>
+          <li>PDF import: the encryption pre-scan reads a bounded window after each trailer</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and asset docs</li>
+          <li>i18n: Swedish (sv) interface translation</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>cs</lang>
     <lang>de</lang>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>app.concat.editor</id>
   <launchable type="desktop-id">app.concat.editor.desktop</launchable>
@@ -80,8 +80,146 @@
         <p xml:lang="zh-Hans">优化了样式化字幕渲染效果，新增将 SRT 字幕直接导入时间轴的功能，并提升了导出设置体验与稳定性。</p>
       </description>
     </release>
+    <release version="0.2.13" date="2026-11-27">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.13</url>
+      <description>
+        <ul>
+          <li>22 new effects, transitions and flashes, exports and captions that can no longer take the editor down with them, a new Android app, and a faster studio voice.</li>
+          <li>22 new looks. A Flash shelf with Flash, Strobe, Flicker, Beat Pulse and RGB Flash. Six transitions: Flash, Luma Wipe, Doors, Blinds, Mosaic and Ripple. Eleven effects: Glitch...</li>
+          <li>A new Android app. Built for a phone from the ground up: a home of project cards, a timeline you move, trim, snap and fling, editing on the preview, captions, text to speech...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.12" date="2026-11-19">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.12</url>
+      <description>
+        <ul>
+          <li>Phone exports finish again, Windows PCs without a graphics driver export, nothing you make is lost on the way out, and Concat now hears the beat of your music.</li>
+          <li>Beats. Switch on Beats under Audio › Sound and Concat listens to the song on your own device and marks every beat and bar along its clips. The tempo is shown, edits snap to the...</li>
+          <li>Width and height can be keyed, the way a clip's scale already could.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1" date="2026-11-15">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/models-v1</url>
+      <description>
+        <ul>
+          <li>The models Concat downloads on demand, mirrored from the upstreams named in models/manifest.toml. Not an app release: see the tags beginning with v for those.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.11" date="2026-11-13">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.11</url>
+      <description>
+        <ul>
+          <li>A release of fixes: black frames at cuts, a preview that went black on some Windows PCs, captions on Intel Macs, and a log that says what went wrong when something does.</li>
+          <li>Black frames at cuts. A clip split or trimmed between two frames no longer leaves a black frame at the cut, in the preview or in the exported file. Footage slower than the...</li>
+          <li>Merge works on clips cut between frames, both halves of a split clip included (#756).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.10" date="2026-11-11">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.10</url>
+      <description>
+        <ul>
+          <li>Captions on Windows. Generating captions no longer closes the app as it starts (#667, #668, #673).</li>
+          <li>Black preview with Chroma Key. On some Windows PCs the Chroma Key effect could leave every preview black and exports failing. That cause is fixed (#673). A black preview that...</li>
+          <li>When the graphics driver drops out mid-session, Concat notices straight away and tries again every two seconds, not on every frame (#673).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.9" date="2026-11-05">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.9</url>
+      <description>
+        <ul>
+          <li>✨ Transitions are clips. A transition sits on the timeline and is placed, moved and trimmed like any other clip, over a cut or on a single shot. Its own knobs (Push's...</li>
+          <li>✨ Transparent projects. A clear background with a checker under the preview, or a background colour of your choice, and export with alpha as ProRes 4444 or VP9</li>
+          <li>✨ Chroma key that finds the screen itself, an eyedropper, Remove Black, and batch edits in the inspector (#543, #470)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.8" date="2026-10-20">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.8</url>
+      <description>
+        <ul>
+          <li>🐛 No effect cards are drawn on a software adapter, which froze CI's API 30 emulator</li>
+          <li>🐛 On Windows the lock covers one far byte, so a refused process can read who holds the folder</li>
+          <li>✨ The Audio page's Concat shelf - CC0 sounds from the assets repository, fetched when asked</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.7" date="2026-10-13">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.7</url>
+      <description>
+        <ul>
+          <li>&gt; Corrected on 16 October: these notes said a blur or a glow no longer stalls an export on Windows. That fix was taken out before the release, and the stall is still there (#297).</li>
+          <li>🐛 An export from the window draws on a device of its own on Vulkan, so it no longer loses the GPU part way through</li>
+          <li>🖥️ An event loop that could not run says why, and the process exits 1</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.6" date="2026-10-06">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.6</url>
+      <description>
+        <ul>
+          <li>A release for the hands. The timeline gains a razor, a scrollbar and a</li>
+          <li>B turns on the razor: a click on a clip cuts it on the frame under the</li>
+          <li>Every sound on the lanes wears a volume line at the clip's level. Drag</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.5" date="2026-09-28">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.5</url>
+      <description>
+        <ul>
+          <li>The release where the picture pipeline moves onto the GPU end to end.</li>
+          <li>A timeline has a colour: SDR (Rec. 709), HDR (HLG) or HDR (PQ), set in</li>
+          <li>HDR clips - an iPhone's HLG, HDR10's PQ - are decoded at ten bits and</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.4" date="2026-09-24">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.4</url>
+      <description>
+        <ul>
+          <li>A self-contained build for every platform Concat ships on.</li>
+          <li>Version 0.2.4</li>
+          <li>🖥️ Speed keeps only Rate, the pitch switch moves to Audio, and Reverse goes with its plumbing</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.3" date="2026-09-19">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.3</url>
+      <description>
+        <ul>
+          <li>A self-contained build for every platform Concat ships on.</li>
+          <li>Version 0.2.3</li>
+          <li>A waveform's bars are one pitch on screen at every zoom</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.2" date="2026-09-15">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.2</url>
+      <description>
+        <ul>
+          <li>A self-contained build for every platform Concat ships on.</li>
+          <li>The OS drop handler is the desktop's, and only the desktop's</li>
+          <li>Terminate process on window close (orphan concat.exe leak)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-09-04">
+      <url type="details">https://github.com/jub0t/Concat/releases/tag/v0.2.1</url>
+      <description>
+        <ul>
+          <li>A self-contained build for every platform Concat ships on.</li>
+          <li>Version 0.2.1</li>
+          <li>Build the phones into the nightly and the releases</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>az</lang>
