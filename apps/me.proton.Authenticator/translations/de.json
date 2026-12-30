@@ -1,0 +1,35 @@
+{
+  "summary": "Quelloffener, Ende-zu-Ende-verschlüsselter 2FA-TOTP-Authentifikator von Proton",
+  "description": [
+    "Proton Authenticator ist eine kostenlose und quelloffene App für die Zwei-Faktor-Authentifizierung (2FA) von Proton, die zeitbasierte Einmalpasswörter (TOTP) für deine Online-Konten mit Datenschutz ab Werk erzeugt.",
+    "Nutze die App vollständig offline als lokalen TOTP-Tresor ohne Konto oder melde dich mit einem kostenlosen Proton-Konto an, um Ende-zu-Ende-verschlüsselte Synchronisierung und automatische verschlüsselte Backups über Linux, Windows, macOS, Android und iOS zu erhalten.",
+    "Importiere vorhandene 2FA-Token aus anderen Authentifikator-Apps, durchsuche und verwalte deine Codes im Handumdrehen, schütze den Zugriff mit einer App-Sperre und exportiere bei Bedarf verschlüsselte Sicherungen."
+  ],
+  "captions": [
+    "Verwalte und durchsuche deine 2FA-TOTP-Codes übersichtlich auf Desktop- und Mobilgeräten",
+    "Datenschutzfreundliche Zwei-Faktor-Authentifizierung mit Offline-Codegenerierung und lokaler Verschlüsselung",
+    "Optionale Ende-zu-Ende-verschlüsselte Synchronisierung und Backups auf all deinen Geräten"
+  ],
+  "releases": {
+    "1.1.7": [
+      "Schlüsselbund-Zugriff unter KDE Plasma behoben.",
+      "Problem behoben, bei dem sich der Import-Dateidialog in Flatpak-Sandboxen nicht öffnete.",
+      "Anwendungs- und Sicherheitsabhängigkeiten aktualisiert."
+    ],
+    "1.1.6": [
+      "JavaScript-Polyfill für bessere Kompatibilität mit älteren WebView-Laufzeiten hinzugefügt."
+    ],
+    "1.1.5": [
+      "WebKitGTK-Absturz unter Linux beim Anmelden oder Einrichten einer Passwortsperre behoben.",
+      "Tauri-Framework-Abhängigkeiten aktualisiert."
+    ],
+    "1.1.4": [
+      "Randfall behoben, der doppelte Schlüsselbund-Einträge erzeugen konnte."
+    ],
+    "1.1.3": [
+      "Automatische lokale Backups auf Ende-zu-Ende-Verschlüsselung umgestellt.",
+      "App-Absturz bei Fehlern während der Code-Generierung behoben.",
+      "Automatisches Bereinigen alter Backups korrigiert."
+    ]
+  }
+}

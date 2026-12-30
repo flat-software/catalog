@@ -1,0 +1,158 @@
+app-id: org.keepassxc.KeePassXC
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: keepassxc
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.gnome.ScreenSaver
+  - --talk-name=org.gnome.SessionManager
+  - --system-talk-name=org.freedesktop.login1
+
+cleanup:
+  - /include
+  - /lib/*.a
+  - /lib/*.la
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/cmake
+  - /share/doc
+  - /share/man
+
+modules:
+  - name: minizip
+    subdir: contrib/minizip
+    sources:
+      - type: archive
+        url: https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz
+        sha256: d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
+        x-checker-data:
+          type: anitya
+          project-id: 5303
+          stable-only: true
+          url-template: https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.xz
+      - type: patch
+        path: minizip-ints-h.patch
+      - type: script
+        dest: contrib/minizip/
+        dest-filename: autogen.sh
+        commands:
+          - autoreconf -ifv
+
+  - name: botan
+    buildsystem: simple
+    build-commands:
+      - python3 ./configure.py --disable-cc-tests --disable-static-library --prefix=/app --with-zlib --without-documentation
+      - make -j${FLATPAK_BUILDER_N_JOBS}
+      - make install
+    cleanup:
+      - /bin
+    post-install:
+      - install -Dm644 -t /app/share/licenses/botan license.txt
+    sources:
+      - type: archive
+        url: https://botan.randombit.net/releases/Botan-3.13.0.tar.xz
+        sha256: 12f5a8358890bbee82edfe9d2e7769b0a610b6dd0e0698aea13d20a675d84620
+        x-checker-data:
+          type: anitya
+          project-id: 208
+          stable-only: true
+          url-template: https://botan.randombit.net/releases/Botan-$version.tar.xz
+
+  - name: pcsclite
+    buildsystem: meson
+    config-opts:
+      - -Dsbindir=bin
+      - -Dsysconfdir=/app/etc
+      - -Dlibsystemd=false
+      - -Dlibudev=false
+      - -Dlibusb=true
+      - -Dpolkit=false
+    cleanup:
+      - /bin
+      - /etc
+      - /lib/systemd
+      - /share/metainfo
+      - /sysusers.d
+    post-install:
+      - install -Dm644 -t /app/share/licenses/pcsclite COPYING
+    sources:
+      - type: archive
+        url: https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.4.1.tar.gz
+        sha256: e7b6737f68c3b9a763fb0b0370d899cea091cced9d762ca8a6032c959576d5be
+
+  - name: keyutils
+    buildsystem: simple
+    build-commands:
+      - make PREFIX='/app' ETCDIR='/app/etc' SBINDIR='/app/bin' BINDIR='/app/bin' LIBDIR='/app/lib' USRLIBDIR='/app/lib' SHAREDIR='/app/share/keyutils' MANDIR='/app/share/man' INCLUDEDIR='/app/include' install
+    cleanup:
+      - /bin
+      - /etc
+      - /share/keyutils
+    sources:
+      - type: git
+        url: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+        tag: v1.6.3
+        commit: cb3bb194cca88211cbfcdde2f10c0f43c3fb8ec3
+
+  - name: keepassxc
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DKEEPASSXC_DIST_TYPE=Flatpak
+      - -DKEEPASSXC_BUILD_TYPE=Release
+      - -DWITH_TESTS=OFF
+      - -DWITH_X11=OFF
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DKPXC_FEATURE_UPDATES=OFF
+      - -DKPXC_FEATURE_DOCS=OFF
+    post-install:
+      - |
+        src=.
+        [ -f "$src/COPYING" ] || src=..
+        for f in "$src"/COPYING "$src"/LICENSE*; do
+          install -Dm644 "$f" "/app/share/licenses/org.keepassxc.KeePassXC/$(basename "$f")"
+        done
+    sources:
+      - type: archive
+        url: https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/keepassxc-2.8.0-src.tar.xz
+        sha256: 4ed4b77d375f021fc04648c257fedfb41dc13c6bd5c4965d8ded31284c9c653c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/keepassxreboot/keepassxc/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == ("keepassxc-" + $version + "-src.tar.xz")) | .browser_download_url
+          is-important: true
+
+  - name: keepassxc-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/keepassxc /app/bin/keepassxc.bin
+      - install -Dm755 keepassxc.sh /app/bin/keepassxc
+      - rm -f /app/share/applications/org.keepassxc.KeePassXC.desktop
+      - rm -f /app/share/metainfo/org.keepassxc.KeePassXC.appdata.xml
+      - rm -f /app/share/metainfo/org.keepassxc.KeePassXC.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable/apps
+      - rm -f /app/share/icons/hicolor/*/apps/org.keepassxc.KeePassXC*
+      - install -Dm644 org.keepassxc.KeePassXC.desktop /app/share/applications/org.keepassxc.KeePassXC.desktop
+      - install -Dm644 org.keepassxc.KeePassXC.metainfo.xml /app/share/metainfo/org.keepassxc.KeePassXC.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.keepassxc.KeePassXC.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.keepassxc.KeePassXC.png
+      - QT_QPA_PLATFORM=offscreen /app/bin/keepassxc --version
+      - /app/bin/keepassxc cli --version
+    sources:
+      - type: file
+        path: keepassxc.sh
+      - type: file
+        path: org.keepassxc.KeePassXC.desktop
+      - type: file
+        path: org.keepassxc.KeePassXC.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

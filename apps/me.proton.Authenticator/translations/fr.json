@@ -1,0 +1,35 @@
+{
+  "summary": "Authentificateur 2FA TOTP open source et chiffré de bout en bout par Proton",
+  "description": [
+    "Proton Authenticator est une application gratuite et open source d'authentification à deux facteurs (2FA) conçue par Proton, générant des mots de passe à usage unique basés sur le temps (TOTP) pour vos comptes en ligne dans le respect de votre vie privée.",
+    "Utilisez-la entièrement hors ligne comme coffre TOTP autonome sans compte, ou connectez-vous avec un compte Proton gratuit pour profiter de la synchronisation chiffrée de bout en bout et des sauvegardes chiffrées automatiques sur Linux, Windows, macOS, Android et iOS.",
+    "Importez vos jetons 2FA depuis d'autres applications d'authentification, organisez et recherchez vos codes rapidement, protégez l'accès par un verrouillage et exportez des sauvegardes chiffrées à tout moment."
+  ],
+  "captions": [
+    "Gérez et recherchez vos codes 2FA TOTP en toute clarté sur ordinateur et mobile",
+    "Authentification à deux facteurs axée sur la confidentialité avec génération hors ligne et chiffrement local",
+    "Synchronisation et sauvegardes chiffrées de bout en bout en option sur tous vos appareils"
+  ],
+  "releases": {
+    "1.1.7": [
+      "Correction de l'accès au trousseau sous KDE Plasma.",
+      "Correction du sélecteur de fichiers d'importation qui ne s'ouvrait pas dans un bac à sable Flatpak.",
+      "Mise à jour des dépendances applicatives et de sécurité."
+    ],
+    "1.1.6": [
+      "Ajout d'un polyfill JavaScript pour améliorer la compatibilité avec les moteurs WebView plus anciens."
+    ],
+    "1.1.5": [
+      "Correction d'un plantage WebKitGTK sous Linux lors de la connexion ou de la configuration d'un verrouillage par mot de passe.",
+      "Mise à jour des dépendances du framework Tauri."
+    ],
+    "1.1.4": [
+      "Correction d'un cas particulier pouvant créer des entrées en double dans le trousseau."
+    ],
+    "1.1.3": [
+      "Migration des sauvegardes locales automatiques vers le chiffrement de bout en bout.",
+      "Correction d'un plantage provoqué par des erreurs de génération de code.",
+      "Correction du nettoyage automatique des anciennes sauvegardes."
+    ]
+  }
+}

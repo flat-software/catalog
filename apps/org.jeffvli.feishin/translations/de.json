@@ -1,0 +1,39 @@
+{
+  "summary": "Moderner Musikplayer für Jellyfin, Navidrome und Subsonic",
+  "description": [
+    "Feishin ist ein moderner Open-Source-Desktop-Musikplayer für selbst gehostete Jellyfin-, Navidrome- und OpenSubsonic-Bibliotheken. Durchsuche Alben, Künstler, Genres und Playlists in einer schnellen, anpassbaren Oberfläche für große Musiksammlungen.",
+    "Spiele deine Musik wahlweise über die integrierte MPV-Audio-Engine oder den Web-Player ab, mit synchronisierten Liedtexten, grafischem Equalizer, DLNA-Wiedergabe, Navidrome-Smart-Playlist-Editor, Scrobbling und nativer Mediensteuerung."
+  ],
+  "captions": [
+    "Startseite mit hervorgehobenen Alben, Genrefiltern, Playlists und Wiedergabesteuerung",
+    "Vollbildplayer mit Albumcover, synchronisierten Liedtexten, Warteschlange und Visualizer",
+    "Smart-Playlist-Abfrageeditor mit eigenen Regeln, Sortierung und Live-Vorschau"
+  ],
+  "releases": {
+    "1.17.0": [
+      "• Einheitliches Bearbeitungsverhalten für Smart-Playlists und reguläre Playlists eingeführt.",
+      "• Neuinitialisierung des MPV-Players nach dem Aufwachen aus dem Ruhezustand sowie Linux-Tray-Probleme behoben.",
+      "• Fehler bei Crossfade-Übergängen im Web-Player, bei der Wellenform-Suchleiste und beim schnellen Scrollen in Tabellen behoben."
+    ],
+    "1.16.0": [
+      "• Unterstützung für lokales DLNA-Casting sowie Jellyfin Quick Connect hinzugefügt.",
+      "• Vollbildplayer mit erweiterten Anpassungsoptionen neu gestaltet und Playlists zur Startseite hinzugefügt.",
+      "• Feishin Remote mit Bibliotheksansicht, Warteschlangenverwaltung und Aktionsmenüs grundlegend überarbeitet."
+    ],
+    "1.15.1": [
+      "• Regressionen beim Scrobbling für Jellyfin-, Navidrome- und Subsonic-Server behoben.",
+      "• Media-Session-Steuerung nach dem Stoppen der Wiedergabe oder am Ende der Warteschlange repariert.",
+      "• Darstellung der Liedtextsuche verbessert und Standardwerte im Tag-Editor verfeinert."
+    ],
+    "1.15.0": [
+      "• Lokalen Tag- und Metadaten-Editor über die Kontextmenüs von Titeln und Alben hinzugefügt.",
+      "• Laden eigener Themes aus Dateien, Erstellen von Playlists direkt aus der Warteschlange und Albumsprung-Kürzel ergänzt.",
+      "• Umgang mit der maximalen MPV-Lautstärke verbessert und Scrollfehler beim Ändern und Umsortieren von Spalten behoben."
+    ],
+    "1.14.0": [
+      "• Zeitlich synchronisierte OpenSubsonic-Karaoke-Liedtexte sowie japanische Furigana- und Romaji-Anzeige hinzugefügt.",
+      "• Grafischen Equalizer und Kompressor mit Presets sowie musikalische Geschwindigkeits- und Tonhöhenregler ergänzt.",
+      "• OpenSubsonic-Jukebox-Engine und Wechsel des Audioausgabegeräts per Rechtsklick hinzugefügt."
+    ]
+  }
+}

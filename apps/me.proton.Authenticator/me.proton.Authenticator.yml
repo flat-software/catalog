@@ -1,0 +1,96 @@
+app-id: me.proton.Authenticator
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node26
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: proton-authenticator
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: proton-authenticator
+    buildsystem: simple
+    build-options:
+      append-path: /run/build/proton-authenticator/pnpm-exe:/usr/lib/sdk/node26/bin:/usr/lib/sdk/rust-stable/bin
+      env:
+        HOME: /run/build/proton-authenticator
+        XDG_CACHE_HOME: /run/build/proton-authenticator/flatpak-node/cache
+        npm_config_nodedir: /usr/lib/sdk/node26
+        pnpm_config_pm_on_fail: ignore
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        SENTRYCLI_SKIP_DOWNLOAD: "1"
+        NODE_OPTIONS: --max-old-space-size=6144
+        CARGO_HOME: /run/build/proton-authenticator/cargo
+        CARGO_NET_OFFLINE: "true"
+        # Updates are handled by Flatpak, disable the built-in updater
+        TAURI_CONFIG: '{"plugins":{"updater":{"endpoints":[]}}}'
+    build-commands:
+      - pnpm install --offline --frozen-lockfile --trust-lockfile --ignore-scripts --filter proton-authenticator...
+      - pnpm --filter proton-authenticator run build:web
+      - cargo build --release --locked --offline --features tauri/custom-protocol --manifest-path applications/authenticator/src-tauri/Cargo.toml
+      - install -Dm755 applications/authenticator/src-tauri/target/release/proton-authenticator /app/libexec/proton-authenticator
+      - install -Dm755 proton-authenticator.sh /app/bin/proton-authenticator
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}-dark.png
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+    sources:
+      - type: git
+        url: https://github.com/ProtonMail/WebClients.git
+        tag: proton-authenticator@1.1.7
+        commit: 6ace1886a2e8f1e051d8b9c860c480273a26cf1a
+        x-checker-data:
+          type: json
+          url: https://proton.me/download/authenticator/linux/version.json
+          is-main-source: true
+          version-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].Version
+          timestamp-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].ReleaseDate
+          tag-query: '"proton-authenticator@" + (.Releases | map(select(.CategoryName == "Stable")) | .[0].Version)'
+
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
+        sha256: d87a4f26827e8fb8e7f3f32ce67817980b0881ae716ccc94820e65ed7c46669b
+        dest: pnpm-exe
+        only-arches:
+          - x86_64
+
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
+        sha256: 5af93b74d5cfbb4c8ce24de398f3bff6b24471322a547a9c2ad8380108c6e914
+        dest: pnpm-exe
+        only-arches:
+          - aarch64
+
+      - node-sources.json
+
+      - cargo-sources.json
+
+      - type: file
+        path: proton-authenticator.sh
+
+      - type: file
+        path: me.proton.Authenticator.desktop
+
+      - type: file
+        path: me.proton.Authenticator.metainfo.xml
+
+      - type: dir
+        path: icons
+        dest: icons

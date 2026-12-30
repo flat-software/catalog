@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.keepassxc.KeePassXC</id>
+  <launchable type="desktop-id">org.keepassxc.KeePassXC.desktop</launchable>
+  <name>KeePassXC</name>
+  <summary>Offline encrypted password manager and vault</summary>
+  <summary xml:lang="de">Verschlüsselte Offline-Passwortverwaltung und Tresor</summary>
+  <summary xml:lang="es">Gestor de contraseñas y bóveda cifrada sin conexión</summary>
+  <summary xml:lang="fr">Gestionnaire de mots de passe et coffre chiffré hors ligne</summary>
+  <summary xml:lang="ja">オフライン対応の暗号化パスワードマネージャー</summary>
+  <summary xml:lang="ko">오프라인 암호화 비밀번호 관리자 및 보관함</summary>
+  <summary xml:lang="zh-Hans">离线加密密码管理器与保险库</summary>
+  <developer id="org.keepassxc">
+    <name>KeePassXC Team</name>
+  </developer>
+  <url type="homepage">https://keepassxc.org/</url>
+  <url type="bugtracker">https://github.com/keepassxreboot/keepassxc/issues</url>
+  <url type="vcs-browser">https://github.com/keepassxreboot/keepassxc</url>
+  <url type="faq">https://keepassxc.org/docs/#faq</url>
+  <url type="help">https://keepassxc.org/docs/</url>
+  <url type="donation">https://keepassxc.org/donate/</url>
+  <url type="translate">https://explore.transifex.com/keepassxc/keepassxc/</url>
+  <url type="contact">https://keepassxc.org/team/#contact</url>
+  <url type="contribute">https://keepassxc.org/docs/#contribute</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>KeePassXC is a modern, open-source password manager that stores usernames, passwords, passkeys, TOTP codes, attachments, and notes in an encrypted local KDBX vault. Built with Qt6 and strong Argon2 and AES-256 or ChaCha20 cryptography, it keeps your sensitive credentials completely under your control without requiring a cloud account.</p>
+    <p>Includes a configurable password and passphrase generator, database health check reports, advanced search and tags, KeeShare group sharing, Wayland Auto-Type through desktop portals, and the keepassxc-cli command-line tool. Runs in a strict offline sandbox with zero network access and opens only the vault files you explicitly select.</p>
+    <p xml:lang="de">KeePassXC ist ein moderner Open-Source-Passwortmanager, der Benutzernamen, Passwörter, Passkeys, TOTP-Codes, Anhänge und Notizen in einer verschlüsselten lokalen KDBX-Datenbank speichert. Mit Qt6 sowie starker Argon2- und AES-256- oder ChaCha20-Verschlüsselung bleiben deine sensiblen Zugangsdaten ohne Cloud-Konto vollständig unter deiner Kontrolle.</p>
+    <p xml:lang="de">Enthält einen konfigurierbaren Passwort- und Passphrasengenerator, Sicherheitsberichte zur Datenbankprüfung, erweiterte Suche und Schlagwörter, KeeShare-Gruppenfreigabe, Wayland-Auto-Type über Desktop-Portale sowie das Kommandozeilenwerkzeug keepassxc-cli. Läuft in einer strengen Offline-Sandbox ohne Netzwerkzugriff und öffnet nur die Tresordateien, die du ausdrücklich auswählst.</p>
+    <p xml:lang="es">KeePassXC es un gestor de contraseñas moderno y de código abierto que guarda nombres de usuario, contraseñas, llaves de acceso, códigos TOTP, archivos adjuntos y notas en una bóveda local KDBX cifrada. Creado con Qt6 y cifrado robusto Argon2 con AES-256 o ChaCha20, mantiene tus credenciales bajo tu control total sin depender de cuentas en la nube.</p>
+    <p xml:lang="es">Incluye un generador configurable de contraseñas y frases de paso, informes de estado de la base de datos, búsqueda avanzada y etiquetas, uso compartido de grupos KeeShare, Autoescritura en Wayland mediante portales del escritorio y la herramienta de consola keepassxc-cli. Funciona en un entorno aislado sin acceso a la red y abre solo los archivos de bóveda que selecciones.</p>
+    <p xml:lang="fr">KeePassXC est un gestionnaire de mots de passe moderne et open source qui enregistre identifiants, mots de passe, clés d'accès, codes TOTP, pièces jointes et notes dans un coffre local KDBX chiffré. Construit avec Qt6 et le chiffrement Argon2 avec AES-256 ou ChaCha20, il vous laisse le contrôle total de vos secrets sans compte cloud.</p>
+    <p xml:lang="fr">Inclut un générateur configurable de mots de passe et phrases secrètes, des rapports de sécurité, la recherche avancée avec étiquettes, le partage de groupes KeeShare, la saisie automatique Wayland via les portails du bureau et l'outil en ligne de commande keepassxc-cli. Fonctionne dans un bac à sable strict hors ligne sans accès réseau et n'ouvre que les fichiers choisis.</p>
+    <p xml:lang="ja">KeePassXC はユーザー名、パスワード、パスキー、TOTP コード、添付ファイル、メモをローカルの暗号化 KDBX 保管庫に保存するオープンソースのパスワードマネージャーです。Qt6 と強力な Argon2 および AES-256 または ChaCha20 暗号化を採用し、クラウドアカウント不要で機密情報を完全に自分で管理できます。</p>
+    <p xml:lang="ja">柔軟なパスワード・パスフレーズ生成器、データベース健全性レポート、高度な検索とタグ、KeeShare グループ共有、デスクトップポータル経由の Wayland 自動入力、keepassxc-cli コマンドラインツールを備えています。ネットワークアクセスなしの厳格なオフラインサンドボックスで動作し、明示的に選んだ保管庫ファイルのみを開きます。</p>
+    <p xml:lang="ko">KeePassXC는 사용자 이름, 비밀번호, 패스키, TOTP 코드, 첨부 파일 및 메모를 암호화된 로컬 KDBX 보관함에 저장하는 오픈소스 비밀번호 관리자입니다. Qt6와 강력한 Argon2 및 AES-256 또는 ChaCha20 암호화를 사용하여 클라우드 계정 없이도 민감한 자격 증명을 완벽하게 직접 통제할 수 있습니다.</p>
+    <p xml:lang="ko">세부 설정이 가능한 비밀번호 및 암호구 생성기, 데이터베이스 보안 상태 보고서, 고급 검색과 태그, KeeShare 그룹 공유, 데스크톱 포털 기반 Wayland 자동 입력, keepassxc-cli 명령줄 도구를 포함합니다. 네트워크 접근이 차단된 엄격한 오프라인 샌드박스에서 실행되며 사용자가 직접 선택한 보관함 파일만 엽니다.</p>
+    <p xml:lang="zh-Hans">KeePassXC 是一款现代开源密码管理器，可将用户名、密码、通行密钥、TOTP 验证码、附件与笔记安全保存在本地加密的 KDBX 密码库中。它基于 Qt6 与强力的 Argon2 及 AES-256 或 ChaCha20 加密构建，无需云端账户即可让你完全掌控敏感凭据。</p>
+    <p xml:lang="zh-Hans">内置可定制的密码与密码短语生成器、数据库健康检查报告、高级搜索与标签、KeeShare 分组共享、基于桌面门户的 Wayland 自动输入，以及 keepassxc-cli 命令行工具。应用运行在零网络访问的严格离线沙盒中，仅打开你明确选择的密码库文件。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.keepassxc.KeePassXC/screenshots/database-view.png</image>
+      <caption>Main vault view with groups, entries, one-time codes, and credential details</caption>
+      <caption xml:lang="de">Hauptansicht des Tresors mit Gruppen, Einträgen, Einmalcodes und Zugangsdetails</caption>
+      <caption xml:lang="es">Vista principal de la bóveda con grupos, entradas, códigos de un solo uso y detalles</caption>
+      <caption xml:lang="fr">Vue principale du coffre affichant groupes, entrées, codes à usage unique et détails</caption>
+      <caption xml:lang="ja">グループ、エントリー、ワンタイムコード、認証情報の詳細を表示した保管庫のメイン画面</caption>
+      <caption xml:lang="ko">그룹, 항목, 일회용 코드 및 자격 증명 세부 정보를 보여 주는 기본 보관함 화면</caption>
+      <caption xml:lang="zh-Hans">包含分组、条目、动态验证码与凭据详情的密码库主界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.keepassxc.KeePassXC/screenshots/password-generator.png</image>
+      <caption>Password and passphrase generator with character rules and entropy meter</caption>
+      <caption xml:lang="de">Passwort- und Passphrasengenerator mit Zeichenregeln und Entropieanzeige</caption>
+      <caption xml:lang="es">Generador de contraseñas y frases de paso con reglas de caracteres y medidor de entropía</caption>
+      <caption xml:lang="fr">Générateur de mots de passe et phrases secrètes avec règles de caractères et jauge d'entropie</caption>
+      <caption xml:lang="ja">文字種ルールとエントロピー指標を備えたパスワード・パスフレーズ生成器</caption>
+      <caption xml:lang="ko">문자 규칙과 엔트로피 표시기를 갖춘 비밀번호 및 암호구 생성기</caption>
+      <caption xml:lang="zh-Hans">支持字符规则与熵值评估的密码与密码短语生成器</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.keepassxc.KeePassXC/screenshots/database-reports.png</image>
+      <caption>Database health check report highlighting weak and reused passwords</caption>
+      <caption xml:lang="de">Sicherheitsbericht der Datenbank zur Hervorhebung schwacher und doppelt verwendeter Passwörter</caption>
+      <caption xml:lang="es">Informe de salud de la base de datos que resalta contraseñas débiles y reutilizadas</caption>
+      <caption xml:lang="fr">Rapport d'état de la base mettant en évidence les mots de passe faibles ou réutilisés</caption>
+      <caption xml:lang="ja">脆弱なパスワードや使い回しを一覧表示するデータベース健全性レポート</caption>
+      <caption xml:lang="ko">약하거나 중복 사용된 비밀번호를 강조해 주는 데이터베이스 보안 상태 보고서</caption>
+      <caption xml:lang="zh-Hans">突出显示弱密码与重复使用密码的数据库健康检查报告</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Utility</category>
+    <category>Security</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <internet>offline-only</internet>
+  </supports>
+  <branding>
+    <color type="primary" scheme_preference="light">#5b982a</color>
+    <color type="primary" scheme_preference="dark">#5b982a</color>
+  </branding>
+  <releases>
+    <release version="2.8.0" date="2026-10-21">
+      <url>https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0</url>
+      <description>
+        <ul>
+          <li>Migrated the desktop application to Qt 6 with native Wayland Auto-Type support through XDG Desktop Portals</li>
+          <li xml:lang="de">Desktop-Anwendung auf Qt 6 umgestellt, mit nativem Wayland-Auto-Type über XDG-Desktop-Portale</li>
+          <li xml:lang="es">Se migró la aplicación de escritorio a Qt 6 con soporte nativo de Autoescritura en Wayland mediante portales de escritorio XDG</li>
+          <li xml:lang="fr">Migration de l'application vers Qt 6 avec prise en charge native de la saisie automatique Wayland via les portails de bureau XDG</li>
+          <li xml:lang="ja">デスクトップアプリを Qt 6 へ移行し、XDG デスクトップポータル経由のネイティブ Wayland 自動入力に対応</li>
+          <li xml:lang="ko">데스크톱 앱을 Qt 6로 이전하고 XDG 데스크톱 포털을 통한 네이티브 Wayland 자동 입력을 지원했습니다.</li>
+          <li xml:lang="zh-Hans">桌面端迁移至 Qt 6，并通过 XDG 桌面门户原生支持 Wayland 自动输入</li>
+          <li>Added configurable keyboard shortcuts, SSH key generation for RSA, ECDSA, and Ed25519, and Polkit Quick Unlock on Linux</li>
+          <li xml:lang="de">Konfigurierbare Tastenkürzel, SSH-Schlüsselerzeugung für RSA, ECDSA und Ed25519 sowie Polkit-Schnellentsperrung unter Linux hinzugefügt</li>
+          <li xml:lang="es">Se añadieron atajos de teclado configurables, generación de claves SSH RSA, ECDSA y Ed25519, y desbloqueo rápido con Polkit en Linux</li>
+          <li xml:lang="fr">Ajout des raccourcis clavier configurables, de la génération de clés SSH RSA, ECDSA et Ed25519, et du déverrouillage rapide Polkit sous Linux</li>
+          <li xml:lang="ja">キーボードショートカットのカスタマイズ、RSA・ECDSA・Ed25519 の SSH 鍵生成、Linux 向け Polkit クイックロック解除を追加</li>
+          <li xml:lang="ko">사용자 지정 키보드 단축키, RSA, ECDSA, Ed25519 SSH 키 생성 및 Linux용 Polkit 빠른 잠금 해제를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增可自定义的键盘快捷键、RSA、ECDSA 与 Ed25519 SSH 密钥生成，以及 Linux 上的 Polkit 快速解锁</li>
+          <li>Added passkey and TOTP entry counts to database statistics and expanded Proton Pass importer support for Wi-Fi and SSH keys</li>
+          <li xml:lang="de">Passkey- und TOTP-Zähler in den Datenbankstatistiken ergänzt und den Proton-Pass-Importer um WLAN- und SSH-Schlüssel erweitert</li>
+          <li xml:lang="es">Se incorporaron contadores de llaves de acceso y TOTP en las estadísticas y soporte de claves Wi-Fi y SSH al importador de Proton Pass</li>
+          <li xml:lang="fr">Ajout des compteurs de clés d'accès et TOTP dans les statistiques et extension de l'importateur Proton Pass aux clés Wi-Fi et SSH</li>
+          <li xml:lang="ja">データベース統計にパスキーと TOTP の件数を追加し、Proton Pass インポーターで Wi-Fi と SSH 鍵に対応</li>
+          <li xml:lang="ko">데이터베이스 통계에 패스키 및 TOTP 항목 수를 추가하고 Proton Pass 가져오기에 Wi-Fi 및 SSH 키 지원을 확장했습니다.</li>
+          <li xml:lang="zh-Hans">在数据库统计中新增通行密钥与 TOTP 条目计数，并扩展 Proton Pass 导入器以支持 Wi-Fi 与 SSH 密钥</li>
+          <li>Fixed security vulnerabilities in legacy KDB import and browser native messaging and improved memory clearing of decrypted data</li>
+          <li xml:lang="de">Sicherheitslücken beim Import alter KDB-Dateien und in der Browser-Kommunikation behoben sowie das Löschen entschlüsselter Daten im Speicher verbessert</li>
+          <li xml:lang="es">Se corrigieron vulnerabilidades de seguridad en la importación KDB y mensajería del navegador y se mejoró la limpieza en memoria</li>
+          <li xml:lang="fr">Correction de failles de sécurité dans l'import KDB et la messagerie navigateur avec nettoyage mémoire renforcé des données déchiffrées</li>
+          <li xml:lang="ja">旧 KDB インポートやブラウザ連携の脆弱性を修正し、復号済みデータのメモリ消去処理を強化</li>
+          <li xml:lang="ko">구형 KDB 가져오기와 브라우저 메시징의 보안 취약점을 수정하고 복호화 데이터의 메모리 소거 처리를 강화했습니다.</li>
+          <li xml:lang="zh-Hans">修复旧版 KDB 导入与浏览器原生消息传递中的安全漏洞，并改进已解密数据的内存清理</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.7.12" date="2026-03-10">
+      <url>https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.12</url>
+      <description>
+        <ul>
+          <li>Added TIMEOTP support for Auto-Type and entry placeholders along with nested folder support in the Bitwarden importer</li>
+          <li xml:lang="de">TIMEOTP-Unterstützung für Auto-Type und Eintragsplatzhalter sowie Unterstützung verschachtelter Ordner beim Bitwarden-Import hinzugefügt</li>
+          <li xml:lang="es">Se añadió soporte de TIMEOTP para Autoescritura y marcadores de posición junto con carpetas anidadas en la importación de Bitwarden</li>
+          <li xml:lang="fr">Ajout de la prise en charge TIMEOTP pour la saisie automatique et les variables ainsi que des dossiers imbriqués dans l'import Bitwarden</li>
+          <li xml:lang="ja">自動入力とプレースホルダーの TIMEOTP 対応および Bitwarden インポーターのネストされたフォルダ取り込みを追加</li>
+          <li xml:lang="ko">자동 입력과 항목 자리 표시자에 TIMEOTP 지원을 추가하고 Bitwarden 가져오기의 중첩 폴더를 지원했습니다.</li>
+          <li xml:lang="zh-Hans">为自动输入和条目占位符新增 TIMEOTP 支持，并为 Bitwarden 导入器增加嵌套文件夹支持</li>
+          <li>Updated passkey responses with publicKey and backup eligibility flags and displayed URLs in the browser access dialog</li>
+          <li xml:lang="de">Passkey-Antworten um publicKey und Backup-Flags aktualisiert und URLs im Browser-Zugriffsdialog angezeigt</li>
+          <li xml:lang="es">Se actualizaron las respuestas de llaves de acceso con publicKey e indicadores de respaldo y se mostraron URL en el diálogo del navegador</li>
+          <li xml:lang="fr">Mise à jour des réponses de clés d'accès avec publicKey et indicateurs de sauvegarde et affichage des URL dans la fenêtre d'accès navigateur</li>
+          <li xml:lang="ja">パスキー応答に publicKey とバックアップフラグを追加し、ブラウザアクセス確認ダイアログに URL を表示</li>
+          <li xml:lang="ko">패스키 응답에 publicKey와 백업 플래그를 추가하고 브라우저 접근 대화상자에 URL을 표시하도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">在通行密钥响应中补充 publicKey 与备份标记，并在浏览器访问确认对话框中显示网址</li>
+          <li>Hardened OpenSSL configuration handling and sanitized attachment filenames before saving to disk</li>
+          <li xml:lang="de">Umgang mit OpenSSL-Konfigurationen gehärtet und Dateinamen von Anhängen vor dem Speichern bereinigt</li>
+          <li xml:lang="es">Se reforzó el manejo de configuraciones de OpenSSL y se sanearon los nombres de archivos adjuntos antes de guardarlos</li>
+          <li xml:lang="fr">Durcissement du traitement des configurations OpenSSL et assainissement des noms de pièces jointes avant l'enregistrement</li>
+          <li xml:lang="ja">OpenSSL 設定の取り扱いを強化し、保存前に添付ファイル名を無害化する処理を追加</li>
+          <li xml:lang="ko">OpenSSL 구성 처리를 강화하고 첨부 파일을 저장하기 전에 파일 이름을 안전하게 정제하도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">加固 OpenSSL 配置处理机制，并在保存附件到磁盘前对文件名进行安全清理</li>
+          <li>Fixed an Auto-Type race condition on Linux, URL placeholder validation, and theme display issues</li>
+          <li xml:lang="de">Race Condition bei Auto-Type unter Linux, Prüfung von URL-Platzhaltern und Darstellungsfehler in Themes behoben</li>
+          <li xml:lang="es">Se corrigió una condición de carrera de Autoescritura en Linux, la validación de URL con marcadores y fallos menores de temas</li>
+          <li xml:lang="fr">Correction d'une condition de concurrence de la saisie automatique sous Linux, de la validation d'URL et de détails de thème</li>
+          <li xml:lang="ja">Linux での自動入力の競合状態、URL プレースホルダーの検証、テーマ表示の不具合を修正</li>
+          <li xml:lang="ko">Linux의 자동 입력 경합 문제, URL 자리 표시자 검사 오류 및 테마 표시 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复 Linux 下的自动输入竞态问题、网址占位符校验以及主题显示细节问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.7.11" date="2025-11-23">
+      <url>https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.11</url>
+      <description>
+        <ul>
+          <li>Added inline image, HTML, Markdown preview, and text editing to the attachment viewer alongside a database merge confirmation dialog</li>
+          <li xml:lang="de">Inline-Vorschau für Bilder, HTML und Markdown sowie Textbearbeitung im Anhangsbetrachter und einen Bestätigungsdialog beim Zusammenführen ergänzt</li>
+          <li xml:lang="es">Se añadió vista previa integrada de imágenes, HTML y Markdown, edición de texto para adjuntos y confirmación al combinar bases de datos</li>
+          <li xml:lang="fr">Ajout de l'aperçu intégré d'images, HTML et Markdown, de l'édition de texte pour les pièces jointes et d'une confirmation de fusion de bases</li>
+          <li xml:lang="ja">添付ファイルビューアに画像・HTML・Markdown のプレビューとテキスト編集を追加し、データベース統合時の確認ダイアログを実装</li>
+          <li xml:lang="ko">첨부 파일 뷰어에 이미지, HTML, Markdown 미리보기와 텍스트 편집 기능을 추가하고 데이터베이스 병합 확인 대화상자를 도입했습니다.</li>
+          <li xml:lang="zh-Hans">为内联附件查看器新增图片、HTML 与 Markdown 预览及文本编辑功能，并添加数据库合并确认对话框</li>
+          <li>Added optional automatic password generation for new entries, KeeShare group sync, and a predefined search for TOTP entries</li>
+          <li xml:lang="de">Optionale automatische Passwortgenerierung für neue Einträge, KeeShare-Gruppensynchronisation und eine vordefinierte Suche für TOTP-Einträge hinzugefügt</li>
+          <li xml:lang="es">Se añadió generación automática opcional de contraseñas en nuevas entradas, sincronización de grupos en KeeShare y búsqueda predefinida de TOTP</li>
+          <li xml:lang="fr">Ajout de la génération automatique facultative des mots de passe, de la synchronisation de groupes KeeShare et d'une recherche TOTP dédiée</li>
+          <li xml:lang="ja">新規エントリー作成時のパスワード自動生成オプション、KeeShare グループ同期、TOTP エントリーの定型検索を追加</li>
+          <li xml:lang="ko">새 항목 비밀번호 자동 생성 옵션, KeeShare 그룹 동기화 및 TOTP 항목 전용 미리 정의된 검색을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增创建条目时自动生成密码选项、KeeShare 分组同步，以及面向 TOTP 条目的预设搜索</li>
+          <li>Enabled inactivity database locking by default at 900 seconds and added configurable double-click actions</li>
+          <li xml:lang="de">Automatische Datenbanksperre nach 900 Sekunden Inaktivität standardmäßig aktiviert und Doppelklick-Aktionen konfigurierbar gemacht</li>
+          <li xml:lang="es">Se activó por defecto el bloqueo tras 900 segundos de inactividad y se hicieron configurables las acciones de doble clic</li>
+          <li xml:lang="fr">Activation par défaut du verrouillage après 900 secondes d'inactivité et personnalisation de l'action au double clic</li>
+          <li xml:lang="ja">無操作 900 秒での自動ロックを既定で有効化し、ダブルクリック時の動作を設定可能に改善</li>
+          <li xml:lang="ko">비활성 상태 900초 후 자동 잠금을 기본으로 활성화하고 더블클릭 동작을 설정할 수 있게 했습니다.</li>
+          <li xml:lang="zh-Hans">默认启用闲置 900 秒自动锁定数据库，并支持自定义双击操作行为</li>
+          <li>Fixed potential truncation with direct saves on hardware keys, startup tab lockups, and clipboard clearing on exit</li>
+          <li xml:lang="de">Mögliche Dateikürzung beim direkten Speichern mit Hardware-Schlüsseln, Start-Hänger mit mehreren Tabs und Zwischenablage-Bereinigung beim Beenden behoben</li>
+          <li xml:lang="es">Se corrigieron posibles truncamientos al guardar directamente con llaves de hardware, bloqueos al iniciar con pestañas y limpieza del portapapeles al salir</li>
+          <li xml:lang="fr">Correction d'un risque de troncature avec les clés matérielles, de blocages au démarrage multi-onglets et du vidage du presse-papiers à la sortie</li>
+          <li xml:lang="ja">ハードウェアキー利用時の直接保存による破損リスク、複数タブ起動時のフリーズ、終了時のクリップボード消去不具合を修正</li>
+          <li xml:lang="ko">하드웨어 키 직접 저장 시 파일 손상 가능성, 다중 탭 시작 멈춤 현상 및 종료 시 클립보드 초기화 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复使用硬件密钥直接保存时可能出现的截断问题、多标签启动卡顿以及退出时清空剪贴板的异常</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.7.10" date="2025-03-02">
+      <url>https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.10</url>
+      <description>
+        <ul>
+          <li>Added Proton Pass importer, KeePass2 TOTP settings compatibility, and passkey support for Bitwarden imports</li>
+          <li xml:lang="de">Proton-Pass-Importer, Kompatibilität mit KeePass2-TOTP-Einstellungen und Passkey-Unterstützung für Bitwarden-Importe hinzugefügt</li>
+          <li xml:lang="es">Se añadió importador de Proton Pass, compatibilidad con ajustes TOTP de KeePass2 y soporte de llaves de acceso al importar de Bitwarden</li>
+          <li xml:lang="fr">Ajout de l'importateur Proton Pass, de la compatibilité TOTP KeePass2 et de l'import des clés d'accès depuis Bitwarden</li>
+          <li xml:lang="ja">Proton Pass インポーター、KeePass2 の TOTP 設定互換性、Bitwarden インポートでのパスキー取り込みを追加</li>
+          <li xml:lang="ko">Proton Pass 가져오기, KeePass2 TOTP 설정 호환성 및 Bitwarden 가져오기 시 패스키 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Proton Pass 导入器、KeePass2 TOTP 设置兼容，以及 Bitwarden 导入中的通行密钥支持</li>
+          <li>Added entry attachment creation and preview dialogs, adjustable application font size, and custom unlock view colors and icons</li>
+          <li xml:lang="de">Dialoge zum Erstellen und Ansehen von Anhängen, anpassbare Schriftgröße sowie individuelle Farben und Symbole für die Entsperransicht ergänzt</li>
+          <li xml:lang="es">Se añadieron diálogos para crear y previsualizar adjuntos, tamaño de fuente ajustable y colores e iconos propios en la vista de desbloqueo</li>
+          <li xml:lang="fr">Ajout des dialogues de création et d'aperçu de pièces jointes, de la taille de police réglable et de couleurs et icônes de déverrouillage</li>
+          <li xml:lang="ja">添付ファイルの作成・プレビューダイアログ、アプリのフォントサイズ調整、ロック解除画面の色とアイコン設定を追加</li>
+          <li xml:lang="ko">첨부 파일 생성 및 미리보기 대화상자, 앱 글꼴 크기 조절 및 잠금 해제 화면의 색상과 아이콘 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增附件创建与预览对话框、可调应用字体大小，以及自定义解锁界面颜色与图标选项</li>
+          <li>Added mixed-case passphrase generation, entry background color and group path columns, and CLI HTML export</li>
+          <li xml:lang="de">Passphrasengenerierung mit gemischter Groß- und Kleinschreibung, Spalten für Hintergrundfarbe und Gruppenpfad sowie HTML-Export per CLI hinzugefügt</li>
+          <li xml:lang="es">Se añadió generación de frases de paso en mayúsculas y minúsculas mezcladas, columnas de color y ruta de grupo y exportación HTML por CLI</li>
+          <li xml:lang="fr">Ajout des phrases secrètes à casse mixte, des colonnes couleur d'entrée et chemin de groupe, et de l'export HTML en ligne de commande</li>
+          <li xml:lang="ja">大文字小文字混在のパスフレーズ生成、背景色とグループパス列の表示、CLI の HTML エクスポート機能を追加</li>
+          <li xml:lang="ko">대소문자 혼합 암호구 생성, 배경색 및 그룹 전체 경로 열, CLI HTML 내보내기 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增大小写混合密码短语生成、条目背景色与分组完整路径列，以及命令行 HTML 导出功能</li>
+          <li>Refactored hardware key handling to prevent deadlocks and improved external database reload and CSV import reliability</li>
+          <li xml:lang="de">Verwaltung von Hardware-Schlüsseln zur Vermeidung von Deadlocks überarbeitet und das Neuladen externer Datenbanken sowie den CSV-Import verbessert</li>
+          <li xml:lang="es">Se refactorizó el manejo de llaves de hardware para evitar bloqueos y se mejoró la recarga externa de bases de datos y la importación CSV</li>
+          <li xml:lang="fr">Refonte de la gestion des clés matérielles contre les blocages et fiabilisation du rechargement externe et de l'import CSV</li>
+          <li xml:lang="ja">デッドロック防止のためハードウェアキー処理を刷新し、外部変更時の再読み込みと CSV インポートの信頼性を向上</li>
+          <li xml:lang="ko">교착 상태를 방지하도록 하드웨어 키 처리를 개선하고 외부 변경 데이터베이스 다시 불러오기와 CSV 가져오기 안정성을 높였습니다.</li>
+          <li xml:lang="zh-Hans">重构硬件密钥处理逻辑以避免死锁，并提升了外部修改数据库重载与 CSV 导入的可靠性</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_GB</lang>
+    <lang>en_US</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>fr_CA</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kab</lang>
+    <lang>km</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>my</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

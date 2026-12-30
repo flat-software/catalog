@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>me.proton.Authenticator</id>
+  <launchable type="desktop-id">me.proton.Authenticator.desktop</launchable>
+  <name>Proton Authenticator</name>
+  <summary>Open-source, end-to-end encrypted 2FA TOTP authenticator by Proton</summary>
+  <summary xml:lang="de">Quelloffener, Ende-zu-Ende-verschlüsselter 2FA-TOTP-Authentifikator von Proton</summary>
+  <summary xml:lang="es">Autenticador 2FA TOTP de código abierto y cifrado de extremo a extremo de Proton</summary>
+  <summary xml:lang="fr">Authentificateur 2FA TOTP open source et chiffré de bout en bout par Proton</summary>
+  <summary xml:lang="ja">Proton によるオープンソース・エンドツーエンド暗号化対応の 2FA TOTP 認証アプリ</summary>
+  <summary xml:lang="ko">Proton의 오픈소스 종단간 암호화 2FA TOTP 인증 앱</summary>
+  <summary xml:lang="zh-Hans">Proton 出品的开源端到端加密两步验证 TOTP 认证器</summary>
+  <developer id="me.proton">
+    <name translate="no">Proton AG</name>
+  </developer>
+  <url type="homepage">https://proton.me/authenticator</url>
+  <url type="bugtracker">https://github.com/ProtonMail/WebClients/issues</url>
+  <url type="vcs-browser">https://github.com/ProtonMail/WebClients</url>
+  <url type="help">https://proton.me/support/authenticator</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Proton Authenticator is a free and open-source two-factor authentication (2FA) app from Proton that generates time-based one-time passwords (TOTP) for your online accounts with privacy by default.</p>
+    <p>Use it completely offline as a standalone TOTP vault without an account, or sign in with a free Proton account for end-to-end encrypted sync and automatic encrypted backups across Linux, Windows, macOS, Android, and iOS.</p>
+    <p>Import existing 2FA tokens from other authenticator apps, organize and search your codes quickly, protect access with an app lock, and export encrypted backups whenever you need them.</p>
+    <p xml:lang="de">Proton Authenticator ist eine kostenlose und quelloffene App für die Zwei-Faktor-Authentifizierung (2FA) von Proton, die zeitbasierte Einmalpasswörter (TOTP) für deine Online-Konten mit Datenschutz ab Werk erzeugt.</p>
+    <p xml:lang="de">Nutze die App vollständig offline als lokalen TOTP-Tresor ohne Konto oder melde dich mit einem kostenlosen Proton-Konto an, um Ende-zu-Ende-verschlüsselte Synchronisierung und automatische verschlüsselte Backups über Linux, Windows, macOS, Android und iOS zu erhalten.</p>
+    <p xml:lang="de">Importiere vorhandene 2FA-Token aus anderen Authentifikator-Apps, durchsuche und verwalte deine Codes im Handumdrehen, schütze den Zugriff mit einer App-Sperre und exportiere bei Bedarf verschlüsselte Sicherungen.</p>
+    <p xml:lang="es">Proton Authenticator es una aplicación gratuita y de código abierto de autenticación en dos pasos (2FA) de Proton que genera contraseñas temporales basadas en tiempo (TOTP) para tus cuentas en línea con privacidad predeterminada.</p>
+    <p xml:lang="es">Úsala totalmente sin conexión como bóveda TOTP local sin cuenta, o inicia sesión con una cuenta gratuita de Proton para disfrutar de sincronización cifrada de extremo a extremo y copias de seguridad cifradas automáticas en Linux, Windows, macOS, Android e iOS.</p>
+    <p xml:lang="es">Importa tokens 2FA existentes desde otras aplicaciones de autenticación, organiza y busca tus códigos rápidamente, protege el acceso con un bloqueo de aplicación y exporta copias de seguridad cifradas cuando lo necesites.</p>
+    <p xml:lang="fr">Proton Authenticator est une application gratuite et open source d'authentification à deux facteurs (2FA) conçue par Proton, générant des mots de passe à usage unique basés sur le temps (TOTP) pour vos comptes en ligne dans le respect de votre vie privée.</p>
+    <p xml:lang="fr">Utilisez-la entièrement hors ligne comme coffre TOTP autonome sans compte, ou connectez-vous avec un compte Proton gratuit pour profiter de la synchronisation chiffrée de bout en bout et des sauvegardes chiffrées automatiques sur Linux, Windows, macOS, Android et iOS.</p>
+    <p xml:lang="fr">Importez vos jetons 2FA depuis d'autres applications d'authentification, organisez et recherchez vos codes rapidement, protégez l'accès par un verrouillage et exportez des sauvegardes chiffrées à tout moment.</p>
+    <p xml:lang="ja">Proton Authenticator は、プライバシーを最優先に設計された Proton 製の無料・オープンソース二要素認証（2FA）アプリで、オンラインアカウント向けの時間ベースワンタイムパスワード（TOTP）を生成します。</p>
+    <p xml:lang="ja">アカウント不要のスタンドアロン TOTP 保管庫として完全にオフラインで利用できるほか、無料の Proton アカウントでサインインすれば、Linux、Windows、macOS、Android、iOS 間でエンドツーエンド暗号化同期と自動暗号化バックアップを利用できます。</p>
+    <p xml:lang="ja">他の認証アプリから既存の 2FA トークンをインポートし、コードを素早く検索・整理できるほか、アプリロックによる保護や暗号化バックアップのエクスポートにも対応しています。</p>
+    <p xml:lang="ko">Proton Authenticator는 기본부터 개인정보 보호를 최우선으로 설계된 Proton의 무료 오픈소스 2단계 인증(2FA) 앱으로, 온라인 계정을 위한 시간 기반 일회용 비밀번호(TOTP)를 생성합니다.</p>
+    <p xml:lang="ko">계정 없이 독립형 TOTP 보관함으로 완전히 오프라인에서 사용할 수 있으며, 무료 Proton 계정으로 로그인하면 Linux, Windows, macOS, Android, iOS 전반에서 종단간 암호화 동기화와 자동 암호화 백업을 이용할 수 있습니다.</p>
+    <p xml:lang="ko">다른 인증 앱에서 기존 2FA 토큰을 가져오고, 코드를 빠르게 정리하고 검색하며, 앱 잠금으로 접근을 보호하고 필요할 때마다 암호화된 백업을 내보낼 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Proton Authenticator 是 Proton 打造的免费开源两步验证（2FA）应用，默认坚持隐私优先，可为你的各类在线账户生成基于时间的一次性密码（TOTP）。</p>
+    <p xml:lang="zh-Hans">你可以无需账号将其作为独立 TOTP 密钥库完全离线使用，也可以登录免费 Proton 账号，在 Linux、Windows、macOS、Android 与 iOS 之间享受端到端加密同步与自动加密备份。</p>
+    <p xml:lang="zh-Hans">支持从其他身份验证应用导入现有 2FA 令牌，快速整理和搜索验证码，启用应用锁保护访问安全，并随时导出加密备份。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Authenticator/screenshots/01-desktop-codes.png</image>
+      <caption>Manage and search your 2FA TOTP codes cleanly across desktop and mobile platforms</caption>
+      <caption xml:lang="de">Verwalte und durchsuche deine 2FA-TOTP-Codes übersichtlich auf Desktop- und Mobilgeräten</caption>
+      <caption xml:lang="es">Gestiona y busca tus códigos 2FA TOTP de forma clara en escritorio y dispositivos móviles</caption>
+      <caption xml:lang="fr">Gérez et recherchez vos codes 2FA TOTP en toute clarté sur ordinateur et mobile</caption>
+      <caption xml:lang="ja">デスクトップとモバイル全体で 2FA TOTP コードをすっきり管理・検索</caption>
+      <caption xml:lang="ko">데스크톱과 모바일 환경 전반에서 2FA TOTP 코드를 깔끔하게 관리하고 검색</caption>
+      <caption xml:lang="zh-Hans">在桌面端与移动平台间清晰管理和检索两步验证 TOTP 动态码</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Authenticator/screenshots/02-privacy-by-default.png</image>
+      <caption>Privacy-first two-factor authentication with offline code generation and local encryption</caption>
+      <caption xml:lang="de">Datenschutzfreundliche Zwei-Faktor-Authentifizierung mit Offline-Codegenerierung und lokaler Verschlüsselung</caption>
+      <caption xml:lang="es">Autenticación en dos pasos centrada en la privacidad con generación sin conexión y cifrado local</caption>
+      <caption xml:lang="fr">Authentification à deux facteurs axée sur la confidentialité avec génération hors ligne et chiffrement local</caption>
+      <caption xml:lang="ja">オフラインコード生成とローカル暗号化を備えたプライバシー重視の二要素認証</caption>
+      <caption xml:lang="ko">오프라인 코드 생성과 로컬 암호화를 지원하는 개인정보 중심 2단계 인증</caption>
+      <caption xml:lang="zh-Hans">隐私优先的两步验证体验，支持离线生成动态码与本地加密存储</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Authenticator/screenshots/03-cross-device-sync.png</image>
+      <caption>Optional end-to-end encrypted sync and backups across all your devices</caption>
+      <caption xml:lang="de">Optionale Ende-zu-Ende-verschlüsselte Synchronisierung und Backups auf all deinen Geräten</caption>
+      <caption xml:lang="es">Sincronización y copias de seguridad opcionales con cifrado de extremo a extremo en todos tus dispositivos</caption>
+      <caption xml:lang="fr">Synchronisation et sauvegardes chiffrées de bout en bout en option sur tous vos appareils</caption>
+      <caption xml:lang="ja">すべてのデバイス間で利用可能なオプションのエンドツーエンド暗号化同期とバックアップ</caption>
+      <caption xml:lang="ko">모든 기기에서 선택적으로 사용할 수 있는 종단간 암호화 동기화 및 백업</caption>
+      <caption xml:lang="zh-Hans">可选的跨设备端到端加密同步与自动加密备份</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#F1EEFF</color>
+    <color type="primary" scheme_preference="dark">#3B24CC</color>
+  </branding>
+  <categories>
+    <category>Utility</category>
+    <category>Security</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.1.7" date="2026-12-17">
+      <url type="details">https://github.com/ProtonMail/WebClients/blob/proton-authenticator@1.1.7/applications/authenticator/CHANGELOG.md</url>
+      <description>
+        <ul>
+          <li>Fixed keyring access on KDE Plasma.</li>
+          <li xml:lang="de">Schlüsselbund-Zugriff unter KDE Plasma behoben.</li>
+          <li xml:lang="es">Se corrigió el acceso al llavero en KDE Plasma.</li>
+          <li xml:lang="fr">Correction de l'accès au trousseau sous KDE Plasma.</li>
+          <li xml:lang="ja">KDE Plasma でのキーリングアクセスを修正しました。</li>
+          <li xml:lang="ko">KDE Plasma에서 키링 접근 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 KDE Plasma 桌面环境下的密钥环访问问题。</li>
+          <li>Fixed the import file picker not opening inside Flatpak sandboxes.</li>
+          <li xml:lang="de">Problem behoben, bei dem sich der Import-Dateidialog in Flatpak-Sandboxen nicht öffnete.</li>
+          <li xml:lang="es">Se corrigió el selector de archivos de importación que no se abría dentro de entornos Flatpak.</li>
+          <li xml:lang="fr">Correction du sélecteur de fichiers d'importation qui ne s'ouvrait pas dans un bac à sable Flatpak.</li>
+          <li xml:lang="ja">Flatpak サンドボックス内でインポート用ファイル選択ダイアログが開かない問題を修正しました。</li>
+          <li xml:lang="ko">Flatpak 샌드박스 내에서 가져오기 파일 선택기가 열리지 않던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了在 Flatpak 沙盒中导入文件选择器无法打开的问题。</li>
+          <li>Updated application and security dependencies.</li>
+          <li xml:lang="de">Anwendungs- und Sicherheitsabhängigkeiten aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron las dependencias de la aplicación y de seguridad.</li>
+          <li xml:lang="fr">Mise à jour des dépendances applicatives et de sécurité.</li>
+          <li xml:lang="ja">アプリケーションおよびセキュリティ関連の依存関係を更新しました。</li>
+          <li xml:lang="ko">애플리케이션 및 보안 종속성을 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了应用与安全依赖项。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.6" date="2026-06-08">
+      <url type="details">https://github.com/ProtonMail/WebClients/blob/proton-authenticator@1.1.6/applications/authenticator/CHANGELOG.md</url>
+      <description>
+        <p>Added a JavaScript polyfill to improve compatibility with older WebView runtimes.</p>
+        <p xml:lang="de">JavaScript-Polyfill für bessere Kompatibilität mit älteren WebView-Laufzeiten hinzugefügt.</p>
+        <p xml:lang="es">Se añadió un polyfill de JavaScript para mejorar la compatibilidad con versiones anteriores de WebView.</p>
+        <p xml:lang="fr">Ajout d'un polyfill JavaScript pour améliorer la compatibilité avec les moteurs WebView plus anciens.</p>
+        <p xml:lang="ja">古い WebView ランタイムとの互換性を高める JavaScript ポリフィルを追加しました。</p>
+        <p xml:lang="ko">구형 WebView 런타임과의 호환성을 높이기 위한 JavaScript 폴리필을 추가했습니다.</p>
+        <p xml:lang="zh-Hans">新增 JavaScript Polyfill，提升对旧版 WebView 运行时的兼容性。</p>
+      </description>
+    </release>
+    <release version="1.1.5" date="2026-05-12">
+      <url type="details">https://github.com/ProtonMail/WebClients/blob/proton-authenticator@1.1.5/applications/authenticator/CHANGELOG.md</url>
+      <description>
+        <ul>
+          <li>Fixed a WebKitGTK crash on Linux when signing in or configuring a password lock.</li>
+          <li xml:lang="de">WebKitGTK-Absturz unter Linux beim Anmelden oder Einrichten einer Passwortsperre behoben.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado de WebKitGTK en Linux al iniciar sesión o configurar un bloqueo por contraseña.</li>
+          <li xml:lang="fr">Correction d'un plantage WebKitGTK sous Linux lors de la connexion ou de la configuration d'un verrouillage par mot de passe.</li>
+          <li xml:lang="ja">Linux 環境でログイン時またはパスワードロック設定時に発生していた WebKitGTK クラッシュを修正しました。</li>
+          <li xml:lang="ko">Linux에서 로그인하거나 비밀번호 잠금을 설정할 때 발생하던 WebKitGTK 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Linux 平台在登录或设置密码锁时触发 WebKitGTK 崩溃的问题。</li>
+          <li>Updated Tauri framework dependencies.</li>
+          <li xml:lang="de">Tauri-Framework-Abhängigkeiten aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron las dependencias del framework Tauri.</li>
+          <li xml:lang="fr">Mise à jour des dépendances du framework Tauri.</li>
+          <li xml:lang="ja">Tauri フレームワークの依存関係を更新しました。</li>
+          <li xml:lang="ko">Tauri 프레임워크 종속성을 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了 Tauri 框架相关依赖。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.4" date="2025-09-15">
+      <url type="details">https://github.com/ProtonMail/WebClients/blob/proton-authenticator@1.1.4/applications/authenticator/CHANGELOG.md</url>
+      <description>
+        <p>Fixed an edge case that could create duplicate keyring entries.</p>
+        <p xml:lang="de">Randfall behoben, der doppelte Schlüsselbund-Einträge erzeugen konnte.</p>
+        <p xml:lang="es">Se corrigió un caso límite que podía crear entradas duplicadas en el llavero.</p>
+        <p xml:lang="fr">Correction d'un cas particulier pouvant créer des entrées en double dans le trousseau.</p>
+        <p xml:lang="ja">キーリングに重複エントリが作成される場合があるエッジケースを修正しました。</p>
+        <p xml:lang="ko">중복 키링 항목이 생성될 수 있는 예외 상황을 수정했습니다.</p>
+        <p xml:lang="zh-Hans">修复了可能导致密钥环出现重复条目的边界情况。</p>
+      </description>
+    </release>
+    <release version="1.1.3" date="2025-09-08">
+      <url type="details">https://github.com/ProtonMail/WebClients/blob/proton-authenticator@1.1.3/applications/authenticator/CHANGELOG.md</url>
+      <description>
+        <ul>
+          <li>Migrated automatic local backups to end-to-end encryption.</li>
+          <li xml:lang="de">Automatische lokale Backups auf Ende-zu-Ende-Verschlüsselung umgestellt.</li>
+          <li xml:lang="es">Se migraron las copias de seguridad locales automáticas a cifrado de extremo a extremo.</li>
+          <li xml:lang="fr">Migration des sauvegardes locales automatiques vers le chiffrement de bout en bout.</li>
+          <li xml:lang="ja">自動ローカルバックアップをエンドツーエンド暗号化へ移行しました。</li>
+          <li xml:lang="ko">자동 로컬 백업을 종단간 암호화 방식으로 전환했습니다.</li>
+          <li xml:lang="zh-Hans">将自动本地备份迁移至端到端加密存储。</li>
+          <li>Fixed an application crash triggered by code generation errors.</li>
+          <li xml:lang="de">App-Absturz bei Fehlern während der Code-Generierung behoben.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado provocado por errores al generar códigos.</li>
+          <li xml:lang="fr">Correction d'un plantage provoqué par des erreurs de génération de code.</li>
+          <li xml:lang="ja">コード生成エラー時にアプリがクラッシュする問題を修正しました。</li>
+          <li xml:lang="ko">코드 생성 오류로 인해 앱이 종료되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了验证码生成异常引发的应用崩溃问题。</li>
+          <li>Fixed automatic backup pruning behavior.</li>
+          <li xml:lang="de">Automatisches Bereinigen alter Backups korrigiert.</li>
+          <li xml:lang="es">Se corrigió la limpieza automática de copias de seguridad antiguas.</li>
+          <li xml:lang="fr">Correction du nettoyage automatique des anciennes sauvegardes.</li>
+          <li xml:lang="ja">自動バックアップの古い履歴削除処理を修正しました。</li>
+          <li xml:lang="ko">자동 백업 정리 동작을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了自动备份清理策略的异常行为。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <provides>
+    <binary>proton-authenticator</binary>
+  </provides>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

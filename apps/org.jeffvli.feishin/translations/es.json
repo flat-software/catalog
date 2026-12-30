@@ -1,0 +1,39 @@
+{
+  "summary": "Reproductor de música moderno para Jellyfin, Navidrome y Subsonic",
+  "description": [
+    "Feishin es un reproductor de música de escritorio de código abierto diseñado para bibliotecas autoalojadas de Jellyfin, Navidrome y OpenSubsonic. Explora álbumes, artistas, géneros y listas en una interfaz rápida y personalizable pensada para colecciones grandes.",
+    "Reproduce tu biblioteca con el motor de audio MPV integrado o con el reproductor web, con letras sincronizadas, ecualizador gráfico, envío por DLNA, editor de listas inteligentes para Navidrome, scrobbling al servidor y controles multimedia nativos."
+  ],
+  "captions": [
+    "Panel de inicio con álbumes destacados, filtros de género, listas y controles de reproducción",
+    "Reproductor a pantalla completa con carátula, letras sincronizadas, cola y visualizador",
+    "Editor de consultas para listas inteligentes con reglas personalizadas, ordenación y vista previa"
+  ],
+  "releases": {
+    "1.17.0": [
+      "• Se unificó la edición entre listas inteligentes y listas de reproducción estándar.",
+      "• Se corrigió la reinicialización de MPV tras suspender el equipo y problemas con la bandeja del sistema en Linux.",
+      "• Se resolvieron fallos en el fundido cruzado del reproductor web, la barra de onda y el desplazamiento rápido en tablas."
+    ],
+    "1.16.0": [
+      "• Se añadió soporte para transmisión DLNA local y autenticación con Jellyfin Quick Connect.",
+      "• Se rediseñó el reproductor a pantalla completa con más personalización y se añadió una sección de listas al inicio.",
+      "• Se renovó Feishin Remote con exploración de biblioteca, gestión de cola y menús de acciones."
+    ],
+    "1.15.1": [
+      "• Se corrigieron regresiones de scrobbling en servidores Jellyfin, Navidrome y Subsonic.",
+      "• Se solucionó el fallo de los controles multimedia al detener la reproducción o terminar la cola.",
+      "• Se mejoró el estilo de la búsqueda de letras y los valores predeterminados del editor de etiquetas."
+    ],
+    "1.15.0": [
+      "• Se añadió un editor local de etiquetas y metadatos accesible desde los menús contextuales de canciones y álbumes.",
+      "• Se añadió la carga de temas personalizados desde archivos, creación de listas desde la cola y atajos para cambiar de álbum.",
+      "• Se mejoró el límite máximo de volumen de MPV y se corrigió el desplazamiento al redimensionar o reordenar columnas."
+    ],
+    "1.14.0": [
+      "• Se añadieron letras sincronizadas estilo karaoke de OpenSubsonic y visualización de furigana y romaji en japonés.",
+      "• Se incluyó un ecualizador gráfico y compresor con preajustes, además de controles de velocidad y tono musical.",
+      "• Se añadió soporte para el motor jukebox de OpenSubsonic y cambio rápido de dispositivo de salida con clic derecho."
+    ]
+  }
+}

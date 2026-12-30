@@ -1,0 +1,97 @@
+{
+  "id": "me.proton.Pass",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "me.proton.Pass.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from Proton's open-source code for Intel, AMD, and ARM Linux systems, with sharp scaling on modern displays. Protects your vault with isolated per-app encryption and disabled crash dumps, ensures reliable Wayland clipboard copying, stays updated automatically, and keeps personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus Protons Open-Source-Quellcode für Intel-, AMD- und ARM-Linux-Systeme gebaut, mit scharfer Skalierung auf modernen Displays. Schützt deinen Tresor durch isolierte App-Verschlüsselung ohne Absturz-Speicherabbilder, sorgt für zuverlässiges Kopieren unter Wayland, bleibt automatisch aktuell und hält persönliche Ordner privat.",
+      "es": "Compilado desde el código abierto de Proton para equipos Linux Intel, AMD y ARM, con escalado nítido en pantallas modernas. Protege tu bóveda con cifrado aislado por aplicación y sin volcados de memoria ante fallos, asegura el copiado en el portapapeles de Wayland, se actualiza automáticamente y mantiene privadas tus carpetas personales.",
+      "fr": "Compilé à partir du code source ouvert de Proton pour les systèmes Linux Intel, AMD et ARM, avec une mise à l'échelle nette sur les écrans modernes. Protège votre coffre par un chiffrement isolé propre à l'application sans vidage mémoire en cas de plantage, assure une copie fiable dans le presse-papiers Wayland, se met à jour automatiquement et préserve vos dossiers personnels.",
+      "ja": "ProtonのオープンソースコードからIntel、AMD、ARM向けLinux用にビルドされ、モダンなディスプレイでも鮮明に表示されます。アプリごとの分離暗号化とクラッシュダンプ無効化で保管庫を守り、Waylandでの確実なクリップボードコピーに対応し、自動更新と個人フォルダのプライバシー保護を維持します。",
+      "ko": "Proton의 오픈소스 코드에서 Intel, AMD, ARM Linux 시스템용으로 빌드되어 최신 디스플레이에서도 선명하게 표시됩니다. 앱별 격리 암호화와 충돌 메모리 덤프 비활성화로 보관함을 보호하고, 안정적인 Wayland 클립보드 복사와 자동 업데이트를 제공하며 개인 폴더 프라이버시를 지킵니다.",
+      "zh-Hans": "基于 Proton 开源代码为 Intel、AMD 与 ARM 架构 Linux 系统构建，在现代显示器上呈现清晰锐利的缩放效果。通过按应用隔离的加密存储并禁用崩溃内存转储保护密码库安全，确保 Wayland 剪贴板复制可靠顺畅，自动保持更新并守护个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$2.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Unlimited logins, notes, and passkeys across unlimited devices, plus 10 hide-my-email aliases.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Zugangsdaten, Notizen und Passkeys auf allen Geräten sowie 10 Hide-my-Email-Aliase.",
+            "es": "Accesos, notas y llaves de acceso ilimitados en todos tus dispositivos, además de 10 alias de correo.",
+            "fr": "Identifiants, notes et clés d'accès illimités sur tous vos appareils, plus 10 alias d'adresse e-mail.",
+            "ja": "デバイス数無制限でログイン情報、ノート、パスキーを無制限に保存でき、メールエイリアス10件を含みます。",
+            "ko": "기기 제한 없이 무제한 로그인, 노트, 패스키를 저장하고 이메일 별칭 10개를 제공합니다.",
+            "zh-Hans": "无限量登录凭据、笔记与通行密钥，支持无限台设备同步，并附带 10 个隐藏邮箱别名。"
+          }
+        },
+        {
+          "name": "Pass Plus",
+          "amount": "$2.99",
+          "period": "month",
+          "summary": "Unlimited email aliases, built-in 2FA authenticator, vault sharing, offline access, and dark web monitoring, billed annually at $35.88/yr.",
+          "summary_i18n": {
+            "de": "Unbegrenzte E-Mail-Aliase, integrierter 2FA-Authentifikator, Tresorfreigabe, Offline-Zugriff und Dark-Web-Überwachung, jährlich abgerechnet für 35,88 $/Jahr.",
+            "es": "Alias de correo ilimitados, autenticador 2FA integrado, bóvedas compartidas, acceso sin conexión y monitoreo de la web oscura, facturado anualmente a $35,88/año.",
+            "fr": "Alias e-mail illimités, authentificateur 2FA intégré, partage de coffres, accès hors ligne et surveillance du dark web, facturé 35,88 $/an.",
+            "ja": "無制限のメールエイリアス、内蔵2FA認証、保管庫の共有、オフラインアクセス、ダークウェブ監視に対応。年額$35.88で請求。",
+            "ko": "무제한 이메일 별칭, 내장 2FA 인증기, 보관함 공유, 오프라인 접근, 다크웹 모니터링을 제공하며 연 $35.88로 결제됩니다.",
+            "zh-Hans": "无限量隐藏邮箱别名、内置两步验证器、密码库共享、离线访问与暗网监控，按年计费 $35.88/年。"
+          },
+          "prices": {
+            "USD": "$2.99"
+          }
+        },
+        {
+          "name": "Pass Family",
+          "amount": "$4.99",
+          "period": "month",
+          "summary": "All Pass Plus features and shared vaults for up to 6 people, billed annually at $59.88/yr.",
+          "summary_i18n": {
+            "de": "Alle Pass-Plus-Funktionen und geteilte Tresore für bis zu 6 Personen, jährlich abgerechnet für 59,88 $/Jahr.",
+            "es": "Todas las funciones de Pass Plus y bóvedas compartidas para hasta 6 personas, facturado anualmente a $59,88/año.",
+            "fr": "Toutes les fonctions Pass Plus et des coffres partagés pour jusqu'à 6 personnes, facturé 59,88 $/an.",
+            "ja": "最大6人で使えるPass Plusの全機能と共有保管庫。年額$59.88で請求。",
+            "ko": "최대 6명을 위한 Pass Plus 전체 기능과 공유 보관함을 제공하며 연 $59.88로 결제됩니다.",
+            "zh-Hans": "最多 6 人共享全部 Pass Plus 功能与共享密码库，按年计费 $59.88/年。"
+          },
+          "prices": {
+            "USD": "$4.99"
+          }
+        }
+      ],
+      "url": "https://proton.me/pass/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-vault-logins.png",
+      "screenshots/02-vault-sharing.png",
+      "screenshots/03-passkeys.png",
+      "screenshots/04-email-aliases.png"
+    ]
+  }
+}

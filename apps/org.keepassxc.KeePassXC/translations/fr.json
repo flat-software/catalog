@@ -1,0 +1,38 @@
+{
+  "summary": "Gestionnaire de mots de passe et coffre chiffré hors ligne",
+  "description": [
+    "KeePassXC est un gestionnaire de mots de passe moderne et open source qui enregistre identifiants, mots de passe, clés d'accès, codes TOTP, pièces jointes et notes dans un coffre local KDBX chiffré. Construit avec Qt6 et le chiffrement Argon2 avec AES-256 ou ChaCha20, il vous laisse le contrôle total de vos secrets sans compte cloud.",
+    "Inclut un générateur configurable de mots de passe et phrases secrètes, des rapports de sécurité, la recherche avancée avec étiquettes, le partage de groupes KeeShare, la saisie automatique Wayland via les portails du bureau et l'outil en ligne de commande keepassxc-cli. Fonctionne dans un bac à sable strict hors ligne sans accès réseau et n'ouvre que les fichiers choisis."
+  ],
+  "captions": [
+    "Vue principale du coffre affichant groupes, entrées, codes à usage unique et détails",
+    "Générateur de mots de passe et phrases secrètes avec règles de caractères et jauge d'entropie",
+    "Rapport d'état de la base mettant en évidence les mots de passe faibles ou réutilisés"
+  ],
+  "releases": {
+    "2.8.0": [
+      "• Migration de l'application vers Qt 6 avec prise en charge native de la saisie automatique Wayland via les portails de bureau XDG",
+      "• Ajout des raccourcis clavier configurables, de la génération de clés SSH RSA, ECDSA et Ed25519, et du déverrouillage rapide Polkit sous Linux",
+      "• Ajout des compteurs de clés d'accès et TOTP dans les statistiques et extension de l'importateur Proton Pass aux clés Wi-Fi et SSH",
+      "• Correction de failles de sécurité dans l'import KDB et la messagerie navigateur avec nettoyage mémoire renforcé des données déchiffrées"
+    ],
+    "2.7.12": [
+      "• Ajout de la prise en charge TIMEOTP pour la saisie automatique et les variables ainsi que des dossiers imbriqués dans l'import Bitwarden",
+      "• Mise à jour des réponses de clés d'accès avec publicKey et indicateurs de sauvegarde et affichage des URL dans la fenêtre d'accès navigateur",
+      "• Durcissement du traitement des configurations OpenSSL et assainissement des noms de pièces jointes avant l'enregistrement",
+      "• Correction d'une condition de concurrence de la saisie automatique sous Linux, de la validation d'URL et de détails de thème"
+    ],
+    "2.7.11": [
+      "• Ajout de l'aperçu intégré d'images, HTML et Markdown, de l'édition de texte pour les pièces jointes et d'une confirmation de fusion de bases",
+      "• Ajout de la génération automatique facultative des mots de passe, de la synchronisation de groupes KeeShare et d'une recherche TOTP dédiée",
+      "• Activation par défaut du verrouillage après 900 secondes d'inactivité et personnalisation de l'action au double clic",
+      "• Correction d'un risque de troncature avec les clés matérielles, de blocages au démarrage multi-onglets et du vidage du presse-papiers à la sortie"
+    ],
+    "2.7.10": [
+      "• Ajout de l'importateur Proton Pass, de la compatibilité TOTP KeePass2 et de l'import des clés d'accès depuis Bitwarden",
+      "• Ajout des dialogues de création et d'aperçu de pièces jointes, de la taille de police réglable et de couleurs et icônes de déverrouillage",
+      "• Ajout des phrases secrètes à casse mixte, des colonnes couleur d'entrée et chemin de groupe, et de l'export HTML en ligne de commande",
+      "• Refonte de la gestion des clés matérielles contre les blocages et fiabilisation du rechargement externe et de l'import CSV"
+    ]
+  }
+}

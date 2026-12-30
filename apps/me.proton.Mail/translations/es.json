@@ -1,0 +1,38 @@
+{
+  "summary": "Aplicación de escritorio de correo y calendario con cifrado de extremo a extremo desde Suiza",
+  "description": [
+    "Proton Mail es una aplicación de escritorio de código abierto para correo y calendario con cifrado de extremo a extremo creada en Suiza. Tus mensajes, archivos adjuntos y eventos están protegidos con cifrado de acceso cero para que solo tú y tus destinatarios puedan leerlos.",
+    "Disfruta de un espacio de trabajo dedicado y sin distracciones que reúne Proton Mail y Proton Calendar con notificaciones nativas del sistema, temas claro y oscuro, categorías de bandeja de entrada, carpetas y etiquetas personalizadas, y correos protegidos con contraseña para destinatarios externos.",
+    "Desarrollada sobre criptografía OpenPGP de código abierto con bloqueo de rastreadores, defensa contra phishing y filtrado de spam, Proton Mail mantiene privadas tus comunicaciones sin anuncios ni perfiles publicitarios."
+  ],
+  "captions": [
+    "Bandeja de entrada de Proton Mail en escritorio en modo oscuro con hilos cifrados y carpetas",
+    "Vista semanal integrada de Proton Calendar con cifrado privado de eventos",
+    "Gestión de categorías de la bandeja de entrada y controles de notificación por categoría"
+  ],
+  "releases": {
+    "1.17.0": [
+      "Entorno de ejecución Electron y dependencias actualizados junto con un inicio y una gestión de ventanas refactorizados.",
+      "Mayor fiabilidad en las notificaciones de Linux al omitir servidores de notificaciones que no responden y limpiar caracteres de control bidireccionales.",
+      "Compatibilidad para abrir enlaces de Proton Meet directamente en Meet Desktop y traducciones actualizadas."
+    ],
+    "1.16.1": [
+      "Se corrigieron avisos de seguridad en las dependencias JavaScript incluidas.",
+      "Se mejoraron los informes de errores y la estabilidad de las sesiones de escritorio."
+    ],
+    "1.16.0": [
+      "Se reforzó la comunicación IPC entre los procesos de renderizado y principal para admitir solo orígenes de confianza.",
+      "Se añadió recuperación automática cuando la aplicación queda bloqueada cargando y se mejoró el diagnóstico de errores de red.",
+      "Se trasladó la comprobación del gestor predeterminado de mailto a la barra de menú y se mejoró la recuperación de almacenes locales."
+    ],
+    "1.14.0": [
+      "Se añadió el número de compilación junto con secciones renovadas de Ayuda y Acerca de en Linux.",
+      "Se corrigieron los atajos de zoom y se evitaron duplicados en el atajo de pantalla completa en Linux.",
+      "Se sincronizó el estado de autenticación directamente entre las vistas de Mail, Calendar y Cuenta."
+    ],
+    "1.13.4": [
+      "Se actualizan correctamente los bucles de eventos de Mail y Calendar al volver desde Configuración.",
+      "Se restringieron los permisos de los archivos locales de configuración y se limitó la apertura de enlaces externos a protocolos permitidos."
+    ]
+  }
+}

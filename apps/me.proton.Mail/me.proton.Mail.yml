@@ -1,0 +1,115 @@
+app-id: me.proton.Mail
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+command: proton-mail
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: pnpm
+    buildsystem: simple
+    cleanup:
+      - "*"
+    build-commands:
+      - install -Dm755 pnpm -t "${FLATPAK_DEST}/bin"
+    sources:
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
+        sha512: 0dbd93e82b5234ef218c6e8521290e699d8f5bf3a9ca7a17713fa3584878e310e0481b7af2b81b8c621bce35d2289faf1f69a4a14c5a51909c2cbbac055a9e97
+        only-arches:
+          - x86_64
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
+        sha512: e79362ebecde6e72f6cddbcaab6ded6421166ed3d230a790d4cc09030a83a92fd58c3fd9ea14f40652524c5bc729482b58e0719c7e74d624c8c9080b543f827f
+        only-arches:
+          - aarch64
+
+  - name: proton-mail
+    buildsystem: simple
+    build-options:
+      prepend-path: /usr/lib/sdk/node24/bin:/run/build/proton-mail/node_modules/.bin
+      env:
+        HOME: /run/build/proton-mail
+        CI: "true"
+        SENTRY_CLI_SKIP_DOWNLOAD: "1"
+        XDG_CACHE_HOME: /run/build/proton-mail/flatpak-node/cache
+        FLATPAK_ELECTRON_ZIP_DIR: /run/build/proton-mail/flatpak-node/cache/electron
+        npm_config_nodedir: /usr/lib/sdk/node24
+        SWC_NATIVE_BINDING_CACHE: /tmp/swc
+        NODE_ENV: production
+        RELEASE: production
+    build-commands:
+      - rm -f .npmrc
+      - |
+        python3 -c "
+        import pathlib, re
+        text = pathlib.Path('pnpm-workspace.yaml').read_text()
+        text = re.sub(r'minimumReleaseAge:\s*\d+\s*\n', '', text)
+        text = re.sub(r'minimumReleaseAgeExclude:\s*\n(?:\s*-\s*.*\n)*', '', text)
+        text += '\ntrustLockfile: true\n'
+        pathlib.Path('pnpm-workspace.yaml').write_text(text)
+        "
+      - pnpm --filter proton-inbox-desktop... install --offline --frozen-lockfile --trust-lockfile --ignore-scripts
+      - cd applications/inbox-desktop && pnpm exec electron-forge package
+      - |
+        case "${FLATPAK_ARCH}" in
+          aarch64) ELECTRON_ARCH=arm64 ;;
+          x86_64)  ELECTRON_ARCH=x64 ;;
+          *) echo "Unsupported architecture ${FLATPAK_ARCH}" && exit 1 ;;
+        esac
+        rm -rf "${FLATPAK_DEST}/proton-mail"
+        cp -a "applications/inbox-desktop/out/Proton Mail-linux-${ELECTRON_ARCH}" "${FLATPAK_DEST}/proton-mail"
+        test -x "${FLATPAK_DEST}/proton-mail/Proton Mail"
+        rm -f "${FLATPAK_DEST}/proton-mail/resources/app-update.yml" "${FLATPAK_DEST}/proton-mail/chrome-sandbox"
+        chmod -R u+w,a+rX,a-s "${FLATPAK_DEST}/proton-mail"
+      - patch-electron-desktop-filename "${FLATPAK_DEST}/proton-mail/resources/app.asar"
+      - install -Dm755 proton-mail.sh "${FLATPAK_DEST}/bin/proton-mail"
+      - install -Dm644 me.proton.Mail.desktop "${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop"
+      - install -Dm644 me.proton.Mail.metainfo.xml "${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml"
+      - install -Dm644 icons/icon256.png "${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png"
+      - install -Dm644 icons/icon512.png "${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png"
+      - install -Dm644 icons/icon256-dark.png "${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/${FLATPAK_ID}-dark.png"
+      - install -Dm644 icons/icon512-dark.png "${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}-dark.png"
+      - install -Dm644 LICENSE "${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/LICENSE"
+    sources:
+      - type: git
+        url: https://github.com/ProtonMail/WebClients.git
+        tag: proton-inbox-desktop@1.17.0
+        commit: 896fb959f7ea32ad644fccacf4a74fdd5eaa5fe8
+        x-checker-data:
+          type: json
+          url: https://proton.me/download/mail/linux/version.json
+          is-main-source: true
+          version-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].Version
+          timestamp-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].ReleaseDate
+          tag-query: '"proton-inbox-desktop@" + (.Releases | map(select(.CategoryName == "Stable")) | .[0].Version)'
+      - generated-sources.json
+      - type: patch
+        path: electron-zip-dir.patch
+      - type: patch
+        path: skip-update-check-flatpak.patch
+      - type: file
+        path: proton-mail.sh
+      - type: file
+        path: me.proton.Mail.desktop
+      - type: file
+        path: me.proton.Mail.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

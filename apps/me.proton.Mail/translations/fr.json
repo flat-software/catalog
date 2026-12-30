@@ -1,0 +1,38 @@
+{
+  "summary": "Messagerie et agenda de bureau chiffrés de bout en bout conçus en Suisse",
+  "description": [
+    "Proton Mail est une application de bureau open source de messagerie et d'agenda chiffrée de bout en bout, développée en Suisse. Vos messages, pièces jointes et événements sont protégés par un chiffrement à accès zéro afin que seuls vous et vos destinataires puissiez les lire.",
+    "Profitez d'un espace de travail dédié et sans distraction qui rassemble Proton Mail et Proton Calendar avec des notifications natives, des thèmes clair et sombre, des catégories de boîte de réception, des dossiers et libellés personnalisés, ainsi que des e-mails protégés par mot de passe pour les destinataires externes.",
+    "Fondé sur une cryptographie OpenPGP open source avec blocage des traqueurs, protection contre l'hameçonnage et filtrage antispam, Proton Mail préserve la confidentialité de vos échanges sans publicité ni profilage."
+  ],
+  "captions": [
+    "Boîte de réception Proton Mail sur le bureau en mode sombre avec fils chiffrés et dossiers",
+    "Vue hebdomadaire intégrée de Proton Calendar avec chiffrement privé des événements",
+    "Gestion des catégories de la boîte de réception et réglages des notifications par catégorie"
+  ],
+  "releases": {
+    "1.17.0": [
+      "Mise à jour d'Electron et des dépendances avec une refonte du démarrage et de la gestion des fenêtres.",
+      "Meilleure fiabilité des notifications sous Linux en ignorant proprement les serveurs de notifications inactifs et en filtrant les caractères de contrôle bidirectionnels.",
+      "Prise en charge de l'ouverture directe des liens Proton Meet dans Meet Desktop et mise à jour des traductions."
+    ],
+    "1.16.1": [
+      "Correction d'alertes de sécurité dans les dépendances JavaScript embarquées.",
+      "Amélioration des rapports d'erreur et de la stabilité générale des sessions de bureau."
+    ],
+    "1.16.0": [
+      "Durcissement des échanges IPC entre le moteur de rendu et le processus principal pour n'accepter que des origines fiables.",
+      "Ajout d'une récupération automatique en cas de blocage au chargement et amélioration du diagnostic des erreurs réseau.",
+      "Déplacement de la vérification du gestionnaire mailto par défaut dans la barre de menus et meilleure récupération en cas d'erreur de lecture des réglages."
+    ],
+    "1.14.0": [
+      "Affichage du numéro de build avec des sections Aide et À propos repensées sous Linux.",
+      "Correction des raccourcis de zoom et suppression des doublons de raccourci plein écran sous Linux.",
+      "Synchronisation directe de l'état d'authentification entre les vues Mail, Calendar et Compte."
+    ],
+    "1.13.4": [
+      "Actualisation propre des boucles d'événements Mail et Calendar au retour des paramètres.",
+      "Permissions renforcées sur les fichiers locaux de configuration et ouverture de liens externes limitée aux protocoles autorisés."
+    ]
+  }
+}

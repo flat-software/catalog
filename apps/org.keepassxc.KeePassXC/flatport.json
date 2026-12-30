@@ -1,0 +1,37 @@
+{
+  "id": "org.keepassxc.KeePassXC",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.keepassxc.KeePassXC.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Qt6 display scaling and automatic updates. Runs completely offline with zero network access and only opens the vault files you explicitly select through system portals, keeping your credentials isolated from the rest of your files.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit nativer Qt6-Skalierung und automatischen Updates. Läuft vollständig offline ohne Netzwerkzugriff und öffnet nur die Tresordateien, die du über Systemportale ausdrücklich auswählst, sodass deine Zugangsdaten isoliert bleiben.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nativo en Qt6 y actualizaciones automáticas. Funciona completamente sin conexión ni acceso a la red y solo abre los archivos de bóveda que elijas mediante portales del sistema, manteniendo tus credenciales aisladas.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec une mise à l'échelle native Qt6 et des mises à jour automatiques. Fonctionne totalement hors ligne sans accès réseau et n'ouvre que les coffres que vous choisissez via les portails système, isolant vos identifiants du reste de vos fichiers.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ネイティブ Qt6 表示スケーリングと自動アップデートに対応します。ネットワーク権限を持たない完全オフライン環境で動作し、システムポータルで明示的に選んだ保管庫ファイルだけを開くため、認証情報を他のファイルから隔離して守れます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 네이티브 Qt6 화면 배율과 자동 업데이트를 제공합니다. 네트워크 접근 없이 완전히 오프라인으로 동작하며, 시스템 포털에서 직접 선택한 보관함 파일만 열어 자격 증명을 나머지 파일과 안전하게 분리합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持原生 Qt6 显示缩放与自动更新。在零网络访问的完全离线环境中运行，仅打开你通过系统门户明确选择的密码库文件，将你的凭据与其他个人文件严格隔离。"
+    },
+    "screenshots": [
+      "screenshots/database-view.png",
+      "screenshots/password-generator.png",
+      "screenshots/database-reports.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "org.jeffvli.feishin",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.jeffvli.feishin.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with both MPV and web audio engines included. Connects to your Jellyfin, Navidrome, and Subsonic servers with hardware acceleration, crisp display scaling, and isolated app storage that keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, inklusive MPV- und Web-Audio-Engine. Verbindet sich mit deinen Jellyfin-, Navidrome- und Subsonic-Servern mit Hardwarebeschleunigung, scharfer Darstellung und isoliertem App-Speicher zum Schutz deiner persönlichen Ordner.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con los motores de audio MPV y web incluidos. Se conecta a tus servidores Jellyfin, Navidrome y Subsonic con aceleración por hardware, escalado nítido y almacenamiento aislado que protege tus carpetas personales.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec les moteurs audio MPV et web inclus. Se connecte à vos serveurs Jellyfin, Navidrome et Subsonic avec accélération matérielle, mise à l'échelle nette et stockage isolé préservant vos dossiers personnels.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、MPV と Web の両オーディオエンジンを同梱しています。ハードウェアアクセラレーションと鮮明なスケーリングで Jellyfin、Navidrome、Subsonic サーバーに接続し、個人フォルダを保護する分離ストレージで動作します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 MPV 및 웹 오디오 엔진을 모두 포함합니다. 하드웨어 가속과 선명한 화면 배율로 Jellyfin, Navidrome, Subsonic 서버에 연결하며 개인 폴더를 보호하는 격리된 앱 저장소를 사용합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，内置 MPV 与 Web 双音频引擎。支持硬件加速与清晰缩放，流畅连接你的 Jellyfin、Navidrome 与 Subsonic 服务器，并通过隔离的应用存储保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-home.png",
+      "screenshots/02-fullscreen-player.png",
+      "screenshots/03-smart-playlist.png"
+    ]
+  }
+}

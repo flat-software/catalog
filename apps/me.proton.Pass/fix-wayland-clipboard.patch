@@ -1,0 +1,22 @@
+--- a/applications/pass-desktop/src/lib/clipboard/clipboard.ipc.ts
++++ b/applications/pass-desktop/src/lib/clipboard/clipboard.ipc.ts
+@@ -1,3 +1,5 @@
++import { clipboard as electronClipboard } from 'electron';
++
+ import noop from '@proton/utils/noop';
+ 
+ import { clipboard as clipboardNative } from 'proton-pass-desktop-native';
+@@ -12,6 +14,11 @@
+ }
+ 
+ export const setupIpcHandlers = () => {
+-    setupIpcHandler('clipboard:read', () => clipboardNative.read());
+-    setupIpcHandler('clipboard:write', (text) => clipboardNative.writeText(text, true).catch(noop));
++    setupIpcHandler('clipboard:read', () =>
++        clipboardNative.read().catch(() => electronClipboard.readText())
++    );
++    setupIpcHandler('clipboard:write', async (text) => {
++        electronClipboard.writeText(text);
++        await clipboardNative.writeText(text, true).catch(noop);
++    });
+ };

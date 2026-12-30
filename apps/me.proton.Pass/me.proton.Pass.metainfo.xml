@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>me.proton.Pass</id>
+  <launchable type="desktop-id">me.proton.Pass.desktop</launchable>
+  <name>Proton Pass</name>
+  <summary>Open-source encrypted password manager, passkey vault, and alias tool</summary>
+  <summary xml:lang="de">Verschlüsselter Open-Source-Passwortmanager, Passkey-Tresor und E-Mail-Alias-Tool</summary>
+  <summary xml:lang="es">Gestor de contraseñas cifrado de código abierto, bóveda de passkeys y herramienta de alias</summary>
+  <summary xml:lang="fr">Gestionnaire de mots de passe chiffré open source, coffre de clés d'accès et outil d'alias</summary>
+  <summary xml:lang="ja">オープンソースの暗号化パスワードマネージャー、パスキー保管庫、メールエイリアスツール</summary>
+  <summary xml:lang="ko">오픈소스 암호화 비밀번호 관리자, 패스키 보관함 및 이메일 별칭 도구</summary>
+  <summary xml:lang="zh-Hans">开源端到端加密密码管理器、通行密钥库与隐藏邮箱别名工具</summary>
+  <developer id="ch.protonmail">
+    <name>Proton AG</name>
+  </developer>
+  <project_group>Proton</project_group>
+  <url type="homepage">https://proton.me/pass</url>
+  <url type="bugtracker">https://github.com/ProtonMail/WebClients/issues</url>
+  <url type="vcs-browser">https://github.com/ProtonMail/WebClients</url>
+  <url type="help">https://proton.me/support/pass</url>
+  <url type="contact">https://proton.me/support/troubleshooting?product=pass</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Proton Pass is an open-source, end-to-end encrypted password manager developed by the team behind Proton Mail and protected by Swiss privacy laws. Every login field, including usernames, web addresses, notes, and metadata, is encrypted locally before syncing across your devices.</p>
+    <p>Organize unlimited logins, passkeys, secure notes, payment cards, and identities across dedicated vaults. Generate strong passwords, autofill built-in 2FA TOTP codes, share items or vaults securely with family and colleagues, and keep your real inbox private with hide-my-email aliases.</p>
+    <p>Pass Monitor checks for weak or reused passwords and alerts you to exposed credentials, while optional offline access lets you unlock and search your vaults without an internet connection.</p>
+    <p xml:lang="de">Proton Pass ist ein Ende-zu-Ende-verschlüsselter Open-Source-Passwortmanager vom Team hinter Proton Mail und unterliegt dem Schweizer Datenschutzrecht. Alle Anmeldedaten einschließlich Benutzernamen, Webadressen, Notizen und Metadaten werden lokal verschlüsselt, bevor sie zwischen deinen Geräten synchronisiert werden.</p>
+    <p xml:lang="de">Organisiere unbegrenzte Zugangsdaten, Passkeys, sichere Notizen, Zahlungskarten und Identitäten in eigenen Tresoren. Erstelle starke Passwörter, nutze integrierte 2FA-TOTP-Codes, teile Einträge oder ganze Tresore sicher mit Familie und Kollegen und schütze dein echtes Postfach mit Hide-my-Email-Aliasen.</p>
+    <p xml:lang="de">Pass Monitor prüft auf schwache oder wiederverwendete Passwörter und warnt bei Datenlecks, während der optionale Offline-Modus das Entsperren und Durchsuchen deiner Tresore auch ohne Internetverbindung ermöglicht.</p>
+    <p xml:lang="es">Proton Pass es un gestor de contraseñas de código abierto con cifrado de extremo a extremo creado por el equipo detrás de Proton Mail y protegido por las leyes suizas de privacidad. Todos los campos de acceso, incluidos usuarios, sitios web, notas y metadatos, se cifran localmente antes de sincronizarse entre tus dispositivos.</p>
+    <p xml:lang="es">Organiza accesos ilimitados, llaves de acceso, notas seguras, tarjetas de pago e identidades en bóvedas dedicadas. Genera contraseñas seguras, utiliza códigos TOTP 2FA integrados, comparte elementos o bóvedas de forma segura con familia y compañeros y mantén privada tu bandeja real con alias de correo.</p>
+    <p xml:lang="es">Pass Monitor analiza contraseñas débiles o reutilizadas y te avisa sobre credenciales filtradas, mientras que el acceso sin conexión opcional te permite desbloquear y buscar en tus bóvedas sin internet.</p>
+    <p xml:lang="fr">Proton Pass est un gestionnaire de mots de passe open source chiffré de bout en bout, conçu par l'équipe de Proton Mail et protégé par les lois suisses sur la vie privée. Chaque détail de connexion, y compris les identifiants, adresses web, notes et métadonnées, est chiffré localement avant toute synchronisation entre vos appareils.</p>
+    <p xml:lang="fr">Organisez des identifiants illimités, des clés d'accès, des notes sécurisées, des cartes bancaires et des identités dans des coffres dédiés. Générez des mots de passe robustes, utilisez les codes TOTP 2FA intégrés, partagez des éléments ou des coffres en toute sécurité avec vos proches et collègues, et protégez votre véritable boîte mail grâce aux alias.</p>
+    <p xml:lang="fr">Pass Monitor détecte les mots de passe faibles ou réutilisés et vous alerte en cas d'identifiants compromis, tandis que l'accès hors ligne optionnel vous permet de déverrouiller et parcourir vos coffres sans connexion internet.</p>
+    <p xml:lang="ja">Proton Passは、Proton Mailを開発するチームによって作られ、スイスのプライバシー法に守られたオープンソースのエンドツーエンド暗号化パスワードマネージャーです。ユーザー名、ウェブサイトURL、メモ、メタデータを含むすべてのログイン情報は、デバイス間で同期される前にローカルで暗号化されます。</p>
+    <p xml:lang="ja">無制限のログイン情報、パスキー、セキュアノート、決済カード、個人情報を専用の保管庫で整理できます。強力なパスワードの生成、内蔵2FA TOTPコードの自動入力、家族やチームとの安全な保管庫共有、メールエイリアスによる本来のメールアドレス保護に対応しています。</p>
+    <p xml:lang="ja">Pass Monitorが脆弱または使い回されたパスワードを検出し、漏えいした認証情報を通知します。さらにオフラインアクセス機能により、インターネット接続がない環境でも保管庫をロック解除して検索できます。</p>
+    <p xml:lang="ko">Proton Pass는 Proton Mail을 만든 팀이 개발하고 스위스 개인정보 보호법의 보호를 받는 오픈소스 종단간 암호화 비밀번호 관리자입니다. 사용자 이름, 웹사이트 주소, 메모, 메타데이터를 포함한 모든 로그인 정보는 기기 간 동기화 전에 로컬에서 암호화됩니다.</p>
+    <p xml:lang="ko">전용 보관함에서 무제한 로그인 정보, 패스키, 보안 노트, 결제 카드 및 신원 정보를 체계적으로 정리하세요. 강력한 비밀번호 생성, 내장 2FA TOTP 코드, 가족 및 동료와의 안전한 항목 또는 보관함 공유, 숨김 이메일 별칭을 통한 실제 받은편지함 보호 기능을 제공합니다.</p>
+    <p xml:lang="ko">Pass Monitor는 취약하거나 중복된 비밀번호를 점검하고 유출된 자격 증명을 알려주며, 선택적 오프라인 접근 기능으로 인터넷 연결 없이도 보관함을 잠금 해제하고 검색할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Proton Pass 是由 Proton Mail 背后团队打造、受瑞士隐私法保护的开源端到端加密密码管理器。每一项登录详情，包括用户名、网址、备注和元数据，都会在跨设备同步前于本地完成加密。</p>
+    <p xml:lang="zh-Hans">在专属密码库中整理无限量登录凭据、通行密钥、安全笔记、银行卡和身份信息。支持生成高强度密码、内置两步验证 TOTP 动态码、与家人或同事安全共享条目与密码库，并借助隐藏邮箱别名保护您的真实收件箱。</p>
+    <p xml:lang="zh-Hans">Pass Monitor 可检测弱密码或重复使用的密码，并在凭据泄露时及时提醒。可选的离线访问模式让您在没有网络连接的情况下也能解锁和检索密码库。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/01-vault-logins.png</image>
+      <caption>Encrypted desktop vault with saved logins, masked passwords, and built-in TOTP codes</caption>
+      <caption xml:lang="de">Verschlüsselter Desktop-Tresor mit gespeicherten Zugangsdaten, maskierten Passwörtern und integrierten TOTP-Codes</caption>
+      <caption xml:lang="es">Bóveda cifrada de escritorio con accesos guardados, contraseñas ocultas y códigos TOTP integrados</caption>
+      <caption xml:lang="fr">Coffre-fort chiffré sur le bureau avec identifiants enregistrés, mots de passe masqués et codes TOTP intégrés</caption>
+      <caption xml:lang="ja">保存済みログイン、マスクされたパスワード、内蔵TOTPコードを備えた暗号化デスクトップ保管庫</caption>
+      <caption xml:lang="ko">저장된 로그인, 가려진 비밀번호, 내장 TOTP 코드를 갖춘 암호화 데스크톱 보관함</caption>
+      <caption xml:lang="zh-Hans">支持已保存登录凭据、隐藏密码与内置 TOTP 动态码的桌面端加密密码库</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/02-vault-sharing.png</image>
+      <caption>End-to-end encrypted vault sharing for family members and teams</caption>
+      <caption xml:lang="de">Ende-zu-Ende-verschlüsselte Tresorfreigabe für Familie und Teams</caption>
+      <caption xml:lang="es">Compartición de bóvedas cifrada de extremo a extremo para familias y equipos</caption>
+      <caption xml:lang="fr">Partage de coffres chiffré de bout en bout pour les familles et les équipes</caption>
+      <caption xml:lang="ja">家族やチーム向けのエンドツーエンド暗号化による保管庫共有</caption>
+      <caption xml:lang="ko">가족과 팀을 위한 종단간 암호화 보관함 공유</caption>
+      <caption xml:lang="zh-Hans">面向家庭与团队的端到端加密密码库共享功能</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/03-passkeys.png</image>
+      <caption>Passwordless sign-in with cross-device passkey management</caption>
+      <caption xml:lang="de">Passwortloses Anmelden mit geräteübergreifender Passkey-Verwaltung</caption>
+      <caption xml:lang="es">Inicio de sesión sin contraseña con gestión de llaves de acceso entre dispositivos</caption>
+      <caption xml:lang="fr">Connexion sans mot de passe avec gestion des clés d'accès sur tous vos appareils</caption>
+      <caption xml:lang="ja">クロスデバイスでパスキーを管理できるパスワードレスログイン</caption>
+      <caption xml:lang="ko">기기 간 패스키 관리를 통한 비밀번호 없는 로그인</caption>
+      <caption xml:lang="zh-Hans">支持跨设备管理通行密钥的无密码登录体验</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/04-email-aliases.png</image>
+      <caption>Hide-my-email aliases that forward mail while protecting your real address</caption>
+      <caption xml:lang="de">Hide-my-Email-Aliase, die E-Mails weiterleiten und deine echte Adresse schützen</caption>
+      <caption xml:lang="es">Alias de correo que reenvían mensajes mientras protegen tu dirección real</caption>
+      <caption xml:lang="fr">Alias d'adresse e-mail qui transfèrent vos messages tout en protégeant votre véritable adresse</caption>
+      <caption xml:lang="ja">本来のメールアドレスを守りながらメールを転送するメールエイリアス機能</caption>
+      <caption xml:lang="ko">실제 주소를 보호하면서 메일을 전달하는 숨김 이메일 별칭</caption>
+      <caption xml:lang="zh-Hans">转发邮件同时保护真实地址的隐藏邮箱别名</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#6D4AFF</color>
+    <color type="primary" scheme_preference="dark">#8B6BFF</color>
+  </branding>
+  <categories>
+    <category>Utility</category>
+    <category>Security</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.46.0" date="2026-12-16">
+      <url type="details">https://github.com/ProtonMail/WebClients/releases/tag/proton-pass@1.46.0</url>
+      <description>
+        <ul>
+          <li>Sorted vault search results by relevance by default</li>
+          <li xml:lang="de">Suchergebnisse im Tresor werden standardmäßig nach Relevanz sortiert</li>
+          <li xml:lang="es">Los resultados de búsqueda en la bóveda ahora se ordenan por relevancia de forma predeterminada</li>
+          <li xml:lang="fr">Tri par pertinence activé par défaut pour les résultats de recherche dans les coffres</li>
+          <li xml:lang="ja">保管庫の検索結果をデフォルトで関連度順に並べ替えるよう改善</li>
+          <li xml:lang="ko">보관함 검색 결과를 기본적으로 관련도순으로 정렬하도록 개선</li>
+          <li xml:lang="zh-Hans">密码库搜索结果默认按相关度排序</li>
+          <li>Expanded identity imports to preserve all fields from 1Password, LastPass, and NordPass</li>
+          <li xml:lang="de">Identitätsimporte erweitert, um alle Felder aus 1Password, LastPass und NordPass zu übernehmen</li>
+          <li xml:lang="es">Se amplió la importación de identidades para conservar todos los campos de 1Password, LastPass y NordPass</li>
+          <li xml:lang="fr">Importation d'identités étendue pour conserver tous les champs depuis 1Password, LastPass et NordPass</li>
+          <li xml:lang="ja">1Password、LastPass、NordPassからの個人情報インポートですべてのフィールドを保持するよう拡張</li>
+          <li xml:lang="ko">1Password, LastPass, NordPass에서 모든 신원 필드를 보존하도록 가져오기 기능 확장</li>
+          <li xml:lang="zh-Hans">扩展身份信息导入功能，完整保留来自 1Password、LastPass 和 NordPass 的所有字段</li>
+          <li>Added smart account email suggestions when filling login email fields</li>
+          <li xml:lang="de">Intelligente Vorschläge für die Konto-E-Mail beim Ausfüllen von Anmeldefeldern hinzugefügt</li>
+          <li xml:lang="es">Se agregaron sugerencias inteligentes del correo de tu cuenta al completar campos de inicio de sesión</li>
+          <li xml:lang="fr">Suggestions intelligentes de l'adresse e-mail du compte lors de la saisie d'un identifiant</li>
+          <li xml:lang="ja">ログインのメールアドレス入力欄でアカウントメールアドレスをスマートに候補表示する機能を追加</li>
+          <li xml:lang="ko">로그인 이메일 입력 시 계정 이메일을 추천하는 스마트 자동 제안 추가</li>
+          <li xml:lang="zh-Hans">填写登录邮箱字段时新增账户邮箱智能推荐</li>
+          <li>Fixed LastPass note imports truncating text after the first line</li>
+          <li xml:lang="de">Fehler behoben, bei dem LastPass-Notizimporte Text nach der ersten Zeile abgeschnitten haben</li>
+          <li xml:lang="es">Se corrigió un error donde las notas importadas de LastPass se truncaban tras la primera línea</li>
+          <li xml:lang="fr">Correction de la troncature des notes importées depuis LastPass après la première ligne</li>
+          <li xml:lang="ja">LastPassのメモインポートで1行目以降のテキストが途切れる不具合を修正</li>
+          <li xml:lang="ko">LastPass 노트 가져오기에서 첫 줄 이후 내용이 잘리던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复从 LastPass 导入笔记时第一行之后内容被截断的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.45.0" date="2026-12-01">
+      <url type="details">https://github.com/ProtonMail/WebClients/releases/tag/proton-pass@1.45.0</url>
+      <description>
+        <ul>
+          <li>Automatically copied newly created secure sharing links to the clipboard</li>
+          <li xml:lang="de">Neu erstellte sichere Freigabelinks werden automatisch in die Zwischenablage kopiert</li>
+          <li xml:lang="es">Los enlaces seguros recién creados ahora se copian automáticamente al portapapeles</li>
+          <li xml:lang="fr">Copie automatique dans le presse-papiers des liens de partage sécurisés nouvellement créés</li>
+          <li xml:lang="ja">新しく作成した安全な共有リンクを自動的にクリップボードへコピーするよう改善</li>
+          <li xml:lang="ko">새로 만든 보안 공유 링크가 클립보드에 자동으로 복사되도록 개선</li>
+          <li xml:lang="zh-Hans">新建安全共享链接后自动复制到剪贴板</li>
+          <li>Added per-vault role support for vault access tokens and Pass Basic business plans</li>
+          <li xml:lang="de">Rollen pro Tresor für Zugriffstoken sowie Unterstützung für Pass-Basic-Geschäftstarife hinzugefügt</li>
+          <li xml:lang="es">Se agregó soporte de roles por bóveda para tokens de acceso y compatibilidad con el plan Pass Basic</li>
+          <li xml:lang="fr">Prise en charge des rôles par coffre pour les jetons d'accès et des offres professionnelles Pass Basic</li>
+          <li xml:lang="ja">保管庫アクセストークンの保管庫ごとの権限設定と法人向けPass Basicプランに対応</li>
+          <li xml:lang="ko">보관함 접근 토큰의 보관함별 역할 지원 및 Pass Basic 비즈니스 요금제 지원 추가</li>
+          <li xml:lang="zh-Hans">新增密码库访问令牌的按库角色权限支持及 Pass Basic 企业方案支持</li>
+          <li>Fixed lock settings appearing disabled on smaller screens and right-to-left folder sorting</li>
+          <li xml:lang="de">Fehler bei deaktiviert wirkenden Sperreinstellungen auf kleineren Bildschirmen und bei der Sortierung von Rechts-nach-links-Ordnern behoben</li>
+          <li xml:lang="es">Se corrigieron los ajustes de bloqueo que aparecían desactivados en pantallas pequeñas y el orden de carpetas de derecha a izquierda</li>
+          <li xml:lang="fr">Correction des paramètres de verrouillage apparaissant désactivés sur petits écrans et du tri des dossiers de droite à gauche</li>
+          <li xml:lang="ja">小さい画面でロック設定が無効に見える不具合と右から左へ書く言語のフォルダ並び順を修正</li>
+          <li xml:lang="ko">작은 화면에서 잠금 설정이 비활성화되어 보이던 문제와 오른쪽에서 왼쪽으로 쓰는 폴더 정렬 오류 수정</li>
+          <li xml:lang="zh-Hans">修复小屏幕上锁定设置显示为禁用状态以及从右到左语言文件夹排序异常的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.44.1" date="2026-11-20">
+      <url type="details">https://github.com/ProtonMail/WebClients/releases/tag/proton-pass@1.44.1</url>
+      <description>
+        <ul>
+          <li>Allowed saving new hide-my-email aliases directly by pressing Enter after typing a title</li>
+          <li xml:lang="de">Neue Hide-my-Email-Aliase lassen sich direkt nach Eingabe des Titels mit der Eingabetaste speichern</li>
+          <li xml:lang="es">Ahora es posible guardar nuevos alias de correo directamente pulsando Intro tras escribir el título</li>
+          <li xml:lang="fr">Enregistrement direct des nouveaux alias d'e-mail en appuyant sur Entrée après avoir saisi un titre</li>
+          <li xml:lang="ja">新しいメールエイリアス作成時にタイトル入力後Enterキーで直接保存できるよう改善</li>
+          <li xml:lang="ko">새 이메일 별칭의 제목을 입력한 뒤 Enter 키를 눌러 바로 저장할 수 있도록 개선</li>
+          <li xml:lang="zh-Hans">创建隐藏邮箱别名时，输入标题后按回车键即可直接保存</li>
+          <li>Stability fixes and desktop maintenance improvements</li>
+          <li xml:lang="de">Stabilitätskorrekturen und allgemeine Wartungsverbesserungen für den Desktop</li>
+          <li xml:lang="es">Correcciones de estabilidad y mejoras de mantenimiento para escritorio</li>
+          <li xml:lang="fr">Correctifs de stabilité et améliorations de maintenance sur le bureau</li>
+          <li xml:lang="ja">デスクトップ版の安定性修正およびメンテナンス改善</li>
+          <li xml:lang="ko">안정성 수정 및 데스크톱 유지 관리 개선</li>
+          <li xml:lang="zh-Hans">稳定性修复与桌面端常规维护改进</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.44.0" date="2026-11-16">
+      <url type="details">https://github.com/ProtonMail/WebClients/releases/tag/proton-pass@1.44.0</url>
+      <description>
+        <ul>
+          <li>Added direct data import support for mSecure vaults</li>
+          <li xml:lang="de">Direkter Datenimport für mSecure-Tresore hinzugefügt</li>
+          <li xml:lang="es">Se agregó soporte de importación directa para bóvedas de mSecure</li>
+          <li xml:lang="fr">Prise en charge de l'importation directe depuis les coffres mSecure</li>
+          <li xml:lang="ja">mSecure保管庫からの直接データインポートに対応</li>
+          <li xml:lang="ko">mSecure 보관함의 직접 데이터 가져오기 지원 추가</li>
+          <li xml:lang="zh-Hans">新增 mSecure 密码库直接数据导入支持</li>
+          <li>Added desktop sign-in choice between direct credentials and default browser authentication</li>
+          <li xml:lang="de">Auswahl bei der Desktop-Anmeldung zwischen direkten Zugangsdaten und Anmeldung über den Standardbrowser ergänzt</li>
+          <li xml:lang="es">Se incorporó la opción de iniciar sesión en escritorio con credenciales directas o mediante el navegador predeterminado</li>
+          <li xml:lang="fr">Choix à la connexion sur le bureau entre saisie directe des identifiants et authentification par le navigateur par défaut</li>
+          <li xml:lang="ja">デスクトップ版で直接認証情報を入力する方法と既定ブラウザでのサインインを選択可能に追加</li>
+          <li xml:lang="ko">데스크톱에서 자격 증명을 직접 입력하거나 기본 브라우저로 로그인할 수 있는 선택 기능 추가</li>
+          <li xml:lang="zh-Hans">桌面端登录新增直接输入凭据或通过默认浏览器认证的选择</li>
+          <li>Improved folder organization and preserved expanded vault state across restarts</li>
+          <li xml:lang="de">Verbesserte Ordnerorganisation sowie Speicherung des aufgeklappten Tresorstatus über Neustarts hinweg</li>
+          <li xml:lang="es">Se mejoró la organización de carpetas y se conserva el estado expandido de las bóvedas al reiniciar</li>
+          <li xml:lang="fr">Organisation des dossiers améliorée et conservation de l'état déplié des coffres après redémarrage</li>
+          <li xml:lang="ja">フォルダ整理を改善し、再起動後も展開した保管庫の状態を保持するよう改良</li>
+          <li xml:lang="ko">폴더 정리를 개선하고 앱 재시작 후에도 펼쳐진 보관함 상태를 유지하도록 향상</li>
+          <li xml:lang="zh-Hans">改进文件夹整理体验，并在重启后保留已展开的密码库状态</li>
+          <li>Allowed excluding individual item security checks from Pass Monitor</li>
+          <li xml:lang="de">Einzelne Sicherheitsprüfungen eines Eintrags lassen sich nun im Pass Monitor ausschließen</li>
+          <li xml:lang="es">Ahora se puede excluir una comprobación de seguridad individual de un elemento en Pass Monitor</li>
+          <li xml:lang="fr">Possibilité d'exclure une vérification de sécurité précise d'un élément dans Pass Monitor</li>
+          <li xml:lang="ja">Pass Monitorで特定の項目の個別セキュリティチェックを除外できる機能を追加</li>
+          <li xml:lang="ko">Pass Monitor에서 개별 항목의 특정 보안 검사를 제외할 수 있는 기능 추가</li>
+          <li xml:lang="zh-Hans">支持在 Pass Monitor 中排除单个条目的某项安全检查</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.43.0" date="2026-10-22">
+      <url type="details">https://github.com/ProtonMail/WebClients/releases/tag/proton-pass@1.43.0</url>
+      <description>
+        <ul>
+          <li>Expanded folder import support for Bitwarden, KeePass, LastPass, NordPass, Keeper, and RoboForm</li>
+          <li xml:lang="de">Ordnerimport für Bitwarden, KeePass, LastPass, NordPass, Keeper und RoboForm erweitert</li>
+          <li xml:lang="es">Se amplió la importación de carpetas desde Bitwarden, KeePass, LastPass, NordPass, Keeper y RoboForm</li>
+          <li xml:lang="fr">Importation de dossiers étendue pour Bitwarden, KeePass, LastPass, NordPass, Keeper et RoboForm</li>
+          <li xml:lang="ja">Bitwarden、KeePass、LastPass、NordPass、Keeper、RoboFormからのフォルダインポートを拡張</li>
+          <li xml:lang="ko">Bitwarden, KeePass, LastPass, NordPass, Keeper, RoboForm 폴더 가져오기 지원 확장</li>
+          <li xml:lang="zh-Hans">扩展 Bitwarden、KeePass、LastPass、NordPass、Keeper 和 RoboForm 的文件夹导入支持</li>
+          <li>Added QR code modal for quick mobile app connection</li>
+          <li xml:lang="de">QR-Code-Dialog zum schnellen Verbinden mobiler Apps hinzugefügt</li>
+          <li xml:lang="es">Se añadió un cuadro con código QR para conectar rápidamente las aplicaciones móviles</li>
+          <li xml:lang="fr">Ajout d'une fenêtre avec code QR pour connecter rapidement les applications mobiles</li>
+          <li xml:lang="ja">モバイルアプリを素早く連携できるQRコードモーダルを追加</li>
+          <li xml:lang="ko">모바일 앱을 빠르게 연결할 수 있는 QR 코드 창 추가</li>
+          <li xml:lang="zh-Hans">新增二维码弹窗，便于快速连接移动端应用</li>
+          <li>Fixed pinned items failing to open from outside selected views</li>
+          <li xml:lang="de">Fehler behoben, durch den angeheftete Einträge außerhalb ausgewählter Ansichten nicht geöffnet wurden</li>
+          <li xml:lang="es">Se corrigió un error que impedía abrir elementos fijados fuera de las vistas seleccionadas</li>
+          <li xml:lang="fr">Correction d'un bug empêchant l'ouverture d'éléments épinglés en dehors des vues sélectionnées</li>
+          <li xml:lang="ja">選択中のビュー外からピン留め項目を開けない不具合を修正</li>
+          <li xml:lang="ko">선택된 보기 외부에서 고정된 항목이 열리지 않던 오류 수정</li>
+          <li xml:lang="zh-Hans">修复在所选视图之外无法打开置顶条目的问题</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

@@ -1,0 +1,96 @@
+{
+  "id": "me.proton.Mail",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "me.proton.Mail.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from Proton's open-source desktop repository for both Intel/AMD and ARM Linux systems, with crisp HiDPI scaling on modern Wayland desktops. Protects your session cookies with isolated per-app encryption, disables core dumps and upstream self-updaters, and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus Protons Open-Source-Desktop-Repository für Intel-, AMD- und ARM-Linux-Systeme gebaut, mit gestochen scharfer HiDPI-Skalierung auf modernen Wayland-Desktops. Schützt deine Sitzungs-Cookies mit isolierter App-Verschlüsselung, deaktiviert Core-Dumps sowie eigene Updater und hält persönliche Ordner privat.",
+      "es": "Compilado desde el repositorio abierto de Proton para equipos Linux con Intel, AMD y ARM, con escalado HiDPI nítido en escritorios Wayland modernos. Protege tus cookies de sesión con cifrado aislado por app, desactiva volcados de memoria y actualizadores externos, y mantiene privadas tus carpetas personales.",
+      "fr": "Compilé depuis le dépôt open source de Proton pour les systèmes Linux Intel, AMD et ARM, avec une mise à l'échelle HiDPI nette sur les bureaux Wayland modernes. Protège vos cookies de session par un chiffrement isolé propre à l'app, désactive les vidages mémoire et les mises à jour internes, et préserve vos dossiers personnels.",
+      "ja": "Proton のオープンソースデスクトップリポジトリから Intel・AMD・ARM 向け Linux 用にビルドされ、モダンな Wayland デスクトップで鮮明な HiDPI 表示に対応します。アプリ専用の分離された暗号化でセッション Cookie を保護し、コアダンプや独自アップデータを無効化して個人フォルダのプライバシーを守ります。",
+      "ko": "Proton의 오픈소스 데스크톱 저장소에서 Intel, AMD, ARM 리눅스 시스템용으로 직접 빌드되어 최신 Wayland 데스크톱에서 선명한 HiDPI 화면을 제공합니다. 앱별 격리 암호화로 세션 쿠키를 보호하고, 코어 덤프와 자체 업데이터를 비활성화하며, 개인 폴더의 프라이버시를 지킵니다.",
+      "zh-Hans": "直接基于 Proton 开源桌面仓库为 Intel、AMD 与 ARM 架构 Linux 系统构建，在现代 Wayland 桌面上呈现清晰的 HiDPI 缩放。通过按应用隔离的加密存储保护会话 Cookie，禁用崩溃转储与自带更新器，并守护您的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$3.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Encrypted inbox with up to 1 GB mail storage, 1 email address, and Proton Calendar.",
+          "summary_i18n": {
+            "de": "Verschlüsseltes Postfach mit bis zu 1 GB E-Mail-Speicher, 1 Adresse und Proton Calendar.",
+            "es": "Bandeja de entrada cifrada con hasta 1 GB de almacenamiento, 1 dirección de correo y Proton Calendar.",
+            "fr": "Boîte de réception chiffrée avec jusqu'à 1 Go de stockage, 1 adresse e-mail et Proton Calendar.",
+            "ja": "最大 1 GB のメール容量、1 つのメールアドレス、Proton Calendar を備えた暗号化受信箱。",
+            "ko": "최대 1GB 메일 저장소, 이메일 주소 1개 및 Proton Calendar가 포함된 암호화 받은편지함.",
+            "zh-Hans": "提供最高 1 GB 加密邮件存储、1 个电子邮箱地址以及 Proton Calendar。"
+          }
+        },
+        {
+          "name": "Mail Plus",
+          "amount": "$3.99",
+          "period": "from-month",
+          "summary": "15 GB storage, up to 10 email addresses, 1 custom domain, and unlimited folders and labels.",
+          "summary_i18n": {
+            "de": "15 GB Speicher, bis zu 10 E-Mail-Adressen, 1 eigene Domain sowie unbegrenzte Ordner und Labels.",
+            "es": "15 GB de almacenamiento, hasta 10 direcciones de correo, 1 dominio personalizado y carpetas y etiquetas ilimitadas.",
+            "fr": "15 Go de stockage, jusqu'à 10 adresses e-mail, 1 domaine personnalisé, dossiers et libellés illimités.",
+            "ja": "15 GB の容量、最大 10 個のメールアドレス、独自ドメイン 1 件、無制限のフォルダとラベル。",
+            "ko": "15GB 저장소, 최대 10개 이메일 주소, 사용자 지정 도메인 1개, 무제한 폴더 및 라벨 지원.",
+            "zh-Hans": "15 GB 存储空间、最多 10 个电子邮箱地址、1 个自定义域名，以及无限量文件夹与标签。"
+          },
+          "prices": {
+            "USD": "$3.99"
+          }
+        },
+        {
+          "name": "Proton Unlimited",
+          "amount": "$9.99",
+          "period": "from-month",
+          "summary": "500 GB encrypted storage, 15 email addresses, 3 custom domains, plus Proton VPN, Drive, and Pass.",
+          "summary_i18n": {
+            "de": "500 GB verschlüsselter Speicher, 15 E-Mail-Adressen, 3 eigene Domains sowie Proton VPN, Drive und Pass.",
+            "es": "500 GB de almacenamiento cifrado, 15 direcciones, 3 dominios personalizados y Proton VPN, Drive y Pass.",
+            "fr": "500 Go de stockage chiffré, 15 adresses, 3 domaines personnalisés, ainsi que Proton VPN, Drive et Pass.",
+            "ja": "500 GB の暗号化ストレージ、15 個のメールアドレス、独自ドメイン 3 件、さらに Proton VPN・Drive・Pass を同梱。",
+            "ko": "500GB 암호화 저장소, 15개 이메일 주소, 사용자 지정 도메인 3개와 Proton VPN, Drive, Pass 포함.",
+            "zh-Hans": "500 GB 加密存储、15 个邮箱地址、3 个自定义域名，并包含 Proton VPN、Drive 与 Pass。"
+          },
+          "prices": {
+            "USD": "$9.99"
+          }
+        }
+      ],
+      "url": "https://proton.me/mail/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-inbox-dark.png",
+      "screenshots/02-calendar-light.png",
+      "screenshots/03-categories-settings.png"
+    ]
+  }
+}
