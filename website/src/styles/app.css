@@ -171,8 +171,8 @@
 }
 
 @utility action-primary {
-  @apply bg-coral-600 text-zinc-950 hover:bg-coral-500 dark:bg-coral-500 dark:hover:bg-coral-400;
-  box-shadow: inset 0 0 0 1px rgb(74 25 6 / 12%), inset 0 2px rgb(255 255 255 / 18%), 0 1px 1px rgb(74 25 6 / 10%);
+  @apply bg-coral-600 text-white hover:bg-[#d44e3b] dark:bg-coral-500 dark:text-zinc-950 dark:hover:bg-coral-400;
+  box-shadow: inset 0 0 0 1px rgb(74 25 6 / 12%), inset 0 1px rgb(255 255 255 / 22%), 0 1px 1px rgb(74 25 6 / 10%);
   &:active {
     box-shadow: inset 0 1px 3px rgb(74 25 6 / 22%);
   }
@@ -205,17 +205,40 @@
     }
   }
 
-  .tier-list .catalog-filter {
-    @apply gap-1.5 px-2 py-1 text-xs max-sm:gap-1 max-sm:px-1.5;
-
-    span {
-      @apply text-[11px] font-normal opacity-75;
-    }
+  .category-list-elevated .catalog-filter {
+    @apply bg-panel shadow-[var(--surface-shadow)] hover:bg-(--hover-panel);
 
     &.is-selected {
-      @apply bg-panel text-accent dark:bg-[#22252d];
-      box-shadow: 0 1px 2px rgb(20 18 15 / 6%);
+      @apply bg-coral-50 text-accent dark:bg-coral-500/15;
     }
+  }
+
+  .filter-toggle {
+    @apply inline-flex h-8 shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap
+      rounded-[7px] bg-wash px-2.5 text-xs font-medium text-muted transition-colors
+      hover:text-ink;
+
+    & > svg {
+      @apply shrink-0;
+    }
+
+    &::after {
+      content: "";
+      @apply h-3 w-5 shrink-0 rounded-full bg-stone-300 dark:bg-zinc-600 transition-transform;
+      background-image: radial-gradient(circle at 6px center, white 4px, transparent 4.5px);
+    }
+
+    &:where([aria-pressed="true"], .is-selected) {
+      @apply bg-coral-50 text-accent dark:bg-coral-500/15;
+
+      &::after {
+        @apply bg-coral-600 dark:bg-coral-500 rotate-180;
+      }
+    }
+  }
+
+  .filter-toggle-elevated {
+    @apply bg-panel shadow-[var(--surface-shadow)] hover:bg-(--hover-panel);
   }
 }
 

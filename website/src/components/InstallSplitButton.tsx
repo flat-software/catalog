@@ -97,7 +97,7 @@ const PrimaryHalf = tiwi(ButtonBase)`
 const SplitDivider = tiwi.span`
   w-px
   self-stretch
-  bg-black/15
+  bg-white/25
   dark:bg-black/22
 `;
 
@@ -108,7 +108,7 @@ const ChevronHalf = tiwi(ButtonBase)`
   rounded-r-[7px]
   shadow-none!
   active:shadow-[inset_0_1px_3px_rgb(74_25_6/22%)]!
-  data-popup-open:bg-coral-500
+  data-popup-open:bg-[#d44e3b]
   dark:data-popup-open:bg-coral-400
 `;
 

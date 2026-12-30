@@ -3,6 +3,7 @@ import {Link, useNavigate} from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpDown,
+  Award,
   BookOpen,
   BriefcaseBusiness,
   CodeXml,
@@ -138,9 +139,6 @@ const StickyFilterShell = tiwi.div`
   bg-panel/80
   backdrop-saturate-150
   backdrop-blur-xl
-  ${{
-    spaced: `mt-4 border-t sm:mt-5`,
-  }}
 `;
 
 const StickyFilterInner = tiwi.div`
@@ -156,61 +154,51 @@ const StickyFilterInner = tiwi.div`
   lg:py-0
 `;
 
+const HomeFilterBar = tiwi.div`
+  sticky
+  top-14
+  z-30
+  -mx-2
+  mt-4
+  px-2
+  py-2
+  bg-canvas/90
+  backdrop-blur-xl
+  sm:mt-5
+`;
+
+const HomeFilterInner = tiwi.div`
+  flex
+  flex-col
+  gap-2
+  lg:flex-row
+  lg:items-center
+  lg:gap-2.5
+`;
+
 const CategoryBar = tiwi.div`
   category-list
   flex
   min-w-0
   flex-1
   items-center
-  gap-0.5
+  gap-1
   overflow-x-auto
+  py-0.5
+  ${{
+    elevated: `category-list-elevated gap-1.5`,
+  }}
 `;
 
 const ControlsGroup = tiwi.div`
   flex
   shrink-0
   items-center
-  gap-2
+  gap-1.5
   overflow-x-auto
+  py-0.5
   [scrollbar-width:none]
   [&::-webkit-scrollbar]:hidden
-`;
-
-const TierBar = tiwi.div`
-  tier-list
-  inline-flex
-  shrink-0
-  items-center
-  rounded-[7px]
-  bg-wash
-  p-0.5
-`;
-
-const FilterToggle = tiwi(ButtonBase)`
-  h-7.5
-  shrink-0
-  gap-1.5
-  rounded-[7px]
-  bg-wash
-  px-2.5
-  text-xs
-  font-medium
-  text-muted
-  hover:text-ink
-  aria-pressed:bg-coral-50
-  aria-pressed:text-accent
-  dark:aria-pressed:bg-coral-500/15
-  [&>svg]:shrink-0
-  after:shrink-0
-  after:h-3
-  after:w-5
-  after:rounded-full
-  after:bg-stone-300
-  dark:after:bg-zinc-600
-  after:[background-image:radial-gradient(circle_at_6px_center,white_4px,transparent_4.5px)]
-  aria-pressed:after:bg-coral-600
-  dark:aria-pressed:after:bg-coral-500
-  aria-pressed:after:rotate-180
 `;
 
 const QueryChip = tiwi(ButtonBase)`
@@ -233,11 +221,18 @@ interface CatalogFilterLinkProps {
   readonly target: CatalogLinkTarget;
   readonly search: CatalogSearchParams;
   readonly active: boolean;
+  readonly baseClassName?: string;
   readonly children: ReactNode;
 }
 
-const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({target, search, active, children}) => {
-  const className = active ? "catalog-filter is-selected" : "catalog-filter";
+const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({
+  target,
+  search,
+  active,
+  baseClassName = "catalog-filter",
+  children,
+}) => {
+  const className = active ? `${baseClassName} is-selected` : baseClassName;
   const ariaCurrent = active ? ("page" as const) : undefined;
 
   switch (target.to) {
@@ -651,6 +646,95 @@ export const CatalogView: FC<CatalogViewProps> = ({
   );
 
   const allCategoriesTarget = buildCatalogLinkTarget(null, activeTier, basePath);
+  const goldToggleTarget = buildCatalogLinkTarget(
+    activeCategorySlug,
+    tierFilter === "gold" ? null : "gold",
+    basePath,
+  );
+  const goldActive = tierFilter === "gold";
+  const toggleClass = showHero ? "filter-toggle filter-toggle-elevated" : "filter-toggle";
+
+  const filterBarContent = (
+    <>
+      <CategoryBar
+        ref={categoryBarRef}
+        $elevated={showHero}
+        onScroll={updateCatScrollEdges}
+        style={categoryMaskStyle}
+      >
+        <CatalogFilterLink
+          target={allCategoriesTarget}
+          search={cleanSearch}
+          active={resolvedCategory === "all"}
+        >
+          <LayoutGrid size={14} className="text-coral-600 dark:text-coral-500" />
+          <Trans>All</Trans>
+        </CatalogFilterLink>
+        {categories.map((cat) => {
+          const Icon = CATEGORY_ICONS[cat] ?? Monitor;
+          const slug = toCategorySlug(cat);
+          const target = buildCatalogLinkTarget(slug, activeTier, basePath);
+          const isActive = resolvedCategory === cat;
+          return (
+            <CatalogFilterLink
+              key={cat}
+              target={target}
+              search={cleanSearch}
+              active={isActive}
+            >
+              <Icon size={14} className={CATEGORY_COLORS[cat]} />
+              {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
+            </CatalogFilterLink>
+          );
+        })}
+      </CategoryBar>
+
+      <div className="hidden h-5 w-px shrink-0 bg-rule lg:block" aria-hidden="true" />
+
+      <ControlsGroup>
+        <CatalogFilterLink
+          target={goldToggleTarget}
+          search={cleanSearch}
+          active={goldActive}
+          baseClassName={toggleClass}
+        >
+          <Award
+            size={13}
+            className={
+              goldActive
+                ? "text-[#aa6c0c] dark:text-[#e7b75f] fill-[#f6b649]/25"
+                : "text-[#aa6c0c] dark:text-[#e7b75f]"
+            }
+          />
+          <span>{i18n._(TIER_LABELS.gold)}</span>
+        </CatalogFilterLink>
+
+        <button
+          type="button"
+          className={toggleClass}
+          onClick={toggleArmOnly}
+          aria-pressed={armOnly}
+        >
+          <Cpu size={13} />
+          <span>ARM64</span>
+        </button>
+
+        {locale !== "en" ? (
+          <button
+            type="button"
+            className={toggleClass}
+            onClick={toggleLocaleOnly}
+            aria-pressed={localeOnly}
+          >
+            <Languages size={13} />
+            <span>
+              <Trans>Supports {currentLangName}</Trans>
+            </span>
+          </button>
+        ) : null}
+      </ControlsGroup>
+    </>
+  );
 
   const browseHeading = useMemo(() => {
     const catName =
@@ -735,89 +819,18 @@ export const CatalogView: FC<CatalogViewProps> = ({
         </div>
       ) : null}
 
-      <StickyFilterShell $spaced={showHero}>
-        <StickyFilterInner>
-          <CategoryBar
-            ref={categoryBarRef}
-            onScroll={updateCatScrollEdges}
-            style={categoryMaskStyle}
-          >
-            <CatalogFilterLink
-              target={allCategoriesTarget}
-              search={cleanSearch}
-              active={resolvedCategory === "all"}
-            >
-              <LayoutGrid size={14} className="text-coral-600 dark:text-coral-500" />
-              <Trans>All</Trans>
-            </CatalogFilterLink>
-            {categories.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat] ?? Monitor;
-              const slug = toCategorySlug(cat);
-              const target = buildCatalogLinkTarget(slug, activeTier, basePath);
-              const isActive = resolvedCategory === cat;
-              return (
-                <CatalogFilterLink
-                  key={cat}
-                  target={target}
-                  search={cleanSearch}
-                  active={isActive}
-                >
-                  <Icon size={14} className={CATEGORY_COLORS[cat]} />
-                  {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
-                </CatalogFilterLink>
-              );
-            })}
-          </CategoryBar>
-
-          <div className="hidden h-5 w-px shrink-0 bg-rule lg:block" aria-hidden="true" />
-
-          <ControlsGroup>
-            <TierBar>
-              {(
-                [
-                  ["all", t`All`, stats.total],
-                  ["gold", i18n._(TIER_LABELS.gold), stats.gold],
-                  ["silver", i18n._(TIER_LABELS.silver), stats.silver],
-                  ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
-                ] as const
-              ).map(([key, label, count]) => {
-                const target = buildCatalogLinkTarget(
-                  activeCategorySlug,
-                  key === "all" ? null : key,
-                  basePath,
-                );
-                const isActive = tierFilter === key;
-                return (
-                  <CatalogFilterLink
-                    key={key}
-                    target={target}
-                    search={cleanSearch}
-                    active={isActive}
-                  >
-                    {label} <span>{count}</span>
-                  </CatalogFilterLink>
-                );
-              })}
-            </TierBar>
-
-            <FilterToggle onClick={toggleArmOnly} aria-pressed={armOnly}>
-              <Cpu size={13} />
-              <span>ARM64</span>
-            </FilterToggle>
-
-            {locale !== "en" ? (
-              <FilterToggle onClick={toggleLocaleOnly} aria-pressed={localeOnly}>
-                <Languages size={13} />
-                <span>
-                  <Trans>Supports {currentLangName}</Trans>
-                </span>
-              </FilterToggle>
-            ) : null}
-          </ControlsGroup>
-        </StickyFilterInner>
-      </StickyFilterShell>
+      {!showHero ? (
+        <StickyFilterShell>
+          <StickyFilterInner>{filterBarContent}</StickyFilterInner>
+        </StickyFilterShell>
+      ) : null}
 
       <div className="page-width">
+        {showHero ? (
+          <HomeFilterBar>
+            <HomeFilterInner>{filterBarContent}</HomeFilterInner>
+          </HomeFilterBar>
+        ) : null}
         {showHero && !hasFilters && recentlyUpdatedApps.length > 0 ? (
           <DiscoverySection aria-label={t`Recently Updated`}>
             <DiscoveryHeader>
