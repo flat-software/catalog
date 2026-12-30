@@ -13,6 +13,7 @@ import {
   type CatalogAppSummary,
   type CatalogContentRating,
   type CatalogIndexPayload,
+  type CatalogInputSupport,
   type CatalogLicenseInfo,
   type CatalogPricing,
   type CatalogPricingHeadline,
@@ -26,6 +27,7 @@ import {
   type DeveloperApproval,
   getPrimaryCategory,
   type IncludedApp,
+  type InputSupportLevel,
   type OarsIntensity,
   type PricingModel,
   type PricingPeriod,
@@ -660,6 +662,7 @@ function parseMetainfo(filePath: string) {
   const themesByIndex: Array<"light" | "dark" | null> = [];
   const metainfoVideos: CatalogVideo[] = [];
   const oarsAttributes: Record<string, OarsIntensity> = {};
+  const inputSupport: CatalogInputSupport = {};
   let hasContentRating = false;
   let license = "";
   let developer = "";
@@ -777,6 +780,24 @@ function parseMetainfo(filePath: string) {
         themesByIndex.push(theme);
         captionsByIndex.push(caps);
       }
+    } else if (tag === "requires" || tag === "recommends" || tag === "supports") {
+      const level: InputSupportLevel =
+        tag === "requires" ? "required" : tag === "recommends" ? "recommended" : "supported";
+      const rank: Record<InputSupportLevel, number> = {
+        supported: 1,
+        recommended: 2,
+        required: 3,
+      };
+      for (const rk of kids) {
+        if (nodeTag(rk) !== "control") continue;
+        const ctrl = nodeText(nodeChildren(rk, "control")).toLowerCase();
+        if (ctrl === "gamepad" || ctrl === "tablet") {
+          const prev = inputSupport[ctrl];
+          if (!prev || rank[level] > rank[prev]) {
+            inputSupport[ctrl] = level;
+          }
+        }
+      }
     } else if (tag === "content_rating") {
       hasContentRating = true;
       for (const ck of kids) {
@@ -846,6 +867,7 @@ function parseMetainfo(filePath: string) {
           attributes: oarsAttributes,
         } satisfies CatalogContentRating)
       : null,
+    input_support: Object.keys(inputSupport).length > 0 ? inputSupport : null,
   };
 }
 
@@ -1735,6 +1757,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       ...(pricing ? {pricing} : {}),
       ...(systemRequirements ? {system_requirements: systemRequirements} : {}),
       ...(info.content_rating ? {content_rating: info.content_rating} : {}),
+      ...(info.input_support ? {input_support: info.input_support} : {}),
       validation,
       icon: iconUrl,
       icon_path: iconPath,
