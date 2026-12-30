@@ -27,7 +27,7 @@ export function getAgeBracketSummary(i18n: I18n, rawAge: number): string {
     case 16:
       return i18n._(msg`Suitable for ages 16 and up.`);
     case 12:
-      return i18n._(msg`Suitable for ages 12 and up; parental guidance advised for younger users.`);
+      return i18n._(msg`Suitable for ages 12 and up. Parental guidance advised for younger users.`);
     case 7:
       return i18n._(msg`Suitable for ages 7 and up with mild content.`);
     default:

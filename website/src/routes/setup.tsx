@@ -87,7 +87,7 @@ function SetupPage() {
         </Title>
         <Lead>
           <Trans>
-            Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub.
+            Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal, right alongside Flathub.
           </Trans>
         </Lead>
       </GuideHeader>
