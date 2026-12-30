@@ -135,7 +135,7 @@ const AppSummary = tiwi.p`
 `;
 
 const MetaBar = tiwi.div`
-  flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-b-2xl border-t border-rule bg-panel/70 px-5 py-3.5 sm:px-7
+  flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-b-2xl bg-(--well)/80 px-5 py-3.5 sm:px-7
   text-[13px] font-medium text-muted
   [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*>svg]:shrink-0
   [&_a]:text-ink [&_a:hover]:text-accent [&_button]:text-ink [&_button:hover]:text-accent
@@ -148,7 +148,7 @@ const LanguageGrid = tiwi.div`
 const LanguageTile = tiwi.div`
   well flex min-w-0 items-center justify-between gap-2 px-3 py-2.5
   ${{
-    active: `border-coral-600/30 [&_span]:text-accent`,
+    active: `bg-coral-50/90 dark:bg-coral-500/12 [&_span]:text-accent`,
   }}
 `;
 
@@ -157,7 +157,7 @@ const DeveloperApprovedLink = tiwi.a`
 `;
 
 const WhyFlatport = tiwi.section`
-  warm-stage border-coral-600/20 p-5 sm:p-6
+  warm-stage p-5 sm:p-6
 `;
 
 const MainLayout = tiwi.div`
@@ -676,7 +676,14 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
         </span>
       </BackLink>
 
-      <section className="warm-stage mt-5">
+      <section
+        className="warm-stage mt-5"
+        style={
+          app.icon_accent
+            ? ({"--glow-rgb": app.icon_accent} as React.CSSProperties)
+            : undefined
+        }
+      >
         <HeaderTop>
           <AppIdentity>
             <AppIcon src={app.icon_path} name={app.name} size="lg" />

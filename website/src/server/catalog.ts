@@ -40,6 +40,7 @@ import {
 } from "../data/types.ts";
 
 import {computeOarsMinAge} from "../lib/oars.ts";
+import {extractIconAccent} from "./iconAccent.ts";
 
 const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
   gold: {
@@ -1324,6 +1325,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     let iconPath: string | null = null;
     let iconUrl: string | null = null;
     const bestIcon = pickBestIcon(appDir, appId);
+    const iconAccent = extractIconAccent(appDir, bestIcon);
     if (bestIcon) {
       const ext = path.extname(bestIcon).toLowerCase();
       const hash = shortFileHash(bestIcon);
@@ -1690,6 +1692,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       validation,
       icon: iconUrl,
       icon_path: iconPath,
+      ...(iconAccent ? {icon_accent: iconAccent} : {}),
       flatpakref_path: flatpakrefPath,
       flatpakref_url: flatpakrefUrl,
       screenshots: shotsOut,
@@ -1847,6 +1850,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     provenance: app.provenance,
     network_access: app.network_access,
     icon_path: app.icon_path,
+    ...(app.icon_accent ? {icon_accent: app.icon_accent} : {}),
     included_apps_count: app.included_apps.length,
     ...(app.pricing ? {pricing: app.pricing} : {}),
     latest_version: app.latest_release?.version ?? null,

@@ -72,7 +72,7 @@ const PubName = tiwi.h2`
 `;
 
 const FooterRow = tiwi.div`
-  mt-4 border-t border-rule pt-3
+  mt-3 pt-1
   flex
   flex-wrap
   items-center

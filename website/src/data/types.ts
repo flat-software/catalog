@@ -181,6 +181,7 @@ export interface CatalogApp {
   validation: CatalogValidation;
   icon: string | null;
   icon_path: string | null;
+  icon_accent?: string | null;
   flatpakref_path: string;
   flatpakref_url: string;
   screenshots: CatalogScreenshot[];
@@ -213,6 +214,7 @@ export interface CatalogAppSummary {
   provenance: AppProvenance;
   network_access: boolean;
   icon_path: string | null;
+  icon_accent?: string | null;
   included_apps_count: number;
   pricing?: CatalogPricing | null;
   latest_version: string | null;

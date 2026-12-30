@@ -41,14 +41,16 @@
 
 @layer base {
   html {
-    --canvas: #f6f5f1;
+    --canvas: #f2f1ec;
     --panel: #fff;
     --hover-panel: #fff;
-    --hover-rule: rgb(20 18 15 / 16%);
-    --highlight: rgb(255 255 255 / 65%);
-    --well: #f8f8f5;
-    --rule: rgb(20 18 15 / 8%);
-    --wash: #efeee9;
+    --hover-rule: rgb(20 18 15 / 12%);
+    --highlight: rgb(255 255 255 / 70%);
+    --surface-shadow: 0 1px 2px rgb(20 18 15 / 4%);
+    --surface-shadow-hover: 0 6px 16px -6px rgb(20 18 15 / 11%), 0 1px 3px rgb(20 18 15 / 5%);
+    --well: #f5f4ef;
+    --rule: rgb(20 18 15 / 6%);
+    --wash: #e8e6df;
     --ink: #202123;
     --muted: #676863;
     --accent: var(--color-coral-700);
@@ -61,13 +63,15 @@
 
   html.dark {
     --canvas: #0b0c0e;
-    --panel: #121418;
+    --panel: #14161b;
     --hover-panel: #1a1d24;
-    --hover-rule: rgb(255 255 255 / 14%);
-    --highlight: rgb(255 255 255 / 3%);
-    --well: #0f1115;
-    --rule: rgb(255 255 255 / 8%);
-    --wash: #1c1f26;
+    --hover-rule: rgb(255 255 255 / 12%);
+    --highlight: rgb(255 255 255 / 4%);
+    --surface-shadow: inset 0 1px rgb(255 255 255 / 4%);
+    --surface-shadow-hover: inset 0 1px rgb(255 255 255 / 8%), 0 8px 20px -8px rgb(0 0 0 / 50%);
+    --well: #101216;
+    --rule: rgb(255 255 255 / 6%);
+    --wash: #1d2028;
     --ink: #f4f3ef;
     --muted: #acadb0;
     --accent: var(--color-coral-500);
@@ -129,31 +133,39 @@
 }
 
 @utility surface {
-  @apply rounded-2xl border border-rule bg-panel;
-  box-shadow: inset 0 1px var(--highlight), 0 1px 2px rgb(20 18 15 / 3%);
+  @apply rounded-2xl bg-panel;
+  box-shadow: var(--surface-shadow);
 }
 
 @utility well {
-  @apply rounded-xl border border-rule;
+  @apply rounded-xl;
   background-color: var(--well);
 }
 
 @utility product-card {
   @apply surface h-full min-w-0 p-4 xl:p-5;
-  transition: background-color 160ms, border-color 160ms, box-shadow 160ms, translate 160ms;
+  background-image: radial-gradient(
+    ellipse at top left,
+    rgb(var(--glow-rgb, 148 152 162) / var(--glow-alpha, 12%)),
+    transparent 68%
+  );
+  transition: background-color 160ms, box-shadow 160ms, translate 160ms;
 
   &:hover, :focus-visible > & {
     background-color: var(--hover-panel);
-    border-color: var(--hover-rule);
-    box-shadow: inset 0 1px var(--highlight), 0 2px 3px rgb(20 18 15 / 6%);
+    box-shadow: var(--surface-shadow-hover);
     translate: 0 -1px;
   }
 }
 
 @utility warm-stage {
   @apply surface;
-  background-image: radial-gradient(ellipse at 5% 0%, rgb(255 173 98 / 14%), transparent 58%),
-    radial-gradient(ellipse at 100% 100%, rgb(242 100 76 / 7%), transparent 50%);
+  background-image: radial-gradient(
+      ellipse at 5% 0%,
+      rgb(var(--glow-rgb, 255 173 98) / 14%),
+      transparent 58%
+    ),
+    radial-gradient(ellipse at 100% 100%, rgb(var(--glow-rgb, 242 100 76) / 6%), transparent 50%);
 }
 
 @utility action-primary {
@@ -165,19 +177,13 @@
 }
 
 @layer components {
-  .recent-apps {
-    a:nth-child(1) { --glow: #f8ae631c; }
-    a:nth-child(2) { --glow: #7385e219; }
-    a:nth-child(3) { --glow: #39b49f1c; }
-
-    article {
-      background-image: radial-gradient(ellipse at top left, var(--glow), transparent 65%);
-    }
+  html.dark .product-card {
+    --glow-alpha: 13%;
   }
 
   .catalog-filter {
     @apply inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg
-      border border-transparent px-2.5 py-2 text-[13px] font-medium text-muted
+      px-2.5 py-2 text-[13px] font-medium text-muted
       transition-colors hover:bg-wash hover:text-ink;
   }
 
@@ -185,11 +191,11 @@
     scrollbar-width: none;
 
     .catalog-filter {
-      @apply max-lg:bg-panel max-lg:border-rule lg:whitespace-normal;
+      @apply max-lg:bg-panel lg:whitespace-normal;
     }
 
     .is-selected {
-      @apply border-coral-600/20 bg-coral-50 text-accent dark:bg-coral-500/10;
+      @apply bg-coral-50 text-accent dark:bg-coral-500/12;
     }
   }
 
@@ -201,7 +207,7 @@
     }
 
     &.is-selected {
-      @apply border-rule bg-panel text-accent dark:bg-[#22252d];
+      @apply bg-panel text-accent dark:bg-[#22252d];
       box-shadow: 0 1px 2px rgb(20 18 15 / 6%);
     }
   }
