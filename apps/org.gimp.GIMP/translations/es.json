@@ -1,0 +1,42 @@
+{
+  "summary": "Editor de imágenes profesional para retoque fotográfico, pintura digital y diseño gráfico",
+  "description": [
+    "GIMP (GNU Image Manipulation Program) es un editor de gráficos rasterizados libre y de código abierto creado para retoque fotográfico de alta precisión, ilustración digital, composición de imágenes y diseño gráfico. Impulsado por GEGL y BABL, GIMP 3 trabaja en espacios de color de punto flotante de 16 y 32 bits con gestión completa de perfiles ICC.",
+    "Edita imágenes con filtros de capa no destructivos, capas vectoriales, capas enlazadas y máscaras flexibles que siguen siendo editables después de guardar. Pinta con naturalidad usando pinceles personalizables, soporte para pinceles MyPaint v2 y dinámicas de tableta gráfica sensibles a la presión, inclinación y rotación del lápiz.",
+    "Importa y exporta decenas de formatos profesionales como XCF, PSD, OpenEXR, TIFF, JPEG XL, HEIF, AVIF, WebP, PNG, PDF, SVG, DDS, QOI y FITS. Amplía tu flujo de trabajo sin conexión mediante complementos en Python, Script-Fu y C para procesamiento por lotes y automatización."
+  ],
+  "captions": [
+    "Ilustración digital multicapa con dinámicas de pincel personalizables y paletas de color",
+    "Retoque fotográfico con histograma RGB en vivo, máscaras de capa y efectos no destructivos",
+    "Etalonaje de retrato preciso con Curvas y efectos de capa editables en modo claro",
+    "Obra de 16 bits en alta resolución con tipografía sobre el lienzo y contornos no destructivos"
+  ],
+  "releases": {
+    "3.2.8": [
+      "• Se resolvieron numerosos problemas de estabilidad en herramientas de edición, renderizado del lienzo y gestión de ventanas.",
+      "• Se actualizaron los complementos de formatos de archivo y la integración de filtros GEGL para importar y exportar con mayor fiabilidad.",
+      "• Se perfeccionó la respuesta de la interfaz y se actualizaron las traducciones en los idiomas compatibles."
+    ],
+    "3.2.6": [
+      "• Se añadió compatibilidad con el eje de rotación del lápiz óptico en las dinámicas de pincel.",
+      "• Se mejoraron la estabilidad y la usabilidad de los flujos de filtros no destructivos, las capas vectoriales y las capas enlazadas.",
+      "• Se amplió gimptool para compilar operaciones GEGL personalizadas junto con mejoras de formatos y correcciones de seguridad."
+    ],
+    "3.2.4": [
+      "• Se corrigió un fallo que impedía abrir con fiabilidad ciertos archivos de proyecto XCF.",
+      "• Se mejoraron la prioridad de atajos de la herramienta Texto, el relleno en tipos especiales de capa y la gestión de carpetas temporales.",
+      "• Se ocultaron las líneas animadas al mover selecciones flotantes y se mejoró la compatibilidad de los complementos de formato."
+    ],
+    "3.2.2": [
+      "• Se corrigió un error por el cual las capas de grupo podían desaparecer cuando las capas hijas tenían efectos no destructivos.",
+      "• Se incorporaron correcciones específicas para capas vectoriales, capas enlazadas y pilas de efectos de capa.",
+      "• Se pulieron los temas integrados y se mejoró la fiabilidad de los complementos de formatos de imagen."
+    ],
+    "3.2.0": [
+      "• Se introdujeron capas vectoriales y capas enlazadas no destructivas con rasterización explícita antes de editar píxeles directamente.",
+      "• Se añadieron pinceles MyPaint v2 con ajuste de ganancia, rotación de lápiz, modo de pintura Sobrescribir y un explorador de filtros GEGL.",
+      "• Se amplió el soporte de formatos con exportación BC7 DDS, JPEG 2000, SVG y PSB, importación de curvas y niveles de Photoshop, paletas de Krita y muestras de Procreate.",
+      "• Se añadió la cobertura total de tinta en el selector CMYK, el esquema de color del sistema y la conservación de trazados vectoriales al exportar PDF."
+    ]
+  }
+}

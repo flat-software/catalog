@@ -1,0 +1,78 @@
+app-id: org.mozilla.firefox
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.mozilla.firefox.BaseApp
+base-version: "26.08"
+command: firefox
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=cups
+  - --device=dri
+  - --filesystem=xdg-download:create
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --persist=.mozilla
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --own-name=org.mpris.MediaPlayer2.firefox.*
+  - --own-name=org.mozilla.firefox.*
+  - --env=MOZ_ENABLE_WAYLAND=1
+  - --env=MOZ_DBUS_REMOTE=1
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: firefox
+    buildsystem: simple
+    build-options:
+      no-debuginfo: true
+      strip: false
+    build-commands:
+      - mkdir -p /app/lib/firefox
+      - tar --no-same-owner --strip-components=1 -xJf firefox.tar.xz -C /app/lib/firefox
+      - test -x /app/lib/firefox/firefox
+      - rm -f /app/lib/firefox/updater /app/lib/firefox/updater.ini /app/lib/firefox/update-settings.ini
+      - install -Dm644 policies.json /app/lib/firefox/distribution/policies.json
+      - install -Dm755 firefox.sh /app/bin/firefox
+      - install -Dm644 org.mozilla.firefox.desktop /app/share/applications/org.mozilla.firefox.desktop
+      - install -Dm644 org.mozilla.firefox.metainfo.xml /app/share/metainfo/org.mozilla.firefox.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.mozilla.firefox.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.mozilla.firefox.png
+    sources:
+      - type: file
+        dest-filename: firefox.tar.xz
+        only-arches:
+          - x86_64
+        url: https://archive.mozilla.org/pub/firefox/releases/162.0.2/linux-x86_64/en-US/firefox-162.0.2.tar.xz
+        sha256: 3d49013a713e8b3d17782bfc691fc1990f8a29b95c6548b6916b9c7a15106a31
+        x-checker-data:
+          type: json
+          url: https://product-details.mozilla.org/1.0/firefox_versions.json
+          version-query: .LATEST_FIREFOX_VERSION
+          url-query: '"https://archive.mozilla.org/pub/firefox/releases/" + $version + "/linux-x86_64/en-US/firefox-" + $version + ".tar.xz"'
+          is-main-source: true
+      - type: file
+        dest-filename: firefox.tar.xz
+        only-arches:
+          - aarch64
+        url: https://archive.mozilla.org/pub/firefox/releases/162.0.2/linux-aarch64/en-US/firefox-162.0.2.tar.xz
+        sha256: de62283e2f965c2e25a55d51e65842b96da354445abaa22417a1eceee81d5dac
+        x-checker-data:
+          type: json
+          url: https://product-details.mozilla.org/1.0/firefox_versions.json
+          version-query: .LATEST_FIREFOX_VERSION
+          url-query: '"https://archive.mozilla.org/pub/firefox/releases/" + $version + "/linux-aarch64/en-US/firefox-" + $version + ".tar.xz"'
+      - type: file
+        path: policies.json
+      - type: file
+        path: firefox.sh
+      - type: file
+        path: org.mozilla.firefox.desktop
+      - type: file
+        path: org.mozilla.firefox.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,42 @@
+{
+  "summary": "Éditeur d'images professionnel pour la retouche photo, la peinture numérique et le graphisme",
+  "description": [
+    "GIMP (GNU Image Manipulation Program) est un éditeur graphique libre et open source conçu pour la retouche photo de précision, l'illustration numérique, le photomontage et le design graphique. Propulsé par GEGL et BABL, GIMP 3 travaille en virgule flottante 16 et 32 bits avec une gestion complète des profils ICC.",
+    "Modifiez vos images grâce aux filtres de calque non destructifs, aux calques vectoriels, aux calques liés et aux masques de calque qui restent ajustables après enregistrement. Peignez naturellement avec des brosses personnalisables, la prise en charge des brosses MyPaint v2 et la dynamique des tablettes graphiques gérant pression, inclinaison et rotation du stylet.",
+    "Importez et exportez des dizaines de formats professionnels dont XCF, PSD, OpenEXR, TIFF, JPEG XL, HEIF, AVIF, WebP, PNG, PDF, SVG, DDS, QOI et FITS. Étendez votre flux de travail hors ligne grâce aux greffons Python, Script-Fu et C pour le traitement par lots et l'automatisation."
+  ],
+  "captions": [
+    "Illustration numérique multicalque avec dynamique de brosse personnalisable et palettes de couleurs",
+    "Retouche photo avec histogramme RVB en direct, masques de calque et effets non destructifs",
+    "Étalonnage précis de portrait avec l'outil Courbes et les effets de calque modifiables en mode clair",
+    "Gravure haute résolution 16 bits avec typographie directement sur le canevas et contours non destructifs"
+  ],
+  "releases": {
+    "3.2.8": [
+      "• Résolution de nombreux problèmes de stabilité dans les outils d'édition, le rendu du canevas et la gestion des fenêtres.",
+      "• Mise à jour des greffons de formats de fichiers et de l'intégration GEGL pour des imports et exports plus fiables.",
+      "• Affinement de la réactivité de l'interface et mise à jour des traductions dans les langues prises en charge."
+    ],
+    "3.2.6": [
+      "• Ajout de la prise en charge de l'axe de rotation du stylet dans les dynamiques de brosse.",
+      "• Amélioration de la stabilité et de l'ergonomie des filtres non destructifs, des calques vectoriels et des calques liés.",
+      "• Extension de gimptool pour compiler des opérations GEGL personnalisées, avec un meilleur support de formats et des correctifs de sécurité."
+    ],
+    "3.2.4": [
+      "• Correction d'un problème empêchant l'ouverture fiable de certains fichiers de projet XCF.",
+      "• Amélioration de la priorité des raccourcis de l'outil Texte, du remplissage sur les calques spéciaux et de la gestion du dossier temporaire.",
+      "• Masquage du contour animé lors du déplacement d'une sélection flottante et amélioration des greffons de formats."
+    ],
+    "3.2.2": [
+      "• Correction d'un bogue faisant disparaître certains groupes de calques lorsque leurs enfants comportaient des effets non destructifs.",
+      "• Correctifs ciblés pour les calques vectoriels, les calques liés et les piles d'effets de calque.",
+      "• Finition des thèmes intégrés et fiabilité accrue des greffons de formats d'image."
+    ],
+    "3.2.0": [
+      "• Introduction des calques vectoriels et des calques liés non destructifs avec pixellisation explicite avant modification directe des pixels.",
+      "• Ajout des brosses MyPaint v2 avec réglage de gain, de la rotation du stylet, du mode de peinture Remplacer et d'un navigateur de filtres GEGL.",
+      "• Extension des formats avec l'export BC7 DDS, JPEG 2000, SVG et PSB, l'import des courbes et niveaux Photoshop, des palettes Krita et des nuanciers Procreate.",
+      "• Ajout du taux d'encrage total dans le sélecteur CMJN, du thème couleur système et de l'export des tracés vectoriels en PDF."
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "summary": "Navegador web de código abierto rápido, privado y personalizable respaldado por Mozilla",
+  "description": [
+    "Firefox es un navegador web rápido y de código abierto desarrollado por Mozilla que prioriza tu privacidad desde el primer momento con Protección contra el rastreo mejorada, Protección total contra cookies y un amplio soporte de extensiones.",
+    "Navega con fluidez gracias al motor independiente Gecko, reproducción de vídeo acelerada por hardware, edición de PDF integrada, traducción de páginas en el dispositivo, pestañas verticales y soporte nativo completo de Wayland en ordenadores Intel, AMD y ARM."
+  ],
+  "captions": [
+    "Página de Nueva pestaña limpia con accesos directos y búsqueda personalizables",
+    "Renderizado rápido y nítido de páginas con protección contra rastreo integrada",
+    "Configuración inicial rápida con selección de tema e importación de datos"
+  ],
+  "releases": {
+    "162.0.2": [
+      "Corrige letras invertidas en texto de derecha a izquierda como árabe y hebreo en sitios como YouTube y X.",
+      "Corrige llamadas entrantes de WebRTC que no lograban conectarse en sistemas telefónicos web.",
+      "Corrige cierres inesperados de pestañas causados por efectos de texto SVG y bloqueos en la Biblioteca al borrar grandes selecciones del historial.",
+      "Corrige páginas en blanco que aparecían tras seguir enlaces en algunos sitios web."
+    ],
+    "162.0.1": [
+      "Corrige el cuadro de compartir pantalla que listaba todas las pestañas abiertas y dificultaba elegir una ventana o pantalla.",
+      "Corrige la detección de llaves de seguridad de hardware MitID en Linux.",
+      "Incluye correcciones de seguridad y mejoras de estabilidad."
+    ],
+    "162.0": [
+      "Añade soporte para importar espacios y favoritos como marcadores desde el navegador Arc.",
+      "Añade la opción de línea de comandos --start-maximized para abrir Firefox maximizado.",
+      "Corrige la restauración de ventanas de sesión en GNOME 51 y posteriores, además del soporte táctil en la capa de capturas de pantalla.",
+      "Actualiza el atajo para copiar la URL de la pestaña actual para eliminar automáticamente los parámetros de rastreo."
+    ],
+    "161.0.1": [
+      "Corrige menús emergentes distorsionados y una fuga grave de memoria en sistemas Linux con KDE Plasma en Wayland y gráficos AMD.",
+      "Corrige imágenes con filtros CSS que no se imprimían y mejora la actualización a HTTPS en encabezados Content Security Policy.",
+      "Mejora la visibilidad del icono de PDF en distintas pantallas."
+    ],
+    "161.0": [
+      "Añade los grupos de pestañas al menú de la aplicación e introduce un atajo de teclado personalizable para copiar la URL de la pestaña actual.",
+      "Añade una sección de temas clásicos en el administrador de complementos con Proton, Firefox OLED y temas de color sólido.",
+      "Corrige videollamadas WebRTC que enviaban vídeo H.264 en baja resolución y mejora la entrada de texto IME para japonés y coreano."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "org.kde.kdenlive",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.kde.kdenlive.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with bundled FFmpeg, MLT, Frei0r, and Qt6 Wayland scaling. Hardware video acceleration works through DRI while a strict sandbox opens only the media and project files you select through system portals, without broad host filesystem access.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gebündeltem FFmpeg, MLT, Frei0r und Qt6-Wayland-Skalierung. Hardware-Videobeschleunigung läuft über DRI, während eine strenge Sandbox nur über Systemportale gewählte Medien- und Projektdateien öffnet.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con FFmpeg, MLT, Frei0r y escalado Qt6 en Wayland integrados. La aceleración de video por hardware funciona mediante DRI y el entorno aislado estricto abre solo los archivos que elijas por portales del sistema.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec FFmpeg, MLT, Frei0r et la mise à l'échelle Qt6 sous Wayland intégrés. L'accélération vidéo matérielle passe par DRI et un bac à sable strict n'ouvre que les médias et projets choisis via les portails système.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けに Flatport でソースからビルドされ、FFmpeg・MLT・Frei0r と Qt6 Wayland スケーリングを同梱します。DRI 経由のハードウェア動画アクセラレーションに対応しつつ、厳格なサンドボックスでポータル経由で選択したメディアとプロジェクトのみを開きます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스부터 빌드되어 FFmpeg, MLT, Frei0r와 Qt6 Wayland 화면 배율을 함께 제공합니다. DRI 기반 하드웨어 비디오 가속을 지원하면서도 엄격한 샌드박스에서 시스템 포털로 선택한 미디어와 프로젝트 파일만 엽니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源码构建，内置 FFmpeg、MLT、Frei0r 以及 Qt6 Wayland 显示缩放。通过 DRI 支持硬件视频加速，同时在严格沙盒中仅打开你经由系统门户选择的媒体与工程文件，无需广泛的宿主文件系统权限。"
+    },
+    "screenshots": [
+      "screenshots/01-color-grading-dark.png",
+      "screenshots/02-multitrack-timeline-dark.png",
+      "screenshots/03-time-remapping-dark.png",
+      "screenshots/04-editing-workspace-light.png"
+    ]
+  }
+}

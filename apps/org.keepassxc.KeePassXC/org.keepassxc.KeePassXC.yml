@@ -80,8 +80,6 @@ modules:
       - /lib/systemd
       - /share/metainfo
       - /sysusers.d
-    post-install:
-      - install -Dm644 -t /app/share/licenses/pcsclite COPYING
     sources:
       - type: archive
         url: https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.4.1.tar.gz
