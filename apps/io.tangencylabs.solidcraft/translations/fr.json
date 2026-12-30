@@ -10,6 +10,11 @@
     "Extrusion interactive d'esquisse et contraintes"
   ],
   "releases": {
+    "0.77.0": [
+      "• Ajout du déplacement de faces Appuyer/Tirer, des congés de pied et de la croissance directionnelle pour nervures et toiles, de l'épaississement à épaisseur variable, de la révolution de forme, des mesures dans l'analyse en coupe et des jeux de perçage pour l'impression 3D.",
+      "• Ajout de l'import STEP compressé (.stpZ, .step.gz) et STEP XML (.stpx), de l'export STEP/IGES des courbes d'esquisse, des axes centraux en mise en plan, des dossiers d'historique ainsi que d'une ouverture plus rapide des grands modèles et imports STEP.",
+      "• Remarque : Les contraintes de tangence sur les splines, coniques et ellipses sont désormais exactes ; certaines esquisses enregistrées peuvent légèrement se décaler à l'ouverture, tandis que les corps solides existants restent tels qu'enregistrés."
+    ],
     "0.74.0": [
       "• Les coupes de l'analyse en coupe peuvent désormais suivre une face, un axe ou un plan, et passer par deux perçages ou trois points.",
       "• L'outil Déplacer/Copier permet désormais un clic droit sur une face pour positionner le gizmo exactement au point cliqué."

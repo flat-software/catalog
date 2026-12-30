@@ -81,6 +81,31 @@
   <releases>
     <release version="0.77.0" date="2026-12-29">
       <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.77.0</url>
+      <description>
+        <ul>
+          <li>Added Press Pull face moves, Rib and Web root fillets and directional growth, variable-thickness Thicken, Form Revolve, Section Analysis cut measurements, and 3D-printing hole allowances.</li>
+          <li xml:lang="de">Neu hinzugefügt: Flächenverschiebung per Drücken/Ziehen, Fußverrundungen und richtungsgeführtes Wachstum für Rippen und Stege, variables Aufdicken, Form-Drehen, Messungen an Schnittanalyse-Schnitten sowie 3D-Druck-Toleranzen für Bohrungen.</li>
+          <li xml:lang="es">Se añadieron desplazamiento de caras con Presionar/Tirar, redondeos en la base y crecimiento direccional para nervios y redes, engrosado de espesor variable, Revolución de forma, mediciones en cortes de Análisis de sección y holguras de orificios para impresión 3D.</li>
+          <li xml:lang="fr">Ajout du déplacement de faces Appuyer/Tirer, des congés de pied et de la croissance directionnelle pour nervures et toiles, de l'épaississement à épaisseur variable, de la révolution de forme, des mesures dans l'analyse en coupe et des jeux de perçage pour l'impression 3D.</li>
+          <li xml:lang="ja">プレス/プルによる面移動、リブ・ウェブの付け根フィレットと方向指定延長、可変厚みの厚み付け、フォーム回転、断面解析カットの計測、3Dプリント用穴クリアランスを追加。</li>
+          <li xml:lang="ko">프레스 풀(Press Pull) 면 이동, 리브 및 웹 루트 필렛과 방향 지정 확장, 가변 두께 두껍게 하기, 폼 회전(Form Revolve), 단면 분석 절단 측정, 3D 프린팅용 구멍 공차를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增按拉（Press Pull）面移动、加强筋与腹板根部圆角及定向延伸、变厚度加厚、造型旋转（Form Revolve）、截面分析剖切测量，以及 3D 打印孔位公差。</li>
+          <li>Added packed STEP (.stpZ, .step.gz) and STEP XML (.stpx) import, STEP/IGES sketch curve export, drawing center lines, History folders, and faster large-design opening and STEP imports.</li>
+          <li xml:lang="de">Neu hinzugefügt: Import gepackter STEP- (.stpZ, .step.gz) und STEP-XML-Dateien (.stpx), STEP-/IGES-Export von Skizzenkurven, Mittellinien in Zeichnungen, Verlaufsordner sowie schnelleres Öffnen großer Konstruktionen und STEP-Importe.</li>
+          <li xml:lang="es">Se añadieron importación de STEP comprimido (.stpZ, .step.gz) y STEP XML (.stpx), exportación de curvas de boceto a STEP/IGES, líneas centrales en planos, carpetas en el historial y apertura más rápida de diseños grandes e importaciones STEP.</li>
+          <li xml:lang="fr">Ajout de l'import STEP compressé (.stpZ, .step.gz) et STEP XML (.stpx), de l'export STEP/IGES des courbes d'esquisse, des axes centraux en mise en plan, des dossiers d'historique ainsi que d'une ouverture plus rapide des grands modèles et imports STEP.</li>
+          <li xml:lang="ja">圧縮STEP（.stpZ・.step.gz）およびSTEP XML（.stpx）読み込み、STEP/IGESへのスケッチ曲線書き出し、図面の中心線、履歴フォルダーを追加し、大規模モデルの読み込みとSTEPインポートを高速化。</li>
+          <li xml:lang="ko">압축 STEP(.stpZ, .step.gz) 및 STEP XML(.stpx) 가져오기, STEP/IGES 스케치 곡선 내보내기, 도면 중심선, 히스토리 폴더를 추가하고 대형 모델 열기와 STEP 가져오기 속도를 높였습니다.</li>
+          <li xml:lang="zh-Hans">新增压缩 STEP（.stpZ、.step.gz）与 STEP XML（.stpx）导入、STEP/IGES 草图曲线导出、工程图中心线、历史记录文件夹，并加快大型设计与 STEP 文件的打开速度。</li>
+          <li>Note: Tangent constraints to splines, conics, and ellipses are now exact, so some saved sketches may shift slightly when opened while existing solid bodies remain as saved.</li>
+          <li xml:lang="de">Hinweis: Tangentialbedingungen an Splines, Kegelschnitten und Ellipsen sind nun exakt, sodass sich einzelne gespeicherte Skizzen beim Öffnen leicht verschieben können, während vorhandene Volumenkörper unverändert bleiben.</li>
+          <li xml:lang="es">Nota: Las restricciones de tangencia con splines, cónicas y elipses ahora son exactas, por lo que algunos bocetos guardados pueden desplazarse ligeramente al abrirse mientras los cuerpos sólidos conservan su forma guardada.</li>
+          <li xml:lang="fr">Remarque : Les contraintes de tangence sur les splines, coniques et ellipses sont désormais exactes ; certaines esquisses enregistrées peuvent légèrement se décaler à l'ouverture, tandis que les corps solides existants restent tels qu'enregistrés.</li>
+          <li xml:lang="ja">注意：スプライン・円錐曲線・楕円への正接拘束が厳密化されたため、一部の保存済みスケッチは開いた際にわずかに位置が変わる場合があります（作成済みのソリッドボディは保存時の形状を保持します）。</li>
+          <li xml:lang="ko">참고: 스플라인, 원뿔곡선, 타원에 대한 접선 구속 조건이 이제 정확하게 계산되므로 일부 저장된 스케치는 열 때 위치가 약간 이동할 수 있으며, 기존 솔리드 바디는 저장된 상태 그대로 유지됩니다.</li>
+          <li xml:lang="zh-Hans">注意：样条、圆锥曲线与椭圆的相切约束现已精确求解，部分已保存草图重新打开时可能略有偏移，已有实体模型将保持保存时的形状不变。</li>
+        </ul>
+      </description>
     </release>
     <release version="0.74.0" date="2026-12-26">
       <url>https://github.com/tangency-labs/solidcraft/releases/tag/v0.74.0</url>

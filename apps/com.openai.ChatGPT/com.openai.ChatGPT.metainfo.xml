@@ -34,15 +34,45 @@
     <p xml:lang="zh-Hans">以加密校验方式安装 OpenAI 官方 Linux 版本，并默认保护你的个人文件夹隐私。</p>
   </description>
   <screenshots>
-    <screenshot type="default">
+    <screenshot type="default" environment="gnome:dark">
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.openai.ChatGPT/screenshots/chatgpt-01-chat-dark.png</image>
       <caption>ChatGPT dark-mode conversation workspace with voice and projects sidebar</caption>
-      <caption xml:lang="de">ChatGPT-Arbeitsbereich im Dunkelmodus mit Sprachfunktion und Projekt-Seitenleiste</caption>
-      <caption xml:lang="es">Espacio de conversación de ChatGPT en modo oscuro con voz y barra de proyectos</caption>
+      <caption xml:lang="de">ChatGPT-Konversationsbereich im Dunkelmodus mit Sprachfunktion und Projekt-Seitenleiste</caption>
+      <caption xml:lang="es">Espacio de conversación de ChatGPT en modo oscuro con voz y barra lateral de proyectos</caption>
       <caption xml:lang="fr">Espace de conversation ChatGPT en mode sombre avec voix et barre latérale de projets</caption>
-      <caption xml:lang="ja">音声機能とプロジェクトサイドバーを備えたダークモードのChatGPT対話画面</caption>
-      <caption xml:lang="ko">음성 기능과 프로젝트 사이드바를 갖춘 다크 모드의 ChatGPT 대화 작업 공간</caption>
-      <caption xml:lang="zh-Hans">带有语音与项目侧边栏的 ChatGPT 深色对话工作区</caption>
+      <caption xml:lang="ja">音声入力とプロジェクトサイドバーを備えたダークモードの ChatGPT 会話画面</caption>
+      <caption xml:lang="ko">음성 기능과 프로젝트 사이드바를 갖춘 다크 모드 ChatGPT 대화 작업 공간</caption>
+      <caption xml:lang="zh-Hans">深色模式下带有语音和项目侧边栏的 ChatGPT 对话工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.openai.ChatGPT/screenshots/chatgpt-02-code-dark.png</image>
+      <caption>Code workspace in dark mode with agent diff review and repository explorer</caption>
+      <caption xml:lang="de">Code-Arbeitsbereich im Dunkelmodus mit Agenten-Diff-Prüfung und Repository-Explorer</caption>
+      <caption xml:lang="es">Espacio de código en modo oscuro con revisión de cambios del agente y explorador de archivos</caption>
+      <caption xml:lang="fr">Espace Code en mode sombre avec revue de diff par agent et explorateur de dépôt</caption>
+      <caption xml:lang="ja">エージェントの差分レビューとリポジトリエクスプローラーを備えたダークモードの Code 画面</caption>
+      <caption xml:lang="ko">에이전트 디프 검토와 저장소 탐색기를 갖춘 다크 모드 Code 작업 공간</caption>
+      <caption xml:lang="zh-Hans">深色模式下支持智能体差异审查与代码库浏览的 Code 工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.openai.ChatGPT/screenshots/chatgpt-03-work-dark.png</image>
+      <caption>Work workspace in dark mode generating and previewing a presentation deck</caption>
+      <caption xml:lang="de">Work-Arbeitsbereich im Dunkelmodus zum Erstellen und Prüfen einer Präsentation</caption>
+      <caption xml:lang="es">Espacio Work en modo oscuro generando y previsualizando una presentación</caption>
+      <caption xml:lang="fr">Espace Work en mode sombre générant et prévisualisant une présentation</caption>
+      <caption xml:lang="ja">プレゼンテーション資料を生成・プレビューできるダークモードの Work 画面</caption>
+      <caption xml:lang="ko">프레젠테이션 슬라이드를 생성하고 미리보는 다크 모드 Work 작업 공간</caption>
+      <caption xml:lang="zh-Hans">深色模式下生成并预览演示文稿的 Work 工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.openai.ChatGPT/screenshots/chatgpt-04-chat-light.png</image>
+      <caption>ChatGPT light-mode conversation workspace with voice and projects sidebar</caption>
+      <caption xml:lang="de">ChatGPT-Konversationsbereich im hellen Design mit Sprachfunktion und Projekt-Seitenleiste</caption>
+      <caption xml:lang="es">Espacio de conversación de ChatGPT en modo claro con voz y barra lateral de proyectos</caption>
+      <caption xml:lang="fr">Espace de conversation ChatGPT en mode clair avec voix et barre latérale de projets</caption>
+      <caption xml:lang="ja">音声入力とプロジェクトサイドバーを備えたライトモードの ChatGPT 会話画面</caption>
+      <caption xml:lang="ko">음성 기능과 프로젝트 사이드바를 갖춘 라이트 모드 ChatGPT 대화 작업 공간</caption>
+      <caption xml:lang="zh-Hans">浅色模式下带有语音和项目侧边栏的 ChatGPT 对话工作区</caption>
     </screenshot>
   </screenshots>
   <categories>
@@ -62,7 +92,16 @@
   </requires>
   <releases>
     <release version="26.1218.102019" date="2026-12-28">
-      </release>
+      <description>
+        <p>ChatGPT Linux desktop release 26.1218.102019 for x86_64 and aarch64.</p>
+        <p xml:lang="de">ChatGPT Linux-Desktop-Version 26.1218.102019 für x86_64 und aarch64.</p>
+        <p xml:lang="es">Versión de escritorio de ChatGPT para Linux 26.1218.102019 en x86_64 y aarch64.</p>
+        <p xml:lang="fr">Version de bureau Linux de ChatGPT 26.1218.102019 pour x86_64 et aarch64.</p>
+        <p xml:lang="ja">x86_64 および aarch64 向けの ChatGPT Linux デスクトップ版 26.1218.102019。</p>
+        <p xml:lang="ko">x86_64 및 aarch64용 ChatGPT Linux 데스크톱 26.1218.102019 릴리스입니다.</p>
+        <p xml:lang="zh-Hans">面向 x86_64 与 aarch64 的 ChatGPT Linux 桌面版 26.1218.102019。</p>
+      </description>
+    </release>
     <release version="26.1218.51550" date="2026-12-18">
       <description>
         <p>ChatGPT Linux desktop release 26.1218.51550 for x86_64 and aarch64.</p>

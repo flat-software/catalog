@@ -11,6 +11,12 @@
     "Vektorillustration mit eigenen Pinseln, Zeichenwerkzeugen und Zusammenarbeit in Echtzeit"
   ],
   "releases": {
+    "0.28.0": [
+      "Entladen von Tabs zum Freigeben von Speicher hinzugefügt, Electron auf 45.8.2 aktualisiert und drei Sicherheitslücken im lokalen Schriftarten-Parser behoben.",
+      "• \"Tab entladen\" im Tab-Kontextmenü hinzugefügt, um Speicher freizugeben und dabei Position, Gruppe und Vorschau des Tabs zu behalten.",
+      "• Electron auf 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) sowie Svelte, Vite und Laufzeitabhängigkeiten aktualisiert.",
+      "• fontkit auf 3.1.1 aktualisiert und damit CVE-2026-151174, CVE-2026-151175 und CVE-2026-151176 behoben."
+    ],
     "0.27.0": [
       "Upstream-Basis auf figma-linux-next umgestellt (Electron 45.6.1 / Chromium 156, native Wayland-Unterstützung).",
       "• MCP-Werkzeuge zur Prüfung und zum Vergleich des Versionsverlaufs hinzugefügt (get_version_tree, get_version_diff und paginiertes get_versions).",
