@@ -851,9 +851,9 @@ export const CatalogView: FC<CatalogViewProps> = ({
         ) : null}
 
         <ResultsHeader>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
             {!showHero ? (
-              <h1 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+              <h1 className="section-title text-ink">
                 {browseHeading}
               </h1>
             ) : null}
