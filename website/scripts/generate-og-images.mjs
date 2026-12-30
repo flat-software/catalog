@@ -229,26 +229,62 @@ function tierBadge(tier, x, cy, prefix = "", size = 27) {
     + label(prefix + name, x + iconSize + 7, cy + Math.round(size * 0.33), size, color, 600, -.018);
 }
 
-async function screenshot(file) {
-  // Downsample once, without cropping or re-encoding fine UI text as JPEG.
-  // Keep vertical clearance for top-right tier badge and bottom-right Flatport mark.
-  const {data, info: {width, height, channels}} = await sharp(file)
-    .resize(556, 404, {fit: "inside", withoutEnlargement: true})
-    .raw().toBuffer({resolveWithObject: true});
-  const png = await sharp(data, {raw: {width, height, channels}}).png({compressionLevel: 2}).toBuffer();
-  const x = Math.round(862 - width / 2);
-  const y = Math.round(315 - height / 2);
-  // Some captures already include the native window shadow and transparent
-  // margins. Let them sit directly on the stage without a second frame.
-  if (channels === 4 && data[4 * Math.floor(width / 2) + 3] < 128) {
-    return `<image href="${dataUri(png)}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
+async function screenshot(file, isGame = false) {
+  // Overflowing hero crop anchored at (x=588, y=136) past the right & bottom edges:
+  // - Desktop apps: show ~50% left & ~50% top so window chrome, sidebar, and UI lead cleanly.
+  // - Games: fill the overflowing frame with attention/center framing so the focal action isn't clipped to empty sky.
+  const originX = 588;
+  const originY = 136;
+  const visibleW = WIDTH - originX; // 612
+  const visibleH = HEIGHT - originY; // 494
+
+  let srcBuf = fs.readFileSync(file);
+  let meta = await sharp(srcBuf).metadata();
+  // Trim transparent desktop-capture margins so the window corner sits crisply at (originX, originY).
+  if (meta.hasAlpha) {
+    try {
+      const {data, info} = await sharp(srcBuf).trim({threshold: 10}).toBuffer({resolveWithObject: true});
+      if (info.width > 200 && info.height > 200) {
+        srcBuf = data;
+        meta = info;
+      }
+    } catch {
+      // keep original if trim fails on uniform image
+    }
   }
-  const rect = `width="${width}" height="${height}" rx="13"`;
-  return `<g transform="translate(${x} ${y})">
+  const srcW = meta.width || 1920;
+  const srcH = meta.height || 1080;
+  const aspect = srcW / srcH;
+
+  let cropW, cropH, png;
+  if (isGame) {
+    cropW = visibleW + 24;
+    cropH = visibleH + 24;
+    png = await sharp(srcBuf)
+      .resize(cropW, cropH, {fit: "cover", position: sharp.strategy.attention, kernel: sharp.kernel.lanczos3})
+      .png({compressionLevel: 2})
+      .toBuffer();
+  } else {
+    // Target showing ~50% width and ~50% height (clamped cleanly for ultrawide shots).
+    const targetW = Math.round(Math.max(visibleW * 2, Math.min(visibleH * 2 * aspect, visibleW * 2.4)));
+    const targetH = Math.round(targetW / aspect);
+
+    // Only keep the visible + small bleed region so embedded PNGs stay small & razor sharp.
+    cropW = Math.min(targetW, visibleW + 24);
+    cropH = Math.min(targetH, visibleH + 24);
+    png = await sharp(srcBuf)
+      .resize(targetW, targetH, {fit: "fill", kernel: sharp.kernel.lanczos3})
+      .extract({left: 0, top: 0, width: cropW, height: cropH})
+      .png({compressionLevel: 2})
+      .toBuffer();
+  }
+
+  const rect = `width="${cropW}" height="${cropH}" rx="16"`;
+  return `<g transform="translate(${originX} ${originY})">
     <clipPath id="window"><rect ${rect}/></clipPath>
     <rect ${rect} fill="white" filter="url(#elevation)"/>
-    <image href="${dataUri(png)}" width="${width}" height="${height}" clip-path="url(#window)"/>
-    <rect ${rect} fill="none" stroke="#14120f" stroke-opacity=".16"/>
+    <image href="${dataUri(png)}" width="${cropW}" height="${cropH}" clip-path="url(#window)"/>
+    <rect ${rect} fill="none" stroke="#14120f" stroke-opacity=".16" stroke-width="1.25"/>
   </g>`;
 }
 
@@ -267,17 +303,20 @@ async function appCard(app, shot) {
   const iconY = twoLines ? 66 : 74;
   const icon = await iconUri(app.id, shot ? iconSize : 320);
   const bundleText = app.bundle ? (app.bundle === 1 ? "1 app included" : `${app.bundle} apps included`) : "";
-  const tierSize = 30;
-  const tierX = tier ? right - tierBadgeWidth(tier, "", tierSize) : right;
-  const logoScale = 1.04;
+  const headerCy = 64;
+  const logoScale = 1.02;
   const logoX = right - brandWidth(logoScale);
+  const tierSize = 29;
+  const dividerX = logoX - 24;
+  const tierX = tier ? dividerX - 22 - tierBadgeWidth(tier, "", tierSize) : dividerX;
   const titleBaseline = twoLines ? 344 : 332;
   const devBaseline = titleBaseline + 54;
   const summaryStart = devBaseline + 58;
 
   return warmStage(app.accent, `
-    ${tier ? tierBadge(tier, tierX, 64, "", tierSize) : ""}
-    ${brand(logoX, 568, logoScale)}
+    ${tier ? tierBadge(tier, tierX, headerCy, "", tierSize) : ""}
+    ${tier ? `<line x1="${dividerX}" y1="${headerCy - 16}" x2="${dividerX}" y2="${headerCy + 16}" stroke="#14120f" stroke-opacity=".15" stroke-width="1.5" stroke-linecap="round"/>` : ""}
+    ${brand(logoX, headerCy, logoScale)}
     ${shot ? appIcon(icon, left, iconY, iconSize) : appIcon(icon, 710, 155, 320)}
     <g transform="translate(0 ${shot ? 0 : -26})">
       ${title.lines.map((line, i) => label(line, left - 3, titleBaseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
@@ -286,7 +325,7 @@ async function appCard(app, shot) {
       ${summary.lines.map((line, i) => label(line, left, summaryStart + i * 42, summary.size, "#3e4043", 400, -.012)).join("")}
       ${bundleText ? label(bundleText, left, summaryStart + summary.lines.length * 42 + 12, 24, MUTED, 500, -.015) : ""}
     </g>
-    ${shot ? await screenshot(shot) : ""}
+    ${shot ? await screenshot(shot, app.category === "Games") : ""}
   `, false);
 }
 
