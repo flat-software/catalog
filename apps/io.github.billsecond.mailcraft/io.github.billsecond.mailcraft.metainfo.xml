@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>io.github.billsecond.mailcraft</id>
   <launchable type="desktop-id">io.github.billsecond.mailcraft.desktop</launchable>
@@ -91,8 +91,148 @@
         <p xml:lang="zh-Hans">MailCraft 0.19.0 面向 x86_64 与 aarch64 平台，带来 IMAP、日历及界面渲染优化。</p>
       </description>
     </release>
+    <release version="0.18.0" date="2026-12-14">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.18.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>Preview: see calendars from a CalDAV server and contacts from a CardDAV server, such as iCloud, Fastmail or Nextcloud, on the desktop. Read-only for now (#209).</li>
+          <li>Personal Microsoft accounts (Outlook.com, Hotmail, Live) send through Outlook.com's mail server, after Microsoft began bouncing mail sent the old way. You are asked once for...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-12-11">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.17.1</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.17.1 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>Sign in to your own IMAP mail server through your own identity provider (Keycloak, Authentik or any OpenID Connect page) (#1831).</li>
+          <li>Exchange server accounts: the folder you are looking at is brought up to date first (#2367).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-12-09">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.17.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>Digitally sign and Encrypt mail with S/MIME or OpenPGP in the desktop app, and read Encrypted mail you receive (#30).</li>
+          <li>Print messages, the calendar, contacts and tasks, or save them as PDF (#32).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-30">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.16.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>All Accounts: every account's Inbox, Drafts, Sent Items, Deleted Items and Archive in one list (#625).</li>
+          <li>Contacts folders in People, Move to Contacts Folder, and Microsoft and JMAP contacts kept in step both ways (#1917, #1144, #1068).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-11-22">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>&gt; MailCraft's home on GitHub is moving to github.com/UCSLabs. This version finds updates under either name; earlier versions won't find updates after the move, so please update...</li>
+          <li>MailCraft 0.15.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>Rules look for much more (people, words, size, categories, flags, days) and can copy, flag or show a desktop alert (#566).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-11-19">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.14.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>Send later, Undo Send, and follow-up reminders that come back when nobody replies (#950, #1363, #948).</li>
+          <li>Warnings before a message goes to a look-alike address or shows many outside addresses to each other, and sender warnings for mail posing as a well-known brand (#509, #1208).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-11-15">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.13.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>New mail on an IMAP account shows within moments where the server supports IDLE, and Send/Receive passes over folders that haven't changed (#276).</li>
+          <li>Add Account finds the servers of a domain it doesn't know from the domain's DNS, its autoconfig document or Exchange's Autodiscover (#1063, #1112, #1103).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.0" date="2026-11-12">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.12.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.12.0 in short: new features and fixes for the public beta (testers welcome; sign up in #11)</li>
+          <li>S/MIME and OpenPGP: signed mail is checked in the reading pane, and your own certificates and keys, and other people's Public keys, are managed in File › Options › Security (#30).</li>
+          <li>Import a .pst File brings in calendar items, tasks, notes and journal entries, and large distribution lists (#815).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.1" date="2026-11-08">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.11.1</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.11.1 in short: a security and fixes release of the public beta, for Microsoft accounts and now invited Google accounts (testers welcome; sign up in #11)</li>
+          <li>Safer: the fixes from a third security review, three of them published as advisories (GHSA-qwvc-cmh6-9h8x, GHSA-ppcq-57r6-r2cm, GHSA-hqm2-x252-pj57): update.</li>
+          <li>Sturdier: a message with a huge number of links, or a large mailbox, can't use up the computer's memory.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.0" date="2026-11-06">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.11.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.11.0 in short: the public beta, for Microsoft accounts (testers welcome; sign up in #11)</li>
+          <li>Import a .pst file: its mail and contacts come onto this computer, as a preview (#815).</li>
+          <li>Rules kept on a Microsoft account's server, where they run with MailCraft closed (#566).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.10.0" date="2026-11-02">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.10.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.10.0 in short: the public beta, for Microsoft accounts (testers welcome; sign up in #11)</li>
+          <li>Write more than one message at once, each in a window of its own, or in the reading pane (#286).</li>
+          <li>MailCraft's own look, with four accent colours and high contrast (#703), and a new icon.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.0" date="2026-10-30">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.9.0</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.9.0 in short: the public beta, for Microsoft accounts (testers welcome; sign up in #11)</li>
+          <li>Move mail between accounts: Gmail or another IMAP account, your Microsoft accounts and folders on this computer (#451).</li>
+          <li>Newsletters look as their sender made them: style sheets, columns and buttons side by side, layouts for the pane's width and their own dark colours (#596, #597, #598, #599).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.8.2" date="2026-10-27">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.8.2</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.8.2 in short: the public beta, for Microsoft accounts (testers welcome; sign up in #11)</li>
+          <li>Advanced Search, date ranges and days in words, and search in Subfolders or the Current Mailbox (#329, #493).</li>
+          <li>Safe Senders and Blocked Senders, per account (#504, #516), and sender warnings above suspicious mail (#508).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.8.1" date="2026-10-26">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.8.1</url>
+      <description>
+        <ul>
+          <li>MailCraft 0.8.1 in short: the public beta, for Microsoft accounts (testers welcome; sign up in #11)</li>
+          <li>Tasks kept in step with Microsoft To Do, both ways, for accounts that sign in with Microsoft (#248).</li>
+          <li>Import a whole folder of mailboxes, such as another mail program's profile (#420).</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>cs</lang>
     <lang>de</lang>

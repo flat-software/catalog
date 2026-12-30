@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.filmcraft</id>
   <launchable type="desktop-id">ai.storyteller.filmcraft.desktop</launchable>
@@ -99,8 +99,134 @@
         <p xml:lang="zh-Hans">FilmCraft v0.21.1 通过保存媒体与代理文件的绝对备用路径，修复了仅将工程文件复制到其他文件夹时素材脱机的问题，新增“查找媒体”偏好设置，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
+    <release version="0.21.0" date="2026-11-28">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Containers, MP3 encoder and video decoders come from craft-libs</li>
+          <li>Captions and exact time formats come from craft-libs</li>
+          <li>engine: Project Manager treats a dangling link as a taken name and follows no links in the preview tree</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>render: refuse mixer graphs whose latency or compensation delays are absurd</li>
+          <li>audio-dsp: validate stored remix plans so pieces cannot stack on one output</li>
+          <li>ci: run Harden-Runner on every job</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>2960: grey out Ripple Delete on a gap a sync-locked clip blocks</li>
+          <li>monitor: an Ultra Key in the eyedropper's doc comment</li>
+          <li>Graphics start: a failed fallback goes back up, and the error lists every mode tried</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Effect Controls: Scale Width is greyed out while Uniform Scale is on</li>
+          <li>filmcraft-web: window.filmcraft takes its request functions from craft-web-api</li>
+          <li>65: CommandSpec carries which target keys a command takes by name</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>web: check MP4 sample extent before allocating its buffer</li>
+          <li>avi: hold child chunks to their container so lists cannot overlap</li>
+          <li>security(dnx): cap decoded frame memory and reject repeated scan line indices</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.17.1</url>
+      <description>
+        <p>Upstream release 0.17.1.</p>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Ignore leading byte order mark in SRT parser</li>
+          <li>Read sub-dollar amounts without a zero major unit in TTS</li>
+          <li>i18n(sv): translate 49 new strings</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and asset docs</li>
+          <li>Integration: backlog round r1 (244 PRs)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-10-31">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>CI: workflows only call craft-common-actions at @main (AGENTS.md; windows-arm64 unpinned)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>Keep draft-decoder counter assertions in one test</li>
+          <li>Report parameter and accepted value from effects.setParam</li>
+          <li>Frame workers: a replaced frame server's workers end and release its cache and media pool</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-10-25">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>i18n test: leave installed right-to-left faces out of the Japanese check</li>
+          <li>CI: run cargo xtask ci on pull requests and pushes to main</li>
+          <li>M8: Fujifilm F-Log, F-Log2 and F-Log2 C colour spaces (F-Gamut / F-Gamut C)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.0" date="2026-10-23">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.12.0</url>
+      <description>
+        <ul>
+          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
+          <li>Reject TTML offset times that have no integer digits</li>
+          <li>Speak the minus sign of negative currency amounts in TTS normalizer</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.0" date="2026-10-22">
+      <url type="details">https://github.com/storytold/filmcraft/releases/tag/v0.11.0</url>
+      <description>
+        <ul>
+          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
+          <li>docs: add SonarCloud and CodeRabbit badges to README</li>
+          <li>Skip CodeRabbit reviews on Dependabot PRs</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>bs</lang>
     <lang>cs</lang>

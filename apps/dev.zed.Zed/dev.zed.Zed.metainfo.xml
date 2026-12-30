@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>dev.zed.Zed</id>
   <launchable type="desktop-id">dev.zed.Zed.desktop</launchable>
@@ -135,8 +135,129 @@
         </ul>
       </description>
     </release>
+    <release version="1.31.0" date="2026-12-02">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.31.0</url>
+      <description>
+        <ul>
+          <li>This week's release includes thread-only choices for agent models, profiles, and thinking effort, an Ultrafast response speed for supported OpenAI models, global agent skills...</li>
+          <li>Added thread-only choices in the Zed Agent's model, profile, and thinking effort pickers. Use cmd-enter or cmd-click on macOS, or ctrl-enter or ctrl-click on Linux and Windows...</li>
+          <li>Added an Ultrafast response speed option for supported OpenAI and ChatGPT Subscription models.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.30.2" date="2026-11-25">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.30.2</url>
+      <description>
+        <ul>
+          <li>This week's release includes reduced GPU usage across the app, a model picker for AI commit message generation in the Git Panel, a setting to hide the title bar, support for...</li>
+          <li>Added support for GPT-6.1 Terra to the OpenAI provider. (#66659; thanks nymo)</li>
+          <li>Added keyboard navigation to the agent thread switcher (opened with ctrl-tab from the Agent Panel or Threads Sidebar): up / down, ctrl-n / ctrl-p, and home / end move the...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.29.3" date="2026-11-20">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.29.3</url>
+      <description>
+        <ul>
+          <li>Fixed prompt caching for reusable OpenAI system instructions on GPT-6.2 and later.</li>
+          <li>Fixed Text Finder showing results from the previous query when a search found no matches.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.29.2" date="2026-11-18">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.29.2</url>
+      <description>
+        <ul>
+          <li>Added an official Snap package for Linux</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.29.1" date="2026-11-18">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.29.1</url>
+      <description>
+        <ul>
+          <li>This week's release includes a Git Panel branch mode that lists every file changed since a base branch, a bookmark picker, configurable Git date formats, support for Claude...</li>
+          <li>Added an agent.autogeneratethreadtitles setting (default true) that can be set to false to disable automatic title generation for Zed Agent threads. (#63998; thanks FrederickGeek8)</li>
+          <li>Added support for Claude Fable 5.2 for Anthropic BYOK users, plus Claude Mythos 5.2 if your organization has access.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.28.1" date="2026-11-11">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.28.1</url>
+      <description>
+        <ul>
+          <li>This week's release includes optional automatic Git fetching, a resizable Refs column in the Git Graph, dragging Git Panel files into terminals and editors, and mouse-wheel...</li>
+          <li>Added an editpredictions.button setting to toggle the edit prediction button in the status bar. (#66450; thanks z0al)</li>
+          <li>Improved compatibility with the latest Agent Client Protocol, including handling of missing sessions, plan updates, diff formats, and cancellation of permission requests.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.27.0" date="2026-11-04">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.27.0</url>
+      <description>
+        <ul>
+          <li>This week's release includes syntax highlighting for Go 1.27 generic methods, an option to open README files by default, and AI commit messages that follow your repository's...</li>
+          <li>Improved Agent Panel memory usage by loading tool-call diffs and parsing thread message Markdown only when first viewed, instead of when loading a thread. (#65444, #65470...</li>
+          <li>Improved AI commit message generation by using the three most recent repository commit messages as style examples. (#61528; thanks matheuslrd)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.26.2" date="2026-10-28">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.26.2</url>
+      <description>
+        <ul>
+          <li>This week's release includes Pyrefly as an optional built-in Python language server, the ability to expand and inspect nested variable values directly in debugger hovers, and...</li>
+          <li>Improved ACP configuration defaults to apply only to new conversations, preserving session settings when reopening existing conversations.</li>
+          <li>Improved fuzzy searching in agent model and configuration option pickers for Zed Agent and third-party ACP agents, while keeping search preparation off the UI thread. (#64147...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.25.3" date="2026-10-23">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.25.3</url>
+      <description>
+        <ul>
+          <li>Updated dependencies to address recent software ecosystem vulnerabilities. (#66023, #65963)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.25.2" date="2026-10-21">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.25.2</url>
+      <description>
+        <ul>
+          <li>This week's release includes smaller Zed binaries across macOS, Windows, and Linux, the ability to apply inlay hint text edits by double-clicking, context compaction and...</li>
+          <li>Added GPT-6 Astra, Claude Fable 5.1, and Claude Opus 5.5 to the Amazon Bedrock provider. (#64201, #64685; thanks IbrahimKhan12 and alexandergunnarson)</li>
+          <li>Enabled session notices and context compaction for external agents using ACP.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.24.4" date="2026-10-20">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.24.4</url>
+      <description>
+        <ul>
+          <li>Fixed OpenCode models failing to load with a missing field npm error.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.24.3" date="2026-10-19">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.24.3</url>
+      <description>
+        <ul>
+          <li>Added Gemini 4 Argon to the Google AI models</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.24.2" date="2026-10-14">
+      <url type="details">https://github.com/zed-industries/zed/releases/tag/v1.24.2</url>
+      <description>
+        <ul>
+          <li>This week's release includes Git tag creation, the ability to drag Terminal tabs into the Agent Panel, and pre-filling of the File Finder's search query with text selected in...</li>
+          <li>Improved Agent Panel terminal support by allowing Terminal tabs to be dragged into it. (#60582; thanks cppcoffee)</li>
+          <li>Improved custom Amazon Bedrock model support with configurable tool use, images, and thinking. (#64953; thanks mpyuglgwkxcmodyrpo)</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
   </languages>
   <custom>

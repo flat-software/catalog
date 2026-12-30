@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>io.tangencylabs.solidcraft</id>
   <launchable type="desktop-id">io.tangencylabs.solidcraft.desktop</launchable>
@@ -112,8 +112,138 @@
         <p xml:lang="zh-Hans">新增沿片体边缘的内嵌曲面（Inset Surface）修剪功能，并持续优化参数化建模、草图绘制与整体稳定性。</p>
       </description>
     </release>
+    <release version="0.72.1" date="2026-12-25">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.72.1</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.72.1 is listed below, and the</li>
+          <li>Boundary Surface works again when its curves run past the curves they cross. 0.72.0 refused these when a curve ran more than about 0.5 mm past (#40008).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.72.0" date="2026-12-24">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.72.0</url>
+      <description>
+        <ul>
+          <li>Before you update: keep a copy of a design before you save it in 0.72.0; 0.71.0 warns when it opens the newer file, and something may be missing. A few tools can still give a...</li>
+          <li>What's new in SolidCraft 0.72.0 is listed below, and the</li>
+          <li>Forms: a Surface / Cage choice. Cage shows the control cage itself, and you edit that; Surface, the default, works as before (#38225).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.71.0" date="2026-12-24">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.71.0</url>
+      <description>
+        <ul>
+          <li>Before you update: keep a copy of a design before you save it in 0.71.0; 0.70.0 warns when it opens the newer file, and something may be missing. A few tools can still give a...</li>
+          <li>What's new in SolidCraft 0.71.0 is listed below, and the</li>
+          <li>A new look for the 3D view</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.70.0" date="2026-12-23">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.70.0</url>
+      <description>
+        <ul>
+          <li>Before you update: some things that worked in 0.69 are refused in 0.70.0, very large older designs don't open, an inaccurate imported STEP part in an older design can become...</li>
+          <li>What's new in SolidCraft 0.70.0 is listed below, and the</li>
+          <li>New modelling tools</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.69.2" date="2026-12-22">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.2</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.69.2 is listed below, and the</li>
+          <li>Weld beads show their process's texture again: ripples, cups, bands or puddles, as in 0.69.0. The texture is now an ordinary picture laid over the bead, made the first time the...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.69.1" date="2026-12-22">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.1</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.69.1 is listed below, and the</li>
+          <li>Windows: opening a design shows the 3D view at once again, as in 0.68. 0.69.0 could sit on "Preparing the 3D view..." for seconds on a fast desktop and much longer on some...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.68.0" date="2026-12-19">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.68.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.68.0 is listed below, and the</li>
+          <li>Forms, freeform modelling</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.67.1" date="2026-12-17">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.67.1</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.67.1 is listed below, and the</li>
+          <li>Extrude: the sketch you extrude stays drawn on top while the Extrude window is open, instead of being hidden by the preview (#34406).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.67.0" date="2026-12-17">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.67.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.67.0 is listed below, and the</li>
+          <li>Code mode: an AI agent connected over MCP can build or edit a model by sending one TypeScript program, with its own loops, maths and checks, instead of hundreds of separate...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.66.0" date="2026-12-16">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.66.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.66.0 is listed below, and the</li>
+          <li>Living Hinge: draw an area on a plate and fill it with staggered rows of slots, so a laser-cut plate can bend (#17485, thanks @phobicdotno).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.65.0" date="2026-12-15">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.65.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.65.0 is listed below, and the</li>
+          <li>Drawings get full and half section views, with hatching (#19405, @CamWight). More drawing work from @PaddleStroke: images on the sheet can be selected, dragged and deleted...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.64.0" date="2026-12-14">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.64.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.64.0 is listed below, and the</li>
+          <li>Drawings get a Center Line tool: a line between two picked holes, or a pitch circle through three or more (#19943, @CamWight). Views can be renamed in the Browser and the Edit...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.63.0" date="2026-12-13">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.63.0</url>
+      <description>
+        <ul>
+          <li>SolidCraft is open-source parametric 3D CAD in Rust: sketch, constrain, extrude, and change a</li>
+          <li>What's new in SolidCraft 0.63.0 is listed below, and the</li>
+          <li>New app ID. The app ID is now io.tangencylabs.solidcraft (it was ai.storyteller.solidcraft): flatpak update offers to replace the old app, the</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bg</lang>

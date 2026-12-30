@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>dev.vencord.Vesktop</id>
   <launchable type="desktop-id">dev.vencord.Vesktop.desktop</launchable>
@@ -76,8 +76,144 @@
         <p xml:lang="zh-Hans">Vesktop 1.7.3 带来 Electron 运行时更新、PipeWire 屏幕共享修复以及 Wayland 体验优化。</p>
       </description>
     </release>
+    <release version="1.7.2" date="2026-11-27">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.7.2</url>
+      <description>
+        <ul>
+          <li>Fixed missing metainfo</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.7.1" date="2026-11-27">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.7.1</url>
+      <description>
+        <ul>
+          <li>Fixed Keybinds causing a freeze on Flatpak X11</li>
+          <li>Fixed the Keybinds page crashing</li>
+          <li>Fixed hardware encoded Streams not loading for some viewers. Try turning on Video Hardware Encoding in settings and see if it works. It will considerably increase stream...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.7.0" date="2026-11-19">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.7.0</url>
+      <description>
+        <ul>
+          <li>Added global shortcuts/keybinds</li>
+          <li>Fixed spellcheck</li>
+          <li>Now starts on friends page again instead of quests</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.9" date="2026-11-05">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.9</url>
+      <description>
+        <ul>
+          <li>Considerably improved Rich Presence. Now much faster and should detect way more games. Also supports full Discord RPC now, which means apps like Discord Streamkit Overlay...</li>
+          <li>fixed the Discord titlebar having no close/maximise/minimise buttons</li>
+          <li>fixed various Linux screenshare audio issues</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.8" date="2026-10-22">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.8</url>
+      <description>
+        <ul>
+          <li>This update contains an important security fix. We strongly recommend you update as soon as possible!</li>
+          <li>Updated Electron to address the recent eMudhra certificate authority security issue which undermines trust in affected certificates. This does not mean Vesktop was compromised...</li>
+          <li>Windows Screenshare: fixed stream containing other participants' voices</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.7" date="2026-08-18">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.7</url>
+      <description>
+        <ul>
+          <li>Fixes Updater being broken</li>
+          <li>Fixes Tray Icon being broken</li>
+          <li>Fixes "C++ Library is too old" error</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.6" date="2026-08-17">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.6</url>
+      <description>
+        <ul>
+          <li>Streamer Mode: fixed constantly re-enabling itself if OBS is open &amp; fixed "Automatically enable Streamer Mode" toggle not showing in Discord appearance settings</li>
+          <li>Added a setting to work around Voice Chat not working when using VPNs like Tailscale</li>
+          <li>Fixed various issues related to screenshare with system audio on Linux</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.5" date="2026-02-12">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.5</url>
+      <description>
+        <ul>
+          <li>Fixed spellcheck entries missing</li>
+          <li>Fixed window control buttons (close, maximise, minimise) being offset</li>
+          <li>Should fix oversatured colours on Linux</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.4" date="2026-01-24">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.4</url>
+      <description>
+        <ul>
+          <li>Fixed window controls (close, maximise, minimise) not showing</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.3" date="2025-12-25">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.3</url>
+      <description>
+        <ul>
+          <li>This is a hotfix that adresses one bug introduced in v1.6.2 (released 4 hours prior)</li>
+          <li>Fixes Screenshare with audio not starting</li>
+          <li>Added taskbar flashing on new notifications</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.2" date="2025-12-24">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.2</url>
+      <description>
+        <ul>
+          <li>Added taskbar flashing on new notifications</li>
+          <li>Fixed some issues with camera/virtual camera sharing</li>
+          <li>Fixed Screenshare UI black text</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.1" date="2025-10-28">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.1</url>
+      <description>
+        <ul>
+          <li>This is a small interim update to address some bugs</li>
+          <li>Added proper Vesktop splash animation, made by @khcrysalis</li>
+          <li>Added option to use nearest neighbour scaling (for pixel art) to the splash customisation</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.6.0" date="2025-10-19">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.0</url>
+      <description>
+        <ul>
+          <li>This is a pretty big update that brings a change to the look of the app</li>
+          <li>Vesktop now has a new icon, including a Liquid Glass icon for MacOS</li>
+          <li>You can now customise the splash animation and tray icon</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.5.8" date="2025-07-08">
+      <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.5.8</url>
+      <description>
+        <ul>
+          <li>Fixed spellcheck by @Covkie</li>
+          <li>Moved arrpc server into a worker thread to fix small stutters</li>
+          <li>Fixed Video Hardware Acceleration setting sometimes being wrongly disabled</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>bg</lang>
     <lang>cs</lang>
