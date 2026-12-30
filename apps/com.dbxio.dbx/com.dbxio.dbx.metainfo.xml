@@ -89,42 +89,6 @@
         <p xml:lang="zh-Hans">DBX 0.6.85，扩展数据库引擎支持，优化查询编辑器，并提供 x86_64 与 ARM64 双架构 Linux 版本。</p>
       </description>
     </release>
-    <release version="0.2.177" date="2026-12-24">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/agents-v0.2.177</url>
-      <description>
-        <ul>
-          <li>fix(duckdb): upgrade the default driver to DuckDB 1.5.6</li>
-          <li>fix(informix): preserve column lengths, precision, and scale</li>
-          <li>fix(h2): use standard offset and fetch pagination</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.2.176" date="2026-12-23">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/agents-v0.2.176</url>
-      <description>
-        <ul>
-          <li>fix(mysql): 支持 TCP 转发场景下独立指定 TLS 服务端域名</li>
-          <li>fix(kingbase): negotiate SCRAM-SM3 authentication</li>
-          <li>fix(kingbase): preserve SQL error positions</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.2.175" date="2026-12-22">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/agents-v0.2.175</url>
-      <description>
-        <ul>
-          <li>Routine rebuild, no agent-specific changes.</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.4.155" date="2026-12-22">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/packages-v0.4.155</url>
-      <description>
-        <ul>
-          <li>DBX MCP and CLI 0.4.155 provide precompiled native binaries for macOS, Linux, and Windows.</li>
-        </ul>
-      </description>
-    </release>
     <release version="0.6.84" date="2026-12-21">
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.84</url>
       <description>
@@ -145,24 +109,6 @@
         </ul>
       </description>
     </release>
-    <release version="0.4.154" date="2026-12-16">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/packages-v0.4.154</url>
-      <description>
-        <ul>
-          <li>DBX MCP and CLI 0.4.154 provide precompiled native binaries for macOS, Linux, and Windows.</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.2.172" date="2026-12-16">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/agents-v0.2.172</url>
-      <description>
-        <ul>
-          <li>fix(windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题</li>
-          <li>fix(kingbase): DATETIME 及带精度无时区类型按墙钟文本输出，避免时区偏移</li>
-          <li>fix(ci): retry Maven Central rate limits and trim Rust test disk use</li>
-        </ul>
-      </description>
-    </release>
     <release version="0.6.82" date="2026-12-15">
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.82</url>
       <description>
@@ -173,14 +119,6 @@
         </ul>
       </description>
     </release>
-    <release version="0.4.153" date="2026-12-15">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/packages-v0.4.153</url>
-      <description>
-        <ul>
-          <li>DBX MCP and CLI 0.4.153 provide precompiled native binaries for macOS, Linux, and Windows.</li>
-        </ul>
-      </description>
-    </release>
     <release version="0.6.81" date="2026-12-14">
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.81</url>
       <description>
@@ -188,14 +126,6 @@
           <li>两个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。</li>
           <li>APINebula 是银河录像局旗下的企业级 AI 聚合平台，一个接口接入 Claude、GPT、Gemini 等主流模型，价格低至 0.6 折起；专属链接注册并在充值时填写优惠码「DBX」可享九折</li>
           <li>SQL 格式化新增 DataGrip 风格布局，可在设置的排版风格中选择使用 (contributed by @zenisann) (PR #14995)</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.4.152" date="2026-12-14">
-      <url type="details">https://github.com/t8y2/dbx/releases/tag/packages-v0.4.152</url>
-      <description>
-        <ul>
-          <li>DBX MCP and CLI 0.4.152 provide precompiled native binaries for macOS, Linux, and Windows.</li>
         </ul>
       </description>
     </release>
