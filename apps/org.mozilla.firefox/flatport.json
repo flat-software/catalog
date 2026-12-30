@@ -1,0 +1,36 @@
+{
+  "id": "org.mozilla.firefox",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.mozilla.firefox.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Repackages official Mozilla Firefox binaries for Intel, AMD, and ARM computers with native Wayland rendering and automatic updates. Limits folder access to Downloads and isolates your browser profile to keep personal files private.",
+    "screenshots": [
+      "screenshots/new-tab.png",
+      "screenshots/browsing.png",
+      "screenshots/welcome.png"
+    ],
+    "why_flatport_i18n": {
+      "de": "Verpackt offizielle Mozilla-Firefox-Binärdateien für Intel-, AMD- und ARM-Computer mit nativer Wayland-Darstellung und automatischen Updates. Beschränkt den Ordnerzugriff auf Downloads und isoliert dein Browserprofil, damit persönliche Dateien privat bleiben.",
+      "es": "Empaqueta los binarios oficiales de Mozilla Firefox para ordenadores Intel, AMD y ARM con renderizado nativo en Wayland y actualizaciones automáticas. Limita el acceso de carpetas a Descargas y aísla tu perfil para proteger tus archivos personales.",
+      "fr": "Empaquette les binaires officiels de Mozilla Firefox pour ordinateurs Intel, AMD et ARM avec un rendu Wayland natif et des mises à jour automatiques. Limite l'accès aux dossiers à Téléchargements et isole votre profil afin de protéger vos fichiers personnels.",
+      "ja": "Intel、AMD、ARM の各パソコン向けに Mozilla Firefox 公式バイナリをネイティブ Wayland 表示と自動更新付きで収録しています。フォルダアクセスをダウンロードのみに制限し、ブラウザプロファイルを分離して個人ファイルのプライバシーを守ります。",
+      "ko": "Intel, AMD, ARM 컴퓨터용 공식 Mozilla Firefox 바이너리를 네이티브 Wayland 렌더링과 자동 업데이트와 함께 제공합니다. 폴더 접근을 다운로드로 제한하고 브라우저 프로필을 격리해 개인 파일의 프라이버시를 지킵니다.",
+      "zh-Hans": "为 Intel、AMD 和 ARM 电脑重新打包官方 Mozilla Firefox 二进制文件，支持原生 Wayland 渲染与自动更新。将文件夹访问限制在下载目录并隔离浏览器配置，守护你的个人文件隐私。"
+    }
+  }
+}

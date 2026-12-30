@@ -1,0 +1,41 @@
+{
+  "summary": "Plattformübergreifende 2D- und 3D-Game-Engine mit umfangreichem Editor",
+  "description": [
+    "Godot Engine ist eine freie, quelloffene und plattformübergreifende Game-Engine für die Entwicklung von 2D- und 3D-Spielen in einem einheitlichen visuellen Editor. Sie enthält integrierte Werkzeuge für Szenenaufbau, Animation, Physik, Audio, Shader und Skripting, damit du dich direkt auf dein Spiel konzentrieren kannst.",
+    "Entwirf modulare Spielwelten mit Godots flexibler Node- und Szenenarchitektur samt Instanziierung und Vererbung. Schreibe Spiellogik in GDScript oder erweitere die Engine über GDExtension und C++, inklusive Live-Szenenbearbeitung, integriertem Debugger und Profiler.",
+    "Rendere gestochen scharfe 2D-Pixelgrafik und moderne 3D-Szenen mit Vulkan und OpenGL, Echtzeitbeleuchtung, Jolt-3D-Physik, VisualShader-Graphen und HDR-Ausgabe. Exportiere Projekte für Desktop, Mobilgeräte und Web unter der freizügigen MIT-Lizenz ohne Lizenzgebühren."
+  ],
+  "captions": [
+    "3D-Arbeitsbereich mit Forward+-Vulkan-Beleuchtung, Szenenbaum, Dateisystem und Inspektor",
+    "2D-Arbeitsbereich beim Bearbeiten eines TileMap-Plattformer-Levels mit Kollisionsanzeige",
+    "Modernes dunkles Editor-Design mit 3D-Szene, Inspektor und Animationszeitleiste"
+  ],
+  "releases": {
+    "4.8": [
+      "• Hauptansichten wie 2D, 3D und Skript lassen sich jetzt in verschiebbare Docks umwandeln oder als eigene Fenster abdocken.",
+      "• Neu hinzugefügt: Trail3D-Node für Schweif- und Projektileffekte, VisualShader-Node-Gruppen und Subgraphen sowie Textur-Mip-Streaming.",
+      "• Bildschirmraum-Kontaktschatten, Multi-Bounce-Umgebungsverdeckung, UI-Theme-Soundeffekte und experimentelles Umbenennen von Symbolen über Skripte hinweg eingeführt.",
+      "• OpenXR Spatial Container, Fuzzy-Search-APIs für Skripte und Hinweisblöcke in der Klassenreferenz ergänzt."
+    ],
+    "4.7.2": [
+      "• 57 Fehler und Regressionen in Core, Editor, GDExtension, GUI und 3D-Werkzeugen behoben.",
+      "• Absturz beim Öffnen von Protokolldateien beseitigt, Hauptthread-Sicherheit verbessert und Asset-Store-Bildskalierung bei verschiedenen Editor-Skalen korrigiert.",
+      "• Cursor-Darstellung im Visual Profiler, GDExtension-Elternklassenprüfungen und BaseButton-Langdruck-Eingaben repariert."
+    ],
+    "4.7.1": [
+      "• 78 Fehlerbehebungen aus der Community für Stabilität, Abstürze und Regressionen seit Godot 4.7.",
+      "• Tree-Fokusabstürze, Grafikfehler bei GraphEdit-Verbindungslinien, Drag-and-Drop im Szenenbaum auf Touchscreens und geschlossene Curve3D-Kontrollpunkte behoben.",
+      "• Drag-and-Drop im 2D-Editor verbessert und EditorFileSystem-Signale gegen Aufrufe außerhalb des Hauptthreads abgesichert."
+    ],
+    "4.7": [
+      "• Native HDR-Ausgabe, rechteckige AreaLight3D-Lichtquellen und direkte visuelle Vorschauen in textbasierten Shadern hinzugefügt.",
+      "• Neu gestalteter Asset Store, Control-Offset-Transformationen, 3D-Vertex-Einrasten, 3D-Vektorlineal und automatische CSG-Glättung eingeführt.",
+      "• Path3D-Kollisions-Snapping, konische Farbverläufe für GradientTexture2D, durchsuchbare Popup-Menüs und eigenständiger Android-Export ergänzt."
+    ],
+    "4.6": [
+      "• Modernisiertes dunkles Editor-Design, verbesserte Dock-Anpassung und überarbeitete Screen-Space-Reflexionen eingeführt.",
+      "• Jolt Physics als Standard-3D-Physik-Engine eingesetzt und Inverse Kinematik sowie Skelett-Animationsabläufe erweitert.",
+      "• LibGodot zum Einbetten der Engine als Bibliothek sowie schnelleres Laden von Texturen und verbesserte LOD-Erzeugung hinzugefügt."
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "summary": "Navigateur web libre rapide, privé et personnalisable soutenu par Mozilla",
+  "description": [
+    "Firefox est un navigateur web libre et rapide développé par Mozilla qui place votre vie privée au premier plan avec la protection renforcée contre le pistage, la protection totale contre les cookies et une large prise en charge des extensions.",
+    "Naviguez avec fluidité grâce au moteur indépendant Gecko, à la lecture vidéo accélérée par le matériel, à l'édition PDF intégrée, à la traduction locale des pages, aux onglets verticaux et à la prise en charge native complète de Wayland sur ordinateurs Intel, AMD et ARM."
+  ],
+  "captions": [
+    "Page Nouvel onglet épurée avec raccourcis personnalisables et recherche",
+    "Rendu rapide et net des pages avec protection contre le pistage intégrée",
+    "Configuration initiale rapide avec choix du thème et import des données"
+  ],
+  "releases": {
+    "162.0.2": [
+      "Corrige des lettres inversées dans les textes de droite à gauche comme l'arabe et l'hébreu sur des sites tels que YouTube et X.",
+      "Corrige les appels WebRTC entrants qui ne parvenaient pas à se connecter dans certains systèmes téléphoniques web.",
+      "Corrige des plantages d'onglets causés par certains effets de texte SVG et des plantages de la Bibliothèque lors de la suppression de nombreuses entrées d'historique.",
+      "Corrige l'affichage de pages blanches après avoir suivi un lien sur certains sites web."
+    ],
+    "162.0.1": [
+      "Corrige la fenêtre de partage d'écran qui listait chaque onglet ouvert et rendait difficile le choix d'une fenêtre ou d'un écran.",
+      "Corrige la détection des clés de sécurité matérielles MitID sous Linux.",
+      "Inclut des correctifs de sécurité et des améliorations de stabilité."
+    ],
+    "162.0": [
+      "Ajoute la prise en charge de l'importation des espaces et favoris en marque-pages depuis le navigateur Arc.",
+      "Ajoute l'option de ligne de commande --start-maximized pour ouvrir Firefox en fenêtre maximisée.",
+      "Corrige la restauration des fenêtres de session sous GNOME 51 et versions ultérieures, ainsi que la prise en charge tactile dans l'outil de capture d'écran.",
+      "Met à jour le raccourci de copie d'URL de l'onglet actif pour retirer automatiquement les paramètres de pistage."
+    ],
+    "161.0.1": [
+      "Corrige des menus contextuels déformés et une fuite de mémoire importante sur les systèmes Linux utilisant KDE Plasma sous Wayland avec des cartes graphiques AMD.",
+      "Corrige l'impression des images dotées d'un filtre CSS et améliore la mise à niveau HTTPS pour les en-têtes Content Security Policy.",
+      "Améliore la lisibilité de l'icône PDF sur différents écrans."
+    ],
+    "161.0": [
+      "Ajoute les groupes d'onglets au menu de l'application et introduit un raccourci clavier personnalisable pour copier l'URL de l'onglet actif.",
+      "Ajoute une section Thèmes classiques dans le gestionnaire de modules complémentaires avec Proton, Firefox OLED et des thèmes unis.",
+      "Corrige les appels WebRTC envoyant de la vidéo H.264 basse résolution et améliore la saisie IME en japonais et en coréen."
+    ]
+  }
+}

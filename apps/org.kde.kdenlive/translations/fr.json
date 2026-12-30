@@ -1,0 +1,45 @@
+{
+  "summary": "Éditeur vidéo non linéaire open source par KDE",
+  "description": [
+    "Kdenlive est un éditeur vidéo non linéaire complet et open source basé sur Qt6, KDE Frameworks, MLT et FFmpeg. Montez des pistes vidéo et audio multiples avec des séquences imbriquées, des clips proxy, une interface personnalisable, des effets et transitions à images clés, des titres 2D, des sous-titres et l'échange de projets OpenTimelineIO.",
+    "Inclut des oscilloscopes professionnels d'étalonnage, la prise en charge des LUT, la rotoscopie, le suivi de mouvement, le remappage temporel, le mixage audio avec les greffons LADSPA et Frei0r ainsi que l'encodage et le décodage matériels via VA-API. Compilé depuis les sources pour les systèmes Linux Intel, AMD et ARM dans un bac à sable strict n'accédant qu'aux médias et projets que vous choisissez."
+  ],
+  "captions": [
+    "Espace d'étalonnage colorimétrique avec Vecteurscope, Forme d'onde, Parade RVB, roues Lift Gamma Gain et courbes de Bézier",
+    "Espace de montage multipiste avec double moniteur, chutier de projet et panneaux d'effets personnalisables",
+    "Éditeur de courbes de remappage temporel et transitions sur une même piste dans la chronologie",
+    "Espace de montage en thème clair avec moniteur de clip, moniteur de projet, table de mixage audio et chronologie"
+  ],
+  "releases": {
+    "26.12.0": [
+      "• Correction de 32 plantages ainsi que de deux failles de sécurité lors de l'ouverture de fichiers de projet non fiables",
+      "• Ajout de l'atténuation audio automatique Auto Duck, d'un effet GLSL ShaderToy sous Linux et de nouveaux effets Frei0r dont Camera Shake et Whirl and Pinch",
+      "• Amélioration du remappage temporel avec interpolation par image clé, meilleure lecture surround 5.1 et agencement dynamique dans l'outil Multicam",
+      "• Amélioration de l'éditeur de titres avec mise en forme de texte enrichi, annulation, glisser-déposer d'images et meilleure prise en charge d'Unicode"
+    ],
+    "26.08.3": [
+      "• Amélioration de la récupération des projets corrompus, de la conservation des sauvegardes automatiques en cas d'échec et de la gestion des projets archivés",
+      "• Correction de plantages dans les fondus non linéaires, les oscilloscopes étroits Waveform et Parade RVB et la création de proxies sur les sous-clips",
+      "• Suppression des blocages d'interface lors du changement de clip pendant l'actualisation des oscilloscopes audio et réduction du coût d'annulation et de rétablissement",
+      "• Correction de la copie d'images clés, de la suppression d'effets personnalisés avec caractères spéciaux et de l'arrondi du redimensionnement lors du rendu"
+    ],
+    "26.08.2": [
+      "• Ajout d'un mot-clé de compteur d'images commençant à 1 dans l'effet Texte dynamique pour les flux d'animation",
+      "• Correction de la détection des proxies, des paramètres d'encodage proxy NVIDIA et des plantages lors du proxy de clips de liste de lecture",
+      "• Correction du rafraîchissement du moniteur après l'édition des sous-titres, du chargement des images de titres et des poignées de sélection du titreur",
+      "• Résolution des blocages d'enregistrement audio et amélioration de la gestion des descripteurs de fichiers du cache MLT"
+    ],
+    "26.08.1": [
+      "• Correction de plantages lors de la modification de l'aperçu de la chronologie, de la suppression de séquences, de l'arrêt d'enregistrements audio échoués et du montage par propagation avec moniteur masqué",
+      "• Maintien des zones d'effets dans les limites du clip et désactivation du traitement audio sur les générateurs de vignettes",
+      "• Remplacement des options FFmpeg vsync obsolètes par fps_mode pour les versions récentes de FFmpeg",
+      "• Correction de blocages après la fermeture de l'écran de démarrage et suppression d'une entrée de menu de marqueur obsolète"
+    ],
+    "26.08.0": [
+      "• Ajout de la réorganisation des pistes, de la création automatique de pistes audio et de la copie d'une sélection vers une nouvelle séquence",
+      "• Ajout des changements de vitesse multi-clips, des marqueurs dans les espaces vides, de l'aimantation de la tête de lecture avec Alt et des couleurs de clips configurables",
+      "• Enrichissement de l'éditeur de titres avec l'aimantation, les coins arrondis des rectangles, le copier-coller et le remplacement automatique des clips",
+      "• Correction de 11 plantages et amélioration de la fiabilité d'annulation et de rétablissement pour les compositions et la création de séquences"
+    ]
+  }
+}

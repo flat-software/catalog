@@ -1,0 +1,38 @@
+{
+  "id": "org.godotengine.Godot",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.godotengine.Godot.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from upstream source for Intel, AMD, and ARM computers with native Wayland rendering, Vulkan and OpenGL graphics acceleration, and gamepad input support. Keeps your personal folders private, opens only the project files you select, and stays current with automatic updates.",
+    "why_flatport_i18n": {
+      "de": "Aus dem offiziellen Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativem Wayland-Rendering, Vulkan- und OpenGL-Grafikbeschleunigung sowie Gamepad-Unterstützung. Schützt deine persönlichen Ordner, greift nur auf ausgewählte Projektdateien zu und bleibt per automatischem Update aktuell.",
+      "es": "Compilado desde el código fuente oficial para equipos Intel, AMD y ARM con renderizado nativo en Wayland, aceleración gráfica Vulkan y OpenGL y soporte para mandos. Mantiene privadas tus carpetas personales, accede solo a los proyectos que eliges y recibe actualizaciones automáticas.",
+      "fr": "Compilé depuis les sources officielles pour les ordinateurs Intel, AMD et ARM avec rendu natif Wayland, accélération graphique Vulkan et OpenGL et prise en charge des manettes. Protège vos dossiers personnels, accède uniquement aux projets choisis et reste à jour automatiquement.",
+      "ja": "Intel・AMD・ARM 向けに公式ソースからビルドされ、ネイティブ Wayland 描画、Vulkan・OpenGL のハードウェア加速、ゲームパッド入力に対応します。個人フォルダを保護し、選択したプロジェクトのみを開き、自動アップデートで最新状態を保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 공식 소스에서 직접 빌드되었으며 네이티브 Wayland 렌더링, Vulkan 및 OpenGL 그래픽 가속, 게임패드 입력을 지원합니다. 개인 폴더를 안전하게 보호하고 선택한 프로젝트 파일만 열며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从官方源码构建，支持原生 Wayland 渲染、Vulkan 与 OpenGL 图形加速及手柄输入。保护你的个人文件夹隐私，仅访问你选择的项目文件，并通过自动更新保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}

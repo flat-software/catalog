@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.kde.kdenlive</id>
+  <launchable type="desktop-id">org.kde.kdenlive.desktop</launchable>
+  <name>Kdenlive</name>
+  <summary>Open-source nonlinear video editor by KDE</summary>
+  <summary xml:lang="de">Nichtlinearer Open-Source-Video-Editor von KDE</summary>
+  <summary xml:lang="es">Editor de video no lineal de código abierto de KDE</summary>
+  <summary xml:lang="fr">Éditeur vidéo non linéaire open source par KDE</summary>
+  <summary xml:lang="ja">KDE によるオープンソースのノンリニア動画編集ソフト</summary>
+  <summary xml:lang="ko">KDE의 오픈소스 비선형 동영상 편집기</summary>
+  <summary xml:lang="zh-Hans">KDE 出品的开源非线性视频编辑器</summary>
+  <developer id="org.kde">
+    <name>KDE</name>
+  </developer>
+  <project_group>KDE</project_group>
+  <branding>
+    <color type="primary" scheme_preference="light">#CAE3FC</color>
+    <color type="primary" scheme_preference="dark">#315C7F</color>
+  </branding>
+  <url type="homepage">https://kdenlive.org/</url>
+  <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?product=kdenlive</url>
+  <url type="help">https://docs.kdenlive.org/</url>
+  <url type="donation">https://kdenlive.org/fund/</url>
+  <url type="contact">https://kdenlive.org/support/</url>
+  <url type="contribute">https://kdenlive.org/get-involved/</url>
+  <url type="translate">https://l10n.kde.org/</url>
+  <url type="vcs-browser">https://invent.kde.org/multimedia/kdenlive</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Kdenlive is a full-featured, open-source nonlinear video editor built on Qt6, KDE Frameworks, MLT, and FFmpeg. Edit multi-track video and audio with nested sequences, proxy clips, customizable layouts, keyframeable effects and transitions, 2D titles, subtitles, and OpenTimelineIO project interchange.</p>
+    <p>Includes professional color grading scopes, LUT support, rotoscoping, motion tracking, time remapping, audio mixing with LADSPA and Frei0r plugins, and hardware-accelerated encoding and decoding via VA-API. Built from source for Intel, AMD, and ARM Linux systems inside a strict sandbox that accesses only the media and projects you choose.</p>
+    <p xml:lang="de">Kdenlive ist ein voll ausgestatteter, nichtlinearer Open-Source-Video-Editor auf Basis von Qt6, KDE Frameworks, MLT und FFmpeg. Bearbeite mehrspurige Videos und Audiospuren mit verschachtelten Sequenzen, Proxy-Clips, anpassbaren Layouts, animierbaren Effekten und Übergängen, 2D-Titeln, Untertiteln sowie OpenTimelineIO-Projektaustausch.</p>
+    <p xml:lang="de">Enthält professionelle Farbkorrektur-Scopes, LUT-Unterstützung, Rotoskopie, Bewegungsverfolgung, Zeitneuzuordnung, Audiomischung mit LADSPA- und Frei0r-Plugins sowie Hardware-beschleunigte Kodierung und Dekodierung über VA-API. Aus dem Quellcode für Intel-, AMD- und ARM-Linux-Systeme gebaut, in einer strengen Sandbox, die nur auf ausgewählte Medien und Projekte zugreift.</p>
+    <p xml:lang="es">Kdenlive es un completo editor de video no lineal de código abierto basado en Qt6, KDE Frameworks, MLT y FFmpeg. Edita video y audio multipista con secuencias anidadas, clips proxy, diseños personalizables, efectos y transiciones con fotogramas clave, títulos 2D, subtítulos e intercambio de proyectos OpenTimelineIO.</p>
+    <p xml:lang="es">Incluye osciloscopios profesionales de corrección de color, soporte de LUT, rotoscopia, seguimiento de movimiento, reasignación de tiempo, mezcla de audio con complementos LADSPA y Frei0r, y codificación y decodificación aceleradas por hardware mediante VA-API. Compilado desde el código fuente para sistemas Linux Intel, AMD y ARM dentro de un entorno aislado estricto que solo accede a los medios y proyectos que elijas.</p>
+    <p xml:lang="fr">Kdenlive est un éditeur vidéo non linéaire complet et open source basé sur Qt6, KDE Frameworks, MLT et FFmpeg. Montez des pistes vidéo et audio multiples avec des séquences imbriquées, des clips proxy, une interface personnalisable, des effets et transitions à images clés, des titres 2D, des sous-titres et l'échange de projets OpenTimelineIO.</p>
+    <p xml:lang="fr">Inclut des oscilloscopes professionnels d'étalonnage, la prise en charge des LUT, la rotoscopie, le suivi de mouvement, le remappage temporel, le mixage audio avec les greffons LADSPA et Frei0r ainsi que l'encodage et le décodage matériels via VA-API. Compilé depuis les sources pour les systèmes Linux Intel, AMD et ARM dans un bac à sable strict n'accédant qu'aux médias et projets que vous choisissez.</p>
+    <p xml:lang="ja">Kdenlive は Qt6、KDE Frameworks、MLT、FFmpeg を基盤とする高機能なオープンソースのノンリニア動画編集ソフトです。ネストされたシーケンス、プロキシクリップ、自由に構成できるレイアウト、キーフレーム対応のエフェクトやトランジション、2D タイトル、字幕、OpenTimelineIO プロジェクト連携によるマルチトラック編集を行えます。</p>
+    <p xml:lang="ja">本格的なカラーグレーディング用スコープ、LUT 対応、ロトスコープ、モーショントラッキング、タイムリマップ、LADSPA や Frei0r プラグインを使った音声ミキシング、VA-API によるハードウェア動画エンコードおよびデコードを備えています。Intel・AMD・ARM 向け Linux システム用にソースからビルドされ、選択したメディアとプロジェクトのみにアクセスする厳格なサンドボックスで動作します。</p>
+    <p xml:lang="ko">Kdenlive는 Qt6, KDE Frameworks, MLT, FFmpeg를 기반으로 구축된 강력한 오픈소스 비선형 동영상 편집기입니다. 중첩 시퀀스, 프록시 클립, 사용자 정의 레이아웃, 키프레임 효과 및 전환, 2D 타이틀, 자막, OpenTimelineIO 프로젝트 교환을 통해 멀티트랙 영상과 오디오를 편집할 수 있습니다.</p>
+    <p xml:lang="ko">전문 색보정 스코프, LUT 지원, 로토스코핑, 모션 트래킹, 타임 리매핑, LADSPA 및 Frei0r 플러그인을 활용한 오디오 믹싱, VA-API 기반 하드웨어 인코딩과 디코딩을 제공합니다. Intel, AMD, ARM Linux 시스템용으로 소스에서 직접 빌드되며 사용자가 선택한 미디어와 프로젝트만 접근하는 엄격한 샌드박스에서 실행됩니다.</p>
+    <p xml:lang="zh-Hans">Kdenlive 是一款基于 Qt6、KDE Frameworks、MLT 与 FFmpeg 构建的全功能开源非线性视频编辑器。支持多轨道音视频剪辑、嵌套序列、代理剪辑、可自定义工作区布局、关键帧特效与转场、2D 字幕标题、外挂字幕以及 OpenTimelineIO 工程交换。</p>
+    <p xml:lang="zh-Hans">内置专业调色示波器、LUT 色彩查找表支持、动态遮罩、运动跟踪、时间重映射、支持 LADSPA 与 Frei0r 插件的音频混音，以及通过 VA-API 实现的硬件加速编解码。面向 Intel、AMD 与 ARM 平台 Linux 系统从源码构建，在严格沙盒中运行，仅访问你明确选择的媒体与工程文件。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.kde.kdenlive/screenshots/01-color-grading-dark.png</image>
+      <caption>Color grading workspace with Vectorscope, Waveform, RGB Parade, Lift Gamma Gain wheels, and Bezier curves</caption>
+      <caption xml:lang="de">Farbkorrektur-Arbeitsbereich mit Vektorskop, Waveform, RGB-Parade, Lift-Gamma-Gain-Rädern und Bézier-Kurven</caption>
+      <caption xml:lang="es">Espacio de corrección de color con Vectorscopio, Forma de onda, Desfile RGB, ruedas Lift Gamma Gain y curvas Bézier</caption>
+      <caption xml:lang="fr">Espace d'étalonnage colorimétrique avec Vecteurscope, Forme d'onde, Parade RVB, roues Lift Gamma Gain et courbes de Bézier</caption>
+      <caption xml:lang="ja">ベクトルスコープ、波形、RGB パレード、リフト・ガンマ・ゲインホイール、ベジェ曲線を備えたカラーグレーディング画面</caption>
+      <caption xml:lang="ko">벡터스코프, 파형, RGB 퍼레이드, 리프트 감마 게인 휠, 베지어 곡선이 배치된 색보정 작업 공간</caption>
+      <caption xml:lang="zh-Hans">包含矢量示波器、波形图、RGB 分量图、阴影中间调高光色轮与贝塞尔曲线的调色工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.kde.kdenlive/screenshots/02-multitrack-timeline-dark.png</image>
+      <caption>Multi-track editing workspace with dual monitors, project bin, and customizable effect docks</caption>
+      <caption xml:lang="de">Mehrspur-Schnittbereich mit zwei Monitoren, Projekt-Bin und anpassbaren Effektdocks</caption>
+      <caption xml:lang="es">Espacio de edición multipista con monitores duales, contenedor de proyecto y paneles de efectos personalizables</caption>
+      <caption xml:lang="fr">Espace de montage multipiste avec double moniteur, chutier de projet et panneaux d'effets personnalisables</caption>
+      <caption xml:lang="ja">デュアルモニター、プロジェクトビン、カスタマイズ可能なエフェクトドックを備えたマルチトラック編集画面</caption>
+      <caption xml:lang="ko">듀얼 모니터, 프로젝트 보관함, 사용자 정의 효과 도크를 갖춘 멀티트랙 편집 작업 공간</caption>
+      <caption xml:lang="zh-Hans">配备双监视器、素材库与可自定义特效面板的多轨道剪辑工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.kde.kdenlive/screenshots/03-time-remapping-dark.png</image>
+      <caption>Time remapping curve editor and same-track transitions on the timeline</caption>
+      <caption xml:lang="de">Kurveneditor für Zeitneuzuordnung und Übergänge innerhalb derselben Spur auf der Zeitleiste</caption>
+      <caption xml:lang="es">Editor de curvas de reasignación de tiempo y transiciones en la misma pista en la línea de tiempo</caption>
+      <caption xml:lang="fr">Éditeur de courbes de remappage temporel et transitions sur une même piste dans la chronologie</caption>
+      <caption xml:lang="ja">タイムライン上のタイムリマップ曲線エディタと同トラック内トランジション</caption>
+      <caption xml:lang="ko">타임라인의 타임 리매핑 곡선 편집기와 동일 트랙 전환 효과</caption>
+      <caption xml:lang="zh-Hans">时间轴上的时间重映射曲线编辑器与同轨道转场效果</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.kde.kdenlive/screenshots/04-editing-workspace-light.png</image>
+      <caption>Light theme editing workspace with clip monitor, project monitor, audio mixer, and timeline</caption>
+      <caption xml:lang="de">Heller Schnittbereich mit Clip-Monitor, Projekt-Monitor, Audiomixer und Zeitleiste</caption>
+      <caption xml:lang="es">Espacio de edición en tema claro con monitor de clip, monitor de proyecto, mezclador de audio y línea de tiempo</caption>
+      <caption xml:lang="fr">Espace de montage en thème clair avec moniteur de clip, moniteur de projet, table de mixage audio et chronologie</caption>
+      <caption xml:lang="ja">クリップモニター、プロジェクトモニター、音声ミキサー、タイムラインを表示したライトテーマの編集画面</caption>
+      <caption xml:lang="ko">클립 모니터, 프로젝트 모니터, 오디오 믹서, 타임라인이 표시된 라이트 테마 편집 작업 공간</caption>
+      <caption xml:lang="zh-Hans">包含素材监视器、项目监视器、音频混音器与时间轴的浅色主题剪辑工作区</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>AudioVideoEditing</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>kdenlive</binary>
+    <binary>kdenlive_render</binary>
+  </provides>
+  <releases>
+    <release version="26.12.0" date="2026-12-10">
+      <url>https://kdenlive.org/news/releases/26.12.0/</url>
+      <description>
+        <ul>
+          <li>Fixed 32 crashes along with two security vulnerabilities when opening untrusted project files</li>
+          <li xml:lang="de">32 Abstürze sowie zwei Sicherheitslücken beim Öffnen nicht vertrauenswürdiger Projektdateien behoben</li>
+          <li xml:lang="es">Se corrigieron 32 cierres inesperados junto con dos vulnerabilidades de seguridad al abrir archivos de proyecto no confiables</li>
+          <li xml:lang="fr">Correction de 32 plantages ainsi que de deux failles de sécurité lors de l'ouverture de fichiers de projet non fiables</li>
+          <li xml:lang="ja">32 件のクラッシュと、信頼できないプロジェクトファイルを開く際の 2 件のセキュリティ脆弱性を修正</li>
+          <li xml:lang="ko">신뢰할 수 없는 프로젝트 파일을 열 때 발생하는 보안 취약점 2건과 충돌 32건을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 32 处崩溃以及打开不可信工程文件时的两处安全漏洞</li>
+          <li>Added initial Auto Duck audio ducking, a Linux GLSL ShaderToy effect, and new Frei0r effects including Camera Shake and Whirl and Pinch</li>
+          <li xml:lang="de">Erste Auto-Duck-Funktion zum automatischen Absenken von Hintergrundton, Linux-GLSL-ShaderToy-Effekt sowie neue Frei0r-Effekte wie Camera Shake und Whirl and Pinch hinzugefügt</li>
+          <li xml:lang="es">Se añadió la función inicial Auto Duck de atenuación automática de audio, un efecto ShaderToy GLSL para Linux y nuevos efectos Frei0r como Camera Shake y Whirl and Pinch</li>
+          <li xml:lang="fr">Ajout de l'atténuation audio automatique Auto Duck, d'un effet GLSL ShaderToy sous Linux et de nouveaux effets Frei0r dont Camera Shake et Whirl and Pinch</li>
+          <li xml:lang="ja">音声の自動ダッキング機能 Auto Duck、Linux 向け GLSL ShaderToy エフェクト、Camera Shake や Whirl and Pinch などの新しい Frei0r エフェクトを追加</li>
+          <li xml:lang="ko">자동 오디오 더킹 기능인 Auto Duck, Linux용 GLSL ShaderToy 효과, Camera Shake 및 Whirl and Pinch 등 새로운 Frei0r 효과를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增初始版 Auto Duck 自动音频闪避、Linux 平台 GLSL ShaderToy 特效，以及 Camera Shake、Whirl and Pinch 等全新 Frei0r 特效</li>
+          <li>Enhanced Time Remapping with per-keyframe interpolation, improved 5.1 surround playback, and added dynamic packing in the Multicam Tool</li>
+          <li xml:lang="de">Zeitneuzuordnung um Interpolation pro Keyframe erweitert, 5.1-Surround-Wiedergabe verbessert und dynamische Anordnung im Multicam-Werkzeug ergänzt</li>
+          <li xml:lang="es">Se mejoró la reasignación de tiempo con interpolación por fotograma clave, se optimizó la reproducción envolvente 5.1 y se añadió empaquetado dinámico en la herramienta Multicámara</li>
+          <li xml:lang="fr">Amélioration du remappage temporel avec interpolation par image clé, meilleure lecture surround 5.1 et agencement dynamique dans l'outil Multicam</li>
+          <li xml:lang="ja">キーフレームごとの補間に対応したタイムリマップ強化、5.1 サラウンド再生の改善、マルチカムツールの動的レイアウト配置を追加</li>
+          <li xml:lang="ko">키프레임별 보간을 지원하는 타임 리매핑 강화, 5.1 서라운드 재생 개선, 멀티캠 도구의 동적 배치 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为时间重映射新增逐关键帧插值，改进 5.1 环绕声回放，并在多机位工具中加入动态画面排布</li>
+          <li>Improved the Title Editor with rich text formatting, undo support, drag-and-drop image import, and refined Unicode handling</li>
+          <li xml:lang="de">Titel-Editor mit Rich-Text-Formatierung, Rückgängig-Unterstützung, Drag-and-Drop für Bilder und verbesserter Unicode-Behandlung aufgewertet</li>
+          <li xml:lang="es">Se mejoró el Editor de títulos con formato de texto enriquecido, soporte para deshacer, importación de imágenes mediante arrastrar y soltar y mejor manejo de Unicode</li>
+          <li xml:lang="fr">Amélioration de l'éditeur de titres avec mise en forme de texte enrichi, annulation, glisser-déposer d'images et meilleure prise en charge d'Unicode</li>
+          <li xml:lang="ja">タイトルエディタにリッチテキスト書式、元に戻す機能、画像のドラッグ＆ドロップ読み込み、Unicode 処理の改善を追加</li>
+          <li xml:lang="ko">타이틀 편집기에 서식 있는 텍스트, 실행 취소, 이미지 드래그 앤 드롭 가져오기 및 개선된 유니코드 처리를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">增强标题编辑器，新增富文本格式、撤销支持、拖拽导入图片以及更完善的 Unicode 处理</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.08.3" date="2026-11-05">
+      <url>https://kdenlive.org/news/releases/26.08.3/</url>
+      <description>
+        <ul>
+          <li>Improved recovery of corrupted project files, autosave retention on failed saves, and archived project handling</li>
+          <li xml:lang="de">Wiederherstellung beschädigter Projektdateien, Beibehaltung der automatischen Sicherung bei fehlgeschlagenem Speichern und Umgang mit archivierten Projekten verbessert</li>
+          <li xml:lang="es">Se mejoró la recuperación de archivos de proyecto dañados, la conservación de autoguardados tras fallos y el manejo de proyectos archivados</li>
+          <li xml:lang="fr">Amélioration de la récupération des projets corrompus, de la conservation des sauvegardes automatiques en cas d'échec et de la gestion des projets archivés</li>
+          <li xml:lang="ja">破損プロジェクトファイルの復旧、保存失敗時の自動保存ファイル保持、アーカイブプロジェクトの扱いを改善</li>
+          <li xml:lang="ko">손상된 프로젝트 파일 복구, 저장 실패 시 자동 저장 파일 보존 및 아카이브 프로젝트 처리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进损坏工程文件的恢复能力、保存失败时自动保存文件的保留机制以及归档工程处理</li>
+          <li>Fixed crashes in non-linear fades, narrow Waveform and RGB Parade scopes, and proxying with sub-bin clips</li>
+          <li xml:lang="de">Abstürze bei nichtlinearen Blenden, schmalen Waveform- und RGB-Parade-Scopes sowie beim Erstellen von Proxys für Unterclips behoben</li>
+          <li xml:lang="es">Se corrigieron cierres en fundidos no lineales, osciloscopios Waveform y RGB Parade estrechos y generación de proxies en subclips</li>
+          <li xml:lang="fr">Correction de plantages dans les fondus non linéaires, les oscilloscopes étroits Waveform et Parade RVB et la création de proxies sur les sous-clips</li>
+          <li xml:lang="ja">非線形フェード、細い波形・RGB パレードスコープ、サブクリップのプロキシ生成時に発生するクラッシュを修正</li>
+          <li xml:lang="ko">비선형 페이드, 좁은 파형 및 RGB 퍼레이드 스코프, 하위 클립 프록시 생성 시 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复非线性淡入淡出、窄宽度波形与 RGB 分量示波器以及子素材代理生成时的崩溃问题</li>
+          <li>Eliminated GUI freezes when switching clips during audio scope refreshes and reduced undo and redo chain overhead</li>
+          <li xml:lang="de">Einfrieren der Oberfläche beim Clipwechsel während der Audio-Scope-Aktualisierung behoben und Aufwand für Rückgängig-Ketten verringert</li>
+          <li xml:lang="es">Se eliminaron bloqueos de interfaz al cambiar de clip durante la actualización de osciloscopios de audio y se redujo la sobrecarga de deshacer y rehacer</li>
+          <li xml:lang="fr">Suppression des blocages d'interface lors du changement de clip pendant l'actualisation des oscilloscopes audio et réduction du coût d'annulation et de rétablissement</li>
+          <li xml:lang="ja">音声スコープ更新中のクリップ切替で UI がフリーズする問題を解消し、元に戻す・やり直し履歴の負荷を軽減</li>
+          <li xml:lang="ko">오디오 스코프 새로고침 중 클립 전환 시 UI가 멈추는 문제를 해결하고 실행 취소 및 다시 실행 체인의 부하를 줄였습니다.</li>
+          <li xml:lang="zh-Hans">消除音频示波器刷新期间切换素材导致的界面卡顿，并降低撤销与重做链的性能开销</li>
+          <li>Fixed keyframe copying, custom effect deletion with special characters, and render rescale rounding while typing</li>
+          <li xml:lang="de">Kopieren von Keyframes, Löschen benutzerdefinierter Effekte mit Sonderzeichen und Rundung der Render-Skalierung beim Tippen korrigiert</li>
+          <li xml:lang="es">Se corrigieron la copia de fotogramas clave, la eliminación de efectos personalizados con caracteres especiales y el redondeo de reescalado al escribir</li>
+          <li xml:lang="fr">Correction de la copie d'images clés, de la suppression d'effets personnalisés avec caractères spéciaux et de l'arrondi du redimensionnement lors du rendu</li>
+          <li xml:lang="ja">キーフレームのコピー、特殊文字を含むカスタムエフェクトの削除、書き出しリサイズ入力時の丸め処理の不具合を修正</li>
+          <li xml:lang="ko">키프레임 복사, 특수 문자가 포함된 사용자 정의 효과 삭제 및 입력 중 렌더 크기 조정 반올림 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复关键帧复制、删除含特殊字符的自定义特效以及输入渲染缩放尺寸时的数值取整问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.08.2" date="2026-10-08">
+      <url>https://kdenlive.org/news/releases/26.08.2/</url>
+      <description>
+        <ul>
+          <li>Added a 1-based frame counter keyword to the Dynamic Text effect for animation workflows</li>
+          <li xml:lang="de">1-basiertes Frame-Zähler-Schlüsselwort im Dynamischer-Text-Effekt für Animationsabläufe ergänzt</li>
+          <li xml:lang="es">Se añadió una palabra clave de contador de fotogramas desde 1 al efecto Texto dinámico para flujos de animación</li>
+          <li xml:lang="fr">Ajout d'un mot-clé de compteur d'images commençant à 1 dans l'effet Texte dynamique pour les flux d'animation</li>
+          <li xml:lang="ja">アニメーション制作向けに Dynamic Text エフェクトへ 1 始まりのフレーム番号キーワードを追加</li>
+          <li xml:lang="ko">애니메이션 작업 흐름을 위해 Dynamic Text 효과에 1부터 시작하는 프레임 카운터 키워드를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在动态文本特效中新增从 1 开始计数的帧号关键字，便于动画制作流程使用</li>
+          <li>Fixed proxy detection, NVIDIA proxy encoding parameters, and crashes when proxying project playlist clips</li>
+          <li xml:lang="de">Proxy-Erkennung, NVIDIA-Proxy-Kodierungsparameter und Abstürze beim Erstellen von Proxys für Projekt-Playlist-Clips behoben</li>
+          <li xml:lang="es">Se corrigieron la detección de proxies, los parámetros de codificación proxy con NVIDIA y los cierres al crear proxies de listas de reproducción</li>
+          <li xml:lang="fr">Correction de la détection des proxies, des paramètres d'encodage proxy NVIDIA et des plantages lors du proxy de clips de liste de lecture</li>
+          <li xml:lang="ja">プロキシ判定、NVIDIA プロキシエンコード設定、プロジェクトプレイリストクリップのプロキシ生成クラッシュを修正</li>
+          <li xml:lang="ko">프록시 감지, NVIDIA 프록시 인코딩 매개변수 및 프로젝트 재생목록 클립 프록시 생성 시 충돌 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复代理素材识别、NVIDIA 代理编码参数以及为工程播放列表素材生成代理时的崩溃</li>
+          <li>Fixed monitor refresh after subtitle edits, title image loading on project open, and Titler selection handle glitches</li>
+          <li xml:lang="de">Monitor-Aktualisierung nach Untertitelbearbeitungen, Laden von Titelbildern beim Projektstart und Auswahlgriffe im Titel-Editor korrigiert</li>
+          <li xml:lang="es">Se corrigieron el refresco del monitor al editar subtítulos, la carga de imágenes de títulos al abrir proyectos y los controles de selección del editor de títulos</li>
+          <li xml:lang="fr">Correction du rafraîchissement du moniteur après l'édition des sous-titres, du chargement des images de titres et des poignées de sélection du titreur</li>
+          <li xml:lang="ja">字幕編集後のモニター更新、プロジェクト読み込み時のタイトル画像欠落、タイトルエディタの選択ハンドル不具合を修正</li>
+          <li xml:lang="ko">자막 편집 후 모니터 갱신, 프로젝트 열기 시 타이틀 이미지 누락, 타이틀 편집기 선택 핸들 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复编辑字幕后监视器未刷新、打开工程时标题图片未加载以及标题编辑器选区手柄异常</li>
+          <li>Resolved audio recording stalls and improved MLT cache file handle behavior</li>
+          <li xml:lang="de">Blockaden bei der Audioaufnahme behoben und Dateihandle-Verhalten des MLT-Caches verbessert</li>
+          <li xml:lang="es">Se resolvieron bloqueos en la grabación de audio y se mejoró el manejo de descriptores de archivos de la caché de MLT</li>
+          <li xml:lang="fr">Résolution des blocages d'enregistrement audio et amélioration de la gestion des descripteurs de fichiers du cache MLT</li>
+          <li xml:lang="ja">音声録音の停止不具合を解消し、MLT キャッシュのファイルハンドル管理を改善</li>
+          <li xml:lang="ko">오디오 녹음 멈춤 문제를 해결하고 MLT 캐시 파일 핸들 동작을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">解决音频录制卡顿问题并改进 MLT 缓存的文件句柄行为</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.08.1" date="2026-09-10">
+      <url>https://kdenlive.org/news/releases/26.08.1/</url>
+      <description>
+        <ul>
+          <li>Fixed crashes when changing Timeline Preview settings, deleting sequences, stopping failed audio recordings, and ripple editing with a hidden monitor</li>
+          <li xml:lang="de">Abstürze beim Ändern der Zeitleistenvorschau, beim Löschen von Sequenzen, beim Stoppen fehlgeschlagener Audioaufnahmen und beim Ripple-Schnitt mit ausgeblendetem Monitor behoben</li>
+          <li xml:lang="es">Se corrigieron cierres al cambiar la vista previa de la línea de tiempo, eliminar secuencias, detener grabaciones fallidas y editar en cascada con el monitor oculto</li>
+          <li xml:lang="fr">Correction de plantages lors de la modification de l'aperçu de la chronologie, de la suppression de séquences, de l'arrêt d'enregistrements audio échoués et du montage par propagation avec moniteur masqué</li>
+          <li xml:lang="ja">タイムラインプレビュー設定変更、シーケンス削除、失敗した音声録音の停止、モニター非表示時のリップル編集で起きるクラッシュを修正</li>
+          <li xml:lang="ko">타임라인 미리보기 설정 변경, 시퀀스 삭제, 실패한 오디오 녹음 중지, 모니터가 숨겨진 상태의 리플 편집에서 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复更改时间轴预览设置、删除序列、停止失败的音频录制以及隐藏监视器时波纹剪辑导致的崩溃</li>
+          <li>Kept effect zones strictly inside clip boundaries and prevented audio processing on thumbnail producers</li>
+          <li xml:lang="de">Effektzonen strikt innerhalb der Clipgrenzen gehalten und Audioverarbeitung bei Vorschaubild-Producers verhindert</li>
+          <li xml:lang="es">Se mantuvieron las zonas de efectos dentro de los límites del clip y se evitó procesar audio en generadores de miniaturas</li>
+          <li xml:lang="fr">Maintien des zones d'effets dans les limites du clip et désactivation du traitement audio sur les générateurs de vignettes</li>
+          <li xml:lang="ja">エフェクト範囲をクリップ境界内に維持し、サムネイル生成時に不要な音声処理を行わないよう修正</li>
+          <li xml:lang="ko">효과 구간이 클립 경계 안에 유지되도록 하고 썸네일 생성기에서 오디오 처리를 수행하지 않도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">将特效作用区域严格限制在素材边界内，并避免缩略图生成器执行音频处理</li>
+          <li>Replaced deprecated FFmpeg vsync transcoding flags with fps_mode for modern FFmpeg releases</li>
+          <li xml:lang="de">Veraltete FFmpeg-vsync-Transkodierungsflags durch fps_mode für aktuelle FFmpeg-Versionen ersetzt</li>
+          <li xml:lang="es">Se reemplazaron las opciones obsoletas vsync de FFmpeg por fps_mode para versiones modernas de FFmpeg</li>
+          <li xml:lang="fr">Remplacement des options FFmpeg vsync obsolètes par fps_mode pour les versions récentes de FFmpeg</li>
+          <li xml:lang="ja">最新の FFmpeg に合わせて非推奨の vsync トランスコード指定を fps_mode に置き換え</li>
+          <li xml:lang="ko">최신 FFmpeg 버전에 맞춰 지원 중단된 vsync 변환 옵션을 fps_mode로 교체했습니다.</li>
+          <li xml:lang="zh-Hans">将已弃用的 FFmpeg vsync 转码参数替换为适用于新版 FFmpeg 的 fps_mode</li>
+          <li>Fixed hangs after closing the splash screen and removed a stale marker menu entry</li>
+          <li xml:lang="de">Hänger nach dem Schließen des Startbildschirms behoben und einen veralteten Markierungsmenüeintrag entfernt</li>
+          <li xml:lang="es">Se corrigieron bloqueos tras cerrar la pantalla de bienvenida y se eliminó una entrada obsoleta del menú de marcadores</li>
+          <li xml:lang="fr">Correction de blocages après la fermeture de l'écran de démarrage et suppression d'une entrée de menu de marqueur obsolète</li>
+          <li xml:lang="ja">スプラッシュ画面を閉じた後のハングを修正し、古いマーカーメニュー項目を削除</li>
+          <li xml:lang="ko">스플래시 화면을 닫은 뒤 멈추는 현상을 수정하고 오래된 마커 메뉴 항목을 제거했습니다.</li>
+          <li xml:lang="zh-Hans">修复关闭启动画面后的程序卡死并移除过时的标记菜单项</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.08.0" date="2026-08-20">
+      <url>https://kdenlive.org/news/releases/26.08.0/</url>
+      <description>
+        <ul>
+          <li>Added track reordering, automatic audio track creation, and copying timeline selections into a new sequence</li>
+          <li xml:lang="de">Umsortieren von Spuren, automatisches Erstellen von Audiospuren und Kopieren von Zeitleisten-Auswahlen in eine neue Sequenz hinzugefügt</li>
+          <li xml:lang="es">Se añadió el reordenamiento de pistas, la creación automática de pistas de audio y la copia de selecciones de la línea de tiempo a una nueva secuencia</li>
+          <li xml:lang="fr">Ajout de la réorganisation des pistes, de la création automatique de pistes audio et de la copie d'une sélection vers une nouvelle séquence</li>
+          <li xml:lang="ja">トラックの並び替え、音声トラックの自動作成、タイムライン選択範囲の新しいシーケンスへのコピー機能を追加</li>
+          <li xml:lang="ko">트랙 순서 변경, 오디오 트랙 자동 생성 및 타임라인 선택 영역을 새 시퀀스로 복사하는 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增轨道重排、自动创建音频轨道以及将时间轴选区复制到新序列的功能</li>
+          <li>Added multi-clip speed changes, gap markers, playhead snapping with Alt drag, and configurable clip colors</li>
+          <li xml:lang="de">Geschwindigkeitsänderungen für mehrere Clips, Lückenmarkierungen, Einrasten des Abspielkopfs mit Alt-Ziehen und konfigurierbare Clipfarben ergänzt</li>
+          <li xml:lang="es">Se añadieron cambios de velocidad en múltiples clips, marcadores en huecos, ajuste del cabezal con Alt y arrastre, y colores configurables para clips</li>
+          <li xml:lang="fr">Ajout des changements de vitesse multi-clips, des marqueurs dans les espaces vides, de l'aimantation de la tête de lecture avec Alt et des couleurs de clips configurables</li>
+          <li xml:lang="ja">複数クリップの一括速度変更、ギャップマーカー、Alt ドラッグによる再生ヘッドのスナップ、クリップ色のカスタマイズを追加</li>
+          <li xml:lang="ko">다중 클립 속도 변경, 빈 구간 마커, Alt 드래그를 통한 재생 헤드 스냅 및 클립 색상 설정을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增多素材批量变速、间隙标记、按住 Alt 拖动播放头吸附以及自定义素材颜色</li>
+          <li>Enhanced the Title Editor with snapping, rounded rectangle corners, copy and paste, and automatic timeline clip replacement</li>
+          <li xml:lang="de">Titel-Editor um Einrasten, abgerundete Rechteckecken, Kopieren und Einfügen sowie automatisches Ersetzen von Zeitleisten-Clips erweitert</li>
+          <li xml:lang="es">Se amplió el Editor de títulos con ajuste magnético, esquinas redondeadas en rectángulos, copiar y pegar, y reemplazo automático en la línea de tiempo</li>
+          <li xml:lang="fr">Enrichissement de l'éditeur de titres avec l'aimantation, les coins arrondis des rectangles, le copier-coller et le remplacement automatique des clips</li>
+          <li xml:lang="ja">タイトルエディタにスナップ、角丸長方形、コピー＆ペースト、タイムラインクリップの自動置換を追加</li>
+          <li xml:lang="ko">타이틀 편집기에 스냅, 둥근 사각형 모서리, 복사 및 붙여넣기, 타임라인 클립 자동 교체 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为标题编辑器新增对齐吸附、矩形圆角、复制粘贴以及自动替换时间轴中的标题素材</li>
+          <li>Fixed 11 crashes and improved undo and redo reliability for compositions and sequence creation</li>
+          <li xml:lang="de">11 Abstürze behoben sowie Zuverlässigkeit von Rückgängig und Wiederherstellen für Kompositionen und Sequenzen verbessert</li>
+          <li xml:lang="es">Se corrigieron 11 cierres inesperados y se mejoró la fiabilidad de deshacer y rehacer en composiciones y creación de secuencias</li>
+          <li xml:lang="fr">Correction de 11 plantages et amélioration de la fiabilité d'annulation et de rétablissement pour les compositions et la création de séquences</li>
+          <li xml:lang="ja">11 件のクラッシュを修正し、コンポジションとシーケンス作成時の元に戻す・やり直しの信頼性を向上</li>
+          <li xml:lang="ko">충돌 11건을 수정하고 합성 및 시퀀스 생성 시 실행 취소와 다시 실행의 안정성을 높였습니다.</li>
+          <li xml:lang="zh-Hans">修复 11 处崩溃并提升合成与序列创建场景下撤销与重做的可靠性</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>eu</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>ga</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sv</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

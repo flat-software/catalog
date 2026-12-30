@@ -1,0 +1,41 @@
+{
+  "summary": "Moteur de jeu 2D et 3D multiplateforme doté d'un éditeur complet",
+  "description": [
+    "Godot Engine est un moteur de jeu libre, open source et multiplateforme permettant de créer des jeux 2D et 3D depuis un éditeur visuel unifié. Il intègre des outils complets pour la composition de scènes, l'animation, la physique, l'audio, les shaders et le script afin que vous puissiez vous concentrer sur votre jeu.",
+    "Concevez des univers modulaires grâce à l'architecture souple par nœuds et scènes de Godot, avec instanciation et héritage. Écrivez la logique de jeu en GDScript ou étendez le moteur via GDExtension et C++, avec édition de scènes en direct, débogueur et profileur intégrés.",
+    "Affichez du pixel art 2D net et des scènes 3D modernes accélérées par Vulkan et OpenGL, avec éclairage en temps réel, physique 3D Jolt, graphes VisualShader et sortie HDR. Exportez vos projets sur ordinateur, mobile et web sous licence MIT permissive, sans redevances."
+  ],
+  "captions": [
+    "Espace 3D avec éclairage Vulkan Forward+, arbre de scènes, système de fichiers et inspecteur",
+    "Espace 2D éditant un niveau de plateforme TileMap avec affichage des collisions",
+    "Thème sombre moderne de l'éditeur avec scène 3D, inspecteur et piste d'animation"
+  ],
+  "releases": {
+    "4.8": [
+      "• Les vues principales comme 2D, 3D et Script peuvent désormais être transformées en panneaux ancrables ou détachées dans des fenêtres séparées.",
+      "• Ajout du nœud Trail3D pour les traînées et projectiles, des groupes et sous-graphes VisualShader et du streaming de niveaux mip de textures.",
+      "• Ajout des ombres de contact en espace écran, de l'occlusion ambiante multi-rebonds, des sons de thème UI et du renommage expérimental de symboles.",
+      "• Prise en charge d'OpenXR Spatial Container, API de recherche floue pour les scripts et encadrés d'avertissement dans la référence des classes."
+    ],
+    "4.7.2": [
+      "• Correction de 57 bogues et régressions dans le cœur du moteur, l'éditeur, GDExtension, l'interface et les outils 3D.",
+      "• Résolution d'un plantage à l'ouverture des fichiers journaux, amélioration de la sécurité du thread principal et correction de l'échelle des images de l'Asset Store.",
+      "• Correction du curseur du Visual Profiler, des vérifications de classes parentes GDExtension et de l'appui long sur BaseButton."
+    ],
+    "4.7.1": [
+      "• 78 correctifs communautaires améliorant la stabilité et corrigeant des plantages et régressions de Godot 4.7.",
+      "• Correction de plantages de focus dans Tree, d'artefacts sur les liens GraphEdit, du glisser-déposer tactile dans l'arbre de scènes et des points de contrôle Curve3D fermés.",
+      "• Amélioration du glisser-déposer dans l'éditeur 2D et protection des signaux EditorFileSystem contre les émissions hors du thread principal."
+    ],
+    "4.7": [
+      "• Ajout de la sortie HDR native, des lumières rectangulaires AreaLight3D et des aperçus visuels intégrés pour les shaders textuels.",
+      "• Arrivée de la nouvelle Asset Store, des décalages de transformation Control, de l'aimantation sur sommets 3D, de la règle vectorielle 3D et du lissage CSG automatique.",
+      "• Ajout de l'aimantation Path3D sur les collisionneurs, des dégradés coniques pour GradientTexture2D, des menus déroulants filtrables et de l'export Android autonome."
+    ],
+    "4.6": [
+      "• Nouveau thème sombre modernisé pour l'éditeur, personnalisation enrichie des panneaux et reflets en espace écran améliorés.",
+      "• Adoption de Jolt Physics comme moteur physique 3D par défaut et enrichissement de la cinématique inverse et de l'animation squelettique.",
+      "• Ajout de LibGodot pour embarquer le moteur en bibliothèque, chargement plus rapide des textures et génération LOD améliorée."
+    ]
+  }
+}

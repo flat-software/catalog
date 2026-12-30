@@ -1,0 +1,45 @@
+{
+  "summary": "Editor de video no lineal de código abierto de KDE",
+  "description": [
+    "Kdenlive es un completo editor de video no lineal de código abierto basado en Qt6, KDE Frameworks, MLT y FFmpeg. Edita video y audio multipista con secuencias anidadas, clips proxy, diseños personalizables, efectos y transiciones con fotogramas clave, títulos 2D, subtítulos e intercambio de proyectos OpenTimelineIO.",
+    "Incluye osciloscopios profesionales de corrección de color, soporte de LUT, rotoscopia, seguimiento de movimiento, reasignación de tiempo, mezcla de audio con complementos LADSPA y Frei0r, y codificación y decodificación aceleradas por hardware mediante VA-API. Compilado desde el código fuente para sistemas Linux Intel, AMD y ARM dentro de un entorno aislado estricto que solo accede a los medios y proyectos que elijas."
+  ],
+  "captions": [
+    "Espacio de corrección de color con Vectorscopio, Forma de onda, Desfile RGB, ruedas Lift Gamma Gain y curvas Bézier",
+    "Espacio de edición multipista con monitores duales, contenedor de proyecto y paneles de efectos personalizables",
+    "Editor de curvas de reasignación de tiempo y transiciones en la misma pista en la línea de tiempo",
+    "Espacio de edición en tema claro con monitor de clip, monitor de proyecto, mezclador de audio y línea de tiempo"
+  ],
+  "releases": {
+    "26.12.0": [
+      "• Se corrigieron 32 cierres inesperados junto con dos vulnerabilidades de seguridad al abrir archivos de proyecto no confiables",
+      "• Se añadió la función inicial Auto Duck de atenuación automática de audio, un efecto ShaderToy GLSL para Linux y nuevos efectos Frei0r como Camera Shake y Whirl and Pinch",
+      "• Se mejoró la reasignación de tiempo con interpolación por fotograma clave, se optimizó la reproducción envolvente 5.1 y se añadió empaquetado dinámico en la herramienta Multicámara",
+      "• Se mejoró el Editor de títulos con formato de texto enriquecido, soporte para deshacer, importación de imágenes mediante arrastrar y soltar y mejor manejo de Unicode"
+    ],
+    "26.08.3": [
+      "• Se mejoró la recuperación de archivos de proyecto dañados, la conservación de autoguardados tras fallos y el manejo de proyectos archivados",
+      "• Se corrigieron cierres en fundidos no lineales, osciloscopios Waveform y RGB Parade estrechos y generación de proxies en subclips",
+      "• Se eliminaron bloqueos de interfaz al cambiar de clip durante la actualización de osciloscopios de audio y se redujo la sobrecarga de deshacer y rehacer",
+      "• Se corrigieron la copia de fotogramas clave, la eliminación de efectos personalizados con caracteres especiales y el redondeo de reescalado al escribir"
+    ],
+    "26.08.2": [
+      "• Se añadió una palabra clave de contador de fotogramas desde 1 al efecto Texto dinámico para flujos de animación",
+      "• Se corrigieron la detección de proxies, los parámetros de codificación proxy con NVIDIA y los cierres al crear proxies de listas de reproducción",
+      "• Se corrigieron el refresco del monitor al editar subtítulos, la carga de imágenes de títulos al abrir proyectos y los controles de selección del editor de títulos",
+      "• Se resolvieron bloqueos en la grabación de audio y se mejoró el manejo de descriptores de archivos de la caché de MLT"
+    ],
+    "26.08.1": [
+      "• Se corrigieron cierres al cambiar la vista previa de la línea de tiempo, eliminar secuencias, detener grabaciones fallidas y editar en cascada con el monitor oculto",
+      "• Se mantuvieron las zonas de efectos dentro de los límites del clip y se evitó procesar audio en generadores de miniaturas",
+      "• Se reemplazaron las opciones obsoletas vsync de FFmpeg por fps_mode para versiones modernas de FFmpeg",
+      "• Se corrigieron bloqueos tras cerrar la pantalla de bienvenida y se eliminó una entrada obsoleta del menú de marcadores"
+    ],
+    "26.08.0": [
+      "• Se añadió el reordenamiento de pistas, la creación automática de pistas de audio y la copia de selecciones de la línea de tiempo a una nueva secuencia",
+      "• Se añadieron cambios de velocidad en múltiples clips, marcadores en huecos, ajuste del cabezal con Alt y arrastre, y colores configurables para clips",
+      "• Se amplió el Editor de títulos con ajuste magnético, esquinas redondeadas en rectángulos, copiar y pegar, y reemplazo automático en la línea de tiempo",
+      "• Se corrigieron 11 cierres inesperados y se mejoró la fiabilidad de deshacer y rehacer en composiciones y creación de secuencias"
+    ]
+  }
+}

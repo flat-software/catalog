@@ -1,0 +1,42 @@
+{
+  "summary": "Professioneller Bildeditor für Fotoretusche, digitales Malen und Grafikdesign",
+  "description": [
+    "GIMP (GNU Image Manipulation Program) ist ein freier Open-Source-Rastergrafikeditor für präzise Fotoretusche, digitale Illustration, Bildkomposition und Grafikdesign. Auf Basis von GEGL und BABL arbeitet GIMP 3 nahtlos in 16-Bit- und 32-Bit-Gleitkomma-Farbräumen mit vollständigem ICC-Farbmanagement.",
+    "Bearbeite Bilder mit nicht-destruktiven Ebenenfiltern, Vektorebenen, verknüpften Ebenen und flexiblen Ebenenmasken, die auch nach dem Speichern veränderbar bleiben. Male natürlich mit anpassbaren Pinseln, Unterstützung für MyPaint-v2-Pinsel sowie druck- und neigungsempfindlicher Grafiktablett-Dynamik samt Stiftrotation.",
+    "Importiere und exportiere Dutzende professionelle Formate wie XCF, PSD, OpenEXR, TIFF, JPEG XL, HEIF, AVIF, WebP, PNG, PDF, SVG, DDS, QOI und FITS. Erweitere deinen Arbeitsablauf offline mit Python-, Script-Fu- und C-Plug-ins für Stapelverarbeitung und individuelle Automatisierung."
+  ],
+  "captions": [
+    "Digitale Illustration mit vielen Ebenen, anpassbarer Pinseldynamik und Farbpaletten",
+    "Fotoretusche mit Live-RGB-Histogramm, Ebenenmasken und nicht-destruktiven Effekten",
+    "Präzise Porträt-Farbkorrektur mit Kurven und bearbeitbaren Ebeneneffekten im hellen Design",
+    "Hochauflösende 16-Bit-Grafik mit direkter Typografie auf der Leinwand und nicht-destruktiven Konturen"
+  ],
+  "releases": {
+    "3.2.8": [
+      "• Zahlreiche Stabilitätsprobleme bei zentralen Bearbeitungswerkzeugen, der Leinwanddarstellung und der Fensterverwaltung behoben.",
+      "• Dateiformat-Plug-ins und interne GEGL-Filterintegration für zuverlässigeres Importieren und Exportieren aktualisiert.",
+      "• Reaktionsfähigkeit der Oberfläche verfeinert und Übersetzungen in unterstützten Sprachen aktualisiert."
+    ],
+    "3.2.6": [
+      "• Unterstützung für die Stiftrotations-Eingabeachse in der Pinseldynamik hinzugefügt.",
+      "• Stabilität und Bedienbarkeit bei nicht-destruktiven Filtern, Vektorebenen und verknüpften Ebenen verbessert.",
+      "• Das Hilfsprogramm gimptool zum Kompilieren eigener GEGL-Operationen erweitert sowie Dateiformate und Sicherheitskorrekturen verbessert."
+    ],
+    "3.2.4": [
+      "• Ein Problem behoben, durch das bestimmte XCF-Projektdateien nicht zuverlässig geöffnet werden konnten.",
+      "• Priorisierung von Tastenkürzeln im Textwerkzeug, Füllverhalten für spezielle Ebenentypen und Umgang mit temporären Ordnern verbessert.",
+      "• Ablenkende Auswahlrahmen beim Verschieben schwebender Auswahlen ausgeblendet und Format-Plug-ins verbessert."
+    ],
+    "3.2.2": [
+      "• Einen Fehler behoben, bei dem Ebenengruppen verschwinden konnten, wenn untergeordnete Ebenen nicht-destruktive Effekte nutzten.",
+      "• Gezielte Fehlerkorrekturen für Vektorebenen, verknüpfte Ebenen und Ebeneneffekt-Stapel bereitgestellt.",
+      "• Integrierte Designs verfeinert und die Zuverlässigkeit von Bildformat-Plug-ins erhöht."
+    ],
+    "3.2.0": [
+      "• Nicht-destruktive Vektorebenen und verknüpfte Ebenen mit expliziter Rasterung vor direkter Pixelbearbeitung eingeführt.",
+      "• Unterstützung für MyPaint-v2-Pinsel mit Gain-Regler, Stiftrotation, Überschreiben-Malmodus und GEGL-Filterbrowser hinzugefügt.",
+      "• Formatunterstützung um Export für BC7-DDS, JPEG 2000, SVG und PSB sowie Import von Photoshop-Kurven, Tonwerten, Krita-Paletten und Procreate-Farbfeldern erweitert.",
+      "• Gesamtfarbauftrag im CMYK-Farbwähler, System-Farbschema und Erhalt von Vektorpfaden beim PDF-Export ergänzt."
+    ]
+  }
+}

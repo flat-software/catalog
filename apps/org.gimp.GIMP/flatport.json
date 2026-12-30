@@ -1,0 +1,39 @@
+{
+  "id": "org.gimp.GIMP",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.gimp.GIMP.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/painting.jpg",
+      "screenshots/photo-editing.jpg",
+      "screenshots/color-curves.jpg",
+      "screenshots/typography.jpg"
+    ],
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland rendering, GPU acceleration, and a strict offline sandbox. No network access and no broad home folder permissions, keeping photo editing local while supporting printing and graphics tablets.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer mit nativem Wayland-Rendering, GPU-Beschleunigung und strenger Offline-Sandbox gebaut. Kein Netzwerkzugriff und keine pauschalen Rechte für den Benutzerordner, sodass die Bildbearbeitung lokal bleibt und Drucken sowie Grafiktabletts unterstützt werden.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con renderizado nativo en Wayland, aceleración GPU y un entorno aislado estricto sin conexión. Sin acceso a la red ni permisos amplios sobre tu carpeta personal, manteniendo la edición local con soporte para impresión y tabletas gráficas.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec rendu natif Wayland, accélération GPU et bac à sable hors ligne strict. Sans accès réseau ni accès global au dossier personnel, il garde vos retouches en local tout en prenant en charge l'impression et les tablettes graphiques.",
+      "ja": "Intel、AMD、ARM 向けに Flatport でソースからビルドされ、ネイティブ Wayland 描画、GPU アクセラレーション、厳格なオフラインサンドボックスを備えています。通信権限やホームフォルダへの広範なアクセスなしでローカル編集を守りつつ、印刷とペンタブレットに対応します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스부터 직접 빌드되어 네이티브 Wayland 렌더링, GPU 가속, 엄격한 오프라인 샌드박스를 제공합니다. 네트워크 접근이나 광범위한 홈 폴더 권한 없이 로컬 편집을 안전하게 유지하면서 인쇄와 그래픽 태블릿을 지원합니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源码直接构建，具备原生 Wayland 渲染、GPU 加速与严格离线沙盒。无网络访问权限与主目录广域权限，让图像编辑保持完全本地化，同时支持打印与数位板。"
+    }
+  }
+}

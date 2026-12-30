@@ -1,0 +1,45 @@
+{
+  "summary": "Nichtlinearer Open-Source-Video-Editor von KDE",
+  "description": [
+    "Kdenlive ist ein voll ausgestatteter, nichtlinearer Open-Source-Video-Editor auf Basis von Qt6, KDE Frameworks, MLT und FFmpeg. Bearbeite mehrspurige Videos und Audiospuren mit verschachtelten Sequenzen, Proxy-Clips, anpassbaren Layouts, animierbaren Effekten und Übergängen, 2D-Titeln, Untertiteln sowie OpenTimelineIO-Projektaustausch.",
+    "Enthält professionelle Farbkorrektur-Scopes, LUT-Unterstützung, Rotoskopie, Bewegungsverfolgung, Zeitneuzuordnung, Audiomischung mit LADSPA- und Frei0r-Plugins sowie Hardware-beschleunigte Kodierung und Dekodierung über VA-API. Aus dem Quellcode für Intel-, AMD- und ARM-Linux-Systeme gebaut, in einer strengen Sandbox, die nur auf ausgewählte Medien und Projekte zugreift."
+  ],
+  "captions": [
+    "Farbkorrektur-Arbeitsbereich mit Vektorskop, Waveform, RGB-Parade, Lift-Gamma-Gain-Rädern und Bézier-Kurven",
+    "Mehrspur-Schnittbereich mit zwei Monitoren, Projekt-Bin und anpassbaren Effektdocks",
+    "Kurveneditor für Zeitneuzuordnung und Übergänge innerhalb derselben Spur auf der Zeitleiste",
+    "Heller Schnittbereich mit Clip-Monitor, Projekt-Monitor, Audiomixer und Zeitleiste"
+  ],
+  "releases": {
+    "26.12.0": [
+      "• 32 Abstürze sowie zwei Sicherheitslücken beim Öffnen nicht vertrauenswürdiger Projektdateien behoben",
+      "• Erste Auto-Duck-Funktion zum automatischen Absenken von Hintergrundton, Linux-GLSL-ShaderToy-Effekt sowie neue Frei0r-Effekte wie Camera Shake und Whirl and Pinch hinzugefügt",
+      "• Zeitneuzuordnung um Interpolation pro Keyframe erweitert, 5.1-Surround-Wiedergabe verbessert und dynamische Anordnung im Multicam-Werkzeug ergänzt",
+      "• Titel-Editor mit Rich-Text-Formatierung, Rückgängig-Unterstützung, Drag-and-Drop für Bilder und verbesserter Unicode-Behandlung aufgewertet"
+    ],
+    "26.08.3": [
+      "• Wiederherstellung beschädigter Projektdateien, Beibehaltung der automatischen Sicherung bei fehlgeschlagenem Speichern und Umgang mit archivierten Projekten verbessert",
+      "• Abstürze bei nichtlinearen Blenden, schmalen Waveform- und RGB-Parade-Scopes sowie beim Erstellen von Proxys für Unterclips behoben",
+      "• Einfrieren der Oberfläche beim Clipwechsel während der Audio-Scope-Aktualisierung behoben und Aufwand für Rückgängig-Ketten verringert",
+      "• Kopieren von Keyframes, Löschen benutzerdefinierter Effekte mit Sonderzeichen und Rundung der Render-Skalierung beim Tippen korrigiert"
+    ],
+    "26.08.2": [
+      "• 1-basiertes Frame-Zähler-Schlüsselwort im Dynamischer-Text-Effekt für Animationsabläufe ergänzt",
+      "• Proxy-Erkennung, NVIDIA-Proxy-Kodierungsparameter und Abstürze beim Erstellen von Proxys für Projekt-Playlist-Clips behoben",
+      "• Monitor-Aktualisierung nach Untertitelbearbeitungen, Laden von Titelbildern beim Projektstart und Auswahlgriffe im Titel-Editor korrigiert",
+      "• Blockaden bei der Audioaufnahme behoben und Dateihandle-Verhalten des MLT-Caches verbessert"
+    ],
+    "26.08.1": [
+      "• Abstürze beim Ändern der Zeitleistenvorschau, beim Löschen von Sequenzen, beim Stoppen fehlgeschlagener Audioaufnahmen und beim Ripple-Schnitt mit ausgeblendetem Monitor behoben",
+      "• Effektzonen strikt innerhalb der Clipgrenzen gehalten und Audioverarbeitung bei Vorschaubild-Producers verhindert",
+      "• Veraltete FFmpeg-vsync-Transkodierungsflags durch fps_mode für aktuelle FFmpeg-Versionen ersetzt",
+      "• Hänger nach dem Schließen des Startbildschirms behoben und einen veralteten Markierungsmenüeintrag entfernt"
+    ],
+    "26.08.0": [
+      "• Umsortieren von Spuren, automatisches Erstellen von Audiospuren und Kopieren von Zeitleisten-Auswahlen in eine neue Sequenz hinzugefügt",
+      "• Geschwindigkeitsänderungen für mehrere Clips, Lückenmarkierungen, Einrasten des Abspielkopfs mit Alt-Ziehen und konfigurierbare Clipfarben ergänzt",
+      "• Titel-Editor um Einrasten, abgerundete Rechteckecken, Kopieren und Einfügen sowie automatisches Ersetzen von Zeitleisten-Clips erweitert",
+      "• 11 Abstürze behoben sowie Zuverlässigkeit von Rückgängig und Wiederherstellen für Kompositionen und Sequenzen verbessert"
+    ]
+  }
+}

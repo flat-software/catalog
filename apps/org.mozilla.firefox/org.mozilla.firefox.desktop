@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox
+GenericName=Web Browser
+Comment=Fast, private, open-source web browser backed by Mozilla
+Exec=firefox %U
+Icon=org.mozilla.firefox
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;mozilla;firefox;privacy;
+MimeType=text/html;text/xml;application/xhtml+xml;application/pdf;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=org.mozilla.firefox
+Actions=NewWindow;NewPrivateWindow;ProfileManager;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=firefox --new-window
+
+[Desktop Action NewPrivateWindow]
+Name=New Private Window
+Exec=firefox --private-window
+
+[Desktop Action ProfileManager]
+Name=Profile Manager
+Exec=firefox --ProfileManager

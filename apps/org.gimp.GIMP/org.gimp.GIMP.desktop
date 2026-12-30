@@ -1,0 +1,20 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=GIMP
+GenericName=Image Editor
+Comment=Create images, edit photographs, and design graphics
+Keywords=GIMP;graphic;design;illustration;painting;photo;retouch;raster;xcf;psd;
+TryExec=gimp
+Exec=gimp %U
+Icon=org.gimp.GIMP
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gimp.GIMP
+Categories=Graphics;2DGraphics;RasterGraphics;GTK;
+MimeType=image/x-xcf;image/x-compressed-xcf;image/bmp;image/g3fax;image/gif;image/svg+xml;image/x-fits;image/x-gimp-gbr;image/x-gimp-gih;image/x-gimp-pat;image/x-pcx;image/x-portable-anymap;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-psd;image/x-sgi;image/x-tga;image/x-xbitmap;image/x-xwindowdump;image/tiff;image/jpeg;image/x-psp;application/postscript;image/png;image/x-icon;image/x-xpixmap;image/x-exr;image/webp;image/heif;image/heic;image/avif;image/jxl;image/jp2;image/openraster;image/qoi;image/x-dds;image/x-wmf;image/x-icns;application/pdf;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=gimp --new-instance

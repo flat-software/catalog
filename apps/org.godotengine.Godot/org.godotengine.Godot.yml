@@ -1,0 +1,103 @@
+app-id: org.godotengine.Godot
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: godot
+separate-locales: false
+
+build-options:
+  env:
+    BUILD_NAME: flatport
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --device=input
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.a11y.Bus
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: scons
+    buildsystem: simple
+    cleanup:
+      - '*'
+    build-commands:
+      - pip3 install --no-index --no-deps --prefix=/app scons-4.11.1-py3-none-any.whl
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/8e/43/d6285848e893c19682c06e92679dc1a07d37ff7ea148747b1df681ec496c/scons-4.11.1-py3-none-any.whl
+        sha256: 454cef364348053422696e3d2ecb4fa593c96a624f955842eaaea64f95c8d11d
+
+  - name: accesskit-c
+    buildsystem: simple
+    cleanup:
+      - '*'
+    build-commands:
+      - mkdir -p /app/accesskit-c
+      - cp -r include lib /app/accesskit-c/
+    sources:
+      - type: archive
+        url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.23.1/accesskit-c-0.23.1.zip
+        sha256: b9b42ccf2443c880afdb69057347c0d359e10865e29c35bff92ef7a4981ec3f7
+
+  - name: godot
+    buildsystem: simple
+    build-commands:
+      # Align Wayland xdg_toplevel app_id for Project Manager and Editor with org.godotengine.Godot
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("platform/linuxbsd/wayland/display_server_wayland.cpp")
+        src = p.read_text(encoding="utf-8")
+        for old in (
+            'app_id = "org.godotengine.Editor";',
+            'app_id = "org.godotengine.ProjectManager";',
+        ):
+            assert old in src, f"Patch target not found: {old}"
+            src = src.replace(old, 'app_id = "org.godotengine.Godot";', 1)
+        p.write_text(src, encoding="utf-8")
+        PY
+      - >
+        python3 /app/bin/scons
+        platform=linuxbsd
+        target=editor
+        wayland=yes
+        x11=no
+        lto=none
+        debug_symbols=no
+        udev=no
+        speechd=no
+        accesskit_sdk_path=/app/accesskit-c
+        progress=no
+        -j "$FLATPAK_BUILDER_N_JOBS"
+      - install -Dm755 bin/godot.linuxbsd.editor.* /app/libexec/godot-bin
+      - install -Dm755 godot.sh /app/bin/godot
+      - install -Dm644 org.godotengine.Godot.desktop /app/share/applications/org.godotengine.Godot.desktop
+      - install -Dm644 misc/dist/linux/org.godotengine.Godot.xml /app/share/mime/packages/org.godotengine.Godot.xml
+      - install -Dm644 org.godotengine.Godot.metainfo.xml /app/share/metainfo/org.godotengine.Godot.metainfo.xml
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/org.godotengine.Godot.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/org.godotengine.Godot.png
+    sources:
+      - type: archive
+        url: https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz
+        sha256: c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
+        x-checker-data:
+          type: anitya
+          project-id: 373975
+          url-template: https://github.com/godotengine/godot/releases/download/$version-stable/godot-$version-stable.tar.xz
+          is-main-source: true
+      - type: file
+        path: godot.sh
+      - type: file
+        path: org.godotengine.Godot.desktop
+      - type: file
+        path: org.godotengine.Godot.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

@@ -1,0 +1,83 @@
+{
+  "id": "org.telegram.desktop",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.telegram.desktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp native display scaling and automatic updates. Uses PipeWire portals for calls and screen sharing instead of broad hardware access, and only reads files you choose to share while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit scharfer nativer Skalierung und automatischen Updates. Nutzt PipeWire-Portale für Anrufe und Bildschirmfreigabe statt breitem Hardwarezugriff und liest nur Dateien, die du gezielt teilst, während persönliche Ordner privat bleiben.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nativo nítido y actualizaciones automáticas. Usa portales de PipeWire para llamadas y pantalla compartida en lugar de acceso amplio al hardware, y solo lee los archivos que eliges compartir para proteger tus carpetas personales.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec une mise à l'échelle native nette et des mises à jour automatiques. Utilise les portails PipeWire pour les appels et le partage d'écran au lieu d'un accès matériel étendu, et ne lit que les fichiers que vous choisissez de partager.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、鮮明なネイティブ表示スケーリングと自動アップデートに対応します。広範なハードウェア権限の代わりに PipeWire ポータルで通話と画面共有を行い、共有を選んだファイルのみを読み取って個人フォルダを保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 선명한 네이티브 화면 배율과 자동 업데이트를 제공합니다. 광범위한 하드웨어 접근 대신 PipeWire 포털로 통화와 화면 공유를 처리하며, 직접 공유를 선택한 파일만 읽어 개인 폴더를 안전하게 지킵니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，提供清晰的原生显示缩放与自动更新。通过 PipeWire 门户处理通话与屏幕共享而非广泛的硬件权限，仅读取你主动选择分享的文件，守护个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$4.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Cloud messaging, voice and video calls, groups, channels, and file sharing up to 2 GB.",
+          "summary_i18n": {
+            "de": "Cloud-Nachrichten, Sprach- und Videoanrufe, Gruppen, Kanäle und Dateiversand bis 2 GB.",
+            "es": "Mensajería en la nube, llamadas de voz y video, grupos, canales y archivos de hasta 2 GB.",
+            "fr": "Messagerie cloud, appels vocaux et vidéo, groupes, canaux et envois de fichiers jusqu'à 2 Go.",
+            "ja": "クラウドメッセージ、音声・ビデオ通話、グループ、チャンネル、最大2GBのファイル共有。",
+            "ko": "클라우드 메시징, 음성·영상 통화, 그룹, 채널 및 최대 2GB 파일 공유.",
+            "zh-Hans": "云端消息同步、语音与视频通话、群组、频道以及单文件最高 2 GB 分享。"
+          }
+        },
+        {
+          "name": "Telegram Premium",
+          "amount": "$4.99",
+          "period": "month",
+          "summary": "4 GB uploads, faster downloads, voice-to-text, real-time translation, and custom emoji.",
+          "summary_i18n": {
+            "de": "4-GB-Uploads, schnellere Downloads, Sprache-zu-Text, Echtzeit-Übersetzung und eigene Emojis.",
+            "es": "Subidas de 4 GB, descargas más rápidas, voz a texto, traducción en tiempo real y emojis personalizados.",
+            "fr": "Envois jusqu'à 4 Go, téléchargements plus rapides, transcription vocale, traduction en temps réel et emojis personnalisés.",
+            "ja": "最大4GBのアップロード、高速ダウンロード、音声文字起こし、リアルタイム翻訳、カスタム絵文字。",
+            "ko": "4GB 업로드, 더 빠른 다운로드, 음성 텍스트 변환, 실시간 번역 및 맞춤 이모지.",
+            "zh-Hans": "4 GB 文件上传、更快的下载速度、语音转文字、实时翻译与自定义表情。"
+          },
+          "prices": {
+            "USD": "$4.99",
+            "EUR": "€5.49",
+            "JPY": "¥650",
+            "KRW": "₩4,900"
+          }
+        }
+      ],
+      "url": "https://telegram.org/faq_premium"
+    },
+    "screenshots": [
+      "screenshots/01-chats.jpg",
+      "screenshots/02-messages.jpg",
+      "screenshots/03-media-viewer.jpg",
+      "screenshots/04-shared-media.jpg"
+    ]
+  }
+}
