@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="sn-header" x1="512" y1="72" x2="512" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C85F5"/>
+      <stop offset="1" stop-color="#0864CE"/>
+    </linearGradient>
+    <linearGradient id="sn-paper-dark" x1="512" y1="352" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#262930"/>
+      <stop offset="1" stop-color="#1E2026"/>
+    </linearGradient>
+    <linearGradient id="sn-bar" x1="180" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#414654"/>
+      <stop offset="1" stop-color="#383D49"/>
+    </linearGradient>
+    <linearGradient id="fp-rim-dark" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.09"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Dark lined paper body -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#sn-paper-dark)"/>
+
+    <!-- Subtle Apple Notes-style dark horizontal rules -->
+    <line x1="72" y1="446" x2="952" y2="446" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
+    <line x1="72" y1="552" x2="952" y2="552" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
+    <line x1="72" y1="654" x2="952" y2="654" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
+    <line x1="72" y1="758" x2="952" y2="758" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
+    <line x1="72" y1="862" x2="952" y2="862" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
+
+    <!-- Signature Standard Notes 4 horizontal text bars (exact geometry from light icon) -->
+    <rect x="180" y="446" width="660" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
+    <rect x="180" y="552" width="472" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
+    <rect x="180" y="654" width="586" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
+    <rect x="180" y="758" width="374" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
+
+    <!-- Rich Standard Notes blue top header bar -->
+    <rect x="72" y="72" width="880" height="278" fill="url(#sn-header)"/>
+    <!-- Subtle shadow lip under header bar -->
+    <rect x="72" y="350" width="880" height="8" fill="#000000" fill-opacity="0.28"/>
+    <line x1="72" y1="350" x2="952" y2="350" stroke="#4BA5FF" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- Inner specular rim -->
+    <rect x="74" y="74" width="876" height="876" rx="138" ry="138" fill="none" stroke="url(#fp-rim-dark)" stroke-width="4"/>
+  </g>
+</svg>

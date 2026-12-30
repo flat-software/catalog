@@ -33,6 +33,8 @@ modules:
       - install -Dm644 org.standardnotes.standardnotes.metainfo.xml /app/share/metainfo/org.standardnotes.standardnotes.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.standardnotes.standardnotes.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.standardnotes.standardnotes-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.standardnotes.standardnotes-dark.png
       - rm -rf stage
     sources:
       - type: file

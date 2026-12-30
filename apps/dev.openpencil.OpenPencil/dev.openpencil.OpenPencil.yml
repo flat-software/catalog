@@ -27,6 +27,8 @@ modules:
       - install -Dm644 dev.openpencil.OpenPencil.metainfo.xml /app/share/metainfo/dev.openpencil.OpenPencil.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.openpencil.OpenPencil.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.openpencil.OpenPencil.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/dev.openpencil.OpenPencil-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/dev.openpencil.OpenPencil-dark.png
       - rm -rf stage
     sources:
       - type: file

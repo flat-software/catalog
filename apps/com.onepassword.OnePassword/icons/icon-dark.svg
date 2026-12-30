@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-dark-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2638"/>
+      <stop offset="100%" stop-color="#141925"/>
+    </linearGradient>
+    <radialGradient id="fp-dark-sheen" cx="512" cy="140" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fp-dark-glow" cx="512" cy="512" r="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E7BFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2E7BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fp-dark-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(205,225,255,0.20)"/>
+      <stop offset="32%" stop-color="rgba(205,225,255,0.065)"/>
+      <stop offset="100%" stop-color="rgba(205,225,255,0.03)"/>
+    </linearGradient>
+    <filter id="fp-glyph-shadow" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.54"/>
+    </filter>
+    <!-- Outer luminous metallic bezel ring -->
+    <linearGradient id="op-bezel" x1="512" y1="180" x2="512" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="52%" stop-color="#DCE4F2"/>
+      <stop offset="100%" stop-color="#AEBBD4"/>
+    </linearGradient>
+    <linearGradient id="op-bezel-inner" x1="512" y1="220" x2="512" y2="804" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BAAC8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+    </linearGradient>
+    <!-- Vibrant 1Password blue lock ring -->
+    <linearGradient id="op-blue-ring" x1="512" y1="232" x2="512" y2="792" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E62FF"/>
+      <stop offset="55%" stop-color="#2782FF"/>
+      <stop offset="100%" stop-color="#3DA6FF"/>
+    </linearGradient>
+    <!-- Inner lock cylinder disc -->
+    <linearGradient id="op-core" x1="512" y1="310" x2="512" y2="714" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EDF2FA"/>
+      <stop offset="100%" stop-color="#D7E0F0"/>
+    </linearGradient>
+    <!-- Recessed center dimple -->
+    <linearGradient id="op-dimple" x1="512" y1="416" x2="512" y2="608" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5EA"/>
+      <stop offset="55%" stop-color="#EBF0FA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <!-- Dark keyhole -->
+    <linearGradient id="op-keyhole" x1="512" y1="368" x2="512" y2="656" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#161C2E"/>
+      <stop offset="100%" stop-color="#0B0F1A"/>
+    </linearGradient>
+    <filter id="op-core-shadow" filterUnits="userSpaceOnUse" x="260" y="260" width="504" height="504">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#071940" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-sheen)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-glow)"/>
+    <g filter="url(#fp-glyph-shadow)">
+      <!-- Outer white/silver bezel -->
+      <circle cx="512" cy="512" r="332" fill="url(#op-bezel)"/>
+      <circle cx="512" cy="512" r="329" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="5"/>
+      <!-- Recessed inner groove of bezel -->
+      <circle cx="512" cy="512" r="284" fill="none" stroke="url(#op-bezel-inner)" stroke-width="10"/>
+      <!-- Luminous blue ring -->
+      <circle cx="512" cy="512" r="278" fill="url(#op-blue-ring)"/>
+      <!-- Subtle top inner shadow inside blue channel -->
+      <circle cx="512" cy="512" r="274" fill="none" stroke="#08246B" stroke-opacity="0.32" stroke-width="8"/>
+    </g>
+    <!-- Inner lock cylinder disc -->
+    <g filter="url(#op-core-shadow)">
+      <circle cx="512" cy="512" r="202" fill="url(#op-core)"/>
+    </g>
+    <!-- Subtle central dimple -->
+    <circle cx="512" cy="512" r="96" fill="url(#op-dimple)"/>
+    <!-- Crisp iconic 1Password notched keyhole -->
+    <path d="M486 368 H538 A22 22 0 0 1 560 390 V524 L536 546 L560 568 V634 A22 22 0 0 1 538 656 H486 A22 22 0 0 1 464 634 V500 L488 478 L464 456 V390 A22 22 0 0 1 486 368 Z" fill="url(#op-keyhole)"/>
+    
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-dark-rim)" stroke-width="7"/>
+  </g>
+</svg>

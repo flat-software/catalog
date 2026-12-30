@@ -23,6 +23,7 @@ modules:
       - |
         for s in 16 24 32 48 64 128 256 512; do
           install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.solidcraft.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/io.tangencylabs.solidcraft-dark.png"
         done
       - mkdir -p /app/share/doc && cp -R share/doc/solidcraft /app/share/doc/ || true
     sources:

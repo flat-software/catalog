@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-dark-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232429"/>
+      <stop offset="100%" stop-color="#17181C"/>
+    </linearGradient>
+    <radialGradient id="fp-dark-sheen" cx="512" cy="140" r="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    
+    <linearGradient id="fp-dark-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.19)"/>
+      <stop offset="32%" stop-color="rgba(255,255,255,0.065)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+    </linearGradient>
+    <filter id="fp-glyph-shadow" filterUnits="userSpaceOnUse" x="72" y="72" width="880" height="880">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <linearGradient id="sonora-bars" x1="32" y1="12" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EAF0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-dark-sheen)"/>
+    
+    <g filter="url(#fp-glyph-shadow)">
+      <g transform="translate(96 96) scale(13.000000)" fill="none">
+        <path d="M13.3333 27.3333V36.6667" stroke="url(#sonora-bars)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22.6667 20.3333V43.6667" stroke="url(#sonora-bars)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 13.3333V50.6667" stroke="url(#sonora-bars)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M41.3333 20.3333V43.6667" stroke="url(#sonora-bars)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50.6667 27.3333V36.6667" stroke="url(#sonora-bars)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="url(#fp-dark-rim)" stroke-width="7"/>
+  </g>
+</svg>
