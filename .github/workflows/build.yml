@@ -27,6 +27,10 @@ on:
         description: "Comma-separated OSTree refs to delete (e.g. app/old.id/x86_64/stable)"
         required: false
         default: ""
+      publish_from_run_id:
+        description: "Publish already-built ostree-* & provenance-* artifacts from an existing GitHub Actions run ID without rebuilding"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -49,7 +53,7 @@ jobs:
       - name: Compute per-arch build matrix
         id: plan
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.refresh_metadata }}" = "true" ] && [ -z "${{ inputs.app_id }}" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ "${{ inputs.refresh_metadata }}" = "true" ] || [ -n "${{ inputs.publish_from_run_id }}" ]; } && [ -z "${{ inputs.app_id }}" ]; then
             PLAN='{"standard":[],"custom":[],"has_standard":false,"has_custom":false,"has_any":true}'
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.app_id }}" ]; then
@@ -318,9 +322,11 @@ jobs:
           fetch-depth: 0
 
       - name: Download provenance artifacts
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
+        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true' || inputs.publish_from_run_id != ''
         uses: actions/download-artifact@v8
         with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.publish_from_run_id || github.run_id }}
           path: provenance-artifacts
           pattern: provenance-*
           merge-multiple: true
@@ -387,8 +393,12 @@ jobs:
               [ -n "$r_trim" ] && ARGS+=(--delete-ref "$r_trim")
             done
           fi
-          if [ "${{ needs.detect.outputs.has_standard }}" = "true" ] || [ "${{ needs.detect.outputs.has_custom }}" = "true" ]; then
-            ARGS+=(--stream-github-run-id "${{ github.run_id }}" --github-repo "${{ github.repository }}")
+          STREAM_RUN_ID="${{ inputs.publish_from_run_id }}"
+          if [ -z "$STREAM_RUN_ID" ] && { [ "${{ needs.detect.outputs.has_standard }}" = "true" ] || [ "${{ needs.detect.outputs.has_custom }}" = "true" ]; }; then
+            STREAM_RUN_ID="${{ github.run_id }}"
+          fi
+          if [ -n "$STREAM_RUN_ID" ]; then
+            ARGS+=(--stream-github-run-id "$STREAM_RUN_ID" --github-repo "${{ github.repository }}")
           fi
           python3 tools/publish-ostree.py "${ARGS[@]}"
           df -h / /hostfs/mnt || df -h

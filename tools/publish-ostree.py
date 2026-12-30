@@ -201,6 +201,31 @@ def _download_file_with_retry(url: str, dest: Path, headers: dict[str, str], att
             time.sleep(5 * attempt)
 
 
+def _import_unpacked_repo_dir(
+    unpack_dir: Path,
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    source_generation: int | None = None,
+    source_sha: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> int:
+    repo_dir = unpack_dir / "repo"
+    if not (repo_dir / "config").is_file():
+        candidates = [p.parent for p in unpack_dir.rglob("config") if (p.parent / "objects").is_dir()]
+        repo_dir = candidates[0] if candidates else repo_dir
+    return pull_built_repos(
+        state_repo,
+        [repo_dir],
+        gpg_keys,
+        gpg_homedir,
+        delete_imported=True,
+        source_generation=source_generation,
+        source_sha=source_sha,
+        ref_generations=ref_generations,
+    )
+
+
 def import_single_tar_artifact(
     tar_path: Path,
     state_repo: Path,
@@ -216,22 +241,62 @@ def import_single_tar_artifact(
     try:
         with tarfile.open(tar_path, "r:*") as tf:
             tf.extractall(unpack_dir)
-        repo_dir = unpack_dir / "repo"
-        if not (repo_dir / "config").is_file():
-            candidates = [p.parent for p in unpack_dir.rglob("config") if (p.parent / "objects").is_dir()]
-            repo_dir = candidates[0] if candidates else repo_dir
-        return pull_built_repos(
+        return _import_unpacked_repo_dir(
+            unpack_dir,
             state_repo,
-            [repo_dir],
             gpg_keys,
             gpg_homedir,
-            delete_imported=True,
             source_generation=source_generation,
             source_sha=source_sha,
             ref_generations=ref_generations,
         )
     finally:
         shutil.rmtree(unpack_dir, ignore_errors=True)
+
+
+def import_zip_tar_artifact(
+    zip_path: Path,
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    work_root: Path,
+    source_generation: int | None = None,
+    source_sha: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> int:
+    """Stream .tar member(s) directly out of a GitHub Actions .zip without writing an intermediate .tar."""
+    unpack_dirs: list[Path] = []
+    try:
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            tar_members = [m for m in zf.namelist() if m.endswith(".tar")]
+            if not tar_members:
+                raise RuntimeError(f"Artifact {zip_path.name} contained no .tar archive")
+            for member in tar_members:
+                unpack_dir = Path(tempfile.mkdtemp(prefix="ostree-unpack-", dir=work_root))
+                unpack_dirs.append(unpack_dir)
+                with zf.open(member) as raw_tar, tarfile.open(fileobj=raw_tar, mode="r|*") as tf:
+                    tf.extractall(unpack_dir)
+        # Release the .zip immediately before importing so peak disk never holds zip + tar + unpacked + repo
+        zip_path.unlink(missing_ok=True)
+        imported = 0
+        for unpack_dir in unpack_dirs:
+            try:
+                imported += _import_unpacked_repo_dir(
+                    unpack_dir,
+                    state_repo,
+                    gpg_keys,
+                    gpg_homedir,
+                    source_generation=source_generation,
+                    source_sha=source_sha,
+                    ref_generations=ref_generations,
+                )
+            finally:
+                shutil.rmtree(unpack_dir, ignore_errors=True)
+        return imported
+    finally:
+        zip_path.unlink(missing_ok=True)
+        for unpack_dir in unpack_dirs:
+            shutil.rmtree(unpack_dir, ignore_errors=True)
 
 
 def stream_github_run_artifacts(
@@ -291,29 +356,16 @@ def stream_github_run_artifacts(
             td_path = Path(td)
             zip_path = td_path / f"{name}.zip"
             _download_file_with_retry(dl_url, zip_path, headers=headers)
-            tar_paths: list[Path] = []
-            with zipfile.ZipFile(zip_path, "r") as zf:
-                for member in zf.namelist():
-                    if member.endswith(".tar"):
-                        out_tar = td_path / Path(member).name
-                        with zf.open(member) as src_f, out_tar.open("wb") as dst_f:
-                            shutil.copyfileobj(src_f, dst_f, length=1024 * 1024)
-                        tar_paths.append(out_tar)
-            zip_path.unlink(missing_ok=True)
-            if not tar_paths:
-                raise RuntimeError(f"Artifact {name} contained no .tar archive")
-            for tar_path in tar_paths:
-                total_imported += import_single_tar_artifact(
-                    tar_path,
-                    state_repo,
-                    gpg_keys,
-                    gpg_homedir,
-                    work_root=td_path,
-                    source_generation=source_generation,
-                    source_sha=source_sha,
-                    ref_generations=ref_generations,
-                )
-                tar_path.unlink(missing_ok=True)
+            total_imported += import_zip_tar_artifact(
+                zip_path,
+                state_repo,
+                gpg_keys,
+                gpg_homedir,
+                work_root=td_path,
+                source_generation=source_generation,
+                source_sha=source_sha,
+                ref_generations=ref_generations,
+            )
     return total_imported
 
 
@@ -1063,7 +1115,7 @@ def run_self_test() -> int:
         assert rev_still_new == rev_before, "stale generation unexpectedly overwrote newer ref"
         assert ref_gens[ref]["generation"] == 20
 
-        # Verify streaming single-tar artifact import (used by --stream-github-run-id)
+        # Verify streaming single-zip(.tar) artifact import (used by --stream-github-run-id)
         stream_src = tmp / "stream-src-repo"
         init_repo(stream_src)
         (tree / "files" / "hello.txt").write_text("streamed v3\n", encoding="utf-8")
@@ -1071,11 +1123,16 @@ def run_self_test() -> int:
         tar_path = tmp / "ostree-test.tar"
         with tarfile.open(tar_path, "w") as tf:
             tf.add(stream_src, arcname="repo")
-        stream_count = import_single_tar_artifact(
-            tar_path, repo, [fpr], str(gnupg), work_root=tmp,
+        zip_path = tmp / "ostree-test.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.write(tar_path, arcname="ostree-test.tar")
+        tar_path.unlink()
+        stream_count = import_zip_tar_artifact(
+            zip_path, repo, [fpr], str(gnupg), work_root=tmp,
             source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
         )
-        assert stream_count == 1, f"expected streamed tar import count 1, got {stream_count}"
+        assert stream_count == 1, f"expected streamed zip->tar import count 1, got {stream_count}"
+        assert not zip_path.exists(), "expected streamed zip to be deleted immediately"
         assert ref_gens[ref]["generation"] == 21
         rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
 
