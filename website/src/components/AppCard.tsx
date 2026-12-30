@@ -59,7 +59,7 @@ const AppTitle = tiwi.h3`
 `;
 
 const DeveloperRow = tiwi.div`
-  mt-0.5
+  mt-px
   flex
   items-center
   gap-1
@@ -87,12 +87,9 @@ const FooterRow = tiwi.div`
   border-t
   border-rule
   flex
-  flex-col
+  items-center
+  justify-between
   gap-2
-  sm:flex-row
-  sm:items-center
-  sm:justify-between
-  sm:gap-2
   text-xs
   text-muted
 `;
@@ -102,8 +99,6 @@ const MetaTags = tiwi.div`
   min-w-0
   items-center
   gap-1
-  flex-wrap
-  sm:flex-nowrap
 `;
 
 const Tag = tiwi.span`
