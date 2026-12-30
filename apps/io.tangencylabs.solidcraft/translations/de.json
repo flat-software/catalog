@@ -10,6 +10,11 @@
     "Interaktive Skizzenextrusion und Zwangsbedingungen"
   ],
   "releases": {
+    "0.77.0": [
+      "• Neu hinzugefügt: Flächenverschiebung per Drücken/Ziehen, Fußverrundungen und richtungsgeführtes Wachstum für Rippen und Stege, variables Aufdicken, Form-Drehen, Messungen an Schnittanalyse-Schnitten sowie 3D-Druck-Toleranzen für Bohrungen.",
+      "• Neu hinzugefügt: Import gepackter STEP- (.stpZ, .step.gz) und STEP-XML-Dateien (.stpx), STEP-/IGES-Export von Skizzenkurven, Mittellinien in Zeichnungen, Verlaufsordner sowie schnelleres Öffnen großer Konstruktionen und STEP-Importe.",
+      "• Hinweis: Tangentialbedingungen an Splines, Kegelschnitten und Ellipsen sind nun exakt, sodass sich einzelne gespeicherte Skizzen beim Öffnen leicht verschieben können, während vorhandene Volumenkörper unverändert bleiben."
+    ],
     "0.74.0": [
       "• Schnitte in der Schnittanalyse können jetzt einer Fläche, Achse oder Ebene folgen sowie zwei Bohrungen oder drei Punkte verbinden.",
       "• Beim Verschieben/Kopieren lässt sich das Gizmo nun per Rechtsklick auf eine Fläche direkt am angeklickten Punkt platzieren."

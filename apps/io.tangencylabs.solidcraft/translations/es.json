@@ -10,6 +10,11 @@
     "Extrusión interactiva de bocetos y restricciones"
   ],
   "releases": {
+    "0.77.0": [
+      "• Se añadieron desplazamiento de caras con Presionar/Tirar, redondeos en la base y crecimiento direccional para nervios y redes, engrosado de espesor variable, Revolución de forma, mediciones en cortes de Análisis de sección y holguras de orificios para impresión 3D.",
+      "• Se añadieron importación de STEP comprimido (.stpZ, .step.gz) y STEP XML (.stpx), exportación de curvas de boceto a STEP/IGES, líneas centrales en planos, carpetas en el historial y apertura más rápida de diseños grandes e importaciones STEP.",
+      "• Nota: Las restricciones de tangencia con splines, cónicas y elipses ahora son exactas, por lo que algunos bocetos guardados pueden desplazarse ligeramente al abrirse mientras los cuerpos sólidos conservan su forma guardada."
+    ],
     "0.74.0": [
       "• Los cortes de Análisis de sección ahora pueden seguir una cara, un eje o un plano, y extenderse entre dos orificios o tres puntos.",
       "• Mover/Copiar ahora permite hacer clic derecho en una cara para colocar el gizmo justo en el punto pulsado."

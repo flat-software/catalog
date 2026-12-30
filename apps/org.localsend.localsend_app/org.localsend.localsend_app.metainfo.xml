@@ -35,15 +35,35 @@
     <p xml:lang="zh-Hans">所有传输均采用端到端 TLS 加密，并在 Linux、macOS、Windows、Android 与 iOS 之间无缝协作。</p>
   </description>
   <screenshots>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.localsend.localsend_app/screenshots/receiving-dark.png</image>
-      <caption>Dark-mode receive screen ready for fast local network transfers</caption>
-      <caption xml:lang="de">Empfangsansicht im Dunkelmodus für schnelle Übertragungen im lokalen Netzwerk</caption>
-      <caption xml:lang="es">Pantalla de recepción en modo oscuro lista para transferencias locales rápidas</caption>
-      <caption xml:lang="fr">Écran de réception en mode sombre prêt pour des transferts locaux rapides</caption>
-      <caption xml:lang="ja">高速なローカルネットワーク受信に対応したダークモード待機画面</caption>
-      <caption xml:lang="ko">빠른 로컬 네트워크 전송을 대기 중인 다크 모드 수신 화면</caption>
-      <caption xml:lang="zh-Hans">用于局域网高速文件接收的深色模式接收界面</caption>
+    <screenshot type="default" environment="gnome:dark">
+      <caption>Receive screen ready for instant offline local network file transfers</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.localsend.localsend_app/screenshots/01-receive.png</image>
+      <caption xml:lang="de">Empfangsansicht für schnelle lokale Dateiübertragungen ohne Internetverbindung</caption>
+      <caption xml:lang="es">Pantalla de recepción lista para transferencias locales instantáneas sin conexión</caption>
+      <caption xml:lang="fr">Écran de réception prêt pour des transferts locaux instantanés hors ligne</caption>
+      <caption xml:lang="ja">ローカルネットワークで即座にファイルを受信できる待機画面</caption>
+      <caption xml:lang="ko">로컬 네트워크에서 즉시 파일을 받을 수 있는 수신 대기 화면</caption>
+      <caption xml:lang="zh-Hans">随时准备进行高速离线局域网文件传输的接收界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Send screen for sharing files, folders, text, or clipboard items with nearby devices</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.localsend.localsend_app/screenshots/02-send.png</image>
+      <caption xml:lang="de">Sendeansicht zum Teilen von Dateien, Ordnern, Text oder Zwischenablage mit Geräten in der Nähe</caption>
+      <caption xml:lang="es">Pantalla de envío para compartir archivos, carpetas, texto o portapapeles con dispositivos cercanos</caption>
+      <caption xml:lang="fr">Écran d'envoi pour partager fichiers, dossiers, texte ou presse-papiers avec les appareils proches</caption>
+      <caption xml:lang="ja">ファイル、フォルダー、テキスト、クリップボードを近くのデバイスに送信する画面</caption>
+      <caption xml:lang="ko">주변 기기로 파일, 폴더, 텍스트 또는 클립보드 항목을 전송하는 화면</caption>
+      <caption xml:lang="zh-Hans">向附近设备发送文件、文件夹、文本或剪贴板内容的发送界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Settings panel for theme, language, system tray, and transfer preferences</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.localsend.localsend_app/screenshots/03-settings.png</image>
+      <caption xml:lang="de">Einstellungen für Design, Sprache, Systemleiste und Übertragungsoptionen</caption>
+      <caption xml:lang="es">Panel de ajustes para tema, idioma, bandeja del sistema y preferencias de transferencia</caption>
+      <caption xml:lang="fr">Paramètres pour le thème, la langue, la barre système et les options de transfert</caption>
+      <caption xml:lang="ja">テーマ、言語、システムトレイ、転送動作を構成できる設定画面</caption>
+      <caption xml:lang="ko">테마, 언어, 시스템 트레이 및 전송 환경을 구성하는 설정 화면</caption>
+      <caption xml:lang="zh-Hans">用于配置主题、语言、系统托盘和传输偏好的设置面板</caption>
     </screenshot>
   </screenshots>
   <categories>

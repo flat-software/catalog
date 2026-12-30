@@ -96,6 +96,38 @@
   <releases>
     <release version="0.28.0" date="2026-12-29">
       <url type="details">https://github.com/arximus88/figma-linux-next/releases/tag/v0.28.0</url>
+      <description>
+        <p>Added tab unloading to free memory, updated Electron to 45.8.2, and patched three local font reader vulnerabilities.</p>
+        <p xml:lang="de">Entladen von Tabs zum Freigeben von Speicher hinzugefügt, Electron auf 45.8.2 aktualisiert und drei Sicherheitslücken im lokalen Schriftarten-Parser behoben.</p>
+        <p xml:lang="es">Se añadió la descarga de pestañas para liberar memoria, se actualizó Electron a 45.8.2 y se corrigieron tres vulnerabilidades en el lector de fuentes local.</p>
+        <p xml:lang="fr">Ajout du déchargement d'onglet pour libérer de la mémoire, mise à jour d'Electron vers 45.8.2 et correction de trois vulnérabilités du lecteur de polices local.</p>
+        <p xml:lang="ja">メモリを解放できるタブのアンロード機能を追加し、Electronを45.8.2へ更新、ローカルフォント読み込みの3件の脆弱性を修正しました。</p>
+        <p xml:lang="ko">메모리를 확보하는 탭 언로드 기능을 추가하고, Electron을 45.8.2로 업데이트했으며, 로컬 글꼴 리더의 보안 취약점 3건을 패치했습니다.</p>
+        <p xml:lang="zh-Hans">新增卸载标签页以释放内存，将 Electron 升级至 45.8.2，并修复了三处本地字体读取漏洞。</p>
+        <ul>
+          <li>Added Unload Tab in the tab context menu to free memory while keeping the tab's position, group, and hover preview.</li>
+          <li xml:lang="de">"Tab entladen" im Tab-Kontextmenü hinzugefügt, um Speicher freizugeben und dabei Position, Gruppe und Vorschau des Tabs zu behalten.</li>
+          <li xml:lang="es">Se añadió «Descargar pestaña» en el menú contextual de pestañas para liberar memoria manteniendo su posición, grupo y vista previa al pasar el cursor.</li>
+          <li xml:lang="fr">Ajout de l'option « Décharger l'onglet » dans le menu contextuel pour libérer la mémoire tout en conservant sa position, son groupe et son aperçu au survol.</li>
+          <li xml:lang="ja">タブの右クリックメニューに「タブをアンロード」を追加し、タブの位置・グループ・ホバープレビューを保ったままメモリを解放可能に。</li>
+          <li xml:lang="ko">탭 컨텍스트 메뉴에 '탭 언로드'를 추가해 탭의 위치, 그룹, 마우스 오버 미리보기를 유지하면서 메모리를 해제할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">在标签页右键菜单中新增“卸载标签页”，释放页面内存的同时保留标签页位置、分组与悬停预览。</li>
+          <li>Updated Electron to 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) along with Svelte, Vite, and runtime dependencies.</li>
+          <li xml:lang="de">Electron auf 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) sowie Svelte, Vite und Laufzeitabhängigkeiten aktualisiert.</li>
+          <li xml:lang="es">Se actualizó Electron a 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) junto con Svelte, Vite y las dependencias de ejecución.</li>
+          <li xml:lang="fr">Mise à jour d'Electron vers 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) ainsi que de Svelte, Vite et des dépendances d'exécution.</li>
+          <li xml:lang="ja">Electronを45.8.2（Chromium 156.0.8078.159、Node 24.24.0）へ更新し、Svelte・Viteおよび関連依存関係も刷新。</li>
+          <li xml:lang="ko">Electron을 45.8.2(Chromium 156.0.8078.159, Node 24.24.0)로 업데이트하고 Svelte, Vite 및 런타임 종속성을 갱신했습니다.</li>
+          <li xml:lang="zh-Hans">升级 Electron 至 45.8.2（Chromium 156.0.8078.159、Node 24.24.0），并更新 Svelte、Vite 及相关运行依赖。</li>
+          <li>Upgraded fontkit to 3.1.1, fixing CVE-2026-151174, CVE-2026-151175, and CVE-2026-151176.</li>
+          <li xml:lang="de">fontkit auf 3.1.1 aktualisiert und damit CVE-2026-151174, CVE-2026-151175 und CVE-2026-151176 behoben.</li>
+          <li xml:lang="es">Se actualizó fontkit a 3.1.1, corrigiendo CVE-2026-151174, CVE-2026-151175 y CVE-2026-151176.</li>
+          <li xml:lang="fr">Mise à niveau de fontkit vers 3.1.1, corrigeant CVE-2026-151174, CVE-2026-151175 et CVE-2026-151176.</li>
+          <li xml:lang="ja">fontkitを3.1.1へ更新し、CVE-2026-151174、CVE-2026-151175、CVE-2026-151176を修正。</li>
+          <li xml:lang="ko">fontkit을 3.1.1로 업그레이드하여 CVE-2026-151174, CVE-2026-151175, CVE-2026-151176 취약점을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">升级 fontkit 至 3.1.1，修复 CVE-2026-151174、CVE-2026-151175 与 CVE-2026-151176。</li>
+        </ul>
+      </description>
     </release>
     <release version="0.27.0" date="2026-12-07">
       <description>

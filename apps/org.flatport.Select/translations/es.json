@@ -11,6 +11,12 @@
     "Ilustración vectorial con pinceles personalizados, pluma y colaboración en tiempo real"
   ],
   "releases": {
+    "0.28.0": [
+      "Se añadió la descarga de pestañas para liberar memoria, se actualizó Electron a 45.8.2 y se corrigieron tres vulnerabilidades en el lector de fuentes local.",
+      "• Se añadió «Descargar pestaña» en el menú contextual de pestañas para liberar memoria manteniendo su posición, grupo y vista previa al pasar el cursor.",
+      "• Se actualizó Electron a 45.8.2 (Chromium 156.0.8078.159, Node 24.24.0) junto con Svelte, Vite y las dependencias de ejecución.",
+      "• Se actualizó fontkit a 3.1.1, corrigiendo CVE-2026-151174, CVE-2026-151175 y CVE-2026-151176."
+    ],
     "0.27.0": [
       "Se cambió la base upstream a figma-linux-next (Electron 45.6.1 / Chromium 156, soporte nativo para Wayland).",
       "• Se añadieron herramientas MCP para inspeccionar y comparar el historial de versiones (get_version_tree, get_version_diff y get_versions paginado).",
