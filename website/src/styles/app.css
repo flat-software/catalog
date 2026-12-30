@@ -104,7 +104,27 @@
     background-color: color-mix(in srgb, var(--color-coral-500) 28%, transparent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  @keyframes nf-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+}
+
+.nf-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf-bob {
+    animation: nf-bob 4.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition-duration: 0s !important;
       animation-duration: 0s !important;

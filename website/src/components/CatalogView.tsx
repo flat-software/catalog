@@ -39,7 +39,6 @@ import {
   hasDisplayableInstalls,
   type TierBadgeId,
 } from "../data/types";
-import {useIsArmClient} from "../lib/arch";
 import {
   buildCatalogLinkTarget,
   type CatalogLinkTarget,
@@ -352,7 +351,6 @@ export const CatalogView: FC<CatalogViewProps> = ({
   const navigate = useNavigate();
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
-  const isArmClient = useIsArmClient();
 
   const resolvedCategory = useMemo(() => {
     if (initialCategory === "all") return "all";
@@ -754,15 +752,13 @@ export const CatalogView: FC<CatalogViewProps> = ({
                     <Trans>verified apps</Trans>
                   </span>
                 </StatItem>
-                {isArmClient ? (
-                  <StatItem>
-                    <Cpu size={15} className="text-muted" />
-                    <StatValue>{stats.arm64}</StatValue>
-                    <span>
-                      <Trans>on ARM</Trans>
-                    </span>
-                  </StatItem>
-                ) : null}
+                <StatItem>
+                  <Cpu size={15} className="text-muted" />
+                  <StatValue>{stats.arm64}</StatValue>
+                  <span>
+                    <Trans>on ARM</Trans>
+                  </span>
+                </StatItem>
               </StatsRow>
               <HeroTitle>
                 <Trans>

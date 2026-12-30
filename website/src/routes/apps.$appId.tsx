@@ -43,6 +43,7 @@ import {AppIcon} from "../components/AppIcon";
 import {BuildReportModal} from "../components/BuildReportModal";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {InstallSplitButton} from "../components/InstallSplitButton";
+import {NotFoundView} from "../components/NotFoundView";
 import {Page} from "../components/Page";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
@@ -136,6 +137,7 @@ export const Route = createFileRoute("/apps/$appId")({
     };
   },
   component: AppDetailPage,
+  notFoundComponent: () => <NotFoundView kind="app" />,
 });
 
 const BackLink = tiwi(Link)`
