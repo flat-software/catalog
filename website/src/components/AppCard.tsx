@@ -198,8 +198,7 @@ const StatBadge = tiwi.span`
   inline-flex
   items-center
   gap-1
-  font-mono
-  text-[11px]
+  text-[11.5px]
   font-medium
   text-zinc-600
   dark:text-zinc-300
@@ -209,8 +208,7 @@ const Version = tiwi.span`
   shrink-0
   max-w-[5.5rem]
   truncate
-  font-mono
-  text-[11px]
+  text-[11.5px]
   text-zinc-400
   dark:text-zinc-500
 `;
