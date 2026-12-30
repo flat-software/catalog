@@ -1,0 +1,42 @@
+{
+  "summary": "Éditeur photo RAW et vidéo non destructif accéléré par GPU",
+  "description": [
+    "RapidRAW est un éditeur photo RAW et vidéo rapide, open source et non destructif écrit en Rust avec rendu GPU accéléré via WGPU. Retouchez vos fichiers RAW aux côtés des formats JPEG, PNG, TIFF, WebP, AVIF, HEIC et JPEG XL en temps réel, avec prise en charge complète du large gamut Rec. 2020 et du HDR sous Wayland.",
+    "Organisez toutes vos collections photo à travers vos dossiers et disques dans une bibliothèque rapide et ouverte incluant albums, albums intelligents, mots-clés hiérarchiques, détection de doublons et synchronisation de catalogues Lightroom Classic. Tous vos réglages et notes restent enregistrés dans des fichiers annexes portables à côté de vos originaux.",
+    "Façonnez chaque image grâce au mappage tonal AgX et Basic, aux courbes de tonalité, aux roues d'étalonnage colorimétrique, aux corrections optiques Lensfun, aux LUT, au masquage au pinceau ou assisté par IA, aux fusions panorama et HDR, à la réduction de bruit, à la mise à l'échelle et à la suppression d'objets par IA ONNX locale, ainsi qu'au montage vidéo sur timeline avec stabilisation et outils audio."
+  ],
+  "captions": [
+    "Éditeur RAW non destructif avec mappage tonal AgX, histogramme en direct, courbes et pellicule",
+    "Bibliothèque photo rapide avec navigation par dossiers, notes par étoiles, libellés couleur et aperçus RAW instantanés",
+    "Roues d'étalonnage précises pour les ombres, tons moyens et hautes lumières aux côtés du mélangeur HSL"
+  ],
+  "releases": {
+    "1.7.5": [
+      "Ajout de Match Camera Look pour démarrer l'édition RAW avec le rendu du JPEG intégré de l'appareil tout en conservant l'intégralité des données RAW.",
+      "Ajout du mode local de suppression d'objets par IA dans le panneau Inpainting pour effacer personnes, voitures et grands objets ainsi que leurs ombres.",
+      "Fusion des outils Brush, Flow et Match Brush en un pinceau unique doté des modes Normal, Flow et Smart.",
+      "Ajout du mouvement de caméra 3D Ken Burns pour les photos dans les projets vidéo et activation du décodage HEIC sous Linux.",
+      "Interface rendue plus compacte afin d'afficher davantage d'outils en même temps tout en réduisant le défilement."
+    ],
+    "1.7.4": [
+      "Introduction d'une véritable bibliothèque photo avec grille unifiée sur tous vos dossiers et disques, albums, albums intelligents, arborescence de mots-clés, recherche structurée et détection des doublons.",
+      "Ajout de l'importation de catalogues Lightroom Classic et de la synchronisation bidirectionnelle continue, avec historique d'édition sauvegardé et instantanés.",
+      "Amélioration de l'audio vidéo grâce à la séparation locale par IA de la voix et des instruments, à un nouvel égaliseur et à l'harmonisation du volume sonore."
+    ],
+    "1.7.3": [
+      "Ajout de la réduction de bougé non destructive dans le panneau Détails pour redonner de la netteté aux photos prises à main levée.",
+      "Réécriture complète de la réduction de bruit de luminance et de chrominance afin qu'elle s'adapte automatiquement à chaque image tout en préservant les détails fins et des ombres propres.",
+      "Réentraînement du moteur RapidRes pour des détails plus naturels et maintien de l'alignement des masques et retouches lors des rotations, recadrages et corrections d'objectif."
+    ],
+    "1.7.2": [
+      "Ajout du montage vidéo sur timeline utilisant les mêmes réglages, préréglages, LUT, masques, effets de profondeur, stabilisation et suivi que pour la photo.",
+      "Ajout des fusions multi-images Pose longue et Réduction de bruit en rafale ainsi que du réglage Capture Sharpening pour restaurer les détails optiques et du capteur.",
+      "Ajout des masques Rectangle et Plume, de l'effet Pixelliser, des filigranes texte, d'un tri automatique plus malin détectant les yeux fermés et de l'IA accélérée par GPU sous Linux."
+    ],
+    "1.7.1": [
+      "Ajout de l'édition HDR de bout en bout, de l'aperçu HDR sous Wayland et de la gestion des couleurs Rec. 2020 avec export JPEG à carte de gain et JPEG XL PQ.",
+      "Réécriture complète de l'assemblage panoramique, de la fusion HDR et du focus stacking pour un alignement et des transitions plus propres.",
+      "Ajout du décodage direct des images HEIC et AVIF, y compris les photos HDR prises sur smartphone."
+    ]
+  }
+}

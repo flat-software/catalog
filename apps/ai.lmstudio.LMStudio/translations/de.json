@@ -1,0 +1,36 @@
+{
+  "summary": "Lokale LLMs entdecken, herunterladen und privat auf dem Desktop ausführen",
+  "description": [
+    "LM Studio ist eine Desktop-Anwendung zum Entdecken, Herunterladen und Ausführen offener großer Sprachmodelle direkt auf deiner eigenen Hardware, ganz ohne Cloud-Konto.",
+    "Chatte privat und offline mit GGUF-Modellen auf Basis von llama.cpp, vergleiche Unterhaltungen nebeneinander in der geteilten Ansicht, prüfe Gedankengänge und Token-Geschwindigkeit und binde externe Werkzeuge über die integrierte Unterstützung für das Model Context Protocol (MCP) ein.",
+    "LM Studio eignet sich für Alltag und Entwicklung gleichermaßen und bietet einen lokalen OpenAI-kompatiblen sowie zustandsbehafteten REST-API-Server mit Continuous Batching, modellbezogenen Ladevoreinstellungen, Hardware-Kompatibilitätsanzeigen und verschlüsseltem LM-Link-Zugriff über deine Geräte hinweg."
+  ],
+  "captions": [
+    "Geteilte Chat-Ansicht mit lokalen Modellen und nachvollziehbaren Gedankengängen",
+    "Dunkler Chat-Arbeitsbereich mit Modellauswahl und Live-Speicheranzeige",
+    "Integrierter MCP-Konfigurationseditor zur Anbindung externer Werkzeuge an lokale Modelle"
+  ],
+  "releases": {
+    "0.4.32-3": [
+      "Stabilere LM-Link-Verbindungen bei kurzzeitigen Netzwerkunterbrechungen.",
+      "Parsing für DeepSeek-V4.1-Reasoning und Tool-Aufrufe sowie NemoChonk-Tool-Vorlagen hinzugefügt.",
+      "Automatische Auswahl von Flash Attention und Lademodus für llama.cpp sowie modellseitige GGUF-Sampling-Vorgaben ergänzt.",
+      "Zuverlässigere Hugging-Face-Downloads mit automatischer Wiederverbindung bei stockenden Übertragungen und behobener IME-Texteingabe."
+    ],
+    "0.4.31-1": [
+      "Verbessertes Standard-GPU-Offloading für GGUF-Modelle mit Lazy-Read-Tabellen einschließlich Qwen4 35B-A3B.",
+      "Fehler behoben, bei dem modellspezifische Reasoning-Einstellungen durch Engine-Standardwerte überschrieben wurden, sowie ein Frame-Leck in Scrollbereichen beseitigt."
+    ],
+    "0.4.30-2": [
+      "Post-Quanten-Schlüsselaustausch zwischen aktualisierten LM-Link-Geräten hinzugefügt und Reaktionsfähigkeit in Chat, Bibliothek und Modellsuche verbessert.",
+      "Speicherschätzungen für GGUF-Modelle verbessert und unnötiges erneutes Herunterladen von Inferenz-Engines beim Start behoben."
+    ],
+    "0.4.29-2": [
+      "Modellsuche als vollständige Seite neu gestaltet mit Format-, Hardware- und Sortierfiltern in der linken Seitenleiste.",
+      "Engine- und Versionsauswahl pro Modell in den Ladeeinstellungen hinzugefügt und die LM-Link-Netzwerkansicht überarbeitet."
+    ],
+    "0.4.28-2": [
+      "Chat-Vorlagen-Parsing für Flint-Modelle korrigiert und ein Problem beim Neustart nach Updates behoben."
+    ]
+  }
+}

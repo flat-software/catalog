@@ -1,0 +1,114 @@
+{
+  "id": "com.usebruno.Bruno",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.usebruno.Bruno.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from Bruno's open-source repository for both Intel/AMD and ARM Linux systems with Git bundled inside the app. Opens collections through the system file chooser so your personal folders stay private, with crisp Wayland scaling and isolated per-app secret encryption.",
+    "why_flatport_i18n": {
+      "de": "Aus Brunos Open-Source-Repository für Intel-, AMD- und ARM-Linux-Systeme gebaut, mit integriertem Git in der App. Öffnet Sammlungen über die System-Dateiauswahl, damit deine persönlichen Ordner privat bleiben, mit scharfer Wayland-Skalierung und isolierter App-Verschlüsselung.",
+      "es": "Compilado desde el repositorio abierto de Bruno para equipos Linux con Intel, AMD y ARM, con Git integrado en la aplicación. Abre colecciones mediante el selector de archivos del sistema para mantener privadas tus carpetas personales, con escalado Wayland nítido y cifrado aislado de secretos.",
+      "fr": "Compilé depuis le dépôt open source de Bruno pour les systèmes Linux Intel, AMD et ARM, avec Git intégré dans l'application. Ouvre vos collections via le sélecteur de fichiers système afin de préserver vos dossiers personnels, avec une mise à l'échelle Wayland nette et un chiffrement isolé des secrets.",
+      "ja": "Bruno のオープンソースリポジトリから Intel・AMD・ARM 向け Linux 用にビルドされ、アプリ内に Git を同梱しています。システムファイル選択経由でコレクションを開くため個人フォルダのプライバシーが保たれ、鮮明な Wayland スケーリングとアプリ単位の暗号化シークレット保護に対応します。",
+      "ko": "Bruno의 오픈소스 저장소에서 Intel, AMD, ARM 리눅스 시스템용으로 직접 빌드되었으며 앱 내부에 Git이 포함되어 있습니다. 시스템 파일 선택기를 통해 컬렉션을 열어 개인 폴더를 보호하고 선명한 Wayland 배율과 앱별 격리 암호화를 제공합니다.",
+      "zh-Hans": "直接基于 Bruno 开源仓库为 Intel、AMD 与 ARM Linux 系统构建，并在应用内预置 Git。通过系统文件选择器打开集合，无需暴露整个个人目录，同时支持清晰的 Wayland 缩放与按应用隔离的密钥加密。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$6",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Open Source",
+          "is_free": true,
+          "summary": "MIT-licensed offline API client for HTTP, REST, GraphQL, gRPC, and WebSockets with local file collections and public Git support.",
+          "summary_i18n": {
+            "de": "MIT-lizenzierter Offline-API-Client für HTTP, REST, GraphQL, gRPC und WebSockets mit lokalen Dateisammlungen und öffentlichem Git.",
+            "es": "Cliente API offline bajo licencia MIT para HTTP, REST, GraphQL, gRPC y WebSockets con colecciones locales y soporte Git público.",
+            "fr": "Client API hors ligne sous licence MIT pour HTTP, REST, GraphQL, gRPC et WebSockets avec collections locales et Git public.",
+            "ja": "HTTP、REST、GraphQL、gRPC、WebSocket に対応した MIT ライセンスのオフライン API クライアント。ローカルファイル管理と公開 Git に対応。",
+            "ko": "HTTP, REST, GraphQL, gRPC, WebSocket을 지원하는 MIT 라이선스 오프라인 API 클라이언트로 로컬 파일 컬렉션과 공개 Git을 제공합니다.",
+            "zh-Hans": "采用 MIT 许可证的离线 API 客户端，支持 HTTP、REST、GraphQL、gRPC 与 WebSocket，提供本地文件集合与公开 Git 协作。"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$6",
+          "period": "month",
+          "summary": "Per user billed annually with private Git providers, unlimited workspaces, and expanded Git workflow tools.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Abrechnung mit privaten Git-Anbietern, unbegrenzten Workspaces und erweiterten Git-Workflows.",
+            "es": "Por usuario con facturación anual, proveedores Git privados, espacios de trabajo ilimitados y herramientas Git ampliadas.",
+            "fr": "Par utilisateur avec facturation annuelle, fournisseurs Git privés, espaces de travail illimités et outils Git étendus.",
+            "ja": "年額払いのユーザー単位プラン。プライベート Git プロバイダー、無制限ワークスペース、拡張 Git ワークフロー機能を搭載。",
+            "ko": "연간 결제 기준 사용자당 요금으로 비공개 Git 공급자, 무제한 워크스페이스, 확장된 Git 워크플로 도구를 제공합니다.",
+            "zh-Hans": "按年计费（每用户），支持私有 Git 托管服务、无限工作区以及更完整的 Git 工作流工具。"
+          },
+          "prices": {
+            "USD": "$6"
+          }
+        },
+        {
+          "name": "Ultimate",
+          "amount": "$11",
+          "period": "month",
+          "summary": "Per user billed annually with secret manager integrations, audit logs, and team administration.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Abrechnung mit Secret-Manager-Integrationen, Audit-Protokollen und Teamverwaltung.",
+            "es": "Por usuario con facturación anual, integraciones con gestores de secretos, registros de auditoría y administración de equipos.",
+            "fr": "Par utilisateur avec facturation annuelle, intégrations de gestionnaires de secrets, journaux d'audit et administration d'équipe.",
+            "ja": "年額払いのユーザー単位プラン。シークレットマネージャー連携、監査ログ、チーム管理機能を搭載。",
+            "ko": "연간 결제 기준 사용자당 요금으로 시크릿 매니저 연동, 감사 로그 및 팀 관리 기능을 제공합니다.",
+            "zh-Hans": "按年计费（每用户），包含外部密钥管理器集成、审计日志与团队管理能力。"
+          },
+          "prices": {
+            "USD": "$11"
+          }
+        },
+        {
+          "name": "Enterprise",
+          "amount": "$18",
+          "period": "month",
+          "summary": "Per user billed annually with SSO, SCIM provisioning, priority support, and enterprise governance.",
+          "summary_i18n": {
+            "de": "Pro Nutzer bei jährlicher Abrechnung mit SSO, SCIM-Bereitstellung, Prioritäts-Support und Enterprise-Governance.",
+            "es": "Por usuario con facturación anual, SSO, aprovisionamiento SCIM, soporte prioritario y gobernanza empresarial.",
+            "fr": "Par utilisateur avec facturation annuelle, SSO, provisionnement SCIM, support prioritaire et gouvernance d'entreprise.",
+            "ja": "年額払いのユーザー単位プラン。SSO、SCIM プロビジョニング、優先サポート、エンタープライズガバナンスを提供。",
+            "ko": "연간 결제 기준 사용자당 요금으로 SSO, SCIM 프로비저닝, 우선 지원 및 엔터프라이즈 거버넌스를 제공합니다.",
+            "zh-Hans": "按年计费（每用户），提供 SSO、SCIM 账号同步、优先支持与企业级治理能力。"
+          },
+          "prices": {
+            "USD": "$18"
+          }
+        }
+      ],
+      "url": "https://www.usebruno.com/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-workspace-dark.png",
+      "screenshots/02-openapi-designer.png",
+      "screenshots/03-git-visual-diff.png",
+      "screenshots/04-mock-server.png"
+    ]
+  }
+}

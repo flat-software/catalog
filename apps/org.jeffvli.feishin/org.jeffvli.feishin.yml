@@ -94,8 +94,8 @@ modules:
         npm_config_nodedir: /usr/lib/sdk/node24
     subdir: main
     build-commands:
-      - ln -sf ../pnpm/bin/pnpm.cjs ../pnpm/bin/pnpm
-      - chmod +x ../pnpm/bin/pnpm
+      - ln -sf pnpm.cjs ../pnpm/bin/pnpm
+      - chmod +x ../pnpm/bin/pnpm.cjs
       - pnpm install --frozen-lockfile --offline --config.trustLockfile=true
       - pnpm run build
       - |

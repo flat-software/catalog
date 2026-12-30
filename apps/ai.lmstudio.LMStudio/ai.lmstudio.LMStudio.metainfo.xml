@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.lmstudio.LMStudio</id>
+  <launchable type="desktop-id">ai.lmstudio.LMStudio.desktop</launchable>
+  <name>LM Studio</name>
+  <summary>Discover, download, and run local LLMs privately on your desktop</summary>
+  <summary xml:lang="de">Lokale LLMs entdecken, herunterladen und privat auf dem Desktop ausführen</summary>
+  <summary xml:lang="es">Descubre, descarga y ejecuta modelos LLM locales de forma privada en tu escritorio</summary>
+  <summary xml:lang="fr">Découvrez, téléchargez et exécutez des LLM locaux en toute confidentialité sur votre ordinateur</summary>
+  <summary xml:lang="ja">デスクトップ上でローカル LLM を検索、ダウンロード、安全に実行</summary>
+  <summary xml:lang="ko">데스크톱에서 로컬 LLM을 안전하게 탐색, 다운로드 및 실행</summary>
+  <summary xml:lang="zh-Hans">在桌面端私密发现、下载并运行本地大语言模型</summary>
+  <developer id="ai.lmstudio">
+    <name>Element Labs, Inc.</name>
+  </developer>
+  <url type="homepage">https://lmstudio.ai/</url>
+  <url type="help">https://lmstudio.ai/docs</url>
+  <url type="bugtracker">https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues</url>
+  <project_license>LicenseRef-proprietary=https://lmstudio.ai/app-terms</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>LM Studio is a desktop application for discovering, downloading, and running open-weight large language models locally on your own hardware, with no cloud account required.</p>
+    <p>Chat privately offline with GGUF models powered by llama.cpp, compare conversations side by side in split view, inspect model reasoning and token speed, and connect external tools using built-in Model Context Protocol (MCP) support.</p>
+    <p>Built for both everyday users and developers, LM Studio includes a local OpenAI-compatible and stateful REST API server with continuous batching, per-model load presets, hardware fit indicators, and encrypted LM Link access across your devices.</p>
+    <p xml:lang="de">LM Studio ist eine Desktop-Anwendung zum Entdecken, Herunterladen und Ausführen offener großer Sprachmodelle direkt auf deiner eigenen Hardware, ganz ohne Cloud-Konto.</p>
+    <p xml:lang="de">Chatte privat und offline mit GGUF-Modellen auf Basis von llama.cpp, vergleiche Unterhaltungen nebeneinander in der geteilten Ansicht, prüfe Gedankengänge und Token-Geschwindigkeit und binde externe Werkzeuge über die integrierte Unterstützung für das Model Context Protocol (MCP) ein.</p>
+    <p xml:lang="de">LM Studio eignet sich für Alltag und Entwicklung gleichermaßen und bietet einen lokalen OpenAI-kompatiblen sowie zustandsbehafteten REST-API-Server mit Continuous Batching, modellbezogenen Ladevoreinstellungen, Hardware-Kompatibilitätsanzeigen und verschlüsseltem LM-Link-Zugriff über deine Geräte hinweg.</p>
+    <p xml:lang="es">LM Studio es una aplicación de escritorio para descubrir, descargar y ejecutar modelos de lenguaje de pesos abiertos de forma local en tu propio hardware, sin necesidad de cuenta en la nube.</p>
+    <p xml:lang="es">Chatea en privado y sin conexión con modelos GGUF impulsados por llama.cpp, compara conversaciones lado a lado en vista dividida, inspecciona el razonamiento y la velocidad de tokens, y conecta herramientas externas mediante compatibilidad integrada con Model Context Protocol (MCP).</p>
+    <p xml:lang="es">Pensada tanto para uso diario como para desarrollo, LM Studio incluye un servidor REST API local compatible con OpenAI y con estado con procesamiento por lotes continuo, ajustes predefinidos por modelo, indicadores de ajuste de hardware y acceso cifrado con LM Link entre tus dispositivos.</p>
+    <p xml:lang="fr">LM Studio est une application de bureau qui permet de découvrir, télécharger et exécuter des grands modèles de langage à poids ouverts directement sur votre matériel, sans compte cloud.</p>
+    <p xml:lang="fr">Discutez hors ligne et en privé avec des modèles GGUF propulsés par llama.cpp, comparez vos conversations côte à côte en vue scindée, examinez le raisonnement et la vitesse de génération, et connectez des outils externes grâce à la prise en charge intégrée du Model Context Protocol (MCP).</p>
+    <p xml:lang="fr">Conçue pour les particuliers comme pour les développeurs, LM Studio inclut un serveur API REST local compatible OpenAI avec traitement par lots continu, des préréglages de chargement par modèle, des indicateurs de compatibilité matérielle et l'accès chiffré LM Link entre vos appareils.</p>
+    <p xml:lang="ja">LM Studio は、クラウドアカウント不要で自分のパソコン上にオープンウェイトの大規模言語モデルを検索、ダウンロードしてローカル実行できるデスクトップアプリです。</p>
+    <p xml:lang="ja">llama.cpp による GGUF モデルとオフラインでプライバシーを守りながら対話し、分割表示での比較チャットや推論プロセスとトークン速度の確認、内蔵の Model Context Protocol (MCP) による外部ツール連携が行えます。</p>
+    <p xml:lang="ja">一般ユーザーから開発者まで幅広く活用でき、連続バッチ処理対応のローカル OpenAI 互換 REST API サーバー、モデル別ロードプリセット、ハードウェア適合チェック、暗号化された LM Link によるデバイス間連携を備えています。</p>
+    <p xml:lang="ko">LM Studio는 클라우드 계정 없이 내 컴퓨터에서 직접 오픈 웨이트 대형 언어 모델을 탐색하고 다운로드해 로컬로 실행할 수 있는 데스크톱 앱입니다.</p>
+    <p xml:lang="ko">llama.cpp 기반 GGUF 모델과 오프라인으로 안전하게 대화하고, 분할 보기에서 대화를 나란히 비교하며 추론 과정과 토큰 생성 속도를 확인하고, 내장 Model Context Protocol(MCP) 지원으로 외부 도구를 연결할 수 있습니다.</p>
+    <p xml:lang="ko">일반 사용자와 개발자 모두를 위해 연속 배칭을 지원하는 로컬 OpenAI 호환 및 상태 유지 REST API 서버, 모델별 로드 프리셋, 하드웨어 호환성 표시기, 기기 간 암호화 LM Link 접속 기능을 제공합니다.</p>
+    <p xml:lang="zh-Hans">LM Studio 是一款桌面应用，无需云端账号即可在你自己的硬件上发现、下载并运行开放权重的大语言模型。</p>
+    <p xml:lang="zh-Hans">支持离线私密对话与基于 llama.cpp 的 GGUF 模型推理，提供分屏并排对比对话、思维链与生成速度查看，以及内置的模型上下文协议（MCP）外部工具接入。</p>
+    <p xml:lang="zh-Hans">同时面向日常用户与开发者，内置兼容 OpenAI 的本地 REST API 服务与连续批处理、按模型加载预设、硬件适配提示以及跨设备加密访问的 LM Link。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>Utility</category>
+  </categories>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.lmstudio.LMStudio/screenshots/01-split-view-chat.png</image>
+      <caption>Side-by-side split-view chat running local models with reasoning traces</caption>
+      <caption xml:lang="de">Geteilte Chat-Ansicht mit lokalen Modellen und nachvollziehbaren Gedankengängen</caption>
+      <caption xml:lang="es">Chat en vista dividida lado a lado con modelos locales y trazas de razonamiento</caption>
+      <caption xml:lang="fr">Vue scindée côte à côte exécutant des modèles locaux avec affichage du raisonnement</caption>
+      <caption xml:lang="ja">推論プロセスを表示しながらローカルモデルを並べて比較できる分割チャット画面</caption>
+      <caption xml:lang="ko">추론 과정을 함께 확인하며 로컬 모델을 나란히 실행하는 분할 보기 채팅 화면</caption>
+      <caption xml:lang="zh-Hans">支持并排分屏对比与推理过程展示的本地模型聊天界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.lmstudio.LMStudio/screenshots/02-dark-chat.png</image>
+      <caption>Dark mode chat workspace with model selector and live memory monitoring</caption>
+      <caption xml:lang="de">Dunkler Chat-Arbeitsbereich mit Modellauswahl und Live-Speicheranzeige</caption>
+      <caption xml:lang="es">Espacio de chat en modo oscuro con selector de modelos y monitor de memoria en tiempo real</caption>
+      <caption xml:lang="fr">Espace de discussion en mode sombre avec sélecteur de modèle et suivi mémoire en direct</caption>
+      <caption xml:lang="ja">モデル選択とメモリ使用量のリアルタイム表示を備えたダークモードのチャット画面</caption>
+      <caption xml:lang="ko">모델 선택기와 실시간 메모리 모니터링을 제공하는 다크 모드 채팅 작업 공간</caption>
+      <caption xml:lang="zh-Hans">配备模型选择器与实时内存监控的深色模式对话工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/ai.lmstudio.LMStudio/screenshots/03-mcp-config.png</image>
+      <caption>Built-in MCP server configuration editor for connecting local models to external tools</caption>
+      <caption xml:lang="de">Integrierter MCP-Konfigurationseditor zur Anbindung externer Werkzeuge an lokale Modelle</caption>
+      <caption xml:lang="es">Editor integrado de configuración de servidores MCP para conectar modelos locales con herramientas externas</caption>
+      <caption xml:lang="fr">Éditeur de configuration de serveur MCP intégré pour relier vos modèles locaux à des outils externes</caption>
+      <caption xml:lang="ja">ローカルモデルを外部ツールと連携させる内蔵 MCP サーバー設定エディタ</caption>
+      <caption xml:lang="ko">로컬 모델을 외부 도구와 연결하는 내장 MCP 서버 설정 편집기</caption>
+      <caption xml:lang="zh-Hans">内置 MCP 服务器配置编辑器，将本地模型连接至外部工具</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>first-run</internet>
+  </requires>
+  <releases>
+    <release version="0.4.32-3" date="2026-12-19">
+      <url type="details">https://lmstudio.ai/changelog/lmstudio</url>
+      <description>
+        <ul>
+          <li>Improved LM Link connection stability during temporary network interruptions.</li>
+          <li xml:lang="de">Stabilere LM-Link-Verbindungen bei kurzzeitigen Netzwerkunterbrechungen.</li>
+          <li xml:lang="es">Estabilidad de conexión de LM Link mejorada ante interrupciones temporales de red.</li>
+          <li xml:lang="fr">Stabilité améliorée des connexions LM Link lors d'interruptions réseau temporaires.</li>
+          <li xml:lang="ja">一時的なネットワーク切断時における LM Link 接続の安定性を向上。</li>
+          <li xml:lang="ko">일시적인 네트워크 끊김 상황에서 LM Link 연결 안정성을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">提升了网络短暂波动时 LM Link 的连接稳定性。</li>
+          <li>Added parsing for DeepSeek V4.1 reasoning and tool calls alongside NemoChonk tool-use templates.</li>
+          <li xml:lang="de">Parsing für DeepSeek-V4.1-Reasoning und Tool-Aufrufe sowie NemoChonk-Tool-Vorlagen hinzugefügt.</li>
+          <li xml:lang="es">Se añadió análisis de razonamiento y llamadas a herramientas para DeepSeek V4.1 junto con plantillas de herramientas NemoChonk.</li>
+          <li xml:lang="fr">Prise en charge de l'analyse du raisonnement et des appels d'outils DeepSeek V4.1 ainsi que des modèles d'outils NemoChonk.</li>
+          <li xml:lang="ja">DeepSeek V4.1 の推論とツール呼び出しの解析および NemoChonk ツールテンプレートに対応。</li>
+          <li xml:lang="ko">DeepSeek V4.1 추론 및 도구 호출 파싱과 NemoChonk 도구 사용 템플릿 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 DeepSeek V4.1 推理与工具调用解析，以及 NemoChonk 工具调用模板识别。</li>
+          <li>Added automatic flash attention and load-mode selection for llama.cpp and model-provided GGUF sampling defaults.</li>
+          <li xml:lang="de">Automatische Auswahl von Flash Attention und Lademodus für llama.cpp sowie modellseitige GGUF-Sampling-Vorgaben ergänzt.</li>
+          <li xml:lang="es">Se agregó selección automática de Flash Attention y modo de carga para llama.cpp, además de valores predeterminados de muestreo GGUF definidos por el modelo.</li>
+          <li xml:lang="fr">Sélection automatique de Flash Attention et du mode de chargement pour llama.cpp, avec paramètres d'échantillonnage GGUF fournis par le modèle.</li>
+          <li xml:lang="ja">llama.cpp の Flash Attention とロードモードの自動選択およびモデル提供の GGUF サンプリング初期値を追加。</li>
+          <li xml:lang="ko">llama.cpp용 Flash Attention 및 로드 모드 자동 선택과 모델 제공 GGUF 샘플링 기본값을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为 llama.cpp 新增自动 Flash Attention 与加载模式选择，并支持模型自带的 GGUF 采样默认参数。</li>
+          <li>Improved Hugging Face download reliability with automatic reconnection for stalled transfers and fixed IME text composition.</li>
+          <li xml:lang="de">Zuverlässigere Hugging-Face-Downloads mit automatischer Wiederverbindung bei stockenden Übertragungen und behobener IME-Texteingabe.</li>
+          <li xml:lang="es">Mayor fiabilidad en las descargas de Hugging Face con reconexión automática ante transferencias detenidas y corrección de la composición IME.</li>
+          <li xml:lang="fr">Téléchargements Hugging Face plus fiables grâce à la reconnexion automatique des transferts bloqués et correction de la saisie IME.</li>
+          <li xml:lang="ja">停滞した転送への自動再接続により Hugging Face ダウンロードの信頼性を高め、IME 入力変換の不具合を修正。</li>
+          <li xml:lang="ko">중단된 전송의 자동 재연결로 Hugging Face 다운로드 안정성을 높이고 IME 텍스트 조합 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">通过停滞传输自动重连提升 Hugging Face 下载可靠性，并修复了输入法组合文本显示问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.31-1" date="2026-12-09">
+      <url type="details">https://lmstudio.ai/changelog/lmstudio</url>
+      <description>
+        <ul>
+          <li>Improved default GPU offload for GGUF models with lazy-read tables including Qwen4 35B-A3B.</li>
+          <li xml:lang="de">Verbessertes Standard-GPU-Offloading für GGUF-Modelle mit Lazy-Read-Tabellen einschließlich Qwen4 35B-A3B.</li>
+          <li xml:lang="es">Descarga predeterminada en GPU mejorada para modelos GGUF con tablas de lectura diferida, incluido Qwen4 35B-A3B.</li>
+          <li xml:lang="fr">Amélioration du déchargement GPU par défaut pour les modèles GGUF à tables en lecture différée, dont Qwen4 35B-A3B.</li>
+          <li xml:lang="ja">Qwen4 35B-A3B を含む遅延読み込みテーブル付き GGUF モデルの標準 GPU オフロードを改善。</li>
+          <li xml:lang="ko">Qwen4 35B-A3B를 포함해 지연 읽기 테이블을 사용하는 GGUF 모델의 기본 GPU 오프로드를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了包括 Qwen4 35B-A3B 在内的延迟读取表 GGUF 模型的默认 GPU 卸载策略。</li>
+          <li>Fixed model-defined reasoning settings being overridden by engine defaults and fixed a scroll-area frame leak.</li>
+          <li xml:lang="de">Fehler behoben, bei dem modellspezifische Reasoning-Einstellungen durch Engine-Standardwerte überschrieben wurden, sowie ein Frame-Leck in Scrollbereichen beseitigt.</li>
+          <li xml:lang="es">Se corrigió la sobrescritura de ajustes de razonamiento del modelo por los valores del motor y se solucionó una fuga de fotogramas al desplazarse.</li>
+          <li xml:lang="fr">Correction des réglages de raisonnement propres aux modèles écrasés par les valeurs du moteur et suppression d'une fuite d'animation au défilement.</li>
+          <li xml:lang="ja">モデル定義の推論設定がエンジン初期値で上書きされる問題とスクロール領域のフレームリークを修正。</li>
+          <li xml:lang="ko">모델에 정의된 추론 설정이 엔진 기본값으로 덮어쓰이는 문제와 스크롤 영역 프레임 누수를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了模型自定义推理参数被引擎默认值覆盖的问题以及滚动区域的帧泄漏。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.30-2" date="2026-12-05">
+      <url type="details">https://lmstudio.ai/changelog/lmstudio</url>
+      <description>
+        <ul>
+          <li>Added post-quantum key exchange between updated LM Link devices and improved UI responsiveness across Chat, Library, and Model Search.</li>
+          <li xml:lang="de">Post-Quanten-Schlüsselaustausch zwischen aktualisierten LM-Link-Geräten hinzugefügt und Reaktionsfähigkeit in Chat, Bibliothek und Modellsuche verbessert.</li>
+          <li xml:lang="es">Se incorporó intercambio de claves poscuántico entre dispositivos LM Link actualizados y se mejoró la fluidez de la interfaz en Chat, Biblioteca y Búsqueda de modelos.</li>
+          <li xml:lang="fr">Ajout de l'échange de clés post-quantique entre appareils LM Link à jour et amélioration de la réactivité dans le chat, la bibliothèque et la recherche de modèles.</li>
+          <li xml:lang="ja">更新済み LM Link デバイス間の耐量子鍵交換を追加し、チャットやライブラリ、モデル検索の UI 応答性を改善。</li>
+          <li xml:lang="ko">업데이트된 LM Link 기기 간 양자 내성 키 교환을 도입하고 채팅, 라이브러리, 모델 검색의 UI 반응성을 높였습니다.</li>
+          <li xml:lang="zh-Hans">在已更新的 LM Link 设备间引入后量子密钥交换，并提升聊天、模型库与模型搜索界面的响应速度。</li>
+          <li>Improved memory estimates for GGUF models and fixed redundant inference engine re-downloads on startup.</li>
+          <li xml:lang="de">Speicherschätzungen für GGUF-Modelle verbessert und unnötiges erneutes Herunterladen von Inferenz-Engines beim Start behoben.</li>
+          <li xml:lang="es">Estimaciones de memoria mejoradas para modelos GGUF y corrección de descargas redundantes de motores de inferencia al iniciar.</li>
+          <li xml:lang="fr">Estimations mémoire affinées pour les modèles GGUF et correction des retéléchargements inutiles de moteurs d'inférence au démarrage.</li>
+          <li xml:lang="ja">GGUF モデルのメモリ使用量見積もりを改善し、起動時に推論エンジンが重複ダウンロードされる不具合を修正。</li>
+          <li xml:lang="ko">GGUF 모델의 메모리 추정 정확도를 개선하고 시작 시 추론 엔진을 중복 다운로드하는 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">改进 GGUF 模型的内存占用估算，并修复启动时重复下载推理引擎的问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.29-2" date="2026-11-25">
+      <url type="details">https://lmstudio.ai/changelog/lmstudio</url>
+      <description>
+        <ul>
+          <li>Redesigned Model Search as a full page with format, hardware fit, and sort filters in the left sidebar.</li>
+          <li xml:lang="de">Modellsuche als vollständige Seite neu gestaltet mit Format-, Hardware- und Sortierfiltern in der linken Seitenleiste.</li>
+          <li xml:lang="es">Búsqueda de modelos rediseñada como página completa con filtros de formato, compatibilidad de hardware y ordenación en la barra lateral izquierda.</li>
+          <li xml:lang="fr">Refonte de la recherche de modèles en pleine page avec filtres de format, de compatibilité matérielle et de tri dans la barre latérale gauche.</li>
+          <li xml:lang="ja">モデル検索をフルページ構成に刷新し、形式やハードウェア適合、並び替えフィルタを左サイドバーへ配置。</li>
+          <li xml:lang="ko">모델 검색을 전체 페이지로 개편하고 왼쪽 사이드바에 형식, 하드웨어 적합성 및 정렬 필터를 배치했습니다.</li>
+          <li xml:lang="zh-Hans">将模型搜索重构为整页视图，并在左侧边栏集中展示格式、硬件适配与排序筛选。</li>
+          <li>Added per-model engine and version overrides in Load settings and redesigned the LM Link network view.</li>
+          <li xml:lang="de">Engine- und Versionsauswahl pro Modell in den Ladeeinstellungen hinzugefügt und die LM-Link-Netzwerkansicht überarbeitet.</li>
+          <li xml:lang="es">Se añadieron opciones de motor y versión por modelo en los ajustes de carga y se rediseñó la vista de red de LM Link.</li>
+          <li xml:lang="fr">Ajout de la sélection du moteur et de la version par modèle dans les paramètres de chargement et refonte de la vue réseau LM Link.</li>
+          <li xml:lang="ja">読み込み設定にモデル別のエンジンおよびバージョン指定を追加し、LM Link ネットワーク画面を刷新。</li>
+          <li xml:lang="ko">로드 설정에 모델별 엔진 및 버전 재정의 기능을 추가하고 LM Link 네트워크 화면을 개편했습니다.</li>
+          <li xml:lang="zh-Hans">在加载设置中新增按模型指定引擎与版本覆盖功能，并重新设计了 LM Link 网络视图。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.28-2" date="2026-10-31">
+      <url type="details">https://lmstudio.ai/changelog/lmstudio</url>
+      <description>
+        <p>Fixed chat template parsing for Flint models and resolved an update restart issue.</p>
+        <p xml:lang="de">Chat-Vorlagen-Parsing für Flint-Modelle korrigiert und ein Problem beim Neustart nach Updates behoben.</p>
+        <p xml:lang="es">Se corrigió el análisis de plantillas de chat para los modelos Flint y se solucionó un fallo al reiniciar tras una actualización.</p>
+        <p xml:lang="fr">Correction de l'analyse des modèles de conversation pour Flint et résolution d'un problème de redémarrage après mise à jour.</p>
+        <p xml:lang="ja">Flint モデルのチャットテンプレート解析を修正し、アップデート後の再起動時の問題を解消。</p>
+        <p xml:lang="ko">Flint 모델의 채팅 템플릿 파싱 오류를 수정하고 업데이트 후 재시작 문제를 해결했습니다.</p>
+        <p xml:lang="zh-Hans">修复 Flint 模型的对话模板解析问题，并解决了更新后重启异常。</p>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nb</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">proprietary-extra-data</value>
+    <value key="FlatPort::system-requirements">{"minimum":{"cpu":"64-bit x86 CPU with AVX2 or 64-bit ARM CPU","cpu_cores":4,"ram":"8 GB","ram_gb":8,"storage":"4 GB for app and small models","storage_gb":4},"recommended":{"cpu":"Multi-core x86_64 (AVX2) or ARM64 processor","cpu_cores":8,"ram":"16 GB or more","ram_gb":16,"gpu":"Vulkan, CUDA, or ROCm compatible GPU with 8+ GB VRAM","vram_gb":8,"storage":"20 GB+ SSD space for local GGUF models","storage_gb":20},"note":"Model memory requirements depend on parameter count and quantization. Larger models benefit from additional RAM and dedicated GPU VRAM."}</value>
+  </custom>
+</component>

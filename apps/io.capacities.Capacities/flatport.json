@@ -1,0 +1,97 @@
+{
+  "id": "io.capacities.Capacities",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.capacities.Capacities.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Install Capacities cleanly on Intel, AMD, and ARM computers without managing standalone AppImage files, with crisp HiDPI scaling, automatic updates through Flatport, and a focused sandbox that keeps your personal files private.",
+    "why_flatport_i18n": {
+      "de": "Installiere Capacities sauber auf Intel-, AMD- und ARM-Computern ohne manuelle AppImage-Verwaltung, mit scharfer HiDPI-Darstellung, automatischen Updates über Flatport und einer klaren Sandbox, die deine persönlichen Dateien privat hält.",
+      "es": "Instala Capacities de forma limpia en equipos Intel, AMD y ARM sin gestionar archivos AppImage sueltos, con escalado HiDPI nítido, actualizaciones automáticas mediante Flatport y un entorno aislado que mantiene privados tus archivos personales.",
+      "fr": "Installez Capacities proprement sur les ordinateurs Intel, AMD et ARM sans gérer de fichiers AppImage manuels, avec un affichage HiDPI net, des mises à jour automatiques via Flatport et un bac à sable strict qui protège vos fichiers personnels.",
+      "ja": "Intel・AMD・ARM の各パソコンに単体 AppImage の管理なしで Capacities をすっきり導入できます。高精細な HiDPI 表示、Flatport 経由の自動更新、個人ファイルを守る安全なサンドボックスを備えています。",
+      "ko": "별도의 AppImage 파일을 관리할 필요 없이 Intel, AMD, ARM 컴퓨터에 Capacities를 깔끔하게 설치할 수 있습니다. 선명한 HiDPI 배율 조정, Flatport 자동 업데이트, 개인 파일을 안전하게 지키는 샌드박스를 제공합니다.",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上轻松安装 Capacities，无需手动管理 AppImage 文件，享有清晰的 HiDPI 缩放、通过 Flatport 统一自动更新，以及保护个人文件隐私的精简沙盒。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Unlimited spaces, objects, and blocks with cross-device sync, offline support, and 5 GB media storage.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Spaces, Objekte und Blöcke mit Geräte-Synchronisierung, Offline-Nutzung und 5 GB Medienspeicher.",
+            "es": "Espacios, objetos y bloques ilimitados con sincronización entre dispositivos, modo sin conexión y 5 GB para archivos.",
+            "fr": "Espaces, objets et blocs illimités avec synchronisation multi-appareils, mode hors ligne et 5 Go de stockage média.",
+            "ja": "スペース・オブジェクト・ブロック無制限、デバイス間同期、オフライン利用、5 GB のメディア保存容量に対応。",
+            "ko": "무제한 스페이스, 오브젝트 및 블록과 기기 간 동기화, 오프라인 지원, 5 GB 미디어 저장 공간을 제공합니다.",
+            "zh-Hans": "免费创建无限量空间、对象与内容块，支持跨设备同步、离线使用与 5 GB 媒体存储空间。"
+          }
+        },
+        {
+          "name": "Capacities Pro",
+          "amount": "$9.99",
+          "period": "month",
+          "summary": "Whiteboards, task management, reminders, audio transcription, smart queries, calendar sync, and AI assistant.",
+          "summary_i18n": {
+            "de": "Whiteboards, Aufgabenverwaltung, Erinnerungen, Audio-Transkription, Abfragen, Kalendersynchronisierung und KI-Assistent.",
+            "es": "Pizarras, gestión de tareas, recordatorios, transcripción de audio, consultas inteligentes, calendario y asistente de IA.",
+            "fr": "Tableaux blancs, gestion des tâches, rappels, transcription audio, requêtes intelligentes, synchronisation calendrier et assistant IA.",
+            "ja": "ホワイトボード、タスク管理、リマインダー、音声文字起こし、スマートクエリ、カレンダー連携、AI アシスタントを搭載。",
+            "ko": "화이트보드, 작업 관리, 알림, 오디오 받아쓰기 및 전사, 스마트 쿼리, 캘린더 연동, AI 어시스턴트를 지원합니다.",
+            "zh-Hans": "解锁白板、任务管理、提醒、音频转录、智能查询、日历同步以及 AI 助手功能。"
+          },
+          "prices": {
+            "USD": "$9.99"
+          }
+        },
+        {
+          "name": "Capacities Believer",
+          "amount": "$12.49",
+          "period": "from-month",
+          "summary": "Everything in Pro plus early access to new features, roadmap input, and direct support for the independent team.",
+          "summary_i18n": {
+            "de": "Alle Pro-Funktionen plus früher Zugang zu neuen Features, Einfluss auf die Roadmap und direkte Unterstützung des unabhängigen Teams.",
+            "es": "Todo lo incluido en Pro más acceso anticipado a nuevas funciones, participación en la hoja de ruta y apoyo directo al equipo independiente.",
+            "fr": "Tout le contenu de Pro avec accès anticipé aux nouveautés, participation à la feuille de route et soutien direct à l'équipe indépendante.",
+            "ja": "Pro の全機能に加え、新機能への先行アクセス、ロードマップへの意見反映、独立チームへの直接支援が含まれます。",
+            "ko": "Pro의 모든 기능과 더불어 신기능 얼리 액세스, 로드맵 의견 참여, 독립 개발팀 직접 후원을 포함합니다.",
+            "zh-Hans": "包含 Pro 全部功能，并享有新功能抢先体验、路线图建议参与权，同时直接支持独立开发团队。"
+          },
+          "prices": {
+            "USD": "$12.49"
+          }
+        }
+      ],
+      "url": "https://capacities.io/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-daily-note.png",
+      "screenshots/02-whiteboard.png",
+      "screenshots/03-tasks-board.png",
+      "screenshots/04-graph-view.png"
+    ]
+  }
+}

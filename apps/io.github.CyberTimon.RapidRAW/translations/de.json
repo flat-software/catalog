@@ -1,0 +1,42 @@
+{
+  "summary": "Zerstörungsfreier, GPU-beschleunigter RAW-Foto- und Videoeditor",
+  "description": [
+    "RapidRAW ist ein schneller, quelloffener und zerstörungsfreier RAW-Foto- und Videoeditor in Rust mit GPU-beschleunigtem WGPU-Rendering. Bearbeite Kamera-RAW-Dateien zusammen mit JPEG, PNG, TIFF, WebP, AVIF, HEIC und JPEG XL in Echtzeit sowie mit vollem Rec.-2020-Farbraum und HDR-Unterstützung unter Wayland.",
+    "Organisiere ganze Fotosammlungen über Ordner und Laufwerke hinweg in einer schnellen, offenen Bibliothek mit Alben, intelligenten Alben, hierarchischen Schlagwörtern, Duplikaterkennung und Lightroom-Classic-Katalogsynchronisierung. Alle Bearbeitungen und Bewertungen bleiben sauber in portablen Begleitdateien direkt neben deinen Originalen gespeichert.",
+    "Gestalte jedes Bild mit AgX- und Basic-Tone-Mapping, Gradationskurven, Farbabstimmungsrädern, optischen Lensfun-Korrekturen, LUTs, Pinsel- und KI-gestützter Maskierung, Panorama- und HDR-Zusammenführung, lokaler ONNX-KI-Rauschreduzierung, Hochskalierung und Objektentfernung sowie Timeline-Videobearbeitung mit Stabilisierung und Audiowerkzeugen."
+  ],
+  "captions": [
+    "Zerstörungsfreier RAW-Editor mit AgX-Tone-Mapping, Live-Histogramm, Gradationskurven und Filmstreifen",
+    "Schnelle Fotobibliothek mit Ordnernavigation, Sternebewertungen, Farblabels und sofortigen RAW-Vorschauen",
+    "Präzise Farbabstimmungsräder für Tiefen, Mitteltöne und Lichter neben dem HSL-Farbmixer"
+  ],
+  "releases": {
+    "1.7.5": [
+      "Match Camera Look hinzugefügt, um RAW-Fotos mit dem Look des eingebetteten Kamera-JPEGs zu starten und dabei die vollen RAW-Daten beizubehalten.",
+      "Lokalen KI-Modus zur Objektentfernung im Inpainting-Panel hinzugefügt, der Personen, Autos und größere Objekte samt Schatten entfernt.",
+      "Pinsel, Fluss und Match-Pinsel zu einem einzigen Werkzeug mit den umschaltbaren Modi Normal, Fluss und Smart vereint.",
+      "3D-Ken-Burns-Kamerabewegungen für Fotos in Videoprojekten hinzugefügt und die HEIC-Decodierung unter Linux aktiviert.",
+      "Die Oberfläche kompakter gestaltet, sodass mehr Bearbeitungswerkzeuge gleichzeitig sichtbar bleiben und weniger gescrollt werden muss."
+    ],
+    "1.7.4": [
+      "Vollständige Fotobibliothek mit einheitlicher Rasteransicht über Ordner und Laufwerke, Alben, intelligenten Alben, Schlagwortbäumen, strukturierter Suche und Duplikatsuche eingeführt.",
+      "Import für Lightroom-Classic-Kataloge und laufende Zwei-Wege-Synchronisierung sowie gespeicherten Bearbeitungsverlauf und Schnappschüsse hinzugefügt.",
+      "Video-Audiobearbeitung mit lokaler KI-Trennung von Sprache und Instrumenten, neuem Equalizer und Lautheitsanpassung erweitert."
+    ],
+    "1.7.3": [
+      "Zerstörungsfreie Verwacklungsreduzierung im Details-Panel hinzugefügt, um leicht verwackelte Freihandaufnahmen nachzuschärfen.",
+      "Luminanz- und Farbrauschreduzierung von Grund auf neu geschrieben, um sich automatisch an jedes Foto anzupassen und feine Details sowie saubere Schatten zu erhalten.",
+      "RapidRes-Upscaler für natürlichere Details neu trainiert sowie Masken und Retuschen beim Drehen, Zuschneiden und bei Objektivkorrekturen exakt ausgerichtet gehalten."
+    ],
+    "1.7.2": [
+      "Timeline-Videobearbeitung hinzugefügt, die dieselben Anpassungen, Presets, LUTs, Masken, Tiefeneffekte, Stabilisierung und Verfolgung wie für Fotos bereitstellt.",
+      "Mehrbild-Zusammenführungen für Langzeitbelichtung und Serien-Rauschreduzierung sowie Capture Sharpening zur Wiederherstellung feiner Objektiv- und Sensordetails ergänzt.",
+      "Rechteck- und Stiftmasken, Verpixelungseffekt, Textwasserzeichen, intelligentere Auto-Cull-Augenerkennung und GPU-beschleunigte KI unter Linux hinzugefügt."
+    ],
+    "1.7.1": [
+      "Durchgängige HDR-Bearbeitung, Wayland-HDR-Vorschau und Rec.-2020-Farbmanagement mit Gain-Map-JPEG- und PQ-JPEG-XL-Export hinzugefügt.",
+      "Panorama-Stitching, HDR-Zusammenführung und Fokus-Stacking für sauberere Ausrichtung und Übergänge vollständig neu geschrieben.",
+      "Direkte Unterstützung für HEIC- und AVIF-Bilder einschließlich HDR-Smartphone-Fotos hinzugefügt."
+    ]
+  }
+}

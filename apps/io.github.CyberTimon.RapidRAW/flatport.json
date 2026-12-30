@@ -1,0 +1,38 @@
+{
+  "id": "io.github.CyberTimon.RapidRAW",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.CyberTimon.RapidRAW.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland HDR rendering, Vulkan GPU acceleration, and a strict sandbox. Opens photo folders via system portals without home folder access, isolates Immich credentials through the Secret portal bridge, and updates automatically.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport direkt aus dem Quellcode für Intel-, AMD- und ARM-Computer mit nativer Wayland-HDR-Darstellung, Vulkan-GPU-Beschleunigung und strenger Sandbox gebaut. Öffnet Fotoordner über Systemportale ohne Zugriff auf den persönlichen Ordner, isoliert Immich-Zugangsdaten über die Secret-Portal-Brücke und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con renderizado HDR nativo en Wayland, aceleración GPU con Vulkan y un entorno aislado estricto. Abre carpetas de fotos mediante portales del sistema sin acceder a tu carpeta personal, aísla credenciales de Immich con el puente del portal Secret y se actualiza automáticamente.",
+      "fr": "Compilé depuis le code source sur Flatport pour ordinateurs Intel, AMD et ARM avec rendu HDR Wayland natif, accélération GPU Vulkan et bac à sable strict. Ouvre vos dossiers photo via les portails système sans accès au dossier personnel, isole les identifiants Immich via le pont du portail Secret et se met à jour automatiquement.",
+      "ja": "Intel・AMD・ARM 向けに Flatport でソースからビルドされ、ネイティブ Wayland HDR 描画、Vulkan GPU アクセラレーション、厳格なサンドボックスに対応しています。ホームフォルダ権限なしでシステムポータル経由で写真フォルダを開き、Secret ポータルブリッジで Immich 認証情報を分離し、自動で最新に保たれます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스 코드부터 직접 빌드되어 네이티브 Wayland HDR 렌더링, Vulkan GPU 가속, 엄격한 샌드박스를 제공합니다. 홈 폴더 접근 없이 시스템 포털로 사진 폴더를 열고 Secret 포털 브리지로 Immich 자격 증명을 격리하며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源代码直接构建，提供原生 Wayland HDR 渲染、Vulkan GPU 加速与严格沙盒隔离。无需访问主目录即可通过系统门户打开照片文件夹，借助 Secret 门户桥接隔离 Immich 凭据，并自动保持版本更新。"
+    },
+    "screenshots": [
+      "screenshots/01-editor.jpg",
+      "screenshots/02-library.jpg",
+      "screenshots/03-color-grading.jpg"
+    ]
+  }
+}

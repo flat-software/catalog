@@ -1,0 +1,40 @@
+{
+  "summary": "Schneller, Git-freundlicher Open-Source-API-Client",
+  "description": [
+    "Bruno ist ein schneller, lokal arbeitender Open-Source-API-Client für Entwickler, die Klartextdateien und Git-Workflows statt Cloud-Synchronisation bevorzugen. Jede Sammlung, Anfrage, Testsuite und Umgebung wird direkt in einem Ordner auf deinem Dateisystem im lesbaren YAML- und Bru-Format gespeichert.",
+    "Erkunde und teste HTTP-, REST-, GraphQL-, gRPC- und WebSocket-Endpunkte in einem aufgeräumten Desktop-Arbeitsbereich mit Umgebungsvererbung, Skripting, interaktivem Collection Runner, OpenAPI-Designer mit Live-Vorschau und integrierten lokalen Mock-Servern.",
+    "Arbeite im Team mit gewohnten Git-Branches, Pull Requests und visuellen Diffs zusammen, ganz ohne Konto oder Hochladen sensibler API-Definitionen auf fremde Server."
+  ],
+  "captions": [
+    "REST-API-Arbeitsbereich im Dunkelmodus mit Abfrageparametern und formatierten JSON-Antworten",
+    "OpenAPI-Designer beim Bearbeiten von YAML-Spezifikationen neben interaktiver Live-Dokumentation",
+    "Integrierte Git-Ansicht mit visuellen Side-by-Side-Diffs für API-Sammlungsdateien",
+    "Lokales Mock-Server-Dashboard mit aktiven Routen und Live-Anfrageprotokollen"
+  ],
+  "releases": {
+    "4.4.0": [
+      "YAML-Sammlungsexport mit nativem Speichern-Dialog sowie verbesserte OpenAPI-Synchronisation mit Werterhaltung und Verknüpfung zu Workspace-Spezifikationen hinzugefügt.",
+      "Kontextabhängige Variablen-Autovervollständigung, schnelles Speichern als Geheimnis und Klartext-Warnungen für sensible Authentifizierungsfelder eingeführt.",
+      "Mehrfachauswahl-Aktionen für Umgebungslisten, Hinweise auf ungültige Einträge in der Seitenleiste und verbesserte Verarbeitung von gRPC-Loopback-URLs ergänzt."
+    ],
+    "4.3.0": [
+      "Collection-Runner-Daten in einem SQLite-Dateispeicher hinterlegt, um die Leistung bei großen Durchläufen zu verbessern.",
+      "Dialog zum Erstellen von OpenAPI-Spezifikationen überarbeitet und Workspace-Tabs zum direkten Öffnen von OpenAPI-Specs aus der Seitenleiste hinzugefügt.",
+      "Interaktive Ausprobieren-Funktion für gespeicherte Antwortbeispiele, Infokarten für unaufgelöste Variablen und Tastenkürzel-Hinweise in Menüs ergänzt."
+    ],
+    "4.2.1": [
+      "QuickJS-Skript-Sandbox gehärtet, indem kanonische reale Pfade für lokale Modulimporte aufgelöst werden.",
+      "Skriptzugriff auf interne lokale Modullader entfernt, um Benutzerskripte weiter abzuschotten."
+    ],
+    "4.2.0": [
+      "Vererbung von Sammlungs- und Workspace-Umgebungen sowie einen neu gestalteten Dialog für mehrere Umgebungen hinzugefügt.",
+      "Skripting-Unterstützung für gRPC-Anfragen und Mehrfachauswahl-Aktionen für Anfragebeispiele eingeführt.",
+      "Vorschau für PDFs, Bilder und Videos in gespeicherten Antwortbeispielen ergänzt."
+    ],
+    "4.1.0": [
+      "Integrierte lokale Mock-Server und einen Rich-Text-Dokumentationseditor für Sammlungen und Anfragen eingeführt.",
+      "Globale Verwaltung von Client-Zertifikaten, Suche in der Umgebungsauswahl und Sortieren von Variablen per Drag-and-Drop hinzugefügt.",
+      "Autorisierungs-Header davor geschützt, bei HTTP-Weiterleitungen an fremde Server übertragen zu werden."
+    ]
+  }
+}

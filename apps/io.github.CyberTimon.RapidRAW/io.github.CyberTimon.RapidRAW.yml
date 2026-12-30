@@ -1,0 +1,162 @@
+app-id: io.github.CyberTimon.RapidRAW
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: rapidraw
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/node24/bin:/usr/lib/sdk/rust-stable/bin
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: rapidraw
+    buildsystem: simple
+    build-options:
+      env:
+        HOME: /run/build/rapidraw
+        XDG_CACHE_HOME: /run/build/rapidraw/flatpak-node/cache
+        npm_config_cache: /run/build/rapidraw/flatpak-node/npm-cache
+        npm_config_offline: "true"
+        npm_config_nodedir: /usr/lib/sdk/node24
+        NODE_OPTIONS: --max-old-space-size=6144
+        CARGO_HOME: /run/build/rapidraw/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "thin"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+        RAPIDRAW_RUNTIME_DIR: /run/build/rapidraw/runtime-libs
+    build-commands:
+      # Updates are managed by Flatpak; disable startup GitHub release check by default
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        patches = [
+            (
+                "src-tauri/src/app/settings.rs",
+                "check_for_updates: Some(true),",
+                "check_for_updates: Some(false),",
+            ),
+            (
+                "src/components/panel/MainLibrary.tsx",
+                "const checkForUpdates = props.appSettings?.checkForUpdates ?? true;",
+                "const checkForUpdates = props.appSettings?.checkForUpdates ?? false;",
+            ),
+            (
+                "src/components/panel/SettingsPanel.tsx",
+                "checked={appSettings?.checkForUpdates ?? true}",
+                "checked={appSettings?.checkForUpdates ?? false}",
+            ),
+        ]
+        for path_str, old, new in patches:
+            p = Path(path_str)
+            src = p.read_text(encoding="utf-8")
+            assert old in src, f"Patch target not found in {path_str}"
+            p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        PY
+      - rm -f src-tauri/rust-toolchain.toml
+      - npm ci --offline --ignore-scripts --cache=/run/build/rapidraw/flatpak-node/npm-cache
+      - npm run build
+      - cargo build --release --locked --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
+      - install -Dm755 src-tauri/target/release/RapidRAW /app/libexec/RapidRAW
+      - install -Dm755 rapidraw.sh /app/bin/rapidraw
+      - mkdir -p /app/lib/RapidRAW
+      - cp -a src-tauri/resources /app/lib/RapidRAW/resources
+      - cp -a src-tauri/lensfun_db /app/lib/RapidRAW/lensfun_db
+      - test -f /app/lib/RapidRAW/resources/libonnxruntime.so
+      - test -f /app/lib/RapidRAW/resources/libonnxruntime_providers_webgpu.so
+      - test -d /app/lib/RapidRAW/resources/ffmpeg
+      - test -d /app/lib/RapidRAW/lensfun_db
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+    sources:
+      - type: archive
+        url: https://github.com/CyberTimon/RapidRAW/archive/refs/tags/v1.7.5.tar.gz
+        sha256: 44460b204253aeeb141dd50d5cc9ec31cc3fb712fbe61aff5ef0626901e1e39a
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/CyberTimon/RapidRAW/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/CyberTimon/RapidRAW/archive/refs/tags/" + .tag_name + ".tar.gz"'
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/onnxruntimes-v1.24.4/libonnxruntime-1.25.1-linux-x86_64.so?download=true
+        sha256: 7a7c63fec274e9577477a0158a03a205e3ed9320b032a2df2b2a01b6ae1d3b94
+        dest: runtime-libs
+        dest-filename: libonnxruntime-1.25.1-linux-x86_64.so
+        only-arches:
+          - x86_64
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-linux-x86_64.so?download=true
+        sha256: 5b711b9dcececc2d08ffb33d3847df4c7d24804c2d1ff93aa26d2d11891c9916
+        dest: runtime-libs
+        dest-filename: libonnxruntime-providers-webgpu-linux-x86_64.so
+        only-arches:
+          - x86_64
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/ffmpeg-v9.0.2-lean/ffmpeg-linux-x86_64.tar.xz?download=true
+        sha256: 267e0e55eac67ed2e130700e03bd68391364a3b2e735d7c19731b4b3c0464461
+        dest: runtime-libs
+        dest-filename: ffmpeg-linux-x86_64.tar.xz
+        only-arches:
+          - x86_64
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/onnxruntimes-v1.24.4/libonnxruntime-1.25.1-linux-aarch64.so?download=true
+        sha256: e34095ad2791f1f05ed17324ede7873b4fdb4c136b3ba3f1dd5093d2e76d4192
+        dest: runtime-libs
+        dest-filename: libonnxruntime-1.25.1-linux-aarch64.so
+        only-arches:
+          - aarch64
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/onnxruntimes-v1.24.4/libonnxruntime-providers-webgpu-linux-aarch64.so?download=true
+        sha256: f883094e682f385177cc1ff536005166d18dea8647daeb3d4ae0d030f0fce659
+        dest: runtime-libs
+        dest-filename: libonnxruntime-providers-webgpu-linux-aarch64.so
+        only-arches:
+          - aarch64
+
+      - type: file
+        url: https://huggingface.co/CyberTimon/RapidRAW-Models/resolve/main/ffmpeg-v9.0.2-lean/ffmpeg-linux-aarch64.tar.xz?download=true
+        sha256: cc966e19104c6099d909522188de918c432cfd2e84907023672b2ec5eba5b071
+        dest: runtime-libs
+        dest-filename: ffmpeg-linux-aarch64.tar.xz
+        only-arches:
+          - aarch64
+
+      - node-sources.json
+
+      - cargo-sources.json
+
+      - type: file
+        path: rapidraw.sh
+
+      - type: file
+        path: io.github.CyberTimon.RapidRAW.desktop
+
+      - type: file
+        path: io.github.CyberTimon.RapidRAW.metainfo.xml
+
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,36 @@
+{
+  "summary": "Découvrez, téléchargez et exécutez des LLM locaux en toute confidentialité sur votre ordinateur",
+  "description": [
+    "LM Studio est une application de bureau qui permet de découvrir, télécharger et exécuter des grands modèles de langage à poids ouverts directement sur votre matériel, sans compte cloud.",
+    "Discutez hors ligne et en privé avec des modèles GGUF propulsés par llama.cpp, comparez vos conversations côte à côte en vue scindée, examinez le raisonnement et la vitesse de génération, et connectez des outils externes grâce à la prise en charge intégrée du Model Context Protocol (MCP).",
+    "Conçue pour les particuliers comme pour les développeurs, LM Studio inclut un serveur API REST local compatible OpenAI avec traitement par lots continu, des préréglages de chargement par modèle, des indicateurs de compatibilité matérielle et l'accès chiffré LM Link entre vos appareils."
+  ],
+  "captions": [
+    "Vue scindée côte à côte exécutant des modèles locaux avec affichage du raisonnement",
+    "Espace de discussion en mode sombre avec sélecteur de modèle et suivi mémoire en direct",
+    "Éditeur de configuration de serveur MCP intégré pour relier vos modèles locaux à des outils externes"
+  ],
+  "releases": {
+    "0.4.32-3": [
+      "Stabilité améliorée des connexions LM Link lors d'interruptions réseau temporaires.",
+      "Prise en charge de l'analyse du raisonnement et des appels d'outils DeepSeek V4.1 ainsi que des modèles d'outils NemoChonk.",
+      "Sélection automatique de Flash Attention et du mode de chargement pour llama.cpp, avec paramètres d'échantillonnage GGUF fournis par le modèle.",
+      "Téléchargements Hugging Face plus fiables grâce à la reconnexion automatique des transferts bloqués et correction de la saisie IME."
+    ],
+    "0.4.31-1": [
+      "Amélioration du déchargement GPU par défaut pour les modèles GGUF à tables en lecture différée, dont Qwen4 35B-A3B.",
+      "Correction des réglages de raisonnement propres aux modèles écrasés par les valeurs du moteur et suppression d'une fuite d'animation au défilement."
+    ],
+    "0.4.30-2": [
+      "Ajout de l'échange de clés post-quantique entre appareils LM Link à jour et amélioration de la réactivité dans le chat, la bibliothèque et la recherche de modèles.",
+      "Estimations mémoire affinées pour les modèles GGUF et correction des retéléchargements inutiles de moteurs d'inférence au démarrage."
+    ],
+    "0.4.29-2": [
+      "Refonte de la recherche de modèles en pleine page avec filtres de format, de compatibilité matérielle et de tri dans la barre latérale gauche.",
+      "Ajout de la sélection du moteur et de la version par modèle dans les paramètres de chargement et refonte de la vue réseau LM Link."
+    ],
+    "0.4.28-2": [
+      "Correction de l'analyse des modèles de conversation pour Flint et résolution d'un problème de redémarrage après mise à jour."
+    ]
+  }
+}

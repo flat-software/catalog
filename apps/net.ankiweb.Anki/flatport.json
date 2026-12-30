@@ -1,0 +1,39 @@
+{
+  "id": "net.ankiweb.Anki",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "net.ankiweb.Anki.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Qt6 Wayland scaling, bundled mpv audio playback, and automatic updates. Syncs decks with AnkiWeb while keeping your collection inside a strict sandbox without broad home folder access.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativer Qt6-Wayland-Skalierung, integriertem mpv für Audiokarten und automatischen Updates. Synchronisiert Stapel mit AnkiWeb und schützt deine Sammlung in einer strengen Sandbox ohne breiten Zugriff auf den persönlichen Ordner.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con escalado nativo de Qt6 en Wayland, reproducción de audio con mpv integrada y actualizaciones automáticas. Sincroniza mazos con AnkiWeb manteniendo tu colección dentro de un entorno aislado estricto sin acceso amplio a tu carpeta personal.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec mise à l'échelle Qt6 native sous Wayland, lecture audio mpv intégrée et mises à jour automatiques. Synchronise vos paquets avec AnkiWeb tout en isolant votre collection dans un bac à sable strict sans accès étendu au dossier personnel.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けに Flatport でソースからビルドされ、ネイティブ Qt6 Wayland スケーリング、内蔵 mpv による音声再生、自動アップデートに対応します。広範なホームフォルダ権限を与えずに厳格なサンドボックス内でコレクションを保護しながら AnkiWeb と同期できます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스 코드부터 직접 빌드되어 네이티브 Qt6 Wayland 화면 배율, 내장 mpv 오디오 재생, 자동 업데이트를 제공합니다. 광범위한 홈 폴더 접근 없이 엄격한 샌드박스 안에서 컬렉션을 안전하게 보관하면서 AnkiWeb과 덱을 동기화합니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源码构建，支持原生 Qt6 Wayland 缩放、内置 mpv 音频播放与自动更新。在严格沙盒中隔离保护你的牌组集合，无需广泛的个人主目录权限即可与 AnkiWeb 同步。"
+    },
+    "screenshots": [
+      "screenshots/01-decks-light.png",
+      "screenshots/02-review-light.png",
+      "screenshots/03-decks-dark.png",
+      "screenshots/04-review-dark.png"
+    ]
+  }
+}
