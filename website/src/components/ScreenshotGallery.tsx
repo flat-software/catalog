@@ -58,16 +58,24 @@ const ScrollTrack = tiwi.div`
 
 const Slide = tiwi.div`
   relative
+  flex
   size-full
   shrink-0
   basis-full
+  items-center
+  justify-center
+  overflow-hidden
+  rounded-[8px]
   snap-center
   snap-always
 `;
 
 const StageImage = tiwi.img`
-  size-full
-  object-contain
+  max-h-full
+  max-w-full
+  w-auto
+  h-auto
+  rounded-[8px]
   cursor-zoom-in
   select-none
 `;
@@ -79,6 +87,7 @@ const VideoPosterSurface = tiwi.div`
   items-center
   justify-center
   overflow-hidden
+  rounded-[8px]
   bg-zinc-950
   cursor-pointer
 `;
@@ -475,13 +484,25 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
     setPlaying(true);
   };
 
+  const videoAspect = video.width && video.height ? video.width / video.height : 16 / 9;
+  const videoAspectCss =
+    video.width && video.height ? `${video.width} / ${video.height}` : "16 / 9";
+  const lightboxFrameStyle =
+    variant === "lightbox"
+      ? ({
+          aspectRatio: videoAspectCss,
+          "--video-ar": String(videoAspect),
+        } as React.CSSProperties)
+      : undefined;
+
   if (playing) {
     return (
       <div
+        style={lightboxFrameStyle}
         className={
           variant === "lightbox"
-            ? "flex items-center justify-center max-h-[82vh] max-w-[92vw] sm:max-w-[84vw]"
-            : "flex size-full items-center justify-center bg-black"
+            ? "flex h-auto w-[min(92vw,calc(82vh*var(--video-ar)))] sm:w-[min(84vw,calc(82vh*var(--video-ar)))] max-h-[82vh] items-center justify-center overflow-hidden rounded-xl bg-black shadow-2xl"
+            : "flex size-full items-center justify-center overflow-hidden rounded-[8px] bg-black"
         }
         onClick={(e) => e.stopPropagation()}
       >
@@ -494,8 +515,8 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
           aria-label={caption}
           className={
             variant === "lightbox"
-              ? "max-h-[82vh] max-w-[92vw] sm:max-w-[84vw] rounded-xl bg-black shadow-2xl"
-              : "size-full object-contain bg-black"
+              ? "size-full rounded-xl object-contain bg-black"
+              : "size-full rounded-[8px] object-contain bg-black"
           }
         />
       </div>
@@ -505,9 +526,10 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
   return (
     <VideoPosterSurface
       onClick={startPlayback}
+      style={lightboxFrameStyle}
       className={
         variant === "lightbox"
-          ? "aspect-[16/9] max-h-[82vh] w-[min(92vw,72rem)] rounded-xl shadow-2xl ring-1 ring-white/10"
+          ? "h-auto! w-[min(92vw,calc(82vh*var(--video-ar)))]! sm:w-[min(84vw,calc(82vh*var(--video-ar)))]! max-h-[82vh] rounded-xl! shadow-2xl ring-1 ring-white/10"
           : undefined
       }
     >
@@ -517,7 +539,7 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
           alt={caption}
           draggable={false}
           loading={isActive ? "eager" : "lazy"}
-          className="size-full object-contain select-none"
+          className="size-full rounded-[8px] object-contain select-none"
         />
       ) : null}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-black/15 to-black/25" />
