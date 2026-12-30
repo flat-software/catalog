@@ -332,6 +332,7 @@ jobs:
           merge-multiple: true
 
       - name: Publish signed OSTree repository to R2
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -367,6 +368,7 @@ jobs:
           fi
           rm -rf "$STATE_DIR"
 
+          git config --global --add safe.directory "$PWD"
           SOURCE_GEN="$(git rev-list --count HEAD)"
           SOURCE_SHA="${{ github.sha }}"
           LATEST_MAIN_DIR="/tmp/catalog-main"
