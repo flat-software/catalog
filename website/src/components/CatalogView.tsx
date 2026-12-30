@@ -930,9 +930,9 @@ export const CatalogView: FC<CatalogViewProps> = ({
         {isHomePreview && filteredApps.length > HOME_APP_LIMIT ? (
           <BrowseFooter>
             <Button
-              variant="solid"
+              variant="outline"
               size="lg"
-              className="gap-2 px-5"
+              className="gap-2 border-0 bg-panel px-5 text-ink shadow-[var(--surface-shadow)] hover:bg-(--hover-panel) hover:shadow-[var(--surface-shadow-hover)]"
               render={<Link to="/browse" />}
             >
               <span>
