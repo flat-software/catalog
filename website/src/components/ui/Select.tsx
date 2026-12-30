@@ -58,8 +58,8 @@ const SelectPopup = tiwi(BaseSelect.Popup)`
   overflow-hidden
   rounded-[10px]
   border
-  border-stone-200/90
-  bg-white/95
+  border-rule
+  bg-panel
   p-1
   shadow-dialog
   backdrop-blur-md
@@ -73,8 +73,6 @@ const SelectPopup = tiwi(BaseSelect.Popup)`
   data-ending-style:opacity-0
   data-ending-style:duration-100
   data-ending-style:ease-in
-  dark:border-zinc-800
-  dark:bg-zinc-900/95
 `;
 
 const SelectList = tiwi(BaseSelect.List)`
@@ -98,11 +96,11 @@ const SelectItemRow = tiwi(BaseSelect.Item)`
   select-none
   cursor-pointer
   transition-colors
-  data-highlighted:bg-stone-100
+  data-highlighted:bg-coral-50
   data-highlighted:text-zinc-950
   data-selected:text-zinc-950
   dark:text-zinc-300
-  dark:data-highlighted:bg-zinc-800
+  dark:data-highlighted:bg-coral-500/10
   dark:data-highlighted:text-zinc-50
   dark:data-selected:text-zinc-50
 `;

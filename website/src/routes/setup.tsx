@@ -3,6 +3,7 @@ import {createFileRoute} from "@tanstack/react-router";
 import {Download, KeyRound} from "lucide-react";
 import tiwi from "tiwi";
 import {CopyCommand} from "../components/CopyCommand";
+import {GuideHeader} from "../components/GuideHeader";
 import {Page} from "../components/Page";
 import {Button} from "../components/ui/Button";
 import {SITE_ORIGIN} from "../data/types";
@@ -34,28 +35,23 @@ const Lead = tiwi.p`
 
 const Card = tiwi.section`
   relative
-  mt-9
-  border-t
-  border-rule
-  pt-7
-  sm:pl-14
+  surface mt-5 p-5 sm:p-7 sm:pl-20
 `;
 
 const StepBadge = tiwi.span`
   shrink-0
   text-accent
   font-medium
-  text-lg
-  tracking-tight
-  sm:absolute
-  sm:left-0
+  inline-flex size-8 items-center justify-center rounded-lg
+  bg-coral-600/10 text-sm tracking-tight
+  sm:absolute sm:left-7
   before:content-['0']
 `;
 
 const StepHeading = tiwi.h2`
   section-title
   flex
-  items-baseline
+  items-center
   gap-3
 `;
 
@@ -68,7 +64,7 @@ const CommandRow = tiwi.div`
 `;
 
 const KeyBox = tiwi.div`
-  mt-5
+  well mt-5 p-4
   space-y-3
   text-[13px]
   [overflow-wrap:anywhere]
@@ -85,14 +81,16 @@ function SetupPage() {
 
   return (
     <Page layout="guide">
-      <Title>
-        <Trans>Install Flatport</Trans>
-      </Title>
-      <Lead>
-        <Trans>
-          Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub.
-        </Trans>
-      </Lead>
+      <GuideHeader illustration="parcel">
+        <Title>
+          <Trans>Install Flatport</Trans>
+        </Title>
+        <Lead>
+          <Trans>
+            Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub.
+          </Trans>
+        </Lead>
+      </GuideHeader>
 
       <Card>
         <StepHeading>
@@ -164,7 +162,7 @@ function SetupPage() {
 
       <Card>
         <div className="flex items-center gap-2 text-lg tracking-tight font-semibold">
-          <KeyRound size={20} className="text-accent sm:absolute sm:left-0" />
+          <KeyRound size={20} className="shrink-0 text-accent sm:absolute sm:left-8" />
           <span>
             <Trans>Technical Details &amp; Signing Keys</Trans>
           </span>

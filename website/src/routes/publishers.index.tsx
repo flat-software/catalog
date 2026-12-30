@@ -3,6 +3,7 @@ import {createFileRoute, Link} from "@tanstack/react-router";
 import {Cpu} from "lucide-react";
 import tiwi from "tiwi";
 import {AppIcon} from "../components/AppIcon";
+import {GuideHeader} from "../components/GuideHeader";
 import {Page} from "../components/Page";
 import {SITE_ORIGIN} from "../data/types";
 import {CATEGORY_LABELS, TIER_LABELS} from "../lib/i18n";
@@ -24,10 +25,6 @@ export const Route = createFileRoute("/publishers/")({
   component: PublishersPage,
 });
 
-const HeaderBlock = tiwi.header`
-  max-w-2xl
-`;
-
 const Title = tiwi.h1`
   display-title
 `;
@@ -38,12 +35,11 @@ const Lead = tiwi.p`
 
 const Grid = tiwi.section`
   app-grid
-  mt-10
+  mt-5
 `;
 
 const Card = tiwi.article`
-  list-entry
-  group
+  product-card
   flex
   flex-col
   justify-between
@@ -76,7 +72,7 @@ const PubName = tiwi.h2`
 `;
 
 const FooterRow = tiwi.div`
-  mt-3
+  mt-4 border-t border-rule pt-3
   flex
   flex-wrap
   items-center
@@ -92,7 +88,7 @@ function PublishersPage() {
 
   return (
     <Page layout="directory">
-      <HeaderBlock>
+      <GuideHeader illustration="shop">
         <Title>
           <Trans>Publishers</Trans>
         </Title>
@@ -101,7 +97,7 @@ function PublishersPage() {
             Browse the independent developers, open-source teams, and companies behind the apps in Flatport.
           </Trans>
         </Lead>
-      </HeaderBlock>
+      </GuideHeader>
 
       <Grid>
         {publishers.map((pub) => (
@@ -109,7 +105,7 @@ function PublishersPage() {
             key={pub.slug}
             to="/publishers/$slug"
             params={{slug: pub.slug}}
-            className="block h-full"
+            className="block h-full min-w-0 rounded-2xl"
           >
             <Card>
               <div>

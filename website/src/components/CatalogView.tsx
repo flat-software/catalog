@@ -3,7 +3,6 @@ import {Link, useNavigate} from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpDown,
-  BadgeCheck,
   BookOpen,
   BriefcaseBusiness,
   CodeXml,
@@ -27,10 +26,8 @@ import {
 import {type FC, type ReactNode, useCallback, useEffect, useMemo, useRef} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "./AppCard";
-import {AppIcon} from "./AppIcon";
 import {Harbor} from "./Harbor";
 import {Page} from "./Page";
-import {TierBadge} from "./TierBadge";
 import {Button, ButtonBase} from "./ui/Button";
 import {Select, SelectItem} from "./ui/Select";
 import {
@@ -51,7 +48,6 @@ import {
   toCategorySlug,
 } from "../lib/catalogRoutes";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
-import {formatShortVersion} from "../lib/version";
 
 export interface CatalogViewProps {
   readonly data: CatalogIndexPayload;
@@ -73,28 +69,42 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "Desktop Apps": Monitor,
 };
 
+const CATEGORY_COLORS: Record<string, string> = {
+  "Media & Audio": "text-[#b84e72] dark:text-[#ef97b5]",
+  "Design & Photo": "text-[#ce6048] dark:text-[#ff9277]",
+  "Developer Tools": "text-[#6761ac] dark:text-[#aba4fa]",
+  Productivity: "text-[#ac701d] dark:text-[#edb65f]",
+  "Internet & Mail": "text-[#347a9d] dark:text-[#7fc3e5]",
+  Communication: "text-[#277e77] dark:text-[#70cbbd]",
+  Utilities: "text-[#687489] dark:text-[#a3afc3]",
+  "Reading & Notes": "text-[#a66b3d] dark:text-[#e1ab78]",
+  Games: "text-[#92589a] dark:text-[#d599df]",
+  "Desktop Apps": "text-[#497958] dark:text-[#94cba6]",
+};
+
 const Hero = tiwi.section`
-  relative grid items-center gap-3 pt-3 pb-7 sm:py-11
-  md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.15fr_1fr]
+  surface harbor-banner relative isolate mt-5 flex items-center overflow-hidden
+  rounded-[1.375rem] p-5 pb-[50%] sm:mt-7 sm:p-8 sm:pb-[48%]
+  md:min-h-[min(28vw,22rem)] md:py-8 lg:px-10 xl:px-12
 `;
 
 const HeroTitle = tiwi.h1`
-  display-title mt-2 sm:mt-4 md:text-[clamp(2rem,3.4vw,2.75rem)]!
+  display-title mt-3 text-[1.875rem] text-[#1c3147] dark:text-[#fff6e6]
+  sm:text-[clamp(2rem,3.5vw,2.75rem)]!
 `;
 
 const HeroSubtitle = tiwi.p`
-  mt-4 max-w-[56ch] text-[15px] leading-[1.6] text-muted lg:text-base
+  mt-3 max-w-[55ch] text-[15px] leading-[1.6] text-[#53565b] dark:text-[#cacbde] lg:text-base
 `;
 
 const HeroActions = tiwi.div`
-  mt-5 flex flex-wrap items-center gap-x-5 gap-y-4 text-[13px] font-medium
-  max-sm:justify-center max-sm:[&_a:first-child]:w-full sm:mt-6
-  [&_a:not(:first-child)]:inline-flex [&_a]:items-center [&_a]:gap-1.5
+  mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-[13px] font-medium
+  max-sm:justify-center max-sm:[&>a]:w-full sm:mt-6
+  [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5
 `;
 
 const StatsRow = tiwi.div`
-  flex flex-wrap items-center gap-4 text-[13px] font-medium text-muted
-  max-sm:min-h-20 max-sm:max-w-[55%] max-sm:flex-col max-sm:items-start max-sm:justify-center max-sm:gap-1
+  inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-muted
 `;
 
 const StatItem = tiwi.div`
@@ -106,8 +116,8 @@ const StatValue = tiwi.span`
 `;
 
 const CatalogLayout = tiwi.div`
-  grid grid-cols-1 items-start gap-3 border-t border-rule pt-3
-  lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 lg:pt-8
+  mt-4 grid grid-cols-1 items-start gap-4
+  lg:mt-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6
 `;
 
 const SearchRow = tiwi.div`
@@ -119,7 +129,7 @@ const SearchBox = tiwi.div`
 `;
 
 const SearchInput = tiwi.input`
-  h-10 w-full rounded-lg border border-rule bg-panel pl-10 pr-9
+  h-11 w-full rounded-xl border border-rule bg-panel hover:border-(--hover-rule) pl-10 pr-9
   text-base text-ink text-ellipsis placeholder:text-sm placeholder:text-muted transition-shadow
   focus:border-coral-500 focus:outline-none focus:ring-3 focus:ring-coral-500/15
   sm:text-sm [&::-webkit-search-cancel-button]:hidden
@@ -131,12 +141,12 @@ const ClearSearch = tiwi(ButtonBase)`
 
 const FilterGroup = tiwi.div`
   flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-muted
-  lg:mt-4 lg:flex-col lg:items-stretch lg:border-t lg:border-rule lg:pt-4
+  mt-2 lg:flex-col lg:items-stretch lg:border-t lg:border-rule lg:pt-2
 `;
 
 const FilterToggle = tiwi(ButtonBase)`
   gap-2 rounded-md py-2 font-medium hover:text-ink aria-pressed:text-accent
-  lg:justify-start! lg:px-2.5 lg:hover:bg-wash
+  lg:justify-start! lg:px-2.5 lg:hover:bg-wash [&>svg]:shrink-0 after:shrink-0
   after:ml-auto after:h-4 after:w-6 after:rounded-full after:bg-stone-300 dark:after:bg-zinc-600
   after:[background-image:radial-gradient(circle_at_8px_center,white_5px,transparent_6px)]
   aria-pressed:after:bg-coral-600 dark:aria-pressed:after:bg-coral-600 aria-pressed:after:rotate-180
@@ -215,20 +225,20 @@ const CategoryBar = tiwi.div`
 `;
 
 const TierBar = tiwi.div`
-  tier-list flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5
+  tier-list flex max-w-full flex-wrap items-center rounded-xl border border-rule bg-wash p-1 max-sm:grow max-sm:justify-between
 `;
 
 const ResultsHeader = tiwi.div`
-  mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-2
+  mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border [&_button]:border-rule [&_button]:bg-panel
   text-[13px] font-medium text-muted
 `;
 
 const DiscoverySection = tiwi.section`
-  mt-8 border-b border-rule pb-6
+  mt-6
 `;
 
 const DiscoveryHeader = tiwi.div`
-  mb-5 flex flex-wrap items-center justify-between gap-2
+  mb-3 flex flex-wrap items-center justify-between gap-2
 `;
 
 const DiscoveryTitleRow = tiwi.div`
@@ -236,7 +246,7 @@ const DiscoveryTitleRow = tiwi.div`
 `;
 
 const DiscoverySubtitle = tiwi.span`
-  hidden sm:inline text-[13px] text-muted
+  hidden xl:inline text-[13px] text-muted
 `;
 
 const DiscoveryActionBtn = tiwi(ButtonBase)`
@@ -244,15 +254,11 @@ const DiscoveryActionBtn = tiwi(ButtonBase)`
 `;
 
 const DiscoveryGrid = tiwi.div`
-  grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3
-`;
-
-const DiscoveryCard = tiwi.article`
-  group flex h-full flex-col gap-3
+  recent-apps grid grid-cols-1 gap-4 md:grid-cols-3
 `;
 
 const EmptyState = tiwi.div`
-  border-t border-rule py-16 text-center
+  surface py-16 text-center
 `;
 
 const TIER_ORDER: Record<TierBadgeId, number> = {
@@ -451,7 +457,8 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
   return (
     <Page>
       <Hero>
-        <div>
+        <Harbor />
+        <div className="relative min-w-0 md:w-[57%] xl:w-[56%]">
           <StatsRow>
             <StatItem>
               <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
@@ -473,7 +480,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
           <HeroTitle>
             <Trans>
               Trusted Linux desktop apps,{" "}
-              <span className="text-zinc-600 dark:text-zinc-400">tested on real hardware.</span>
+              <span className="text-[#b44936] dark:text-coral-400">tested on real hardware.</span>
             </Trans>
           </HeroTitle>
 
@@ -488,7 +495,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
             <Button
               variant="primary"
               size="md"
-              className="gap-2"
+              className="gap-2 max-sm:px-2 max-sm:text-[13px]"
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
             >
               <Download size={15} />
@@ -496,30 +503,29 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
                 <Trans>Add Flatport Repository</Trans>
               </span>
             </Button>
-            <Link to="/tiers" className="hover:text-accent">
-              <Trans>How tiers work</Trans>
-              <ArrowRight size={14} />
-            </Link>
-            <Link to="/setup" className="text-muted hover:text-ink">
-              <Terminal size={15} />
-              <Trans>Terminal setup</Trans>
-            </Link>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 max-sm:justify-center">
+              <Link to="/tiers" className="hover:text-accent">
+                <Trans>How tiers work</Trans>
+                <ArrowRight size={14} />
+              </Link>
+              <Link to="/setup" className="text-muted hover:text-ink">
+                <Terminal size={15} />
+                <Trans>Terminal setup</Trans>
+              </Link>
+            </div>
           </HeroActions>
-        </div>
-        <div className="max-md:absolute max-md:right-0 max-md:top-3 max-md:w-[45%] max-md:max-w-40 sm:max-md:top-2 sm:max-md:w-32">
-          <Harbor />
         </div>
       </Hero>
 
       <CatalogLayout>
-        <aside className="min-w-0">
+        <aside className="min-w-0 lg:surface lg:p-2.5">
           <CategoryBar ref={categoryBar}>
             <CatalogFilterLink
               target={allCategoriesTarget}
               search={cleanSearch}
               active={resolvedCategory === "all"}
             >
-              <LayoutGrid size={16} />
+              <LayoutGrid size={17} className="text-coral-600 dark:text-coral-500" />
               <Trans>All Categories</Trans>
             </CatalogFilterLink>
             {categories.map((cat) => {
@@ -529,7 +535,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
               const isActive = resolvedCategory === cat;
               return (
                 <CatalogFilterLink key={cat} target={target} search={cleanSearch} active={isActive}>
-                  <Icon size={16} />
+                  <Icon size={17} className={CATEGORY_COLORS[cat]} />
                   {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
                 </CatalogFilterLink>
               );
@@ -622,51 +628,9 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
               </DiscoveryHeader>
 
               <DiscoveryGrid>
-                {recentlyUpdatedApps.map((app) => {
-                  const localizedName = app.names?.[locale] ?? app.name;
-                  const localizedSummary = app.summaries[locale] ?? app.summary;
-                  return (
-                    <Link
-                      key={app.id}
-                      to="/apps/$appId"
-                      params={{appId: app.slug}}
-                      className="block h-full rounded-sm"
-                    >
-                      <DiscoveryCard>
-                        <div className="flex items-center gap-3.5">
-                          <AppIcon src={app.icon_path} name={localizedName} size="md" />
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1">
-                              <h3 className="text-[16px] font-semibold tracking-tight group-hover:underline underline-offset-4">
-                                {localizedName}
-                              </h3>
-                              {app.developer_approved ? (
-                                <span className="shrink-0 text-muted" title={t`Developer Approved`}>
-                                  <BadgeCheck size={14} />
-                                </span>
-                              ) : null}
-                            </div>
-                            <p className="truncate text-[13px] text-muted">
-                              {app.developer || app.id}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="line-clamp-2 text-sm leading-[1.5] text-zinc-600 dark:text-zinc-300">
-                          {localizedSummary}
-                        </p>
-                        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                          <TierBadge tier={app.badge} />
-                          {app.latest_version ? (
-                            <span title={`v${app.latest_version}`}>
-                              v{formatShortVersion(app.latest_version)}
-                            </span>
-                          ) : null}
-                          <span className="ml-auto">{app.latest_release_date ?? ""}</span>
-                        </div>
-                      </DiscoveryCard>
-                    </Link>
-                  );
-                })}
+                {recentlyUpdatedApps.map((app) => (
+                  <AppCard key={app.id} app={app} recent />
+                ))}
               </DiscoveryGrid>
             </DiscoverySection>
           ) : null}
@@ -721,7 +685,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
           </ResultsHeader>
 
           {filteredApps.length > 0 ? (
-            <section className="app-grid">
+            <section className="app-grid lg:max-[72rem]:grid-cols-2">
               {filteredApps.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}

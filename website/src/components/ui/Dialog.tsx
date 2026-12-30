@@ -106,8 +106,8 @@ export const DialogHeader = tiwi.div`
   gap-3
   px-4
   sm:px-6
-  pt-5
-  pb-3
+  py-4
+  border-b border-rule
 `;
 
 export const DialogBody = tiwi.div`
@@ -116,7 +116,7 @@ export const DialogBody = tiwi.div`
   overscroll-contain
   px-4
   sm:px-6
-  pb-6
+  py-5
 `;
 
 export const DialogFooter = tiwi.div`
@@ -125,6 +125,7 @@ export const DialogFooter = tiwi.div`
   gap-2
   border-t
   border-rule
+  bg-canvas/70
   px-4
   sm:px-6
   py-3

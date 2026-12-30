@@ -26,7 +26,7 @@ const Bar = tiwi.header`
   z-40
   border-b
   border-rule
-  bg-canvas/95
+  bg-panel/80 backdrop-saturate-150
   backdrop-blur-xl
 `;
 
@@ -54,8 +54,8 @@ const BrandLink = tiwi(Link)`
 
 const BrandWordmark = tiwi.span`
   text-[19px]
-  font-bold
-  tracking-[-0.05em]
+  font-semibold
+  tracking-[-0.03em]
 `;
 
 const Nav = tiwi.nav`
@@ -108,8 +108,9 @@ const SearchTrigger = tiwi(ButtonBase)`
   hover:bg-wash
   hover:text-ink
   lg:w-auto
-  lg:min-w-36
-  lg:bg-wash
+  lg:min-w-40
+  lg:border lg:border-rule lg:hover:border-(--hover-rule)
+  lg:bg-canvas/70
   lg:px-3
   lg:text-[13px]
 `;
@@ -122,7 +123,8 @@ const SearchKbd = tiwi.kbd`
   min-w-5
   items-center
   justify-center
-  rounded
+  rounded-md
+  border border-rule px-1.5
   bg-panel
   text-[11px]
   font-medium
@@ -220,7 +222,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               <span className="hidden lg:inline">
                 <Trans>Search…</Trans>
               </span>
-              <SearchKbd>/</SearchKbd>
+              <SearchKbd>⌘K</SearchKbd>
             </SearchTrigger>
 
             <Select<Locale>

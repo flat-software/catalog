@@ -65,7 +65,7 @@ const SplitGroup = tiwi.div`
   inline-flex
   h-11
   items-stretch
-  rounded-lg
+  rounded-xl ring-1 ring-black/10 dark:ring-white/10
   max-md:w-full
 `;
 
@@ -74,7 +74,7 @@ const PrimaryHalf = tiwi(ButtonBase)`
   h-full
   flex-1
   gap-2
-  rounded-l-lg
+  rounded-l-xl shadow-none!
   px-6
   text-sm
   font-semibold
@@ -85,7 +85,7 @@ const PrimaryHalf = tiwi(ButtonBase)`
 const SplitDivider = tiwi.span`
   w-px
   self-stretch
-  bg-coral-400
+  bg-[#c04c38]
   dark:bg-coral-600
 `;
 
@@ -93,7 +93,7 @@ const ChevronHalf = tiwi(ButtonBase)`
   action-primary
   h-full
   w-11
-  rounded-r-lg
+  rounded-r-xl shadow-none! data-popup-open:bg-coral-400
 `;
 
 const ChevronIcon = tiwi(ChevronDown)`
@@ -122,7 +122,7 @@ const FeedbackTooltip = tiwi.span`
   text-xs
   font-medium
   text-white
-  shadow-md
+  shadow-xs
   dark:bg-zinc-100
   dark:text-zinc-950
 `;
@@ -136,9 +136,7 @@ const ToggleRow = tiwi.div`
 `;
 
 const DrawerCard = tiwi.div`
-  border-t
-  border-rule
-  pt-4
+  well p-3
 `;
 
 const DrawerTrigger = tiwi(CollapsibleTrigger)`

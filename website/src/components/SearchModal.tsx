@@ -96,6 +96,7 @@ const InputRow = tiwi.div`
   gap-3
   border-b
   border-rule
+  focus-within:border-coral-500/60 focus-within:[&_svg:first-child]:text-accent
   px-5
   py-4
 `;
@@ -170,13 +171,13 @@ const ResultRow = tiwi(ButtonBase)`
   items-center
   justify-between
   gap-3
-  rounded-lg
+  rounded-xl border border-transparent
   px-2.5
   py-2.5
   text-left
   transition-colors
   ${{
-    active: `bg-wash text-ink`,
+    active: `border-coral-600/20 bg-coral-50 text-ink dark:bg-coral-500/10`,
     inactive: `text-zinc-800 hover:bg-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-800/40`,
   }}
 `;
@@ -255,6 +256,7 @@ const FooterBar = tiwi.div`
   gap-3
   border-t
   border-rule
+  bg-canvas/70
   px-5
   py-3
   text-xs
@@ -277,8 +279,8 @@ const Kbd = tiwi.kbd`
   inline-flex
   items-center
   justify-center
-  rounded
-  bg-wash
+  rounded border border-rule
+  bg-panel
   px-1.5
   py-0.5
   font-mono

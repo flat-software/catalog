@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import tiwi from "tiwi";
+import {GuideHeader} from "../components/GuideHeader";
 import {Page} from "../components/Page";
 import {TierBadge} from "../components/TierBadge";
 import {Button} from "../components/ui/Button";
@@ -42,16 +43,14 @@ const Lead = tiwi.p`
 `;
 
 const TierGrid = tiwi.div`
-  mt-10
+  mt-5 space-y-5
 `;
 
 const TierSection = tiwi.section`
   grid
   gap-x-7
-  border-t
-  border-rule
-  py-8
-  md:grid-cols-[12rem_minmax(0,1fr)]
+  surface p-5 sm:p-7
+  md:grid-cols-[11rem_minmax(0,1fr)]
 `;
 
 const TierTop = tiwi.div`
@@ -96,14 +95,11 @@ const BulletList = tiwi.ul`
   leading-relaxed
   text-zinc-600
   dark:text-zinc-300
-  [&_svg]:text-muted
+  [&_svg]:shrink-0 [&_svg]:text-[#2b8a82] dark:[&_svg]:text-[#80cabe]
 `;
 
 const BaselineSection = tiwi.section`
-  mt-3
-  border-t
-  border-rule
-  pt-9
+  surface mt-5 p-5 sm:p-7
 `;
 
 const BaselineEyebrow = tiwi.div`
@@ -132,13 +128,12 @@ const BaselineSubtitle = tiwi.p`
 const SafetyGrid = tiwi.div`
   mt-7
   grid
-  gap-x-10
-  gap-y-7
+  gap-3
   sm:grid-cols-2
 `;
 
 const SafetyTile = tiwi.div`
-  min-w-0
+  well min-w-0 p-4
 `;
 
 const SafetyTileHeader = tiwi.div`
@@ -150,7 +145,7 @@ const SafetyTileHeader = tiwi.div`
 const SafetyIconBox = tiwi.span`
   inline-flex
   shrink-0
-  text-muted
+  text-accent
 `;
 
 const SafetyTileTitle = tiwi.h3`
@@ -199,14 +194,16 @@ function TiersPage() {
 
   return (
     <Page layout="guide">
-      <Title>
-        <Trans>Validation Tiers</Trans>
-      </Title>
-      <Lead>
-        <Trans>
-          Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs.
-        </Trans>
-      </Lead>
+      <GuideHeader illustration="medal">
+        <Title>
+          <Trans>Validation Tiers</Trans>
+        </Title>
+        <Lead>
+          <Trans>
+            Every app on Flatport is tested on real Linux hardware and given a simple tier, so you can see at a glance how smoothly it runs and what permissions it needs.
+          </Trans>
+        </Lead>
+      </GuideHeader>
 
       <TierGrid>
         <TierSection>

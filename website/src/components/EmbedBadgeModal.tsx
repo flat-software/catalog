@@ -79,8 +79,7 @@ const SnippetBox = tiwi.div`
   flex
   items-start
   gap-2
-  rounded-lg
-  bg-wash
+  well
   p-3
 `;
 
