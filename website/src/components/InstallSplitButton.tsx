@@ -125,7 +125,7 @@ const FeedbackTooltip = tiwi.span`
   left-0
   md:left-auto
   md:right-0
-  z-30
+  z-40
   mt-2
   inline-flex
   items-center
@@ -138,7 +138,7 @@ const FeedbackTooltip = tiwi.span`
   text-xs
   font-medium
   text-white
-  shadow-xs
+  shadow-md
   dark:bg-zinc-100
   dark:text-zinc-950
 `;
@@ -191,17 +191,38 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
   const remoteAddCommand = formatFlatpakRemoteAddCommand(userOnly);
 
   const copyText = async (text: string, kind: Exclude<CopiedKind, null>) => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      // Fallback below for non-secure (HTTP) or restricted clipboard contexts
+    }
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
       setCopiedKind(kind);
       if (timeoutRef.current !== null) {
         window.clearTimeout(timeoutRef.current);
       }
       timeoutRef.current = window.setTimeout(() => {
         setCopiedKind(null);
-      }, 2000);
-    } catch {
-      // Clipboard API unavailable in non-secure contexts
+      }, 2200);
     }
   };
 

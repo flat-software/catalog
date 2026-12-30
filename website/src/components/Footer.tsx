@@ -79,7 +79,7 @@ export const Footer: FC = () => {
         </BrandCol>
 
         <LinksRow>
-          <FooterLink to="/">
+          <FooterLink to="/browse">
             <Trans>Catalog</Trans>
           </FooterLink>
           <FooterLink to="/publishers">
