@@ -109,6 +109,32 @@ jobs:
               exec /app/flatpak-external-data-checker --edit-only apps/${{ steps.resolve.outputs.app_id }}/${{ steps.resolve.outputs.manifest }}
             "
 
+      - name: Normalize metainfo and exclude shared modules
+        env:
+          APP_ID: ${{ steps.resolve.outputs.app_id }}
+        run: |
+          git checkout -- shared/ 2>/dev/null || true
+
+          METAINFO="apps/$APP_ID/$APP_ID.metainfo.xml"
+          if [ -n "$(git status --porcelain -- "$METAINFO")" ]; then
+            python3 - "$METAINFO" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          p = Path(sys.argv[1])
+          tree = ET.parse(p)
+          root = tree.getroot()
+          for rel in root.findall("./releases/release"):
+              rdesc = rel.find("description")
+              if rdesc is not None and len(list(rdesc)) == 0 and not (rdesc.text or "").strip():
+                  rel.remove(rdesc)
+          ET.indent(tree, space="  ")
+          p.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
+          PY
+            python3 tools/compile-i18n.py --app "$APP_ID"
+            python3 tools/sync-metainfo-custom.py --app "$APP_ID"
+          fi
+
       - name: Inspect manifest changes
         id: diff
         env:
