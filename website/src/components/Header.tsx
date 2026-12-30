@@ -100,10 +100,10 @@ const Actions = tiwi.div`
 `;
 
 const SearchTrigger = tiwi(ButtonBase)`
-  h-9
-  w-9
+  h-8
+  w-8
   gap-2
-  rounded-lg
+  rounded-[7px]
   text-muted
   hover:bg-wash
   hover:text-ink
@@ -111,8 +111,8 @@ const SearchTrigger = tiwi(ButtonBase)`
   lg:min-w-40
   lg:border lg:border-rule lg:hover:border-(--hover-rule)
   lg:bg-canvas/70
-  lg:px-3
-  lg:text-[13px]
+  lg:px-2.5
+  lg:text-xs
 `;
 
 const SearchKbd = tiwi.kbd`
@@ -249,6 +249,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
             <Button
               variant="ghost"
               size="icon"
+              className="size-8!"
               onClick={cycle}
               aria-label={t`Toggle dark mode`}
               title={t`Toggle dark mode`}
@@ -259,7 +260,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
             <Button
               variant="solid"
               size="sm"
-              className="max-lg:w-9 max-lg:px-0"
+              className="max-lg:w-8 max-lg:px-0"
               aria-label={t`Add Repo`}
               title={t`Add Repo`}
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
