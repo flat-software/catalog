@@ -12,9 +12,10 @@
   },
   "validation": {
     "badge": "pending",
-    "wayland": "native",
-    "sandbox": "strict",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
     "disclosures": [
+      "xwayland-required",
       "proprietary-extra-data"
     ]
   },
