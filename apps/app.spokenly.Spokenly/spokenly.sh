@@ -12,6 +12,7 @@ if [ -n "${WAYLAND_DISPLAY:-}" ] && /app/libexec/check-layer-shell; then
   export GDK_BACKEND=wayland
 elif [ -n "${DISPLAY:-}" ]; then
   export GDK_BACKEND=x11
+  export WEBKIT_DISABLE_DMABUF_RENDERER="${WEBKIT_DISABLE_DMABUF_RENDERER:-1}"
   unset WAYLAND_DISPLAY
 fi
 
