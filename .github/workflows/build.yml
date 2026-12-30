@@ -281,6 +281,9 @@ jobs:
   publish-ostree:
     needs: [detect, build-standard, build-custom]
     if: always() && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: publish-ostree
       cancel-in-progress: false
@@ -314,13 +317,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download built OSTree artifacts
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
-        uses: actions/download-artifact@v8
-        with:
-          path: built-artifacts
-          pattern: ostree-*
-
       - name: Download provenance artifacts
         if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
         uses: actions/download-artifact@v8
@@ -329,23 +325,9 @@ jobs:
           pattern: provenance-*
           merge-multiple: true
 
-      - name: Unpack built repos
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
-        run: |
-          mkdir -p unpacked
-          i=0
-          for tarfile in $(find built-artifacts -type f -name '*.tar' | sort); do
-            i=$((i + 1))
-            mkdir -p "unpacked/repo-$i"
-            tar -xf "$tarfile" -C "unpacked/repo-$i"
-            rm -f "$tarfile"
-          done
-          test "$i" -gt 0
-          ls -la unpacked
-          df -h / /hostfs/mnt || df -h
-
       - name: Publish signed OSTree repository to R2
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
@@ -405,9 +387,9 @@ jobs:
               [ -n "$r_trim" ] && ARGS+=(--delete-ref "$r_trim")
             done
           fi
-          for d in unpacked/repo-*/repo; do
-            [ -d "$d" ] && ARGS+=(--built-repo "$d")
-          done
+          if [ "${{ needs.detect.outputs.has_standard }}" = "true" ] || [ "${{ needs.detect.outputs.has_custom }}" = "true" ]; then
+            ARGS+=(--stream-github-run-id "${{ github.run_id }}" --github-repo "${{ github.repository }}")
+          fi
           python3 tools/publish-ostree.py "${ARGS[@]}"
           df -h / /hostfs/mnt || df -h
 

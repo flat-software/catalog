@@ -22,8 +22,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 COMMIT_MAP_FILENAME = "flatport-commit-map.json"
@@ -163,6 +167,154 @@ def pull_built_repos(
         if delete_imported:
             shutil.rmtree(src, ignore_errors=True)
     return imported
+
+
+class _StripAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Strip Authorization header when GitHub redirects artifact downloads to Azure Blob Storage."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None:
+            new_req.remove_header("Authorization")
+            new_req.remove_header("authorization")
+        return new_req
+
+
+def _download_file_with_retry(url: str, dest: Path, headers: dict[str, str], attempts: int = 4) -> None:
+    import time
+
+    opener = urllib.request.build_opener(_StripAuthRedirectHandler())
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with opener.open(req, timeout=300) as resp, dest.open("wb") as out:
+                shutil.copyfileobj(resp, out, length=1024 * 1024)
+            return
+        except Exception as exc:
+            if attempt == attempts:
+                raise
+            print(
+                f"Download failed for {dest.name} (attempt {attempt}/{attempts}): {exc}; retrying...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(5 * attempt)
+
+
+def import_single_tar_artifact(
+    tar_path: Path,
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    work_root: Path,
+    source_generation: int | None = None,
+    source_sha: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> int:
+    """Unpack one single-app OSTree .tar, import it, and immediately delete temporary files."""
+    unpack_dir = Path(tempfile.mkdtemp(prefix="ostree-unpack-", dir=work_root))
+    try:
+        with tarfile.open(tar_path, "r:*") as tf:
+            tf.extractall(unpack_dir)
+        repo_dir = unpack_dir / "repo"
+        if not (repo_dir / "config").is_file():
+            candidates = [p.parent for p in unpack_dir.rglob("config") if (p.parent / "objects").is_dir()]
+            repo_dir = candidates[0] if candidates else repo_dir
+        return pull_built_repos(
+            state_repo,
+            [repo_dir],
+            gpg_keys,
+            gpg_homedir,
+            delete_imported=True,
+            source_generation=source_generation,
+            source_sha=source_sha,
+            ref_generations=ref_generations,
+        )
+    finally:
+        shutil.rmtree(unpack_dir, ignore_errors=True)
+
+
+def stream_github_run_artifacts(
+    github_repo: str,
+    run_id: str,
+    github_token: str,
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    artifact_prefix: str = "ostree-",
+    source_generation: int | None = None,
+    source_sha: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> int:
+    """Download, unpack, import, and immediately delete GitHub Actions OSTree artifacts one by one."""
+    if not github_token:
+        raise RuntimeError("GITHUB_TOKEN is required for --stream-github-run-id")
+    headers = {
+        "Authorization": f"Bearer {github_token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "flatport-ostree-publisher/1.0",
+    }
+    artifacts: list[dict[str, object]] = []
+    page = 1
+    while True:
+        api_url = f"https://api.github.com/repos/{github_repo}/actions/runs/{run_id}/artifacts?per_page=100&page={page}"
+        req = urllib.request.Request(api_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        batch = payload.get("artifacts") or []
+        if not batch:
+            break
+        for art in batch:
+            name = str(art.get("name") or "")
+            if not art.get("expired") and name.startswith(artifact_prefix):
+                artifacts.append(art)
+        if len(batch) < 100:
+            break
+        page += 1
+
+    artifacts.sort(key=lambda a: str(a.get("name") or ""))
+    if not artifacts:
+        raise RuntimeError(f"No '{artifact_prefix}*' artifacts found for {github_repo} run {run_id}")
+
+    print(f"Streaming {len(artifacts)} '{artifact_prefix}*' artifact(s) one by one from run {run_id}...", flush=True)
+    scratch_base = state_repo.parent
+    scratch_base.mkdir(parents=True, exist_ok=True)
+    total_imported = 0
+
+    for idx, art in enumerate(artifacts, 1):
+        name = str(art["name"])
+        dl_url = str(art["archive_download_url"])
+        size_mb = int(art.get("size_in_bytes") or 0) / (1024 * 1024)
+        print(f"[{idx}/{len(artifacts)}] Streaming artifact {name} ({size_mb:.1f} MiB)...", flush=True)
+        with tempfile.TemporaryDirectory(prefix="ostree-stream-", dir=scratch_base) as td:
+            td_path = Path(td)
+            zip_path = td_path / f"{name}.zip"
+            _download_file_with_retry(dl_url, zip_path, headers=headers)
+            tar_paths: list[Path] = []
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                for member in zf.namelist():
+                    if member.endswith(".tar"):
+                        out_tar = td_path / Path(member).name
+                        with zf.open(member) as src_f, out_tar.open("wb") as dst_f:
+                            shutil.copyfileobj(src_f, dst_f, length=1024 * 1024)
+                        tar_paths.append(out_tar)
+            zip_path.unlink(missing_ok=True)
+            if not tar_paths:
+                raise RuntimeError(f"Artifact {name} contained no .tar archive")
+            for tar_path in tar_paths:
+                total_imported += import_single_tar_artifact(
+                    tar_path,
+                    state_repo,
+                    gpg_keys,
+                    gpg_homedir,
+                    work_root=td_path,
+                    source_generation=source_generation,
+                    source_sha=source_sha,
+                    ref_generations=ref_generations,
+                )
+                tar_path.unlink(missing_ok=True)
+    return total_imported
 
 
 def verify_repo_integrity(state_repo: Path, pub_keyring: Path | None) -> None:
@@ -911,6 +1063,22 @@ def run_self_test() -> int:
         assert rev_still_new == rev_before, "stale generation unexpectedly overwrote newer ref"
         assert ref_gens[ref]["generation"] == 20
 
+        # Verify streaming single-tar artifact import (used by --stream-github-run-id)
+        stream_src = tmp / "stream-src-repo"
+        init_repo(stream_src)
+        (tree / "files" / "hello.txt").write_text("streamed v3\n", encoding="utf-8")
+        run(["ostree", f"--repo={stream_src}", "commit", "-b", ref, str(tree)])
+        tar_path = tmp / "ostree-test.tar"
+        with tarfile.open(tar_path, "w") as tf:
+            tf.add(stream_src, arcname="repo")
+        stream_count = import_single_tar_artifact(
+            tar_path, repo, [fpr], str(gnupg), work_root=tmp,
+            source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+        )
+        assert stream_count == 1, f"expected streamed tar import count 1, got {stream_count}"
+        assert ref_gens[ref]["generation"] == 21
+        rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+
         update_repo_metadata(
             repo,
             [fpr],
@@ -986,6 +1154,8 @@ def main() -> int:
     parser.add_argument("--source-generation", type=int, default=None, help="Monotonic git commit count on main; prevents older parallel runs from overwriting newer published refs")
     parser.add_argument("--source-sha", default="", help="Source git commit SHA associated with --source-generation")
     parser.add_argument("--catalog-apps-dir", type=Path, default=None, help="Directory containing authoritative apps/*/flatport.json for AppStream FlatPort::* sync (defaults to repo apps/)")
+    parser.add_argument("--stream-github-run-id", default="", help="Stream ostree-* artifacts one by one from this GitHub Actions run ID instead of pre-downloading all artifacts at once")
+    parser.add_argument("--github-repo", default=os.environ.get("GITHUB_REPOSITORY", ""), help="GitHub owner/repo for --stream-github-run-id")
     args = parser.parse_args()
 
     if args.self_test:
@@ -1050,6 +1220,22 @@ def main() -> int:
             run(cmd)
         print(f"Re-signed {len(app_refs)} existing ref(s) with {len(gpg_keys)} key(s).")
         mutated = True
+
+    if args.stream_github_run_id:
+        count = stream_github_run_artifacts(
+            args.github_repo,
+            args.stream_github_run_id,
+            os.environ.get("GITHUB_TOKEN", ""),
+            args.state_dir,
+            gpg_keys,
+            args.gpg_homedir,
+            source_generation=args.source_generation,
+            source_sha=args.source_sha,
+            ref_generations=ref_generations,
+        )
+        print(f"Streamed & imported {count} ref(s) into {args.state_dir}")
+        if count > 0:
+            mutated = True
 
     if args.built_repo:
         count = pull_built_repos(
