@@ -112,9 +112,8 @@ const HeroSubtitle = tiwi.p`
 `;
 
 const HeroActions = tiwi.div`
-  mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-[13px] font-medium
-  max-sm:justify-center max-sm:[&>a]:w-full sm:mt-5
-  [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5
+  mt-4 flex flex-wrap items-center gap-2.5 text-[13px] font-medium
+  max-sm:flex-col max-sm:items-stretch max-sm:[&>a]:w-full sm:mt-5
 `;
 
 const StatsRow = tiwi.div`
@@ -811,10 +810,17 @@ export const CatalogView: FC<CatalogViewProps> = ({
                     <Trans>Add Flatport Repository</Trans>
                   </span>
                 </Button>
-                <Link to="/tiers" className="hover:text-accent">
-                  <Trans>How tiers work</Trans>
+                <Button
+                  variant="ghost"
+                  size="md"
+                  className="gap-1.5 text-ink/85 hover:bg-black/6 hover:text-ink dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-white"
+                  render={<Link to="/tiers" />}
+                >
+                  <span>
+                    <Trans>How tiers work</Trans>
+                  </span>
                   <ArrowRight size={14} />
-                </Link>
+                </Button>
               </HeroActions>
             </div>
           </Hero>
