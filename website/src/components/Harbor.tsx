@@ -1,10 +1,10 @@
-// Keep the horizon anchored to the bottom of the banner as translated copy reflows.
+// Keep the horizon anchored cleanly on mobile (top) and desktop (bottom-right).
 export function Harbor() {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 680 360"
-      className="harbor pointer-events-none absolute right-0 bottom-0 w-full md:w-[57%]"
+      className="harbor pointer-events-none absolute top-0 right-0 w-full md:top-auto md:bottom-0 md:w-[57%]"
       fill="var(--navy)"
     >
       <defs>

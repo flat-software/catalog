@@ -51,7 +51,7 @@ export const TIER_SUMMARIES: Record<TierBadgeId, MessageDescriptor> = {
 };
 
 export const CATEGORY_LABELS: Record<string, MessageDescriptor> = {
-  "Media & Audio": msg`Media & Audio`,
+  "Media & Audio": msg`Media`,
   "Design & Photo": msg`Design & Photo`,
   "Developer Tools": msg`Developer Tools`,
   Productivity: msg`Productivity`,
