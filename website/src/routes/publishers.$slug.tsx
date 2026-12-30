@@ -43,6 +43,7 @@ import {
 } from "../lib/installPreference";
 import {TIER_LABELS} from "../lib/i18n";
 import {buildOgMeta, getPublisherOgImageUrl, getSiteOgImageUrl} from "../lib/og";
+import {NotFoundView} from "../components/NotFoundView";
 import {getCatalogPublisher} from "../server/catalogFns";
 
 export const Route = createFileRoute("/publishers/$slug")({
@@ -77,6 +78,7 @@ export const Route = createFileRoute("/publishers/$slug")({
     };
   },
   component: PublisherDetailPage,
+  notFoundComponent: () => <NotFoundView kind="publisher" />,
 });
 
 const BackLink = tiwi(Link)`

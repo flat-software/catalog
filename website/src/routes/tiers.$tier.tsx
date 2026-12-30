@@ -1,5 +1,6 @@
 import {createFileRoute, notFound} from "@tanstack/react-router";
 import {CatalogView} from "../components/CatalogView";
+import {NotFoundView} from "../components/NotFoundView";
 import {SITE_ORIGIN} from "../data/types";
 import {
   normalizeCatalogTier,
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/tiers/$tier")({
     };
   },
   component: TierCatalogPage,
+  notFoundComponent: () => <NotFoundView kind="collection" />,
 });
 
 function TierCatalogPage() {

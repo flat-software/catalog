@@ -31,6 +31,19 @@ export default defineConfig({
     flatportCatalogPlugin(),
     lingui({macroTransform: true}),
     tanstackStart({
+      pages: [
+        {
+          path: "/404",
+          prerender: {
+            enabled: true,
+            outputPath: "/404.html",
+            crawlLinks: false,
+          },
+          sitemap: {
+            exclude: true,
+          },
+        },
+      ],
       prerender: {
         enabled: true,
         autoSubfolderIndex: true,

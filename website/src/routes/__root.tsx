@@ -7,6 +7,7 @@ import {
 import {type ReactNode, useEffect} from "react";
 import {Footer} from "../components/Footer";
 import {Header} from "../components/Header";
+import {NotFoundView} from "../components/NotFoundView";
 import {SITE_ORIGIN} from "../data/types";
 import {LocaleProvider} from "../lib/i18n";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
@@ -48,6 +49,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootDocument,
   component: RootLayout,
+  notFoundComponent: () => <NotFoundView />,
 });
 
 function RootDocument({children}: {children: ReactNode}) {
@@ -87,9 +89,9 @@ function RootLayout() {
   return (
     <ThemeProvider>
       <LocaleProvider>
-        <div className="isolate flex min-h-screen flex-col">
+        <div className="isolate flex min-h-dvh flex-col">
           <Header apps={catalog?.apps ?? []} />
-          <main className="flex-1">
+          <main className="flex flex-1 flex-col">
             <Outlet />
           </main>
           <Footer />
