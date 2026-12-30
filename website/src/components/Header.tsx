@@ -110,7 +110,10 @@ const SearchTrigger = tiwi(ButtonBase)`
   lg:w-auto
   lg:min-w-40
   lg:border lg:border-rule lg:hover:border-(--hover-rule)
-  lg:bg-canvas/70
+  lg:bg-black/[0.04]
+  lg:hover:bg-black/[0.07]
+  dark:lg:bg-white/[0.06]
+  dark:lg:hover:bg-white/[0.10]
   lg:px-2.5
   lg:text-xs
 `;
@@ -125,7 +128,8 @@ const SearchKbd = tiwi.kbd`
   justify-center
   rounded-md
   border border-rule px-1.5
-  bg-panel
+  bg-black/[0.04]
+  dark:bg-white/[0.08]
   text-[11px]
   font-medium
   text-muted
