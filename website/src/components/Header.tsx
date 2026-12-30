@@ -1,6 +1,6 @@
 import {Trans, useLingui} from "@lingui/react/macro";
 import {Link, useLocation} from "@tanstack/react-router";
-import {Download, Globe, Moon, Search, Sun} from "lucide-react";
+import {Command, Download, Globe, Moon, Search, Sun} from "lucide-react";
 import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
 import type {CatalogAppSummary} from "../data/types";
@@ -118,20 +118,31 @@ const SearchTrigger = tiwi(ButtonBase)`
   lg:text-xs
 `;
 
-const SearchKbd = tiwi.kbd`
+const SearchShortcut = tiwi.span`
   hidden
   lg:inline-flex
   ml-auto
+  items-center
+  gap-0.5
+`;
+
+const SearchKbd = tiwi.kbd`
+  inline-flex
   h-5
   min-w-5
   items-center
   justify-center
-  rounded-md
-  border border-rule px-1.5
+  rounded-[5px]
+  border border-rule
+  px-1
   bg-black/[0.04]
   dark:bg-white/[0.08]
+  shadow-[0_1px_0_rgb(20_18_15/6%)]
+  dark:shadow-[0_1px_0_rgb(0_0_0/28%)]
+  font-sans
   text-[11px]
   font-medium
+  leading-none
   text-muted
 `;
 
@@ -226,7 +237,12 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               <span className="hidden lg:inline">
                 <Trans>Search…</Trans>
               </span>
-              <SearchKbd>⌘K</SearchKbd>
+              <SearchShortcut aria-hidden="true">
+                <SearchKbd>
+                  <Command size={10.5} strokeWidth={2.1} />
+                </SearchKbd>
+                <SearchKbd>K</SearchKbd>
+              </SearchShortcut>
             </SearchTrigger>
 
             <Select<Locale>
