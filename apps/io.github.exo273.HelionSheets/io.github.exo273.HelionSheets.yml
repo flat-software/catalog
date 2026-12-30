@@ -88,6 +88,13 @@ modules:
         assert old_dlg in src, "language_dialog() target not found in src/i18n.rs"
         src = src.replace(old_tr, new_tr, 1).replace(old_dlg, new_dlg, 1)
         p.write_text(src, encoding="utf-8")
+
+        m = Path("src/main.rs")
+        msrc = m.read_text(encoding="utf-8")
+        old_main = "    let app = adw::Application::builder()"
+        new_main = "    helion_core::localize(i18n::tr);\n    let app = adw::Application::builder()"
+        assert old_main in msrc, "main() target not found in src/main.rs"
+        m.write_text(msrc.replace(old_main, new_main, 1), encoding="utf-8")
         PY
       - cargo build --release --locked --offline
       - install -Dm755 target/release/helion-sheets /app/bin/helion-sheets
