@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.qbittorrent.qBittorrent</id>
+  <launchable type="desktop-id">org.qbittorrent.qBittorrent.desktop</launchable>
+  <name>qBittorrent</name>
+  <summary>Free and open-source BitTorrent client</summary>
+  <summary xml:lang="de">Freier Open-Source-BitTorrent-Client</summary>
+  <summary xml:lang="es">Cliente BitTorrent gratuito y de código abierto</summary>
+  <summary xml:lang="fr">Client BitTorrent libre et open source</summary>
+  <summary xml:lang="ja">無料のオープンソース BitTorrent クライアント</summary>
+  <summary xml:lang="ko">무료 오픈소스 BitTorrent 클라이언트</summary>
+  <summary xml:lang="zh-Hans">免费开源的 BitTorrent 客户端</summary>
+  <developer id="org.qbittorrent">
+    <name>The qBittorrent Project</name>
+  </developer>
+  <url type="homepage">https://www.qbittorrent.org/</url>
+  <url type="bugtracker">https://github.com/qbittorrent/qBittorrent/issues</url>
+  <url type="vcs-browser">https://github.com/qbittorrent/qBittorrent</url>
+  <url type="faq">https://wiki.qbittorrent.org/Frequently-Asked-Questions</url>
+  <url type="help">https://forum.qbittorrent.org/</url>
+  <url type="donation">https://www.qbittorrent.org/donate</url>
+  <url type="translate">https://wiki.qbittorrent.org/How-to-translate-qBittorrent</url>
+  <url type="contribute">https://github.com/qbittorrent/qBittorrent/blob/master/CONTRIBUTING.md</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>qBittorrent is a fast, ad-free, open-source BitTorrent client built with Qt6 and libtorrent-rasterbar. Manage transfers with fine-grained control over trackers, peers, bandwidth schedules, sequential downloading, RSS feeds, IP filtering, and torrent creation.</p>
+    <p>Includes a built-in Web UI for remote control, an extensible search engine, Lua plugin support, and IPv6 and UPnP or NAT-PMP port forwarding. Built from source for Intel, AMD, and ARM Linux systems with automatic downloads to your Downloads folder while keeping other personal directories private.</p>
+    <p xml:lang="de">qBittorrent ist ein schneller, werbefreier Open-Source-BitTorrent-Client auf Basis von Qt6 und libtorrent-rasterbar. Verwalte Übertragungen mit feiner Kontrolle über Tracker, Peers, Bandbreitenpläne, sequenzielles Herunterladen, RSS-Feeds, IP-Filter und Torrent-Erstellung.</p>
+    <p xml:lang="de">Enthält eine integrierte Web-Oberfläche zur Fernsteuerung, eine erweiterbare Suchmaschine, Lua-Plugin-Unterstützung sowie IPv6 und UPnP- oder NAT-PMP-Portweiterleitung. Aus dem Quellcode für Intel-, AMD- und ARM-Linux-Systeme erstellt, mit automatischen Downloads in den Downloads-Ordner bei geschützten übrigen persönlichen Verzeichnissen.</p>
+    <p xml:lang="es">qBittorrent es un cliente BitTorrent rápido, sin anuncios y de código abierto creado con Qt6 y libtorrent-rasterbar. Gestiona transferencias con control detallado sobre rastreadores, pares, horarios de ancho de banda, descarga secuencial, canales RSS, filtrado de IP y creación de torrents.</p>
+    <p xml:lang="es">Incluye una interfaz web integrada para control remoto, motor de búsqueda extensible, soporte para complementos Lua, IPv6 y redirección de puertos UPnP o NAT-PMP. Compilado desde el código fuente para sistemas Linux Intel, AMD y ARM, guardando las descargas en tu carpeta Descargas y manteniendo privados el resto de tus directorios personales.</p>
+    <p xml:lang="fr">qBittorrent est un client BitTorrent rapide, sans publicité et open source conçu avec Qt6 et libtorrent-rasterbar. Gérez vos transferts avec un contrôle précis des trackers, des pairs, des plages de bande passante, du téléchargement séquentiel, des flux RSS, du filtrage IP et de la création de torrents.</p>
+    <p xml:lang="fr">Inclut une interface Web intégrée pour le contrôle à distance, un moteur de recherche extensible, la prise en charge des extensions Lua ainsi qu'IPv6 et la redirection de ports UPnP ou NAT-PMP. Compilé depuis les sources pour les systèmes Linux Intel, AMD et ARM, avec enregistrement dans votre dossier Téléchargements tout en protégeant vos autres dossiers personnels.</p>
+    <p xml:lang="ja">qBittorrent は Qt6 と libtorrent-rasterbar で構築された高速で広告のないオープンソース BitTorrent クライアントです。トラッカーやピアの詳細な管理、帯域スケジュール、シーケンシャルダウンロード、RSS フィード、IP フィルタリング、トレント作成に対応しています。</p>
+    <p xml:lang="ja">リモート操作用の Web UI、拡張可能な検索エンジン、Lua プラグイン対応、IPv6 および UPnP または NAT-PMP ポート転送を備えています。Intel・AMD・ARM の Linux システム向けにソースからビルドされ、他の個人フォルダを保護しながらダウンロードフォルダへ直接保存します。</p>
+    <p xml:lang="ko">qBittorrent는 Qt6와 libtorrent-rasterbar로 구축된 빠르고 광고 없는 오픈소스 BitTorrent 클라이언트입니다. 트래커, 피어, 대역폭 일정, 순차 다운로드, RSS 피드, IP 필터링 및 토렌트 생성을 세밀하게 제어할 수 있습니다.</p>
+    <p xml:lang="ko">원격 제어를 위한 내장 Web UI, 확장 가능한 검색 엔진, Lua 플러그인 지원, IPv6 및 UPnP 또는 NAT-PMP 포트 포워딩을 제공합니다. Intel, AMD, ARM Linux 시스템용으로 소스에서 직접 빌드되며, 다른 개인 디렉터리를 안전하게 보호하면서 다운로드 폴더에 바로 저장합니다.</p>
+    <p xml:lang="zh-Hans">qBittorrent 是一款基于 Qt6 与 libtorrent-rasterbar 构建的快速、无广告开源 BitTorrent 客户端。支持对 Tracker、Peer、带宽计划、顺序下载、RSS 订阅、IP 过滤以及种子制作进行精细化管理。</p>
+    <p xml:lang="zh-Hans">内置用于远程控制的 Web UI、可扩展搜索引擎、Lua 插件支持，以及 IPv6 和 UPnP 或 NAT-PMP 端口转发。面向 Intel、AMD 与 ARM 平台 Linux 系统从源码构建，下载文件自动保存到“下载”文件夹，同时保持其他个人目录的私密性。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.qbittorrent.qBittorrent/screenshots/screenshot1.png</image>
+      <caption>Main window showing active transfers and sidebar filters on Linux</caption>
+      <caption xml:lang="de">Hauptfenster mit aktiven Übertragungen und Seitenleisten-Filtern unter Linux</caption>
+      <caption xml:lang="es">Ventana principal con transferencias activas y filtros en la barra lateral en Linux</caption>
+      <caption xml:lang="fr">Fenêtre principale affichant les transferts actifs et les filtres latéraux sous Linux</caption>
+      <caption xml:lang="ja">Linux で実行中の転送一覧とサイドバーフィルターを表示したメインウィンドウ</caption>
+      <caption xml:lang="ko">Linux에서 활성 전송 목록과 사이드바 필터를 보여 주는 기본 창</caption>
+      <caption xml:lang="zh-Hans">Linux 下展示活动传输列表与侧边栏筛选器的主窗口</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.qbittorrent.qBittorrent/screenshots/screenshot2.png</image>
+      <caption>Expanded transfer details with piece progress, availability, and speed metrics</caption>
+      <caption xml:lang="de">Erweiterte Übertragungsdetails mit Teilefortschritt, Verfügbarkeit und Geschwindigkeitswerten</caption>
+      <caption xml:lang="es">Detalles ampliados de transferencia con progreso por piezas, disponibilidad y métricas de velocidad</caption>
+      <caption xml:lang="fr">Détails de transfert développés avec progression des pièces, disponibilité et mesures de débit</caption>
+      <caption xml:lang="ja">ピースの進捗、可用性、速度指標を確認できる展開済みの転送詳細パネル</caption>
+      <caption xml:lang="ko">조각 진행률, 가용성 및 속도 지표를 표시하는 확장된 전송 세부 정보 패널</caption>
+      <caption xml:lang="zh-Hans">展开后的传输详情面板，显示分块进度、可用性与速度指标</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+    <category>P2P</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="5.3.2" date="2026-12-24">
+      <url>https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.2</url>
+      <description>
+        <ul>
+          <li>Fixed crashes when exiting after downloads complete and when merging trackers onto a removed torrent</li>
+          <li xml:lang="de">Abstürze beim Beenden nach abgeschlossenen Downloads und beim Zusammenführen von Trackern für entfernte Torrents behoben</li>
+          <li xml:lang="es">Se corrigieron cierres inesperados al salir tras completar descargas y al fusionar rastreadores en un torrent eliminado</li>
+          <li xml:lang="fr">Correction des plantages à la fermeture après la fin des téléchargements et lors de la fusion de trackers sur un torrent supprimé</li>
+          <li xml:lang="ja">ダウンロード完了後の終了時や削除済みトレントへのトラッカー統合時に発生するクラッシュを修正</li>
+          <li xml:lang="ko">다운로드 완료 후 종료할 때와 삭제된 토렌트에 트래커를 병합할 때 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复下载完成后退出以及向已移除种子合并 Tracker 时发生的崩溃问题</li>
+          <li>Aligned torrent and file progress reporting granularity and fixed folder rename path mapping</li>
+          <li xml:lang="de">Fortschrittsanzeige für Torrents und Dateien angeglichen sowie Pfadzuordnung beim Umbenennen von Ordnern korrigiert</li>
+          <li xml:lang="es">Se unificó la granularidad del progreso entre torrents y archivos y se corrigió el mapeo de rutas al renombrar carpetas</li>
+          <li xml:lang="fr">Harmonisation de la granularité de progression des torrents et des fichiers et correction de la correspondance des chemins après renommage de dossier</li>
+          <li xml:lang="ja">トレントとファイルの進捗計算の粒度を統一し、フォルダ名変更時のパスマッピングを修正</li>
+          <li xml:lang="ko">토렌트와 파일 진행률 조회 단위를 일치시키고 폴더 이름 변경 시 경로 매핑 오류를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">统一了种子与文件进度的查询粒度，并修复重命名文件夹后的路径映射问题</li>
+          <li>Improved Lua plugin bindings for TorrentOperatingMode, writable ShareLimitsMode fields, and Tag objects</li>
+          <li xml:lang="de">Lua-Plugin-Anbindungen für TorrentOperatingMode, schreibbare ShareLimitsMode-Felder und Tag-Objekte verbessert</li>
+          <li xml:lang="es">Se mejoraron los enlaces de complementos Lua para TorrentOperatingMode, campos editables de ShareLimitsMode y objetos Tag</li>
+          <li xml:lang="fr">Amélioration des liaisons d'extensions Lua pour TorrentOperatingMode, les champs modifiables de ShareLimitsMode et les objets Tag</li>
+          <li xml:lang="ja">TorrentOperatingMode、書き込み可能な ShareLimitsMode フィールド、Tag オブジェクトの Lua プラグイン連携を改善</li>
+          <li xml:lang="ko">TorrentOperatingMode, 수정 가능한 ShareLimitsMode 필드 및 Tag 객체에 대한 Lua 플러그인 바인딩을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了针对 TorrentOperatingMode、可写 ShareLimitsMode 字段与 Tag 对象的 Lua 插件绑定</li>
+          <li>Prevented Web UI connections from expiring mid-request and opened Transfers when the saved tab is hidden</li>
+          <li xml:lang="de">Vorzeitiges Ablaufen von Web-UI-Verbindungen während Anfragen verhindert und Übertragungen geöffnet, wenn der gespeicherte Tab ausgeblendet ist</li>
+          <li xml:lang="es">Se evitó la caducidad de conexiones de la interfaz web a mitad de una solicitud y se abrió Transferencias cuando la pestaña guardada está oculta</li>
+          <li xml:lang="fr">Prévention de l'expiration des connexions de l'interface Web en cours de requête et ouverture de Transferts si l'onglet enregistré est masqué</li>
+          <li xml:lang="ja">リクエスト処理中の Web UI 接続切れを防ぎ、保存タブが非表示の場合は転送タブを開くよう修正</li>
+          <li xml:lang="ko">요청 도중 Web UI 연결이 만료되지 않도록 방지하고 저장된 탭이 숨겨진 경우 전송 탭을 열도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">防止 Web UI 连接在请求中途过期，并在已保存标签页被隐藏时自动打开传输标签页</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.3.1" date="2026-11-24">
+      <url>https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.1</url>
+      <description>
+        <ul>
+          <li>Fixed WebTorrent trackers being rejected from magnet links and preserved encoded query strings</li>
+          <li xml:lang="de">Ablehnung von WebTorrent-Trackern in Magnet-Links behoben und kodierte Abfragezeichenfolgen erhalten</li>
+          <li xml:lang="es">Se corrigió el rechazo de rastreadores WebTorrent en enlaces magnet y se preservaron las cadenas de consulta codificadas</li>
+          <li xml:lang="fr">Correction du rejet des trackers WebTorrent dans les liens magnet et préservation des chaînes de requête encodées</li>
+          <li xml:lang="ja">マグネットリンク内の WebTorrent トラッカーが拒否される不具合を修正し、エンコード済みクエリ文字列を保持</li>
+          <li xml:lang="ko">마그넷 링크에서 WebTorrent 트래커가 거부되던 문제를 수정하고 인코딩된 쿼리 문자열을 보존합니다.</li>
+          <li xml:lang="zh-Hans">修复磁力链接中 WebTorrent Tracker 被拒绝的问题，并保留经过编码的查询字符串</li>
+          <li>Improved resume data storage reliability and ensured queued jobs finish before shutdown</li>
+          <li xml:lang="de">Zuverlässigkeit der Wiederaufnahmedaten verbessert und Ausführung wartender Aufträge vor dem Beenden sichergestellt</li>
+          <li xml:lang="es">Se mejoró la fiabilidad del almacenamiento de datos de reanudación y se aseguró que las tareas en cola terminen antes de cerrar</li>
+          <li xml:lang="fr">Amélioration de la fiabilité du stockage des données de reprise et exécution garantie des tâches en file avant la fermeture</li>
+          <li xml:lang="ja">レジュームデータ保存の信頼性を高め、終了前に待機中ジョブが完了するよう改善</li>
+          <li xml:lang="ko">이어받기 데이터 저장 안정성을 높이고 종료 전에 대기 중인 작업이 완료되도록 보장합니다.</li>
+          <li xml:lang="zh-Hans">提升了续传数据存储的可靠性，并确保在关闭程序前完成排队中的任务</li>
+          <li>Fixed content layout handling for deduplicated filenames and allowed renaming files with invalid names</li>
+          <li xml:lang="de">Behandlung des Inhaltslayouts bei deduplizierten Dateinamen korrigiert und Umbenennen von Dateien mit ungültigen Namen ermöglicht</li>
+          <li xml:lang="es">Se corrigió el diseño de contenido para nombres de archivo deduplicados y se permitió renombrar archivos con nombres no válidos</li>
+          <li xml:lang="fr">Correction de la mise en page du contenu pour les noms dédupliqués et possibilité de renommer les fichiers aux noms invalides</li>
+          <li xml:lang="ja">重複回避されたファイル名でのコンテンツレイアウト適用を修正し、無効なファイル名の変更に対応</li>
+          <li xml:lang="ko">중복 방지된 파일 이름에서 콘텐츠 레이아웃이 적용되지 않던 문제를 수정하고 잘못된 이름의 파일 이름 변경을 허용했습니다.</li>
+          <li xml:lang="zh-Hans">修复去重文件名未应用内容布局的问题，并允许重命名包含无效名称的文件</li>
+          <li>Preserved web seed URLs when editing in the Web UI and improved search session persistence</li>
+          <li xml:lang="de">Web-Seed-URLs beim Bearbeiten in der Web-UI erhalten und Speichern von Suchsitzungen verbessert</li>
+          <li xml:lang="es">Se conservaron las URL de semillas web al editarlas en la interfaz web y se mejoró la persistencia de sesiones de búsqueda</li>
+          <li xml:lang="fr">Préservation des URL de sources Web lors de leur modification dans l'interface Web et amélioration de la persistance des sessions de recherche</li>
+          <li xml:lang="ja">Web UI で編集時の Web シード URL を保持し、検索セッションの復元と保存を改善</li>
+          <li xml:lang="ko">Web UI에서 편집 시 웹 시드 URL을 유지하고 검색 세션 저장 동작을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">在 Web UI 编辑时保留 Web Seed 地址，并改进了搜索会话的持久化保存</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.3.0" date="2026-10-20">
+      <url>https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.0</url>
+      <description>
+        <ul>
+          <li>Added infohash filtering in the torrent list, IP range banning, and matching all share limits</li>
+          <li xml:lang="de">Infohash-Filter in der Torrent-Liste, Sperren von IP-Bereichen und Option zum Erfüllen aller Freigabelimits hinzugefügt</li>
+          <li xml:lang="es">Se añadió filtrado por infohash en la lista de torrents, bloqueo de rangos IP y opción para cumplir todos los límites de compartición</li>
+          <li xml:lang="fr">Ajout du filtrage par infohash dans la liste des torrents, du bannissement de plages IP et d'une option combinant toutes les limites de partage</li>
+          <li xml:lang="ja">トレント一覧の infohash 絞り込み、IP 範囲のブロック、すべての共有制限に一致させる設定を追加</li>
+          <li xml:lang="ko">토렌트 목록의 infohash 필터링, IP 대역 차단 및 모든 공유 제한 일치 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增按 infohash 筛选种子列表、封禁 IP 网段以及同时匹配所有分享限制的选项</li>
+          <li>Added Open Destination Folder toolbar button, Copy path in the Content tab, and Contribution column for peers</li>
+          <li xml:lang="de">Schaltfläche zum Öffnen des Zielordners in der Werkzeugleiste, Pfad kopieren im Inhalts-Tab und Spalte Beitrag in der Peer-Liste ergänzt</li>
+          <li xml:lang="es">Se añadió el botón Abrir carpeta de destino en la barra de herramientas, Copiar ruta en la pestaña Contenido y la columna Contribución en pares</li>
+          <li xml:lang="fr">Ajout du bouton Ouvrir le dossier de destination dans la barre d'outils, de Copier le chemin dans Contenu et de la colonne Contribution pour les pairs</li>
+          <li xml:lang="ja">ツールバーの保存先フォルダを開くボタン、コンテンツタブのパスコピー、ピア一覧の貢献度列を追加</li>
+          <li xml:lang="ko">도구 모음의 대상 폴더 열기 버튼, 콘텐츠 탭의 경로 복사 및 피어 목록의 기여도 열을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增工具栏中的打开目标文件夹按钮、内容标签页的复制路径操作以及 Peer 列表的贡献列</li>
+          <li>Added adaptive monochrome tray icon support, request latency and queued announce metrics, and magnet so parameter support</li>
+          <li xml:lang="de">Adaptives monochromes Tray-Symbol, Metriken für Anfragelatenz und wartende Tracker-Anfragen sowie Unterstützung für den Magnet-Parameter so hinzugefügt</li>
+          <li xml:lang="es">Se añadió un icono de bandeja monocromo adaptable, métricas de latencia de solicitud y anuncios en cola, y soporte para el parámetro so en enlaces magnet</li>
+          <li xml:lang="fr">Ajout de l'icône de barre d'état monochrome adaptative, des métriques de latence et d'annonces en attente, et du paramètre magnet so</li>
+          <li xml:lang="ja">カラーモードに追従するモノクロトレイアイコン、リクエスト遅延と待機アナウンスの統計指標、マグネットリンクの so パラメータに対応</li>
+          <li xml:lang="ko">색상 모드에 맞춘 단색 트레이 아이콘, 요청 지연 시간 및 대기 중인 어나운스 통계, 마그넷 so 매개변수 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增随深浅色模式自适应的单色托盘图标、请求延迟与排队汇报统计指标以及磁力链接 so 参数支持</li>
+          <li>Expanded Web UI with free disk space display, completed file downloads, session pause controls, and secondary sorting</li>
+          <li xml:lang="de">Web-UI um Anzeige des freien Speicherplatzes, Download abgeschlossener Dateien, Sitzungspause und sekundäre Sortierung erweitert</li>
+          <li xml:lang="es">Se amplió la interfaz web con espacio libre en disco, descarga de archivos completados, controles de pausa de sesión y ordenación secundaria</li>
+          <li xml:lang="fr">Extension de l'interface Web avec l'affichage de l'espace disque libre, le téléchargement des fichiers terminés, la mise en pause de session et le tri secondaire</li>
+          <li xml:lang="ja">Web UI に空き容量表示、完了ファイルのダウンロード、セッション一時停止操作、第2ソート列を追加</li>
+          <li xml:lang="ko">여유 디스크 공간 표시, 완료된 파일 다운로드, 세션 일시 중지 제어 및 보조 정렬 기능으로 Web UI를 확장했습니다.</li>
+          <li xml:lang="zh-Hans">扩展 Web UI，新增可用磁盘空间显示、已完成文件下载、会话暂停控制与次级排序功能</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.2.4" date="2026-09-28">
+      <url>https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.2.4</url>
+      <description>
+        <ul>
+          <li>Fixed case-only file renaming and resolved relative UI theme paths against the configuration folder</li>
+          <li xml:lang="de">Umbenennen mit reiner Groß-/Kleinschreibungsänderung behoben und relative UI-Theme-Pfade relativ zum Konfigurationsordner aufgelöst</li>
+          <li xml:lang="es">Se corrigió el renombrado que solo cambia mayúsculas o minúsculas y la resolución de rutas relativas de temas desde la carpeta de configuración</li>
+          <li xml:lang="fr">Correction du renommage ne changeant que la casse et résolution des chemins relatifs des thèmes depuis le dossier de configuration</li>
+          <li xml:lang="ja">大文字と小文字のみを変更するファイル名変更を修正し、設定フォルダ基準で相対 UI テーマパスを解決</li>
+          <li xml:lang="ko">대소문자만 바꾸는 파일 이름 변경 오류를 수정하고 설정 폴더 기준으로 상대 UI 테마 경로를 해석합니다.</li>
+          <li xml:lang="zh-Hans">修复仅修改大小写的文件重命名未生效问题，并基于配置目录解析相对 UI 主题路径</li>
+          <li>Fixed a crash when launching a second instance while the legal notice dialog is open</li>
+          <li xml:lang="de">Absturz beim Starten einer zweiten Instanz während des offenen rechtlichen Hinweises behoben</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado al abrir una segunda instancia mientras se muestra el aviso legal</li>
+          <li xml:lang="fr">Correction d'un plantage lors du lancement d'une seconde instance pendant l'affichage de l'avis juridique</li>
+          <li xml:lang="ja">利用規約ダイアログ表示中に2つ目のインスタンスを起動するとクラッシュする不具合を修正</li>
+          <li xml:lang="ko">법적 고지 대화상자가 열린 상태에서 두 번째 인스턴스를 실행할 때 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复在法律声明对话框打开期间启动第二个实例时发生的崩溃</li>
+          <li>Added a shared Web UI dialog for adding multiple torrents and restricted RSS and search links to HTTP and HTTPS</li>
+          <li xml:lang="de">Gemeinsamen Web-UI-Dialog zum Hinzufügen mehrerer Torrents ergänzt und RSS- sowie Suchlinks auf HTTP und HTTPS beschränkt</li>
+          <li xml:lang="es">Se añadió un diálogo compartido en la interfaz web para añadir varios torrents y se restringieron los enlaces de RSS y búsqueda a HTTP y HTTPS</li>
+          <li xml:lang="fr">Ajout d'une boîte de dialogue partagée dans l'interface Web pour ajouter plusieurs torrents et limitation des liens RSS et de recherche à HTTP et HTTPS</li>
+          <li xml:lang="ja">Web UI に複数トレント追加用の共通ダイアログを追加し、RSS 記事と検索結果のリンクを HTTP と HTTPS に制限</li>
+          <li xml:lang="ko">여러 토렌트를 추가하기 위한 공용 Web UI 대화상자를 추가하고 RSS 및 검색 링크를 HTTP와 HTTPS로 제한했습니다.</li>
+          <li xml:lang="zh-Hans">在 Web UI 中新增用于批量添加种子的共享对话框，并将 RSS 与搜索结果链接限制为 HTTP 与 HTTPS</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_AU</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi_IN</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv_LV</lang>
+    <lang>ms_MY</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>oc</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_HK</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

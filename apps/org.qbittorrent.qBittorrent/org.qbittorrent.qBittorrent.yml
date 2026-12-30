@@ -1,0 +1,109 @@
+app-id: org.qbittorrent.qBittorrent
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: qbittorrent
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=xdg-download:create
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.PowerManagement
+
+cleanup:
+  - /include
+  - /lib/*.a
+  - /lib/*.la
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/cmake
+  - /share/man
+
+modules:
+  - name: boost
+    buildsystem: simple
+    build-commands:
+      - ./bootstrap.sh --prefix=/app
+      - ./b2 install --with-headers cxxflags="$CXXFLAGS" linkflags="$LDFLAGS" -j $FLATPAK_BUILDER_N_JOBS
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.gz
+        sha256: c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
+        x-checker-data:
+          type: html
+          url: https://www.boost.org/feed/downloads.rss
+          version-pattern: <item><title>Version ([\d\.]+)<\/title>
+          url-template: https://archives.boost.io/release/${version}/source/boost_${major}_${minor}_${patch}.tar.gz
+
+  - name: libtorrent
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_SHARED_LIBS=OFF
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DCMAKE_CXX_STANDARD=20
+      - -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
+      - -Ddeprecated-functions=OFF
+    sources:
+      - type: archive
+        url: https://github.com/arvidn/libtorrent/releases/download/v2.1.3/libtorrent-rasterbar-2.1.3.tar.gz
+        sha256: de05681acc564651211b4351af7d633a7a225587f0604611d657729dec299ae6
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/arvidn/libtorrent/releases
+          version-query: map(.tag_name | select(test("^v2\\.1(?:\\.\\d+)+$"))) | first |
+            sub("^v"; "")
+          url-query: '"https://github.com/arvidn/libtorrent/releases/download/v" +
+            $version + "/libtorrent-rasterbar-" + $version + ".tar.gz"'
+
+  - name: qbittorrent
+    buildsystem: cmake-ninja
+    builddir: true
+    # When LTO is enabled and linking with Qt, GCC's default PIE conflicts with Qt's PIC requirement.
+    build-options:
+      cflags: '-fPIC'
+      cxxflags: '-fPIC'
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
+    sources:
+      - type: archive
+        url: https://github.com/qbittorrent/qBittorrent/archive/refs/tags/release-5.3.2.tar.gz
+        sha256: 11ea87efc3fb11d462a02310e0d950450ea7c461989a445b27b357b3b1dceaa5
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/qbittorrent/qBittorrent/tags
+          version-query: map(.name | select(test("^release-\\d+(?:\\.\\d+)+$"))) | first
+            | sub("^release-"; "")
+          url-query: '"https://github.com/qbittorrent/qBittorrent/archive/refs/tags/release-"
+            + $version + ".tar.gz"'
+          is-important: true
+
+  - name: qbittorrent-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/qbittorrent /app/bin/qbittorrent.bin
+      - install -Dm755 qbittorrent.sh /app/bin/qbittorrent
+      - rm -f /app/share/applications/org.qbittorrent.qBittorrent.desktop
+      - rm -f /app/share/metainfo/org.qbittorrent.qBittorrent.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable/apps
+      - rm -f /app/share/icons/hicolor/*/apps/qbittorrent.*
+      - install -Dm644 org.qbittorrent.qBittorrent.desktop /app/share/applications/org.qbittorrent.qBittorrent.desktop
+      - install -Dm644 org.qbittorrent.qBittorrent.metainfo.xml /app/share/metainfo/org.qbittorrent.qBittorrent.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.qbittorrent.qBittorrent.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.qbittorrent.qBittorrent.png
+      - QT_QPA_PLATFORM=offscreen /app/bin/qbittorrent -v
+    sources:
+      - type: file
+        path: qbittorrent.sh
+      - type: file
+        path: org.qbittorrent.qBittorrent.desktop
+      - type: file
+        path: org.qbittorrent.qBittorrent.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

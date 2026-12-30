@@ -1,0 +1,36 @@
+{
+  "id": "org.qbittorrent.qBittorrent",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.qbittorrent.qBittorrent.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth Qt6 display scaling and automatic updates. Saves transfers directly to your Downloads folder while keeping the rest of your personal files private, without broad host filesystem access.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit flüssiger Qt6-Skalierung und automatischen Updates. Speichert Übertragungen direkt in deinem Downloads-Ordner und hält alle übrigen persönlichen Dateien privat, ohne breiten Zugriff auf das Host-Dateisystem.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado Qt6 fluido y actualizaciones automáticas. Guarda tus transferencias directamente en la carpeta Descargas y mantiene privado el resto de tus archivos personales, sin acceso amplio al sistema de archivos.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec une mise à l'échelle Qt6 fluide et des mises à jour automatiques. Enregistre vos transferts directement dans votre dossier Téléchargements tout en gardant le reste de vos fichiers personnels privé, sans accès étendu au système de fichiers.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、滑らかな Qt6 表示スケーリングと自動アップデートに対応します。転送したファイルはダウンロードフォルダに直接保存しつつ、広範なホストアクセスなしでその他の個人ファイルを保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 매끄러운 Qt6 화면 배율과 자동 업데이트를 제공합니다. 전송 파일은 다운로드 폴더에 바로 저장하고, 광범위한 호스트 파일 시스템 접근 없이 나머지 개인 파일을 안전하게 보호합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持流畅的 Qt6 缩放与自动更新。下载内容直接保存到“下载”文件夹，无需广泛的宿主文件系统权限即可保护其余个人文件隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

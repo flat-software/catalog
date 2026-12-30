@@ -1,0 +1,37 @@
+{
+  "id": "com.github.johnfactotum.Foliate",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.github.johnfactotum.Foliate.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-reading-light.png",
+      "screenshots/02-reading-dark.png",
+      "screenshots/03-wikipedia-lookup.png",
+      "screenshots/04-annotations.png"
+    ],
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with GNOME 51, native Wayland rendering, and a strict sandbox. Books open through system file portals with no home folder access, while OPDS catalogs, lookups, and read-aloud work out of the box.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer mit GNOME 51, nativer Wayland-Darstellung und strenger Sandbox gebaut. Bücher öffnen sich sicher über System-Dateiportale ohne Zugriff auf den persönlichen Ordner, während OPDS-Kataloge, Nachschlagen und Vorlesen direkt funktionieren.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con GNOME 51, renderizado Wayland nativo y aislamiento estricto. Los libros se abren mediante portales de archivos sin acceso a la carpeta personal, mientras los catálogos OPDS, las consultas y la lectura en voz alta funcionan al instante.",
+      "fr": "Compilé depuis les sources sur Flatport pour les ordinateurs Intel, AMD et ARM avec GNOME 51, un rendu Wayland natif et un bac à sable strict. Les livres s'ouvrent via les portails de fichiers système sans accès au dossier personnel, tandis que les catalogues OPDS, les recherches et la lecture vocale fonctionnent immédiatement.",
+      "ja": "Flatport で Intel・AMD・ARM 向けに GNOME 51 ベースでソースからビルドされ、ネイティブ Wayland 描画と厳格なサンドボックスを備えています。書籍はホームフォルダへの権限なしでファイルポータルから安全に開き、OPDS カタログや辞書検索、音声読み上げもすぐに使えます。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 위해 Flatport에서 GNOME 51 기반으로 소스에서 직접 빌드했으며, 네이티브 Wayland 렌더링과 엄격한 샌드박스를 제공합니다. 홈 폴더 접근 권한 없이 시스템 파일 포털로 책을 안전하게 열며 OPDS 카탈로그, 사전 조회, 소리 내어 읽기가 바로 동작합니다.",
+      "zh-Hans": "在 Flatport 上面向 Intel、AMD 与 ARM 电脑基于 GNOME 51 从源码构建，提供原生 Wayland 渲染与严格沙盒隔离。电子书通过系统文件门户安全打开且无需主目录权限，同时开箱支持 OPDS 书库、词典查询与朗读功能。"
+    }
+  }
+}

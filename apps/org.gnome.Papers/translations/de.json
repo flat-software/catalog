@@ -1,0 +1,41 @@
+{
+  "summary": "Moderner GNOME-Dokumentenbetrachter für PDF, DjVu, TIFF und Comics",
+  "description": [
+    "Papers ist der moderne Dokumentenbetrachter von GNOME auf Basis von Rust, GTK4 und Libadwaita. Er öffnet PDF-, DjVu-, TIFF- und Comicbuch-Archive (CBZ, CBR, CBT, CB7) mit gestochen scharfer HiDPI-Darstellung und einer klaren, anpassungsfähigen Oberfläche.",
+    "Navigiere durch lange Dokumente mit großen Seitenvorschaubildern, Inhaltsverzeichnissen, Lesezeichen, Anhängen und einer integrierten Seitenleisten-Suche. Fülle interaktive PDF-Formulare aus, prüfe Dokumenteigenschaften und lies angenehm im farbtreuen Nachtmodus oder im Vollbild-Präsentationsmodus.",
+    "Markiere Dokumente mit Textmarkierungen, Unterstreichungen, Durchstreichungen, Freitextnotizen und Freihand-Skizzen, füge visuelle Signaturen ein und überprüfe kryptografische digitale Signaturen vollständig offline."
+  ],
+  "captions": [
+    "Aufgeräumte GTK4-Dokumentansicht mit Gliederungsnavigation in der Seitenleiste",
+    "Große hochauflösende Seitenvorschaubilder zum Blättern durch mehrseitige PDFs",
+    "Integrierte Dokumentensuche in der Seitenleiste neben der aktuellen Seite"
+  ],
+  "releases": {
+    "51.1": [
+      "• Verbesserte Barrierefreiheit des Passwortdialogs für Screenreader und Tastaturnutzung.",
+      "• Absturz behoben, wenn Papers-Bibliotheken in andere Anwendungen eingebettet werden.",
+      "• Aktualisierte Oberflächenübersetzungen für unterstützte Sprachen."
+    ],
+    "51.0": [
+      "• Unterstützung zum direkten Einfügen visueller Signaturen in PDF-Dokumente hinzugefügt.",
+      "• Neue GTK-Snapping-API für schärfere Darstellung bei gebrochener Skalierung übernommen.",
+      "• Tastaturnavigation, Seitenwechsel beim Scrollen im nicht-fortlaufenden Modus und DjVu-Verarbeitung verbessert.",
+      "• Freitext-Anmerkungen werden standardmäßig mitgedruckt, neue Textanmerkungen zentriert eingefügt sowie Dokumenteigenschaften und Signaturlayouts verfeinert."
+    ],
+    "50.0": [
+      "• Werkzeuge zum Bearbeiten von Freihand-Tinte und Freitext-Anmerkungen hinzugefügt.",
+      "• Anmerkungs-Arbeitsablauf mit Rückgängig-Hinweisen beim Löschen und Bearbeitungsmenü in der Seitenleiste verbessert.",
+      "• Suchergebnisse im Dokument werden Screenreadern angesagt, ergänzt um bessere Fehlerdiagnose und Kopieren von E-Mail-Adressen."
+    ],
+    "49.0": [
+      "• Aufnahme in die GNOME-Kernanwendungen als moderner GTK4-Dokumentenbetrachter.",
+      "• Kontextmenü zum Erstellen und Bearbeiten von Anmerkungen übersichtlicher gestaltet.",
+      "• Gebrochene Skalierung, Textauswahl-Leistung und erste Screenreader-Unterstützung verbessert."
+    ],
+    "48.0": [
+      "• Anmerkungsfenster mit Farbwähler neu gestaltet und Unterstreichen, Durchstreichen sowie Wellenlinien ins Kontextmenü aufgenommen.",
+      "• Überprüfung digitaler Signaturen zusätzlich zum Signieren von Dokumenten ergänzt.",
+      "• Farbtreue des Nachtmodus verbessert, sodass Farbtöne über alle Fenster hinweg natürlich bleiben, und die Anhang-Seitenleiste überarbeitet."
+    ]
+  }
+}

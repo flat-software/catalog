@@ -1,0 +1,21 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Papers
+GenericName=Document Viewer
+Comment=View, search, annotate, and sign PDF, DjVu, TIFF, and comic book documents
+Keywords=pdf;djvu;tiff;cbr;cbz;document;presentation;viewer;reader;annotate;papers;
+TryExec=papers
+Exec=papers %U
+Icon=org.gnome.Papers
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gnome.Papers
+Categories=GNOME;GTK;Office;Viewer;Graphics;2DGraphics;VectorGraphics;
+MimeType=application/pdf;application/x-bzpdf;application/x-ext-pdf;application/x-gzpdf;application/x-xzpdf;application/illustrator;image/vnd.djvu;image/vnd.djvu+multipage;application/x-ext-djv;application/x-ext-djvu;image/tiff;application/vnd.comicbook-rar;application/vnd.comicbook+zip;application/x-cb7;application/x-cbr;application/x-cbt;application/x-cbz;application/x-ext-cb7;application/x-ext-cbr;application/x-ext-cbt;application/x-ext-cbz;
+Actions=new-window;
+X-Purism-FormFactor=Workstation;Mobile;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=papers

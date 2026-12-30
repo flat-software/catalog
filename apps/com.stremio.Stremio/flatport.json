@@ -1,0 +1,36 @@
+{
+  "id": "com.stremio.Stremio",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.stremio.Stremio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM desktops with the modern GTK4 and libmpv Linux shell, hardware-accelerated video playback, native Wayland rendering, and a strict sandbox with zero host folder or background app access.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport direkt aus dem Quellcode für Intel-, AMD- und ARM-Systeme gebaut, mit der modernen GTK4- und libmpv-Linux-Oberfläche, hardwarebeschleunigter Videowiedergabe, nativer Wayland-Darstellung und einer strikten Sandbox ohne Zugriff auf lokale Ordner.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con la nueva interfaz Linux en GTK4 y libmpv, reproducción de vídeo acelerada por hardware, renderizado nativo en Wayland y un entorno aislado estricto sin acceso a carpetas personales.",
+      "fr": "Compilé depuis les sources sur Flatport pour les ordinateurs Intel, AMD et ARM avec la nouvelle interface Linux GTK4 et libmpv, le décodage vidéo accéléré par le matériel, le rendu natif sous Wayland et un bac à sable strict sans accès à vos dossiers.",
+      "ja": "Intel・AMD・ARM デスクトップ向けに Flatport でソースからビルドされた最新の GTK4 と libmpv 採用 Linux 版。ハードウェア支援による滑らかな動画再生、ネイティブ Wayland 描画、ローカルフォルダにアクセスしない厳格なサンドボックスを提供します。",
+      "ko": "Intel, AMD, ARM 데스크톱을 위해 Flatport에서 소스로부터 직접 빌드한 최신 GTK4 및 libmpv 기반 Linux 버전입니다. 하드웨어 가속 동영상 재생과 네이티브 Wayland 렌더링을 지원하며, 로컬 폴더에 접근하지 않는 엄격한 샌드박스에서 실행됩니다.",
+      "zh-Hans": "在 Flatport 面向 Intel、AMD 与 ARM 桌面设备从源码构建，搭载现代 GTK4 与 libmpv Linux 架构，提供硬件加速视频播放、原生 Wayland 渲染，并在不访问本地文件夹的严格沙盒中运行。"
+    },
+    "screenshots": [
+      "screenshots/01-home.png",
+      "screenshots/02-details.png",
+      "screenshots/03-player.png"
+    ]
+  }
+}

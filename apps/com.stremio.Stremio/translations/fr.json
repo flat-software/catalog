@@ -1,0 +1,39 @@
+{
+  "summary": "Centre multimédia moderne pour films, séries et flux en direct",
+  "description": [
+    "Stremio est un centre multimédia moderne conçu nativement pour Linux avec GTK4, libadwaita, WebKitGTK et libmpv. Organisez vos films, séries et chaînes préférés dans une bibliothèque claire avec prise en charge des extensions et synchronisation de la progression entre vos appareils.",
+    "Profitez d'une lecture fluide en 4K HDR grâce au décodage vidéo accéléré par le matériel, au rendu soigné des sous-titres ASS et SRT, aux commandes multimédias du bureau via MPRIS et à un serveur de streaming local intégré."
+  ],
+  "captions": [
+    "Découvrez des films et des séries avec aperçus instantanés et filtres par catégorie",
+    "Parcourez les fiches de séries, la distribution, les bandes-annonces et les épisodes par saison",
+    "Regardez vos vidéos dans le lecteur libmpv intégré avec réglages audio, vitesse et sous-titres"
+  ],
+  "releases": {
+    "1.3.1": [
+      "Correction de l'affichage des sous-titres en gras pendant la lecture vidéo",
+      "Correction des bordures de fenêtre restant visibles lorsque les décorations sont désactivées",
+      "Correction des blocages de l'interface avec le pilote graphique propriétaire NVIDIA",
+      "Correction de la lecture des bandes-annonces dans la vue des détails"
+    ],
+    "1.3.0": [
+      "Ajout de préférences pour définir un fichier de configuration mpv personnalisé et masquer les décorations de fenêtre",
+      "Réduction de l'utilisation du processeur pendant la lecture et amélioration du style des sous-titres ASS",
+      "Correction des fenêtres noires liées aux caches de polices du système et des commandes multimédias restant toujours actives"
+    ],
+    "1.2.2": [
+      "Correction des anomalies d'affichage introduites par les versions récentes de WebKitGTK",
+      "Correction du chargement infini du lecteur vidéo après l'échec d'un flux",
+      "Correction de la copie d'URL dans le presse-papiers du système"
+    ],
+    "1.2.1": [
+      "Réduction de l'activité processeur en arrière-plan lorsque l'application est inactive",
+      "Correction de la barre d'en-tête qui ne se masquait pas toujours en mode plein écran",
+      "Correction de l'enregistrement des commandes multimédias du bureau dans certains cas particuliers"
+    ],
+    "1.2.0": [
+      "Résolution des blocages aléatoires de l'application pendant la navigation et la lecture",
+      "Ajout du suivi d'état de session de lecture et amélioration de l'intégration au bureau"
+    ]
+  }
+}

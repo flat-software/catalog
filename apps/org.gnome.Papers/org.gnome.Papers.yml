@@ -1,0 +1,145 @@
+app-id: org.gnome.Papers
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: papers
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/papers/cargo
+    CARGO_NET_OFFLINE: "true"
+    V: "1"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --socket=cups
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: popplerdata
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
+        sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+        x-checker-data:
+          type: anitya
+          project-id: 3687
+          url-template: https://poppler.freedesktop.org/poppler-data-$version.tar.gz
+
+  - name: poppler
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+      - -DENABLE_CPP=OFF
+      - -DENABLE_BOOST=OFF
+      - -DENABLE_GOBJECT_INTROSPECTION=OFF
+      - -DENABLE_LIBOPENJPEG=openjpeg2
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.10.0.tar.xz
+        sha256: 6792cb7c69205007ad87d2e936cecc5b3a31fac29ab54ffc3175fdb6b2a6ce35
+        x-checker-data:
+          type: anitya
+          project-id: 3686
+          url-template: https://poppler.freedesktop.org/poppler-$version.tar.xz
+
+  - name: exempi
+    config-opts:
+      - --disable-unittest
+      - --disable-samples
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://libopenraw.freedesktop.org/download/exempi-2.6.6.tar.xz
+        sha256: 900fb9957be2095c78e5111b99c49378adac58161a358f52f93c55126f34eb8f
+        x-checker-data:
+          type: anitya
+          project-id: 767
+          url-template: https://libopenraw.freedesktop.org/download/exempi-$version.tar.xz
+
+  - name: djvulibre
+    config-opts:
+      - --disable-desktopfiles
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/djvu/DjVuLibre/3.5.30/djvulibre-3.5.30.tar.gz
+        sha256: ee5e457d4cfebe566f94b99e5e3d3cc7f5c79ddb741c2ac2ba2e456f00329644
+        x-checker-data:
+          type: anitya
+          project-id: 10159
+          url-template: https://downloads.sourceforge.net/project/djvu/DjVuLibre/$version/djvulibre-$version.tar.gz
+
+  - name: papers
+    buildsystem: meson
+    config-opts:
+      - -Dnautilus=false
+      - -Dthumbnailer=false
+      - -Ddocumentation=false
+      - -Dintrospection=disabled
+      - -Dtests=false
+      - -Dfile_tests=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/papers/51/papers-51.1.tar.xz
+        sha256: ac0db229883b3d2aacbbda1700dc12aa69716664df201120926096f066e4796b
+        x-checker-data:
+          is-important: true
+          type: gnome
+          name: papers
+      - cargo-sources.json
+      - type: shell
+        commands:
+          - mkdir -p .cargo
+          - cp cargo/config .cargo/config.toml
+
+  - name: papers-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/libexec
+      - mv /app/bin/papers /app/libexec/papers
+      - install -Dm755 papers.sh /app/bin/papers
+      - install -Dm644 org.gnome.Papers.desktop /app/share/applications/org.gnome.Papers.desktop
+      - install -Dm644 org.gnome.Papers.metainfo.xml /app/share/metainfo/org.gnome.Papers.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - |
+        for s in 48 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.gnome.Papers.png"
+        done
+    sources:
+      - type: file
+        path: papers.sh
+      - type: file
+        path: org.gnome.Papers.desktop
+      - type: file
+        path: org.gnome.Papers.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

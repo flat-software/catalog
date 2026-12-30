@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.gnome.Papers</id>
+  <launchable type="desktop-id">org.gnome.Papers.desktop</launchable>
+  <name>Papers</name>
+  <summary>Modern GNOME document viewer for PDF, DjVu, TIFF, and comics</summary>
+  <summary xml:lang="de">Moderner GNOME-Dokumentenbetrachter für PDF, DjVu, TIFF und Comics</summary>
+  <summary xml:lang="es">Visor de documentos moderno de GNOME para PDF, DjVu, TIFF y cómics</summary>
+  <summary xml:lang="fr">Visionneuse GNOME moderne pour PDF, DjVu, TIFF et bandes dessinées</summary>
+  <summary xml:lang="ja">PDF・DjVu・TIFF・コミック対応のモダンな GNOME ドキュメントビューアー</summary>
+  <summary xml:lang="ko">PDF, DjVu, TIFF, 만화책을 지원하는 모던 GNOME 문서 뷰어</summary>
+  <summary xml:lang="zh-Hans">支持 PDF、DjVu、TIFF 与漫画的现代 GNOME 文档查看器</summary>
+  <developer id="org.gnome">
+    <name>The GNOME Project</name>
+  </developer>
+  <project_group>GNOME</project_group>
+  <url type="homepage">https://apps.gnome.org/Papers/</url>
+  <url type="bugtracker">https://gitlab.gnome.org/GNOME/papers/-/issues</url>
+  <url type="translate">https://l10n.gnome.org/module/papers/</url>
+  <url type="contribute">https://welcome.gnome.org/app/Papers/</url>
+  <url type="donation">https://www.gnome.org/donate/</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/GNOME/papers/</url>
+  <project_license>GPL-2.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Papers is GNOME's modern document viewer built with Rust, GTK4, and Libadwaita. It opens PDF, DjVu, TIFF, and comic book archives (CBZ, CBR, CBT, CB7) with crisp HiDPI rendering and a clean adaptive interface.</p>
+    <p>Navigate long documents using large page thumbnails, structured outlines, bookmarks, attachments, and an integrated sidebar search. Fill interactive PDF forms, review document properties, and read comfortably in color-accurate night mode or fullscreen presentation mode.</p>
+    <p>Mark up documents with highlights, underlines, strikethroughs, free-text notes, and freehand ink strokes, or insert visual signatures and verify cryptographic digital signatures completely offline.</p>
+    <p xml:lang="de">Papers ist der moderne Dokumentenbetrachter von GNOME auf Basis von Rust, GTK4 und Libadwaita. Er öffnet PDF-, DjVu-, TIFF- und Comicbuch-Archive (CBZ, CBR, CBT, CB7) mit gestochen scharfer HiDPI-Darstellung und einer klaren, anpassungsfähigen Oberfläche.</p>
+    <p xml:lang="de">Navigiere durch lange Dokumente mit großen Seitenvorschaubildern, Inhaltsverzeichnissen, Lesezeichen, Anhängen und einer integrierten Seitenleisten-Suche. Fülle interaktive PDF-Formulare aus, prüfe Dokumenteigenschaften und lies angenehm im farbtreuen Nachtmodus oder im Vollbild-Präsentationsmodus.</p>
+    <p xml:lang="de">Markiere Dokumente mit Textmarkierungen, Unterstreichungen, Durchstreichungen, Freitextnotizen und Freihand-Skizzen, füge visuelle Signaturen ein und überprüfe kryptografische digitale Signaturen vollständig offline.</p>
+    <p xml:lang="es">Papers es el visor de documentos moderno de GNOME construido con Rust, GTK4 y Libadwaita. Abre archivos PDF, DjVu, TIFF y cómics (CBZ, CBR, CBT, CB7) con renderizado HiDPI nítido y una interfaz limpia y adaptable.</p>
+    <p xml:lang="es">Recorre documentos extensos con miniaturas grandes de página, índices estructurados, marcadores, adjuntos y búsqueda integrada en la barra lateral. Rellena formularios PDF interactivos, consulta propiedades del documento y lee con comodidad en modo nocturno de color preciso o en modo presentación a pantalla completa.</p>
+    <p xml:lang="es">Anota documentos con resaltados, subrayados, tachados, notas de texto libre y trazos de tinta a mano alzada, o inserta firmas visuales y verifica firmas digitales criptográficas completamente sin conexión.</p>
+    <p xml:lang="fr">Papers est la visionneuse de documents moderne de GNOME conçue avec Rust, GTK4 et Libadwaita. Elle ouvre les fichiers PDF, DjVu, TIFF et les archives de bandes dessinées (CBZ, CBR, CBT, CB7) avec un rendu HiDPI net et une interface adaptative épurée.</p>
+    <p xml:lang="fr">Parcourez les longs documents grâce aux grandes vignettes de pages, au plan structuré, aux signets, aux pièces jointes et à la recherche intégrée dans la barre latérale. Remplissez les formulaires PDF interactifs, consultez les propriétés du document et lisez confortablement en mode nuit fidèle aux couleurs ou en mode présentation plein écran.</p>
+    <p xml:lang="fr">Annotez vos documents avec des surlignages, soulignements, ratures, notes en texte libre et tracés à main levée, ou insérez des signatures visuelles et vérifiez des signatures numériques cryptographiques entièrement hors ligne.</p>
+    <p xml:lang="ja">Papers は Rust、GTK4、Libadwaita で構築された GNOME のモダンなドキュメントビューアーです。PDF、DjVu、TIFF、コミックアーカイブ（CBZ、CBR、CBT、CB7）を鮮明な HiDPI 描画とすっきりした適応型インターフェースで開けます。</p>
+    <p xml:lang="ja">大きなページサムネイル、目次アウトライン、ブックマーク、添付ファイル、サイドバー統合検索を使って長文ドキュメントをすばやく移動できます。インタラクティブな PDF フォームの入力、ドキュメント情報の確認、色味を保ったナイトモードや全画面プレゼンテーションモードでの閲覧にも対応します。</p>
+    <p xml:lang="ja">ハイライト、下線、取り消し線、フリーテキストメモ、手書きインク注釈を書き込めるほか、ビジュアル署名の挿入や暗号学的デジタル署名の検証も完全にオフラインで行えます。</p>
+    <p xml:lang="ko">Papers는 Rust, GTK4, Libadwaita로 제작된 GNOME의 모던 문서 뷰어입니다. 선명한 HiDPI 렌더링과 깔끔한 반응형 인터페이스로 PDF, DjVu, TIFF 및 만화책 아카이브(CBZ, CBR, CBT, CB7)를 빠르게 열어볼 수 있습니다.</p>
+    <p xml:lang="ko">큼직한 페이지 미리보기, 구조화된 목차, 북마크, 첨부 파일, 사이드바 통합 검색으로 긴 문서를 손쉽게 탐색하세요. 대화형 PDF 양식을 작성하고 문서 속성을 확인하며, 색감을 유지하는 야간 모드나 전체 화면 프레젠테이션 모드로 편안하게 읽을 수 있습니다.</p>
+    <p xml:lang="ko">형광펜, 밑줄, 취소선, 자유 텍스트 메모, 자유 곡선 잉크 주석을 추가하고, 시각적 서명 삽입과 암호화 디지털 서명 검증까지 완전히 오프라인으로 처리할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Papers 是基于 Rust、GTK4 与 Libadwaita 构建的现代 GNOME 文档查看器。它能够以清晰的 HiDPI 渲染和简洁的自适应界面打开 PDF、DjVu、TIFF 以及漫画归档文件（CBZ、CBR、CBT、CB7）。</p>
+    <p xml:lang="zh-Hans">借助大尺寸页面缩略图、结构化目录、书签、附件列表和集成侧边栏搜索，快速浏览长篇文档。支持填写交互式 PDF 表单、查看文档属性，并在色彩准确的夜间模式或全屏演示模式下舒适阅读。</p>
+    <p xml:lang="zh-Hans">支持使用高亮、下划线、删除线、自由文本批注与手写墨迹标记文档，并可完全离线插入可视化签名和验证加密数字签名。</p>
+  </description>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+    <category>Graphics</category>
+  </categories>
+  <keywords>
+    <keyword>PDF</keyword>
+    <keyword>DjVu</keyword>
+    <keyword>TIFF</keyword>
+    <keyword>comics</keyword>
+    <keyword>document viewer</keyword>
+    <keyword>annotations</keyword>
+    <keyword>digital signatures</keyword>
+    <keyword>forms</keyword>
+    <keyword>presentation</keyword>
+  </keywords>
+  <provides>
+    <binary>papers</binary>
+    <binary>papers-previewer</binary>
+    <mediatype>application/pdf</mediatype>
+    <mediatype>image/vnd.djvu</mediatype>
+    <mediatype>image/tiff</mediatype>
+    <mediatype>application/vnd.comicbook+zip</mediatype>
+    <mediatype>application/vnd.comicbook-rar</mediatype>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#f66151</color>
+    <color type="primary" scheme_preference="dark">#a51d2d</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://flatport.org/media/org.gnome.Papers/screenshots/document-outline.png</image>
+      <caption>Clean GTK4 document view with outline navigation in the sidebar</caption>
+      <caption xml:lang="de">Aufgeräumte GTK4-Dokumentansicht mit Gliederungsnavigation in der Seitenleiste</caption>
+      <caption xml:lang="es">Vista de documentos GTK4 limpia con navegación por índice en la barra lateral</caption>
+      <caption xml:lang="fr">Vue de document GTK4 épurée avec navigation par plan dans la barre latérale</caption>
+      <caption xml:lang="ja">サイドバーの目次アウトラインを備えた見やすい GTK4 ドキュメント画面</caption>
+      <caption xml:lang="ko">사이드바 목차 탐색을 갖춘 깔끔한 GTK4 문서 보기 화면</caption>
+      <caption xml:lang="zh-Hans">带有侧边栏目录导航的简洁 GTK4 文档阅读界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/org.gnome.Papers/screenshots/page-thumbnails.png</image>
+      <caption>Large high-resolution page thumbnails for browsing multi-page PDFs</caption>
+      <caption xml:lang="de">Große hochauflösende Seitenvorschaubilder zum Blättern durch mehrseitige PDFs</caption>
+      <caption xml:lang="es">Miniaturas grandes de alta resolución para explorar archivos PDF de varias páginas</caption>
+      <caption xml:lang="fr">Grandes vignettes haute résolution pour parcourir les PDF de plusieurs pages</caption>
+      <caption xml:lang="ja">複数ページの PDF を素早く探せる高解像度の大きなページサムネイル</caption>
+      <caption xml:lang="ko">여러 페이지 PDF를 빠르게 훑어볼 수 있는 대형 고해상도 페이지 미리보기</caption>
+      <caption xml:lang="zh-Hans">便于浏览多页 PDF 的大尺寸高清页面缩略图</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/org.gnome.Papers/screenshots/sidebar-search.png</image>
+      <caption>Integrated in-document search sidebar alongside the active page</caption>
+      <caption xml:lang="de">Integrierte Dokumentensuche in der Seitenleiste neben der aktuellen Seite</caption>
+      <caption xml:lang="es">Búsqueda integrada en la barra lateral junto a la página activa</caption>
+      <caption xml:lang="fr">Recherche intégrée dans la barre latérale aux côtés de la page affichée</caption>
+      <caption xml:lang="ja">表示中のページの横に統合されたサイドバー内の文書検索</caption>
+      <caption xml:lang="ko">현재 페이지 옆에 통합된 사이드바 문서 내 검색 기능</caption>
+      <caption xml:lang="zh-Hans">与当前页面并排显示的集成侧边栏文档搜索</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="51.1" date="2026-10-09">
+      <url type="details">https://gitlab.gnome.org/GNOME/papers/-/releases/51.1</url>
+      <description>
+        <ul>
+          <li>Improved password dialog accessibility for screen readers and keyboard users.</li>
+          <li xml:lang="de">Verbesserte Barrierefreiheit des Passwortdialogs für Screenreader und Tastaturnutzung.</li>
+          <li xml:lang="es">Mejoras de accesibilidad en el diálogo de contraseña para lectores de pantalla y navegación por teclado.</li>
+          <li xml:lang="fr">Accessibilité améliorée pour la boîte de dialogue de mot de passe avec les lecteurs d'écran et le clavier.</li>
+          <li xml:lang="ja">パスワード入力ダイアログのスクリーンリーダーおよびキーボード操作のアクセシビリティを改善しました。</li>
+          <li xml:lang="ko">스크린 리더와 키보드 사용자를 위한 암호 대화 상자의 접근성을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了密码对话框对屏幕阅读器和键盘用户的无障碍体验。</li>
+          <li>Fixed a crash when Papers libraries are embedded by other applications.</li>
+          <li xml:lang="de">Absturz behoben, wenn Papers-Bibliotheken in andere Anwendungen eingebettet werden.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado al usar las bibliotecas de Papers integradas en otras aplicaciones.</li>
+          <li xml:lang="fr">Correction d'un plantage lorsque les bibliothèques de Papers sont intégrées par d'autres applications.</li>
+          <li xml:lang="ja">Papers のライブラリが他のアプリから利用される際に発生していたクラッシュを修正しました。</li>
+          <li xml:lang="ko">다른 애플리케이션에 Papers 라이브러리가 임베드될 때 발생하던 충돌 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Papers 库被其他应用嵌入使用时发生的崩溃问题。</li>
+          <li>Updated interface translations across supported languages.</li>
+          <li xml:lang="de">Aktualisierte Oberflächenübersetzungen für unterstützte Sprachen.</li>
+          <li xml:lang="es">Traducciones de la interfaz actualizadas en los idiomas compatibles.</li>
+          <li xml:lang="fr">Mise à jour des traductions de l'interface dans les langues prises en charge.</li>
+          <li xml:lang="ja">対応言語のインターフェース翻訳を更新しました。</li>
+          <li xml:lang="ko">지원 언어 전반의 인터페이스 번역을 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了多语言界面翻译。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="51.0" date="2026-09-12">
+      <url type="details">https://gitlab.gnome.org/GNOME/papers/-/releases/51.0</url>
+      <description>
+        <ul>
+          <li>Added support for inserting visual signatures directly inside PDF documents.</li>
+          <li xml:lang="de">Unterstützung zum direkten Einfügen visueller Signaturen in PDF-Dokumente hinzugefügt.</li>
+          <li xml:lang="es">Se añadió soporte para insertar firmas visuales directamente en documentos PDF.</li>
+          <li xml:lang="fr">Ajout de l'insertion directe de signatures visuelles dans les documents PDF.</li>
+          <li xml:lang="ja">PDF 文書内へ直接ビジュアル署名を挿入できる機能を追加しました。</li>
+          <li xml:lang="ko">PDF 문서 내부에 시각적 서명을 직접 삽입하는 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增直接在 PDF 文档中插入可视化签名的功能。</li>
+          <li>Adopted GTK's snapping API for sharper rendering on fractionally scaled displays.</li>
+          <li xml:lang="de">Neue GTK-Snapping-API für schärfere Darstellung bei gebrochener Skalierung übernommen.</li>
+          <li xml:lang="es">Adopción de la nueva API de ajuste de GTK para una nitidez superior con escalado fraccional.</li>
+          <li xml:lang="fr">Adoption de la nouvelle API d'alignement GTK pour un rendu plus net avec la mise à l'échelle fractionnaire.</li>
+          <li xml:lang="ja">分数スケーリング環境でもより鮮明に描画できるよう GTK のスナップ API を採用しました。</li>
+          <li xml:lang="ko">분수 배율 디스플레이에서 더욱 선명하게 표시되도록 GTK 스내핑 API를 적용했습니다.</li>
+          <li xml:lang="zh-Hans">采用新的 GTK 对齐 API，提升分数缩放显示器上的画面清晰度。</li>
+          <li>Improved keyboard navigation, non-continuous scroll page switching, and DjVu document handling.</li>
+          <li xml:lang="de">Tastaturnavigation, Seitenwechsel beim Scrollen im nicht-fortlaufenden Modus und DjVu-Verarbeitung verbessert.</li>
+          <li xml:lang="es">Mejoras en la navegación por teclado, el cambio de página al desplazarse en modo no continuo y la compatibilidad con DjVu.</li>
+          <li xml:lang="fr">Navigation au clavier, changement de page au défilement en mode non continu et prise en charge DjVu améliorés.</li>
+          <li xml:lang="ja">キーボード操作、非連続モードでのスクロールによるページ切り替え、DjVu 文書の表示を改善しました。</li>
+          <li xml:lang="ko">키보드 탐색, 비연속 모드 스크롤 페이지 전환, DjVu 문서 처리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了键盘导航、非连续模式下的滚动翻页以及 DjVu 文档处理。</li>
+          <li>Printed free-text annotations by default, centered new text annotations on insertion, and refined document properties and signature layouts.</li>
+          <li xml:lang="de">Freitext-Anmerkungen werden standardmäßig mitgedruckt, neue Textanmerkungen zentriert eingefügt sowie Dokumenteigenschaften und Signaturlayouts verfeinert.</li>
+          <li xml:lang="es">Las anotaciones de texto libre ahora se imprimen de forma predeterminada, se centran al insertarlas y se pulieron las propiedades del documento y el diseño de firmas.</li>
+          <li xml:lang="fr">Impression par défaut des annotations en texte libre, centrage lors de leur insertion et affinement des propriétés du document et de l'affichage des signatures.</li>
+          <li xml:lang="ja">フリーテキスト注釈を既定で印刷対象とし、挿入時の中央配置や文書プロパティと署名一覧のレイアウトを改良しました。</li>
+          <li xml:lang="ko">자유 텍스트 주석을 기본 인쇄 대상에 포함하고, 삽입 시 가운데 정렬과 문서 속성 및 서명 레이아웃을 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">默认打印自由文本批注，插入新文本批注时自动居中，并优化了文档属性与多签名布局。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="50.0" date="2026-03-13">
+      <url type="details">https://gitlab.gnome.org/GNOME/papers/-/releases/50.0</url>
+      <description>
+        <ul>
+          <li>Added freehand ink and free-text annotation editing tools.</li>
+          <li xml:lang="de">Werkzeuge zum Bearbeiten von Freihand-Tinte und Freitext-Anmerkungen hinzugefügt.</li>
+          <li xml:lang="es">Se incorporaron herramientas de edición para tinta a mano alzada y anotaciones de texto libre.</li>
+          <li xml:lang="fr">Ajout d'outils d'édition pour l'encre à main levée et les annotations en texte libre.</li>
+          <li xml:lang="ja">手書きインク注釈およびフリーテキスト注釈の編集ツールを追加しました。</li>
+          <li xml:lang="ko">자유 곡선 잉크 주석과 자유 텍스트 주석 편집 도구를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增手写墨迹与自由文本批注编辑工具。</li>
+          <li>Improved the annotation workflow with deletion undo toasts and a sidebar edit menu.</li>
+          <li xml:lang="de">Anmerkungs-Arbeitsablauf mit Rückgängig-Hinweisen beim Löschen und Bearbeitungsmenü in der Seitenleiste verbessert.</li>
+          <li xml:lang="es">Flujo de anotaciones mejorado con avisos para deshacer eliminaciones y menú de edición en la barra lateral.</li>
+          <li xml:lang="fr">Flux d'annotations amélioré avec bandeaux d'annulation après suppression et menu d'édition dans la barre latérale.</li>
+          <li xml:lang="ja">削除時の取り消しトーストやサイドバーの編集メニューにより注釈操作を改善しました。</li>
+          <li xml:lang="ko">삭제 실행 취소 토스트와 사이드바 편집 메뉴로 주석 작업 흐름을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了批注操作流程，支持删除撤销提示条和侧边栏编辑菜单。</li>
+          <li>Announced in-document search results to screen readers and added better troubleshooting details and email copy actions.</li>
+          <li xml:lang="de">Suchergebnisse im Dokument werden Screenreadern angesagt, ergänzt um bessere Fehlerdiagnose und Kopieren von E-Mail-Adressen.</li>
+          <li xml:lang="es">Anuncio de resultados de búsqueda para lectores de pantalla junto con mejor información de diagnóstico y acción para copiar correos.</li>
+          <li xml:lang="fr">Annonce des résultats de recherche aux lecteurs d'écran, informations de dépannage enrichies et action pour copier une adresse courriel.</li>
+          <li xml:lang="ja">文書内検索結果のスクリーンリーダー読み上げ、トラブルシューティング情報の強化、メールアドレスコピー機能を追加しました。</li>
+          <li xml:lang="ko">문서 내 검색 결과를 스크린 리더로 안내하며 문제 해결 정보와 이메일 주소 복사 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">支持向屏幕阅读器播报文档内搜索结果，并增强了故障排查信息与邮箱地址复制操作。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="49.0" date="2025-09-13">
+      <url type="details">https://gitlab.gnome.org/GNOME/papers/-/releases/49.0</url>
+      <description>
+        <ul>
+          <li>Joined the GNOME core application suite as the modern GTK4 document viewer.</li>
+          <li xml:lang="de">Aufnahme in die GNOME-Kernanwendungen als moderner GTK4-Dokumentenbetrachter.</li>
+          <li xml:lang="es">Incorporación al conjunto principal de aplicaciones de GNOME como visor moderno en GTK4.</li>
+          <li xml:lang="fr">Entrée dans les applications principales de GNOME en tant que visionneuse moderne sous GTK4.</li>
+          <li xml:lang="ja">モダンな GTK4 ドキュメントビューアーとして GNOME コアアプリケーション群に加わりました。</li>
+          <li xml:lang="ko">모던 GTK4 문서 뷰어로서 GNOME 핵심 애플리케이션 제품군에 합류했습니다.</li>
+          <li xml:lang="zh-Hans">作为现代 GTK4 文档查看器正式加入 GNOME 核心应用套件。</li>
+          <li>Streamlined the context menu for creating and editing annotations.</li>
+          <li xml:lang="de">Kontextmenü zum Erstellen und Bearbeiten von Anmerkungen übersichtlicher gestaltet.</li>
+          <li xml:lang="es">Menú contextual simplificado para crear y modificar anotaciones con mayor rapidez.</li>
+          <li xml:lang="fr">Menu contextuel simplifié pour créer et modifier plus facilement les annotations.</li>
+          <li xml:lang="ja">注釈の作成と編集をよりスムーズに行えるようコンテキストメニューを整理しました。</li>
+          <li xml:lang="ko">주석을 더 간편하게 추가하고 수정할 수 있도록 컨텍스트 메뉴를 간소화했습니다.</li>
+          <li xml:lang="zh-Hans">简化了用于创建和修改批注的右键上下文菜单。</li>
+          <li>Improved fractional scaling, text selection performance, and preliminary screen reader support.</li>
+          <li xml:lang="de">Gebrochene Skalierung, Textauswahl-Leistung und erste Screenreader-Unterstützung verbessert.</li>
+          <li xml:lang="es">Mejoras en el escalado fraccional, rendimiento de selección de texto y soporte inicial para lectores de pantalla.</li>
+          <li xml:lang="fr">Mise à l'échelle fractionnaire, performances de sélection de texte et prise en charge préliminaire des lecteurs d'écran améliorées.</li>
+          <li xml:lang="ja">分数スケーリング、テキスト選択のパフォーマンス、初期段階のスクリーンリーダー対応を強化しました。</li>
+          <li xml:lang="ko">분수 배율 지원, 텍스트 선택 성능, 초기 스크린 리더 지원을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了分数缩放支持、文本选择性能以及初步的屏幕阅读器支持。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="48.0" date="2025-03-12">
+      <url type="details">https://gitlab.gnome.org/GNOME/papers/-/releases/48.0</url>
+      <description>
+        <ul>
+          <li>Redesigned annotation popups with a color chooser and added underline, strikethrough, and wavy highlights to the context menu.</li>
+          <li xml:lang="de">Anmerkungsfenster mit Farbwähler neu gestaltet und Unterstreichen, Durchstreichen sowie Wellenlinien ins Kontextmenü aufgenommen.</li>
+          <li xml:lang="es">Ventanas de anotación rediseñadas con selector de color y opciones de subrayado, tachado y ondulado en el menú contextual.</li>
+          <li xml:lang="fr">Refonte des fenêtres d'annotation avec sélecteur de couleur et ajout du soulignement, du barré et du trait ondulé au menu contextuel.</li>
+          <li xml:lang="ja">注釈ポップアップをカラーピッカー付きで刷新し、コンテキストメニューに下線・取り消し線・波線ハイライトを追加しました。</li>
+          <li xml:lang="ko">색상 선택기를 갖춘 주석 팝업을 새롭게 디자인하고 컨텍스트 메뉴에 밑줄, 취소선, 물결 강조를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">重新设计了带取色器的批注弹窗，并在右键菜单中新增下划线、删除线和波浪线标注。</li>
+          <li>Added digital signature verification alongside document signing.</li>
+          <li xml:lang="de">Überprüfung digitaler Signaturen zusätzlich zum Signieren von Dokumenten ergänzt.</li>
+          <li xml:lang="es">Se añadió la verificación de firmas digitales junto con el firmado de documentos.</li>
+          <li xml:lang="fr">Ajout de la vérification des signatures numériques en complément de la signature de documents.</li>
+          <li xml:lang="ja">文書への電子署名に加えて、デジタル署名の検証機能を追加しました。</li>
+          <li xml:lang="ko">문서 서명 기능에 더해 디지털 서명 검증 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在文档签名功能的基础上新增了数字签名验证支持。</li>
+          <li>Improved night mode color accuracy so hues stay natural across open windows and overhauled the attachment sidebar.</li>
+          <li xml:lang="de">Farbtreue des Nachtmodus verbessert, sodass Farbtöne über alle Fenster hinweg natürlich bleiben, und die Anhang-Seitenleiste überarbeitet.</li>
+          <li xml:lang="es">Modo nocturno con mejor precisión cromática que preserva los tonos entre ventanas abiertas y barra lateral de adjuntos renovada.</li>
+          <li xml:lang="fr">Mode nuit plus fidèle aux teintes et synchronisé entre les fenêtres, ainsi qu'une refonte de la barre latérale des pièces jointes.</li>
+          <li xml:lang="ja">色相が崩れにくいナイトモードを複数ウィンドウ間で同期できるようにし、添付ファイルサイドバーを刷新しました。</li>
+          <li xml:lang="ko">색조가 왜곡되지 않고 열린 창 간 동기화되는 야간 모드를 개선했으며 첨부 파일 사이드바를 전면 개편했습니다.</li>
+          <li xml:lang="zh-Hans">改进了夜间模式的色彩准确度并可在多窗口间保持同步，同时全面翻新了附件侧边栏。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

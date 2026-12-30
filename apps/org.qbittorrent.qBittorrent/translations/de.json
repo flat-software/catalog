@@ -1,0 +1,36 @@
+{
+  "summary": "Freier Open-Source-BitTorrent-Client",
+  "description": [
+    "qBittorrent ist ein schneller, werbefreier Open-Source-BitTorrent-Client auf Basis von Qt6 und libtorrent-rasterbar. Verwalte Übertragungen mit feiner Kontrolle über Tracker, Peers, Bandbreitenpläne, sequenzielles Herunterladen, RSS-Feeds, IP-Filter und Torrent-Erstellung.",
+    "Enthält eine integrierte Web-Oberfläche zur Fernsteuerung, eine erweiterbare Suchmaschine, Lua-Plugin-Unterstützung sowie IPv6 und UPnP- oder NAT-PMP-Portweiterleitung. Aus dem Quellcode für Intel-, AMD- und ARM-Linux-Systeme erstellt, mit automatischen Downloads in den Downloads-Ordner bei geschützten übrigen persönlichen Verzeichnissen."
+  ],
+  "captions": [
+    "Hauptfenster mit aktiven Übertragungen und Seitenleisten-Filtern unter Linux",
+    "Erweiterte Übertragungsdetails mit Teilefortschritt, Verfügbarkeit und Geschwindigkeitswerten"
+  ],
+  "releases": {
+    "5.3.2": [
+      "• Abstürze beim Beenden nach abgeschlossenen Downloads und beim Zusammenführen von Trackern für entfernte Torrents behoben",
+      "• Fortschrittsanzeige für Torrents und Dateien angeglichen sowie Pfadzuordnung beim Umbenennen von Ordnern korrigiert",
+      "• Lua-Plugin-Anbindungen für TorrentOperatingMode, schreibbare ShareLimitsMode-Felder und Tag-Objekte verbessert",
+      "• Vorzeitiges Ablaufen von Web-UI-Verbindungen während Anfragen verhindert und Übertragungen geöffnet, wenn der gespeicherte Tab ausgeblendet ist"
+    ],
+    "5.3.1": [
+      "• Ablehnung von WebTorrent-Trackern in Magnet-Links behoben und kodierte Abfragezeichenfolgen erhalten",
+      "• Zuverlässigkeit der Wiederaufnahmedaten verbessert und Ausführung wartender Aufträge vor dem Beenden sichergestellt",
+      "• Behandlung des Inhaltslayouts bei deduplizierten Dateinamen korrigiert und Umbenennen von Dateien mit ungültigen Namen ermöglicht",
+      "• Web-Seed-URLs beim Bearbeiten in der Web-UI erhalten und Speichern von Suchsitzungen verbessert"
+    ],
+    "5.3.0": [
+      "• Infohash-Filter in der Torrent-Liste, Sperren von IP-Bereichen und Option zum Erfüllen aller Freigabelimits hinzugefügt",
+      "• Schaltfläche zum Öffnen des Zielordners in der Werkzeugleiste, Pfad kopieren im Inhalts-Tab und Spalte Beitrag in der Peer-Liste ergänzt",
+      "• Adaptives monochromes Tray-Symbol, Metriken für Anfragelatenz und wartende Tracker-Anfragen sowie Unterstützung für den Magnet-Parameter so hinzugefügt",
+      "• Web-UI um Anzeige des freien Speicherplatzes, Download abgeschlossener Dateien, Sitzungspause und sekundäre Sortierung erweitert"
+    ],
+    "5.2.4": [
+      "• Umbenennen mit reiner Groß-/Kleinschreibungsänderung behoben und relative UI-Theme-Pfade relativ zum Konfigurationsordner aufgelöst",
+      "• Absturz beim Starten einer zweiten Instanz während des offenen rechtlichen Hinweises behoben",
+      "• Gemeinsamen Web-UI-Dialog zum Hinzufügen mehrerer Torrents ergänzt und RSS- sowie Suchlinks auf HTTP und HTTPS beschränkt"
+    ]
+  }
+}

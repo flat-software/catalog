@@ -1,0 +1,36 @@
+{
+  "id": "org.gnome.Papers",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.gnome.Papers.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/document-outline.png",
+      "screenshots/page-thumbnails.png",
+      "screenshots/sidebar-search.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Wayland rendering and a strict offline sandbox: no internet access, no broad home folder permissions, and access limited to the documents you choose to open, with printing support included.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativem Wayland-Rendering und strenger Offline-Sandbox: ohne Internetzugriff, ohne pauschalen Zugriff auf den Benutzerordner und beschränkt auf gezielt geöffnete Dokumente, inklusive Druckunterstützung.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con renderizado nativo en Wayland y un entorno aislado sin conexión: sin acceso a internet, sin permisos amplios sobre la carpeta personal y limitado a los documentos que abres, con impresión incluida.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec rendu natif Wayland et bac à sable hors ligne strict : aucun accès réseau, aucun accès global au dossier personnel et accès limité aux documents que vous ouvrez, avec impression prise en charge.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、ネイティブ Wayland 描画と厳格なオフラインサンドボックスを備えています。通信権限やホームフォルダへの広範なアクセスを持たず、開いた文書のみを扱い、印刷にも対応しています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 네이티브 Wayland 렌더링과 엄격한 오프라인 샌드박스를 제공합니다. 인터넷 접근이나 광범위한 홈 폴더 권한 없이 사용자가 연 문서에만 접근하며 인쇄 기능도 지원합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，采用原生 Wayland 渲染与严格离线沙盒：无网络访问权限，无主目录广域权限，仅访问你选择打开的文档，并支持打印功能。"
+    }
+  }
+}

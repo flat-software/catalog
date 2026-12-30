@@ -1,0 +1,35 @@
+{
+  "id": "org.gnome.Showtime",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.gnome.Showtime.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-playback-widescreen.png",
+      "screenshots/02-playback-controls.png"
+    ],
+    "why_flatport": "Built from upstream GNOME source for Intel, AMD, and ARM computers with strict offline privacy protection. Showtime runs completely without network access and only opens the video files or save locations you explicitly pick.",
+    "why_flatport_i18n": {
+      "de": "Aus dem offiziellen GNOME-Quellcode für Intel-, AMD- und ARM-Computer mit strengem Offline-Datenschutz gebaut. Showtime läuft vollständig ohne Netzwerkzugriff und öffnet nur die Videodateien oder Speicherorte, die du ausdrücklich auswählst.",
+      "es": "Compilado desde el código fuente oficial de GNOME para equipos Intel, AMD y ARM con protección estricta de privacidad sin conexión. Showtime funciona completamente sin acceso a la red y solo abre los archivos de vídeo o destinos que eliges.",
+      "fr": "Compilé depuis les sources officielles de GNOME pour les ordinateurs Intel, AMD et ARM avec une confidentialité stricte hors ligne. Showtime fonctionne sans aucun accès réseau et n'ouvre que les fichiers vidéo ou emplacements que vous choisissez.",
+      "ja": "Intel・AMD・ARM 向けに GNOME 公式ソースからビルドされ、厳格なオフラインプライバシー保護を備えています。Showtime はネットワーク権限なしで動作し、あなたが選んだ動画ファイルや保存先のみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 위해 공식 GNOME 소스에서 직접 빌드되었으며 강력한 오프라인 개인정보 보호를 제공합니다. Showtime은 네트워크 접근 없이 동작하며 사용자가 직접 선택한 동영상 파일과 저장 위치만 엽니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑基于 GNOME 官方源码构建，具备严格的离线隐私保护。Showtime 完全无需网络权限，仅访问你明确选择的视频文件与保存位置。"
+    }
+  }
+}

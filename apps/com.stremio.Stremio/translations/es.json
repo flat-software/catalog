@@ -1,0 +1,39 @@
+{
+  "summary": "Centro multimedia moderno para películas, series y emisiones en directo",
+  "description": [
+    "Stremio es un centro multimedia moderno creado de forma nativa para Linux con GTK4, libadwaita, WebKitGTK y libmpv. Organiza tus películas, series y canales favoritos en una biblioteca limpia con soporte para complementos y progreso sincronizado entre dispositivos.",
+    "Disfruta de reproducción fluida en 4K HDR gracias a la decodificación de vídeo acelerada por hardware, subtítulos ASS y SRT con estilo, controles multimedia de escritorio mediante MPRIS y un servidor local de streaming integrado."
+  ],
+  "captions": [
+    "Descubre películas y series con vistas previas instantáneas y filtros por categoría",
+    "Explora detalles de series, reparto, tráilers y listas de episodios por temporada",
+    "Reproduce vídeos en el reproductor libmpv integrado con controles de audio, velocidad y subtítulos"
+  ],
+  "releases": {
+    "1.3.1": [
+      "Corregido el renderizado de subtítulos en negrita durante la reproducción",
+      "Corregido el borde de ventana que permanecía visible al desactivar las decoraciones",
+      "Solucionados los bloqueos de interfaz en el controlador propietario de NVIDIA",
+      "Corregido el fallo al reproducir tráilers desde la vista de detalles"
+    ],
+    "1.3.0": [
+      "Añadidas preferencias para usar archivos de configuración mpv personalizados y desactivar decoraciones de ventana",
+      "Reducido el uso de CPU durante la reproducción y mejorado el estilo de subtítulos ASS",
+      "Corregidas las ventanas en negro por cachés de fuentes del sistema y los controles multimedia siempre activos"
+    ],
+    "1.2.2": [
+      "Corregidos fallos de renderizado provocados por versiones recientes de WebKitGTK",
+      "Solucionado el bloqueo de carga infinita del reproductor cuando falla una transmisión",
+      "Corregida la copia de enlaces de vídeo y páginas al portapapeles del sistema"
+    ],
+    "1.2.1": [
+      "Reducida la actividad de CPU en segundo plano cuando la aplicación está inactiva",
+      "Corregido el problema que impedía ocultar siempre la barra superior en pantalla completa",
+      "Corregido el registro de los controles multimedia del escritorio en casos concretos"
+    ],
+    "1.2.0": [
+      "Resueltos los bloqueos aleatorios de la aplicación al navegar y reproducir contenido",
+      "Añadido el informe de actividad de reproducción y mejorada la integración con el escritorio"
+    ]
+  }
+}
