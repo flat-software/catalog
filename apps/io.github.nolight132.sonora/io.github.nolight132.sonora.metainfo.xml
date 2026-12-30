@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>io.github.nolight132.sonora</id>
   <launchable type="desktop-id">io.github.nolight132.sonora.desktop</launchable>
@@ -80,8 +80,148 @@
         <p xml:lang="zh-Hans">Sonora 0.55.2 提供 x86_64 与 ARM64 双架构 Linux 版本，进一步打磨播放体验并优化音乐库浏览。</p>
       </description>
     </release>
+    <release version="0.55.1" date="2026-12-20">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.55.1</url>
+      <description>
+        <ul>
+          <li>fix(sonora): keep the mini player over other apps on macOS</li>
+          <li>feat(playback): add an equalizer limiter so boosts stop clipping</li>
+          <li>feat(subsonic): show the logo navidrome keeps for a radio station</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.55.0" date="2026-12-18">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.55.0</url>
+      <description>
+        <ul>
+          <li>docs: remove links to the removed roadmap page</li>
+          <li>fix(i18n): complete turkish translations for v0.54.0</li>
+          <li>fix(webview): stop the windows sign-in window from breaking input as it closes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.54.0" date="2026-12-15">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.54.0</url>
+      <description>
+        <ul>
+          <li>perf(state): open any playlist read before in under 0.5 s</li>
+          <li>feat(settings)!: keep only changed settings in a commented settings.toml</li>
+          <li>fix(views): centre the customize page tiles in full rows</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.53.0" date="2026-12-08">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.53.0</url>
+      <description>
+        <ul>
+          <li>feat(i18n): Complete Korean Translation</li>
+          <li>fix(sonora): stop the flying cover from aliasing as it shrinks</li>
+          <li>feat(settings): show the artist's picture or sonora's icon as the discord badge</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.52.0" date="2026-12-05">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.52.0</url>
+      <description>
+        <ul>
+          <li>fix(local): show a local song's own cover on its details page</li>
+          <li>fix(views): wrap long hyphenated lyric lines instead of clipping them</li>
+          <li>fix(views): open m3u files again with separate file and folder import</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.51.1" date="2026-12-01">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.51.1</url>
+      <description>
+        <ul>
+          <li>docs: drop the macos quarantine step from the install guide</li>
+          <li>feat(views): hide the dev badge with SONORADEVBADGE=0</li>
+          <li>ci: sign manual release runs only when asked</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.51.0" date="2026-11-28">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.51.0</url>
+      <description>
+        <ul>
+          <li>feat(views): skip the confirmation for removals the toast can undo</li>
+          <li>fix(views): keep the workspace in its own theme while fullscreen opens and closes</li>
+          <li>fix(playback): wrap repeat all past unavailable songs at the end of the queue</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.50.3" date="2026-11-19">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.3</url>
+      <description>
+        <ul>
+          <li>fix(music): play matched apple library songs through their library id</li>
+          <li>fix(music): say when youtube refuses the listener's network</li>
+          <li>fix(playback): play the next song when the queue mixes local files</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.50.2" date="2026-11-18">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.2</url>
+      <description>
+        <ul>
+          <li>fix(ui): keep the field focused through a click on its dropdown</li>
+          <li>feat(youtube): show the creator's name on playlists</li>
+          <li>feat(appearance): option for the wider layout from before 0.50</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.50.1" date="2026-11-16">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.1</url>
+      <description>
+        <ul>
+          <li>fix(views): keep a stored guest session out of the account menu</li>
+          <li>feat(music): create and edit Navidrome smart playlists</li>
+          <li>feat(ui): let go of a field on a click outside, animate its ring and tab through smart rules</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.50.0" date="2026-11-16">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.0</url>
+      <description>
+        <ul>
+          <li>feat(music): scrobble to a custom listenbrainz server</li>
+          <li>feat(views): show the full track title on hover when the player bar cuts it off</li>
+          <li>fix(pulseaudio-hosts): pulseaudio leaks when device with unsupported format is connected</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.49.1" date="2026-11-13">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.49.1</url>
+      <description>
+        <ul>
+          <li>fix(music): save subsonic downloads as plain audio files</li>
+          <li>feat(nix): serve the release package from sonora.cachix.org</li>
+          <li>feat(nix): pick stable, nightly or main by flake ref</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.49.0" date="2026-11-13">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.49.0</url>
+      <description>
+        <ul>
+          <li>perf(ci): reuse released binaries for nightly refreshes</li>
+          <li>fix(lyrics): preserve punctuation in mixed-script lyrics</li>
+          <li>feat(views): open music links from search and browsers</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.48.1" date="2026-11-08">
+      <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.48.1</url>
+      <description>
+        <ul>
+          <li>check for Chrome by bundle name</li>
+          <li>fix(music): recover apple lyrics across album editions</li>
+          <li>fix(views): keep the history buttons apart from the sidebar toggle</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ca</lang>
     <lang>cs</lang>

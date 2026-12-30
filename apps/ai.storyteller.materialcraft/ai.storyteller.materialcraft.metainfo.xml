@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.materialcraft</id>
   <launchable type="desktop-id">ai.storyteller.materialcraft.desktop</launchable>
@@ -101,8 +101,74 @@
         <p xml:lang="zh-Hans">MaterialCraft v0.5.0 新增 3D 视口 Alpha 透明显示、节点连线选择/交换与重路由、带范围滑块的色阶直方图编辑器、资源管理器右键菜单导出输出，以及完整的阿拉伯语界面本地化。</p>
       </description>
     </release>
+    <release version="0.4.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.4.1</url>
+      <description>
+        <ul>
+          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
+          <li>Fix Flatpak permissions for update checks and self-updates</li>
+          <li>CI: nightly release dry run</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.4.0</url>
+      <description>
+        <ul>
+          <li>docs: add SonarCloud and CodeRabbit badges to README</li>
+          <li>fix(ui): shortcuts and floating OS windows stop while a dialog or prompt is open</li>
+          <li>Listing all nodes from custom functions.sbs</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.3.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.3.0</url>
+      <description>
+        <ul>
+          <li>Keep black and white backgrounds in Color dodge and Color burn</li>
+          <li>Snap toolbar slider drags to round values</li>
+          <li>Honor displacement depth in headless renders without HQ</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.2.0</url>
+      <description>
+        <ul>
+          <li>Alpha in the 3D view; select, delete, swap and reroute wires</li>
+          <li>Levels: histogram editor with range handles</li>
+          <li>feat(i18n): add complete Arabic (ar) UI localization and font fallbacks</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.2" date="2026-11-05">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.1.2</url>
+      <description>
+        <p>Upstream release 0.1.2.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-11-04">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.1.1</url>
+      <description>
+        <ul>
+          <li>Initial sample SBS with all nodes from reference application</li>
+          <li>Panorama node hdr samples</li>
+          <li>3D view: pan the camera with Alt+drag or middle-drag</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/materialcraft/releases/tag/v0.1.0</url>
+      <description>
+        <ul>
+          <li>Cross-app materials: .mcmat portable materials for TextureCraft</li>
+          <li>Fix the release build: script permissions and FreeBSD on a private repo</li>
+          <li>@bflatastic made their first contribution in</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
   </languages>

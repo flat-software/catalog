@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.metrolist.desktop</id>
   <launchable type="desktop-id">com.metrolist.desktop.desktop</launchable>
@@ -127,8 +127,126 @@
     <release version="14.1.0" date="2026-12-03">
       <url>https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0</url>
     </release>
+    <release version="14.0.1" date="2026-11-19">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.0.1</url>
+      <description>
+        <ul>
+          <li>Metrolist 14.0.1 fixes upgrades from 13.x, playback and desktop stability, and brings back several 13.x features.</li>
+          <li>Restored gapless playback on Android (@nyxiereal)</li>
+          <li>Recovered likes, saved albums, lyrics, downloads and cached audio lost when upgrading from 13.x (@nyxiereal)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14.0.0" date="2026-11-14">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.0.0</url>
+      <description>
+        <ul>
+          <li>Metrolist 14.0.0 replaces the standalone Android app with Metrolist-KMP.</li>
+          <li>Added Windows portable ZIPs and an x64 installer, macOS DMGs, and Linux AppImages, with x64 and ARM64 desktop builds (@l6t9 @nyxiereal @applxcake)</li>
+          <li>Added iOS and iPadOS 17+ support through an unsigned IPA that needs signing before sideloading (@nyxiereal)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.7.0" date="2026-09-07">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.7.0</url>
+      <description>
+        <ul>
+          <li>Released by @nyxiereal</li>
+          <li>Migrated networking to InnerTubeX with automatic client fallback (@nyxiereal)</li>
+          <li>Reduced memory use and background work in large libraries, History, Cache, Android Auto, and audio processing (@makro17 @nyxiereal)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.6.3" date="2026-08-07">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.6.3</url>
+      <description>
+        <ul>
+          <li>This is a hotfix release to fix borked lyrics and media controller. We apologize for the inconvenience.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.6.2" date="2026-08-07">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.6.2</url>
+      <description>
+        <ul>
+          <li>Metrolist KMP is almost ready. We are ironing out the remaining bugs and preparing for release, but it is still at least a couple of weeks away.</li>
+          <li>Fixed playback issues caused by changes that also broke official apps (@nyxiereal)</li>
+          <li>Fixed playlist sync duplication and out-of-memory crashes (@kairosci)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.6.1" date="2026-07-17">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.6.1</url>
+      <description>
+        <ul>
+          <li>The new Kotlin Multiplatform version of Metrolist is now in a good state, and we are aiming to release it within the next month. Until then, the current app will remain in...</li>
+          <li>Improved playback reliability and recovery from YouTube player failures (@alltechdev @JASK625 @kairosci @mostafaalagamy @nyxiereal)</li>
+          <li>Fixed black screens, startup crashes, and playback freezes (@kairosci @mostafaalagamy @nyxiereal)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.6.0" date="2026-06-21">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.6.0</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Added a self-healing, remote-updatable config system synced with zemer-cipher from zemer-app for more reliable streaming — @alltechdev &amp; @mostafaalagamy</li>
+          <li>Faster artist screen loading, with a shimmer while it loads — @adrielGGmotion</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.5.0" date="2026-06-03">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.5.0</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Rewrote the Discord RPC integration again (@adrielGGmotion @nyxiereal)</li>
+          <li>Fixed random playback issues and pauses (@DanielSchmerber @isotjs)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.4.3" date="2026-05-18">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.4.3</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Rewrote the Discord RPC integration (@adrielGGmotion)</li>
+          <li>Improved the look of playlist screens (@adrielGGmotion)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.4.2" date="2026-04-22">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.4.2</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Fixed random crashes and some memory leaks (@nyxiereal)</li>
+          <li>Fixed issues with uploading songs to YouTube (@kairosci)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.4.1" date="2026-04-12">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.4.1</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Fixed cached songs showing up in the downloads playlist (@nyxiereal)</li>
+          <li>Fixed multiple playback issues and prepared for YouTube's player changes (@mostafaalagamy @nyxiereal)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13.4.0" date="2026-03-31">
+      <url type="details">https://github.com/MetrolistGroup/Metrolist/releases/tag/v13.4.0</url>
+      <description>
+        <ul>
+          <li>Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as...</li>
+          <li>Multiple playback fixes and reliability improvements (@alltechdev)</li>
+          <li>Revamped the entire Lyrics engine, improving lyric accuracy and usability (@adrielGGmotion)</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>az</lang>

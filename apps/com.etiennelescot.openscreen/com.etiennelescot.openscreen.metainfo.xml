@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.etiennelescot.openscreen</id>
   <launchable type="desktop-id">com.etiennelescot.openscreen.desktop</launchable>
@@ -70,8 +70,46 @@
         <p xml:lang="zh-Hans">OpenScreen 2.5.0，增强时间轴剪辑能力、背景抠像分割与高分辨率视频导出。</p>
       </description>
     </release>
+    <release version="2.4.0" date="2026-11-23">
+      <url type="details">https://github.com/getopenscreen/openscreen/releases/tag/v2.4.0</url>
+      <description>
+        <ul>
+          <li>If OpenScreen saves you time, a star on the repo helps others find it.</li>
+          <li>fix(linux): record through a version 1 ScreenCast portal</li>
+          <li>feat(timeline): show each speed region's output duration</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.3.0" date="2026-11-17">
+      <url type="details">https://github.com/getopenscreen/openscreen/releases/tag/v2.3.0</url>
+      <description>
+        <ul>
+          <li>OpenScreen 2.3 gives you more control while recording and a clearer view of every AI edit. Keep a floating camera preview nearby, pause your narration without ending the take...</li>
+          <li>Independent camera shadow: choose None, Light, Medium or Strong for the webcam overlay. #1498</li>
+          <li>Dutch and Polish: two new interface translations, bringing OpenScreen to 17 UI languages. #1391 · #1472</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.2.2" date="2026-11-04">
+      <url type="details">https://github.com/getopenscreen/openscreen/releases/tag/v2.2.2</url>
+      <description>
+        <ul>
+          <li>If OpenScreen saves you time, a star on the repo helps others find it.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.2.1" date="2026-11-03">
+      <url type="details">https://github.com/getopenscreen/openscreen/releases/tag/v2.2.1</url>
+      <description>
+        <ul>
+          <li>If OpenScreen saves you time, a star on the repo helps others find it.</li>
+          <li>ci: retry validating the stapled macOS DMG when Apple drops the connection</li>
+          <li>fix: pick the YCbCr matrix per frame on macOS</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>cs</lang>

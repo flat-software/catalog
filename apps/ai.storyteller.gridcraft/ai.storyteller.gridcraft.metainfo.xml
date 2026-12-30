@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.gridcraft</id>
   <launchable type="desktop-id">ai.storyteller.gridcraft.desktop</launchable>
@@ -97,8 +97,92 @@
         <p xml:lang="zh-Hans">GridCraft v0.20.0 优化了图表、数据透视表刷新、筛选、CSV 导入以及电子表格公式和表格兼容性，并提供 x86_64 与 ARM64 Linux 构建版本。</p>
       </description>
     </release>
+    <release version="0.19.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.19.1</url>
+      <description>
+        <ul>
+          <li>Release 0.19.1: repair Flatpak update checks and self-updates</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Sort: order Arabic text by its letters, not its vowel marks or digit script</li>
+          <li>AutoFit: estimate Arabic text width from measured glyph widths</li>
+          <li>Number formats: honour the B1/B2 calendar prefixes (Hijri dates for B2)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Sort: the closed Sort by box names the column, as its list does</li>
+          <li>View: a sheet keeps its own scroll position when sheets move</li>
+          <li>Selection: Ctrl+Shift+Arrow searches the active cell's line</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Ribbon: Font Size value is centered in its box (fixes #3155)</li>
+          <li>Data validation and conditional formats: anchor relative formulas on the top-left cell of all areas</li>
+          <li>Ribbon test: pin macOS for the AutoSum tooltip, so it passes on a Mac</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.16.1</url>
+      <description>
+        <p>Upstream release 0.16.1.</p>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Data: Solver Load/Save Model and Reset All</li>
+          <li>Data: Solver Options</li>
+          <li>M7: add data tables beneath charts</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and asset docs</li>
+          <li>Make the Merge &amp; Center ribbon label part of its split button</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.2" date="2026-10-31">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.14.2</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Macro interface: Automate › Macros, Macros and Record Macro dialogs, step editor with a debugger</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/gridcraft/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>Trace arrows stay on the traced cell when the selection moves</li>
+          <li>Make the Row Height dialog use points like Excel</li>
+          <li>Return None from datetimefromserial when rounding carries past 9999</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>bn</lang>
     <lang>cs</lang>

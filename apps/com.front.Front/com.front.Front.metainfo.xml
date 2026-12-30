@@ -101,6 +101,72 @@
         <p xml:lang="zh-Hans">修复 Front Desktop 在登录页面已加载完成后仍可能显示错误界面的问题。</p>
       </description>
     </release>
+    <release version="3.83.1" date="2026-12-14">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-83-1-4206</url>
+      <description>
+        <p>Fixed an issue that could block Okta FastPass sign-in when using an integration in Front Desktop.</p>
+      </description>
+    </release>
+    <release version="3.82.4" date="2026-12-01">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-82-4-4186</url>
+      <description>
+        <p>Fixed startup and sign-in issues including getting stuck on startup after session expiry and failing to retry after reconnecting.</p>
+      </description>
+    </release>
+    <release version="3.81.2" date="2026-11-17">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-81-2-4169</url>
+      <description>
+        <p>Upgraded Electron to 43.8.7 and fixed an issue preventing login in certain geographic regions.</p>
+      </description>
+    </release>
+    <release version="3.80.1" date="2026-11-04">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-80-1-4143</url>
+      <description>
+        <p>Fixed an issue where some third-party OAuth sign-in pages failed to open in the default browser.</p>
+      </description>
+    </release>
+    <release version="3.80.0" date="2026-10-13">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-80-0-4116</url>
+      <description>
+        <p>Removed internal VBScript files following VBScript deprecation in recent Windows versions.</p>
+      </description>
+    </release>
+    <release version="3.77.0" date="2026-08-03">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-77-0-3991</url>
+      <description>
+        <p>Fixed Zoom sign-in from the desktop app, corrected popup window sizing, and improved temporary storage cleanup stability.</p>
+      </description>
+    </release>
+    <release version="3.73.0" date="2026-05-18">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-73-0-3805</url>
+      <description>
+        <p>Upgraded the underlying Electron runtime to version 40.</p>
+      </description>
+    </release>
+    <release version="3.71.1" date="2026-03-20">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-71-1-3670</url>
+      <description>
+        <p>Resolved a file-not-found error when Front Desktop was installed in directories containing spaces.</p>
+      </description>
+    </release>
+    <release version="3.69.1" date="2026-02-12">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-69-1-3571</url>
+      <description>
+        <p>Implemented automatic cache management to limit disk usage and fixed a startup not-found error.</p>
+      </description>
+    </release>
+    <release version="3.68.0" date="2026-02-03">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-68-0-3541</url>
+      <description>
+        <p>Upgraded the underlying Electron runtime to version 37.9.0.</p>
+      </description>
+    </release>
+    <release version="3.67.6" date="2025-12-15">
+      <url type="details">https://community.front.com/desktop-release-notes-50/front-desktop-3-67-6-3404</url>
+      <description>
+        <p>Added security improvements for file attachments and fixed an unexpected sign-in screen after waking from sleep.</p>
+      </description>
+    </release>
     <release version="3.65.4" date="2025-06-15">
       <description>
         <p>Temporary downgrade to Chromium 132 and Electron 34 while issues with Chromium 134 are being resolved.</p>

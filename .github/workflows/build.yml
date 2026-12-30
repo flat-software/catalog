@@ -27,6 +27,10 @@ on:
         description: "Comma-separated OSTree refs to delete (e.g. app/old.id/x86_64/stable)"
         required: false
         default: ""
+      publish_from_run_id:
+        description: "Publish already-built ostree-* & provenance-* artifacts from an existing GitHub Actions run ID without rebuilding"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -49,7 +53,7 @@ jobs:
       - name: Compute per-arch build matrix
         id: plan
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.refresh_metadata }}" = "true" ] && [ -z "${{ inputs.app_id }}" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ "${{ inputs.refresh_metadata }}" = "true" ] || [ -n "${{ inputs.publish_from_run_id }}" ]; } && [ -z "${{ inputs.app_id }}" ]; then
             PLAN='{"standard":[],"custom":[],"has_standard":false,"has_custom":false,"has_any":true}'
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.app_id }}" ]; then
@@ -281,6 +285,9 @@ jobs:
   publish-ostree:
     needs: [detect, build-standard, build-custom]
     if: always() && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: publish-ostree
       cancel-in-progress: false
@@ -314,38 +321,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download built OSTree artifacts
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
-        uses: actions/download-artifact@v8
-        with:
-          path: built-artifacts
-          pattern: ostree-*
-
       - name: Download provenance artifacts
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
+        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true' || inputs.publish_from_run_id != ''
         uses: actions/download-artifact@v8
         with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.publish_from_run_id || github.run_id }}
           path: provenance-artifacts
           pattern: provenance-*
           merge-multiple: true
 
-      - name: Unpack built repos
-        if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
-        run: |
-          mkdir -p unpacked
-          i=0
-          for tarfile in $(find built-artifacts -type f -name '*.tar' | sort); do
-            i=$((i + 1))
-            mkdir -p "unpacked/repo-$i"
-            tar -xf "$tarfile" -C "unpacked/repo-$i"
-            rm -f "$tarfile"
-          done
-          test "$i" -gt 0
-          ls -la unpacked
-          df -h / /hostfs/mnt || df -h
-
       - name: Publish signed OSTree repository to R2
+        shell: bash
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
@@ -379,6 +368,7 @@ jobs:
           fi
           rm -rf "$STATE_DIR"
 
+          git config --global --add safe.directory "$PWD"
           SOURCE_GEN="$(git rev-list --count HEAD)"
           SOURCE_SHA="${{ github.sha }}"
           LATEST_MAIN_DIR="/tmp/catalog-main"
@@ -388,7 +378,7 @@ jobs:
             git archive origin/main apps | tar -x -C "$LATEST_MAIN_DIR"
           fi
 
-          ARGS=(--state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --clean --source-generation "$SOURCE_GEN" --source-sha "$SOURCE_SHA")
+          ARGS=(--sparse --state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --source-generation "$SOURCE_GEN" --source-sha "$SOURCE_SHA")
           if [ -d "$LATEST_MAIN_DIR/apps" ]; then
             ARGS+=(--catalog-apps-dir "$LATEST_MAIN_DIR/apps")
           fi
@@ -405,9 +395,13 @@ jobs:
               [ -n "$r_trim" ] && ARGS+=(--delete-ref "$r_trim")
             done
           fi
-          for d in unpacked/repo-*/repo; do
-            [ -d "$d" ] && ARGS+=(--built-repo "$d")
-          done
+          STREAM_RUN_ID="${{ inputs.publish_from_run_id }}"
+          if [ -z "$STREAM_RUN_ID" ] && { [ "${{ needs.detect.outputs.has_standard }}" = "true" ] || [ "${{ needs.detect.outputs.has_custom }}" = "true" ]; }; then
+            STREAM_RUN_ID="${{ github.run_id }}"
+          fi
+          if [ -n "$STREAM_RUN_ID" ]; then
+            ARGS+=(--stream-github-run-id "$STREAM_RUN_ID" --github-repo "${{ github.repository }}")
+          fi
           python3 tools/publish-ostree.py "${ARGS[@]}"
           df -h / /hostfs/mnt || df -h
 

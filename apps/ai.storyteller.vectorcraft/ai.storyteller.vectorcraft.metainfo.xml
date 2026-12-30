@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.vectorcraft</id>
   <launchable type="desktop-id">ai.storyteller.vectorcraft.desktop</launchable>
@@ -98,8 +98,144 @@
         <p xml:lang="zh-Hans">VectorCraft v0.27.0 增强了重复器与创建字体工具，新增定时保存，修复了数据恢复文件夹的安全性问题，并降低了文字输入、拖拽操作与面板渲染的重绘开销。</p>
       </description>
     </release>
+    <release version="0.26.0" date="2026-12-16">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.26.0</url>
+      <description>
+        <ul>
+          <li>Retire Simplify and Smooth strips after File Revert</li>
+          <li>Require fresh Package approval after File Revert</li>
+          <li>Keep Expand approval off restored artwork</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.3" date="2026-12-07">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.25.3</url>
+      <description>
+        <ul>
+          <li>Command Palette: a plural or verb form finds the command</li>
+          <li>Shapes: double-clicking a live shape's corner widget with a shape tool shows the Transform panel</li>
+          <li>Pen: choosing the Pen again while a path is being drawn ends that path, as Escape does</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.2" date="2026-12-03">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.25.2</url>
+      <description>
+        <ul>
+          <li>Wheel and Ctrl+wheel zoom stay anchored under the pointer instead of the center of the canvas, horizontal Ctrl+wheel works, and Ctrl+0 fits the active artboard. With Zoom with...</li>
+          <li>Fixed flickering progress during Open and Save, document panel scrolling, floating panels and Tools windows, and panel docking on native Wayland. The Tools palette comes back...</li>
+          <li>Fixed Pen nib transparency, cursor scaling, Space staying held after a canvas closes, and miter spikes on sharp corners. Thin curves are smoother, whole-path selection handles...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.1" date="2026-11-30">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.25.1</url>
+      <description>
+        <ul>
+          <li>Restored Save, Save As, Save a Copy, and Save as Template. Both File &gt; Save As and Ctrl+Shift+S let you save an edited drawing under a new name while preserving the original.</li>
+          <li>Fixed Hand-tool dragging and made the font picker easier to use on selected text.</li>
+          <li>Improved window restoration, toolbar icon sizing, and drawing cursor visibility. The Pen cursor is clearer on Wayland.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.24.1</url>
+      <description>
+        <ul>
+          <li>EPS import: charge scanned strings, end failed filter decodes, bound data sources and JPEG/TIFF headers</li>
+          <li>i18n(ka): update the Georgian catalog (55 strings)</li>
+          <li>Guides: ruler guides are document objects on their layers</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.24.0</url>
+      <description>
+        <ul>
+          <li>Part of #4936: follow-ups to #6296 (read the dictionary file whole; keep other windows' words when a save fails)</li>
+          <li>Control bar: add glyph and alignment guide toggles to Snapping</li>
+          <li>Type: colouring Arabic marks preserves joining and glyph ownership</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.23.0</url>
+      <description>
+        <ul>
+          <li>Path booleans: check the windings against the operands' areas and resolve the operands when they don't add up</li>
+          <li>Drop Shadow: a swatch beside Color opens the Color Picker</li>
+          <li>Find and Replace: type inside a locked or hidden group is left alone</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.22.0</url>
+      <description>
+        <ul>
+          <li>Affinity import: bound archive index names and charge failed entry extraction</li>
+          <li>Native format: document.save can write path coordinates at a fixed precision</li>
+          <li>Drop invalid XML characters from SVG link URLs and aria-labels</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.21.1</url>
+      <description>
+        <p>Upstream release 0.21.1.</p>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Paste: in front or back of a compound path's member, other art goes beside the compound path</li>
+          <li>.ai import: version 7 palettes keep their swatches without names</li>
+          <li>Variables: Rename reports a missing variable or data set before a taken name</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and asset docs</li>
+          <li>Shortcuts: in the web build a key-position shortcut uses the key of the same press</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-10-31">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Enforce Rust coding standards via Clippy</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Reject exponent notation in the pica form of Unit::parse</li>
+          <li>Refuse signs, exponents and non-numeric text in Export for Screens sizes</li>
+          <li>Reject misplaced or excess '=' padding in base64decode</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-10-25">
+      <url type="details">https://github.com/storytold/vectorcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Brushes: one output budget across tracks, tiles and copies</li>
+          <li>Docs: the Shape Builder parity line paraphrases the combine page</li>
+          <li>G4: paragraph Auto Leading drives the Leading field, leading nudge and placeholder fill</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bg</lang>

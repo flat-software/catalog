@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>io.github.edrlab.thorium</id>
   <launchable type="desktop-id">io.github.edrlab.thorium.desktop</launchable>
@@ -89,8 +89,148 @@
         <p xml:lang="zh-Hans">Thorium Reader v3.5.1 提供 x86_64 与 ARM64 双架构 Linux 版本，增强 EPUB 3 与 PDF 渲染效果并带来多项无障碍更新。</p>
       </description>
     </release>
+    <release version="3.5.0" date="2026-08-28">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.5.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes bugs and improves performance</li>
+          <li>NOTICE: if you are experiencing incorrect fonts / typefaces in PDF documents, please try the first "beta" release of version 3.5.1 which fixes this problem. Apologies for the...</li>
+          <li>Note that the terms x64 and amd64 in the filenames refer to the Intel computer architecture (also sometimes known as x8664, which includes both Intel and AMD chipsets).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.0" date="2026-04-09">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.4.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Upgraded to Electron v41, Chromium v146, NodeJS v24</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0" date="2025-12-09">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.3.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Upgraded to Electron v38</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.2.2" date="2025-08-19">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.2.2</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Upgraded to the Electron v37 revision which fixes the screen reader detection regression introduced in Thorium v3.2.1</li>
+          <li>Fixed accessibility issues related to previous/next backward/forward GUI buttons (labelling and semantic region containers for screen readers, and inert/disabled commands)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.2.1" date="2025-08-11">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.2.1</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>NOTE: version 3.2.0 was published as a pre-release with only Linux and Windows installers (MacOS was missing at that point). This pre-release was removed when a fixed-layout...</li>
+          <li>Thorium is now based on Electron v37 (and its updated Chromium version). Version 37 introduced a regression bug with audio/video streaming (time seeking) but this was fixed in...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.1.1" date="2025-03-15">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.1.1</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>This hotfix release is highly recommended for all Thorium users on Mac OS Apple Silicon ARM64 computers (M1, M2, M3, M4)</li>
+          <li>Thorium-3.1.0-1-arm64.dmg is code-signed by an official EDRLab certificate, and it is notarised by Apple servers. The SHA512 is</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.1.0" date="2025-02-18">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.1.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>LINUX USERS (Ubuntu in particular): you will need to run the shell command sudo chmod 4755 /opt/Thorium/chrome-sandbox in a terminal session after installing the Debian...</li>
+          <li>Localization: updated translations, Weblate now recommended instead of GitLocalize</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2024-06-26">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v3.0.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Major user interface refresh / redesign</li>
+          <li>Support for dark/light modes (matches operating system, or can be overridden by user preference)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.4.2" date="2024-05-17">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.4.2</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>HOTFIX: LCP2 publications with obfuscated fonts or non-encrypted HTML resources were causing the app to crash</li>
+          <li>Thorium-2.4.2.dmg is code-signed by an official EDRLab certificate, and it is notarised by Apple servers. The SHA512 is</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.4.1" date="2024-03-22">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.4.1</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>HOTFIX: Some users experienced a regression bug in Thorium v2.4.0 where the bookshelf would be empty at application launch, accompanied with an error message popup. This is due...</li>
+          <li>Thorium-2.4.1.dmg is code-signed by an official EDRLab certificate, and it is notarised by Apple servers. The SHA512 is</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.4.0" date="2024-03-20">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.4.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>New user interface locales: Slovenian/Slovenščina, and Danish/Dansk (Thorium is now translated in 25 languages). Also updated the Portuguese (Portugal) and Swedish translations...</li>
+          <li>Fixed RTL Right-To-Left (Arabic, Hebrew, Japanese in Vertical Writing Mode, etc.) support in the footer bar (interactive reading progression control) and history buttons.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.3.0" date="2023-08-03">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.3.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>New and updated translations: Bulgarian, Greek, Croatian, Korean, Portuguese (Portugal).</li>
+          <li>Reader / image zoom: major feature update from initial proof of concept, better user experience (finger touch, trackpad gestures, mouse wheel, keyboard), support for...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.2.0" date="2022-11-27">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.2.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Updated translations: English, Simplified Chinese, Traditional Chinese, Italian, Japanese, Lithuanian, Spanish, Swedish</li>
+          <li>Now with Electron 21 (more recent Chromium web browser engine)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.1.0" date="2022-08-09">
+      <url type="details">https://github.com/edrlab/thorium-reader/releases/tag/v2.1.0</url>
+      <description>
+        <ul>
+          <li>Please update to the latest Thorium Desktop reader version which fixes many bugs and improves performance</li>
+          <li>Added support for Dilicom library connector (not OPDS, special API).</li>
+          <li>Localisation: fixed French, Spanish, Portuguese (Portugal) and Swedish translations. Added the EDRLab.org documentation website link to all locales, in the "about Thorium"...</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>ca</lang>

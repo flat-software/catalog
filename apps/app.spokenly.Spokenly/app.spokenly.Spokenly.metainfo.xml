@@ -97,6 +97,83 @@
         </ul>
       </description>
     </release>
+    <release version="1.5.21" date="2026-12-25">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <ul>
+          <li>Added separate Word Replacements lists per mode and single-file settings export and import.</li>
+          <li>Allowed switching dictation models when changing mode mid-recording and added right-to-left Arabic layout.</li>
+          <li>Fixed crashes when shortcuts open spokenly:// links and false No Audio Signal alerts during speech pauses.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.5.19" date="2026-12-20">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <ul>
+          <li>Fixed local transcription crashes on Linux caused by conflicting ggml libraries in LD_LIBRARY_PATH.</li>
+          <li>Moved file transcription to a background queue with per-file progress and cancellation.</li>
+          <li>Added Word Replacements search and speaker labels for Azure Speech 2.5 and custom OpenAI-compatible models.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.5.18" date="2026-12-13">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Added Gemini Transcribe 1 support, word timestamps in Cohere transcripts, automatic skipping of silent recordings, and Ubuntu 20.04 startup fixes.</p>
+      </description>
+    </release>
+    <release version="1.5.17" date="2026-12-10">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Delivered faster cloud dictation, more reliable global hotkey handling, improved paste and autostart behavior, and better layouts for narrow windows.</p>
+      </description>
+    </release>
+    <release version="1.5.16" date="2026-12-08">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Added Cohere Transcribe 2 and Nano local models, Microsoft MAI-Transcribe 2.5 with a version picker, and speaker identification for BYOK OpenRouter models.</p>
+      </description>
+    </release>
+    <release version="1.5.10" date="2026-11-30">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Fixed audio failing in other apps after repeated dictations and resolved a freeze when the microphone sends no audio.</p>
+      </description>
+    </release>
+    <release version="1.5.5" date="2026-11-23">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Redesigned Transcribe File with history and speaker labels, added per-mode fallback dictation models and custom cancel shortcuts, and expanded provider support.</p>
+      </description>
+    </release>
+    <release version="1.5.0" date="2026-11-16">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <ul>
+          <li>Added Vulkan GPU acceleration for local dictation models with automatic CPU fallback.</li>
+          <li>Introduced Parakeet Unified with live text preview and prompt caching for Claude AI processing.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.4.0" date="2026-11-05">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Introduced Mobile Dictation from your phone and an option to lower rather than mute system audio while dictating.</p>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-11-03">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Added Fun-ASR Flash, Whisper Large v3, Gemini Live, DeepSeek AI processing, a paste-last-transcription shortcut, and Linux system audio muting while recording.</p>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-10-22">
+      <url type="details">https://spokenly.app/releases/linux</url>
+      <description>
+        <p>Introduced the unified AI Models screen for dictation and LLM keys and added an instant test flow after downloading local models.</p>
+      </description>
+    </release>
   </releases>
   <languages>
     <lang>ar</lang>

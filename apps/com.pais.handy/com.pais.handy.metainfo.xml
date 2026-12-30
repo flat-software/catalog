@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.pais.handy</id>
   <launchable type="desktop-id">com.pais.handy.desktop</launchable>
@@ -90,8 +90,148 @@
         <p xml:lang="zh-Hans">Handy v0.10.3，配备 Vulkan 与 CPU 本地语音转写后端，并支持基于 WebKitGTK 2.54 的 Wayland 浮层。</p>
       </description>
     </release>
+    <release version="0.10.2" date="2026-11-24">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.10.2</url>
+      <description>
+        <ul>
+          <li>Hopefully should fix a MacOS bug getting stuck on onboarding</li>
+          <li>feat: add Thai translation</li>
+          <li>fix: let the output device pick the feedback sound buffer size</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.10.1" date="2026-11-14">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.10.1</url>
+      <description>
+        <ul>
+          <li>a ton of bug fixes! thanks all for the contributions</li>
+          <li>fix(deps): address TLS dependency security advisories (CVE-2026-41677)</li>
+          <li>fix(overlay): disable WebView2 context menu on the recording overlay</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.10.0" date="2026-11-02">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.10.0</url>
+      <description>
+        <ul>
+          <li>This is a substantial release, and it marks Handy being roughly feature complete as we move towards V1.</li>
+          <li>Use Handy icon for Windows NSIS installer</li>
+          <li>fix: refresh custom sounds when opening sound selector</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.8" date="2026-10-03">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.8</url>
+      <description>
+        <ul>
+          <li>fix: unload model after recordings with no audio</li>
+          <li>fix: reset settings scroll position when switching sections</li>
+          <li>fix(shortcut): reject unknown reset binding IDs</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.7" date="2026-09-18">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.7</url>
+      <description>
+        <ul>
+          <li>lots of bug fixes</li>
+          <li>stop losing tail audio when a recording ends</li>
+          <li>experimental earshot vad implementation</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.6" date="2026-08-24">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.6</url>
+      <description>
+        <ul>
+          <li>lots of bug fixes!</li>
+          <li>fix: detect ydotool key syntax before paste</li>
+          <li>wip filler fixes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.5" date="2026-08-08">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.5</url>
+      <description>
+        <ul>
+          <li>A bug fix release!</li>
+          <li>Refactor Sidebar settings structure</li>
+          <li>feat: windows single left click on tray icon opens handy window</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.4" date="2026-07-21">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.4</url>
+      <description>
+        <ul>
+          <li>lots of minor bug fixes</li>
+          <li>chore(i18n): update and correct Spanish translation</li>
+          <li>feat: add Hindi (hi) translation</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.3" date="2026-07-15">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.3</url>
+      <description>
+        <ul>
+          <li>fix(models): handle Hugging Face linked size headers</li>
+          <li>Declutter model cards (only show quantization label on modelcard in debug mode)</li>
+          <li>fix: prevent history audio players from playing simultaneously</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.2" date="2026-07-12">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.2</url>
+      <description>
+        <ul>
+          <li>Fix mainly for better GPU detection and selection</li>
+          <li>Update descriptions for Moonshine models</li>
+          <li>Add cancel download functionality to Onboarding component</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.1" date="2026-07-10">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.1</url>
+      <description>
+        <ul>
+          <li>Many bug fixes! So many people have contributed. So thank you all for making wonderful contributions to the project.</li>
+          <li>ship vsredist directly with the app</li>
+          <li>faster mic initialization</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.0" date="2026-07-01">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.9.0</url>
+      <description>
+        <ul>
+          <li>This is a big release! We now have streaming model support! This is due to transcribe.cpp being integrated into the repo. There will be bugs, so please report them and we will...</li>
+          <li>refactor(nix): remove phases duplicated from cargo-tauri.hook</li>
+          <li>docs(agents): make GitHub workflow rules actionable for AI assistants</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.8.3" date="2026-04-28">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.8.3</url>
+      <description>
+        <ul>
+          <li>nix: set ALSAPLUGINDIR via symlinkJoin</li>
+          <li>perf: add reasoningeffort passthrough to avoid thinking-mode latency in local models</li>
+          <li>fix(issue 522): surface paste errors as UI toast notification</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.8.2" date="2026-04-02">
+      <url type="details">https://github.com/cjpais/Handy/releases/tag/v0.8.2</url>
+      <description>
+        <ul>
+          <li>New Model Alert! Handy now supports the new Cohere Transcribe model! Parakeet transcription performance should also be slightly improved and fail less often. Other bug fixes in...</li>
+          <li>Add Hebrew language support</li>
+          <li>Use a more conservative OpenCC conversion for zh-Hant transcription</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bg</lang>

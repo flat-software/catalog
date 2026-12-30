@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.wordcraft</id>
   <launchable type="desktop-id">ai.storyteller.wordcraft.desktop</launchable>
@@ -97,8 +97,86 @@
         <p xml:lang="zh-Hans">WordCraft v0.22.0 新增打开与保存嵌入式文档文件的支持，优化文档比较、邮件合并、表格排版与从右到左文本处理，并提供 x86_64 与 ARM64 Linux 版本。</p>
       </description>
     </release>
+    <release version="0.21.0" date="2026-12-09">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Integration batch integration-wordcraft-20261207-2 by @autocraft-bot[bot] in</li>
+          <li>9612: Match the Print Preview sheet outline to its theme</li>
+          <li>Integration batch integration-wordcraft-20261207-3 by @autocraft-bot[bot] in</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.2" date="2026-12-07">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.20.2</url>
+      <description>
+        <ul>
+          <li>Integration batch integration-wordcraft-20261204-3 by @autocraft-bot[bot] in</li>
+          <li>Paste copied browser images as pictures on desktop</li>
+          <li>Integration batch integration-wordcraft-20261204-4 by @autocraft-bot[bot] in</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.1" date="2026-12-04">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>Release 0.20.1: maximize and full screen on Windows again</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-12-04">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>The whole interface (ribbon, backstage, dialogs, panes, canvas chrome, keytips) was ported from the</li>
+          <li>Body text wraps around page-anchored text frames; footnotes from them are placed; frames in table cells stay in the cell and join (#8521, #8555, #8475, #6523, #6535).</li>
+          <li>Top-and-Bottom objects in a paragraph's space before push it down correctly (#7276, #8643, #8644).</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.1" date="2026-11-25">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.19.1</url>
+      <description>
+        <ul>
+          <li>UI: vertical scrollbar track advances one screen</li>
+          <li>View: editable Markdown source view for .md files</li>
+          <li>Save As: on Linux the file type picked in the save dialog sets the extension</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.18.1</url>
+      <description>
+        <ul>
+          <li>Fix Flatpak permissions for update checks and self-updates</li>
+          <li>ci: use StepSecurity's maintained actions</li>
+          <li>CI: nightly release dry run</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Gap 19: ODT parity row says how tab stops are saved</li>
+          <li>ODT: table and row backgrounds show behind their cells (gap 19)</li>
+          <li>ODT: a document keeps its language when styles are rewritten (gap 19)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/wordcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>doc: encrypted .docx opens again — the CFB guard refuses only more FAT sectors than the file has</li>
+          <li>ODT: a frame offering several picture formats shows one it can read (gap 19)</li>
+          <li>ODT: a heading's text of another size keeps it (gap 19)</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>bg</lang>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>pro.affine.AFFiNE</id>
   <launchable type="desktop-id">pro.affine.AFFiNE.desktop</launchable>
@@ -126,8 +126,135 @@
         <p xml:lang="zh-Hans">提升 AFFiNE 桌面版的稳定性、同步表现与编辑器体验。</p>
       </description>
     </release>
+    <release version="0.27.3" date="2026-07-23">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.27.3</url>
+      <description>
+        <ul>
+          <li>Improve the AI BYOK configuration interface</li>
+          <li>Fix loading of share page options</li>
+          <li>Fix kanban status updates</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.27.2" date="2026-07-20">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.27.2</url>
+      <description>
+        <ul>
+          <li>Fix login status may be lost</li>
+          <li>Fix MCP requests potentially being accidentally intercepted</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.27.0" date="2026-07-15">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.27.0</url>
+      <description>
+        <ul>
+          <li>Added AI BYOK feature (Experimental)</li>
+          <li>Added Calendar View to Database blocks</li>
+          <li>Improved rendering and interaction behavior for Code Block, LaTeX, Mermaid, and Typst</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.26.3" date="2026-02-25">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.26.3</url>
+      <description>
+        <ul>
+          <li>Improved the performance of edgeless during dragging and zooming</li>
+          <li>Improved key mapping for non-U.S. keyboard layouts</li>
+          <li>Improve database filter, callout default style and dark mode visibility</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.26.2" date="2026-02-08">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.26.2</url>
+      <description>
+        <ul>
+          <li>Improve kanban view grouping &amp; layout switch</li>
+          <li>Support set number format in database number column</li>
+          <li>Fix migration for legacy workspace format</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.26.0" date="2026-02-06">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.26.0</url>
+      <description>
+        <ul>
+          <li>Support for Typst code block preview</li>
+          <li>Support importing Markdown frontmatter metadata</li>
+          <li>Improved editor stability for Firefox and Safari</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.7" date="2025-12-09">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.25.7</url>
+      <description>
+        <ul>
+          <li>fix(editor): use onBlur for input handling in property menu</li>
+          <li>fix(server): apple sign</li>
+          <li>feat(i18n): update FR translate &amp; corrections</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.5" date="2025-11-16">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.25.5</url>
+      <description>
+        <ul>
+          <li>Desktop: upgraded Electron has fixed an issue that could cause excessive CPU usage on macOS.</li>
+          <li>Translation: Korean and Catalan.</li>
+          <li>Database blocks: grouped rows now can remember collapsed state.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.4" date="2025-11-14">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.25.4</url>
+      <description>
+        <ul>
+          <li>Improved Notion import with folder hierarchy and page icons.</li>
+          <li>Better linked/synced doc handling: new trash state, more stable cross-document clipboard, and popover behavior fixed when switching layouts.</li>
+          <li>Cleaner exports/prints: hide the “Add icon” label when no icon is set.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.1" date="2025-10-16">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.25.1</url>
+      <description>
+        <ul>
+          <li>chore: bump up happy-dom version to v20 [SECURITY] by @renovate[bot] in</li>
+          <li>fix(editor): text align not work</li>
+          <li>fix(core): can not scroll all page list in MacOS 26</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.0" date="2025-10-13">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.25.0</url>
+      <description>
+        <ul>
+          <li>This is a feature long anticipated by our users, and the doc icon has now officially launched. You can now add various emojis to different documents, and also choose from our...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.1" date="2025-08-18">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.24.1</url>
+      <description>
+        <ul>
+          <li>refactor(core): add selected chip synchronously</li>
+          <li>fix(core): copilot tool restore</li>
+          <li>fix(server): improve outdated embedding cleanup</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.0" date="2025-08-11">
+      <url type="details">https://github.com/toeverything/AFFiNE/releases/tag/v0.24.0</url>
+      <description>
+        <ul>
+          <li>chore: bump up on-headers version to v1.1.0 [SECURITY] by @renovate[bot] in</li>
+          <li>chore: bump up nestjs by @renovate[bot] in</li>
+          <li>feat(core): add section edit tool</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>ca</lang>

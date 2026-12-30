@@ -602,7 +602,7 @@ def parse_metainfo(metainfo_path: Path) -> dict:
                 oars_attrs[attr_id] = attr_val
 
     releases = []
-    for rel in root.findall("./releases/release")[:10]:
+    for rel in root.findall("./releases/release")[:30]:
         notes_by_lang: dict[str, list[str]] = {}
         rdesc = rel.find("description")
         if rdesc is not None:

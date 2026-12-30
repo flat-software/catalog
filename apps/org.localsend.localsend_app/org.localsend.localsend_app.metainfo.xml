@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>org.localsend.localsend_app</id>
   <launchable type="desktop-id">org.localsend.localsend_app.desktop</launchable>
@@ -70,8 +70,148 @@
         <p xml:lang="zh-Hans">LocalSend 1.19.1 带来稳定性提升，并修复了跨平台局域网传输中的多项问题。</p>
       </description>
     </release>
+    <release version="1.19.0" date="2026-11-24">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.19.0</url>
+      <description>
+        <ul>
+          <li>This release also added the rpm package for the first time (e.g. for Fedora users).</li>
+          <li>feat: make sending checksums opt-in (@Tienisto)</li>
+          <li>feat: format timestamps using system date and time settings (@ShlomoCode)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.18.2" date="2026-08-21">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.18.2</url>
+      <description>
+        <ul>
+          <li>This release fixes compatibility issues with 1.17.0 and earlier.</li>
+          <li>feat: drag and drop files into the "Receive via link" browser page</li>
+          <li>feat(desktop): allow customizing the web share pages by placing HTML files in a web folder next to the executable</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.18.1" date="2026-08-12">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.18.1</url>
+      <description>
+        <ul>
+          <li>Android+iOS only hotfix update. See 1.18.0 for the full release.</li>
+          <li>fix: revert button icon sizes to 24</li>
+          <li>fix: when sending a message that is accepted immediately, a ghost device list tile appears</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.18.0" date="2026-08-10">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.18.0</url>
+      <description>
+        <ul>
+          <li>This release is also the first release of the CLI. It uses the same Rust library as the Flutter app.</li>
+          <li>feat(cli): initial CLI release</li>
+          <li>feat: receive via link</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.17.0" date="2025-02-20">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.17.0</url>
+      <description>
+        <ul>
+          <li>A small interim release before WebRTC is stable</li>
+          <li>feat: add advanced setting to filter network interfaces (@Tienisto)</li>
+          <li>feat(mobile): swipe gesture to select multiple media files (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.16.1" date="2024-11-05">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.16.1</url>
+      <description>
+        <ul>
+          <li>feat: show exact error message when using IP address dialog or favorite dialog (@Tienisto)</li>
+          <li>feat(desktop): highlight file when tapping "Show in folder" (@Tienisto)</li>
+          <li>fix(android): properly close app on back gesture (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.16.0" date="2024-11-03">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.16.0</url>
+      <description>
+        <ul>
+          <li>Windows 7 is no longer supported to keep up with the latest updates from Flutter.</li>
+          <li>feat: improve transfer speed if the sending device is the bottleneck by using Rust as HTTP client and multithreading (@Tienisto)</li>
+          <li>feat: add option to automatically receive files only from favorites (@Davte)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.4" date="2024-08-20">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.15.4</url>
+      <description>
+        <ul>
+          <li>feat: add button to retry a failed file transfer (@Tienisto)</li>
+          <li>feat: show tooltip on the "Scan" button (@Tienisto)</li>
+          <li>feat: treat any URI as link, so it becomes clickable on receiver (e.g. file://, obsidian://) (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.3" date="2024-07-29">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.15.3</url>
+      <description>
+        <ul>
+          <li>A small release that primarily fixes an important bug on Android.</li>
+          <li>feat: reduce receive history length to 30 items to increase performance (@Tienisto)</li>
+          <li>feat: show error message when initialization fails for better debugging (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.2" date="2024-07-25">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.15.2</url>
+      <description>
+        <ul>
+          <li>For Windows users (same as 1.15.0): To properly support autostart / start hidden, the msix installer has been removed. Please migrate to the EXE installer and uninstall the...</li>
+          <li>feat: extract network scanning to separate threads, scanning should not cause UI lags anymore (@Tienisto)</li>
+          <li>feat(windows): use bigger icon for the installer (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.1" date="2024-07-18">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.15.1</url>
+      <description>
+        <ul>
+          <li>For Windows users (same as 1.15.0): To properly support autostart / start hidden, the msix installer has been removed. Please migrate to the EXE installer and uninstall the...</li>
+          <li>feat: support Internet Explorer 8 (IE8) in web share (@Tienisto)</li>
+          <li>feat: save auto accept state when switching encryption mode in web share (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.15.0" date="2024-07-15">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.15.0</url>
+      <description>
+        <ul>
+          <li>For Windows users: To properly support autostart / start hidden, the msix installer has been removed. Please migrate to the EXE installer and uninstall the MSIX version.</li>
+          <li>feat: add clear button in the send tab (@Caesarovich)</li>
+          <li>feat: save text messages to history (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.14.0" date="2024-02-26">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.14.0</url>
+      <description>
+        <ul>
+          <li>feat: add option to automatically accept requests when sharing via link (@MisterChangRay, @Tienisto)</li>
+          <li>feat: use fix button width for all buttons in the selection row (only noticeable in Russian) (@Tienisto)</li>
+          <li>fix: picking many files should not freeze the UI (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.13.1" date="2023-12-08">
+      <url type="details">https://github.com/localsend/localsend/releases/tag/v1.13.1</url>
+      <description>
+        <ul>
+          <li>This bug fix release solves several crash issues.</li>
+          <li>feat: add a short delay when "Auto Finish" is enabled (#1008) (@Tienisto)</li>
+          <li>feat: automatically update the device name of favorite devices when they were unchanged by the user (#1009) (@Tienisto)</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>az</lang>

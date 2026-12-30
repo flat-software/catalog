@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.designcraft</id>
   <launchable type="desktop-id">ai.storyteller.designcraft.desktop</launchable>
@@ -77,8 +77,112 @@
         <p xml:lang="zh-Hans">DesignCraft v0.23.0 新增支持保存样式的多目录功能、用于查找和更改的特殊字符选择器、行距与“缩进到此位置”快捷键，并提升了输入时的光标可见度。</p>
       </description>
     </release>
+    <release version="0.22.0" date="2026-11-28">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.22.0</url>
+      <description>
+        <ul>
+          <li>revert: restore scheduled release.yml dry-run on main</li>
+          <li>packaging(linux): support co-installable nightly packages</li>
+          <li>Use the shared nightly launcher template</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.1" date="2026-11-23">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.21.1</url>
+      <description>
+        <ul>
+          <li>Place: place several images at once with a loaded place cursor (with thumbnails and a count), drop images straight in, and make a contact sheet with File › Place Contact...</li>
+          <li>Text and layout: Alpha Channel text wrap follows a transparent image's visible pixels, vertical justification is much more accurate in shaped and grid-aligned frames, and...</li>
+          <li>Tables: diagonal lines in cells (Cell Options › Diagonal Lines) and Table › Go to Row….</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>Release 0.20.1: repair Flatpak update checks and self-updates</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Fix designCraft 0.18.0: arrowheads point the wrong way on curves whose by @autocraft-bot[bot] in</li>
+          <li>Place: a graphic dropped on a line gets its own frame and leaves the line alone</li>
+          <li>GREP: refuse subroutine calls and bound the empty-match scan</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Fix [Bug Report] [DesignCraft] Image content and frame don't move together</li>
+          <li>Normalize marquee rect in hit::intersectsrect</li>
+          <li>Keep Lab::hue within 0..360 for tiny negative b</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>M5: keep out-and-back cubic segments in striped strokes</li>
+          <li>Pass the Linux signing key to the release workflow</li>
+          <li>About: credits tables fit without side-scrolling and their columns resize</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.2" date="2026-11-05">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.17.2</url>
+      <description>
+        <p>Upstream release 0.17.2.</p>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-11-04">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.17.1</url>
+      <description>
+        <ul>
+          <li>type.char: warn when the font family or style isn't available</li>
+          <li>Space dotted paragraph border dots evenly</li>
+          <li>Keep style export tags and classes on IDML import and export</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Drop text variable markers in Text Only and RTF story export</li>
+          <li>Skip children of hidden groups in EPUB/HTML export</li>
+          <li>Match placed SVG font-family against legacy family and full names</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Separate the CJK commands from Insert Math Expression in the Type menu</li>
+          <li>Add File &gt; Quit to the in-window menu on Windows and Linux</li>
+          <li>Spellcheck squiggles follow the text frame rotation</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.2" date="2026-10-31">
+      <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.15.2</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Show file and message dialogs without blocking the frame (fixes macOS crash)</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>cs</lang>
