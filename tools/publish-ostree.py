@@ -95,9 +95,19 @@ def ref_has_all_gpg_sigs(repo_dir: Path, ref: str, gpg_keys: list[str], gpg_home
     return sig_count >= len(gpg_keys)
 
 
-def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[str], gpg_homedir: str | None, delete_imported: bool = False) -> int:
+def pull_built_repos(
+    state_repo: Path,
+    built_repos: list[Path],
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    delete_imported: bool = False,
+    source_generation: int | None = None,
+    source_sha: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> int:
     imported = 0
     existing_refs = set(list_refs(state_repo))
+    gen_map = ref_generations if ref_generations is not None else {}
     for src in built_repos:
         if not (src / "config").is_file():
             print(f"Skipping non-repo path: {src}", file=sys.stderr)
@@ -111,11 +121,28 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
             print(f"No app/runtime refs in {src}", file=sys.stderr)
             continue
         for ref in refs:
+            prev_entry = gen_map.get(ref) or {}
+            prev_gen = prev_entry.get("generation") if isinstance(prev_entry.get("generation"), int) else None
+            if (
+                source_generation is not None
+                and prev_gen is not None
+                and ref in existing_refs
+                and source_generation < prev_gen
+            ):
+                prev_sha = prev_entry.get("sha", "unknown")
+                print(
+                    f"Stale-publish guard: skipping {ref} "
+                    f"(incoming generation {source_generation} < published generation {prev_gen} from {prev_sha}).",
+                    flush=True,
+                )
+                continue
             if ref in existing_refs:
                 src_fp = ref_content_fingerprint(src, ref)
                 dst_fp = ref_content_fingerprint(state_repo, ref)
                 if src_fp is not None and src_fp == dst_fp and ref_has_all_gpg_sigs(state_repo, ref, gpg_keys, gpg_homedir):
                     print(f"No-op skip: {ref} content tree and GPG signatures are unchanged.", flush=True)
+                    if source_generation is not None and (prev_gen is None or source_generation >= prev_gen):
+                        gen_map[ref] = {"generation": source_generation, "sha": source_sha or ""}
                     continue
             cmd = [
                 "flatpak",
@@ -130,6 +157,8 @@ def pull_built_repos(state_repo: Path, built_repos: list[Path], gpg_keys: list[s
             cmd.extend([str(state_repo), ref])
             run(cmd)
             existing_refs.add(ref)
+            if source_generation is not None and (prev_gen is None or source_generation >= prev_gen):
+                gen_map[ref] = {"generation": source_generation, "sha": source_sha or ""}
             imported += 1
         if delete_imported:
             shutil.rmtree(src, ignore_errors=True)
@@ -210,11 +239,34 @@ def load_existing_commit_map(map_path: Path) -> dict[str, dict[str, str]]:
     return out
 
 
+def load_existing_ref_generations(map_path: Path) -> dict[str, dict[str, object]]:
+    """Load per-ref monotonic source generations from flatport-commit-map.json."""
+    if not map_path.is_file():
+        return {}
+    try:
+        raw = json.loads(map_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    gens_raw = raw.get("ref_generations") if isinstance(raw, dict) else None
+    if not isinstance(gens_raw, dict):
+        return {}
+    out: dict[str, dict[str, object]] = {}
+    for ref, meta in gens_raw.items():
+        if not isinstance(ref, str) or not isinstance(meta, dict):
+            continue
+        gen = meta.get("generation")
+        sha = meta.get("sha", "")
+        if isinstance(gen, int) and not isinstance(gen, bool) and gen >= 0:
+            out[ref] = {"generation": gen, "sha": str(sha) if isinstance(sha, str) else ""}
+    return out
+
+
 def build_commit_map(
     repo_dir: Path,
     generated_at: str | None = None,
     max_per_app_arch: int = COMMIT_MAP_MAX_PER_APP_ARCH,
     max_total: int = COMMIT_MAP_MAX_TOTAL,
+    ref_generations: dict[str, dict[str, object]] | None = None,
 ) -> dict[str, object]:
     """Build a bounded, deterministic commit-to-app map merged with existing history."""
     current_heads = read_current_app_head_commits(repo_dir)
@@ -277,15 +329,35 @@ def build_commit_map(
             commits_out[commit] = meta
 
     ts = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {
+    existing_gens = load_existing_ref_generations(repo_dir / COMMIT_MAP_FILENAME)
+    merged_gens = dict(existing_gens)
+    if ref_generations:
+        for ref, entry in ref_generations.items():
+            if not isinstance(entry, dict):
+                continue
+            gen = entry.get("generation")
+            if isinstance(gen, int) and not isinstance(gen, bool):
+                prev = merged_gens.get(ref, {}).get("generation")
+                if not isinstance(prev, int) or gen >= prev:
+                    merged_gens[ref] = {"generation": gen, "sha": str(entry.get("sha") or "")}
+    active_refs = set(list_refs(repo_dir))
+    pruned_gens = {k: merged_gens[k] for k in sorted(merged_gens) if k in active_refs}
+    payload: dict[str, object] = {
         "generated_at": ts,
         "commits": commits_out,
     }
+    if pruned_gens:
+        payload["ref_generations"] = pruned_gens
+    return payload
 
 
-def write_commit_map(repo_dir: Path, generated_at: str | None = None) -> Path:
+def write_commit_map(
+    repo_dir: Path,
+    generated_at: str | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> Path:
     """Write <repo_dir>/flatport-commit-map.json atomically."""
-    payload = build_commit_map(repo_dir, generated_at=generated_at)
+    payload = build_commit_map(repo_dir, generated_at=generated_at, ref_generations=ref_generations)
     serialized = json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n"
     out_path = repo_dir / COMMIT_MAP_FILENAME
     tmp_path = repo_dir / f".{COMMIT_MAP_FILENAME}.tmp"
@@ -507,6 +579,7 @@ def update_repo_metadata(
     title: str,
     pub_keyring: Path | None = None,
     catalog_custom: dict[str, dict[str, str]] | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
 ) -> None:
     cmd = [
         "flatpak",
@@ -524,7 +597,7 @@ def update_repo_metadata(
     run(cmd)
     sanitize_appstream_branches(state_repo, gpg_keys, gpg_homedir, title, catalog_custom=catalog_custom)
     verify_repo_integrity(state_repo, pub_keyring)
-    write_commit_map(state_repo)
+    write_commit_map(state_repo, ref_generations=ref_generations)
 
 
 def s3_env() -> dict[str, str]:
@@ -809,13 +882,35 @@ def run_self_test() -> int:
         (tree / "metadata").write_text("[Application]\nname=org.example.Test\n", encoding="utf-8")
         ref = "app/org.example.Test/x86_64/stable"
         run(["ostree", f"--repo={src_repo}", "commit", "-b", ref, str(tree)])
-        first_count = pull_built_repos(repo, [src_repo], [fpr], str(gnupg))
+        ref_gens: dict[str, dict[str, object]] = {}
+        first_count = pull_built_repos(
+            repo, [src_repo], [fpr], str(gnupg),
+            source_generation=20, source_sha="aaaa20", ref_generations=ref_gens,
+        )
         assert first_count == 1, f"expected first import count 1, got {first_count}"
         rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
-        second_count = pull_built_repos(repo, [src_repo], [fpr], str(gnupg))
+        second_count = pull_built_repos(
+            repo, [src_repo], [fpr], str(gnupg),
+            source_generation=20, source_sha="aaaa20", ref_generations=ref_gens,
+        )
         assert second_count == 0, f"expected no-op re-import count 0, got {second_count}"
         rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
+
+        # Verify stale-publish guard: an older generation (19 < 20) with different content MUST be skipped
+        stale_src = tmp / "stale-src-repo"
+        init_repo(stale_src)
+        (tree / "files" / "hello.txt").write_text("stale v1\n", encoding="utf-8")
+        run(["ostree", f"--repo={stale_src}", "commit", "-b", ref, str(tree)])
+        stale_count = pull_built_repos(
+            repo, [stale_src], [fpr], str(gnupg),
+            source_generation=19, source_sha="aaaa19", ref_generations=ref_gens,
+        )
+        assert stale_count == 0, f"expected stale-publish guard to skip older generation, got {stale_count}"
+        rev_still_new = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        assert rev_still_new == rev_before, "stale generation unexpectedly overwrote newer ref"
+        assert ref_gens[ref]["generation"] == 20
+
         update_repo_metadata(
             repo,
             [fpr],
@@ -823,6 +918,7 @@ def run_self_test() -> int:
             prune_depth=4,
             title="flat test",
             catalog_custom={"org.example.Test": {"FlatPort::tier": "gold", "FlatPort::sandbox": "strict"}},
+            ref_generations=ref_gens,
         )
         # Verify published signed appstream/x86_64 (appstream.xml.gz) and appstream2/x86_64 (appstream.xml)
         # have ZERO flathub::* keys and synced FlatPort::tier from pending -> gold
@@ -887,6 +983,9 @@ def main() -> int:
     parser.add_argument("--refresh-metadata", action="store_true", help="Force AppStream sanitization, static deltas, pruning, and summary re-signing even when no new refs were imported")
     parser.add_argument("--prune-debug", action="store_true", help="Delete any runtime/*.Debug/* refs from the OSTree repo to save storage and publish bandwidth")
     parser.add_argument("--delete-ref", action="append", default=[], help="Delete specific OSTree ref(s) before updating metadata (repeatable)")
+    parser.add_argument("--source-generation", type=int, default=None, help="Monotonic git commit count on main; prevents older parallel runs from overwriting newer published refs")
+    parser.add_argument("--source-sha", default="", help="Source git commit SHA associated with --source-generation")
+    parser.add_argument("--catalog-apps-dir", type=Path, default=None, help="Directory containing authoritative apps/*/flatport.json for AppStream FlatPort::* sync (defaults to repo apps/)")
     args = parser.parse_args()
 
     if args.self_test:
@@ -921,6 +1020,7 @@ def main() -> int:
 
     init_repo(args.state_dir)
 
+    ref_generations = load_existing_ref_generations(args.state_dir / COMMIT_MAP_FILENAME)
     mutated = False
     for del_ref in args.delete_ref:
         del_ref = del_ref.strip()
@@ -928,6 +1028,7 @@ def main() -> int:
             continue
         if del_ref in set(list_refs(args.state_dir)):
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", del_ref])
+            ref_generations.pop(del_ref, None)
             mutated = True
 
     if args.prune_debug:
@@ -951,7 +1052,16 @@ def main() -> int:
         mutated = True
 
     if args.built_repo:
-        count = pull_built_repos(args.state_dir, args.built_repo, gpg_keys, args.gpg_homedir, delete_imported=args.delete_imported)
+        count = pull_built_repos(
+            args.state_dir,
+            args.built_repo,
+            gpg_keys,
+            args.gpg_homedir,
+            delete_imported=args.delete_imported,
+            source_generation=args.source_generation,
+            source_sha=args.source_sha,
+            ref_generations=ref_generations,
+        )
         print(f"Imported {count} ref(s) into {args.state_dir}")
         if count > 0:
             mutated = True
@@ -962,7 +1072,7 @@ def main() -> int:
     if not mutated and not recovered and had_existing:
         commit_map_path = args.state_dir / COMMIT_MAP_FILENAME
         if not commit_map_path.is_file():
-            write_commit_map(args.state_dir)
+            write_commit_map(args.state_dir, ref_generations=ref_generations)
             if args.r2_uri and args.r2_endpoint:
                 run_with_retry(
                     [
@@ -975,10 +1085,11 @@ def main() -> int:
                     ],
                     env=s3_env(),
                 )
-        print("All built refs are unchanged; skipping metadata update and R2 upload.")
+        print("All built refs are unchanged or superseded by newer generations; skipping metadata update and R2 upload.")
         return 0
 
-    catalog_custom = load_catalog_flatport_custom(Path(__file__).resolve().parent.parent / "apps")
+    apps_dir = args.catalog_apps_dir or (Path(__file__).resolve().parent.parent / "apps")
+    catalog_custom = load_catalog_flatport_custom(apps_dir)
     update_repo_metadata(
         args.state_dir,
         gpg_keys,
@@ -987,6 +1098,7 @@ def main() -> int:
         args.title,
         pub_keyring,
         catalog_custom=catalog_custom,
+        ref_generations=ref_generations,
     )
 
     if args.r2_uri and args.r2_endpoint:

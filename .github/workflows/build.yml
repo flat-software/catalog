@@ -311,6 +311,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Download built OSTree artifacts
         if: needs.detect.outputs.has_standard == 'true' || needs.detect.outputs.has_custom == 'true'
@@ -377,7 +379,19 @@ jobs:
           fi
           rm -rf "$STATE_DIR"
 
-          ARGS=(--state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --clean)
+          SOURCE_GEN="$(git rev-list --count HEAD)"
+          SOURCE_SHA="${{ github.sha }}"
+          LATEST_MAIN_DIR="/tmp/catalog-main"
+          rm -rf "$LATEST_MAIN_DIR"
+          if git fetch --depth=1 origin main >/dev/null 2>&1; then
+            mkdir -p "$LATEST_MAIN_DIR"
+            git archive origin/main apps | tar -x -C "$LATEST_MAIN_DIR"
+          fi
+
+          ARGS=(--state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --clean --source-generation "$SOURCE_GEN" --source-sha "$SOURCE_SHA")
+          if [ -d "$LATEST_MAIN_DIR/apps" ]; then
+            ARGS+=(--catalog-apps-dir "$LATEST_MAIN_DIR/apps")
+          fi
           if [ "${{ inputs.resign_all }}" = "true" ]; then
             ARGS+=(--resign-all)
           fi
