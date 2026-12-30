@@ -1,0 +1,117 @@
+{
+  "id": "ai.lmstudio.LMStudio",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ai.lmstudio.LMStudio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official LM Studio build during install for Intel, AMD, and ARM computers with hardware GPU acceleration and crisp scaling on modern displays. Keeps downloaded models isolated in app storage while your personal folders stay private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation das offizielle LM-Studio-Paket für Intel-, AMD- und ARM-Computer mit Hardware-GPU-Beschleunigung und scharfer Darstellung auf modernen Displays herunter. Heruntergeladene Modelle bleiben im App-Speicher isoliert und deine persönlichen Ordner bleiben privat.",
+      "es": "Descarga la compilación oficial de LM Studio durante la instalación para equipos Intel, AMD y ARM con aceleración por GPU y escalado nítido en pantallas modernas. Mantiene los modelos descargados aislados en el almacenamiento de la app mientras tus carpetas personales permanecen privadas.",
+      "fr": "Télécharge la version officielle de LM Studio lors de l'installation sur les ordinateurs Intel, AMD et ARM, avec accélération GPU matérielle et affichage net sur les écrans modernes. Les modèles téléchargés restent isolés dans le stockage de l'application tandis que vos dossiers personnels restent privés.",
+      "ja": "インストール時に Intel・AMD・ARM 向けの公式 LM Studio を取得し、ハードウェア GPU アクセラレーションとモダンなディスプレイでの鮮明な表示に対応します。ダウンロードしたモデルはアプリ専用領域に隔離され、個人フォルダのプライバシーが保たれます。",
+      "ko": "설치 시 Intel, AMD, ARM 컴퓨터용 공식 LM Studio 빌드를 다운로드하며 하드웨어 GPU 가속과 최신 디스플레이의 선명한 배율 조정을 지원합니다. 다운로드한 모델은 앱 전용 저장소에 격리되어 개인 폴더의 프라이버시를 지킵니다.",
+      "zh-Hans": "安装时自动获取适用于 Intel、AMD 与 ARM 电脑的官方 LM Studio，支持硬件 GPU 加速以及现代显示器的清晰缩放。已下载的模型保存在独立应用存储空间中，个人文件夹始终保持私密。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$20",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Free for personal and work use. Run local LLMs with llama.cpp and LM Link for up to 5 devices.",
+          "summary_i18n": {
+            "de": "Kostenlos für Privat und Beruf. Lokale LLMs mit llama.cpp und LM Link für bis zu 5 Geräte ausführen.",
+            "es": "Gratis para uso personal y laboral. Ejecuta LLM locales con llama.cpp y LM Link en hasta 5 dispositivos.",
+            "fr": "Gratuit pour un usage personnel et professionnel. Exécutez des LLM locaux avec llama.cpp et LM Link sur jusqu'à 5 appareils.",
+            "ja": "個人利用も業務利用も無料。llama.cpp によるローカル LLM 実行と最大 5 台の LM Link に対応。",
+            "ko": "개인 및 업무용 무료. llama.cpp 기반 로컬 LLM 실행과 최대 5대 기기 LM Link를 지원합니다.",
+            "zh-Hans": "个人与工作均可免费使用，支持通过 llama.cpp 运行本地大语言模型以及最多 5 台设备的 LM Link。"
+          }
+        },
+        {
+          "name": "Bionic+",
+          "amount": "$20",
+          "period": "month",
+          "summary": "Optional US-hosted open-source cloud models with Zero Data Retention and LM Link for up to 20 devices.",
+          "summary_i18n": {
+            "de": "Optionale in den USA gehostete Open-Source-Cloud-Modelle ohne Datenspeicherung und LM Link für bis zu 20 Geräte.",
+            "es": "Modelos en la nube de código abierto alojados en EE. UU. sin retención de datos y LM Link para hasta 20 dispositivos.",
+            "fr": "Modèles cloud open source hébergés aux États-Unis sans conservation de données et LM Link pour jusqu'à 20 appareils.",
+            "ja": "ゼロデータ保持の米国ホスト型オープンソースクラウドモデルと最大 20 台の LM Link を追加。",
+            "ko": "데이터 비보존(ZDR) 미국 호스팅 오픈소스 클라우드 모델과 최대 20대 기기 LM Link를 제공합니다.",
+            "zh-Hans": "提供可选的美国托管开源云端模型（零数据保留）以及最多 20 台设备的 LM Link。"
+          },
+          "prices": {
+            "USD": "$20"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$100",
+          "period": "month",
+          "summary": "5x cloud usage limits, frontier Zero Data Retention models, and LM Link for up to 100 devices.",
+          "summary_i18n": {
+            "de": "5-fache Cloud-Nutzungslimits, führende Modelle ohne Datenspeicherung und LM Link für bis zu 100 Geräte.",
+            "es": "Límites de uso en la nube 5x mayores, modelos avanzados sin retención de datos y LM Link para hasta 100 dispositivos.",
+            "fr": "Limites d'utilisation cloud multipliées par 5, modèles avancés sans conservation de données et LM Link pour jusqu'à 100 appareils.",
+            "ja": "5 倍のクラウド利用上限、ゼロデータ保持の最先端モデル、最大 100 台の LM Link を提供。",
+            "ko": "5배 확장된 클라우드 사용 한도, 데이터 비보존 프런티어 모델 및 최대 100대 기기 LM Link를 제공합니다.",
+            "zh-Hans": "提供 5 倍云端用量额度、零数据保留前沿模型以及最多 100 台设备的 LM Link。"
+          },
+          "prices": {
+            "USD": "$100"
+          }
+        }
+      ],
+      "url": "https://lmstudio.ai/pricing"
+    },
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit x86 CPU with AVX2 or 64-bit ARM CPU",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "storage": "4 GB for app and small models",
+        "storage_gb": 4
+      },
+      "recommended": {
+        "cpu": "Multi-core x86_64 (AVX2) or ARM64 processor",
+        "cpu_cores": 8,
+        "ram": "16 GB or more",
+        "ram_gb": 16,
+        "gpu": "Vulkan, CUDA, or ROCm compatible GPU with 8+ GB VRAM",
+        "vram_gb": 8,
+        "storage": "20 GB+ SSD space for local GGUF models",
+        "storage_gb": 20
+      },
+      "note": "Model memory requirements depend on parameter count and quantization. Larger models benefit from additional RAM and dedicated GPU VRAM."
+    },
+    "screenshots": [
+      "screenshots/01-split-view-chat.png",
+      "screenshots/02-dark-chat.png",
+      "screenshots/03-mcp-config.png"
+    ]
+  }
+}

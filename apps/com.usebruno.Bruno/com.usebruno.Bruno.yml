@@ -1,0 +1,222 @@
+app-id: com.usebruno.Bruno
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+command: bruno
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: git
+    cleanup:
+      - /share/doc
+      - /share/man
+      - /share/locale
+      - /share/gitweb
+      - /share/git-gui
+      - /share/gitk
+    make-args:
+      - NO_PERL=1
+      - NO_TCLTK=1
+      - NO_RUST=1
+    make-install-args:
+      - INSTALL_SYMLINKS=1
+      - NO_PERL=1
+      - NO_TCLTK=1
+      - NO_RUST=1
+    sources:
+      - type: archive
+        url: https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
+        sha256: e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
+        x-checker-data:
+          type: anitya
+          project-id: 5350
+          url-template: https://www.kernel.org/pub/software/scm/git/git-$version.tar.xz
+
+  - name: bruno
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node24/bin
+      env:
+        CI: "true"
+        HUSKY: "0"
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        npm_config_cache: /run/build/bruno/flatpak-node/npm-cache
+        npm_config_offline: "true"
+        npm_config_nodedir: /usr/lib/sdk/node24
+        XDG_CACHE_HOME: /run/build/bruno/flatpak-node/cache
+        NODE_OPTIONS: "--max-old-space-size=6144"
+        BRUNO_REMOTE_IMAGE_DOMAINS: "offline"
+    build-commands:
+      - rm -f .npmrc
+      - |
+        python3 - <<'PY'
+        import json
+        from pathlib import Path
+
+        prefix = "https://registry.npmjs.org/"
+        idx_map = {}
+        for p in Path("flatpak-node/npm-cache/_cacache/index-v5").rglob("*"):
+            if not p.is_file():
+                continue
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if "\t" not in line:
+                    continue
+                meta = json.loads(line.split("\t", 1)[1])
+                url = meta["metadata"]["url"]
+                if not url.startswith(prefix) or "/-/" not in url:
+                    continue
+                pkg_name, filename = url[len(prefix):].split("/-/", 1)
+                unscoped = pkg_name.split("/")[-1]
+                if filename.startswith(unscoped + "-") and filename.endswith(".tgz"):
+                    ver = filename[len(unscoped) + 1 : -4]
+                    idx_map[(pkg_name, ver)] = (url, meta["integrity"])
+
+        lock_path = Path("package-lock.json")
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        patched = 0
+        for k, v in lock.get("packages", {}).items():
+            if not k or v.get("link") or "node_modules/" not in k or v.get("inBundle"):
+                continue
+            if not v.get("resolved") or not v.get("integrity"):
+                pkg_name = v.get("name") or k[k.rfind("node_modules/") + len("node_modules/"):]
+                ver = v.get("version")
+                hit = idx_map.get((pkg_name, ver))
+                if hit:
+                    v["resolved"], v["integrity"] = hit
+                    patched += 1
+        lock_path.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+        print(f"Patched {patched} lockfile entries from {len(idx_map)} cached index records.")
+        PY
+      - npm ci --offline --ignore-scripts --legacy-peer-deps --cache=/run/build/bruno/flatpak-node/npm-cache
+      - npm run build:graphql-docs
+      - npm run build:bruno-query
+      - npm run build:bruno-common
+      - npm run sandbox:bundle-libraries --workspace=packages/bruno-js
+      - npm run build:bruno-converters
+      - npm run build:bruno-requests
+      - npm run build:schema-types
+      - npm run build:bruno-filestore
+      - npm run build:bruno-io
+      - npm run build:bruno-sqlite
+      - npm run build:web
+      - |
+        python3 - <<'PY'
+        import json
+        import shutil
+        from pathlib import Path
+
+        web_dir = Path("packages/bruno-electron/web")
+        if web_dir.exists():
+            shutil.rmtree(web_dir)
+        shutil.copytree("packages/bruno-app/dist", web_dir)
+
+        for html in web_dir.glob("*.html"):
+            html.write_text(
+                html.read_text(encoding="utf-8").replace("/static", "./static"),
+                encoding="utf-8",
+            )
+
+        css_dir = web_dir / "static/css"
+        if css_dir.is_dir():
+            for css in css_dir.glob("*.css"):
+                css.write_text(
+                    css.read_text(encoding="utf-8").replace("/static/font", "../../static/font"),
+                    encoding="utf-8",
+                )
+
+        for sm in web_dir.rglob("*.map"):
+            sm.unlink()
+
+        pkg_path = Path("packages/bruno-electron/package.json")
+        pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
+        pkg["version"] = "4.4.0"
+        pkg_path.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+        PY
+      - |
+        set -euo pipefail
+        mkdir -p flatpak-node/electron-dist
+        unzip -q flatpak-node/electron.zip -d flatpak-node/electron-dist
+        test -x flatpak-node/electron-dist/electron
+        case "${FLATPAK_ARCH}" in
+          x86_64)  ARCH_FLAG="--x64" ;;
+          aarch64) ARCH_FLAG="--arm64" ;;
+          *) echo "Unsupported architecture: ${FLATPAK_ARCH}" >&2; exit 1 ;;
+        esac
+        ELECTRON_DIST="${PWD}/flatpak-node/electron-dist"
+        (
+          cd packages/bruno-electron
+          ../../node_modules/.bin/electron-builder --linux dir "${ARCH_FLAG}" \
+            --config electron-builder-config.js \
+            --publish=never \
+            --config.npmRebuild=false \
+            --config.electronDist="${ELECTRON_DIST}"
+        )
+      - |
+        set -euo pipefail
+        build_dir="$(ls -d packages/bruno-electron/out/linux*unpacked | head -n 1)"
+        test -d "$build_dir"
+        rm -rf /app/bruno
+        cp -a "$build_dir" /app/bruno
+        chmod -R u+w,a+rX,a-s /app/bruno
+        test -x /app/bruno/bruno
+        test -f /app/bruno/resources/app.asar
+        rm -f /app/bruno/resources/app-update.yml /app/bruno/chrome-sandbox
+        if command -v patch-electron-desktop-filename >/dev/null 2>&1; then
+          patch-electron-desktop-filename /app/bruno/resources/app.asar || true
+        fi
+        rm -rf node_modules packages/bruno-electron/out flatpak-node
+      - install -Dm755 bruno.sh /app/bin/bruno
+      - install -Dm644 com.usebruno.Bruno.desktop /app/share/applications/com.usebruno.Bruno.desktop
+      - install -Dm644 com.usebruno.Bruno.metainfo.xml /app/share/metainfo/com.usebruno.Bruno.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.usebruno.Bruno.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.usebruno.Bruno.png
+      - install -Dm644 license.md /app/share/licenses/com.usebruno.Bruno/LICENSE
+    sources:
+      - type: archive
+        url: https://github.com/usebruno/bruno/archive/refs/tags/v4.4.0.tar.gz
+        sha256: 886aa85000119b6c204ed93c5416b1272491dc7b1acd46466db24ce82163eb13
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/usebruno/bruno/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/usebruno/bruno/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/electron/electron/releases/download/v43.8.4/electron-v43.8.4-linux-x64.zip
+        sha256: 944eceb858d41bcdf2cd741607f27cab9d2185ec6229cb56e3056bcf96e3d162
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/electron/electron/releases/download/v43.8.4/electron-v43.8.4-linux-arm64.zip
+        sha256: 6d547a2af6585e77718dfa6c7c63f9596345e6639037f7ea81b11e873b89130d
+      - generated-sources.json
+      - type: file
+        path: bruno.sh
+      - type: file
+        path: com.usebruno.Bruno.desktop
+      - type: file
+        path: com.usebruno.Bruno.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,40 @@
+{
+  "summary": "Client API open source, rapide et pensé pour Git",
+  "description": [
+    "Bruno est un client API open source rapide et local, conçu pour les développeurs qui privilégient les fichiers texte brut et les flux Git plutôt que la synchronisation dans le cloud. Chaque collection, requête, test et environnement est enregistré directement dans un dossier de votre système de fichiers au format YAML ou Bru lisible.",
+    "Explorez et testez des points de terminaison HTTP, REST, GraphQL, gRPC et WebSocket dans un espace de travail clair offrant l'héritage d'environnements, les scripts de réponse, un exécuteur de collections interactif, un concepteur OpenAPI avec aperçu en direct et des serveurs mock locaux intégrés.",
+    "Collaborez avec votre équipe grâce aux branches Git, aux pull requests et aux comparaisons visuelles sans créer de compte ni envoyer vos définitions d'API sensibles sur des serveurs tiers."
+  ],
+  "captions": [
+    "Espace de travail API REST en mode sombre avec paramètres de requête et réponses JSON formatées",
+    "Concepteur OpenAPI éditant une spécification YAML avec documentation interactive en direct",
+    "Vue Git intégrée affichant les différences visuelles côte à côte des fichiers de collection",
+    "Tableau de bord du serveur mock local affichant les routes actives et le journal des requêtes"
+  ],
+  "releases": {
+    "4.4.0": [
+      "Export de collections au format YAML avec boîte de dialogue native et synchronisation OpenAPI améliorée avec conservation des valeurs et liaison aux spécifications de l'espace de travail.",
+      "Autocomplétion des variables par portée, enregistrement rapide en secret et alertes de texte en clair pour les champs d'authentification sensibles.",
+      "Sélection multiple dans la liste des environnements, indicateurs d'éléments invalides dans la barre latérale et analyse améliorée des URL loopback gRPC."
+    ],
+    "4.3.0": [
+      "Stockage des données de l'exécuteur de collections dans un magasin SQLite pour de meilleures performances sur les séries volumineuses.",
+      "Boîte de dialogue repensée pour créer des spécifications OpenAPI et ouverture des spécifications de la barre latérale sous forme d'onglets d'espace de travail.",
+      "Bouton d'essai interactif sur les exemples de réponses enregistrés, cartes d'information sur les variables non résolues et affichage des raccourcis clavier dans les menus."
+    ],
+    "4.2.1": [
+      "Renforcement du bac à sable QuickJS par la résolution des chemins réels canoniques lors des imports de modules locaux.",
+      "Suppression de l'accès des scripts aux chargeurs internes de modules locaux afin de mieux isoler les scripts utilisateur."
+    ],
+    "4.2.0": [
+      "Héritage d'environnements entre collections et espaces de travail accompagné d'une fenêtre multi-environnements repensée.",
+      "Prise en charge des scripts pour les requêtes gRPC et sélection multiple pour les exemples de requêtes.",
+      "Aperçu des fichiers PDF, images et vidéos dans les exemples de réponses enregistrées."
+    ],
+    "4.1.0": [
+      "Serveurs mock locaux intégrés et éditeur de documentation en texte enrichi pour les collections et les requêtes.",
+      "Gestion globale des certificats clients, filtre de recherche dans le sélecteur d'environnements et tri des variables par glisser-déposer.",
+      "Protection contre la fuite des en-têtes d'autorisation vers des serveurs tiers lors des redirections HTTP."
+    ]
+  }
+}

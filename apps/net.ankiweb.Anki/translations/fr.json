@@ -1,0 +1,37 @@
+{
+  "summary": "Cartes mémoire intelligentes à répétition espacée",
+  "description": [
+    "Anki est un logiciel libre et open source de cartes mémoire à répétition espacée qui rend la mémorisation de notions complexes bien plus efficace qu'une relecture passive. Fondé sur des algorithmes modernes dont FSRS, il adapte les intervalles de révision à votre mémoire pour étudier moins longtemps tout en retenant davantage.",
+    "Organisez vos cours en paquets imbriqués avec des cartes riches prenant en charge images, lecture et enregistrement audio, vidéo, textes à trous, occlusion d'images, MathJax et LaTeX optionnel via l'extension TeX Live. Synchronisez votre collection entre vos appareils avec AnkiWeb et enrichissez votre apprentissage grâce aux paquets partagés et extensions de la communauté."
+  ],
+  "captions": [
+    "Vue hiérarchique des paquets affichant les cartes nouvelles, en cours et à réviser en thème clair",
+    "Révision active d'une carte mémoire avec boutons de rappel planifiés par intervalles en thème clair",
+    "Vue hiérarchique des paquets affichant les cartes nouvelles, en cours et à réviser en thème sombre",
+    "Révision active d'une carte mémoire avec boutons de rappel planifiés par intervalles en thème sombre"
+  ],
+  "releases": {
+    "26.11": [
+      "• Amélioration importante des performances de sélection dans le navigateur de cartes et réduction de la mémoire utilisée lors des synchronisations complètes",
+      "• Ajout du filtre de réponse saisie insensible à la casse et d'une nouvelle syntaxe de recherche pour les champs et plages numériques",
+      "• Correction de la taille d'interface ignorée, du défilement de la barre d'occlusion d'images et de la gestion d'erreurs du moteur Qt RHI sous Linux",
+      "• Correction de la fermeture prématurée des textes à trous dans MathJax, des doublons multimédias sensibles à la casse et activation du Bahasa Indonesia"
+    ],
+    "26.09.5": [
+      "• Correction d'une faille de sécurité permettant à des paquets partagés d'intégrer des schémas d'URL dangereux dans les fenêtres surgissantes sans avertissement"
+    ],
+    "26.09.4": [
+      "• Correction d'une vulnérabilité permettant à des paquets partagés d'exécuter du code arbitraire via des iframes dans l'éditeur de notes",
+      "• Révocation des certificats intermédiaires eMudhra compromis et renforcement des actions de fichier face aux noms de médias spécialement conçus"
+    ],
+    "26.09.3": [
+      "• Activation forcée du rendu logiciel en mode sans échec afin de contourner les problèmes de pilotes graphiques",
+      "• Correction d'erreurs dans Infos de la carte lorsque FSRS est désactivé ou sans état mémoire et suppression des messages de redémarrage en double"
+    ],
+    "26.09": [
+      "• Correction de failles de l'éditeur empêchant les notes de lire des fichiers locaux et vérifiant les extensions lors des actions sur les images",
+      "• Mise à jour de l'algorithme FSRS vers 6.6.2, démarrage plus rapide des révisions grâce au chargement différé de MathJax et recalcul FSRS après changement de paquet",
+      "• Correction des plantages SIGPIPE sous Linux causés par certaines extensions, conservation du défilement des paquets et amélioration des interfaces RTL"
+    ]
+  }
+}

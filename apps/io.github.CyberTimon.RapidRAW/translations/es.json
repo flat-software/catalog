@@ -1,0 +1,42 @@
+{
+  "summary": "Editor no destructivo de fotos RAW y vídeo acelerado por GPU",
+  "description": [
+    "RapidRAW es un editor rápido, de código abierto y no destructivo de fotos RAW y vídeo escrito en Rust con renderizado acelerado por GPU mediante WGPU. Edita archivos RAW de cámara junto con JPEG, PNG, TIFF, WebP, AVIF, HEIC y JPEG XL con respuesta en tiempo real y soporte completo de gama amplia Rec. 2020 y HDR en Wayland.",
+    "Organiza colecciones enteras de fotografías en distintas carpetas y discos desde una biblioteca rápida y abierta con álbumes, álbumes inteligentes, palabras clave jerárquicas, detección de duplicados y sincronización con catálogos de Lightroom Classic. Todos los ajustes y valoraciones se guardan en archivos auxiliares portables junto a tus originales.",
+    "Da forma a cada toma con mapeo tonal AgX y Basic, curvas tonales, ruedas de gradación de color, correcciones ópticas Lensfun, LUTs, enmascaramiento con pincel y asistido por IA, fusión panorámica y HDR, reducción de ruido, escalado y eliminación de objetos con IA local en ONNX, además de edición de vídeo en línea de tiempo con estabilización y audio."
+  ],
+  "captions": [
+    "Editor RAW no destructivo con mapeo tonal AgX, histograma en vivo, curvas tonales y tira de miniaturas",
+    "Biblioteca fotográfica rápida con exploración de carpetas, valoraciones por estrellas, etiquetas de color y vistas previas RAW al instante",
+    "Ruedas de gradación de color de precisión para sombras, medios tonos y altas luces junto al mezclador HSL"
+  ],
+  "releases": {
+    "1.7.5": [
+      "Se añadió Match Camera Look para iniciar los archivos RAW con el aspecto del JPEG integrado de la cámara conservando todos los datos RAW editables.",
+      "Se incorporó el modo local de eliminación de objetos por IA en el panel de inpainting para borrar personas, coches y objetos grandes junto con sus sombras.",
+      "Se unificaron Brush, Flow y Match Brush en un único pincel con modos intercambiables Normal, Flow y Smart.",
+      "Se añadió movimiento de cámara Ken Burns en 3D para fotos en proyectos de vídeo y se habilitó la decodificación HEIC en Linux.",
+      "Se refinó la interfaz con un diseño más compacto para mostrar más controles a la vez con menos desplazamiento."
+    ],
+    "1.7.4": [
+      "Se introdujo una biblioteca fotográfica completa con cuadrícula unificada entre carpetas y discos, álbumes, álbumes inteligentes, árboles de palabras clave, búsqueda estructurada y detección de duplicados.",
+      "Se añadió importación de catálogos de Lightroom Classic y sincronización bidireccional continua junto con historial de edición guardado e instantáneas.",
+      "Se mejoró el audio en vídeo con separación local por IA de voz e instrumentos, un nuevo ecualizador y ajuste automático de sonoridad."
+    ],
+    "1.7.3": [
+      "Se añadió reducción de trepidación no destructiva en el panel Detalles para devolver nitidez a fotos movidas a pulso.",
+      "Se reescribió la reducción de ruido de luminancia y color para adaptarse automáticamente a cada imagen preservando el detalle fino y sombras limpias.",
+      "Se reentrenó el escalador RapidRes para obtener detalles más naturales y se mantuvieron máscaras y retoques alineados al rotar, recortar o aplicar correcciones de lente."
+    ],
+    "1.7.2": [
+      "Se añadió edición de vídeo en línea de tiempo con los mismos ajustes, preajustes, LUTs, máscaras, efectos de profundidad, estabilización y seguimiento usados en fotografía.",
+      "Se incorporaron las fusiones multipaso de larga exposición y reducción de ruido en ráfaga junto con Capture Sharpening para recuperar detalle óptico y del sensor.",
+      "Se añadieron máscaras de rectángulo y pluma, efecto pixelado, marcas de agua de texto, detección de ojos cerrados en Auto Cull e IA acelerada por GPU en Linux."
+    ],
+    "1.7.1": [
+      "Se añadió edición HDR de extremo a extremo, vista previa HDR en Wayland y gestión de color Rec. 2020 de gama amplia con exportación a JPEG con mapa de ganancia y JPEG XL PQ.",
+      "Se reescribieron desde cero la unión de panoramas, la fusión HDR y el apilamiento de enfoque para lograr alineaciones y transiciones más limpias.",
+      "Se añadió decodificación directa de imágenes HEIC y AVIF, incluidas las fotografías HDR capturadas en teléfonos."
+    ]
+  }
+}

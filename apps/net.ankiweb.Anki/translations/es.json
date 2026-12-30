@@ -1,0 +1,37 @@
+{
+  "summary": "Tarjetas inteligentes de repetición espaciada",
+  "description": [
+    "Anki es un programa libre y de código abierto de tarjetas de repetición espaciada que hace mucho más eficiente memorizar temas complejos que el repaso pasivo. Basado en algoritmos modernos de programación como FSRS, adapta los intervalos de repaso a tu memoria para que estudies menos tiempo y retengas más.",
+    "Organiza tus estudios en mazos anidados con tarjetas enriquecidas que admiten imágenes, reproducción y grabación de audio, vídeo, huecos para completar, oclusión de imágenes, MathJax y soporte opcional de LaTeX mediante la extensión TeX Live. Sincroniza tu colección entre dispositivos con AnkiWeb y amplía tus posibilidades con mazos compartidos y complementos de la comunidad."
+  ],
+  "captions": [
+    "Vista jerárquica de mazos con contadores de tarjetas nuevas, en aprendizaje y pendientes en tema claro",
+    "Repaso activo de tarjetas con botones de recuerdo programados por intervalos en tema claro",
+    "Vista jerárquica de mazos con contadores de tarjetas nuevas, en aprendizaje y pendientes en tema oscuro",
+    "Repaso activo de tarjetas con botones de recuerdo programados por intervalos en tema oscuro"
+  ],
+  "releases": {
+    "26.11": [
+      "• Se mejoró notablemente el rendimiento de selección en el explorador de tarjetas y se redujo el uso de memoria en sincronizaciones completas",
+      "• Se añadió un filtro de plantillas para comprobar respuestas escritas sin distinguir mayúsculas y una nueva sintaxis de búsqueda para campos numéricos y rangos",
+      "• Se corrigió la preferencia de tamaño de interfaz, la barra desplazable de oclusión de imágenes y la gestión de errores del backend Qt RHI en Linux",
+      "• Se resolvió el cierre prematuro de huecos dentro de MathJax, la detección de archivos multimedia duplicados con distinta capitalización y se habilitó Bahasa Indonesia"
+    ],
+    "26.09.5": [
+      "• Se corrigió un problema de seguridad por el que mazos compartidos podían incrustar esquemas URL peligrosos en ventanas emergentes sin mostrar advertencia"
+    ],
+    "26.09.4": [
+      "• Se corrigió una vulnerabilidad de seguridad que permitía a mazos compartidos ejecutar código arbitrario mediante iframes en el editor de notas",
+      "• Se bloquearon certificados CA intermedios de eMudhra comprometidos y se reforzó la gestión de acciones de archivo para nombres multimedia manipulados"
+    ],
+    "26.09.3": [
+      "• Se forzó el renderizado por software en modo seguro para facilitar la recuperación ante fallos de controladores gráficos",
+      "• Se corrigieron errores en Información de tarjeta con FSRS desactivado o sin estado de memoria y se evitaron avisos duplicados de reinicio en Preferencias"
+    ],
+    "26.09": [
+      "• Se corrigieron fallos de seguridad del editor para impedir la lectura de archivos locales y validar extensiones en acciones contextuales de imágenes",
+      "• Se actualizó la programación FSRS a 6.6.2, se aceleró el inicio del repasador con carga diferida de MathJax y se recalcularon datos FSRS al cambiar de mazo",
+      "• Se corrigieron cierres por SIGPIPE en Linux provocados por complementos, se preservó el desplazamiento al plegar mazos y se mejoraron los diseños RTL"
+    ]
+  }
+}

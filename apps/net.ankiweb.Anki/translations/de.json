@@ -1,0 +1,37 @@
+{
+  "summary": "Leistungsstarke, intelligente Lernkarten mit verteilter Wiederholung",
+  "description": [
+    "Anki ist ein freies Open-Source-Lernkartenprogramm mit verteilter Wiederholung, mit dem du dir komplexe Inhalte deutlich effizienter merkst als beim passiven Lernen. Moderne Planungsalgorithmen wie FSRS passen die Wiederholungsintervalle an dein Gedächtnis an, sodass du mit weniger Zeitaufwand mehr behältst.",
+    "Organisiere deinen Lernstoff in verschachtelten Stapeln mit umfangreichen Karten für Bilder, Audiowiedergabe und Aufnahme, Videos, Lückentexte, Bildverdeckung, MathJax und optionales LaTeX über die TeX-Live-Erweiterung. Synchronisiere deine Sammlung über AnkiWeb auf allen Geräten und erweitere deinen Arbeitsablauf mit geteilten Stapeln und Erweiterungen aus der Community."
+  ],
+  "captions": [
+    "Hierarchische Stapelübersicht mit neuen, zu lernenden und fälligen Karten im hellen Design",
+    "Aktive Kartenabfrage mit intervallgesteuerten Bewertungs-Schaltflächen im hellen Design",
+    "Hierarchische Stapelübersicht mit neuen, zu lernenden und fälligen Karten im dunklen Design",
+    "Aktive Kartenabfrage mit intervallgesteuerten Bewertungs-Schaltflächen im dunklen Design"
+  ],
+  "releases": {
+    "26.11": [
+      "• Auswahlleistung im Kartenbrowser deutlich beschleunigt und Speicherverbrauch bei vollständigen Synchronisationen gesenkt",
+      "• Filter für Groß-/Kleinschreibung ignorierende Eingabeantworten sowie neue Suchsyntax für Zahlenfelder und Bereiche ergänzt",
+      "• Skalierungseinstellung der Oberfläche, scrollbare Werkzeugleiste für Bildverdeckung und Linux-Fehlerbehandlung des Qt-RHI-Backends korrigiert",
+      "• Vorzeitiges Schließen von Lückentexten in MathJax sowie doppelte Mediendateien mit abweichender Großschreibung behoben und Bahasa Indonesia aktiviert"
+    ],
+    "26.09.5": [
+      "• Sicherheitslücke behoben, bei der geteilte Stapel gefährliche URL-Schemata in Popups ohne vorherige Warnung öffnen konnten"
+    ],
+    "26.09.4": [
+      "• Sicherheitslücke behoben, über die geteilte Stapel per Iframe im Notizeditor beliebigen Code ausführen konnten",
+      "• Kompromittierte eMudhra-Zwischenzertifikate gesperrt und Dateiaktionen bei manipulierten Mediendateinamen abgesichert"
+    ],
+    "26.09.3": [
+      "• Software-Rendering im abgesicherten Modus erzwungen, um Probleme mit Grafiktreibern zuverlässiger zu beheben",
+      "• Fehler in den Karteninfos bei deaktiviertem FSRS oder fehlendem Speicherzustand behoben und doppelte Neustarthinweise in den Einstellungen verhindert"
+    ],
+    "26.09": [
+      "• Sicherheitslücken im Editor geschlossen, sodass Notizen keine lokalen Dateien lesen können und Bildaktionen Dateiendungen prüfen",
+      "• FSRS-Planung auf 6.6.2 aktualisiert, Kartenabfrage durch verzögertes Laden von MathJax beschleunigt und FSRS-Daten nach Stapelwechsel neu berechnet",
+      "• Linux-SIGPIPE-Abstürze durch Erweiterungen behoben, Scrollposition beim Auf- und Zuklappen von Stapeln erhalten und RTL-Layouts verbessert"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+app-id: ai.lmstudio.LMStudio
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: lm-studio
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --persist=.lmstudio
+  - --persist=.cache/lm-studio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: lm-studio
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 lm-studio.sh /app/bin/lm-studio
+      - install -Dm644 ai.lmstudio.LMStudio.desktop /app/share/applications/ai.lmstudio.LMStudio.desktop
+      - install -Dm644 ai.lmstudio.LMStudio.metainfo.xml /app/share/metainfo/ai.lmstudio.LMStudio.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/ai.lmstudio.LMStudio.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/ai.lmstudio.LMStudio.png
+    sources:
+      - type: extra-data
+        filename: lmstudio.AppImage
+        only-arches:
+          - x86_64
+        url: https://installers.lmstudio.ai/linux/x64/0.4.32-3/LM-Studio-0.4.32-3-x64.AppImage
+        sha256: 9637162f336c59ed8d242c1eee46bcd22695b9c82540c4d4eefd39e9b17e04a5
+        size: 1145582426
+        x-checker-data:
+          type: http
+          url: https://lmstudio.ai/download/latest/linux/x64?format=AppImage
+          is-main-source: true
+      - type: extra-data
+        filename: lmstudio.AppImage
+        only-arches:
+          - aarch64
+        url: https://installers.lmstudio.ai/linux/arm64/0.4.32-3/LM-Studio-0.4.32-3-arm64.AppImage
+        sha256: 7878bfb8577b055fb9d4b83443f098f8065e6c75404e9369b3b858ec1ddd102f
+        size: 1364614676
+        x-checker-data:
+          type: http
+          url: https://lmstudio.ai/download/latest/linux/arm64?format=AppImage
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: lm-studio.sh
+      - type: file
+        path: ai.lmstudio.LMStudio.desktop
+      - type: file
+        path: ai.lmstudio.LMStudio.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

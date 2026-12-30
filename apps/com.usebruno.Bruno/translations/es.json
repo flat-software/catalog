@@ -1,0 +1,40 @@
+{
+  "summary": "Cliente API de código abierto, rápido y compatible con Git",
+  "description": [
+    "Bruno es un cliente API local y de código abierto creado para desarrolladores que prefieren archivos de texto plano y flujos de trabajo con Git en lugar de sincronización en la nube. Cada colección, petición, prueba y entorno se guarda directamente en una carpeta de tu sistema de archivos en formato YAML y Bru legible.",
+    "Explora y prueba endpoints HTTP, REST, GraphQL, gRPC y WebSocket desde un espacio de trabajo limpio con herencia de entornos, scripts de respuesta, ejecutor interactivo de colecciones, diseñador OpenAPI con vista previa en vivo y servidores mock locales integrados.",
+    "Colabora con tu equipo mediante ramas de Git, pull requests y diferencias visuales sin crear cuentas ni subir definiciones sensibles de API a servidores de terceros."
+  ],
+  "captions": [
+    "Espacio de trabajo REST API en modo oscuro con parámetros de consulta y respuestas JSON formateadas",
+    "Diseñador OpenAPI editando especificaciones YAML junto a documentación interactiva en vivo",
+    "Vista Git integrada con comparaciones visuales lado a lado para archivos de colecciones API",
+    "Panel de servidor mock local con rutas activas y registro de peticiones en tiempo real"
+  ],
+  "releases": {
+    "4.4.0": [
+      "Exportación de colecciones en YAML con diálogo nativo de guardado y sincronización OpenAPI mejorada con preservación de valores y enlace a especificaciones del espacio de trabajo.",
+      "Autocompletado de variables por ámbito, acciones rápidas para guardar como secreto y avisos de texto plano en campos sensibles de autenticación.",
+      "Acciones de selección múltiple en listas de entornos, indicadores de elementos no válidos en la barra lateral y mejor análisis de URLs loopback para gRPC."
+    ],
+    "4.3.0": [
+      "Almacenamiento de cargas del ejecutor de colecciones sobre SQLite para un mejor rendimiento en ejecuciones grandes.",
+      "Modal renovado para crear especificaciones OpenAPI y apertura directa de especificaciones de la barra lateral como pestañas del espacio de trabajo.",
+      "Modo interactivo para probar ejemplos de respuesta guardados, tarjetas informativas de variables sin resolver e indicaciones de atajos de teclado en los menús."
+    ],
+    "4.2.1": [
+      "Refuerzo de seguridad en la sandbox de scripts QuickJS al resolver rutas reales canónicas para las importaciones locales de módulos.",
+      "Se bloqueó el acceso de scripts a cargadores internos de módulos locales para aislar mejor el entorno de ejecución."
+    ],
+    "4.2.0": [
+      "Herencia de entornos entre colecciones y espacios de trabajo junto con un modal rediseñado para múltiples entornos.",
+      "Soporte de scripting para peticiones gRPC y acciones de selección múltiple para ejemplos de peticiones.",
+      "Vista previa de archivos PDF, imágenes y vídeos en ejemplos de respuestas guardadas."
+    ],
+    "4.1.0": [
+      "Servidores mock locales integrados y editor de documentación con texto enriquecido para colecciones y peticiones.",
+      "Gestión global de certificados de cliente, filtro de búsqueda en el selector de entornos y ordenación de variables mediante arrastrar y soltar.",
+      "Protección frente a la fuga de cabeceras de autorización hacia servidores de terceros durante redirecciones HTTP."
+    ]
+  }
+}
