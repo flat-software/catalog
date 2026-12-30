@@ -312,7 +312,7 @@ function pickLargestPng(pngs: string[]): string | null {
   return best;
 }
 
-function pickBestIcon(appDir: string, appId?: string): string | null {
+export function pickBestIcon(appDir: string, appId?: string): string | null {
   const resolvedAppId = appId ?? path.basename(appDir);
   const files = walkFiles(path.join(appDir, "icons"));
   const allSvgs = files.filter(

@@ -1,1659 +1,424 @@
 #!/usr/bin/env node
-/**
- * Build-time 1200x630 Open Graph / social share card generator for Flatport.
- *
- * Generates content-hashed PNGs under `public/media/og/`:
- *   - public/media/og/site.<hash10>.png
- *   - public/media/og/apps/<slug>.<hash10>.png
- *   - public/media/og/publishers/<slug>.<hash10>.png
- *
- * Also writes `src/data/og-manifest.json` so TanStack Start routes can embed
- * exact immutable `/media/og/...` URLs into SSR and prerendered HTML `<head>`.
- */
-
-import {Resvg} from "@resvg/resvg-js";
-import {XMLParser} from "fast-xml-parser";
+/** Render immutable 1200×630 share cards directly from the local catalog. */
+import {Resvg, renderAsync} from "@resvg/resvg-js";
+import opentype from "@shuding/opentype.js";
+import {createJiti} from "jiti";
+import {Award, BadgeCheck, CheckCircle2, Cpu, Layers, ShieldCheck} from "lucide-react";
 import {createHash} from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {fileURLToPath} from "node:url";
-import satori from "satori";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
 import sharp from "sharp";
+import {buildCatalogIndex, pickBestIcon} from "../src/server/catalog.ts";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const WEBSITE_DIR = path.resolve(__dirname, "..");
-const APPS_DIR = path.resolve(WEBSITE_DIR, "..", "apps");
-const PUBLIC_DIR = path.join(WEBSITE_DIR, "public");
-const OG_DIR = path.join(PUBLIC_DIR, "media", "og");
-const OG_APPS_DIR = path.join(OG_DIR, "apps");
-const OG_PUBLISHERS_DIR = path.join(OG_DIR, "publishers");
-const MANIFEST_PATH = path.join(WEBSITE_DIR, "src", "data", "og-manifest.json");
-
+const WEBSITE_DIR = path.resolve(import.meta.dirname, "..");
+const APPS_DIR = path.resolve(WEBSITE_DIR, "../apps");
+const OG_DIR = path.join(WEBSITE_DIR, "public/media/og");
+const MANIFEST_PATH = path.join(WEBSITE_DIR, "src/data/og-manifest.json");
+const TEMPLATE_VERSION = "og-v4";
 const WIDTH = 1200;
 const HEIGHT = 630;
-const TEMPLATE_VERSION = "og-v3";
-
-const SITE_SHOWCASE_IDS = [
-  "org.libreoffice.LibreOffice",
-  "com.canva.Affinity",
-  "com.brave.Browser",
-  "dev.ardia.Ardia",
-  "com.onepassword.OnePassword",
-  "md.obsidian.Obsidian",
-  "org.localsend.localsend_app",
-  "app.zen_browser.zen",
-];
-
-const CATEGORY_MAP = {
-  AudioVideo: "Media & Audio",
-  Audio: "Media & Audio",
-  Video: "Media & Audio",
-  Music: "Media & Audio",
-  Graphics: "Design & Photo",
-  Photography: "Design & Photo",
-  "2DGraphics": "Design & Photo",
-  VectorGraphics: "Design & Photo",
-  Development: "Developer Tools",
-  IDE: "Developer Tools",
-  Office: "Productivity",
-  WordProcessor: "Productivity",
-  Spreadsheet: "Productivity",
-  Finance: "Productivity",
-  Network: "Internet & Mail",
-  WebBrowser: "Internet & Mail",
-  Email: "Internet & Mail",
-  Chat: "Communication",
-  InstantMessaging: "Communication",
-  Utility: "Utilities",
-  System: "Utilities",
-  Education: "Reading & Notes",
-  Literature: "Reading & Notes",
-  Game: "Games",
-  ActionGame: "Games",
-  AdventureGame: "Games",
-  ArcadeGame: "Games",
-  BoardGame: "Games",
-  CardGame: "Games",
-  Emulator: "Games",
-  KidsGame: "Games",
-  LogicGame: "Games",
-  RolePlaying: "Games",
-  Simulation: "Games",
-  SportsGame: "Games",
-  StrategyGame: "Games",
+const INK = "#202123";
+const MUTED = "#646560";
+const CORAL = "#e45f4c";
+const NAVY = "#1c3147";
+const TIERS = {
+  gold: {name: "Gold", icon: Award, color: "#aa6c0c", fill: "#f6b649", opacity: .25},
+  silver: {name: "Silver", icon: Award, color: "#5c6782", fill: "#8694ac", opacity: .22},
+  compatible: {name: "Compatible", icon: CheckCircle2, color: "#0369a1"},
 };
 
-const TIER_STYLES = {
-  gold: {
-    label: "Gold",
-    bg: "#FEF3C7",
-    border: "#F59E0B",
-    text: "#92400E",
-    dot: "#D97706",
-  },
-  silver: {
-    label: "Silver",
-    bg: "#F4F4F5",
-    border: "#D4D4D8",
-    text: "#27272A",
-    dot: "#71717A",
-  },
-  compatible: {
-    label: "Compatible",
-    bg: "#E0F2FE",
-    border: "#7DD3FC",
-    text: "#075985",
-    dot: "#0284C7",
-  },
-};
+const jiti = createJiti(import.meta.url, {jsx: {runtime: "automatic"}});
+const {Harbor} = await jiti.import("../src/components/Harbor.tsx");
+const {SQUIRCLE_CLIP_PATH} = await jiti.import("../src/components/AppIcon.tsx");
+const brandSvg = fs.readFileSync(path.join(WEBSITE_DIR, "public/repo.svg"), "utf8");
+const templateHash = hash(fs.readFileSync(import.meta.filename, "utf8") + SQUIRCLE_CLIP_PATH);
+const renderOptions = {font: {loadSystemFonts: false}};
 
-const PRIMARY_PNG_RE = /^(?:icon)?\d+\.png$/i;
-
-function h(type, props, ...children) {
-  const flatChildren = children
-    .flat(Infinity)
-    .filter((c) => c !== null && c !== undefined && c !== false);
-  return {
-    type,
-    props: {
-      ...(props ?? {}),
-      ...(flatChildren.length === 1
-        ? {children: flatChildren[0]}
-        : flatChildren.length > 1
-          ? {children: flatChildren}
-          : {}),
-    },
-  };
+function dataUri(png) {
+  return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-function getPrimaryCategory(categories) {
-  for (const cat of categories) {
-    if (CATEGORY_MAP[cat]) return CATEGORY_MAP[cat];
-  }
-  return categories[0] ?? "Desktop Apps";
+function svg(width, height, content) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${content}</svg>`;
 }
 
-function slugifyPublisher(name) {
-  return (
-    name
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "publisher"
-  );
+// Measure and outline the very same Inter glyphs. No browser, platform fonts,
+// or character-count estimates are involved in wrapping the titles.
+const fonts = new Map();
+for (const weight of [400, 500, 600]) {
+  const file = `node_modules/@fontsource/inter/files/inter-latin-${weight}-normal.woff`;
+  fonts.set(weight, opentype.parse(Uint8Array.from(fs.readFileSync(path.join(WEBSITE_DIR, file))).buffer));
 }
 
-function truncateWords(text, maxChars) {
-  const clean = (text ?? "").replace(/\s+/g, " ").trim();
-  if (clean.length <= maxChars) return clean;
-  const slice = clean.slice(0, maxChars - 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastSpace > maxChars * 0.6 ? slice.slice(0, lastSpace) : slice;
-  return `${cut.replace(/[,.;:–—-]+$/, "")}…`;
+function measure(text, size, weight = 600, letterSpacing = -.035) {
+  return fonts.get(weight).getAdvanceWidth(text, size, {letterSpacing});
 }
 
-function walkFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  const results = [];
-  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...walkFiles(full));
-    } else if (entry.isFile()) {
-      results.push(full);
-    }
-  }
-  return results.sort();
+function label(text, x, baseline, size, color = INK, weight = 600, letterSpacing = -.035) {
+  const glyphs = fonts.get(weight).getPath(text, x, baseline, size, {letterSpacing});
+  return `<path fill="${color}" d="${glyphs.toPathData(2)}"/>`;
 }
 
-function readPngDimensions(filePath) {
-  const buf = fs.readFileSync(filePath);
-  if (
-    buf.length >= 24 &&
-    buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
-  ) {
-    return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
-  }
-  return null;
-}
-
-function isPrimaryIcon(filePath, appId) {
-  const name = path.basename(filePath).toLowerCase();
-  if (name.includes("symbolic")) return false;
-  const appIdLower = appId.toLowerCase();
-  if (name.endsWith(".svg")) {
-    return name === "icon.svg" || name === "scalable.svg" || name === `${appIdLower}.svg`;
-  }
-  if (name.endsWith(".png")) {
-    return PRIMARY_PNG_RE.test(name) || name === `${appIdLower}.png`;
-  }
-  return false;
-}
-
-function pickLargestPng(pngs) {
-  if (pngs.length === 0) return null;
-  let best = pngs[0];
-  let bestScore = -1;
-  for (const p of pngs) {
-    const dims = readPngDimensions(p);
-    const score = dims ? Math.min(dims[0], dims[1]) : 0;
-    if (score > bestScore) {
-      bestScore = score;
-      best = p;
-    }
+// Prefer one line. For longer names, pick the split with the shortest
+// widest line, retaining whole words even for two-line suite names.
+function fitTitle(name, width, maxSize) {
+  const words = name.trim().split(/\s+/);
+  const sizeFor = (lines) =>
+    Math.min(maxSize, ...lines.map(line => width / measure(line, 1)));
+  const single = sizeFor([name]);
+  if (single >= maxSize * .68 || words.length === 1) return {lines: [name], size: single};
+  let best = {lines: [name], size: single};
+  for (let i = 1; i < words.length; i++) {
+    const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+    const size = Math.min(maxSize * .76, sizeFor(lines));
+    if (size > best.size) best = {lines, size};
   }
   return best;
 }
 
-function pickBestIcon(appDir, appId) {
-  const files = walkFiles(path.join(appDir, "icons"));
-  const allSvgs = files.filter(
-    (f) => f.toLowerCase().endsWith(".svg") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
-  const allPngs = files.filter(
-    (f) => f.toLowerCase().endsWith(".png") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
-  const primarySvgs = allSvgs.filter((f) => isPrimaryIcon(f, appId));
-  if (primarySvgs.length > 0) return primarySvgs[0];
-  const primaryPngs = allPngs.filter((f) => isPrimaryIcon(f, appId));
-  if (primaryPngs.length > 0) return pickLargestPng(primaryPngs);
-  if (allSvgs.length > 0) return allSvgs[0];
-  return pickLargestPng(allPngs);
-}
-
-const xmlParser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-  preserveOrder: true,
-  trimValues: false,
-  processEntities: true,
-});
-
-function nodeTag(node) {
-  for (const k of Object.keys(node)) {
-    if (k !== ":@" && k !== "#text") return k;
-  }
-  return null;
-}
-
-function nodeAttrs(node) {
-  return node[":@"] ?? {};
-}
-
-function nodeChildren(node, tag) {
-  return Array.isArray(node[tag]) ? node[tag] : [];
-}
-
-function nodeText(nodes) {
-  const parts = [];
-  for (const n of nodes) {
-    if (typeof n["#text"] === "string") {
-      parts.push(n["#text"]);
-    } else {
-      const tag = nodeTag(n);
-      if (tag) parts.push(nodeText(nodeChildren(n, tag)));
+function summaryLines(summary, width, size = 26) {
+  const words = summary.trim().split(/\s+/);
+  const fits = text => measure(text, size, 400, -.012) <= width;
+  const lines = [];
+  for (let row = 0; row < 2 && words.length; row++) {
+    const line = [];
+    while (words.length && fits([...line, words[0]].join(" "))) line.push(words.shift());
+    if (words.length && (row === 1 || !line.length)) {
+      if (size > 23) return summaryLines(summary, width, size - 1);
+      while (line.length && !fits(line.join(" ") + "…")) line.pop();
+      while (line.length > 1 && /^(a|an|and|for|in|of|or|to|with)$/i.test(line.at(-1))) line.pop();
+      lines.push(line.join(" ").replace(/[,.;:–—-]+$/, "") + "…");
+      break;
     }
+    lines.push(line.join(" "));
   }
-  return parts.join("").replace(/\s+/g, " ").trim();
+  return {lines, size};
 }
 
-function parseMetainfo(filePath) {
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const parsed = xmlParser.parse(raw);
-  const compNode = parsed.find((n) => "component" in n);
-  const children = compNode ? nodeChildren(compNode, "component") : [];
+function symbol(icon, x, y, size, color, fill = "none", opacity = 1) {
+  return renderToStaticMarkup(createElement(icon, {
+    x, y, size, color, fill, fillOpacity: opacity, strokeWidth: 2.25,
+  }));
+}
 
-  let name = "";
-  let summary = "";
-  let developer = "";
-  const categories = [];
+function brand(x, cy, scale = 1, color = INK) {
+  // The visible disc in repo.svg spans 33..223, inside a 256px viewBox.
+  return `<g transform="translate(${x} ${cy}) scale(${scale})">
+    <g transform="translate(-6 -24) scale(.1875)">${brandSvg}</g>
+    ${label("Flatport", 46, 11, 34, color)}
+  </g>`;
+}
 
-  for (const child of children) {
-    const tag = nodeTag(child);
-    if (!tag) continue;
-    const attrs = nodeAttrs(child);
-    const kids = nodeChildren(child, tag);
-    const lang = attrs["@_xml:lang"];
+// Render the real day-mode hero, including the nested <use> groups. Resolve
+// the light palette before Resvg sees the SVG, since it has no page CSS.
+function harborArtwork() {
+  const css = fs.readFileSync(path.join(WEBSITE_DIR, "src/styles/app.css"), "utf8");
+  const banner = css.split(".harbor-banner {")[1].split("&:where")[0];
+  const colors = Object.fromEntries(banner.matchAll(/--([\w-]+):\s*(#[\da-f]+);/gi)
+    .map(([, key, value]) => [key, value]));
+  return renderToStaticMarkup(createElement(Harbor))
+    .replaceAll(/var\(--([\w-]+)\)/g, (_, key) => {
+      if (!colors[key]) throw new Error(`Missing Harbor color ${key}`);
+      return colors[key];
+    })
+    .replace('class="hidden dark:block"', 'display="none"')
+    .replace("<svg ", '<svg x="350" y="180" width="850" height="450" ');
+}
 
-    if (tag === "name" && (!lang || lang === "en")) {
-      const txt = nodeText(kids);
-      if (txt && (!name || !lang)) name = txt;
-    } else if (tag === "summary" && (!lang || lang === "en")) {
-      const txt = nodeText(kids);
-      if (txt && (!summary || !lang)) summary = txt;
-    } else if (tag === "developer") {
-      for (const dk of kids) {
-        if (nodeTag(dk) === "name") {
-          const txt = nodeText(nodeChildren(dk, "name"));
-          if (txt) developer = txt;
-        }
-      }
-    } else if (tag === "developer_name" && !developer) {
-      developer = nodeText(kids);
-    } else if (tag === "categories") {
-      for (const ck of kids) {
-        if (nodeTag(ck) === "category") {
-          const txt = nodeText(nodeChildren(ck, "category"));
-          if (txt) categories.push(txt);
-        }
-      }
-    }
+function siteCard({total, arm64, harbor}) {
+  const verified = `${total} verified apps`;
+  const cpuX = 144 + measure(verified, 29, 600, -.022);
+  return `<defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2=".25">
+      <stop offset=".26" stop-color="#fffaf0"/><stop offset=".68" stop-color="#fff3d6"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop offset=".39" stop-color="white" stop-opacity="0"/>
+      <stop offset=".45" stop-color="white" stop-opacity=".1"/>
+      <stop offset=".55" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="skyFade" x2="0" y2="1">
+      <stop offset=".28" stop-color="white" stop-opacity="0"/>
+      <stop offset=".38" stop-color="white"/>
+    </linearGradient>
+    <mask id="skyMask"><rect width="1200" height="630" fill="url(#skyFade)"/></mask>
+    <mask id="coastFade"><rect width="1200" height="630" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1200" height="630" fill="url(#cream)"/>
+  <g mask="url(#skyMask)"><g mask="url(#coastFade)">${harbor}</g></g>
+  ${brand(72, 82, 1.34, NAVY)}
+  ${label("Trusted Linux", 68, 194, 73, NAVY)}
+  ${label("desktop apps,", 68, 270, 73, NAVY)}
+  ${label("tested on real", 68, 346, 73, "#b44936")}
+  ${label("hardware.", 68, 422, 73, "#b44936")}
+  ${symbol(ShieldCheck, 70, 469, 34, CORAL)}
+  ${label(verified, 114, 496, 29, NAVY, 600, -.022)}
+  ${symbol(Cpu, cpuX, 470, 32, "#53565b")}
+  ${label(`${arm64} on ARM`, cpuX + 43, 496, 29, NAVY, 600, -.022)}`;
+}
+
+function warmStage(accent, content) {
+  const tint = accent && `rgb(${accent.split(" ").join(",")})`;
+  return `<defs>
+    <radialGradient id="top" cx=".05" cy="0" r=".78">
+      <stop stop-color="${tint || "#ffad62"}" stop-opacity=".14"/>
+      <stop offset="1" stop-color="${tint || "#ffad62"}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottom" cx="1" cy="1" r=".71">
+      <stop stop-color="${tint || "#f2644c"}" stop-opacity=".08"/>
+      <stop offset="1" stop-color="${tint || "#f2644c"}" stop-opacity="0"/>
+    </radialGradient>
+    <rect id="panel" x="24" y="24" width="1152" height="582" rx="24"/>
+    <filter id="lift" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#14120f" flood-opacity=".13"/>
+    </filter>
+    <filter id="elevation" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#14120f" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="#e8e6de"/>
+  <use href="#panel" fill="white" stroke="#14120f" stroke-opacity=".05" />
+  <use href="#panel" fill="url(#top)"/>
+  <use href="#panel" fill="url(#bottom)"/>
+  ${brand(74, 82)}
+  ${content}`;
+}
+
+const icons = new Map();
+async function iconUri(id, size) {
+  if (!icons.has(id)) {
+    const file = pickBestIcon(path.join(APPS_DIR, id), id);
+    if (!file) throw new Error(`No icon for ${id}`);
+    const raster = file.endsWith(".svg")
+      ? new Resvg(fs.readFileSync(file), {...renderOptions, fitTo: {mode: "width", value: 512}}).render().asPng()
+      : fs.readFileSync(file);
+    // Match AppIcon's 96..928 optical tile on a 1024px canvas.
+    const png = await sharp(raster).resize(512, 512, {fit: "contain", background: "transparent"})
+      .extract({left: 48, top: 48, width: 416, height: 416}).png().toBuffer();
+    icons.set(id, png);
   }
-
-  return {name, summary, developer, categories};
+  return dataUri(await sharp(icons.get(id)).resize(size, size).png().toBuffer());
 }
 
-const fileHashCache = new Map();
-function fileHash16(filePath) {
-  if (!filePath || !fs.existsSync(filePath)) return "none";
-  let cached = fileHashCache.get(filePath);
-  if (!cached) {
-    cached = createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 16);
-    fileHashCache.set(filePath, cached);
+function appIcon(uri, x, y, size, index = 0) {
+  const scale = size / 100;
+  return `<g transform="translate(${x} ${y}) scale(${scale})">
+    <clipPath id="tile${index}"><path d="${SQUIRCLE_CLIP_PATH}"/></clipPath>
+    <path d="${SQUIRCLE_CLIP_PATH}" fill="white" filter="url(#lift)"/>
+    <image href="${uri}" width="100" height="100" clip-path="url(#tile${index})"/>
+    <path d="${SQUIRCLE_CLIP_PATH}" fill="none" stroke="#14120f" stroke-opacity=".11" stroke-width="${1 / scale}"/>
+  </g>`;
+}
+
+function tierBadge(tier, x, cy, prefix = "") {
+  const {icon, name, color, fill, opacity} = tier;
+  return symbol(icon, x, cy - 15, 30, color, fill, opacity)
+    + label(prefix + name, x + 36, cy + 8, 24, color, 600, -.018);
+}
+
+function tag(text, x, cy, background, color, icon) {
+  const width = measure(text, 21, 500, -.012) + 26 + (icon ? 29 : 0);
+  return `<rect x="${x}" y="${cy - 20}" width="${width}" height="40" rx="9" fill="${background}"/>
+    ${icon ? symbol(icon, x + 12, cy - 11, 22, color) : ""}
+    ${label(text, x + (icon ? 42 : 13), cy + 7, 21, color, 500, -.012)}`;
+}
+
+async function screenshot(file) {
+  // Downsample once, without cropping or re-encoding fine UI text as JPEG.
+  const {data, info: {width, height, channels}} = await sharp(file)
+    .resize(570, 464, {fit: "inside", withoutEnlargement: true})
+    .raw().toBuffer({resolveWithObject: true});
+  const png = await sharp(data, {raw: {width, height, channels}}).png({compressionLevel: 2}).toBuffer();
+  const x = Math.round(843 - width / 2);
+  const y = Math.round(315 - height / 2);
+  // Some captures already include the native window shadow and transparent
+  // margins. Let them sit directly on the stage without a second frame.
+  if (channels === 4 && data[4 * Math.floor(width / 2) + 3] < 128) {
+    return `<image href="${dataUri(png)}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
   }
-  return cached;
+  const rect = `width="${width}" height="${height}" rx="13"`;
+  return `<g transform="translate(${x} ${y})">
+    <clipPath id="window"><rect ${rect}/></clipPath>
+    <rect ${rect} fill="white" filter="url(#elevation)"/>
+    <image href="${dataUri(png)}" width="${width}" height="${height}" clip-path="url(#window)"/>
+    <rect ${rect} fill="none" stroke="#14120f" stroke-opacity=".16"/>
+  </g>`;
 }
 
-function hashObject10(payload) {
-  return createHash("sha256")
-    .update(TEMPLATE_VERSION)
-    .update("\n")
-    .update(JSON.stringify(payload))
-    .digest("hex")
-    .slice(0, 10);
+async function appCard(app, shot) {
+  const width = 448;
+  const title = fitTitle(app.name, width, 70);
+  const twoLines = title.lines.length === 2;
+  const developerWidth = width - (app.approved ? 38 : 0);
+  const developerSize = Math.min(27, developerWidth / measure(app.developer, 1, 500, -.015));
+  const developerEnd = measure(app.developer, developerSize, 500, -.015) + 74;
+  const tier = TIERS[app.badge];
+  const categoryX = tier ? 74 + 56 + measure(tier.name, 24, 600, -.018) : 74;
+  const archX = categoryX + measure(app.category, 21, 500, -.012) + 36;
+  const summary = summaryLines(app.summary, width);
+  const iconSize = twoLines ? 76 : 108;
+  const icon = await iconUri(app.id, shot ? iconSize : 306);
+  const bundle = app.bundle === 1 ? "1 app" : `${app.bundle} apps`;
+  const bundleX = shot ? 74 + iconSize + 22 : 74;
+
+  // Keep metadata clear of the title overlay on compact link previews.
+  return warmStage(app.accent, `
+    ${shot ? appIcon(icon, 74, twoLines ? 116 : 121, iconSize) : appIcon(icon, 690, 162, 306)}
+    <g transform="translate(0 ${shot ? 0 : -46})">
+      ${app.bundle ? tag(bundle, bundleX, 175, "#eeedff", "#4338ca", Layers) : ""}
+      ${title.lines.map((line, i) => label(line, 71, 306 - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
+      ${label(app.developer, 74, 347, developerSize, MUTED, 500, -.015)}
+      ${app.approved ? symbol(BadgeCheck, developerEnd + 8, 323, 28, "#2563eb") : ""}
+      ${summary.lines.map((line, i) => label(line, 74, 391 + i * 34, summary.size, "#3e4043", 400, -.012)).join("")}
+      <path d="M74 449H520" stroke="#14120f" stroke-opacity=".1"/>
+      ${tier ? tierBadge(tier, 74, 485) : ""}
+      ${tag(app.category, categoryX, 485, "#f3f3f1", "#555657")}
+      ${app.arm64 ? tag("ARM64", archX, 485, "#e3f6ee", "#065f46") : tag("x86_64", archX, 485, "#f3f3f1", "#555657")}
+    </g>
+    ${shot ? await screenshot(shot) : ""}
+  `);
 }
 
-const iconDataUriCache = new Map();
-async function loadIconDataUri(filePath, targetSize = 180) {
-  if (!filePath || !fs.existsSync(filePath)) return null;
-  const cacheKey = `${filePath}@${targetSize}`;
-  if (iconDataUriCache.has(cacheKey)) {
-    return iconDataUriCache.get(cacheKey);
+async function publisherIcons(apps) {
+  const count = apps.length;
+  const columns = count <= 4 ? Math.min(2, count) : 3;
+  const rows = Math.ceil(count / columns);
+  const size = count === 1 ? 268 : columns === 2 ? 184 : 128;
+  const gap = 26;
+  const icons = await Promise.all(apps.map(async (app, i) => {
+    const row = Math.floor(i / columns);
+    const inRow = Math.min(columns, count - row * columns);
+    const x = 888 - size / 2 + (i % columns - (inRow - 1) / 2) * (size + gap);
+    const y = (count === 1 ? 283 : 315) - size / 2 + (row - (rows - 1) / 2) * (size + gap);
+    return appIcon(await iconUri(app.id, size), x, y, size, i);
+  }));
+  if (count === 1) {
+    const name = apps[0].name;
+    const size = Math.min(32, 440 / measure(name, 1));
+    icons.push(label(name, 888 - measure(name, size) / 2, 477, size));
   }
-
-  const ext = path.extname(filePath).toLowerCase();
-  let pngBuffer;
-  if (ext === ".svg") {
-    const svgText = fs.readFileSync(filePath, "utf-8");
-    const resvg = new Resvg(svgText, {
-      fitTo: {mode: "width", value: targetSize},
-      background: "rgba(0,0,0,0)",
-    });
-    const rawPng = resvg.render().asPng();
-    pngBuffer = await sharp(rawPng)
-      .resize(targetSize, targetSize, {
-        fit: "contain",
-        background: {r: 0, g: 0, b: 0, alpha: 0},
-      })
-      .png({compressionLevel: 2})
-      .toBuffer();
-  } else {
-    pngBuffer = await sharp(filePath)
-      .resize(targetSize, targetSize, {
-        fit: "contain",
-        background: {r: 0, g: 0, b: 0, alpha: 0},
-      })
-      .png({compressionLevel: 2})
-      .toBuffer();
-  }
-
-  const uri = `data:image/png;base64,${pngBuffer.toString("base64")}`;
-  iconDataUriCache.set(cacheKey, uri);
-  return uri;
+  return icons.join("");
 }
 
-async function loadScreenshotDataUri(filePath, maxWidth = 860, maxHeight = 640) {
-  if (!filePath || !fs.existsSync(filePath)) return null;
-  const img = sharp(filePath);
-  const meta = await img.metadata();
-  const srcW = meta.width ?? maxWidth;
-  const srcH = meta.height ?? maxHeight;
-
-  const scale = Math.min(maxWidth / srcW, maxHeight / srcH, 1);
-  const outW = Math.max(1, Math.round(srcW * scale));
-  const outH = Math.max(1, Math.round(srcH * scale));
-
-  // Flatten alpha onto crisp dark/white surface and encode as high-quality JPEG for fast resvg decode
-  const jpgBuffer = await img
-    .resize(outW, outH, {fit: "inside", withoutEnlargement: true})
-    .flatten({background: "#18181B"})
-    .jpeg({quality: 92})
-    .toBuffer();
-
-  return {
-    uri: `data:image/jpeg;base64,${jpgBuffer.toString("base64")}`,
-    width: outW,
-    height: outH,
-  };
-}
-
-function loadFonts() {
-  const interDir = path.join(WEBSITE_DIR, "node_modules", "@fontsource", "inter", "files");
-  const weights = [400, 500, 600, 700, 800];
-  const fonts = [];
-  for (const weight of weights) {
-    const latinPath = path.join(interDir, `inter-latin-${weight}-normal.woff`);
-    const latinExtPath = path.join(interDir, `inter-latin-ext-${weight}-normal.woff`);
-    fonts.push({
-      name: "Inter",
-      data: fs.readFileSync(latinPath),
-      weight,
-      style: "normal",
-    });
-    if (fs.existsSync(latinExtPath)) {
-      fonts.push({
-        name: "Inter Ext",
-        data: fs.readFileSync(latinExtPath),
-        weight,
-        style: "normal",
-      });
-    }
-  }
-  return fonts;
-}
-
-function renderBrandHeader(brandIconUri, rightText, pillText = null) {
-  return h(
-    "div",
-    {
-      style: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        width: "100%",
-      },
-    },
-    h(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "center",
-          gap: "12px",
-        },
-      },
-      h("img", {
-        src: brandIconUri,
-        width: 34,
-        height: 34,
-        style: {width: "34px", height: "34px"},
-      }),
-      h(
-        "span",
-        {
-          style: {
-            fontSize: "24px",
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
-            color: "#18181B",
-          },
-        },
-        "Flatport"
-      ),
-      pillText
-        ? h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                marginLeft: "4px",
-                padding: "5px 14px",
-                borderRadius: "999px",
-                backgroundColor: "#FFF1EC",
-                border: "1px solid rgba(228, 95, 76, 0.28)",
-                color: "#C04938",
-                fontSize: "15px",
-                fontWeight: 600,
-                letterSpacing: "-0.01em",
-              },
-            },
-            pillText
-          )
-        : null
-    ),
-    rightText
-      ? h(
-          "span",
-          {
-            style: {
-              fontSize: "18px",
-              fontWeight: 600,
-              color: "#71717A",
-              letterSpacing: "-0.01em",
-            },
-          },
-          rightText
-        )
-      : null
-  );
-}
-
-function renderTierPill(badge) {
-  const style = TIER_STYLES[badge];
-  if (!style) return null;
-  return h(
-    "div",
-    {
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: "8px",
-        padding: "5px 14px",
-        borderRadius: "999px",
-        backgroundColor: style.bg,
-        border: `1.5px solid ${style.border}`,
-        color: style.text,
-        fontSize: "16px",
-        fontWeight: 700,
-        letterSpacing: "-0.01em",
-      },
-    },
-    h("div", {
-      style: {
-        width: "8px",
-        height: "8px",
-        borderRadius: "999px",
-        backgroundColor: style.dot,
-      },
-    }),
-    h("span", {}, style.label)
-  );
-}
-
-/**
- * Full-bleed 1200x630 warm editorial canvas.
- * Places content inside an explicitly bounded inner frame so Satori/Yoga
- * never pushes padded content past the 1200x630 canvas bounds.
- */
-function renderCardShell(innerNode, {padX = 56, padY = 48} = {}) {
-  const innerW = WIDTH - padX * 2;
-  const innerH = HEIGHT - padY * 2;
-  return h(
-    "div",
-    {
-      style: {
-        position: "relative",
-        display: "flex",
-        width: `${WIDTH}px`,
-        height: `${HEIGHT}px`,
-        backgroundImage: "linear-gradient(135deg, #FAF9F6 0%, #F5F1EA 56%, #FBF3EE 100%)",
-        fontFamily: "Inter, Inter Ext",
-        color: "#18181B",
-        overflow: "hidden",
-      },
-    },
-    // Top warm coral hairline accent
-    h("div", {
-      style: {
-        position: "absolute",
-        top: "0px",
-        left: "0px",
-        width: `${WIDTH}px`,
-        height: "5px",
-        backgroundImage: "linear-gradient(90deg, #FD7C5C 0%, #E45F4C 55%, #F59E0B 100%)",
-      },
-    }),
-    // Soft atmospheric corner glow
-    h("div", {
-      style: {
-        position: "absolute",
-        top: "-180px",
-        right: "-140px",
-        width: "560px",
-        height: "560px",
-        borderRadius: "999px",
-        backgroundImage:
-          "radial-gradient(circle, rgba(253,124,92,0.16) 0%, rgba(245,158,11,0.06) 45%, rgba(250,249,246,0) 72%)",
-      },
-    }),
-    // Explicitly bounded inner safe area
-    h(
-      "div",
-      {
-        style: {
-          position: "absolute",
-          top: `${padY}px`,
-          left: `${padX}px`,
-          width: `${innerW}px`,
-          height: `${innerH}px`,
-          display: "flex",
-          flexDirection: "column",
-        },
-      },
-      innerNode
-    )
-  );
-}
-
-function renderSiteCard({brandIconUri, showcaseIcons, totalApps, arm64Apps}) {
-  return renderCardShell(
-    h(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "1088px",
-          height: "534px",
-        },
-      },
-      renderBrandHeader(brandIconUri, "flatport.org", "Verified Linux Apps"),
-      h(
-        "div",
-        {
-          style: {
-            display: "flex",
-            flexDirection: "column",
-          },
-        },
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              fontSize: "58px",
-              fontWeight: 800,
-              lineHeight: 1.07,
-              letterSpacing: "-0.04em",
-              color: "#09090B",
-            },
-          },
-          h("span", {}, "Trusted Linux desktop apps,"),
-          h("span", {style: {color: "#E45F4C"}}, "tested on real hardware.")
-        ),
-        h(
-          "div",
-          {
-            style: {
-              marginTop: "18px",
-              fontSize: "22px",
-              fontWeight: 400,
-              lineHeight: 1.45,
-              color: "#52525B",
-              maxWidth: "880px",
-              letterSpacing: "-0.01em",
-            },
-          },
-          "Ready to install, kept up to date automatically, and built with clear privacy safeguards for Intel, AMD, and ARM computers."
-        )
-      ),
-      // Showcase dock
-      h(
-        "div",
-        {
-          style: {
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "16px 22px",
-            borderRadius: "24px",
-            backgroundColor: "rgba(255, 255, 255, 0.94)",
-            border: "1px solid rgba(24, 24, 27, 0.08)",
-            boxShadow: "0 14px 36px -14px rgba(24, 24, 27, 0.12)",
-          },
-        },
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "14px",
-            },
-          },
-          ...showcaseIcons.map((item) =>
-            h(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "82px",
-                  height: "82px",
-                  borderRadius: "20px",
-                  backgroundColor: "#FAF9F7",
-                  border: "1px solid rgba(24, 24, 27, 0.07)",
-                },
-              },
-              h("img", {
-                src: item.uri,
-                width: 66,
-                height: 66,
-                style: {width: "66px", height: "66px", objectFit: "contain"},
-              })
-            )
-          )
-        ),
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              justifyContent: "center",
-              paddingLeft: "22px",
-              borderLeft: "1px solid #E7E5E4",
-            },
-          },
-          h(
-            "span",
-            {
-              style: {
-                fontSize: "34px",
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-                color: "#09090B",
-                lineHeight: 1.0,
-              },
-            },
-            `${totalApps}`
-          ),
-          h(
-            "span",
-            {
-              style: {
-                marginTop: "4px",
-                fontSize: "15px",
-                fontWeight: 600,
-                color: "#52525B",
-              },
-            },
-            "verified apps"
-          ),
-          h(
-            "span",
-            {
-              style: {
-                marginTop: "2px",
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "#059669",
-              },
-            },
-            `${arm64Apps} on ARM`
-          )
-        )
-      )
-    ),
-    {padX: 56, padY: 48}
-  );
-}
-
-function renderAppCard({brandIconUri, app, iconUri, screenshot}) {
-  const titleSize = app.name.length <= 13 ? 48 : app.name.length <= 20 ? 42 : 35;
-  const clampedSummary = truncateWords(app.summary, 108);
-  const clampedDeveloper = truncateWords(app.developer || app.id, 28);
-  const tierPill = renderTierPill(app.badge);
-  const hasArm64 = app.arches.includes("aarch64");
-
-  // Exact geometry inside 1096 x 538 inner area (padX=52, padY=46)
-  // Left column: 520px, gap: 36px, Right column: 540px
-  const stageW = 540;
-  const stageH = 538;
-  const stageMaxW = 496;
-  const stageMaxH = 472;
-  let frameW = stageMaxW;
-  let frameH = 310;
-  if (screenshot) {
-    const ratio = screenshot.width / screenshot.height;
-    if (stageMaxW / ratio <= stageMaxH) {
-      frameW = stageMaxW;
-      frameH = Math.round(stageMaxW / ratio);
-    } else {
-      frameH = stageMaxH;
-      frameW = Math.round(stageMaxH * ratio);
-    }
-  }
-
-  return renderCardShell(
-    h(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "stretch",
-          justifyContent: "space-between",
-          width: "1096px",
-          height: "538px",
-        },
-      },
-      // Left column (520px)
-      h(
-        "div",
-        {
-          style: {
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            width: "520px",
-            height: "538px",
-          },
-        },
-        // Top mini brand mark
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-            },
-          },
-          h("img", {
-            src: brandIconUri,
-            width: 28,
-            height: 28,
-            style: {width: "28px", height: "28px"},
-          }),
-          h(
-            "span",
-            {
-              style: {
-                fontSize: "21px",
-                fontWeight: 700,
-                letterSpacing: "-0.025em",
-                color: "#3F3F46",
-              },
-            },
-            "Flatport"
-          )
-        ),
-        // Center app identity
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-            },
-          },
-          iconUri
-            ? h(
-                "div",
-                {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "96px",
-                    height: "96px",
-                    borderRadius: "24px",
-                    backgroundColor: "#FFFFFF",
-                    border: "1px solid rgba(24, 24, 27, 0.08)",
-                    boxShadow: "0 10px 28px -10px rgba(24, 24, 27, 0.14)",
-                  },
-                },
-                h("img", {
-                  src: iconUri,
-                  width: 80,
-                  height: 80,
-                  style: {width: "80px", height: "80px", objectFit: "contain"},
-                })
-              )
-            : null,
-          h(
-            "div",
-            {
-              style: {
-                marginTop: "22px",
-                fontSize: `${titleSize}px`,
-                fontWeight: 800,
-                lineHeight: 1.08,
-                letterSpacing: "-0.035em",
-                color: "#09090B",
-              },
-            },
-            app.name
-          ),
-          h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "12px",
-                marginTop: "14px",
-              },
-            },
-            h(
-              "span",
-              {
-                style: {
-                  fontSize: "20px",
-                  fontWeight: 500,
-                  color: "#52525B",
-                  letterSpacing: "-0.01em",
-                },
-              },
-              `by ${clampedDeveloper}`
-            ),
-            tierPill
-          ),
-          h(
-            "div",
-            {
-              style: {
-                marginTop: "18px",
-                fontSize: "21px",
-                fontWeight: 400,
-                lineHeight: 1.44,
-                color: "#52525B",
-                letterSpacing: "-0.01em",
-              },
-            },
-            clampedSummary
-          )
-        ),
-        // Footer bar
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              paddingTop: "16px",
-              borderTop: "1px solid rgba(24, 24, 27, 0.09)",
-            },
-          },
-          h(
-            "span",
-            {
-              style: {
-                fontSize: "17px",
-                fontWeight: 600,
-                color: "#52525B",
-              },
-            },
-            "flatport.org"
-          ),
-          h("span", {style: {color: "#D4D4D8", fontSize: "17px"}}, "·"),
-          h(
-            "span",
-            {
-              style: {
-                fontSize: "16px",
-                fontWeight: 500,
-                color: "#71717A",
-              },
-            },
-            app.primaryCategory
-          ),
-          hasArm64
-            ? h(
-                "div",
-                {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    marginLeft: "auto",
-                    padding: "4px 11px",
-                    borderRadius: "999px",
-                    backgroundColor: "#ECFDF5",
-                    border: "1px solid rgba(5, 150, 105, 0.25)",
-                    color: "#047857",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                  },
-                },
-                "Intel & ARM"
-              )
-            : null
-        )
-      ),
-      // Right column (540px) screenshot stage
-      h(
-        "div",
-        {
-          style: {
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: `${stageW}px`,
-            height: `${stageH}px`,
-            borderRadius: "28px",
-            backgroundImage: "linear-gradient(145deg, #F2ECE3 0%, #EAE2D6 100%)",
-            border: "1px solid rgba(24, 24, 27, 0.07)",
-          },
-        },
-        screenshot
-          ? h(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: `${frameW}px`,
-                  height: `${frameH}px`,
-                  borderRadius: "14px",
-                  overflow: "hidden",
-                  backgroundColor: "#18181B",
-                  border: "1px solid rgba(24, 24, 27, 0.14)",
-                  boxShadow:
-                    "0 24px 48px -12px rgba(24, 24, 27, 0.28), 0 6px 16px -4px rgba(24, 24, 27, 0.12)",
-                },
-              },
-              h("img", {
-                src: screenshot.uri,
-                width: frameW,
-                height: frameH,
-                style: {
-                  width: `${frameW}px`,
-                  height: `${frameH}px`,
-                  objectFit: "cover",
-                },
-              })
-            )
-          : null
-      )
-    ),
-    {padX: 52, padY: 46}
-  );
-}
-
-function renderPublisherCard({brandIconUri, publisher, appItems}) {
-  const nameSize =
-    publisher.name.length <= 18 ? 58 : publisher.name.length <= 28 ? 48 : 40;
-  const appCountLabel =
-    publisher.appCount === 1
-      ? "1 verified app"
-      : `${publisher.appCount} verified apps`;
-
-  const statPills = [];
-  if (publisher.goldCount > 0) {
-    statPills.push({dot: "#D97706", label: `${publisher.goldCount} Gold`});
-  }
-  if (publisher.silverCount > 0) {
-    statPills.push({dot: "#71717A", label: `${publisher.silverCount} Silver`});
-  }
-  if (publisher.compatibleCount > 0) {
-    statPills.push({dot: "#0284C7", label: `${publisher.compatibleCount} Compatible`});
-  }
-
-  const isSingleApp = publisher.appCount === 1 && appItems.length === 1;
-  const overflowCount = Math.max(0, publisher.appCount - 8);
-  const shownIcons = appItems.slice(0, 8);
-
-  return renderCardShell(
-    h(
-      "div",
-      {
-        style: {
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "1088px",
-          height: "534px",
-        },
-      },
-      renderBrandHeader(brandIconUri, "flatport.org", "Publisher"),
-      // Center publisher hero
-      h(
-        "div",
-        {
-          style: {
-            display: "flex",
-            flexDirection: "column",
-          },
-        },
-        h(
-          "div",
-          {
-            style: {
-              fontSize: `${nameSize}px`,
-              fontWeight: 800,
-              lineHeight: 1.08,
-              letterSpacing: "-0.035em",
-              color: "#09090B",
-            },
-          },
-          publisher.name
-        ),
-        h(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "12px",
-              marginTop: "20px",
-            },
-          },
-          h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                padding: "8px 18px",
-                borderRadius: "999px",
-                backgroundColor: "#FFF1EC",
-                border: "1.5px solid rgba(228, 95, 76, 0.28)",
-                color: "#C04938",
-                fontSize: "19px",
-                fontWeight: 700,
-              },
-            },
-            appCountLabel
-          ),
-          ...statPills.map((pill) =>
-            h(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "8px 16px",
-                  borderRadius: "999px",
-                  backgroundColor: "rgba(255, 255, 255, 0.9)",
-                  border: "1px solid #E7E5E4",
-                  color: "#3F3F46",
-                  fontSize: "18px",
-                  fontWeight: 600,
-                },
-              },
-              h("div", {
-                style: {
-                  width: "9px",
-                  height: "9px",
-                  borderRadius: "999px",
-                  backgroundColor: pill.dot,
-                },
-              }),
-              h("span", {}, pill.label)
-            )
-          ),
-          publisher.arm64Count > 0
-            ? h(
-                "div",
-                {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    padding: "8px 16px",
-                    borderRadius: "999px",
-                    backgroundColor: "#ECFDF5",
-                    border: "1px solid rgba(5, 150, 105, 0.25)",
-                    color: "#047857",
-                    fontSize: "17px",
-                    fontWeight: 600,
-                  },
-                },
-                "Intel & ARM"
-              )
-            : null
-        )
-      ),
-      // Bottom showcase
-      isSingleApp
-        ? h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: "24px",
-                padding: "20px 26px",
-                borderRadius: "24px",
-                backgroundColor: "rgba(255, 255, 255, 0.94)",
-                border: "1px solid rgba(24, 24, 27, 0.08)",
-                boxShadow: "0 14px 36px -14px rgba(24, 24, 27, 0.12)",
-              },
-            },
-            appItems[0].uri
-              ? h(
-                  "div",
-                  {
-                    style: {
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "88px",
-                      height: "88px",
-                      borderRadius: "22px",
-                      backgroundColor: "#FAF9F7",
-                      border: "1px solid rgba(24, 24, 27, 0.07)",
-                    },
-                  },
-                  h("img", {
-                    src: appItems[0].uri,
-                    width: 72,
-                    height: 72,
-                    style: {width: "72px", height: "72px", objectFit: "contain"},
-                  })
-                )
-              : null,
-            h(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  flexDirection: "column",
-                  flex: 1,
-                },
-              },
-              h(
-                "div",
-                {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                  },
-                },
-                h(
-                  "span",
-                  {
-                    style: {
-                      fontSize: "28px",
-                      fontWeight: 700,
-                      letterSpacing: "-0.025em",
-                      color: "#09090B",
-                    },
-                  },
-                  appItems[0].name
-                ),
-                renderTierPill(appItems[0].badge)
-              ),
-              h(
-                "span",
-                {
-                  style: {
-                    marginTop: "6px",
-                    fontSize: "19px",
-                    fontWeight: 400,
-                    color: "#52525B",
-                  },
-                },
-                truncateWords(appItems[0].summary, 88)
-              )
-            )
-          )
-        : h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "18px 22px",
-                borderRadius: "24px",
-                backgroundColor: "rgba(255, 255, 255, 0.94)",
-                border: "1px solid rgba(24, 24, 27, 0.08)",
-                boxShadow: "0 14px 36px -14px rgba(24, 24, 27, 0.12)",
-              },
-            },
-            h(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "14px",
-                },
-              },
-              ...shownIcons.map((item) =>
-                h(
-                  "div",
-                  {
-                    style: {
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "86px",
-                      height: "86px",
-                      borderRadius: "20px",
-                      backgroundColor: "#FAF9F7",
-                      border: "1px solid rgba(24, 24, 27, 0.07)",
-                    },
-                  },
-                  h("img", {
-                    src: item.uri,
-                    width: 70,
-                    height: 70,
-                    style: {width: "70px", height: "70px", objectFit: "contain"},
-                  })
-                )
-              )
-            ),
-            overflowCount > 0
-              ? h(
-                  "div",
-                  {
-                    style: {
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "120px",
-                      height: "86px",
-                      borderRadius: "20px",
-                      backgroundColor: "#FFF1EC",
-                      border: "1px solid rgba(228, 95, 76, 0.25)",
-                    },
-                  },
-                  h(
-                    "span",
-                    {
-                      style: {
-                        fontSize: "28px",
-                        fontWeight: 800,
-                        color: "#C04938",
-                        lineHeight: 1.0,
-                      },
-                    },
-                    `+${overflowCount}`
-                  ),
-                  h(
-                    "span",
-                    {
-                      style: {
-                        marginTop: "3px",
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        color: "#C04938",
-                      },
-                    },
-                    "more apps"
-                  )
-                )
-              : null
-          )
-    ),
-    {padX: 56, padY: 48}
-  );
-}
-
-async function renderToPng(element, fonts) {
-  const svg = await satori(element, {
-    width: WIDTH,
-    height: HEIGHT,
-    fonts,
+async function publisherCard({name, count, apps, tiers, arm64}) {
+  const title = fitTitle(name, 538, 80);
+  const baseline = title.lines.length === 1 ? 321 : 360;
+  let x = 74;
+  const badges = Object.entries(tiers).map(([key, total]) => {
+    if (!total) return "";
+    const tier = TIERS[key];
+    const prefix = count === 1 ? "" : `${total} `;
+    const badge = tierBadge(tier, x, baseline + 129, prefix);
+    x += measure(prefix + tier.name, 24, 600, -.018) + 64;
+    return badge;
   });
-  const resvg = new Resvg(svg, {
-    fitTo: {mode: "width", value: WIDTH},
-  });
-  return resvg.render().asPng();
+  return warmStage(apps[0].accent, `
+    ${label("Publisher", 74, title.lines.length === 1 ? 223 : 205, 30, "#b63d2e", 600, -.022)}
+    ${title.lines.map((line, i) => label(line, 70, baseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
+    ${symbol(Object.values(tiers).some(Boolean) ? ShieldCheck : Layers, 73, baseline + 36, 35, CORAL)}
+    ${label(`${count} ${count === 1 ? "app" : "apps"}`, 119, baseline + 64, 31, INK, 500, -.02)}
+    ${arm64 ? symbol(Cpu, 276, baseline + 38, 32, MUTED)
+      + label(count === 1 ? "ARM64" : `${arm64} on ARM`, 320, baseline + 64, 30, MUTED, 500, -.02) : ""}
+    ${badges.join("")}
+    ${await publisherIcons(apps)}
+  `);
 }
 
-function readPublishedApps() {
-  if (process.env.FLATPORT_INCLUDE_UNPUBLISHED === "1") {
-    return null;
-  }
-  const provenancePath = path.join(WEBSITE_DIR, "src", "data", "provenance.json");
-  if (!fs.existsSync(provenancePath)) {
-    return null;
-  }
-  try {
-    const parsed = JSON.parse(fs.readFileSync(provenancePath, "utf-8"));
-    const raw = parsed?.published_apps;
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return null;
-    }
-    const out = {};
-    for (const [appId, arches] of Object.entries(raw)) {
-      if (Array.isArray(arches)) {
-        const clean = arches.filter((a) => typeof a === "string" && a.trim().length > 0);
-        if (clean.length > 0) out[appId] = clean;
-      }
-    }
-    return Object.keys(out).length > 0 ? out : null;
-  } catch {
-    return null;
-  }
+function hash(data) {
+  return createHash("sha256").update(data).digest("hex").slice(0, 10);
 }
 
-function loadAppsFromSource() {
-  const publishedAppsMap = readPublishedApps();
-  const dirs = fs
-    .readdirSync(APPS_DIR, {withFileTypes: true})
-    .filter((d) => d.isDirectory() && !d.name.startsWith("."))
-    .map((d) => d.name)
-    .sort();
-
-  const apps = [];
-  for (const appId of dirs) {
-    const appDir = path.join(APPS_DIR, appId);
-    const metaPath = path.join(appDir, "flatport.json");
-    const metainfoPath = path.join(appDir, `${appId}.metainfo.xml`);
-    if (!fs.existsSync(metaPath) || !fs.existsSync(metainfoPath)) continue;
-
-    const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
-    let effectiveArches = Array.isArray(meta.arches) ? meta.arches : [];
-    if (publishedAppsMap) {
-      const publishedArches = publishedAppsMap[meta.id];
-      if (!publishedArches || publishedArches.length === 0) continue;
-      const publishedSet = new Set(publishedArches);
-      effectiveArches = effectiveArches.filter((arch) => publishedSet.has(arch));
-      if (effectiveArches.length === 0) continue;
-    }
-    const info = parseMetainfo(metainfoPath);
-    const iconFile = pickBestIcon(appDir, appId);
-    const storeShots = meta.store?.screenshots ?? [];
-    let primaryScreenshot = null;
-    for (const relShot of storeShots) {
-      const candidate = path.join(appDir, relShot);
-      if (fs.existsSync(candidate)) {
-        primaryScreenshot = candidate;
-        break;
-      }
-    }
-
-    apps.push({
-      id: meta.id,
-      slug: meta.id.toLowerCase(),
-      name: info.name || meta.id,
-      summary: info.summary || "",
-      developer: info.developer || meta.id,
-      publisherSlug: slugifyPublisher(info.developer || meta.id),
-      primaryCategory: getPrimaryCategory(info.categories),
-      badge: meta.validation?.badge ?? "pending",
-      arches: effectiveArches,
-      iconFile,
-      primaryScreenshot,
-    });
-  }
-  return apps;
-}
-
-function pruneDirectory(dir, keepBasenames) {
-  if (!fs.existsSync(dir)) return 0;
-  let removed = 0;
-  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-    if (entry.isFile() && !keepBasenames.has(entry.name)) {
-      fs.rmSync(path.join(dir, entry.name), {force: true});
-      removed += 1;
-    }
-  }
-  return removed;
-}
-
-async function runPool(items, concurrency, worker) {
-  let cursor = 0;
-  const runners = Array.from({length: Math.min(concurrency, items.length)}, async () => {
-    while (cursor < items.length) {
-      const idx = cursor++;
-      await worker(items[idx], idx);
-    }
-  });
-  await Promise.all(runners);
+function primaryScreenshot(id) {
+  const dir = path.join(APPS_DIR, id);
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, "flatport.json"), "utf8"));
+  return meta.store?.screenshots?.map(file => path.join(dir, file)).find(file => fs.existsSync(file));
 }
 
 async function main() {
-  const startedAt = Date.now();
-  fs.mkdirSync(OG_APPS_DIR, {recursive: true});
-  fs.mkdirSync(OG_PUBLISHERS_DIR, {recursive: true});
-
-  const fonts = loadFonts();
-  const brandSvgPath = path.join(PUBLIC_DIR, "repo.svg");
-  const brandHash = fileHash16(brandSvgPath);
-  const brandIconUri = await loadIconDataUri(brandSvgPath, 128);
-
-  const apps = loadAppsFromSource();
-  const appsByIdLower = new Map(apps.map((a) => [a.id.toLowerCase(), a]));
-
-  const publisherGroups = new Map();
-  for (const app of apps) {
-    const list = publisherGroups.get(app.publisherSlug) ?? [];
-    list.push(app);
-    publisherGroups.set(app.publisherSlug, list);
-  }
-  const publishers = [...publisherGroups.entries()]
-    .map(([slug, group]) => {
-      const sortedGroup = [...group].sort((a, b) => a.name.localeCompare(b.name));
-      return {
-        slug,
-        name: sortedGroup[0].developer,
-        appCount: sortedGroup.length,
-        goldCount: sortedGroup.filter((a) => a.badge === "gold").length,
-        silverCount: sortedGroup.filter((a) => a.badge === "silver").length,
-        compatibleCount: sortedGroup.filter((a) => a.badge === "compatible").length,
-        arm64Count: sortedGroup.filter((a) => a.arches.includes("aarch64")).length,
-        apps: sortedGroup,
-      };
-    })
-    .sort((a, b) => a.slug.localeCompare(b.slug));
-
-  const manifest = {
-    site: "",
-    apps: {},
-    publishers: {},
-  };
-
-  const keepRoot = new Set();
-  const keepApps = new Set();
-  const keepPublishers = new Set();
-
-  let generatedCount = 0;
-  let cachedCount = 0;
-
-  // 1. Site card
-  const showcaseApps = SITE_SHOWCASE_IDS.map((id) => appsByIdLower.get(id.toLowerCase())).filter(
-    Boolean
-  );
-  if (showcaseApps.length < 8) {
-    for (const app of apps) {
-      if (showcaseApps.length >= 8) break;
-      if (!showcaseApps.some((s) => s.id === app.id) && app.iconFile) {
-        showcaseApps.push(app);
-      }
-    }
-  }
-  const totalApps = apps.length;
-  const arm64Apps = apps.filter((a) => a.arches.includes("aarch64")).length;
-  const siteHash = hashObject10({
-    kind: "site",
-    brandHash,
-    totalApps,
-    arm64Apps,
-    showcase: showcaseApps.map((a) => [a.id, fileHash16(a.iconFile)]),
-  });
-  const siteFileName = `site.${siteHash}.png`;
-  const siteOutPath = path.join(OG_DIR, siteFileName);
-  keepRoot.add(siteFileName);
-  manifest.site = `/media/og/${siteFileName}`;
-
+  const start = performance.now();
+  const {apps} = buildCatalogIndex();
+  const manifest = {site: "", apps: {}, publishers: {}};
   const tasks = [];
-  if (fs.existsSync(siteOutPath)) {
-    cachedCount += 1;
-  } else {
-    tasks.push(async () => {
-      const showcaseIcons = [];
-      for (const app of showcaseApps) {
-        const uri = await loadIconDataUri(app.iconFile, 160);
-        if (uri) showcaseIcons.push({name: app.name, uri});
-      }
-      const png = await renderToPng(
-        renderSiteCard({brandIconUri, showcaseIcons, totalApps, arm64Apps}),
-        fonts
-      );
-      fs.writeFileSync(siteOutPath, png);
-      generatedCount += 1;
-    });
+  const keep = new Set();
+  for (const dir of ["apps", "publishers"]) fs.mkdirSync(path.join(OG_DIR, dir), {recursive: true});
+
+  function schedule(stem, inputs, render) {
+    const digest = hash(JSON.stringify([TEMPLATE_VERSION, templateHash, brandSvg, stem, inputs]));
+    const name = `${stem}.${digest}.png`;
+    const file = path.join(OG_DIR, name);
+    keep.add(file);
+    if (!fs.existsSync(file)) {
+      tasks.push(async () => {
+        const body = await render();
+        const png = await renderAsync(svg(WIDTH, HEIGHT, body), renderOptions);
+        fs.writeFileSync(file, png.asPng());
+      });
+    }
+    return `/media/og/${name}`;
   }
 
-  // 2. Per-app cards
+  const verified = apps.filter(app => TIERS[app.badge]);
+  const site = {
+    total: verified.length,
+    arm64: verified.filter(app => app.arches.includes("aarch64")).length,
+    harbor: harborArtwork(),
+  };
+  manifest.site = schedule("site", site, () => siteCard(site));
+
+  const publishers = new Map();
   for (const app of apps) {
-    const appHash = hashObject10({
-      kind: "app",
-      brandHash,
+    const shot = primaryScreenshot(app.id);
+    const inputs = {
       id: app.id,
       name: app.name,
       developer: app.developer,
+      approved: app.developer_approved,
       summary: app.summary,
+      category: app.category,
       badge: app.badge,
-      primaryCategory: app.primaryCategory,
-      hasArm64: app.arches.includes("aarch64"),
-      iconHash: fileHash16(app.iconFile),
-      shotHash: fileHash16(app.primaryScreenshot),
-    });
-    const fileName = `${app.slug}.${appHash}.png`;
-    const outPath = path.join(OG_APPS_DIR, fileName);
-    keepApps.add(fileName);
-    manifest.apps[app.slug] = `/media/og/apps/${fileName}`;
-
-    if (fs.existsSync(outPath)) {
-      cachedCount += 1;
-    } else {
-      tasks.push(async () => {
-        const [iconUri, screenshot] = await Promise.all([
-          loadIconDataUri(app.iconFile, 180),
-          loadScreenshotDataUri(app.primaryScreenshot, 860, 640),
-        ]);
-        const png = await renderToPng(
-          renderAppCard({brandIconUri, app, iconUri, screenshot}),
-          fonts
-        );
-        fs.writeFileSync(outPath, png);
-        generatedCount += 1;
-      });
-    }
+      arm64: app.arches.includes("aarch64"),
+      bundle: app.included_apps_count,
+      accent: app.icon_accent,
+      icon: app.icon_path, // The catalog path includes the file's content hash.
+      screenshot: shot && hash(fs.readFileSync(shot)),
+    };
+    manifest.apps[app.slug] = schedule(`apps/${app.slug}`, inputs, () => appCard(inputs, shot));
+    const group = publishers.get(app.publisher_slug) ?? [];
+    group.push(inputs);
+    publishers.set(app.publisher_slug, group);
   }
 
-  // 3. Per-publisher cards
-  for (const publisher of publishers) {
-    const shownApps = publisher.apps.slice(0, 8);
-    const pubHash = hashObject10({
-      kind: "publisher",
-      brandHash,
-      slug: publisher.slug,
-      name: publisher.name,
-      appCount: publisher.appCount,
-      goldCount: publisher.goldCount,
-      silverCount: publisher.silverCount,
-      compatibleCount: publisher.compatibleCount,
-      arm64Count: publisher.arm64Count,
-      shownApps: shownApps.map((a) => ({
-        id: a.id,
-        name: a.name,
-        summary: publisher.appCount === 1 ? a.summary : "",
-        badge: a.badge,
-        iconHash: fileHash16(a.iconFile),
-      })),
-    });
-    const fileName = `${publisher.slug}.${pubHash}.png`;
-    const outPath = path.join(OG_PUBLISHERS_DIR, fileName);
-    keepPublishers.add(fileName);
-    manifest.publishers[publisher.slug] = `/media/og/publishers/${fileName}`;
-
-    if (fs.existsSync(outPath)) {
-      cachedCount += 1;
-    } else {
-      tasks.push(async () => {
-        const appItems = await Promise.all(
-          shownApps.map(async (a) => ({
-            name: a.name,
-            summary: a.summary,
-            badge: a.badge,
-            uri: await loadIconDataUri(a.iconFile, 176),
-          }))
-        );
-        const png = await renderToPng(
-          renderPublisherCard({brandIconUri, publisher, appItems}),
-          fonts
-        );
-        fs.writeFileSync(outPath, png);
-        generatedCount += 1;
-      });
-    }
+  for (const slug of [...publishers.keys()].sort()) {
+    const group = publishers.get(slug);
+    const inputs = {
+      name: group[0].developer,
+      count: group.length,
+      arm64: group.filter(app => app.arm64).length,
+      tiers: Object.fromEntries(Object.keys(TIERS).map(key => [key, group.filter(app => app.badge === key).length])),
+      apps: group.slice(0, 9).map(({id, name, icon, accent}) => ({id, name, icon, accent})),
+    };
+    manifest.publishers[slug] = schedule(`publishers/${slug}`, inputs, () => publisherCard(inputs));
   }
 
-  const concurrency = Math.max(2, Math.min(8, os.cpus().length));
-  await runPool(tasks, concurrency, (fn) => fn());
+  let cursor = 0;
+  await Promise.all(Array.from({length: Math.min(os.availableParallelism(), 8)}, async () => {
+    while (cursor < tasks.length) await tasks[cursor++]();
+  }));
 
-  // Prune stale hashed PNGs
-  pruneDirectory(OG_DIR, keepRoot);
-  pruneDirectory(OG_APPS_DIR, keepApps);
-  pruneDirectory(OG_PUBLISHERS_DIR, keepPublishers);
-
-  // Write deterministic manifest JSON (only rewrite if changed)
-  const manifestJson = JSON.stringify(manifest, null, 2) + "\n";
-  const existingManifest = fs.existsSync(MANIFEST_PATH)
-    ? fs.readFileSync(MANIFEST_PATH, "utf-8")
-    : null;
-  if (existingManifest !== manifestJson) {
-    fs.writeFileSync(MANIFEST_PATH, manifestJson, "utf-8");
+  for (const name of fs.readdirSync(OG_DIR, {recursive: true})) {
+    const file = path.join(OG_DIR, name);
+    if (name.endsWith(".png") && !keep.has(file)) fs.rmSync(file);
   }
-
-  const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
-  console.log(
-    `[flatport:og] ${generatedCount} generated, ${cachedCount} cached (${1 + apps.length + publishers.length} total: 1 site + ${apps.length} apps + ${publishers.length} publishers) in ${elapsedSec}s`
-  );
+  const json = JSON.stringify(manifest, null, 2) + "\n";
+  if (!fs.existsSync(MANIFEST_PATH) || fs.readFileSync(MANIFEST_PATH, "utf8") !== json) {
+    fs.writeFileSync(MANIFEST_PATH, json);
+  }
+  const seconds = ((performance.now() - start) / 1000).toFixed(2);
+  console.log(`[flatport:og] ${tasks.length} generated, ${keep.size - tasks.length} cached`
+    + ` (${keep.size} total: 1 site + ${apps.length} apps + ${publishers.size} publishers) in ${seconds}s`);
 }
 
-main().catch((err) => {
-  console.error("[flatport:og] Failed:", err);
-  process.exit(1);
-});
+await main();
