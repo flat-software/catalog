@@ -776,7 +776,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
               <HeroSubtitle>
                 <Trans>
                   Ready to install, kept up to date automatically, and built with clear privacy
-                  safeguards—for Intel, AMD, and ARM computers.
+                  safeguards, for Intel, AMD, and ARM computers.
                 </Trans>
               </HeroSubtitle>
 

@@ -47,7 +47,7 @@ export const TIER_SUMMARIES: Record<TierBadgeId, MessageDescriptor> = {
   gold: msg`Works seamlessly out of the box with our strongest privacy protection.`,
   silver: msg`Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools.`,
   compatible: msg`Tested and works reliably using compatibility mode.`,
-  pending: msg`Newly packaged; awaiting hands-on verification.`,
+  pending: msg`Newly packaged. Awaiting hands-on verification.`,
 };
 
 export const CATEGORY_LABELS: Record<string, MessageDescriptor> = {
@@ -113,7 +113,7 @@ export const DISCLOSURE_DETAILS: Record<
   },
   "host-command-access": {
     title: msg`Developer Command Access`,
-    reason: msg`Can run commands and developer tools outside its sandbox—such as local compilers, Git, or terminals.`,
+    reason: msg`Can run commands and developer tools outside its sandbox, such as local compilers, Git, or terminals.`,
   },
 };
 

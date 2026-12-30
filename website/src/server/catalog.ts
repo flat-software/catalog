@@ -59,7 +59,7 @@ const TIER_INFO: Record<TierBadgeId, {label: string; summary: string}> = {
   },
   pending: {
     label: "Pending",
-    summary: "Newly packaged; awaiting hands-on verification.",
+    summary: "Newly packaged. Awaiting hands-on verification.",
   },
 };
 

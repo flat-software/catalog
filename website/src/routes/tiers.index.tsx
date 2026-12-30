@@ -233,7 +233,7 @@ function TiersPage() {
               <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
-                  Stays up to date automatically alongside your other apps—no extra update popups.
+                  Stays up to date automatically alongside your other apps, with no extra update popups.
                 </Trans>
               </span>
             </li>
@@ -250,7 +250,7 @@ function TiersPage() {
               <Trans>Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools.</Trans>
             </strong>{" "}
             <Trans>
-              Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox—such as your Documents, Pictures, or Music folder, your webcam, or local developer tools.
+              Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools.
             </Trans>
           </TierDesc>
           <BulletList>
@@ -341,7 +341,7 @@ function TiersPage() {
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Apps stay safely isolated without blanket access to your computer or home folder—any extra permission, such as developer command access, is clearly flagged on the app's page.
+                Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>
@@ -357,7 +357,7 @@ function TiersPage() {
             </SafetyTileHeader>
             <SafetyTileDesc>
               <Trans>
-                Every app and update is digitally signed and checked for tampering—never unverified downloads on first launch.
+                Every app and update is digitally signed and checked for tampering, never unverified downloads on first launch.
               </Trans>
             </SafetyTileDesc>
           </SafetyTile>

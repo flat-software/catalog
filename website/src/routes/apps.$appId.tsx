@@ -561,7 +561,7 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
       "A strong copyleft license based on GPLv3 that also applies when run as a network service.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
-      "Distributed derivatives—and modified versions hosted over a network—must provide full source code under AGPLv3.",
+      "Distributed derivatives, and modified versions hosted over a network, must provide full source code under AGPLv3.",
       "Includes an explicit patent grant and is provided without warranty.",
     ],
   },
@@ -573,7 +573,7 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
       "A strong network copyleft license allowing compliance with AGPLv3 or any future version.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
-      "Distributed derivatives—and modified versions hosted over a network—must provide full source code under AGPLv3+.",
+      "Distributed derivatives, and modified versions hosted over a network, must provide full source code under AGPLv3+.",
       "Includes an explicit patent grant and is provided without warranty.",
     ],
   },
@@ -995,7 +995,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     </PricingGrid>
 
                     <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-                      <Trans>Official listed pricing; final price may vary by region or tax.</Trans>
+                      <Trans>Official listed pricing. Final price may vary by region or tax.</Trans>
                     </p>
                   </Section>
                 );
@@ -1230,7 +1230,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 <span>
                   {app.validation.sandbox === "strict" ? (
                     <Trans>
-                      Strongest privacy protection—only accesses files you choose to open
+                      Strongest privacy protection: only accesses files you choose to open
                     </Trans>
                   ) : (
                     <Trans>
@@ -1246,7 +1246,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     <WifiOff size={16} />
                   </TrustIcon>
                   <span>
-                    <Trans>Works offline—no internet access required or granted</Trans>
+                    <Trans>Works offline: no internet access required or granted</Trans>
                   </span>
                 </TrustItem>
               ) : null}
