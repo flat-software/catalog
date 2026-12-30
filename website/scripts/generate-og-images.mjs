@@ -156,14 +156,14 @@ function siteCard({total, arm64, harbor}) {
   <rect width="1200" height="630" fill="url(#cream)"/>
   <g mask="url(#skyMask)"><g mask="url(#coastFade)">${harbor}</g></g>
   ${brand(left, 76, 1.52, NAVY)}
-  ${label("Trusted Linux", left - 4, 202, 84, NAVY)}
-  ${label("desktop apps,", left - 4, 288, 84, NAVY)}
-  ${label("tested on real", left - 4, 374, 84, "#b44936")}
-  ${label("hardware.", left - 4, 460, 84, "#b44936")}
-  ${symbol(ShieldCheck, left - 2, 526, 38, CORAL)}
-  ${label(verified, left + 46, 556, statSize, NAVY, 600, -.022)}
-  ${symbol(Cpu, cpuX, 527, 36, "#53565b")}
-  ${label(`${arm64} on ARM`, cpuX + 46, 556, statSize, NAVY, 600, -.022)}`;
+  ${label("Trusted Linux", left - 4, 224, 76, NAVY)}
+  ${label("desktop apps,", left - 4, 302, 76, NAVY)}
+  ${label("tested on real", left - 4, 380, 76, "#b44936")}
+  ${label("hardware.", left - 4, 458, 76, "#b44936")}
+  ${symbol(ShieldCheck, left - 2, 534, 38, CORAL)}
+  ${label(verified, left + 46, 564, statSize, NAVY, 600, -.022)}
+  ${symbol(Cpu, cpuX, 535, 36, "#53565b")}
+  ${label(`${arm64} on ARM`, cpuX + 46, 564, statSize, NAVY, 600, -.022)}`;
 }
 
 function warmStage(accent, content, showTopBrand = true) {
@@ -352,15 +352,14 @@ async function publisherIcons(apps) {
 
 async function publisherCard({name, count, apps, tiers}) {
   const left = 60;
-  const title = fitTitle(name, 560, 92);
+  const title = fitTitle(name, 560, 104);
   const twoLines = title.lines.length === 2;
   const baseline = twoLines ? 378 : 344;
   const countText = `${count} ${count === 1 ? "app" : "apps"}`;
   return warmStage(apps[0].accent, `
-    ${label("Publisher", left, twoLines ? 202 : 228, 34, "#b63d2e", 600, -.022)}
     ${title.lines.map((line, i) => label(line, left - 4, baseline - (title.lines.length - i - 1) * title.size * 1.07, title.size)).join("")}
-    ${symbol(Object.values(tiers).some(Boolean) ? ShieldCheck : Layers, left - 1, baseline + 40, 40, CORAL)}
-    ${label(countText, left + 52, baseline + 72, 38, MUTED, 500, -.02)}
+    ${symbol(Object.values(tiers).some(Boolean) ? ShieldCheck : Layers, left - 1, baseline + 42, 46, CORAL)}
+    ${label(countText, left + 60, baseline + 79, 44, MUTED, 500, -.02)}
     ${await publisherIcons(apps)}
   `);
 }
