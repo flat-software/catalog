@@ -11,13 +11,21 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "compatible",
     "wayland": "xwayland-required",
     "sandbox": "disclosed",
     "disclosures": [
       "xwayland-required",
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "3.47.2",
+      "arch": [
+        "x86_64"
+      ],
+      "date": "2026-12-30",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Downloads Mojang's official launcher during install and verifies its digital fingerprint. Keeps your worlds and mods neatly contained away from your personal folders, with smooth display scaling and hardware graphics acceleration.",
