@@ -18,8 +18,8 @@ const Label = tiwi.span`
   font-medium
   ${{
     size: {
-      sm: `text-xs gap-0.5 text-muted`,
-      md: `text-sm gap-1`,
+      sm: `text-xs gap-1 text-muted`,
+      md: `text-sm gap-1.5`,
     },
     coloredText: {
       gold: `text-[#aa6c0c] dark:text-[#e7b75f]`,
@@ -36,8 +36,8 @@ const Dot = tiwi.span`
   justify-center
   ${{
     tier: {
-      gold: `text-[#aa6c0c] dark:text-[#e7b75f] [&_svg]:fill-[#f6b649]/25`,
-      silver: `text-[#5c6782] dark:text-[#b4c0d8] [&_svg]:fill-[#8694ac]/22`,
+      gold: `-mr-0.5 text-[#aa6c0c] dark:text-[#e7b75f] [&_svg]:fill-[#f6b649]/25`,
+      silver: `-mr-0.5 text-[#5c6782] dark:text-[#b4c0d8] [&_svg]:fill-[#8694ac]/22`,
       compatible: `text-[#2b7973] dark:text-[#78bbb9]`,
       pending: `text-stone-400 dark:text-zinc-500`,
     },
