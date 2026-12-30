@@ -4,7 +4,7 @@ import {
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
-import type {ReactNode} from "react";
+import {type ReactNode, useEffect} from "react";
 import {Footer} from "../components/Footer";
 import {Header} from "../components/Header";
 import {SITE_ORIGIN} from "../data/types";
@@ -67,6 +67,22 @@ function RootDocument({children}: {children: ReactNode}) {
 
 function RootLayout() {
   const catalog = Route.useLoaderData();
+
+  useEffect(() => {
+    const onPreloadError = () => {
+      try {
+        const key = "flatport:preload-reload-ts";
+        const last = Number(sessionStorage.getItem(key) || "0");
+        if (Date.now() - last < 15_000) return;
+        sessionStorage.setItem(key, String(Date.now()));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+      window.location.reload();
+    };
+    window.addEventListener("vite:preloadError", onPreloadError);
+    return () => window.removeEventListener("vite:preloadError", onPreloadError);
+  }, []);
 
   return (
     <ThemeProvider>
