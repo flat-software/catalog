@@ -39,7 +39,7 @@ import {
   type TierBadgeId,
 } from "../data/types.ts";
 
-import {computeMaintenanceActivity} from "../lib/maintenance.ts";
+import {computeMaintenanceActivity} from "../lib/maintenanceCore.ts";
 import {computeOarsMinAge} from "../lib/oars.ts";
 import {extractIconAccent} from "./iconAccent.ts";
 
