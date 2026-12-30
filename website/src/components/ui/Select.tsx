@@ -14,6 +14,7 @@ export interface SelectProps<Value extends string> {
   readonly selectedLabel: ReactNode;
   readonly leadingIcon?: ReactNode;
   readonly align?: "start" | "center" | "end";
+  readonly surface?: boolean;
   readonly children: ReactNode;
   readonly onValueChange: (value: Value) => void;
 }
@@ -31,8 +32,12 @@ const TriggerButton = tiwi(Button)`
   gap-1.5
   px-2!
   text-[13px]
-  data-popup-open:bg-wash!
-  data-popup-open:text-ink!
+  ${{
+    surface: {
+      true: `bg-panel text-muted shadow-[var(--surface-shadow)] hover:bg-stone-50 hover:text-ink hover:shadow-[var(--surface-shadow-hover)] data-popup-open:bg-coral-50! data-popup-open:text-accent! dark:hover:bg-(--hover-panel) dark:data-popup-open:bg-coral-500/15! dark:data-popup-open:text-accent!`,
+      false: `hover:bg-black/[0.06] data-popup-open:bg-black/[0.10]! data-popup-open:text-ink! dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.14]!`,
+    },
+  }}
 `;
 
 const TriggerValue = tiwi(BaseSelect.Value)`
@@ -142,7 +147,16 @@ export const SelectItem: FC<SelectItemProps> = props => {
 //
 
 export function Select<Value extends string>(props: SelectProps<Value>): ReactNode {
-  const {value, label, selectedLabel, leadingIcon, align = "end", children, onValueChange} = props;
+  const {
+    value,
+    label,
+    selectedLabel,
+    leadingIcon,
+    align = "end",
+    surface = false,
+    children,
+    onValueChange,
+  } = props;
 
   const handleValueChange = (nextValue: Value | null): void => {
     if (nextValue === null) {
@@ -162,6 +176,7 @@ export function Select<Value extends string>(props: SelectProps<Value>): ReactNo
           <TriggerButton
             variant="ghost"
             size="sm"
+            $surface={surface ? "true" : "false"}
             aria-label={label}
           />
         }
