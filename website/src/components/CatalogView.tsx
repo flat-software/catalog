@@ -314,21 +314,6 @@ const DiscoveryHeader = tiwi.div`
   gap-2
 `;
 
-const DiscoveryTitleRow = tiwi.div`
-  flex
-  flex-wrap
-  items-baseline
-  gap-x-2.5
-  gap-y-1
-`;
-
-const DiscoverySubtitle = tiwi.span`
-  hidden
-  xl:inline
-  text-xs
-  text-muted
-`;
-
 const DiscoveryGrid = tiwi.div`
   grid
   grid-cols-1
@@ -837,14 +822,9 @@ export const CatalogView: FC<CatalogViewProps> = ({
         {showHero && !hasFilters && recentlyUpdatedApps.length > 0 ? (
           <DiscoverySection aria-label={t`Recently Updated`}>
             <DiscoveryHeader>
-              <DiscoveryTitleRow>
-                <h2 className="section-title">
-                  <Trans>Recently Updated</Trans>
-                </h2>
-                <DiscoverySubtitle>
-                  <Trans>Latest verified releases across Flatport</Trans>
-                </DiscoverySubtitle>
-              </DiscoveryTitleRow>
+              <h2 className="section-title">
+                <Trans>Recently Updated</Trans>
+              </h2>
               <ButtonBase
                 type="button"
                 onClick={() =>

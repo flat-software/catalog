@@ -25,7 +25,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
@@ -995,11 +995,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <SectionTitle>
               <Trans>About {appName}</Trans>
             </SectionTitle>
-            <div className="mt-4 space-y-4 text-[15px] leading-[1.75] text-zinc-700 dark:text-zinc-300">
-              {activeDescription.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
+            <AboutDescription key={app.id} paragraphs={activeDescription} />
           </Section>
 
           {app.system_requirements &&
@@ -1795,5 +1791,125 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
         </Dialog>
       ) : null}
     </Page>
+  );
+}
+
+function estimateDescriptionCutoff(paragraphs: readonly string[]): number {
+  if (paragraphs.length <= 1) return paragraphs.length;
+  let totalLines = 0;
+  for (let i = 0; i < paragraphs.length; i++) {
+    const text = paragraphs[i];
+    const hasCjk = /[\u3000-\u9fff\uac00-\ud7af]/.test(text);
+    const charsPerLine = hasCjk ? 38 : 82;
+    const lines = Math.max(1, Math.ceil(text.length / charsPerLine));
+    totalLines += lines;
+    if (totalLines > 7) {
+      return i + 1;
+    }
+  }
+  return paragraphs.length;
+}
+
+function AboutDescription({paragraphs}: {paragraphs: readonly string[]}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [cutoff, setCutoff] = useState(() => estimateDescriptionCutoff(paragraphs));
+
+  useEffect(() => {
+    setExpanded(false);
+    setCutoff(estimateDescriptionCutoff(paragraphs));
+  }, [paragraphs]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || paragraphs.length <= 1) return;
+
+    const measure = () => {
+      const width = container.clientWidth;
+      if (width <= 0) return;
+
+      const probe = document.createElement("div");
+      probe.className = "space-y-4 text-[15px] leading-[1.75]";
+      probe.style.position = "absolute";
+      probe.style.visibility = "hidden";
+      probe.style.pointerEvents = "none";
+      probe.style.top = "0";
+      probe.style.left = "0";
+      probe.style.width = `${width}px`;
+
+      for (const text of paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        probe.appendChild(p);
+      }
+
+      container.appendChild(probe);
+      let nextCutoff = paragraphs.length;
+      try {
+        let totalLines = 0;
+        const children = Array.from(probe.children) as HTMLElement[];
+        for (let i = 0; i < children.length; i++) {
+          const el = children[i];
+          const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 26.25;
+          const lines = Math.max(1, Math.round(el.getBoundingClientRect().height / lineHeight));
+          totalLines += lines;
+          if (totalLines > 7) {
+            nextCutoff = i + 1;
+            break;
+          }
+        }
+      } finally {
+        container.removeChild(probe);
+      }
+
+      setCutoff((prev) => (prev === nextCutoff ? prev : nextCutoff));
+    };
+
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    let lastWidth = container.clientWidth;
+    const observer = new ResizeObserver(() => {
+      const nextWidth = container.clientWidth;
+      if (Math.abs(nextWidth - lastWidth) > 2) {
+        lastWidth = nextWidth;
+        measure();
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [paragraphs]);
+
+  const visibleParagraphs = paragraphs.slice(0, cutoff);
+  const hiddenParagraphs = paragraphs.slice(cutoff);
+
+  return (
+    <div ref={containerRef} className="relative mt-4">
+      <div className="space-y-4 text-[15px] leading-[1.75] text-zinc-700 dark:text-zinc-300">
+        {visibleParagraphs.map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
+      </div>
+
+      {hiddenParagraphs.length > 0 ? (
+        <CollapsibleRoot open={expanded} onOpenChange={setExpanded}>
+          <CollapsiblePanel>
+            <div className="mt-4 space-y-4 text-[15px] leading-[1.75] text-zinc-700 dark:text-zinc-300">
+              {hiddenParagraphs.map((para, i) => (
+                <p key={cutoff + i}>{para}</p>
+              ))}
+            </div>
+          </CollapsiblePanel>
+
+          <div className="mt-4 border-t border-rule pt-3">
+            <CollapsibleTrigger>
+              <span>
+                {expanded ? <Trans>Show less</Trans> : <Trans>Read more</Trans>}
+              </span>
+              {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </CollapsibleTrigger>
+          </div>
+        </CollapsibleRoot>
+      ) : null}
+    </div>
   );
 }
