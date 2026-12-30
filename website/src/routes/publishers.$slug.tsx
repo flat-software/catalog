@@ -18,6 +18,7 @@ import {AppCard} from "../components/AppCard";
 import {AppIcon} from "../components/AppIcon";
 import {CopyCommand} from "../components/CopyCommand";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
+import {Page} from "../components/Page";
 import {Button} from "../components/ui/Button";
 import {
   CollapsiblePanel,
@@ -78,48 +79,29 @@ export const Route = createFileRoute("/publishers/$slug")({
   component: PublisherDetailPage,
 });
 
-const Page = tiwi.div`
-  mx-auto
-  max-w-6xl
-  px-4
-  pt-8
-  sm:px-6
-  sm:pt-10
-`;
-
 const BackLink = tiwi(Link)`
   inline-flex
   items-center
   gap-1.5
-  text-sm
+  text-[13px]
   font-medium
-  text-zinc-500
-  hover:text-zinc-950
-  dark:text-zinc-400
-  dark:hover:text-zinc-100
+  text-muted
+  hover:text-ink
   transition-colors
 `;
 
-const HeroCard = tiwi.section`
-  mt-5
-  rounded-3xl
-  border
-  border-stone-200/90
-  bg-white
-  p-6
-  sm:p-8
-  shadow-2xs
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/80
+const Hero = tiwi.section`
+  mt-6
+  pb-5
 `;
 
 const HeroRow = tiwi.div`
   flex
   flex-col
-  gap-5
-  sm:flex-row
-  sm:items-center
-  sm:justify-between
+  gap-6
+  lg:flex-row
+  lg:items-center
+  lg:justify-between
 `;
 
 const Identity = tiwi.div`
@@ -133,28 +115,17 @@ const MosaicWrap = tiwi.div`
   size-18
   sm:size-20
   shrink-0
-  rounded-2xl
-  border
-  border-stone-200
-  bg-stone-100/80
-  p-2
-  dark:border-zinc-700
-  dark:bg-zinc-800/80
+  auto-rows-fr
   grid
   place-items-center
   ${{
-    multi: `grid-cols-2 gap-1.5 p-2`,
+    multi: `grid-cols-2 gap-1.5`,
     single: `grid-cols-1 p-3`,
   }}
 `;
 
 const PubTitle = tiwi.h1`
-  text-2xl
-  sm:text-4xl
-  font-bold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  display-title
 `;
 
 const StatsBar = tiwi.div`
@@ -171,21 +142,13 @@ const StatsBar = tiwi.div`
 `;
 
 const SectionHeading = tiwi.h2`
-  mt-10
+  section-title
+  mt-8
   mb-4
-  text-sm
-  font-semibold
-  tracking-tight
-  text-zinc-600
-  dark:text-zinc-400
 `;
 
 const AppGrid = tiwi.section`
-  grid
-  grid-cols-1
-  gap-4
-  sm:grid-cols-2
-  lg:grid-cols-3
+  app-grid
 `;
 
 const HeroActions = tiwi.div`
@@ -193,7 +156,8 @@ const HeroActions = tiwi.div`
   flex-wrap
   items-center
   gap-2
-  shrink-0
+  lg:justify-end
+  lg:max-w-[52%]
 `;
 
 const ToggleRow = tiwi.div`
@@ -201,24 +165,13 @@ const ToggleRow = tiwi.div`
   items-center
   justify-between
   gap-4
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  px-4
-  py-3
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  py-2
 `;
 
 const DrawerCard = tiwi.div`
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  p-4
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  border-t
+  border-rule
+  pt-4
 `;
 
 const DrawerTrigger = tiwi(CollapsibleTrigger)`
@@ -251,7 +204,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
   const remoteAddCommand = formatFlatpakRemoteAddCommand(userOnly);
 
   return (
-    <Page>
+    <Page layout="detail">
       <BackLink to="/publishers">
         <ArrowLeft size={15} />
         <span>
@@ -259,7 +212,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
         </span>
       </BackLink>
 
-      <HeroCard>
+      <Hero>
         <HeroRow>
           <Identity>
             {isMulti ? (
@@ -280,7 +233,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
                 </span>
                 {pub.goldCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-amber-400" />
+                    <span className="size-2 rounded-full bg-[#c69232]" />
                     {pub.goldCount} {i18n._(TIER_LABELS.gold)}
                   </span>
                 ) : null}
@@ -292,12 +245,12 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
                 ) : null}
                 {pub.compatibleCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-sky-500" />
+                    <span className="size-2 rounded-full bg-[#7391ab]" />
                     {pub.compatibleCount} {i18n._(TIER_LABELS.compatible)}
                   </span>
                 ) : null}
                 {pub.arm64Count > 0 ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 text-muted">
                     <Cpu size={14} />
                     {pub.arm64Count} ARM64
                   </span>
@@ -332,7 +285,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
               </Button>
             ) : null}
             <Button
-              variant="outline"
+              variant="ghost"
               size="md"
               onClick={() => setBadgeModalOpen(true)}
             >
@@ -343,7 +296,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
             </Button>
           </HeroActions>
         </HeroRow>
-      </HeroCard>
+      </Hero>
 
       <SectionHeading>
         <Trans>Apps by {pubName}</Trans>

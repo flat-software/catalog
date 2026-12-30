@@ -47,7 +47,7 @@ const Backdrop = tiwi(BaseDialog.Backdrop)`
   fixed
   inset-0
   z-50
-  bg-black/55
+  bg-zinc-950/35 dark:bg-black/60
   backdrop-blur-xs
   transition-opacity
   duration-150
@@ -60,24 +60,24 @@ const Backdrop = tiwi(BaseDialog.Backdrop)`
 
 const Popup = tiwi(BaseDialog.Popup)`
   fixed
-  top-[10vh]
+  top-[5dvh]
   sm:top-[14vh]
   left-1/2
   z-50
   -translate-x-1/2
   flex
-  max-h-[76vh]
+  max-h-[82dvh]
   sm:max-h-[70vh]
   w-[calc(100vw-1.5rem)]
   max-w-xl
   flex-col
   overflow-hidden
   rounded-2xl
-  border
-  border-stone-200
-  bg-white
-  text-zinc-900
-  shadow-2xl
+  bg-panel
+  text-ink
+  ring-1
+  ring-rule
+  shadow-dialog
   outline-none
   transition-[transform,opacity]
   duration-150
@@ -88,33 +88,27 @@ const Popup = tiwi(BaseDialog.Popup)`
   data-ending-style:opacity-0
   data-ending-style:duration-120
   data-ending-style:ease-in
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-100
 `;
 
 const InputRow = tiwi.div`
   flex
   items-center
-  gap-2.5
+  gap-3
   border-b
-  border-stone-200
-  px-4
-  py-3
-  dark:border-zinc-800
+  border-rule
+  px-5
+  py-4
 `;
 
 const SearchInput = tiwi.input`
   flex-1
   min-w-0
   bg-transparent
-  text-sm
-  sm:text-[15px]
-  text-zinc-950
-  placeholder:text-zinc-400
+  text-base
+  text-ink
+  text-ellipsis
+  placeholder:text-muted
   outline-none
-  dark:text-zinc-50
-  dark:placeholder:text-zinc-500
 `;
 
 const ClearBtn = tiwi(ButtonBase)`
@@ -162,16 +156,12 @@ const ResultsBody = tiwi.div`
 `;
 
 const GroupHeading = tiwi.div`
-  px-2.5
-  pt-2.5
-  pb-1.5
-  first:pt-1
-  text-[11px]
-  font-semibold
-  uppercase
-  tracking-wider
-  text-zinc-400
-  dark:text-zinc-500
+  px-3
+  pt-3
+  pb-2
+  text-xs
+  font-medium
+  text-muted
 `;
 
 const ResultRow = tiwi(ButtonBase)`
@@ -180,13 +170,13 @@ const ResultRow = tiwi(ButtonBase)`
   items-center
   justify-between
   gap-3
-  rounded-xl
+  rounded-lg
   px-2.5
-  py-2
+  py-2.5
   text-left
   transition-colors
   ${{
-    active: `bg-stone-100 text-zinc-950 dark:bg-zinc-800/90 dark:text-zinc-50`,
+    active: `bg-wash text-ink`,
     inactive: `text-zinc-800 hover:bg-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-800/40`,
   }}
 `;
@@ -214,10 +204,10 @@ const ResultTitle = tiwi.div`
 `;
 
 const ResultSummary = tiwi.div`
+  mt-0.5
   truncate
-  text-xs
-  text-zinc-500
-  dark:text-zinc-400
+  text-[13px]
+  text-muted
 `;
 
 const ResultMeta = tiwi.div`
@@ -237,6 +227,7 @@ const PublisherThumb = tiwi.div`
   dark:border-zinc-700
   dark:bg-zinc-800/80
   grid
+  auto-rows-fr
   place-items-center
   ${{
     multi: `grid-cols-2 gap-1 p-1.5`,
@@ -244,16 +235,10 @@ const PublisherThumb = tiwi.div`
   }}
 `;
 
-const CountPill = tiwi.span`
-  rounded-full
-  bg-stone-100
-  px-2
-  py-0.5
-  text-[11px]
+const PublisherCount = tiwi.span`
+  text-xs
   font-medium
-  text-zinc-600
-  dark:bg-zinc-800
-  dark:text-zinc-300
+  text-muted
 `;
 
 const EmptyBox = tiwi.div`
@@ -264,19 +249,16 @@ const EmptyBox = tiwi.div`
 
 const FooterBar = tiwi.div`
   flex
+  flex-wrap
   items-center
   justify-between
   gap-3
   border-t
-  border-stone-200
-  bg-stone-50/70
-  px-4
-  py-2.5
-  text-[11px]
-  text-zinc-500
-  dark:border-zinc-800
-  dark:bg-zinc-950/40
-  dark:text-zinc-400
+  border-rule
+  px-5
+  py-3
+  text-xs
+  text-muted
 `;
 
 const HintGroup = tiwi.div`
@@ -296,19 +278,12 @@ const Kbd = tiwi.kbd`
   items-center
   justify-center
   rounded
-  border
-  border-stone-200
-  bg-white
+  bg-wash
   px-1.5
   py-0.5
   font-mono
-  text-[10px]
-  font-medium
-  text-zinc-600
-  shadow-2xs
-  dark:border-zinc-700
-  dark:bg-zinc-800
-  dark:text-zinc-300
+  text-[11px]
+  text-ink
 `;
 
 function scoreAppMatch(
@@ -729,9 +704,9 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                             </ResultText>
                           </ResultMain>
                           <ResultMeta>
-                            <CountPill>
+                            <PublisherCount>
                               <Plural value={pub.appCount} one="# app" other="# apps" />
-                            </CountPill>
+                            </PublisherCount>
                             {isActive ? (
                               <CornerDownLeft
                                 size={13}

@@ -45,6 +45,7 @@ const ButtonBaseLayout = tiwi(BaseUIButton)`
 const ButtonLayout = tiwi(ButtonBaseLayout)`
   font-medium
   whitespace-nowrap
+  max-w-full
   shrink-0
   [&_svg]:shrink-0
 
@@ -55,65 +56,25 @@ const ButtonLayout = tiwi(ButtonBaseLayout)`
       shape: "default",
     },
     variant: {
-      primary: `
-        border
-        border-coral-700/70
-        bg-coral-600
-        text-white
-        hover:bg-coral-700
-        dark:border-coral-400/50
-        dark:bg-coral-600
-        dark:hover:bg-coral-500
-      `,
-      secondary: `
-        border
-        border-stone-300/90
-        bg-stone-50
-        text-zinc-800
-        hover:bg-stone-100
-        dark:border-zinc-700
-        dark:bg-zinc-800/80
-        dark:text-zinc-100
-        dark:hover:bg-zinc-800
-      `,
+      primary: `action-primary font-semibold`,
+      secondary: `bg-wash text-ink hover:bg-rule`,
       solid: `
         bg-zinc-950
         text-white
-        shadow-xs
         hover:bg-zinc-800
         dark:bg-zinc-100
         dark:text-zinc-950
         dark:hover:bg-white
       `,
-      outline: `
-        border
-        border-stone-200
-        bg-white
-        text-zinc-700
-        hover:border-stone-300
-        hover:bg-stone-50
-        dark:border-zinc-800
-        dark:bg-zinc-900
-        dark:text-zinc-200
-        dark:hover:border-zinc-700
-        dark:hover:bg-zinc-800
-      `,
-      ghost: `
-        text-zinc-500
-        hover:bg-stone-100
-        hover:text-zinc-900
-        dark:text-zinc-400
-        dark:hover:bg-zinc-800
-        dark:hover:text-zinc-100
-      `,
+      outline: `border border-rule bg-panel text-ink hover:bg-wash`,
+      ghost: `text-muted hover:bg-wash hover:text-ink`,
     },
     size: {
       sm: `
         h-9
         gap-1.5
         px-3.5
-        text-xs
-        sm:text-sm
+        text-[13px]
       `,
       md: `
         h-10
@@ -135,7 +96,7 @@ const ButtonLayout = tiwi(ButtonBaseLayout)`
       `,
     },
     shape: {
-      default: `rounded-xl`,
+      default: `rounded-lg`,
       rounded: `rounded-lg`,
       pill: `rounded-full`,
     },

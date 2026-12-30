@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import tiwi from "tiwi";
+import {Page} from "../components/Page";
 import {TierBadge} from "../components/TierBadge";
 import {Button} from "../components/ui/Button";
 import {SITE_ORIGIN} from "../data/types";
@@ -32,52 +33,25 @@ export const Route = createFileRoute("/tiers/")({
   component: TiersPage,
 });
 
-const Page = tiwi.div`
-  mx-auto
-  max-w-4xl
-  px-4
-  pt-12
-  sm:px-6
-`;
-
 const Title = tiwi.h1`
-  text-3xl
-  sm:text-4xl
-  font-bold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  display-title
 `;
 
 const Lead = tiwi.p`
-  mt-3
-  text-base
-  sm:text-lg
-  leading-relaxed
-  text-zinc-600
-  dark:text-zinc-300
+  page-lead
 `;
 
 const TierGrid = tiwi.div`
   mt-10
-  space-y-5
 `;
 
-const TierCard = tiwi.section`
-  rounded-2xl
-  border
-  bg-white
-  p-6
-  sm:p-7
-  shadow-2xs
-  dark:bg-zinc-900/80
-  ${{
-    tier: {
-      gold: `border-amber-300/70 dark:border-amber-400/30`,
-      silver: `border-stone-200 dark:border-zinc-800`,
-      compatible: `border-sky-200 dark:border-sky-400/30`,
-    },
-  }}
+const TierSection = tiwi.section`
+  grid
+  gap-x-7
+  border-t
+  border-rule
+  py-8
+  md:grid-cols-[12rem_minmax(0,1fr)]
 `;
 
 const TierTop = tiwi.div`
@@ -85,10 +59,18 @@ const TierTop = tiwi.div`
   flex-wrap
   items-center
   justify-between
-  gap-3
+  gap-2
+  md:row-span-2
+  md:flex-col
+  md:items-start
+  md:justify-start
+  [&>span:first-child]:text-xl
+  [&>span:first-child]:tracking-tight
+  [&>span:first-child]:font-semibold
+  [&_svg]:size-6
 `;
 
-const CountPill = tiwi.span`
+const TierCount = tiwi.span`
   text-xs
   font-medium
   text-zinc-500
@@ -96,60 +78,46 @@ const CountPill = tiwi.span`
 `;
 
 const TierDesc = tiwi.p`
-  mt-3
-  text-sm
+  mt-4
+  md:mt-0
+  text-[15px]
   leading-relaxed
-  text-zinc-700
+  text-zinc-600
   dark:text-zinc-300
+  [&_strong]:block
+  [&_strong]:mb-2
+  [&_strong]:font-semibold
 `;
 
 const BulletList = tiwi.ul`
   mt-4
-  space-y-2
+  space-y-3
   text-sm
+  leading-relaxed
   text-zinc-600
   dark:text-zinc-300
+  [&_svg]:text-muted
 `;
 
-const BaselineCard = tiwi.section`
-  mt-10
-  rounded-3xl
-  border
-  border-stone-200/90
-  bg-white
-  p-6
-  sm:p-8
-  shadow-2xs
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/80
+const BaselineSection = tiwi.section`
+  mt-3
+  border-t
+  border-rule
+  pt-9
 `;
 
 const BaselineEyebrow = tiwi.div`
   inline-flex
   items-center
-  gap-1.5
-  rounded-full
-  bg-coral-50
-  px-3
-  py-1
-  text-xs
-  font-semibold
-  text-coral-700
-  ring-1
-  ring-coral-500/20
-  dark:bg-coral-500/15
-  dark:text-coral-400
-  dark:ring-coral-500/30
+  gap-2
+  text-[13px]
+  font-medium
+  text-accent
 `;
 
 const BaselineTitle = tiwi.h2`
-  mt-3.5
-  text-xl
-  sm:text-2xl
-  font-semibold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  section-title
+  mt-3
 `;
 
 const BaselineSubtitle = tiwi.p`
@@ -162,20 +130,15 @@ const BaselineSubtitle = tiwi.p`
 `;
 
 const SafetyGrid = tiwi.div`
-  mt-6
+  mt-7
   grid
-  gap-3.5
+  gap-x-10
+  gap-y-7
   sm:grid-cols-2
 `;
 
 const SafetyTile = tiwi.div`
-  rounded-2xl
-  border
-  border-stone-200/80
-  bg-stone-50/70
-  p-4
-  dark:border-zinc-800
-  dark:bg-zinc-950/50
+  min-w-0
 `;
 
 const SafetyTileHeader = tiwi.div`
@@ -186,19 +149,8 @@ const SafetyTileHeader = tiwi.div`
 
 const SafetyIconBox = tiwi.span`
   inline-flex
-  size-8
   shrink-0
-  items-center
-  justify-center
-  rounded-xl
-  bg-white
-  text-coral-600
-  ring-1
-  ring-stone-200/90
-  shadow-2xs
-  dark:bg-zinc-900
-  dark:text-coral-400
-  dark:ring-zinc-800
+  text-muted
 `;
 
 const SafetyTileTitle = tiwi.h3`
@@ -210,7 +162,7 @@ const SafetyTileTitle = tiwi.h3`
 
 const SafetyTileDesc = tiwi.p`
   mt-2
-  text-xs
+  text-sm
   leading-relaxed
   text-zinc-600
   dark:text-zinc-400
@@ -246,7 +198,7 @@ function TiersPage() {
   );
 
   return (
-    <Page>
+    <Page layout="guide">
       <Title>
         <Trans>Validation Tiers</Trans>
       </Title>
@@ -257,10 +209,10 @@ function TiersPage() {
       </Lead>
 
       <TierGrid>
-        <TierCard $tier="gold">
+        <TierSection>
           <TierTop>
             <TierBadge tier="gold" size="md" />
-            <CountPill>{renderTierCount(count, goldLabel)}</CountPill>
+            <TierCount>{renderTierCount(count, goldLabel)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
@@ -272,7 +224,7 @@ function TiersPage() {
           </TierDesc>
           <BulletList>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Tested on real hardware for smooth, crisp display scaling on modern Linux desktops (Wayland).
@@ -280,7 +232,7 @@ function TiersPage() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Strongest privacy: only accesses files you explicitly choose through the system file picker.
@@ -288,7 +240,7 @@ function TiersPage() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-amber-500 dark:text-amber-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Stays up to date automatically alongside your other apps—no extra update popups.
@@ -296,12 +248,12 @@ function TiersPage() {
               </span>
             </li>
           </BulletList>
-        </TierCard>
+        </TierSection>
 
-        <TierCard $tier="silver">
+        <TierSection>
           <TierTop>
             <TierBadge tier="silver" size="md" />
-            <CountPill>{renderTierCount(silverCount, silverLabel)}</CountPill>
+            <TierCount>{renderTierCount(silverCount, silverLabel)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
@@ -313,13 +265,13 @@ function TiersPage() {
           </TierDesc>
           <BulletList>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>Tested on real hardware on modern Linux displays (Wayland).</Trans>
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Every extra permission is reviewed by Flatport and explained in plain language on the app page.
@@ -327,7 +279,7 @@ function TiersPage() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Promoted to Gold automatically once the app no longer needs extra permissions.
@@ -335,12 +287,12 @@ function TiersPage() {
               </span>
             </li>
           </BulletList>
-        </TierCard>
+        </TierSection>
 
-        <TierCard $tier="compatible">
+        <TierSection>
           <TierTop>
             <TierBadge tier="compatible" size="md" />
-            <CountPill>{renderTierCount(compatibleCount, compatibleLabel)}</CountPill>
+            <TierCount>{renderTierCount(compatibleCount, compatibleLabel)}</TierCount>
           </TierTop>
           <TierDesc>
             <strong className="text-zinc-950 dark:text-zinc-50">
@@ -352,7 +304,7 @@ function TiersPage() {
           </TierDesc>
           <BulletList>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Tested to install and launch reliably right out of the box.
@@ -360,7 +312,7 @@ function TiersPage() {
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
+              <CheckCircle2 size={16} className="mt-1 shrink-0" />
               <span>
                 <Trans>
                   Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently.
@@ -368,10 +320,10 @@ function TiersPage() {
               </span>
             </li>
           </BulletList>
-        </TierCard>
+        </TierSection>
       </TierGrid>
 
-      <BaselineCard>
+      <BaselineSection>
         <BaselineEyebrow>
           <ShieldCheck size={13} />
           <span>
@@ -461,7 +413,7 @@ function TiersPage() {
             <ArrowRight size={14} />
           </Button>
         </BaselineFooter>
-      </BaselineCard>
+      </BaselineSection>
     </Page>
   );
 }

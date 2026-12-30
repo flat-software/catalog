@@ -4,19 +4,32 @@ import {
   ArrowRight,
   ArrowUpDown,
   BadgeCheck,
-  Clock,
+  BookOpen,
+  BriefcaseBusiness,
+  CodeXml,
   Cpu,
   Download,
+  Gamepad2,
+  Globe,
+  Headphones,
+  Image,
   Languages,
+  LayoutGrid,
+  type LucideIcon,
+  MessagesSquare,
+  Monitor,
   Search,
   ShieldCheck,
   Terminal,
+  Wrench,
   X,
 } from "lucide-react";
-import {type FC, type ReactNode, useCallback, useEffect, useMemo} from "react";
+import {type FC, type ReactNode, useCallback, useEffect, useMemo, useRef} from "react";
 import tiwi from "tiwi";
 import {AppCard} from "./AppCard";
 import {AppIcon} from "./AppIcon";
+import {Harbor} from "./Harbor";
+import {Page} from "./Page";
 import {TierBadge} from "./TierBadge";
 import {Button, ButtonBase} from "./ui/Button";
 import {Select, SelectItem} from "./ui/Select";
@@ -47,191 +60,87 @@ export interface CatalogViewProps {
   readonly search: CatalogSearchParams;
 }
 
-const Page = tiwi.div`
-  mx-auto
-  max-w-6xl
-  px-4
-  pt-10
-  sm:px-6
-  sm:pt-14
-`;
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "Media & Audio": Headphones,
+  "Design & Photo": Image,
+  "Developer Tools": CodeXml,
+  Productivity: BriefcaseBusiness,
+  "Internet & Mail": Globe,
+  Communication: MessagesSquare,
+  Utilities: Wrench,
+  "Reading & Notes": BookOpen,
+  Games: Gamepad2,
+  "Desktop Apps": Monitor,
+};
 
 const Hero = tiwi.section`
-  relative
-  overflow-hidden
-  rounded-3xl
-  border
-  border-stone-200/90
-  bg-white
-  p-6
-  sm:p-10
-  shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)]
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/80
-  dark:shadow-none
-`;
-
-const HeroGlow = tiwi.div`
-  pointer-events-none
-  absolute
-  -top-24
-  -right-24
-  size-80
-  rounded-full
-  bg-gradient-to-br
-  from-coral-100/90
-  via-amber-100/50
-  to-transparent
-  blur-3xl
-  dark:from-coral-600/20
-  dark:via-amber-500/10
-  dark:to-transparent
+  relative grid items-center gap-3 pt-3 pb-7 sm:py-11
+  md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.15fr_1fr]
 `;
 
 const HeroTitle = tiwi.h1`
-  max-w-3xl
-  text-3xl
-  sm:text-5xl
-  font-bold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
-  leading-[1.08]
+  display-title mt-2 sm:mt-4 md:text-[clamp(2rem,3.4vw,2.75rem)]!
 `;
 
 const HeroSubtitle = tiwi.p`
-  mt-4
-  max-w-2xl
-  text-base
-  sm:text-lg
-  leading-relaxed
-  text-zinc-600
-  dark:text-zinc-300
+  mt-4 max-w-[56ch] text-[15px] leading-[1.6] text-muted lg:text-base
 `;
 
 const HeroActions = tiwi.div`
-  mt-7
-  flex
-  flex-wrap
-  items-center
-  gap-2.5
+  mt-5 flex flex-wrap items-center gap-x-5 gap-y-4 text-[13px] font-medium
+  max-sm:justify-center max-sm:[&_a:first-child]:w-full sm:mt-6
+  [&_a:not(:first-child)]:inline-flex [&_a]:items-center [&_a]:gap-1.5
 `;
 
 const StatsRow = tiwi.div`
-  mt-7
-  pt-6
-  border-t
-  border-stone-100
-  dark:border-zinc-800
-  flex
-  flex-wrap
-  items-center
-  gap-x-6
-  gap-y-2
-  text-xs
-  sm:text-sm
-  text-zinc-600
-  dark:text-zinc-400
+  flex flex-wrap items-center gap-4 text-[13px] font-medium text-muted
+  max-sm:min-h-20 max-sm:max-w-[55%] max-sm:flex-col max-sm:items-start max-sm:justify-center max-sm:gap-1
 `;
 
 const StatItem = tiwi.div`
-  inline-flex
-  items-center
-  gap-1.5
+  inline-flex items-center gap-1.5
 `;
 
 const StatValue = tiwi.span`
-  font-semibold
-  text-zinc-950
-  dark:text-zinc-100
+  font-semibold text-ink
 `;
 
-const ControlsSection = tiwi.section`
-  mt-10
-  space-y-4
+const CatalogLayout = tiwi.div`
+  grid grid-cols-1 items-start gap-3 border-t border-rule pt-3
+  lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-10 lg:pt-8
 `;
 
 const SearchRow = tiwi.div`
-  flex
-  flex-col
-  gap-3
-  md:flex-row
-  md:items-center
-  md:justify-between
+  flex flex-wrap items-center justify-between gap-x-5 gap-y-3
 `;
 
 const SearchBox = tiwi.div`
-  relative
-  flex-1
-  max-w-md
+  relative min-w-0 grow basis-72
 `;
 
 const SearchInput = tiwi.input`
-  w-full
-  h-10
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  pl-10
-  pr-9
-  text-sm
-  text-zinc-950
-  placeholder:text-zinc-400
-  shadow-2xs
-  focus:border-coral-500
-  focus:outline-none
-  focus:ring-2
-  focus:ring-coral-500/20
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-100
-  dark:placeholder:text-zinc-500
+  h-10 w-full rounded-lg border border-rule bg-panel pl-10 pr-9
+  text-base text-ink text-ellipsis placeholder:text-sm placeholder:text-muted transition-shadow
+  focus:border-coral-500 focus:outline-none focus:ring-3 focus:ring-coral-500/15
+  sm:text-sm [&::-webkit-search-cancel-button]:hidden
 `;
 
 const ClearSearch = tiwi(ButtonBase)`
-  absolute
-  right-2.5
-  top-1/2
-  -translate-y-1/2
-  rounded-md
-  p-1
-  text-zinc-400
-  hover:text-zinc-700
-  dark:hover:text-zinc-200
+  absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:text-ink
 `;
 
 const FilterGroup = tiwi.div`
-  flex
-  flex-wrap
-  items-center
-  gap-2
+  flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-muted
+  lg:mt-4 lg:flex-col lg:items-stretch lg:border-t lg:border-rule lg:pt-4
 `;
 
-const FilterPill = tiwi(ButtonBase)`
-  shrink-0
-  gap-1.5
-  whitespace-nowrap
-  rounded-full
-  px-3.5
-  py-1.5
-  text-xs
-  font-medium
-  border
-  ${{
-    active: `bg-zinc-950 border-zinc-950 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-950`,
-    inactive: `bg-white border-stone-200 text-zinc-700 hover:border-stone-300 hover:bg-stone-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800`,
-  }}
+const FilterToggle = tiwi(ButtonBase)`
+  gap-2 rounded-md py-2 font-medium hover:text-ink aria-pressed:text-accent
+  lg:justify-start! lg:px-2.5 lg:hover:bg-wash
+  after:ml-auto after:h-4 after:w-6 after:rounded-full after:bg-stone-300 dark:after:bg-zinc-600
+  after:[background-image:radial-gradient(circle_at_8px_center,white_5px,transparent_6px)]
+  aria-pressed:after:bg-coral-600 dark:aria-pressed:after:bg-coral-600 aria-pressed:after:rotate-180
 `;
-
-const FILTER_PILL_BASE_CLASS =
-  "inline-flex cursor-pointer items-center justify-center outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500 shrink-0 gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium border";
-
-const FILTER_PILL_ACTIVE_CLASS =
-  "bg-zinc-950 border-zinc-950 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-950";
-
-const FILTER_PILL_INACTIVE_CLASS =
-  "bg-white border-stone-200 text-zinc-700 hover:border-stone-300 hover:bg-stone-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800";
 
 interface CatalogFilterLinkProps {
   readonly target: CatalogLinkTarget;
@@ -240,15 +149,8 @@ interface CatalogFilterLinkProps {
   readonly children: ReactNode;
 }
 
-const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({
-  target,
-  search,
-  active,
-  children,
-}) => {
-  const className = `${FILTER_PILL_BASE_CLASS} ${
-    active ? FILTER_PILL_ACTIVE_CLASS : FILTER_PILL_INACTIVE_CLASS
-  }`;
+const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({target, search, active, children}) => {
+  const className = active ? "catalog-filter is-selected" : "catalog-filter";
   const ariaCurrent = active ? ("page" as const) : undefined;
 
   switch (target.to) {
@@ -307,135 +209,50 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({
 };
 
 const CategoryBar = tiwi.div`
-  flex
-  flex-wrap
-  items-center
-  gap-2
+  category-list
+  flex gap-1 overflow-x-auto py-1 max-lg:-mx-5 max-lg:px-5
+  lg:flex-col lg:overflow-visible lg:py-0
+`;
+
+const TierBar = tiwi.div`
+  tier-list flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5
 `;
 
 const ResultsHeader = tiwi.div`
-  mt-6
-  mb-4
-  flex
-  flex-wrap
-  items-center
-  justify-between
-  gap-3
-  text-xs
-  font-medium
-  text-zinc-500
-  dark:text-zinc-400
-`;
-
-const ResultsActions = tiwi.div`
-  flex
-  items-center
-  gap-3
-`;
-
-const AppGrid = tiwi.section`
-  grid
-  grid-cols-1
-  gap-4
-  sm:grid-cols-2
-  lg:grid-cols-3
+  mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-2
+  text-[13px] font-medium text-muted
 `;
 
 const DiscoverySection = tiwi.section`
-  mt-8
-  rounded-2xl
-  border
-  border-stone-200/80
-  bg-stone-100/55
-  p-4
-  sm:p-5
-  dark:border-zinc-800/80
-  dark:bg-zinc-900/45
+  mt-8 border-b border-rule pb-6
 `;
 
 const DiscoveryHeader = tiwi.div`
-  mb-3.5
-  flex
-  flex-wrap
-  items-center
-  justify-between
-  gap-2
+  mb-5 flex flex-wrap items-center justify-between gap-2
 `;
 
 const DiscoveryTitleRow = tiwi.div`
-  flex
-  items-center
-  gap-2
-`;
-
-const DiscoveryHeading = tiwi.h2`
-  text-sm
-  font-semibold
-  tracking-tight
-  text-zinc-900
-  dark:text-zinc-100
+  flex flex-wrap items-baseline gap-x-3 gap-y-1
 `;
 
 const DiscoverySubtitle = tiwi.span`
-  hidden
-  sm:inline
-  text-xs
-  text-zinc-500
-  dark:text-zinc-400
+  hidden sm:inline text-[13px] text-muted
 `;
 
 const DiscoveryActionBtn = tiwi(ButtonBase)`
-  shrink-0
-  gap-1
-  whitespace-nowrap
-  rounded-md
-  text-xs
-  font-medium
-  text-coral-600
-  hover:text-coral-700
-  dark:text-coral-400
-  dark:hover:text-coral-300
+  gap-1.5 whitespace-nowrap rounded-sm text-[13px] font-medium text-muted hover:text-accent
 `;
 
 const DiscoveryGrid = tiwi.div`
-  grid
-  grid-cols-1
-  gap-3
-  md:grid-cols-3
+  grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3
 `;
 
 const DiscoveryCard = tiwi.article`
-  group
-  flex
-  h-full
-  flex-col
-  justify-between
-  rounded-xl
-  border
-  border-stone-200/90
-  bg-white
-  p-4
-  shadow-[0_1px_2px_rgba(0,0,0,0.03)]
-  hover:border-stone-300
-  hover:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.12)]
-  hover:-translate-y-0.5
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/95
-  dark:hover:border-zinc-700
-  transition-all
-  duration-150
+  group flex h-full flex-col gap-3
 `;
 
 const EmptyState = tiwi.div`
-  rounded-2xl
-  border
-  border-dashed
-  border-stone-300
-  bg-white
-  p-12
-  text-center
-  dark:border-zinc-800
-  dark:bg-zinc-900/60
+  border-t border-rule py-16 text-center
 `;
 
 const TIER_ORDER: Record<TierBadgeId, number> = {
@@ -445,12 +262,7 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
-export const CatalogView: FC<CatalogViewProps> = ({
-  data,
-  initialCategory,
-  initialTier,
-  search,
-}) => {
+export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initialTier, search}) => {
   const {apps, stats, categories} = data;
   const navigate = useNavigate();
   const {locale} = useLocale();
@@ -462,8 +274,18 @@ export const CatalogView: FC<CatalogViewProps> = ({
     return findCategoryBySlug(categories, initialCategory) ?? "all";
   }, [categories, initialCategory]);
 
-  const activeCategorySlug =
-    resolvedCategory === "all" ? null : toCategorySlug(resolvedCategory);
+  const activeCategorySlug = resolvedCategory === "all" ? null : toCategorySlug(resolvedCategory);
+  const categoryBar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = categoryBar.current;
+    const current = bar?.querySelector<HTMLElement>(".is-selected");
+    if (!bar || !current || bar.scrollWidth <= bar.clientWidth) return;
+    const offset = current.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    if (offset < 0 || offset + current.offsetWidth > bar.clientWidth) {
+      bar.scrollLeft += offset - (bar.clientWidth - current.offsetWidth) / 2;
+    }
+  }, [activeCategorySlug, locale]);
+
   const tierFilter: "all" | CatalogTier = initialTier;
   const activeTier: CatalogTier | null = tierFilter === "all" ? null : tierFilter;
 
@@ -504,8 +326,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
     [updateSearch, localeOnly],
   );
   const setSortBy = useCallback(
-    (value: SortOption) =>
-      updateSearch({sort: value === "featured" ? undefined : value}),
+    (value: SortOption) => updateSearch({sort: value === "featured" ? undefined : value}),
     [updateSearch],
   );
 
@@ -534,9 +355,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
     return [...apps]
       .filter((app) => Boolean(app.latest_release_date))
       .sort((a, b) => {
-        const dateDiff = (b.latest_release_date ?? "").localeCompare(
-          a.latest_release_date ?? "",
-        );
+        const dateDiff = (b.latest_release_date ?? "").localeCompare(a.latest_release_date ?? "");
         if (dateDiff !== 0) return dateDiff;
         const tierDiff = TIER_ORDER[a.badge] - TIER_ORDER[b.badge];
         if (tierDiff !== 0) return tierDiff;
@@ -580,9 +399,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
       })
       .sort((a, b) => {
         if (effectiveSortBy === "updated") {
-          const dateDiff = (b.latest_release_date ?? "").localeCompare(
-            a.latest_release_date ?? "",
-          );
+          const dateDiff = (b.latest_release_date ?? "").localeCompare(a.latest_release_date ?? "");
           if (dateDiff !== 0) return dateDiff;
         }
         if (effectiveSortBy === "installed") {
@@ -600,7 +417,17 @@ export const CatalogView: FC<CatalogViewProps> = ({
         if (tierDiff !== 0) return tierDiff;
         return a.name.localeCompare(b.name);
       });
-  }, [apps, query, tierFilter, resolvedCategory, armOnly, localeOnly, effectiveSortBy, locale, i18n]);
+  }, [
+    apps,
+    query,
+    tierFilter,
+    resolvedCategory,
+    armOnly,
+    localeOnly,
+    effectiveSortBy,
+    locale,
+    i18n,
+  ]);
 
   const hasFilters =
     query.trim().length > 0 ||
@@ -624,56 +451,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
   return (
     <Page>
       <Hero>
-        <HeroGlow />
-        <div className="relative">
-          <HeroTitle>
-            <Trans>
-              Trusted Linux desktop apps,{" "}
-              <span className="text-coral-600 dark:text-coral-400">tested on real hardware.</span>
-            </Trans>
-          </HeroTitle>
-
-          <HeroSubtitle>
-            <Trans>
-              Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers.
-            </Trans>
-          </HeroSubtitle>
-
-          <HeroActions>
-            <Button
-              variant="primary"
-              size="lg"
-              className="gap-2"
-              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
-            >
-              <Download size={15} />
-              <span>
-                <Trans>Add Flatport Repository</Trans>
-              </span>
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              render={<Link to="/tiers" />}
-            >
-              <span>
-                <Trans>How tiers work</Trans>
-              </span>
-              <ArrowRight size={14} />
-            </Button>
-            <Button
-              variant="ghost"
-              size="lg"
-              className="gap-2"
-              render={<Link to="/setup" />}
-            >
-              <Terminal size={15} />
-              <span>
-                <Trans>Terminal setup</Trans>
-              </span>
-            </Button>
-          </HeroActions>
-
+        <div>
           <StatsRow>
             <StatItem>
               <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
@@ -682,24 +460,9 @@ export const CatalogView: FC<CatalogViewProps> = ({
                 <Trans>verified apps</Trans>
               </span>
             </StatItem>
-            <StatItem>
-              <span className="size-2 rounded-full bg-amber-400" />
-              <StatValue>{stats.gold}</StatValue>
-              <span>{i18n._(TIER_LABELS.gold)}</span>
-            </StatItem>
-            <StatItem>
-              <span className="size-2 rounded-full bg-zinc-400" />
-              <StatValue>{stats.silver}</StatValue>
-              <span>{i18n._(TIER_LABELS.silver)}</span>
-            </StatItem>
-            <StatItem>
-              <span className="size-2 rounded-full bg-sky-500" />
-              <StatValue>{stats.compatible}</StatValue>
-              <span>{i18n._(TIER_LABELS.compatible)}</span>
-            </StatItem>
             {isArmClient ? (
               <StatItem>
-                <Cpu size={15} className="text-emerald-600 dark:text-emerald-400" />
+                <Cpu size={15} className="text-muted" />
                 <StatValue>{stats.arm64}</StatValue>
                 <span>
                   <Trans>on ARM</Trans>
@@ -707,254 +470,274 @@ export const CatalogView: FC<CatalogViewProps> = ({
               </StatItem>
             ) : null}
           </StatsRow>
+          <HeroTitle>
+            <Trans>
+              Trusted Linux desktop apps,{" "}
+              <span className="text-zinc-600 dark:text-zinc-400">tested on real hardware.</span>
+            </Trans>
+          </HeroTitle>
+
+          <HeroSubtitle>
+            <Trans>
+              Ready to install, kept up to date automatically, and built with clear privacy
+              safeguards—for Intel, AMD, and ARM computers.
+            </Trans>
+          </HeroSubtitle>
+
+          <HeroActions>
+            <Button
+              variant="primary"
+              size="md"
+              className="gap-2"
+              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+            >
+              <Download size={15} />
+              <span>
+                <Trans>Add Flatport Repository</Trans>
+              </span>
+            </Button>
+            <Link to="/tiers" className="hover:text-accent">
+              <Trans>How tiers work</Trans>
+              <ArrowRight size={14} />
+            </Link>
+            <Link to="/setup" className="text-muted hover:text-ink">
+              <Terminal size={15} />
+              <Trans>Terminal setup</Trans>
+            </Link>
+          </HeroActions>
+        </div>
+        <div className="max-md:absolute max-md:right-0 max-md:top-3 max-md:w-[45%] max-md:max-w-40 sm:max-md:top-2 sm:max-md:w-32">
+          <Harbor />
         </div>
       </Hero>
 
-      <ControlsSection>
-        <SearchRow>
-          <SearchBox>
-            <Search
-              size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
-            />
-            <SearchInput
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={searchPlaceholder}
-              aria-label={searchPlaceholder}
-            />
-            {query ? (
-              <ClearSearch
-                onClick={() => setQuery("")}
-                aria-label={t`Clear search`}
-              >
-                <X size={14} />
-              </ClearSearch>
-            ) : null}
-          </SearchBox>
-
-          <FilterGroup>
-            {(
-              [
-                ["all", `${t`All`} (${stats.total})`],
-                ["gold", `${i18n._(TIER_LABELS.gold)} (${stats.gold})`],
-                ["silver", `${i18n._(TIER_LABELS.silver)} (${stats.silver})`],
-                ["compatible", `${i18n._(TIER_LABELS.compatible)} (${stats.compatible})`],
-              ] as const
-            ).map(([key, label]) => {
-              const target = buildCatalogLinkTarget(
-                activeCategorySlug,
-                key === "all" ? null : key,
-              );
-              const isActive = tierFilter === key;
+      <CatalogLayout>
+        <aside className="min-w-0">
+          <CategoryBar ref={categoryBar}>
+            <CatalogFilterLink
+              target={allCategoriesTarget}
+              search={cleanSearch}
+              active={resolvedCategory === "all"}
+            >
+              <LayoutGrid size={16} />
+              <Trans>All Categories</Trans>
+            </CatalogFilterLink>
+            {categories.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat] ?? Monitor;
+              const slug = toCategorySlug(cat);
+              const target = buildCatalogLinkTarget(slug, activeTier);
+              const isActive = resolvedCategory === cat;
               return (
-                <CatalogFilterLink
-                  key={key}
-                  target={target}
-                  search={cleanSearch}
-                  active={isActive}
-                >
-                  {label}
+                <CatalogFilterLink key={cat} target={target} search={cleanSearch} active={isActive}>
+                  <Icon size={16} />
+                  {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
                 </CatalogFilterLink>
               );
             })}
-
-            <FilterPill
-              onClick={toggleArmOnly}
-              $active={armOnly}
-              $inactive={!armOnly}
-              aria-pressed={armOnly}
-            >
+          </CategoryBar>
+          <FilterGroup>
+            <FilterToggle onClick={toggleArmOnly} aria-pressed={armOnly}>
               <Cpu size={13} />
               <span>ARM64</span>
-            </FilterPill>
+            </FilterToggle>
 
             {locale !== "en" ? (
-              <FilterPill
-                onClick={toggleLocaleOnly}
-                $active={localeOnly}
-                $inactive={!localeOnly}
-                aria-pressed={localeOnly}
-              >
+              <FilterToggle onClick={toggleLocaleOnly} aria-pressed={localeOnly}>
                 <Languages size={13} />
                 <span>
                   <Trans>Supports {currentLangName}</Trans>
                 </span>
-              </FilterPill>
+              </FilterToggle>
             ) : null}
           </FilterGroup>
-        </SearchRow>
+        </aside>
+        <div className="min-w-0">
+          <SearchRow>
+            <SearchBox>
+              <Search
+                size={16}
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
+              />
+              <SearchInput
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+              />
+              {query ? (
+                <ClearSearch onClick={() => setQuery("")} aria-label={t`Clear search`}>
+                  <X size={14} />
+                </ClearSearch>
+              ) : null}
+            </SearchBox>
 
-        <CategoryBar>
-          <CatalogFilterLink
-            target={allCategoriesTarget}
-            search={cleanSearch}
-            active={resolvedCategory === "all"}
-          >
-            <Trans>All Categories</Trans>
-          </CatalogFilterLink>
-          {categories.map((cat) => {
-            const slug = toCategorySlug(cat);
-            const target = buildCatalogLinkTarget(slug, activeTier);
-            const isActive = resolvedCategory === cat;
-            return (
-              <CatalogFilterLink
-                key={cat}
-                target={target}
-                search={cleanSearch}
-                active={isActive}
-              >
-                {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
-              </CatalogFilterLink>
-            );
-          })}
-        </CategoryBar>
-      </ControlsSection>
+            <TierBar>
+              {(
+                [
+                  ["all", t`All`, stats.total],
+                  ["gold", i18n._(TIER_LABELS.gold), stats.gold],
+                  ["silver", i18n._(TIER_LABELS.silver), stats.silver],
+                  ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
+                ] as const
+              ).map(([key, label, count]) => {
+                const target = buildCatalogLinkTarget(
+                  activeCategorySlug,
+                  key === "all" ? null : key,
+                );
+                const isActive = tierFilter === key;
+                return (
+                  <CatalogFilterLink
+                    key={key}
+                    target={target}
+                    search={cleanSearch}
+                    active={isActive}
+                  >
+                    {label} <span>{count}</span>
+                  </CatalogFilterLink>
+                );
+              })}
+            </TierBar>
+          </SearchRow>
 
-      {!hasFilters && recentlyUpdatedApps.length > 0 ? (
-        <DiscoverySection aria-label={t`Recently Updated`}>
-          <DiscoveryHeader>
-            <DiscoveryTitleRow>
-              <Clock size={14} className="text-coral-600 dark:text-coral-400" />
-              <DiscoveryHeading>
-                <Trans>Recently Updated</Trans>
-              </DiscoveryHeading>
-              <DiscoverySubtitle>
-                · <Trans>Latest verified releases across Flatport</Trans>
-              </DiscoverySubtitle>
-            </DiscoveryTitleRow>
-            {effectiveSortBy !== "updated" ? (
-              <DiscoveryActionBtn onClick={() => setSortBy("updated")}>
-                <span>
-                  <Trans>Sort by recent</Trans>
-                </span>
-                <ArrowRight size={12} />
-              </DiscoveryActionBtn>
-            ) : null}
-          </DiscoveryHeader>
+          {!hasFilters && recentlyUpdatedApps.length > 0 ? (
+            <DiscoverySection aria-label={t`Recently Updated`}>
+              <DiscoveryHeader>
+                <DiscoveryTitleRow>
+                  <h2 className="section-title">
+                    <Trans>Recently Updated</Trans>
+                  </h2>
+                  <DiscoverySubtitle>
+                    <Trans>Latest verified releases across Flatport</Trans>
+                  </DiscoverySubtitle>
+                </DiscoveryTitleRow>
+                {effectiveSortBy !== "updated" ? (
+                  <DiscoveryActionBtn onClick={() => setSortBy("updated")}>
+                    <span>
+                      <Trans>Sort by recent</Trans>
+                    </span>
+                    <ArrowRight size={12} />
+                  </DiscoveryActionBtn>
+                ) : null}
+              </DiscoveryHeader>
 
-          <DiscoveryGrid>
-            {recentlyUpdatedApps.map((app) => {
-              const localizedName = app.names?.[locale] ?? app.name;
-              const localizedSummary = app.summaries[locale] ?? app.summary;
-              return (
-                <Link
-                  key={app.id}
-                  to="/apps/$appId"
-                  params={{appId: app.slug}}
-                  className="block h-full"
-                >
-                  <DiscoveryCard>
-                    <div>
-                      <div className="flex items-start justify-between gap-2.5">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <AppIcon src={app.icon_path} name={localizedName} size="sm" />
+              <DiscoveryGrid>
+                {recentlyUpdatedApps.map((app) => {
+                  const localizedName = app.names?.[locale] ?? app.name;
+                  const localizedSummary = app.summaries[locale] ?? app.summary;
+                  return (
+                    <Link
+                      key={app.id}
+                      to="/apps/$appId"
+                      params={{appId: app.slug}}
+                      className="block h-full rounded-sm"
+                    >
+                      <DiscoveryCard>
+                        <div className="flex items-center gap-3.5">
+                          <AppIcon src={app.icon_path} name={localizedName} size="md" />
                           <div className="min-w-0">
-                            <div className="flex items-center gap-1 min-w-0">
-                              <h3 className="truncate text-sm font-semibold tracking-tight text-zinc-950 group-hover:text-coral-700 dark:text-zinc-50 dark:group-hover:text-coral-400 transition-colors">
+                            <div className="flex items-center gap-1">
+                              <h3 className="text-[16px] font-semibold tracking-tight group-hover:underline underline-offset-4">
                                 {localizedName}
                               </h3>
                               {app.developer_approved ? (
-                                <span
-                                  className="inline-flex shrink-0 text-blue-600 dark:text-blue-400"
-                                  title={t`Developer Approved`}
-                                >
-                                  <BadgeCheck size={13} />
+                                <span className="shrink-0 text-muted" title={t`Developer Approved`}>
+                                  <BadgeCheck size={14} />
                                 </span>
                               ) : null}
                             </div>
-                            <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
+                            <p className="truncate text-[13px] text-muted">
                               {app.developer || app.id}
                             </p>
                           </div>
                         </div>
-                        <TierBadge tier={app.badge} size="sm" />
-                      </div>
-                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                        {localizedSummary}
-                      </p>
-                    </div>
-
-                    <div className="mt-3 pt-2.5 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                      <span title={app.latest_version ? `v${app.latest_version}` : undefined}>
-                        {app.latest_version ? `v${formatShortVersion(app.latest_version)}` : ""}
-                      </span>
-                      <span>{app.latest_release_date ?? ""}</span>
-                    </div>
-                  </DiscoveryCard>
-                </Link>
-              );
-            })}
-          </DiscoveryGrid>
-        </DiscoverySection>
-      ) : null}
-
-      <ResultsHeader>
-        <div className="flex items-center gap-3">
-          <span>
-            <Trans>
-              Showing {shownCount} of {totalCount} apps
-            </Trans>
-          </span>
-          {hasFilters ? (
-            <Link
-              to="/"
-              search={resetSearch}
-              resetScroll={false}
-              className="inline-flex items-center whitespace-nowrap rounded-sm text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
-            >
-              <Trans>Reset filters</Trans>
-            </Link>
+                        <p className="line-clamp-2 text-sm leading-[1.5] text-zinc-600 dark:text-zinc-300">
+                          {localizedSummary}
+                        </p>
+                        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                          <TierBadge tier={app.badge} />
+                          {app.latest_version ? (
+                            <span title={`v${app.latest_version}`}>
+                              v{formatShortVersion(app.latest_version)}
+                            </span>
+                          ) : null}
+                          <span className="ml-auto">{app.latest_release_date ?? ""}</span>
+                        </div>
+                      </DiscoveryCard>
+                    </Link>
+                  );
+                })}
+              </DiscoveryGrid>
+            </DiscoverySection>
           ) : null}
-        </div>
-        <ResultsActions>
-          <Select<SortOption>
-            value={effectiveSortBy}
-            onValueChange={setSortBy}
-            label={t`Sort apps`}
-            selectedLabel={sortLabels[effectiveSortBy]}
-            leadingIcon={
-              <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
-            }
-          >
-            <SelectItem value="featured">
-              <Trans>Featured</Trans>
-            </SelectItem>
-            <SelectItem value="updated">
-              <Trans>Recently updated</Trans>
-            </SelectItem>
-            {hasInstallStats ? (
-              <SelectItem value="installed">
-                <Trans>Most installed</Trans>
-              </SelectItem>
-            ) : null}
-            <SelectItem value="stars">
-              <Trans>Most Starred</Trans>
-            </SelectItem>
-            <SelectItem value="az">
-              <Trans>A–Z</Trans>
-            </SelectItem>
-          </Select>
-        </ResultsActions>
-      </ResultsHeader>
 
-      {filteredApps.length > 0 ? (
-        <AppGrid>
-          {filteredApps.map((app) => (
-            <AppCard key={app.id} app={app} />
-          ))}
-        </AppGrid>
-      ) : (
-        <EmptyState>
-          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-            <Trans>No apps match those filters.</Trans>
-          </p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            <Trans>Try clearing your search or switching tiers.</Trans>
-          </p>
-        </EmptyState>
-      )}
+          <ResultsHeader>
+            <div className="flex flex-wrap items-center gap-3">
+              <span>
+                <Trans>
+                  Showing {shownCount} of {totalCount} apps
+                </Trans>
+              </span>
+              {hasFilters ? (
+                <Link
+                  to="/"
+                  search={resetSearch}
+                  resetScroll={false}
+                  className="inline-flex items-center whitespace-nowrap rounded-sm text-accent hover:underline underline-offset-4 transition-colors"
+                >
+                  <Trans>Reset filters</Trans>
+                </Link>
+              ) : null}
+            </div>
+            <div>
+              <Select<SortOption>
+                value={effectiveSortBy}
+                onValueChange={setSortBy}
+                label={t`Sort apps`}
+                selectedLabel={sortLabels[effectiveSortBy]}
+                leadingIcon={
+                  <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+                }
+              >
+                <SelectItem value="featured">
+                  <Trans>Featured</Trans>
+                </SelectItem>
+                <SelectItem value="updated">
+                  <Trans>Recently updated</Trans>
+                </SelectItem>
+                {hasInstallStats ? (
+                  <SelectItem value="installed">
+                    <Trans>Most installed</Trans>
+                  </SelectItem>
+                ) : null}
+                <SelectItem value="stars">
+                  <Trans>Most Starred</Trans>
+                </SelectItem>
+                <SelectItem value="az">
+                  <Trans>A–Z</Trans>
+                </SelectItem>
+              </Select>
+            </div>
+          </ResultsHeader>
+
+          {filteredApps.length > 0 ? (
+            <section className="app-grid">
+              {filteredApps.map((app) => (
+                <AppCard key={app.id} app={app} />
+              ))}
+            </section>
+          ) : (
+            <EmptyState>
+              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                <Trans>No apps match those filters.</Trans>
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                <Trans>Try clearing your search or switching tiers.</Trans>
+              </p>
+            </EmptyState>
+          )}
+        </div>
+      </CatalogLayout>
     </Page>
   );
 };

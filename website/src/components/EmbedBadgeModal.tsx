@@ -24,8 +24,11 @@ interface EmbedBadgeModalProps {
 const PreviewGrid = tiwi.div`
   grid
   grid-cols-1
-  gap-2.5
   sm:grid-cols-2
+  overflow-hidden
+  rounded-lg
+  border
+  border-rule
 `;
 
 const PreviewSwatch = tiwi.div`
@@ -34,14 +37,12 @@ const PreviewSwatch = tiwi.div`
   items-center
   justify-center
   gap-2
-  rounded-xl
-  border
   px-4
   py-5
   ${{
     surface: {
-      light: `border-stone-200 bg-white`,
-      dark: `border-zinc-800 bg-[#0d1117]`,
+      light: `bg-white`,
+      dark: `bg-zinc-950`,
     },
   }}
 `;
@@ -51,8 +52,8 @@ const SwatchLabel = tiwi.span`
   font-medium
   ${{
     surface: {
-      light: `text-zinc-400`,
-      dark: `text-zinc-500`,
+      light: `text-zinc-600`,
+      dark: `text-zinc-300`,
     },
   }}
 `;
@@ -69,24 +70,18 @@ const SnippetHeader = tiwi.div`
 `;
 
 const SnippetLabel = tiwi.span`
-  text-xs
+  text-[13px]
   font-medium
-  text-zinc-600
-  dark:text-zinc-400
+  text-ink
 `;
 
 const SnippetBox = tiwi.div`
   flex
   items-start
-  gap-2.5
-  rounded-xl
-  border
-  border-zinc-800
-  bg-zinc-950
+  gap-2
+  rounded-lg
+  bg-wash
   p-3
-  text-zinc-100
-  dark:border-zinc-700
-  dark:bg-zinc-950/90
 `;
 
 const SnippetCode = tiwi.code`
@@ -96,7 +91,8 @@ const SnippetCode = tiwi.code`
   font-mono
   text-xs
   leading-relaxed
-  text-zinc-200
+  text-zinc-700
+  dark:text-zinc-200
   select-all
 `;
 
@@ -108,9 +104,9 @@ const CopySnippetBtn = tiwi(ButtonBase)`
   px-2.5
   text-xs
   font-medium
-  bg-zinc-800
-  text-zinc-100
-  hover:bg-zinc-700
+  bg-panel
+  text-ink
+  hover:text-accent
   ${{
     copied: `bg-emerald-600! text-white! hover:bg-emerald-600!`,
   }}
@@ -152,7 +148,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogHeader>
         <div className="flex items-center gap-2.5 min-w-0">
-          <Code2 size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+          <Code2 size={18} className="shrink-0 text-muted" />
           <DialogTitle>
             <Trans>Get it on Flatport Badge</Trans>
           </DialogTitle>

@@ -65,48 +65,35 @@ const SplitGroup = tiwi.div`
   inline-flex
   h-11
   items-stretch
-  rounded-xl
-  border
-  border-coral-700/70
-  bg-coral-600
-  shadow-xs
-  dark:border-coral-400/50
-  dark:bg-coral-600
+  rounded-lg
+  max-md:w-full
 `;
 
 const PrimaryHalf = tiwi(ButtonBase)`
+  action-primary
   h-full
+  flex-1
   gap-2
-  rounded-l-[11px]
-  px-5
+  rounded-l-lg
+  px-6
   text-sm
   font-semibold
   whitespace-nowrap
-  text-white
-  hover:bg-coral-700
-  dark:hover:bg-coral-500
-  focus-visible:-outline-offset-2
-  focus-visible:outline-white
   [&_svg]:shrink-0
 `;
 
 const SplitDivider = tiwi.span`
   w-px
   self-stretch
-  bg-white/25
-  dark:bg-white/20
+  bg-coral-400
+  dark:bg-coral-600
 `;
 
 const ChevronHalf = tiwi(ButtonBase)`
+  action-primary
   h-full
-  w-10
-  rounded-r-[11px]
-  text-white/95
-  hover:bg-coral-700
-  hover:text-white
-  dark:hover:bg-coral-500
-  focus-visible:-outline-offset-2
-  focus-visible:outline-white
+  w-11
+  rounded-r-lg
 `;
 
 const ChevronIcon = tiwi(ChevronDown)`
@@ -145,24 +132,13 @@ const ToggleRow = tiwi.div`
   items-center
   justify-between
   gap-4
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  px-4
-  py-3
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  py-2
 `;
 
 const DrawerCard = tiwi.div`
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  p-4
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  border-t
+  border-rule
+  pt-4
 `;
 
 const DrawerTrigger = tiwi(CollapsibleTrigger)`
@@ -307,7 +283,7 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                   <MenuSeparator />
 
                   <MenuItem onClick={() => setDialogOpen(true)}>
-                    <Terminal size={14} className="text-coral-600 dark:text-coral-400" />
+                    <Terminal size={14} className="text-muted" />
                     <span>
                       <Trans>Terminal install instructions…</Trans>
                     </span>
@@ -329,7 +305,7 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogHeader>
           <div className="flex items-center gap-2.5 min-w-0">
-            <Terminal size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+            <Terminal size={18} className="shrink-0 text-muted" />
             <DialogTitle>
               <Trans>Install {appName} via Terminal</Trans>
             </DialogTitle>
