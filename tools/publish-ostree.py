@@ -184,6 +184,7 @@ def pull_built_repos(
             cmd = [
                 "flatpak",
                 "build-commit-from",
+                "--no-update-summary",
                 f"--src-repo={src}",
                 f"--src-ref={ref}",
             ]
@@ -885,6 +886,18 @@ def sync_sparse_from_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> set
     r2.download_many(commit_rels, state_repo, allow_404=False, max_workers=32)
     r2.download_many(commitmeta_rels, state_repo, allow_404=True, max_workers=32)
 
+    # 3b. Download root .dirtree and .dirmeta for every live head commit (~200 bytes each).
+    # `flatpak build-commit-from` inspects the existing parent commit's root tree when updating a ref.
+    root_meta_rels: set[str] = set()
+    for c in head_commits:
+        c_path = state_repo / object_rel_path(c, "commit")
+        info = parse_commit_file(c_path)
+        root_meta_rels.add(object_rel_path(str(info["root_dirtree"]), "dirtree"))
+        root_meta_rels.add(object_rel_path(str(info["root_dirmeta"]), "dirmeta"))
+    if root_meta_rels:
+        r2.download_many(sorted(root_meta_rels), state_repo, allow_404=False, max_workers=32)
+        print(f"Sparse R2 sync: fetched {len(root_meta_rels)} root dirtree/dirmeta object(s).", flush=True)
+
     # 4. Download ONLY superblock files (~1-5 KiB each) for live head static deltas
     live_heads_set = set(head_commits)
     delta_keys = read_summary_delta_keys(state_repo / "summary")
@@ -995,6 +1008,8 @@ def merge_appstream_branches_incremental(
             delta_checkouts: dict[str, Path] = {}
 
             if imp:
+                # Refresh summary refs once before pull-local (build-commit-from uses --no-update-summary).
+                run(["ostree", f"--repo={state_repo}", "summary", "--update"])
                 tmp_repo = td_path / "tmp-repo"
                 init_repo(tmp_repo)
                 run(["ostree", f"--repo={tmp_repo}", "pull-local", str(state_repo), *imp])
@@ -1680,6 +1695,33 @@ def run_self_test() -> int:
         assert ref_gens[ref]["generation"] == 21
         rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
 
+        # Also import an app (org.example.Keep) that will stay completely UNCHANGED during sparse mode
+        keep_src = tmp / "keep-src-repo"
+        init_repo(keep_src)
+        keep_tree = tmp / "keep-tree"
+        (keep_tree / "files" / "share" / "app-info" / "xmls").mkdir(parents=True)
+        keep_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<components version="0.8" origin="flatpak">\n'
+            '  <component type="desktop-application">\n'
+            '    <id>org.example.Keep.desktop</id>\n'
+            '    <name>Keep App</name>\n'
+            '    <summary>Unchanged app in sparse test</summary>\n'
+            '  </component>\n'
+            '</components>\n'
+        ).encode("utf-8")
+        (keep_tree / "files" / "share" / "app-info" / "xmls" / "org.example.Keep.xml.gz").write_bytes(
+            gzip.compress(keep_xml, mtime=0)
+        )
+        (keep_tree / "metadata").write_text("[Application]\nname=org.example.Keep\n", encoding="utf-8")
+        ref_keep = "app/org.example.Keep/x86_64/stable"
+        run(["ostree", f"--repo={keep_src}", "commit", "-b", ref_keep, str(keep_tree)])
+        keep_count = pull_built_repos(
+            repo, [keep_src], [fpr], str(gnupg),
+            source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+        )
+        assert keep_count == 1
+
         update_repo_metadata(
             repo,
             [fpr],
@@ -1732,17 +1774,23 @@ def run_self_test() -> int:
                 shutil.rmtree(p)
         verify_repo_integrity(repo, None)
 
-        # Verify SPARSE mode end-to-end: strip ALL .filez/.dirtree/.dirmeta + delta parts for unchanged
-        # org.example.Test, keeping ONLY its .commit/.commitmeta + delta superblock + appstream* trees!
+        # Verify SPARSE mode end-to-end: strip ALL .filez and non-root .dirtree/.dirmeta + delta parts
+        # for unchanged org.example.Test, keeping ONLY its .commit/.commitmeta + root .dirtree/.dirmeta
+        # + delta superblock + appstream* trees (exact mirror of sync_sparse_from_r2)!
         as_keep_objs: set[str] = set()
         for as_ref in [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]:
             as_rev = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", as_ref], text=True).strip()
             as_keep_objs |= walk_local_commit_objects(repo, as_rev)
+        root_keep_objs: set[str] = set()
+        for live_rev in set(_read_all_ref_heads(repo).values()):
+            c_info = parse_commit_file(repo / object_rel_path(live_rev, "commit"))
+            root_keep_objs.add(object_rel_path(str(c_info["root_dirtree"]), "dirtree"))
+            root_keep_objs.add(object_rel_path(str(c_info["root_dirmeta"]), "dirmeta"))
         for p in list((repo / "objects").rglob("*")):
             if not p.is_file():
                 continue
             rel = p.relative_to(repo).as_posix()
-            if rel in as_keep_objs or p.suffix in (".commit", ".commitmeta"):
+            if rel in as_keep_objs or rel in root_keep_objs or p.suffix in (".commit", ".commitmeta"):
                 continue
             p.unlink()
         for p in list((repo / "deltas").rglob("*")):
@@ -1751,14 +1799,32 @@ def run_self_test() -> int:
 
         baseline = _snapshot_repo_object_and_delta_files(repo)
 
-        # No-op skip must STILL work on org.example.Test even with 0 .dirtree/.dirmeta/.filez on disk!
+        # No-op skip must STILL work on org.example.Test even with 0 .filez on disk!
         noop_sparse = pull_built_repos(
             repo, [stream_src], [fpr], str(gnupg),
             source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
         )
         assert noop_sparse == 0, f"expected sparse no-op skip 0, got {noop_sparse}"
 
-        # Import a brand-new 2nd app (org.example.Two) into the sparse repo and incrementally update metadata
+        # Updating an EXISTING ref (org.example.Test -> v4) in sparse mode MUST succeed via root dirtree/dirmeta
+        # while preserving its parent commit link!
+        upd_src = tmp / "upd-src-repo"
+        init_repo(upd_src)
+        (tree / "files" / "hello.txt").write_text("streamed v4 updated in sparse mode\n", encoding="utf-8")
+        run(["ostree", f"--repo={upd_src}", "commit", "-b", ref, str(tree)])
+        sparse_imported: set[str] = set()
+        upd_count = pull_built_repos(
+            repo, [upd_src], [fpr], str(gnupg),
+            source_generation=22, source_sha="aaaa22", ref_generations=ref_gens,
+            imported_refs=sparse_imported,
+        )
+        assert upd_count == 1 and ref in sparse_imported, f"expected sparse update of existing ref, got {upd_count}"
+        rev_one_updated = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        assert rev_one_updated != rev_before, "expected updated commit hash for existing ref"
+        upd_info = parse_commit_file(repo / object_rel_path(rev_one_updated, "commit"))
+        assert upd_info["parent"] == rev_before, f"expected parent {rev_before}, got {upd_info['parent']}"
+
+        # Also import a brand-new 2nd app (org.example.Two) into the sparse repo and incrementally update metadata
         two_src = tmp / "two-src-repo"
         init_repo(two_src)
         two_tree = tmp / "two-tree"
@@ -1781,13 +1847,12 @@ def run_self_test() -> int:
         ref_two = "app/org.example.Two/x86_64/stable"
         run(["ostree", f"--repo={two_src}", "commit", "-b", ref_two, str(two_tree)])
 
-        sparse_imported: set[str] = set()
         two_count = pull_built_repos(
             repo, [two_src], [fpr], str(gnupg),
             source_generation=22, source_sha="aaaa22", ref_generations=ref_gens,
             imported_refs=sparse_imported,
         )
-        assert two_count == 1 and sparse_imported == {ref_two}
+        assert two_count == 1 and sparse_imported == {ref, ref_two}
 
         update_repo_metadata_sparse(
             repo,
@@ -1802,17 +1867,20 @@ def run_self_test() -> int:
             },
             ref_generations=ref_gens,
         )
-        # Verify BOTH unchanged org.example.Test AND newly imported org.example.Two appear in appstream2/x86_64
-        # with 0 flathub::* keys and correct FlatPort::tier, AND both have static deltas in summary!
+        # Verify UNCHANGED org.example.Keep, UPDATED org.example.Test, AND NEW org.example.Two all appear in
+        # appstream2/x86_64 with 0 flathub::* keys and correct FlatPort::tier, AND all 3 have static deltas in summary!
         as2_xml = subprocess.check_output(["ostree", f"--repo={repo}", "cat", "appstream2/x86_64", "/appstream.xml"])
-        assert b"org.example.Test.desktop" in as2_xml, "unchanged app disappeared from incremental AppStream!"
+        assert b"org.example.Keep.desktop" in as2_xml, "unchanged app disappeared from incremental AppStream!"
+        assert b"org.example.Test.desktop" in as2_xml, "updated app missing from incremental AppStream!"
         assert b"org.example.Two.desktop" in as2_xml, "new app missing from incremental AppStream!"
         assert b"flathub::" not in as2_xml.lower(), "flathub:: leaked into incremental AppStream!"
         assert b'<value key="FlatPort::tier">silver</value>' in as2_xml
         dkeys = read_summary_delta_keys(repo / "summary")
+        rev_keep = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_keep], text=True).strip()
         rev_one = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         rev_two = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_two], text=True).strip()
-        assert rev_one in dkeys, "unchanged app static delta disappeared from sparse summary!"
+        assert rev_keep in dkeys, "unchanged app static delta disappeared from sparse summary!"
+        assert rev_one in dkeys, "updated app static delta missing from sparse summary!"
         assert rev_two in dkeys, "new app static delta missing from sparse summary!"
         new_upload = _snapshot_repo_object_and_delta_files(repo) - baseline
         assert new_upload, "expected new objects/deltas to upload in sparse diff"
