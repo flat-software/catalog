@@ -106,7 +106,8 @@ const SearchTrigger = tiwi(ButtonBase)`
   gap-2
   rounded-[7px]
   text-muted
-  hover:bg-wash
+  hover:bg-black/[0.06]
+  dark:hover:bg-white/[0.08]
   hover:text-ink
   lg:w-auto
   lg:min-w-40

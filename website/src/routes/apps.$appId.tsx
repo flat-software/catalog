@@ -81,6 +81,7 @@ import {
   formatAgeBracket,
   formatAgeRatingHeading,
   getAgeBracketSummary,
+  OARS_INTENSITY_DOT,
   OARS_LEVEL_LABELS,
   OARS_LEVEL_TONES,
   type OarsCategoryId,
@@ -473,7 +474,10 @@ const LicenseDetailBtn = tiwi(ButtonBase)`
   font-medium
   hover:text-accent
   underline
-  decoration-rule
+  decoration-dotted
+  decoration-zinc-400
+  dark:decoration-zinc-500
+  hover:decoration-accent
   underline-offset-4
 `;
 
@@ -1471,8 +1475,16 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 </span>
               </span>
               {ageDescriptors.length > 0 ? (
-                <span className="mt-3 block border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                  {ageDescriptors.map((d) => d.label).join(" · ")}
+                <span className="mt-3 flex flex-col gap-1 border-t border-stone-100 pt-2.5 text-xs leading-snug text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                  {ageDescriptors.map((d) => (
+                    <span key={d.id} className="flex items-start gap-2">
+                      <span
+                        className={`mt-[5px] size-1.5 shrink-0 rounded-full ${OARS_INTENSITY_DOT[d.intensity]}`}
+                        aria-hidden="true"
+                      />
+                      <span>{d.label}</span>
+                    </span>
+                  ))}
                 </span>
               ) : (
                 <span className="mt-3 block border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
@@ -1487,47 +1499,13 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               <Trans>Package Details</Trans>
             </SectionTitle>
             <DetailList>
-              <DetailRow>
-                <DetailTerm>
-                  <Trans>Architectures</Trans>
-                </DetailTerm>
-                <DetailVal>
-                  {app.arches.map((a) => (a === "aarch64" ? "ARM64" : a)).join(", ")}
-                </DetailVal>
-              </DetailRow>
-              {installSizeFormatted ? (
-                <DetailRow>
-                  <DetailTerm>
-                    <Trans>Install size</Trans>
-                  </DetailTerm>
-                  <DetailVal title={installSizeTitle}>
-                    {installSizeFormatted}
-                  </DetailVal>
-                </DetailRow>
-              ) : null}
               {hasAnyInputSupport ? (
-                <DetailRow className="items-center!">
+                <DetailRow className="items-center! py-1.5!">
                   <DetailTerm>
                     <Trans>Input</Trans>
                   </DetailTerm>
                   <DetailVal>
                     <span className="inline-flex flex-wrap items-center justify-end gap-1.5">
-                      {keyboardSupport ? (
-                        <InputIconChip tabIndex={0} aria-label={t`Keyboard`}>
-                          <Keyboard size={15} aria-hidden="true" />
-                          <InputIconTooltip role="tooltip">
-                            <Trans>Keyboard</Trans>
-                          </InputIconTooltip>
-                        </InputIconChip>
-                      ) : null}
-                      {pointingSupport ? (
-                        <InputIconChip tabIndex={0} aria-label={t`Mouse`}>
-                          <Mouse size={15} aria-hidden="true" />
-                          <InputIconTooltip role="tooltip">
-                            <Trans>Mouse</Trans>
-                          </InputIconTooltip>
-                        </InputIconChip>
-                      ) : null}
                       {gamepadSupport ? (
                         <InputIconChip tabIndex={0} aria-label={gamepadTitle}>
                           <Gamepad2 size={15} aria-hidden="true" />
@@ -1544,7 +1522,40 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                           </InputIconTooltip>
                         </InputIconChip>
                       ) : null}
+                      {keyboardSupport ? (
+                        <InputIconChip tabIndex={0} aria-label={t`Keyboard`}>
+                          <Keyboard size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
+                            <Trans>Keyboard</Trans>
+                          </InputIconTooltip>
+                        </InputIconChip>
+                      ) : null}
+                      {pointingSupport ? (
+                        <InputIconChip tabIndex={0} aria-label={t`Mouse`}>
+                          <Mouse size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
+                            <Trans>Mouse</Trans>
+                          </InputIconTooltip>
+                        </InputIconChip>
+                      ) : null}
                     </span>
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
+              {ageBracketLabel ? (
+                <DetailRow>
+                  <DetailTerm>
+                    <Trans>Age rating</Trans>
+                  </DetailTerm>
+                  <DetailVal>
+                    <LicenseDetailBtn
+                      type="button"
+                      onClick={() => setAgeRatingModalOpen(true)}
+                      title={t`View age rating details`}
+                    >
+                      <ShieldCheck size={13} className="shrink-0" />
+                      <span className="truncate">{ageBracketLabel}</span>
+                    </LicenseDetailBtn>
                   </DetailVal>
                 </DetailRow>
               ) : null}
@@ -1571,23 +1582,6 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   </DetailVal>
                 </DetailRow>
               ) : null}
-              {ageBracketLabel ? (
-                <DetailRow>
-                  <DetailTerm>
-                    <Trans>Age rating</Trans>
-                  </DetailTerm>
-                  <DetailVal>
-                    <LicenseDetailBtn
-                      type="button"
-                      onClick={() => setAgeRatingModalOpen(true)}
-                      title={t`View age rating details`}
-                    >
-                      <ShieldCheck size={13} className="shrink-0" />
-                      <span className="truncate">{ageBracketLabel}</span>
-                    </LicenseDetailBtn>
-                  </DetailVal>
-                </DetailRow>
-              ) : null}
               {licenseLabel ? (
                 <DetailRow>
                   <DetailTerm>
@@ -1602,6 +1596,24 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                       <Scale size={13} className="shrink-0" />
                       <span className="truncate">{licenseLabel}</span>
                     </LicenseDetailBtn>
+                  </DetailVal>
+                </DetailRow>
+              ) : null}
+              <DetailRow>
+                <DetailTerm>
+                  <Trans>Architectures</Trans>
+                </DetailTerm>
+                <DetailVal>
+                  {app.arches.map((a) => (a === "aarch64" ? "ARM64" : a)).join(", ")}
+                </DetailVal>
+              </DetailRow>
+              {installSizeFormatted ? (
+                <DetailRow>
+                  <DetailTerm>
+                    <Trans>Install size</Trans>
+                  </DetailTerm>
+                  <DetailVal title={installSizeTitle}>
+                    {installSizeFormatted}
                   </DetailVal>
                 </DetailRow>
               ) : null}
