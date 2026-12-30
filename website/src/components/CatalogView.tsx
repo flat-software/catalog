@@ -293,9 +293,6 @@ const ResultsHeader = tiwi.div`
   justify-between
   gap-x-3
   gap-y-2
-  [&_button]:border-0
-  [&_button]:bg-panel
-  [&_button]:shadow-[var(--surface-shadow)]
   text-xs
   font-medium
   text-muted
@@ -885,6 +882,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
               onValueChange={setSortBy}
               label={t`Sort apps`}
               selectedLabel={sortLabels[effectiveSortBy]}
+              surface
               leadingIcon={
                 <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
               }
