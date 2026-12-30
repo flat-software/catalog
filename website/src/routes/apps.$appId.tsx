@@ -135,10 +135,15 @@ const AppSummary = tiwi.p`
 `;
 
 const MetaBar = tiwi.div`
-  flex flex-wrap items-center gap-x-4 gap-y-2 rounded-b-[10px] bg-(--well)/80 px-4 py-3 sm:px-6
-  text-xs font-medium text-muted
-  [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*>svg]:shrink-0
-  [&_a]:text-ink [&_a:hover]:text-accent [&_button]:text-ink [&_button:hover]:text-accent
+  flex flex-wrap items-center gap-2 rounded-b-[10px] bg-(--well)/75 px-4 py-3 sm:px-6
+  text-xs font-medium
+  [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*]:rounded-[6px]
+  [&>*]:bg-panel/95 [&>*]:dark:bg-white/[0.07] [&>*]:px-2.5 [&>*]:py-1
+  [&>*]:text-zinc-700 [&>*]:dark:text-zinc-200
+  [&>*]:shadow-[0_1px_1px_rgb(20_18_15/5%)] [&>*]:dark:shadow-[inset_0_1px_rgb(255_255_255/7%)]
+  [&>*>svg]:shrink-0
+  [&_a]:transition-colors [&_a:hover]:bg-panel [&_a:hover]:dark:bg-white/[0.12] [&_a:hover]:text-accent
+  [&_button]:transition-colors [&_button:hover]:bg-panel [&_button:hover]:dark:bg-white/[0.12] [&_button:hover]:text-accent
 `;
 
 const LanguageGrid = tiwi.div`
@@ -276,29 +281,31 @@ const PricingAmountRow = tiwi.div`
 const PricingAmountPrefix = tiwi.span`
   text-xs
   font-medium
-  text-zinc-500
-  dark:text-zinc-400
+  text-zinc-600
+  dark:text-zinc-300
 `;
 
 const PricingAmountValue = tiwi.span`
   text-2xl
   font-semibold
   tracking-tight
+  text-ink
   [overflow-wrap:anywhere]
 `;
 
 const PricingAmountSuffix = tiwi.span`
   text-xs
   font-medium
-  text-zinc-500
-  dark:text-zinc-400
+  text-zinc-600
+  dark:text-zinc-300
 `;
 
 const PricingPlanSummary = tiwi.p`
   mt-2
   text-[13px]
   leading-relaxed
-  text-muted
+  text-zinc-600
+  dark:text-zinc-300
 `;
 
 const SpecsGrid = tiwi.div`
@@ -763,7 +770,10 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             </a>
           ) : null}
           {app.pricing ? (
-            <a href="#pricing">
+            <a
+              href="#pricing"
+              className="bg-coral-50! text-coral-700! dark:bg-coral-500/18! dark:text-coral-300!"
+            >
               <Tag size={12} />
               <span>{getPricingTagLabel(i18n, app.pricing)}</span>
             </a>
@@ -815,7 +825,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               rel="noreferrer"
               title={`${app.github_repo} · ${app.github_stars.toLocaleString()} GitHub stars`}
             >
-              <Star size={12} />
+              <Star size={12} className="text-amber-500 fill-amber-400/30 dark:text-amber-400 dark:fill-amber-400/25" />
               <span className="font-mono">{formatStarCount(app.github_stars)}</span>
             </a>
           ) : null}
@@ -1231,8 +1241,8 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
 
             {localizedDisclosures.length > 0 ? (
               <DisclosureBox>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
-                  <Info size={13} className="text-zinc-500 dark:text-zinc-400" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  <Info size={13} className="text-amber-600 dark:text-amber-400" />
                   <span>
                     {localizedDisclosures.every(
                       (item) => item.code === "proprietary-extra-data",
@@ -1243,13 +1253,13 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     )}
                   </span>
                 </div>
-                <ul className="mt-3 divide-y divide-stone-200/70 dark:divide-zinc-800/90">
+                <ul className="mt-3 divide-y divide-black/6 dark:divide-white/8">
                   {localizedDisclosures.map((item) => (
                     <li key={item.code} className="py-2.5 first:pt-0 last:pb-0">
-                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-50">
                         {item.title}
                       </div>
-                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="mt-0.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
                         {item.reason}
                       </p>
                     </li>

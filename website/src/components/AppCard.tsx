@@ -44,8 +44,13 @@ const FooterRow = tiwi.div`
   mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-[11.5px] text-muted
 `;
 
-const Metric = tiwi.span`
-  inline-flex items-center gap-1
+const PricingPill = tiwi.span`
+  inline-flex items-center gap-1 rounded-[5px] bg-coral-50 px-1.5 py-0.5 text-[11px] font-medium
+  text-coral-700 dark:bg-coral-500/15 dark:text-coral-300
+`;
+
+const StarMetric = tiwi.span`
+  inline-flex items-center gap-1 font-medium text-zinc-700 dark:text-zinc-200
 `;
 
 export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
@@ -108,6 +113,10 @@ export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
   );
 };
 
+const Metric = tiwi.span`
+  inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-300
+`;
+
 function AppMetrics({app}: {app: CatalogAppSummary}) {
   const {i18n, t} = useLingui();
   const hasArm64 = app.arches.includes("aarch64");
@@ -128,9 +137,10 @@ function AppMetrics({app}: {app: CatalogAppSummary}) {
         </Metric>
       ) : null}
       {pricingLabel ? (
-        <span title={pricingLabel} aria-label={pricingLabel}>
-          <TagIcon size={13} />
-        </span>
+        <PricingPill title={pricingLabel}>
+          <TagIcon size={11} />
+          <span>{pricingLabel}</span>
+        </PricingPill>
       ) : null}
       {installsFormatted && app.installs_30d != null ? (
         <Metric title={t`${installsFormatted} installs in the last 30 days`}>
@@ -139,10 +149,10 @@ function AppMetrics({app}: {app: CatalogAppSummary}) {
         </Metric>
       ) : null}
       {app.github_stars !== null ? (
-        <Metric title={`${app.github_stars.toLocaleString()} GitHub stars`}>
-          <Star size={12} />
+        <StarMetric title={`${app.github_stars.toLocaleString()} GitHub stars`}>
+          <Star size={12} className="text-amber-500 fill-amber-400/30 dark:text-amber-400 dark:fill-amber-400/25" />
           <span>{formatStarCount(app.github_stars)}</span>
-        </Metric>
+        </StarMetric>
       ) : null}
     </>
   );
