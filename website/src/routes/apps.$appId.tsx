@@ -19,7 +19,6 @@ import {
   Package,
   Scale,
   ShieldCheck,
-  Sparkles,
   Star,
   Tag,
   WifiOff,
@@ -32,14 +31,11 @@ import {AppIcon} from "../components/AppIcon";
 import {BuildReportModal} from "../components/BuildReportModal";
 import {EmbedBadgeModal} from "../components/EmbedBadgeModal";
 import {InstallSplitButton} from "../components/InstallSplitButton";
+import {Page} from "../components/Page";
 import {ScreenshotGallery} from "../components/ScreenshotGallery";
 import {TierBadge} from "../components/TierBadge";
 import {Button, ButtonBase} from "../components/ui/Button";
-import {
-  CollapsiblePanel,
-  CollapsibleRoot,
-  CollapsibleTrigger,
-} from "../components/ui/Collapsible";
+import {CollapsiblePanel, CollapsibleRoot, CollapsibleTrigger} from "../components/ui/Collapsible";
 import {
   Dialog,
   DialogBody,
@@ -118,304 +114,62 @@ export const Route = createFileRoute("/apps/$appId")({
   component: AppDetailPage,
 });
 
-const Page = tiwi.div`
-  mx-auto
-  max-w-6xl
-  px-4
-  pt-8
-  sm:px-6
-  sm:pt-10
-`;
-
 const BackLink = tiwi(Link)`
-  inline-flex
-  items-center
-  gap-1.5
-  text-sm
-  font-medium
-  text-zinc-500
-  hover:text-zinc-950
-  dark:text-zinc-400
-  dark:hover:text-zinc-100
-  transition-colors
-`;
-
-const HeaderCard = tiwi.section`
-  mt-5
-  rounded-3xl
-  border
-  border-stone-200/90
-  bg-white
-  p-6
-  sm:p-8
-  shadow-2xs
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/80
+  inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink transition-colors
 `;
 
 const HeaderTop = tiwi.div`
-  flex
-  flex-col
-  gap-6
-  md:flex-row
-  md:items-center
-  md:justify-between
-`;
-
-const HeaderActions = tiwi.div`
-  shrink-0
-  md:pl-4
+  mt-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between
 `;
 
 const AppIdentity = tiwi.div`
-  flex
-  items-start
-  gap-5
-  min-w-0
+  flex items-start gap-4 sm:items-center sm:gap-6 min-w-0
 `;
 
 const AppName = tiwi.h1`
-  text-2xl
-  sm:text-4xl
-  font-bold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  text-[1.75rem] font-semibold tracking-[-0.045em] leading-tight sm:text-[2.5rem]
 `;
 
 const AppSummary = tiwi.p`
-  mt-2
-  max-w-2xl
-  text-base
-  text-zinc-600
-  dark:text-zinc-300
-  leading-relaxed
+  mt-2 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed
 `;
 
-const BadgesRow = tiwi.div`
-  mt-3.5
-  flex
-  flex-wrap
-  items-center
-  gap-2
-`;
-
-const MetaChip = tiwi.span`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-stone-100
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-zinc-700
-  dark:bg-zinc-800
-  dark:text-zinc-300
-`;
-
-const LicenseChipBtn = tiwi(ButtonBase)`
-  shrink-0
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-stone-100
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-zinc-700
-  hover:bg-stone-200/80
-  hover:text-zinc-950
-  dark:bg-zinc-800
-  dark:text-zinc-300
-  dark:hover:bg-zinc-700
-  dark:hover:text-zinc-100
-`;
-
-const OfflineChip = tiwi.span`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-emerald-50
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-emerald-800
-  ring-1
-  ring-inset
-  ring-emerald-600/20
-  dark:bg-emerald-500/15
-  dark:text-emerald-300
-  dark:ring-emerald-400/30
-`;
-
-const BundleChipLink = tiwi.a`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-indigo-50
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-indigo-800
-  ring-1
-  ring-inset
-  ring-indigo-600/20
-  hover:bg-indigo-100/80
-  dark:bg-indigo-500/15
-  dark:text-indigo-300
-  dark:ring-indigo-400/30
-  dark:hover:bg-indigo-500/25
-  transition-colors
-`;
-
-const PricingChipLink = tiwi.a`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-amber-50
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-amber-800
-  ring-1
-  ring-inset
-  ring-amber-600/20
-  hover:bg-amber-100/80
-  dark:bg-amber-500/15
-  dark:text-amber-300
-  dark:ring-amber-400/30
-  dark:hover:bg-amber-500/25
-  transition-colors
-  ${{
-    paid: `bg-rose-50 text-rose-800 ring-rose-600/20 hover:bg-rose-100/80 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30 dark:hover:bg-rose-500/25`,
-  }}
-`;
-
-const StarChipLink = tiwi.a`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  bg-amber-50
-  px-2.5
-  py-0.5
-  text-xs
-  font-medium
-  text-amber-900
-  ring-1
-  ring-inset
-  ring-amber-600/20
-  hover:bg-amber-100/80
-  dark:bg-amber-500/15
-  dark:text-amber-200
-  dark:ring-amber-400/30
-  dark:hover:bg-amber-500/25
-  transition-colors
+const MetaBar = tiwi.div`
+  mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-y border-rule py-4
+  text-[13px] font-medium text-muted
+  [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*>svg]:shrink-0
+  [&_a]:text-ink [&_a:hover]:text-accent [&_button]:text-ink [&_button:hover]:text-accent
 `;
 
 const LanguageGrid = tiwi.div`
-  grid
-  grid-cols-1
-  gap-2
-  sm:grid-cols-2
+  grid grid-cols-1 gap-x-6 sm:grid-cols-2
 `;
 
 const LanguageTile = tiwi.div`
-  flex
-  items-center
-  justify-between
-  gap-3
-  rounded-xl
-  border
-  px-3.5
-  py-2.5
+  flex items-center justify-between gap-3 border-t border-rule py-2.5
   ${{
-    active: `border-coral-500/40 bg-coral-50/60 dark:border-coral-400/35 dark:bg-coral-500/10`,
-    inactive: `border-stone-200 bg-white dark:border-zinc-800 dark:bg-zinc-900`,
+    active: `[&_span]:text-accent`,
   }}
 `;
 
 const DeveloperApprovedLink = tiwi.a`
-  inline-flex
-  items-center
-  gap-1.5
-  rounded-full
-  bg-blue-50
-  px-3
-  py-1
-  text-sm
-  font-semibold
-  tracking-tight
-  text-blue-700
-  ring-1
-  ring-inset
-  ring-blue-500/30
-  hover:bg-blue-100/80
-  dark:bg-blue-500/15
-  dark:text-blue-300
-  dark:ring-blue-400/35
-  dark:hover:bg-blue-500/25
-  transition-colors
-  whitespace-nowrap
+  inline-flex items-center gap-1.5 text-[13px] font-medium text-muted hover:text-ink transition-colors
 `;
 
-const WhyFlatportCard = tiwi.section`
-  rounded-2xl
-  border
-  border-coral-500/20
-  bg-coral-50/55
-  p-5
-  sm:p-6
-  dark:border-coral-400/20
-  dark:bg-coral-500/[0.07]
+const WhyFlatport = tiwi.section`
+  border-l-2 border-coral-600 pl-5 sm:pl-6
 `;
 
 const MainLayout = tiwi.div`
-  mt-8
-  grid
-  grid-cols-1
-  gap-8
-  lg:grid-cols-[minmax(0,1fr)_340px]
-  lg:items-start
+  mt-7 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start xl:gap-14
 `;
 
-const SectionCard = tiwi.section`
-  min-w-0
-  rounded-2xl
-  border
-  border-stone-200/90
-  bg-white
-  p-6
-  shadow-2xs
-  dark:border-zinc-800/90
-  dark:bg-zinc-900/80
+const Section = tiwi.section`
+  min-w-0 border-t border-rule pt-7 first:border-none first:pt-0
 `;
 
 const SectionTitle = tiwi.h2`
-  text-base
-  font-semibold
-  tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  section-title
 `;
 
 const IncludedAppsHeader = tiwi.div`
@@ -425,23 +179,9 @@ const IncludedAppsHeader = tiwi.div`
 `;
 
 const IncludedAppsCount = tiwi.span`
-  inline-flex
-  items-center
-  justify-center
-  rounded-full
-  bg-indigo-50
-  px-2
-  py-0.5
-  font-mono
-  text-xs
-  font-semibold
-  text-indigo-700
-  ring-1
-  ring-inset
-  ring-indigo-600/15
-  dark:bg-indigo-500/15
-  dark:text-indigo-300
-  dark:ring-indigo-400/25
+  text-base
+  font-medium
+  text-muted
 `;
 
 const IncludedAppsSubtitle = tiwi.p`
@@ -452,10 +192,11 @@ const IncludedAppsSubtitle = tiwi.p`
 `;
 
 const IncludedAppsGrid = tiwi.div`
-  mt-4
+  mt-5
   grid
   grid-cols-1
-  gap-3
+  gap-x-7
+  gap-y-5
   sm:grid-cols-2
 `;
 
@@ -463,31 +204,19 @@ const IncludedAppTile = tiwi.div`
   flex
   items-start
   gap-3.5
-  rounded-xl
-  border
-  border-stone-200/85
-  bg-stone-50/70
-  p-3.5
-  dark:border-zinc-800/90
-  dark:bg-zinc-950/50
 `;
 
 const IncludedAppName = tiwi.h3`
-  truncate
-  text-sm
+  text-[15px]
   font-semibold
   tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
 `;
 
 const IncludedAppSummary = tiwi.p`
-  mt-0.5
-  line-clamp-2
-  text-xs
+  mt-1
+  text-[13px]
   leading-relaxed
-  text-zinc-600
-  dark:text-zinc-400
+  text-muted
 `;
 
 const PricingHeaderRow = tiwi.div`
@@ -505,58 +234,35 @@ const PricingTitleGroup = tiwi.div`
   gap-2
 `;
 
-const PricingModelPill = tiwi.span`
-  inline-flex
-  items-center
-  rounded-full
-  bg-amber-50
-  px-2.5
-  py-0.5
-  text-xs
+const PricingModel = tiwi.span`
+  text-[13px]
   font-medium
-  text-amber-800
-  ring-1
-  ring-inset
-  ring-amber-600/20
-  dark:bg-amber-500/15
-  dark:text-amber-300
-  dark:ring-amber-400/30
-  ${{
-    paid: `bg-rose-50 text-rose-800 ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30`,
-  }}
+  text-muted
 `;
 
 const PricingGrid = tiwi.div`
   mt-4
   grid
   grid-cols-1
-  gap-3
+  gap-6
   ${{
-    one: `sm:max-w-xs`,
+    one: `sm:max-w-lg`,
     two: `sm:grid-cols-2`,
     three: `sm:grid-cols-3`,
   }}
 `;
 
 const PricingPlanTile = tiwi.div`
-  flex
-  h-full
-  flex-col
-  rounded-xl
-  border
-  border-stone-200/90
-  bg-stone-50/70
-  p-4
-  dark:border-zinc-800/90
-  dark:bg-zinc-950/50
+  min-w-0
+  border-t
+  border-rule
+  pt-4
 `;
 
 const PricingPlanName = tiwi.h3`
-  text-sm
+  text-[15px]
   font-semibold
   tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
 `;
 
 const PricingAmountBlock = tiwi.div`
@@ -578,12 +284,10 @@ const PricingAmountPrefix = tiwi.span`
 `;
 
 const PricingAmountValue = tiwi.span`
-  font-mono
   text-2xl
-  font-bold
+  font-semibold
   tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
+  [overflow-wrap:anywhere]
 `;
 
 const PricingAmountSuffix = tiwi.span`
@@ -593,56 +297,47 @@ const PricingAmountSuffix = tiwi.span`
   dark:text-zinc-400
 `;
 
-const PricingDivider = tiwi.div`
-  my-3
-  border-t
-  border-stone-200/80
-  dark:border-zinc-800/80
-`;
-
 const PricingPlanSummary = tiwi.p`
-  text-xs
+  mt-2
+  text-[13px]
   leading-relaxed
-  text-zinc-600
-  dark:text-zinc-400
+  text-muted
 `;
 
 const SpecsGrid = tiwi.div`
-  mt-4
+  mt-6
   grid
   grid-cols-1
-  gap-3
+  gap-x-6
+  gap-y-5
   sm:grid-cols-2
+  sm:gap-y-4
 `;
 
 const SpecCard = tiwi.div`
-  flex
-  h-full
-  flex-col
-  rounded-xl
-  border
-  border-stone-200/90
-  bg-stone-50/70
-  p-4
-  dark:border-zinc-800/90
-  dark:bg-zinc-950/50
+  min-w-0
+  only:col-span-full
+  sm:row-span-5
+  sm:grid
+  sm:grid-rows-subgrid
 `;
 
 const SpecCardTitle = tiwi.h3`
-  text-sm
+  border-b
+  border-rule
+  pb-3
+  text-base
   font-semibold
   tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
 `;
 
 const SpecList = tiwi.dl`
-  mt-3
-  space-y-2.5
-  border-t
-  border-stone-200/80
-  pt-3
-  dark:border-zinc-800/80
+  mt-4
+  grid
+  gap-y-4
+  sm:mt-0
+  sm:row-span-4
+  sm:grid-rows-subgrid
 `;
 
 const SpecItem = tiwi.div`
@@ -650,26 +345,22 @@ const SpecItem = tiwi.div`
 `;
 
 const SpecLabel = tiwi.dt`
-  text-[11px]
+  text-xs
   font-medium
-  uppercase
-  tracking-wider
-  text-zinc-500
-  dark:text-zinc-400
+  text-muted
 `;
 
 const SpecValue = tiwi.dd`
-  text-xs
+  text-sm
   leading-relaxed
-  text-zinc-800
-  dark:text-zinc-200
 `;
 
 const TrustItem = tiwi.li`
   flex
   items-start
-  gap-2.5
-  text-sm
+  gap-3
+  text-[13px]
+  leading-[1.6]
   text-zinc-700
   dark:text-zinc-300
 `;
@@ -679,54 +370,47 @@ const TrustIcon = tiwi.span`
   shrink-0
   ${{
     tone: {
-      good: `text-emerald-600 dark:text-emerald-400`,
+      good: `text-[#44806a] dark:text-[#86bda8]`,
       note: `text-amber-600 dark:text-amber-400`,
-      info: `text-sky-600 dark:text-sky-400`,
-      approved: `text-blue-600 dark:text-blue-400`,
+      info: `text-muted`,
+      approved: `text-muted`,
     },
   }}
 `;
 
 const DisclosureBox = tiwi.div`
-  mt-4
-  rounded-xl
-  border
-  border-stone-200
-  bg-stone-50
-  p-3.5
-  dark:border-zinc-800
-  dark:bg-zinc-950/60
+  mt-5
+  bg-wash
+  rounded-lg
+  p-4
 `;
 
 const DetailList = tiwi.dl`
-  mt-4
+  mt-3
   divide-y
-  divide-stone-100
-  dark:divide-zinc-800
-  text-sm
+  divide-rule
+  text-[13px]
 `;
 
 const DetailRow = tiwi.div`
   flex
-  items-center
+  items-baseline
   justify-between
-  gap-4
-  py-2.5
+  gap-3
+  py-3
 `;
 
 const DetailTerm = tiwi.dt`
+  max-w-[48%]
   shrink-0
-  text-zinc-500
-  dark:text-zinc-400
+  text-muted
 `;
 
 const DetailVal = tiwi.dd`
   min-w-0
   font-medium
-  text-zinc-900
-  dark:text-zinc-100
+  text-ink
   text-right
-  truncate
 `;
 
 const ExtLinkBtn = tiwi.a`
@@ -735,66 +419,44 @@ const ExtLinkBtn = tiwi.a`
   justify-between
   gap-2
   w-full
-  whitespace-nowrap
-  rounded-xl
-  border
-  border-stone-200
-  px-3.5
-  py-2.5
-  text-sm
+  rounded-md
+  py-2
+  text-[13px]
   font-medium
-  text-zinc-800
-  hover:bg-stone-50
-  dark:border-zinc-800
-  dark:text-zinc-200
-  dark:hover:bg-zinc-800/70
+  hover:text-accent
   transition-colors
   [&_svg]:shrink-0
 `;
 
 const ActionLinkBtn = tiwi(ButtonBase)`
-  justify-between
+  justify-between!
   gap-2
   w-full
-  whitespace-nowrap
-  rounded-xl
-  border
-  border-stone-200
-  px-3.5
-  py-2.5
-  text-sm
+  rounded-md
+  py-2
+  text-[13px]
   font-medium
-  text-zinc-800
-  hover:bg-stone-50
-  dark:border-zinc-800
-  dark:text-zinc-200
-  dark:hover:bg-zinc-800/70
+  hover:text-accent
   [&_svg]:shrink-0
 `;
 
 const LicenseDetailBtn = tiwi(ButtonBase)`
   max-w-full
-  gap-1.5
+  gap-1
   rounded-sm
   font-medium
-  text-coral-600
-  hover:text-coral-700
+  hover:text-accent
   underline
-  decoration-coral-600/35
-  underline-offset-3
-  dark:text-coral-400
-  dark:hover:text-coral-300
-  dark:decoration-coral-400/35
+  decoration-rule
+  underline-offset-4
 `;
 
 const ModalCard = tiwi.div`
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  p-4
-  dark:border-zinc-800
-  dark:bg-zinc-900
+  border-t
+  border-rule
+  pt-4
+  first:border-0
+  first:pt-0
 `;
 
 interface SpdxLicenseMeta {
@@ -854,7 +516,8 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     name: "GNU General Public License v2.0",
     spdxId: "GPL-2.0-only",
     category: "Strong Copyleft",
-    summary: "A strong copyleft license ensuring the software and its derivatives stay open-source.",
+    summary:
+      "A strong copyleft license ensuring the software and its derivatives stay open-source.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
       "Distributed modifications or derivative works must also be licensed under GPL-2.0 with source code available.",
@@ -865,7 +528,8 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     name: "GNU General Public License v2.0",
     spdxId: "GPL-2.0-only",
     category: "Strong Copyleft",
-    summary: "A strong copyleft license ensuring the software and its derivatives stay open-source.",
+    summary:
+      "A strong copyleft license ensuring the software and its derivatives stay open-source.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
       "Distributed modifications or derivative works must also be licensed under GPL-2.0 with source code available.",
@@ -876,7 +540,8 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     name: "GNU General Public License v3.0",
     spdxId: "GPL-3.0-only",
     category: "Strong Copyleft",
-    summary: "A strong copyleft license with explicit patent protection and user-freedom safeguards.",
+    summary:
+      "A strong copyleft license with explicit patent protection and user-freedom safeguards.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
       "Distributed modifications or derivative works must be shared under GPL-3.0 with full source code.",
@@ -887,7 +552,8 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     name: "GNU Affero General Public License v3.0",
     spdxId: "AGPL-3.0-only",
     category: "Network Copyleft",
-    summary: "A strong copyleft license based on GPLv3 that also applies when run as a network service.",
+    summary:
+      "A strong copyleft license based on GPLv3 that also applies when run as a network service.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
       "Distributed derivatives—and modified versions hosted over a network—must provide full source code under AGPLv3.",
@@ -898,7 +564,8 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     name: "GNU Affero General Public License v3.0 or later",
     spdxId: "AGPL-3.0-or-later",
     category: "Network Copyleft",
-    summary: "A strong network copyleft license allowing compliance with AGPLv3 or any future version.",
+    summary:
+      "A strong network copyleft license allowing compliance with AGPLv3 or any future version.",
     points: [
       "Free to run, inspect source code, modify, and share the software.",
       "Distributed derivatives—and modified versions hosted over a network—must provide full source code under AGPLv3+.",
@@ -906,6 +573,19 @@ const SPDX_LICENSE_SUMMARIES: Record<string, SpdxLicenseMeta> = {
     ],
   },
 };
+
+function ReleaseNotes({notes}: {notes: readonly string[]}) {
+  if (notes.length === 0) return null;
+
+  return (
+    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-700 marker:text-zinc-400 dark:text-zinc-300">
+      {notes.map((line, index) => (
+        // Some upstream feeds already include a bullet in each line.
+        <li key={index}>{line.replace(/^•\s*/, "")}</li>
+      ))}
+    </ul>
+  );
+}
 
 interface AppDetailContentProps {
   readonly app: CatalogApp;
@@ -919,12 +599,7 @@ function AppDetailPage() {
   return <AppDetailContent key={data.app.id} {...data} />;
 }
 
-function AppDetailContent({
-  app,
-  publisherSlug,
-  siblingApps,
-  similarApps,
-}: AppDetailContentProps) {
+function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDetailContentProps) {
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
   const localCurrency = useLocalCurrency(locale);
@@ -958,20 +633,18 @@ function AppDetailContent({
   const localizedTierSummary = TIER_SUMMARIES[app.validation.badge]
     ? i18n._(TIER_SUMMARIES[app.validation.badge])
     : app.validation.tier_summary;
-  const localizedDisclosures = (app.validation.disclosures ?? []).map(
-    (code, idx) => {
-      const detail = DISCLOSURE_DETAILS[code];
-      if (detail) {
-        return {code, title: i18n._(detail.title), reason: i18n._(detail.reason)};
-      }
-      const fallbackTitle = code
-        .split("-")
-        .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
-        .join(" ");
-      const fallbackReason = app.validation.disclosure_notes[idx] ?? fallbackTitle;
-      return {code, title: fallbackTitle, reason: fallbackReason};
+  const localizedDisclosures = (app.validation.disclosures ?? []).map((code, idx) => {
+    const detail = DISCLOSURE_DETAILS[code];
+    if (detail) {
+      return {code, title: i18n._(detail.title), reason: i18n._(detail.reason)};
     }
-  );
+    const fallbackTitle = code
+      .split("-")
+      .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
+      .join(" ");
+    const fallbackReason = app.validation.disclosure_notes[idx] ?? fallbackTitle;
+    return {code, title: fallbackTitle, reason: fallbackReason};
+  });
   const developerApproved = app.validation.developer_approved ?? null;
   const currentLangName = LOCALE_LABELS[locale];
   const appName = app.name;
@@ -1004,7 +677,7 @@ function AppDetailContent({
   const showHeaderAgeChip = Boolean(ageBracketLabel && (isGameApp || ageBracket >= 12));
 
   return (
-    <Page>
+    <Page layout="detail">
       <BackLink to="/">
         <ArrowLeft size={15} />
         <span>
@@ -1012,7 +685,7 @@ function AppDetailContent({
         </span>
       </BackLink>
 
-      <HeaderCard>
+      <section>
         <HeaderTop>
           <AppIdentity>
             <AppIcon src={app.icon_path} name={app.name} size="lg" />
@@ -1023,7 +696,7 @@ function AppDetailContent({
                   <Link
                     to="/tiers/$tier"
                     params={{tier: app.validation.badge}}
-                    className="inline-flex rounded-full hover:opacity-85 transition-opacity"
+                    className="inline-flex hover:underline underline-offset-4"
                   >
                     <TierBadge tier={app.validation.badge} size="md" />
                   </Link>
@@ -1061,112 +734,106 @@ function AppDetailContent({
                 {app.latest_release?.version ? (
                   <>
                     {" · "}
-                    <span className="font-mono text-xs" title={`v${app.latest_release.version}`}>
+                    <span className="text-[13px]" title={`v${app.latest_release.version}`}>
                       v{formatShortVersion(app.latest_release.version)}
                     </span>
                   </>
                 ) : null}
               </p>
               <AppSummary>{activeSummary}</AppSummary>
-              <BadgesRow>
-                <Link
-                  to="/categories/$category"
-                  params={{category: toCategorySlug(categoryKey)}}
-                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 hover:bg-stone-200/80 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors"
-                >
-                  {localizedCategory}
-                </Link>
-                {includedCount > 0 ? (
-                  <BundleChipLink href="#included-apps">
-                    <Layers size={12} />
-                    <span>
-                      <Plural
-                        value={includedCount}
-                        one="Includes # app"
-                        other="Includes # apps"
-                      />
-                    </span>
-                  </BundleChipLink>
-                ) : null}
-                {app.pricing ? (
-                  <PricingChipLink href="#pricing" $paid={!app.pricing.free_tier}>
-                    <Tag size={12} />
-                    <span>{getPricingTagLabel(i18n, app.pricing)}</span>
-                  </PricingChipLink>
-                ) : null}
-                {showHeaderAgeChip && ageBracketLabel ? (
-                  <button
-                    type="button"
-                    onClick={() => setAgeRatingModalOpen(true)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-zinc-700 hover:bg-stone-200/80 hover:text-zinc-950 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 transition-colors"
-                    title={t`View age rating details`}
-                  >
-                    {ageBracketLabel}
-                  </button>
-                ) : null}
-                {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
-                  <OfflineChip>
-                    <Languages size={12} />
-                    <span>
-                      <Trans>Supports {currentLangName}</Trans>
-                    </span>
-                  </OfflineChip>
-                ) : null}
-                {!app.network_access ? (
-                  <OfflineChip>
-                    <WifiOff size={12} />
-                    <span>
-                      <Trans>Works offline</Trans>
-                    </span>
-                  </OfflineChip>
-                ) : null}
-                {app.arches.map((arch) => (
-                  <MetaChip key={arch}>
-                    <Cpu size={12} />
-                    <span>{arch === "aarch64" ? "ARM64" : arch}</span>
-                  </MetaChip>
-                ))}
-                {installsCompact && installsFormatted ? (
-                  <MetaChip title={t`${installsFormatted} installs in the last 30 days`}>
-                    <Download size={12} />
-                    <span className="font-mono">
-                      <Trans>{installsCompact} installs / 30d</Trans>
-                    </span>
-                  </MetaChip>
-                ) : null}
-                {app.github_stars !== null && app.github_repo ? (
-                  <StarChipLink
-                    href={`https://github.com/${app.github_repo}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={`${app.github_repo} · ${app.github_stars.toLocaleString()} GitHub stars`}
-                  >
-                    <Star size={12} className="fill-amber-400 text-amber-500 dark:text-amber-400" />
-                    <span className="font-mono">{formatStarCount(app.github_stars)}</span>
-                  </StarChipLink>
-                ) : null}
-                {licenseLabel ? (
-                  <LicenseChipBtn
-                    type="button"
-                    onClick={() => setLicenseModalOpen(true)}
-                    title={t`View license`}
-                  >
-                    <Scale size={12} />
-                    <span>{licenseLabel}</span>
-                  </LicenseChipBtn>
-                ) : null}
-              </BadgesRow>
             </div>
           </AppIdentity>
 
-          <HeaderActions>
-            <InstallSplitButton app={app} />
-          </HeaderActions>
+          <InstallSplitButton app={app} />
         </HeaderTop>
-      </HeaderCard>
+        <MetaBar>
+          <Link
+            to="/categories/$category"
+            params={{category: toCategorySlug(categoryKey)}}
+            className="cursor-pointer transition-colors"
+          >
+            {localizedCategory}
+          </Link>
+          {includedCount > 0 ? (
+            <a href="#included-apps">
+              <Layers size={12} />
+              <span>
+                <Plural value={includedCount} one="Includes # app" other="Includes # apps" />
+              </span>
+            </a>
+          ) : null}
+          {app.pricing ? (
+            <a href="#pricing">
+              <Tag size={12} />
+              <span>{getPricingTagLabel(i18n, app.pricing)}</span>
+            </a>
+          ) : null}
+          {showHeaderAgeChip && ageBracketLabel ? (
+            <button
+              type="button"
+              onClick={() => setAgeRatingModalOpen(true)}
+              className="cursor-pointer transition-colors"
+              title={t`View age rating details`}
+            >
+              {ageBracketLabel}
+            </button>
+          ) : null}
+          {locale !== "en" && appSupportsLocale(app.languages, locale) ? (
+            <span>
+              <Languages size={12} />
+              <span>
+                <Trans>Supports {currentLangName}</Trans>
+              </span>
+            </span>
+          ) : null}
+          {!app.network_access ? (
+            <span>
+              <WifiOff size={12} />
+              <span>
+                <Trans>Works offline</Trans>
+              </span>
+            </span>
+          ) : null}
+          {app.arches.map((arch) => (
+            <span key={arch}>
+              <Cpu size={12} />
+              <span>{arch === "aarch64" ? "ARM64" : arch}</span>
+            </span>
+          ))}
+          {installsCompact && installsFormatted ? (
+            <span title={t`${installsFormatted} installs in the last 30 days`}>
+              <Download size={12} />
+              <span className="font-mono">
+                <Trans>{installsCompact} installs / 30d</Trans>
+              </span>
+            </span>
+          ) : null}
+          {app.github_stars !== null && app.github_repo ? (
+            <a
+              href={`https://github.com/${app.github_repo}`}
+              target="_blank"
+              rel="noreferrer"
+              title={`${app.github_repo} · ${app.github_stars.toLocaleString()} GitHub stars`}
+            >
+              <Star size={12} />
+              <span className="font-mono">{formatStarCount(app.github_stars)}</span>
+            </a>
+          ) : null}
+          {licenseLabel ? (
+            <ButtonBase
+              type="button"
+              onClick={() => setLicenseModalOpen(true)}
+              title={t`View license`}
+            >
+              <Scale size={12} />
+              <span>{licenseLabel}</span>
+            </ButtonBase>
+          ) : null}
+        </MetaBar>
+      </section>
 
       <MainLayout>
-        <div className="space-y-6 min-w-0">
+        <div className="min-w-0 space-y-9">
           <ScreenshotGallery
             key={app.id}
             appId={app.id}
@@ -1176,9 +843,9 @@ function AppDetailContent({
           />
 
           {app.why_flatport ? (
-            <WhyFlatportCard>
+            <WhyFlatport>
               <div className="flex items-center gap-2">
-                <Sparkles size={15} className="shrink-0 text-coral-600 dark:text-coral-400" />
+                <img src="/repo.svg" alt="" className="-ml-0.5 size-5" />
                 <h2 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
                   <Trans>Why Flatport</Trans>
                 </h2>
@@ -1186,11 +853,11 @@ function AppDetailContent({
               <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
                 {app.why_flatport_i18n?.[locale] ?? app.why_flatport}
               </p>
-            </WhyFlatportCard>
+            </WhyFlatport>
           ) : null}
 
           {includedCount > 0 ? (
-            <SectionCard id="included-apps" className="scroll-mt-24">
+            <Section id="included-apps" className="scroll-mt-24">
               <IncludedAppsHeader>
                 <SectionTitle>
                   <Trans>Included in this package</Trans>
@@ -1212,292 +879,265 @@ function AppDetailContent({
                   const subSummary = subApp.summaries[locale] ?? subApp.summary;
                   return (
                     <IncludedAppTile key={subApp.id}>
-                      <AppIcon
-                        src={subApp.icon_path || app.icon_path}
-                        name={subName}
-                        size="sm"
-                      />
+                      <AppIcon src={subApp.icon_path || app.icon_path} name={subName} size="sm" />
                       <div className="min-w-0 flex-1">
                         <IncludedAppName>{subName}</IncludedAppName>
-                        {subSummary ? (
-                          <IncludedAppSummary>{subSummary}</IncludedAppSummary>
-                        ) : null}
+                        {subSummary ? <IncludedAppSummary>{subSummary}</IncludedAppSummary> : null}
                       </div>
                     </IncludedAppTile>
                   );
                 })}
               </IncludedAppsGrid>
-            </SectionCard>
+            </Section>
           ) : null}
 
-          {app.pricing && app.pricing.plans.length > 0 ? (() => {
-            const planCount = app.pricing.plans.length;
-            const activeCurrency = resolveActivePlanCurrency(
-              app.pricing.plans,
-              localCurrency,
-            );
-            return (
-            <SectionCard id="pricing" className="scroll-mt-24">
-              <PricingHeaderRow>
-                <PricingTitleGroup>
-                  <SectionTitle>
-                    <Trans>Pricing</Trans>
-                  </SectionTitle>
-                  <PricingModelPill $paid={!app.pricing.free_tier}>
-                    {getPricingTagLabel(i18n, app.pricing)}
-                  </PricingModelPill>
-                </PricingTitleGroup>
-                {app.pricing.url ? (
-                  <a
-                    href={app.pricing.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
-                  >
-                    <span>
-                      <Trans>Official pricing</Trans>
-                    </span>
-                    <ExternalLink size={12} />
-                  </a>
-                ) : null}
-              </PricingHeaderRow>
-
-              <PricingGrid
-                $one={planCount === 1}
-                $two={planCount === 2 || planCount >= 4}
-                $three={planCount === 3}
-              >
-                {app.pricing.plans.map((plan, planIdx) => {
-                  const planSummary = plan.summary_i18n?.[locale] ?? plan.summary;
-                  const price = formatPlanPrimaryPrice(
-                    i18n,
-                    plan,
-                    localCurrency,
-                    activeCurrency,
-                    locale,
-                  );
-                  return (
-                    <PricingPlanTile key={`${plan.name}-${planIdx}`}>
-                      <PricingPlanName>
-                        {plan.is_free && plan.name === "Free" ? (
-                          <Trans>Free</Trans>
-                        ) : (
-                          plan.name
-                        )}
-                      </PricingPlanName>
-                      <PricingAmountBlock>
-                        <PricingAmountRow>
-                          {price.prefix ? (
-                            <PricingAmountPrefix>{price.prefix}</PricingAmountPrefix>
-                          ) : null}
-                          <PricingAmountValue>{price.amount}</PricingAmountValue>
-                          {price.suffix ? (
-                            <PricingAmountSuffix>{price.suffix}</PricingAmountSuffix>
-                          ) : null}
-                        </PricingAmountRow>
-                      </PricingAmountBlock>
-                      {planSummary ? (
-                        <>
-                          <PricingDivider />
-                          <PricingPlanSummary>{planSummary}</PricingPlanSummary>
-                        </>
+          {app.pricing && app.pricing.plans.length > 0
+            ? (() => {
+                const planCount = app.pricing.plans.length;
+                const activeCurrency = resolveActivePlanCurrency(app.pricing.plans, localCurrency);
+                return (
+                  <Section id="pricing" className="scroll-mt-24">
+                    <PricingHeaderRow>
+                      <PricingTitleGroup>
+                        <SectionTitle>
+                          <Trans>Pricing</Trans>
+                        </SectionTitle>
+                        <PricingModel>{getPricingTagLabel(i18n, app.pricing)}</PricingModel>
+                      </PricingTitleGroup>
+                      {app.pricing.url ? (
+                        <a
+                          href={app.pricing.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
+                        >
+                          <span>
+                            <Trans>Official pricing</Trans>
+                          </span>
+                          <ExternalLink size={12} />
+                        </a>
                       ) : null}
-                    </PricingPlanTile>
-                  );
-                })}
-              </PricingGrid>
+                    </PricingHeaderRow>
 
-              <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-                <Trans>
-                  Official listed pricing; final price may vary by region or tax.
-                </Trans>
-              </p>
-            </SectionCard>
-            );
-          })() : null}
+                    <PricingGrid
+                      $one={planCount === 1}
+                      $two={planCount === 2 || planCount >= 4}
+                      $three={planCount === 3}
+                    >
+                      {app.pricing.plans.map((plan, planIdx) => {
+                        const planSummary = plan.summary_i18n?.[locale] ?? plan.summary;
+                        const price = formatPlanPrimaryPrice(
+                          i18n,
+                          plan,
+                          localCurrency,
+                          activeCurrency,
+                          locale,
+                        );
+                        return (
+                          <PricingPlanTile key={`${plan.name}-${planIdx}`}>
+                            <PricingPlanName>
+                              {plan.is_free && plan.name === "Free" ? (
+                                <Trans>Free</Trans>
+                              ) : (
+                                plan.name
+                              )}
+                            </PricingPlanName>
+                            <PricingAmountBlock>
+                              <PricingAmountRow>
+                                {price.prefix ? (
+                                  <PricingAmountPrefix>{price.prefix}</PricingAmountPrefix>
+                                ) : null}
+                                <PricingAmountValue>{price.amount}</PricingAmountValue>
+                                {price.suffix ? (
+                                  <PricingAmountSuffix>{price.suffix}</PricingAmountSuffix>
+                                ) : null}
+                              </PricingAmountRow>
+                            </PricingAmountBlock>
+                            {planSummary ? (
+                              <>
+                                <PricingPlanSummary>{planSummary}</PricingPlanSummary>
+                              </>
+                            ) : null}
+                          </PricingPlanTile>
+                        );
+                      })}
+                    </PricingGrid>
 
-          <SectionCard>
+                    <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                      <Trans>Official listed pricing; final price may vary by region or tax.</Trans>
+                    </p>
+                  </Section>
+                );
+              })()
+            : null}
+
+          <Section>
             <SectionTitle>
               <Trans>About {appName}</Trans>
             </SectionTitle>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <div className="mt-4 space-y-4 text-[15px] leading-[1.75] text-zinc-700 dark:text-zinc-300">
               {activeDescription.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
-          </SectionCard>
+          </Section>
 
           {app.system_requirements &&
-          (app.system_requirements.minimum || app.system_requirements.recommended) ? (() => {
-            const sysReq = app.system_requirements;
-            const sysReqNote = sysReq.note_i18n?.[locale] ?? sysReq.note;
-            const tiers = [
-              ...(sysReq.minimum ? [{key: "minimum" as const, data: sysReq.minimum}] : []),
-              ...(sysReq.recommended
-                ? [{key: "recommended" as const, data: sysReq.recommended}]
-                : []),
-            ];
-            return (
-              <SectionCard id="system-requirements" className="scroll-mt-24">
-                <SectionTitle>
-                  <Trans>System Requirements</Trans>
-                </SectionTitle>
-                <SpecsGrid>
-                  {tiers.map(({key, data}) => (
-                    <SpecCard key={key}>
-                      <SpecCardTitle>
-                        {key === "minimum" ? (
-                          <Trans>Minimum</Trans>
-                        ) : (
-                          <Trans>Recommended</Trans>
-                        )}
-                      </SpecCardTitle>
-                      <SpecList>
-                        {data.cpu ? (
-                          <SpecItem>
-                            <SpecLabel>
-                              <Trans>Processor</Trans>
-                            </SpecLabel>
-                            <SpecValue>{data.cpu}</SpecValue>
-                          </SpecItem>
-                        ) : null}
-                        {data.ram ? (
-                          <SpecItem>
-                            <SpecLabel>
-                              <Trans>Memory</Trans>
-                            </SpecLabel>
-                            <SpecValue>{data.ram}</SpecValue>
-                          </SpecItem>
-                        ) : null}
-                        {data.gpu ? (
-                          <SpecItem>
-                            <SpecLabel>
-                              <Trans>Graphics</Trans>
-                            </SpecLabel>
-                            <SpecValue>{data.gpu}</SpecValue>
-                          </SpecItem>
-                        ) : null}
-                        {data.storage ? (
-                          <SpecItem>
-                            <SpecLabel>
-                              <Trans>Storage</Trans>
-                            </SpecLabel>
-                            <SpecValue>{data.storage}</SpecValue>
-                          </SpecItem>
-                        ) : null}
-                      </SpecList>
-                    </SpecCard>
-                  ))}
-                </SpecsGrid>
-                {sysReqNote ? (
-                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-                    {sysReqNote}
-                  </p>
-                ) : null}
-              </SectionCard>
-            );
-          })() : null}
-
-          {latestRelease ? (() => {
-            const latestNotes =
-              latestRelease.notes_i18n?.[locale]?.length
-                ? latestRelease.notes_i18n[locale]
-                : latestRelease.notes;
-            return (
-            <SectionCard>
-              <SectionTitle>
-                <Trans>Release Notes</Trans>
-              </SectionTitle>
-              <div className="mt-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                    v{latestRelease.version}
-                  </span>
-                  {latestRelease.date ? (
-                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {latestRelease.date}
-                    </span>
-                  ) : null}
-                </div>
-                {latestNotes.length > 0 ? (
-                  <ul className="mt-2 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                    {latestNotes.map((line, idx) => (
-                      <li key={idx} className="leading-relaxed">
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-
-              {olderReleases.length > 0 ? (
-                <CollapsibleRoot
-                  open={showOlderReleases}
-                  onOpenChange={setShowOlderReleases}
-                >
-                  <CollapsiblePanel>
-                    <div className="mt-4 pt-4 border-t border-stone-100 dark:border-zinc-800 divide-y divide-stone-100 dark:divide-zinc-800">
-                      {olderReleases.map((rel, relIdx) => {
-                        const relNotes =
-                          rel.notes_i18n?.[locale]?.length
-                            ? rel.notes_i18n[locale]
-                            : rel.notes;
-                        return (
-                        <div
-                          key={`${rel.version}-${rel.date}-${relIdx}`}
-                          className="py-4 first:pt-0 last:pb-0"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                              v{rel.version}
-                            </span>
-                            {rel.date ? (
-                              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                                {rel.date}
-                              </span>
+          (app.system_requirements.minimum || app.system_requirements.recommended)
+            ? (() => {
+                const sysReq = app.system_requirements;
+                const sysReqNote = sysReq.note_i18n?.[locale] ?? sysReq.note;
+                const tiers = [
+                  ...(sysReq.minimum ? [{key: "minimum" as const, data: sysReq.minimum}] : []),
+                  ...(sysReq.recommended
+                    ? [{key: "recommended" as const, data: sysReq.recommended}]
+                    : []),
+                ];
+                return (
+                  <Section id="system-requirements" className="scroll-mt-24">
+                    <SectionTitle>
+                      <Trans>System Requirements</Trans>
+                    </SectionTitle>
+                    <SpecsGrid>
+                      {tiers.map(({key, data}) => (
+                        <SpecCard key={key}>
+                          <SpecCardTitle>
+                            {key === "minimum" ? (
+                              <Trans>Minimum</Trans>
+                            ) : (
+                              <Trans>Recommended</Trans>
+                            )}
+                          </SpecCardTitle>
+                          <SpecList>
+                            {data.cpu ? (
+                              <SpecItem>
+                                <SpecLabel>
+                                  <Trans>Processor</Trans>
+                                </SpecLabel>
+                                <SpecValue>{data.cpu}</SpecValue>
+                              </SpecItem>
                             ) : null}
-                          </div>
-                          {relNotes.length > 0 ? (
-                            <ul className="mt-2 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                              {relNotes.map((line, idx) => (
-                                <li key={idx} className="leading-relaxed">
-                                  {line}
-                                </li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </div>
-                        );
-                      })}
-                    </div>
-                  </CollapsiblePanel>
+                            {data.ram ? (
+                              <SpecItem>
+                                <SpecLabel>
+                                  <Trans>Memory</Trans>
+                                </SpecLabel>
+                                <SpecValue>{data.ram}</SpecValue>
+                              </SpecItem>
+                            ) : null}
+                            {data.gpu ? (
+                              <SpecItem>
+                                <SpecLabel>
+                                  <Trans>Graphics</Trans>
+                                </SpecLabel>
+                                <SpecValue>{data.gpu}</SpecValue>
+                              </SpecItem>
+                            ) : null}
+                            {data.storage ? (
+                              <SpecItem>
+                                <SpecLabel>
+                                  <Trans>Storage</Trans>
+                                </SpecLabel>
+                                <SpecValue>{data.storage}</SpecValue>
+                              </SpecItem>
+                            ) : null}
+                          </SpecList>
+                        </SpecCard>
+                      ))}
+                    </SpecsGrid>
+                    {sysReqNote ? (
+                      <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{sysReqNote}</p>
+                    ) : null}
+                  </Section>
+                );
+              })()
+            : null}
 
-                  <div className="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800">
-                    <CollapsibleTrigger>
-                      <span>
-                        {showOlderReleases ? (
-                          <Trans>Hide older releases</Trans>
-                        ) : (
-                          <Plural
-                            value={olderReleases.length}
-                            one="Show # older release"
-                            other="Show # older releases"
-                          />
-                        )}
-                      </span>
-                      {showOlderReleases ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                    </CollapsibleTrigger>
-                  </div>
-                </CollapsibleRoot>
-              ) : null}
-            </SectionCard>
-            );
-          })() : null}
+          {latestRelease
+            ? (() => {
+                const latestNotes = latestRelease.notes_i18n?.[locale]?.length
+                  ? latestRelease.notes_i18n[locale]
+                  : latestRelease.notes;
+                return (
+                  <Section>
+                    <SectionTitle>
+                      <Trans>Release Notes</Trans>
+                    </SectionTitle>
+                    <div className="mt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
+                          v{latestRelease.version}
+                        </span>
+                        {latestRelease.date ? (
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                            {latestRelease.date}
+                          </span>
+                        ) : null}
+                      </div>
+                      <ReleaseNotes notes={latestNotes} />
+                    </div>
+
+                    {olderReleases.length > 0 ? (
+                      <CollapsibleRoot open={showOlderReleases} onOpenChange={setShowOlderReleases}>
+                        <CollapsiblePanel>
+                          <div className="mt-4 pt-4 border-t border-stone-100 dark:border-zinc-800 divide-y divide-stone-100 dark:divide-zinc-800">
+                            {olderReleases.map((rel, relIdx) => {
+                              const relNotes = rel.notes_i18n?.[locale]?.length
+                                ? rel.notes_i18n[locale]
+                                : rel.notes;
+                              return (
+                                <div
+                                  key={`${rel.version}-${rel.date}-${relIdx}`}
+                                  className="py-4 first:pt-0 last:pb-0"
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
+                                      v{rel.version}
+                                    </span>
+                                    {rel.date ? (
+                                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                                        {rel.date}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                  <ReleaseNotes notes={relNotes} />
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </CollapsiblePanel>
+
+                        <div className="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800">
+                          <CollapsibleTrigger>
+                            <span>
+                              {showOlderReleases ? (
+                                <Trans>Hide older releases</Trans>
+                              ) : (
+                                <Plural
+                                  value={olderReleases.length}
+                                  one="Show # older release"
+                                  other="Show # older releases"
+                                />
+                              )}
+                            </span>
+                            {showOlderReleases ? (
+                              <ChevronUp size={15} />
+                            ) : (
+                              <ChevronDown size={15} />
+                            )}
+                          </CollapsibleTrigger>
+                        </div>
+                      </CollapsibleRoot>
+                    ) : null}
+                  </Section>
+                );
+              })()
+            : null}
         </div>
 
-        <aside className="space-y-6 min-w-0">
-          <SectionCard>
-            <div className="flex items-center justify-between gap-2">
+        <aside className="min-w-0 space-y-7 [&_h2]:text-lg">
+          <Section>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <SectionTitle>
                 <Trans>Trust &amp; Verification</Trans>
               </SectionTitle>
@@ -1538,9 +1178,13 @@ function AppDetailContent({
                 </TrustIcon>
                 <span>
                   {app.validation.sandbox === "strict" ? (
-                    <Trans>Strongest privacy protection—only accesses files you choose to open</Trans>
+                    <Trans>
+                      Strongest privacy protection—only accesses files you choose to open
+                    </Trans>
                   ) : (
-                    <Trans>Isolated sandbox, plus direct access to the specific items listed below</Trans>
+                    <Trans>
+                      Isolated sandbox, plus direct access to the specific items listed below
+                    </Trans>
                   )}
                 </span>
               </TrustItem>
@@ -1569,7 +1213,7 @@ function AppDetailContent({
                       href={developerApproved.proof_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-blue-600 hover:text-blue-700 underline decoration-blue-500/35 underline-offset-2 dark:text-blue-400 dark:hover:text-blue-300"
+                      className="font-medium underline decoration-rule underline-offset-3 hover:text-accent"
                     >
                       <Trans>View verification</Trans>
                     </a>
@@ -1590,7 +1234,9 @@ function AppDetailContent({
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                   <Info size={13} className="text-zinc-500 dark:text-zinc-400" />
                   <span>
-                    {localizedDisclosures.every((item) => item.code === "proprietary-extra-data") ? (
+                    {localizedDisclosures.every(
+                      (item) => item.code === "proprietary-extra-data",
+                    ) ? (
                       <Trans>Install Notes</Trans>
                     ) : (
                       <Trans>Reviewed Permissions &amp; Notes</Trans>
@@ -1599,10 +1245,7 @@ function AppDetailContent({
                 </div>
                 <ul className="mt-3 divide-y divide-stone-200/70 dark:divide-zinc-800/90">
                   {localizedDisclosures.map((item) => (
-                    <li
-                      key={item.code}
-                      className="py-2.5 first:pt-0 last:pb-0"
-                    >
+                    <li key={item.code} className="py-2.5 first:pt-0 last:pb-0">
                       <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                         {item.title}
                       </div>
@@ -1615,19 +1258,19 @@ function AppDetailContent({
               </DisclosureBox>
             ) : null}
 
-            <div className="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800">
+            <p className="mt-4 border-t border-rule pt-3">
               <Link
                 to="/tiers"
-                className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
+                className="text-xs font-medium text-accent hover:underline underline-offset-4"
               >
                 <Trans>Learn how Gold, Silver &amp; Compatible tiers work →</Trans>
               </Link>
-            </div>
-          </SectionCard>
+            </p>
+          </Section>
 
           {isGameApp && ageRating && ageBracketLabel ? (
-            <SectionCard>
-              <div className="flex items-center justify-between gap-2">
+            <Section>
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <SectionTitle>
                   <Trans>Age rating</Trans>
                 </SectionTitle>
@@ -1635,14 +1278,14 @@ function AppDetailContent({
                   <button
                     type="button"
                     onClick={() => setAgeRatingModalOpen(true)}
-                    className="cursor-pointer text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+                    className="cursor-pointer text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
                   >
                     <Trans>Details</Trans>
                   </button>
                 ) : null}
               </div>
               <div className="mt-3 flex items-center gap-3.5">
-                <span className="inline-flex h-12 min-w-14 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 px-2.5 font-mono text-lg font-bold tracking-tight text-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50">
+                <span className="inline-flex shrink-0 items-center text-3xl font-semibold tracking-tight">
                   {ageBracketLabel}
                 </span>
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -1654,10 +1297,10 @@ function AppDetailContent({
                   {ageDescriptors.map((d) => d.label).join(" · ")}
                 </p>
               ) : null}
-            </SectionCard>
+            </Section>
           ) : null}
 
-          <SectionCard>
+          <Section>
             <SectionTitle>
               <Trans>Package Details</Trans>
             </SectionTitle>
@@ -1728,11 +1371,7 @@ function AppDetailContent({
                         {languagesCount === 1 && app.languages[0] === "en" ? (
                           <Trans>English only</Trans>
                         ) : (
-                          <Plural
-                            value={languagesCount}
-                            one="# language"
-                            other="# languages"
-                          />
+                          <Plural value={languagesCount} one="# language" other="# languages" />
                         )}
                       </span>
                     </LicenseDetailBtn>
@@ -1775,7 +1414,7 @@ function AppDetailContent({
               ) : null}
             </DetailList>
 
-            <div className="mt-5 space-y-2">
+            <div className="mt-4 border-t border-rule pt-3">
               {app.urls.homepage ? (
                 <ExtLinkBtn href={app.urls.homepage} target="_blank" rel="noreferrer">
                   <span>
@@ -1822,35 +1461,32 @@ function AppDetailContent({
                 </span>
                 <FileCheck2 size={14} className="text-zinc-400" />
               </ActionLinkBtn>
-              <ActionLinkBtn
-                type="button"
-                onClick={() => setBadgeModalOpen(true)}
-              >
+              <ActionLinkBtn type="button" onClick={() => setBadgeModalOpen(true)}>
                 <span>
                   <Trans>Embed badge</Trans>
                 </span>
                 <Code2 size={14} className="text-zinc-400" />
               </ActionLinkBtn>
             </div>
-          </SectionCard>
+          </Section>
         </aside>
       </MainLayout>
 
       {siblingApps.length > 0 ? (
         <section className="mt-12">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="section-title">
               <Trans>More by {developerName}</Trans>
             </h2>
             <Link
               to="/publishers/$slug"
               params={{slug: publisherSlug}}
-              className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
+              className="text-xs font-medium text-accent hover:underline underline-offset-4"
             >
               <Trans>View publisher page →</Trans>
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="app-grid">
             {siblingApps.slice(0, 3).map((other) => (
               <AppCard key={other.id} app={other} />
             ))}
@@ -1860,18 +1496,18 @@ function AppDetailContent({
 
       {similarApps.length > 0 ? (
         <section className="mt-12">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="section-title">
               <Trans>Similar apps</Trans>
             </h2>
             <Link
               to="/"
-              className="text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300"
+              className="text-xs font-medium text-accent hover:underline underline-offset-4"
             >
               <Trans>Browse full catalog →</Trans>
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="app-grid">
             {similarApps.map((other) => (
               <AppCard key={other.id} app={other} />
             ))}
@@ -1879,11 +1515,7 @@ function AppDetailContent({
         </section>
       ) : null}
 
-      <BuildReportModal
-        app={app}
-        open={buildReportOpen}
-        onOpenChange={setBuildReportOpen}
-      />
+      <BuildReportModal app={app} open={buildReportOpen} onOpenChange={setBuildReportOpen} />
 
       <EmbedBadgeModal
         open={badgeModalOpen}
@@ -1896,7 +1528,7 @@ function AppDetailContent({
         <Dialog open={languagesModalOpen} onOpenChange={setLanguagesModalOpen}>
           <DialogHeader>
             <div className="flex items-center gap-2.5 min-w-0">
-              <Languages size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <Languages size={18} className="shrink-0 text-muted" />
               <DialogTitle>
                 <Trans>{appName} Languages</Trans>
               </DialogTitle>
@@ -1911,9 +1543,7 @@ function AppDetailContent({
           <DialogBody>
             <div className="space-y-4">
               <DialogDescription>
-                <Trans>
-                  App interface languages included in this install ({languagesCount}).
-                </Trans>
+                <Trans>App interface languages included in this install ({languagesCount}).</Trans>
               </DialogDescription>
               <LanguageGrid>
                 {app.languages.map((code) => {
@@ -1922,11 +1552,7 @@ function AppDetailContent({
                   const showNative =
                     native.toLowerCase() !== localized.toLowerCase() && native !== code;
                   return (
-                    <LanguageTile
-                      key={code}
-                      $active={isCurrentLocale}
-                      $inactive={!isCurrentLocale}
-                    >
+                    <LanguageTile key={code} $active={isCurrentLocale}>
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-zinc-950 dark:text-zinc-50">
                           {localized}
@@ -1958,7 +1584,7 @@ function AppDetailContent({
         <Dialog open={ageRatingModalOpen} onOpenChange={setAgeRatingModalOpen}>
           <DialogHeader>
             <div className="flex items-center gap-2.5 min-w-0">
-              <ShieldCheck size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <ShieldCheck size={18} className="shrink-0 text-muted" />
               <DialogTitle>
                 <Trans>{appName} Age Rating</Trans>
               </DialogTitle>
@@ -1990,10 +1616,7 @@ function AppDetailContent({
                   </h3>
                   <ul className="space-y-2">
                     {ageDescriptors.map((item) => (
-                      <li
-                        key={item.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-stone-200/90 bg-white px-3.5 py-2.5 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                      >
+                      <li key={item.id} className="border-t border-rule py-2.5 text-sm">
                         <span>{item.label}</span>
                       </li>
                     ))}
@@ -2001,14 +1624,14 @@ function AppDetailContent({
                 </div>
               ) : (
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  <Trans>No violence, mature themes, online chat, or in-app purchases declared.</Trans>
+                  <Trans>
+                    No violence, mature themes, online chat, or in-app purchases declared.
+                  </Trans>
                 </p>
               )}
 
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                <Trans>
-                  Based on standard OARS 1.1 metadata used by Linux parental controls.
-                </Trans>
+                <Trans>Based on standard OARS 1.1 metadata used by Linux parental controls.</Trans>
               </p>
             </div>
           </DialogBody>
@@ -2021,13 +1644,10 @@ function AppDetailContent({
       ) : null}
 
       {licenseLabel ? (
-        <Dialog
-          open={licenseModalOpen}
-          onOpenChange={setLicenseModalOpen}
-        >
+        <Dialog open={licenseModalOpen} onOpenChange={setLicenseModalOpen}>
           <DialogHeader>
             <div className="flex items-center gap-2.5 min-w-0">
-              <Scale size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+              <Scale size={18} className="shrink-0 text-muted" />
               <DialogTitle>
                 <Trans>{appName} License</Trans>
               </DialogTitle>
@@ -2074,7 +1694,7 @@ function AppDetailContent({
                             >
                               <Check
                                 size={14}
-                                className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                                className="mt-0.5 shrink-0 text-[#44806a] dark:text-[#86bda8]"
                               />
                               <span>{point}</span>
                             </li>
@@ -2087,7 +1707,7 @@ function AppDetailContent({
                         href={spdxUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-coral-600 hover:text-coral-700 dark:text-coral-400 dark:hover:text-coral-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
                       >
                         <span>
                           <Trans>View full SPDX license text</Trans>
@@ -2115,7 +1735,9 @@ function AppDetailContent({
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                     <Trans>
-                      This application is proprietary software distributed under the vendor&apos;s official terms and license agreement. Source code is not publicly licensed for modification or redistribution.
+                      This application is proprietary software distributed under the vendor&apos;s
+                      official terms and license agreement. Source code is not publicly licensed for
+                      modification or redistribution.
                     </Trans>
                   </p>
                   {licenseInfo.url ? (

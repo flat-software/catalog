@@ -17,10 +17,8 @@ export const CollapsibleTrigger = tiwi(BaseCollapsible.Trigger)`
   rounded-md
   text-sm
   font-medium
-  text-coral-600
-  hover:text-coral-700
-  dark:text-coral-400
-  dark:hover:text-coral-300
+  text-ink
+  hover:text-accent
   focus-visible:outline-2
   focus-visible:outline-offset-2
   focus-visible:outline-coral-500

@@ -4,26 +4,21 @@ import type {FC} from "react";
 import tiwi from "tiwi";
 
 const FooterShell = tiwi.footer`
-  mt-20
+  mt-16
+  sm:mt-24
   border-t
-  border-stone-200
-  bg-stone-100/60
-  dark:border-zinc-800/80
-  dark:bg-zinc-900/50
+  border-rule
 `;
 
 const Inner = tiwi.div`
-  mx-auto
+  page-width
   flex
-  max-w-6xl
   flex-col
   gap-6
-  px-4
   py-10
-  sm:flex-row
-  sm:items-center
-  sm:justify-between
-  sm:px-6
+  lg:flex-row
+  lg:items-center
+  lg:justify-between
 `;
 
 const BrandCol = tiwi.div`
@@ -42,8 +37,7 @@ const BrandRow = tiwi.div`
 
 const SubText = tiwi.p`
   text-xs
-  text-zinc-500
-  dark:text-zinc-400
+  text-muted
 `;
 
 const LinksRow = tiwi.div`
@@ -51,11 +45,10 @@ const LinksRow = tiwi.div`
   flex-wrap
   items-center
   gap-x-5
-  gap-y-2
-  text-xs
+  gap-y-3
+  text-[13px]
   font-medium
-  text-zinc-600
-  dark:text-zinc-400
+  text-muted
 `;
 
 const FooterLink = tiwi(Link)`

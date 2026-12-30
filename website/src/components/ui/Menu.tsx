@@ -20,12 +20,12 @@ export const MenuPopup = tiwi(BaseMenu.Popup)`
   max-w-[calc(100vw-2rem)]
   origin-(--transform-origin)
   overflow-hidden
-  rounded-xl
+  rounded-[10px]
   border
   border-stone-200/90
   bg-white/95
   p-1
-  shadow-lg
+  shadow-dialog
   backdrop-blur-md
   outline-none
   transition-[transform,opacity]
@@ -39,7 +39,6 @@ export const MenuPopup = tiwi(BaseMenu.Popup)`
   data-ending-style:ease-in
   dark:border-zinc-800
   dark:bg-zinc-900/95
-  dark:shadow-[0_14px_38px_rgba(0,0,0,0.5)]
 `;
 
 export const MenuItem = tiwi(BaseMenu.Item)`
@@ -47,7 +46,7 @@ export const MenuItem = tiwi(BaseMenu.Item)`
   w-full
   items-center
   gap-2.5
-  rounded-lg
+  rounded-md
   px-2.5
   py-2
   text-[13px]

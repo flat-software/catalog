@@ -44,7 +44,7 @@ const Backdrop = tiwi(BaseDialog.Backdrop)`
     },
     tone: {
       default: `
-        bg-black/60
+        bg-zinc-950/35 dark:bg-black/60
         backdrop-blur-xs
       `,
       dark: `
@@ -76,20 +76,17 @@ const Popup = tiwi(PopupBase)`
   -translate-x-1/2
   -translate-y-1/2
   flex
-  max-h-[85vh]
-  w-[calc(100vw-2rem)]
-  max-w-2xl
+  max-h-[88dvh]
+  w-[calc(100vw-1.5rem)]
+  max-w-xl
   flex-col
   overflow-hidden
   rounded-2xl
-  border
-  border-stone-200
-  bg-white
-  text-zinc-900
-  shadow-2xl
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-100
+  bg-panel
+  text-ink
+  shadow-dialog
+  ring-1
+  ring-rule
 `;
 
 const BarePopup = tiwi(PopupBase)`
@@ -106,21 +103,20 @@ export const DialogHeader = tiwi.div`
   flex
   items-center
   justify-between
-  gap-4
-  border-b
-  border-stone-200
-  px-5
-  py-4
-  dark:border-zinc-800
+  gap-3
+  px-4
+  sm:px-6
+  pt-5
+  pb-3
 `;
 
 export const DialogBody = tiwi.div`
   flex-1
   overflow-y-auto
-  bg-stone-50/60
-  px-5
-  py-4
-  dark:bg-zinc-950/40
+  overscroll-contain
+  px-4
+  sm:px-6
+  pb-6
 `;
 
 export const DialogFooter = tiwi.div`
@@ -128,26 +124,23 @@ export const DialogFooter = tiwi.div`
   justify-end
   gap-2
   border-t
-  border-stone-200
-  px-5
+  border-rule
+  px-4
+  sm:px-6
   py-3
-  dark:border-zinc-800
 `;
 
 export const DialogTitle = tiwi(BaseDialog.Title)`
-  truncate
-  text-base
+  text-lg
+  leading-tight
   font-semibold
   tracking-tight
-  text-zinc-950
-  dark:text-zinc-50
 `;
 
 export const DialogDescription = tiwi(BaseDialog.Description)`
   text-sm
   leading-relaxed
-  text-zinc-600
-  dark:text-zinc-300
+  text-muted
 `;
 
 //

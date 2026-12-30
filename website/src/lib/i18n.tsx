@@ -7,7 +7,6 @@ import {
   type ReactNode,
   useCallback,
   useContext,
-  useEffect,
   useRef,
   useState,
 } from "react";
@@ -177,11 +176,13 @@ function detectBrowserLocale(): Locale {
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  initializeLocale: () => void;
 }
 
 const LocaleContext = createContext<LocaleContextValue>({
   locale: "en",
   setLocale: () => {},
+  initializeLocale: () => {},
 });
 
 export const LocaleProvider: FC<{children: ReactNode}> = ({children}) => {
@@ -205,7 +206,10 @@ export const LocaleProvider: FC<{children: ReactNode}> = ({children}) => {
     }
   }, []);
 
-  useEffect(() => {
+  const initialized = useRef(false);
+  const initializeLocale = useCallback(() => {
+    if (initialized.current || requestIdRef.current !== 0) return;
+    initialized.current = true;
     let initial: Locale = "en";
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
@@ -233,7 +237,7 @@ export const LocaleProvider: FC<{children: ReactNode}> = ({children}) => {
 
   return (
     <I18nProvider i18n={i18n}>
-      <LocaleContext.Provider value={{locale, setLocale}}>
+      <LocaleContext.Provider value={{locale, setLocale, initializeLocale}}>
         {children}
       </LocaleContext.Provider>
     </I18nProvider>

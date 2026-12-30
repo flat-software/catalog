@@ -32,14 +32,10 @@ interface BuildReportModalProps {
   readonly onOpenChange: (open: boolean) => void;
 }
 
-const ArchCard = tiwi.div`
-  rounded-xl
-  border
-  border-stone-200
-  bg-white
-  p-4
-  dark:border-zinc-800
-  dark:bg-zinc-900
+const ArchSection = tiwi.div`
+  border-t
+  border-rule
+  pt-5
 `;
 
 const ArchHeader = tiwi.div`
@@ -56,42 +52,22 @@ const ArchTitleGroup = tiwi.div`
   gap-2
 `;
 
-const ArchPill = tiwi.span`
+const ArchLabel = tiwi.span`
   inline-flex
-  shrink-0
   items-center
-  gap-1.5
-  whitespace-nowrap
-  rounded-full
-  bg-stone-100
-  px-2.5
-  py-0.5
+  gap-2
   font-mono
-  text-xs
+  text-sm
   font-semibold
-  text-zinc-800
-  dark:bg-zinc-800
-  dark:text-zinc-200
 `;
 
-const StatusPill = tiwi.span`
-  inline-flex
-  shrink-0
-  items-center
-  gap-1
-  whitespace-nowrap
-  rounded-full
-  px-2.5
-  py-0.5
-  text-xs
-  font-semibold
-  ring-1
-  ring-inset
+const Status = tiwi.span`
+  inline-flex items-center gap-1 text-xs font-medium
   ${{
     tone: {
-      pass: `bg-emerald-50 text-emerald-800 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30`,
-      warn: `bg-amber-50 text-amber-900 ring-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200 dark:ring-amber-400/30`,
-      fail: `bg-rose-50 text-rose-800 ring-rose-600/25 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30`,
+      pass: `text-emerald-800 dark:text-emerald-300`,
+      warn: `text-amber-900 dark:text-amber-200`,
+      fail: `text-rose-800 dark:text-rose-300`,
     },
   }}
 `;
@@ -103,36 +79,34 @@ const CheckedDate = tiwi.span`
 `;
 
 const MetaList = tiwi.dl`
-  mt-3.5
+  mt-3
   divide-y
-  divide-stone-100
-  dark:divide-zinc-800
-  text-xs
+  divide-rule
+  text-[13px]
 `;
 
 const MetaRow = tiwi.div`
   flex
+  flex-wrap
   items-center
   justify-between
-  gap-3
-  py-2
+  gap-x-3
+  gap-y-1
+  py-2.5
 `;
 
 const MetaTerm = tiwi.dt`
   shrink-0
-  text-zinc-500
-  dark:text-zinc-400
+  text-muted
 `;
 
 const MetaVal = tiwi.dd`
+  ml-auto
   flex
-  min-w-0
+  max-w-full
   items-center
-  justify-end
-  gap-1.5
+  gap-2
   font-medium
-  text-zinc-900
-  dark:text-zinc-100
 `;
 
 const CopyCommitBtn = tiwi(ButtonBase)`
@@ -154,19 +128,11 @@ const CopyCommitBtn = tiwi(ButtonBase)`
   }}
 `;
 
-const EolChip = tiwi.span`
-  inline-flex
-  shrink-0
-  items-center
-  whitespace-nowrap
-  rounded-full
-  px-2
-  py-0.5
-  text-[11px]
-  font-medium
+const SupportStatus = tiwi.span`
+  shrink-0 text-xs font-medium
   ${{
-    eol: `bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/30`,
-    ok: `bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30`,
+    eol: `text-amber-800 dark:text-amber-300`,
+    ok: `text-muted`,
   }}
 `;
 
@@ -175,14 +141,9 @@ const CheckBanner = tiwi.div`
   flex
   items-center
   gap-2
-  rounded-lg
-  bg-emerald-50/75
-  px-3
-  py-2
-  text-xs
+  text-[13px]
   font-medium
   text-emerald-800
-  dark:bg-emerald-500/10
   dark:text-emerald-300
 `;
 
@@ -202,43 +163,25 @@ const FindingsBox = tiwi.div`
 `;
 
 const ArtifactLinks = tiwi.div`
-  mt-3.5
-  pt-3
-  border-t
-  border-stone-100
-  dark:border-zinc-800
+  mt-3
   flex
   flex-wrap
   items-center
-  gap-2
+  gap-x-5
+  gap-y-2
 `;
 
 const ArtifactLink = tiwi.a`
   inline-flex
-  shrink-0
   items-center
   gap-1.5
   whitespace-nowrap
-  rounded-lg
-  border
-  border-stone-200
-  bg-stone-50/70
-  px-2.5
-  py-1.5
+  py-1
   text-xs
   font-medium
-  text-zinc-700
-  hover:border-stone-300
-  hover:bg-stone-100
-  hover:text-zinc-950
-  dark:border-zinc-800
-  dark:bg-zinc-950/60
-  dark:text-zinc-300
-  dark:hover:border-zinc-700
-  dark:hover:bg-zinc-800
-  dark:hover:text-zinc-100
+  text-ink
+  hover:text-accent
   transition-colors
-  [&_svg]:shrink-0
 `;
 
 function formatVerifiedDate(raw: string, locale: string): string {
@@ -292,7 +235,7 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogHeader>
         <div className="flex items-center gap-2.5 min-w-0">
-          <FileCheck2 size={18} className="shrink-0 text-coral-600 dark:text-coral-400" />
+          <FileCheck2 size={18} className="shrink-0 text-muted" />
           <DialogTitle>
             <Trans>Build &amp; security report</Trans>
           </DialogTitle>
@@ -327,14 +270,14 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
               const reportDownloadSize = formatByteSize(report.download_size);
 
               return (
-                <ArchCard key={`${report.arch}-${report.ostree_commit}`}>
+                <ArchSection key={`${report.arch}-${report.ostree_commit}`}>
                   <ArchHeader>
                     <ArchTitleGroup>
-                      <ArchPill>
+                      <ArchLabel>
                         <Cpu size={12} />
                         <span>{archLabel}</span>
-                      </ArchPill>
-                      <StatusPill $tone={statusTone}>
+                      </ArchLabel>
+                      <Status $tone={statusTone}>
                         {statusTone === "pass" ? (
                           <>
                             <CheckCircle2 size={12} />
@@ -357,7 +300,7 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                             </span>
                           </>
                         )}
-                      </StatusPill>
+                      </Status>
                     </ArchTitleGroup>
                     {verifiedDate ? (
                       <CheckedDate>
@@ -397,13 +340,13 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                       </MetaTerm>
                       <MetaVal>
                         <span className="truncate font-mono text-xs">{report.runtime}</span>
-                        <EolChip $eol={report.runtime_eol} $ok={!report.runtime_eol}>
+                        <SupportStatus $eol={report.runtime_eol} $ok={!report.runtime_eol}>
                           {report.runtime_eol ? (
                             <Trans>EOL</Trans>
                           ) : (
                             <Trans>Supported</Trans>
                           )}
-                        </EolChip>
+                        </SupportStatus>
                       </MetaVal>
                     </MetaRow>
 
@@ -412,13 +355,13 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                         <MetaTerm>Electron</MetaTerm>
                         <MetaVal>
                           <span className="font-mono text-xs">v{report.electron_version}</span>
-                          <EolChip $eol={report.electron_eol} $ok={!report.electron_eol}>
+                          <SupportStatus $eol={report.electron_eol} $ok={!report.electron_eol}>
                             {report.electron_eol ? (
                               <Trans>EOL</Trans>
                             ) : (
                               <Trans>Supported</Trans>
                             )}
-                          </EolChip>
+                          </SupportStatus>
                         </MetaVal>
                       </MetaRow>
                     ) : null}
@@ -516,13 +459,13 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                       </ArtifactLink>
                     ) : null}
                   </ArtifactLinks>
-                </ArchCard>
+                </ArchSection>
               );
             })
           ) : (
-            <ArchCard>
+            <ArchSection>
               <div className="flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                <ShieldCheck size={16} className="shrink-0 text-coral-600 dark:text-coral-400" />
+                <ShieldCheck size={16} className="shrink-0 text-muted" />
                 <span>
                   <Trans>Build report pending</Trans>
                 </span>
@@ -554,7 +497,7 @@ export const BuildReportModal: FC<BuildReportModalProps> = ({
                   <ExternalLink size={12} className="text-zinc-400" />
                 </ArtifactLink>
               </ArtifactLinks>
-            </ArchCard>
+            </ArchSection>
           )}
         </div>
       </DialogBody>

@@ -1,36 +1,168 @@
 @import "tailwindcss";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/inter/latin-700.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-coral-50: #fff5f2;
   --color-coral-100: #ffe8e0;
+  --color-coral-300: #ffb29e;
   --color-coral-400: #ff9478;
   --color-coral-500: #fd7c5c;
   --color-coral-600: #e45f4c;
-  --color-coral-700: #c04938;
+  --color-coral-700: #b63d2e;
+  --color-zinc-50: #fbfbfa;
+  --color-zinc-100: #f3f3f1;
+  --color-zinc-200: #e1e1df;
+  --color-zinc-300: #c7c8c8;
+  --color-zinc-400: #a1a3a5;
+  --color-zinc-500: #6c6d6e;
+  --color-zinc-600: #555657;
+  --color-zinc-700: #3e4043;
+  --color-zinc-800: #2b2d30;
+  --color-zinc-900: #1e2023;
+  --color-zinc-950: #141518;
+  --shadow-dialog: 0 20px 64px -16px rgb(0 0 0 / 25%), 0 4px 12px rgb(0 0 0 / 5%);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
 }
 
 @layer base {
   html {
-    background-color: #faf9f7;
-    color: #18181b;
+    --canvas: #faf9f6;
+    --panel: #fff;
+    --rule: #e3e1db;
+    --wash: #efeee9;
+    --ink: #202123;
+    --muted: #676863;
+    --accent: var(--color-coral-700);
     color-scheme: light;
+    background: var(--canvas);
+    color: var(--ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark {
-    background-color: #09090b;
-    color: #f4f4f5;
+    --canvas: var(--color-zinc-950);
+    --panel: var(--color-zinc-900);
+    --rule: #323438;
+    --wash: #25272a;
+    --ink: #f4f3ef;
+    --muted: #acadb0;
+    --accent: var(--color-coral-500);
     color-scheme: dark;
   }
 
   body {
-    margin: 0;
     min-height: 100vh;
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.012em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  p, dd, li {
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coral-500);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-coral-500) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-10;
+}
+
+@utility display-title {
+  @apply text-[2rem] leading-[1.12] font-semibold tracking-[-0.045em] sm:text-[2.625rem];
+}
+
+@utility section-title {
+  @apply text-xl leading-tight font-semibold tracking-[-0.035em] sm:text-[1.375rem];
+}
+
+@utility page-lead {
+  @apply mt-4 max-w-[65ch] text-base leading-relaxed text-muted sm:text-[17px];
+}
+
+@utility app-grid {
+  @apply grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+@utility list-entry {
+  @apply relative h-full border-t border-rule py-5;
+  &::before {
+    content: "";
+    @apply pointer-events-none absolute -inset-x-3 inset-y-1 -z-10 rounded-lg transition-colors;
+  }
+  &:is(:hover, :focus-within)::before,
+  :focus-visible > &::before {
+    background: var(--wash);
+  }
+}
+
+@utility action-primary {
+  @apply bg-coral-600 text-zinc-950 transition-colors hover:bg-coral-500 dark:bg-coral-500 dark:hover:bg-coral-400;
+}
+
+@layer components {
+  .catalog-filter {
+    @apply inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md
+      px-2.5 py-2 text-[13px] font-medium text-muted transition-colors hover:text-ink;
+  }
+
+  .category-list {
+    scrollbar-width: none;
+
+    .catalog-filter:hover {
+      background: var(--wash);
+    }
+
+    .is-selected {
+      @apply bg-coral-600/10 text-accent dark:bg-coral-500/10;
+    }
+  }
+
+  .tier-list .catalog-filter {
+    @apply gap-1.5 rounded-none border-b-2 border-transparent px-0;
+
+    span {
+      @apply text-xs font-normal;
+    }
+
+    &.is-selected {
+      @apply border-coral-600 text-accent;
+    }
   }
 }

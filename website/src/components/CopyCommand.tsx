@@ -12,19 +12,20 @@ interface CopyCommandProps {
 
 const Container = tiwi.div`
   flex
-  h-11
+  min-h-12
+  py-2
   min-w-0
   max-w-full
   items-center
   gap-2.5
-  rounded-xl
+  rounded-lg
   pl-3.5
   pr-1.5
   border
   ${{
     tone: {
       dark: `bg-zinc-950 border-zinc-800 text-zinc-100 dark:bg-zinc-950/90 dark:border-zinc-700`,
-      light: `bg-white border-stone-300/90 text-zinc-900 shadow-xs dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100`,
+      light: `bg-panel border-rule text-ink`,
     },
   }}
 `;
@@ -42,15 +43,13 @@ const PromptIcon = tiwi.span`
 const CodeText = tiwi.code`
   flex-1
   min-w-0
-  overflow-x-auto
-  whitespace-nowrap
+  whitespace-pre-wrap
+  [overflow-wrap:anywhere]
   font-mono
   text-xs
   sm:text-[13px]
-  leading-none
+  leading-relaxed
   select-all
-  [scrollbar-width:none]
-  [&::-webkit-scrollbar]:hidden
 `;
 
 const CopyButton = tiwi(ButtonBase)`

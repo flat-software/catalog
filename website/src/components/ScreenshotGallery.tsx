@@ -30,14 +30,7 @@ type GalleryItem =
     };
 
 const Stage = tiwi.div`
-  relative
-  overflow-hidden
-  rounded-2xl
-  border
-  border-stone-200
-  bg-zinc-950
-  shadow-sm
-  dark:border-zinc-800
+  min-w-0
 `;
 
 const StageFrame = tiwi.div`
@@ -46,9 +39,10 @@ const StageFrame = tiwi.div`
   aspect-[16/10]
   w-full
   overflow-hidden
-  bg-gradient-to-b
-  from-zinc-900
-  to-zinc-950
+  rounded-xl
+  bg-wash
+  ring-1
+  ring-rule
 `;
 
 const ScrollTrack = tiwi.div`
@@ -87,21 +81,18 @@ const VideoPosterSurface = tiwi.div`
   items-center
   justify-center
   overflow-hidden
-  bg-gradient-to-b
-  from-zinc-900
-  to-zinc-950
+  bg-zinc-950
   cursor-pointer
 `;
 
 const VideoPlayBtn = tiwi(ButtonBase)`
   z-10
-  size-16
-  sm:size-18
+  size-14
+  sm:size-17
   rounded-full
-  bg-coral-600/90
+  bg-coral-600
   text-white
-  backdrop-blur-sm
-  hover:bg-coral-600
+  hover:bg-coral-500
   hover:scale-105
   transition-[transform,background-color]
   duration-150
@@ -116,9 +107,9 @@ const TrailerBadge = tiwi.div`
   inline-flex
   items-center
   gap-1.5
-  rounded-full
-  bg-black/55
-  px-3
+  rounded-md
+  bg-black/60
+  px-2.5
   py-1.5
   text-xs
   font-medium
@@ -138,13 +129,12 @@ const ThumbPlayOverlay = tiwi.span`
 
 const ThumbPlayDot = tiwi.span`
   flex
-  size-7
+  size-6
   items-center
   justify-center
   rounded-full
-  bg-black/55
+  bg-coral-600
   text-white
-  backdrop-blur-sm
 `;
 
 const ThumbDurationChip = tiwi.span`
@@ -201,7 +191,7 @@ const NavArrow = tiwi(ButtonBase)`
   text-white
   backdrop-blur-sm
   hover:bg-black/80
-  opacity-0
+  [@media(hover:hover)]:opacity-0
   group-hover:opacity-100
   group-focus-within:opacity-100
   focus-visible:opacity-100
@@ -221,7 +211,7 @@ const ExpandButton = tiwi(ButtonBase)`
   right-3
   z-10
   gap-1.5
-  rounded-full
+  rounded-md
   bg-black/55
   px-3
   py-1.5
@@ -230,7 +220,7 @@ const ExpandButton = tiwi(ButtonBase)`
   text-white
   backdrop-blur-sm
   hover:bg-black/80
-  opacity-0
+  [@media(hover:hover)]:opacity-0
   group-hover:opacity-100
   group-focus-within:opacity-100
   focus-visible:opacity-100
@@ -239,44 +229,40 @@ const ExpandButton = tiwi(ButtonBase)`
 `;
 
 const CaptionBar = tiwi.div`
+  mt-3
   flex
   items-center
   justify-between
   gap-3
-  border-t
-  border-stone-200
-  bg-white
-  px-4
-  py-2.5
-  text-xs
-  leading-4
-  text-zinc-600
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-300
+  text-[13px]
+  leading-5
+  text-muted
 `;
 
 const ThumbStrip = tiwi.div`
   mt-3
   flex
-  gap-2.5
+  gap-2
   overflow-x-auto
-  pb-1
+  p-1
+  -mx-1
+  [scrollbar-width:thin]
 `;
 
 const ThumbButton = tiwi(ButtonBase)`
   relative
-  h-16
-  w-26
+  h-12
+  w-20
+  sm:h-14
+  sm:w-23
   shrink-0
   overflow-hidden
-  rounded-xl
-  border-2
-  bg-zinc-900
-  transition-all
+  rounded-md
+  bg-wash
+  transition-[opacity,box-shadow]
   ${{
-    active: `border-coral-600 ring-2 ring-coral-500/25`,
-    inactive: `border-stone-200 dark:border-zinc-800 opacity-75 hover:opacity-100`,
+    active: `ring-2 ring-coral-600 ring-offset-2 ring-offset-canvas`,
+    inactive: `opacity-65 hover:opacity-100`,
   }}
 `;
 
@@ -555,7 +541,7 @@ const VideoSlidePlayer: FC<VideoSlidePlayerProps> = ({
           onClick={startPlayback}
           aria-label={t`Play trailer`}
         >
-          <Play size={28} className="fill-current" />
+          <Play size={28} className="translate-x-px fill-current" />
         </VideoPlayBtn>
       </div>
     </VideoPosterSurface>
@@ -972,9 +958,9 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
           ) : null}
         </StageFrame>
         <CaptionBar>
-          <span className="truncate">{caption}</span>
+          <span className="truncate" title={caption}>{caption}</span>
           {hasMultiple ? (
-            <span className="shrink-0 font-mono text-[11px] leading-4 text-zinc-400 dark:text-zinc-500">
+            <span className="shrink-0 text-xs">
               {index + 1} / {galleryItems.length}
             </span>
           ) : null}
@@ -1125,7 +1111,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
         </LightboxTrack>
 
         <LightboxCaption onClick={(e) => e.stopPropagation()}>
-          <span className="truncate">{caption}</span>
+          <span className="truncate" title={caption}>{caption}</span>
           {hasMultiple ? (
             <span className="shrink-0 font-mono text-[11px] text-white/65">
               {index + 1} / {galleryItems.length}

@@ -25,130 +25,108 @@ const Bar = tiwi.header`
   top-0
   z-40
   border-b
-  border-stone-200/80
-  bg-[#faf9f7]/85
-  backdrop-blur-md
-  dark:border-zinc-800/80
-  dark:bg-zinc-950/85
+  border-rule
+  bg-canvas/95
+  backdrop-blur-xl
 `;
 
 const Inner = tiwi.div`
-  mx-auto
+  page-width
   flex
   h-16
-  max-w-6xl
   items-center
-  justify-between
   gap-2
-  sm:gap-3
-  lg:gap-4
-  px-4
-  sm:px-6
+  max-sm:px-3
+  md:gap-6
+  lg:gap-7
+  xl:gap-10
 `;
 
 const BrandLink = tiwi(Link)`
   inline-flex
   shrink-0
   items-center
-  gap-2.5
-  whitespace-nowrap
-  text-zinc-950
-  dark:text-zinc-50
-  hover:opacity-90
+  gap-1.5
+  -ml-1
+  hover:opacity-80
   transition-opacity
 `;
 
 const BrandWordmark = tiwi.span`
-  -translate-y-px
-  text-[17px]
-  font-semibold
-  tracking-tight
+  text-[19px]
+  font-bold
+  tracking-[-0.05em]
 `;
 
 const Nav = tiwi.nav`
   hidden
   md:flex
-  min-w-0
+  h-full
   items-center
-  gap-0.5
-  lg:gap-1
+  gap-5
+  lg:gap-6
+  xl:gap-7
 `;
 
 const NavLink = tiwi(Link)`
-  shrink-0
+  relative
+  flex
+  h-full
+  items-center
   whitespace-nowrap
-  rounded-lg
-  px-2.5
-  lg:px-3
-  py-1.5
-  text-sm
+  text-[13px]
   font-medium
-  text-zinc-600
-  hover:text-zinc-950
-  hover:bg-stone-200/60
-  dark:text-zinc-400
-  dark:hover:text-zinc-50
-  dark:hover:bg-zinc-800/70
+  text-muted
+  hover:text-ink
   transition-colors
-  [&.active]:text-zinc-950
-  [&.active]:bg-stone-200/70
-  dark:[&.active]:text-zinc-50
-  dark:[&.active]:bg-zinc-800
+  after:absolute
+  after:inset-x-0
+  after:bottom-0
+  after:h-0.5
+  after:origin-left
+  after:scale-x-0
+  after:bg-coral-600
+  after:transition-transform
+  [&.active]:text-ink
+  [&.active]:after:scale-x-100
 `;
 
 const Actions = tiwi.div`
+  ml-auto
   flex
-  shrink-0
   items-center
-  gap-1.5
+  gap-0.5
   sm:gap-2
 `;
 
 const SearchTrigger = tiwi(ButtonBase)`
   h-9
-  shrink-0
-  whitespace-nowrap
+  w-9
   gap-2
-  rounded-full
-  border
-  border-stone-200
-  bg-white
-  px-2.5
+  rounded-lg
+  text-muted
+  hover:bg-wash
+  hover:text-ink
+  lg:w-auto
+  lg:min-w-36
+  lg:bg-wash
   lg:px-3
-  text-xs
-  lg:text-sm
-  font-medium
-  text-zinc-500
-  hover:border-stone-300
-  hover:bg-stone-50
-  hover:text-zinc-800
-  dark:border-zinc-800
-  dark:bg-zinc-900
-  dark:text-zinc-400
-  dark:hover:border-zinc-700
-  dark:hover:bg-zinc-800
-  dark:hover:text-zinc-100
+  lg:text-[13px]
 `;
 
 const SearchKbd = tiwi.kbd`
   hidden
   lg:inline-flex
+  ml-auto
   h-5
   min-w-5
   items-center
   justify-center
-  rounded-md
-  border
-  border-stone-200
-  bg-stone-50
-  px-1
-  font-mono
+  rounded
+  bg-panel
   text-[11px]
   font-medium
-  text-zinc-400
-  dark:border-zinc-700
-  dark:bg-zinc-800
-  dark:text-zinc-400
+  text-muted
 `;
 
 function isEditableElement(target: EventTarget | null): boolean {
@@ -206,7 +184,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               alt="Flatport"
               width={26}
               height={26}
-              className="size-6.5 shrink-0"
+              className="size-8 shrink-0"
             />
             <BrandWordmark>Flatport</BrandWordmark>
           </BrandLink>
@@ -238,7 +216,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               aria-keyshortcuts="/ Control+K Meta+K"
               title={`${t`Search apps and publishers`} (/)`}
             >
-              <Search size={14} className="shrink-0" />
+              <Search size={16} className="shrink-0" />
               <span className="hidden lg:inline">
                 <Trans>Search…</Trans>
               </span>
@@ -256,7 +234,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
                 </>
               }
               leadingIcon={
-                <Globe size={14} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+                <Globe size={15} className="hidden sm:block shrink-0" />
               }
             >
               {SUPPORTED_LOCALES.map((code) => (
@@ -267,9 +245,8 @@ export const Header: FC<HeaderProps> = ({apps}) => {
             </Select>
 
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
-              shape="pill"
               onClick={cycle}
               aria-label={t`Toggle dark mode`}
               title={t`Toggle dark mode`}
@@ -280,8 +257,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
             <Button
               variant="solid"
               size="sm"
-              shape="pill"
-              className="px-2.5 lg:px-3.5"
+              className="max-lg:w-9 max-lg:px-0"
               aria-label={t`Add Repo`}
               title={t`Add Repo`}
               render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}

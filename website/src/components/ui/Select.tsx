@@ -28,11 +28,9 @@ export interface SelectItemProps {
 //
 
 const TriggerButton = tiwi(Button)`
-  h-9
   gap-1.5
-  px-2.5
-  text-xs
-  sm:text-xs
+  px-2!
+  text-[13px]
 `;
 
 const TriggerValue = tiwi(BaseSelect.Value)`
@@ -58,12 +56,12 @@ const SelectPopup = tiwi(BaseSelect.Popup)`
   max-h-(--available-height)
   origin-(--transform-origin)
   overflow-hidden
-  rounded-xl
+  rounded-[10px]
   border
   border-stone-200/90
   bg-white/95
   p-1
-  shadow-lg
+  shadow-dialog
   backdrop-blur-md
   outline-none
   transition-[transform,opacity]
@@ -77,7 +75,6 @@ const SelectPopup = tiwi(BaseSelect.Popup)`
   data-ending-style:ease-in
   dark:border-zinc-800
   dark:bg-zinc-900/95
-  dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]
 `;
 
 const SelectList = tiwi(BaseSelect.List)`
@@ -91,7 +88,7 @@ const SelectItemRow = tiwi(BaseSelect.Item)`
   grid-cols-[minmax(0,1fr)_auto]
   items-center
   gap-3
-  rounded-lg
+  rounded-md
   px-2.5
   py-1.5
   text-xs
@@ -162,9 +159,8 @@ export function Select<Value extends string>(props: SelectProps<Value>): ReactNo
       <BaseSelect.Trigger
         render={
           <TriggerButton
-            variant="outline"
+            variant="ghost"
             size="sm"
-            shape="pill"
             aria-label={label}
           />
         }
