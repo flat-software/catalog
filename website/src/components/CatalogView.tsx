@@ -19,7 +19,6 @@ import {
   MessagesSquare,
   Monitor,
   ShieldCheck,
-  Terminal,
   Wrench,
   X,
 } from "lucide-react";
@@ -812,16 +811,10 @@ export const CatalogView: FC<CatalogViewProps> = ({
                     <Trans>Add Flatport Repository</Trans>
                   </span>
                 </Button>
-                <div className="flex flex-wrap gap-x-4 gap-y-2 max-sm:justify-center">
-                  <Link to="/tiers" className="hover:text-accent">
-                    <Trans>How tiers work</Trans>
-                    <ArrowRight size={14} />
-                  </Link>
-                  <Link to="/setup" className="text-muted hover:text-ink">
-                    <Terminal size={15} />
-                    <Trans>Terminal setup</Trans>
-                  </Link>
-                </div>
+                <Link to="/tiers" className="hover:text-accent">
+                  <Trans>How tiers work</Trans>
+                  <ArrowRight size={14} />
+                </Link>
               </HeroActions>
             </div>
           </Hero>
