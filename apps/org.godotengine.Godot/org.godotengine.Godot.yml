@@ -41,9 +41,15 @@ modules:
       strip: false
       no-debuginfo: true
     build-commands:
-      - mkdir -p /app/accesskit-c/lib
-      - cp -r include /app/accesskit-c/
-      - cp -r lib/linux /app/accesskit-c/lib/
+      - |
+        case "$(uname -m)" in
+          x86_64) arch=x86_64 ;;
+          aarch64) arch=arm64 ;;
+          *) echo "Unsupported arch: $(uname -m)" >&2; exit 1 ;;
+        esac
+        mkdir -p /app/accesskit-c/lib/linux
+        cp -r include /app/accesskit-c/
+        cp -r "lib/linux/$arch" /app/accesskit-c/lib/linux/
     sources:
       - type: archive
         url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.23.1/accesskit-c-0.23.1.zip
