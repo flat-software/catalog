@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.flectar.mail</id>
   <launchable type="desktop-id">com.flectar.mail.desktop</launchable>
@@ -82,8 +82,58 @@
         <p xml:lang="zh-Hans">Flectar Mail v0.1.0-beta.2，提供 x86_64 与 ARM64 双架构 Linux 版本，支持 Secret 门户密钥集成与内置 PDFium 预览。</p>
       </description>
     </release>
+    <release version="0.1.0-beta.1" date="2026-12-03">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.0-beta.1</url>
+      <description>
+        <ul>
+          <li>Beta 1 is the first beta of Flectar Mail. It brings Flectar Mail Sync to keep your setup the same on every device, tabs and windows for everything you have open, a far more...</li>
+          <li>Flectar Mail Sync. Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices. Everything is end-to-end encrypted, so not even Flectar...</li>
+          <li>Add a device with a QR code. Show the code on one device and scan it with the other.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.7" date="2026-10-08">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.0-alpha.7</url>
+      <description>
+        <ul>
+          <li>Alpha 7 brings a refreshed interface, new ways to organize and read your email, a calendar agenda, and a substantial round of synchronization and memory improvements.</li>
+          <li>New icons throughout the app, with consistent outlines and filled states for selected items.</li>
+          <li>Polished sidebars, menus, and settings, with animated folder accordions, clearer empty states, improved focus indicators, and better custom-theme contrast.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.6" date="2026-09-15">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.0-alpha.6</url>
+      <description>
+        <ul>
+          <li>Desktop builds for Linux x64, Windows x64, and macOS Apple silicon and Intel. Linux testers can choose AppImage, Debian, Fedora RPM, or Flatpak.</li>
+          <li>Fix QQ IMAP history sync and add account controls</li>
+          <li>@bigfish1913 made their first contribution in</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.5" date="2026-09-12">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.0-alpha.5</url>
+      <description>
+        <ul>
+          <li>Desktop builds for Linux x64, Windows x64, and macOS Apple silicon. Linux testers can choose AppImage, Debian, Fedora RPM, or Flatpak.</li>
+          <li>Feat/files webdav jmap</li>
+          <li>@iamdarkle made their first contribution in</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.4" date="2026-09-08">
+      <url type="details">https://github.com/flectar/mail/releases/tag/v0.1.0-alpha.4</url>
+      <description>
+        <ul>
+          <li>Desktop builds for Linux x64, Windows x64, and macOS Apple silicon.</li>
+          <li>fix: avoid macOS Helvetica.ttc's baseline-flush pipe glyph in email bodies</li>
+          <li>fix: only show a message's own labels as list-row chips</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>cs</lang>

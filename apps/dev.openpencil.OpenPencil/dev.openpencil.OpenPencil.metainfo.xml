@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>dev.openpencil.OpenPencil</id>
   <launchable type="desktop-id">dev.openpencil.OpenPencil.desktop</launchable>
@@ -91,8 +91,145 @@
         <p xml:lang="zh-Hans">OpenPencil 0.19.0 进一步提升 Figma 文件兼容性，优化矢量编辑工具与 Wayland 画布渲染表现。</p>
       </description>
     </release>
+    <release version="0.18.0" date="2026-12-06">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>OpenPencil 0.18 opens, edits, presents, and saves Figma Slides decks, with a presenter's window, controls that stay live on a slide, and PDF, PowerPoint, and self-presenting...</li>
+          <li>@open-pencil/scene-graph names a color profile ColorProfile, replacing DocumentColorSpace and the Vue SDK's PresentationColorSpace, and converts colors with convertColor(color...</li>
+          <li>The Vue SDK reads messages with useMessages(namespace) and locale state with useLocale(), both from @open-pencil/vue/i18n; useI18n(), the useMessages() composables, and the...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-22">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>OpenPencil 0.17 adds OpenPencil Cloud, a self-hostable server where teams keep documents, edit them together in live rooms, share, comment, browse version history, and use AI...</li>
+          <li>Shared rooms record document data in a new format, so people on this version and on earlier versions can no longer join each other's rooms, and rooms this browser saved with an...</li>
+          <li>Libraries use schema version 2: libraries published by earlier versions are left out of the library list until they are published again. In @open-pencil/core/library...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-10-14">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>OpenPencil 0.16 adds comments, shared rooms with voice calls and agents you can follow, slots, component properties, and components that behave like real controls in Preview...</li>
+          <li>The desktop app requires macOS 13 or later; the web app supports Chrome 111, Edge 111, Firefox 128, and Safari 16.4 or later.</li>
+          <li>Shared rooms record the layer tree in a new format, so people on this version and on earlier versions can no longer join each other's rooms. A room this browser saved with an...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.1" date="2026-09-18">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.15.1</url>
+      <description>
+        <ul>
+          <li>Configure built-in AI and local MCP tool access independently on a Tool access page, including optional extended AI tools, searchable read-only and side-effect groups, and...</li>
+          <li>Set the built-in AI's maximum steps per message in Chat settings, including a custom number, with consistent stopping and remaining-step warnings (#573).</li>
+          <li>Open documents and jump to a named layer from openpencil://open?file=&amp;node= links, resolving the file against open tabs or a one-time file picker. Path segments match the way...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-09-16">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Use MCP SDK v2 server/client types for programmatic MCP integrations. Define custom tools with native Valibot input schemas and execution metadata instead of params, ParamDef...</li>
+          <li>Replace Scene Graph overrides records with instanceOverrides, using separate self and descendants maps. Rename figmaDerivedLayout, figmaDerivedTextGlyphs, and...</li>
+          <li>Update custom Vue SDK binding providers to implement getBindingId() and handle unresolved. Replace setValue() with prepareEdit(), returning a stable edit key, captured value...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-08-11">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>Core SDK: Import scene graph types, geometry, coordinate, matrix, snapping, undo, and path helpers from @open-pencil/scene-graph; import .pen parsing from @open-pencil/pen...</li>
+          <li>Vue SDK: Replace the removed color-picker model helpers with useColorModel(); replace the deprecated FillPickerRoot and useFillPicker() APIs with FillRoot, FillSwatch...</li>
+          <li>CLI and MCP SDKs: Use uppercase acronym casing in exported identifiers, including AppTargetCLIArgs, appTargetRPCArgs, loadRPCData, prepareDocumentForRPC, RPCSender...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.2" date="2026-05-30">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.13.2</url>
+      <description>
+        <ul>
+          <li>Update the Homebrew install command to use the published openpencil cask.</li>
+          <li>Fix the published MCP package so global installs include the openpencil-mcp and openpencil-mcp-http launchers required by desktop app integrations.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.1" date="2026-05-29">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.13.1</url>
+      <description>
+        <ul>
+          <li>Fix the npm package contents for the CLI so Bun installs include the built openpencil binary and runtime bundle.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-05-29">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>Fix the published CLI package so Bun global installs run the built openpencil binary instead of raw TypeScript sources.</li>
+          <li>Greatly improve importing Figma .fig files with complex component systems: badges, avatars, icons, links, input fields, lists, date pickers, nested instances, component swaps...</li>
+          <li>Fix missing or white content in imported .fig files caused by unresolved Figma variable bindings, including image/avatar badges, icon colors, text colors, and variable-backed...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.2" date="2026-05-19">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.12.2</url>
+      <description>
+        <ul>
+          <li>Allow OpenRouter users to enter any model ID from provider settings with cached autocomplete suggestions for tool-capable models, while keeping the curated dropdown as the...</li>
+          <li>Use localized app tooltips instead of native browser titles across editor controls, panels, and menus.</li>
+          <li>Update Claude Code MCP setup documentation and the docs landing screenshot.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.1" date="2026-05-19">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.12.1</url>
+      <description>
+        <ul>
+          <li>Fix .fig round-trips for OpenPencil component sets and variable bindings, and recompute imported layouts after opening documents.</li>
+          <li>Report desktop/MCP package version mismatches explicitly and include package-manager-aware install guidance from the MCP server.</li>
+          <li>Support scoped MCP savefile({ path }) workflows while keeping file saving in the desktop app.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.0" date="2026-05-18">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.12.0</url>
+      <description>
+        <ul>
+          <li>Component variants — switch instance variants from the right inspector; default variant respects property definitions.</li>
+          <li>Figma library metadata — component keys, source libraries, version IDs, descriptions, and docs links are preserved on import/export.</li>
+          <li>Desktop file associations — double-click .fig or .pen files in Finder/Explorer to open them in OpenPencil.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.8" date="2026-04-23">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.11.8</url>
+      <description>
+        <ul>
+          <li>Fix MCP server not spawning on Windows — use cmd /c to resolve .cmd wrappers from npm global installs</li>
+          <li>Fix MCP server and automation WebSocket not connecting on Windows/Linux — inline TAURIINTERNALS check at call time instead of using stale module-level ISTAURI constant</li>
+          <li>Fix shell PATH not inherited by GUI app on macOS/Linux — add fix-path-env-rs to read shell config</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.7" date="2026-04-22">
+      <url type="details">https://github.com/open-pencil/open-pencil/releases/tag/v0.11.7</url>
+      <description>
+        <ul>
+          <li>Add stdio transport for MCP server — openpencil-mcp now works as a proper stdio MCP server for Claude Code, Cursor, etc. HTTP server available as openpencil-mcp-http.</li>
+          <li>Default canvas background to dark when system prefers dark color scheme</li>
+          <li>Add listavailablefonts MCP tool for font discovery</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>de</lang>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.deckcraft</id>
   <launchable type="desktop-id">ai.storyteller.deckcraft.desktop</launchable>
@@ -97,8 +97,72 @@
         <p xml:lang="zh-Hans">DeckCraft v0.21.0 通过 craft-i18n 新增德语、法语和西班牙语界面翻译，将界面迁移至 craft-ui，并引入非阻塞文件对话框、可自定义分辨率的 PDF 导出以及更严格的 Flatpak 隔离保护。</p>
       </description>
     </release>
+    <release version="0.20.0" date="2026-11-28">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Use the shared nightly launcher template</li>
+          <li>Switch on supervised nightlies on the nightly-signer branch</li>
+          <li>DeckCraft: move to craft-libs next (minimal port)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.1" date="2026-11-25">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.19.1</url>
+      <description>
+        <ul>
+          <li>Video: decode H.264, HEVC, VP9 and AV1 with craft-video</li>
+          <li>Decrease Font Size steps down one size at a time from any size</li>
+          <li>Pictures in a placeholder show the layout placeholder's fill</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.18.1</url>
+      <description>
+        <ul>
+          <li>Release 0.18.1: repair Flatpak update checks and self-updates</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Fonts on open: index family names and embedded faces instead of rescanning</li>
+          <li>Spelling: remember failed compound tails</li>
+          <li>Ink: extend a stroke in place and cap a gesture's samples</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Reject invalid index in shape.adjust and shape.quickStyle</li>
+          <li>deckcraft-web: window.deckcraft, the page command API from craft-web-api</li>
+          <li>Fix format.paragraph silently left-aligning known align names</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Animations: index morph matching and timeline lookups by shape</li>
+          <li>Fonts: shape long items in bounded pieces</li>
+          <li>ui: label animation effect options</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/deckcraft/releases/tag/v0.15.1</url>
+      <description>
+        <p>Upstream release 0.15.1.</p>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>de</lang>
     <lang>es</lang>

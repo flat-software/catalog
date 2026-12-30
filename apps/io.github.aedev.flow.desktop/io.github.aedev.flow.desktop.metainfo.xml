@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>io.github.aedev.flow.desktop</id>
   <launchable type="desktop-id">io.github.aedev.flow.desktop.desktop</launchable>
@@ -117,8 +117,28 @@
     <release version="0.1.0-beta3" date="2026-10-28">
       <url>https://github.com/Flow-Tube/Flow-Desktop/releases/tag/v0.1.0-beta3</url>
     </release>
+    <release version="0.1.0-beta2" date="2026-08-26">
+      <url type="details">https://github.com/Flow-Tube/Flow-Desktop/releases/tag/v0.1.0-beta2</url>
+      <description>
+        <ul>
+          <li>Flow Desktop is a privacy-first YouTube and YouTube Music client - no account, no ads, no analytics, no telemetry. It is the desktop companion to Flow for Android.</li>
+          <li>Fixed the AppImage failing to start with a blank screen and "EGLBADPARAMETER" on Arch, CachyOS, Manjaro and Fedora (#40). It shipped its own copies of the Wayland libraries...</li>
+          <li>Fixed Flow refusing to launch on Wayland unless GDKBACKEND=x11 and WEBKITDISABLEDMABUFRENDERER=1 were set by hand (#31). Flow now applies what it needs itself, and only falls...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-beta" date="2026-07-18">
+      <url type="details">https://github.com/Flow-Tube/Flow-Desktop/releases/tag/v0.1.0-beta</url>
+      <description>
+        <ul>
+          <li>FLOW DESKTOP CHANGE LOG</li>
+          <li>Watch YouTube videos and Shorts with native playback (no embedded web player)</li>
+          <li>Browse a full YouTube Music experience: home, explore, charts, artists, albums and lyrics</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>az</lang>

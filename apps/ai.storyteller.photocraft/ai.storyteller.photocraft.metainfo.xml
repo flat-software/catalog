@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.photocraft</id>
   <launchable type="desktop-id">ai.storyteller.photocraft.desktop</launchable>
@@ -89,8 +89,144 @@
         <p xml:lang="zh-Hans">PhotoCraft v0.24.6 带来 x86_64 与 ARM64 Linux 版本、无损滤镜，以及更出色的 PSD/PSB 兼容性。</p>
       </description>
     </release>
+    <release version="0.24.5" date="2026-12-10">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.5</url>
+      <description>
+        <ul>
+          <li>Layers: mask overlay colour per document, kept in PSD (#20334, #20336)</li>
+          <li>Layers panel: group and multi-selection row menus (#17355, #17356, #17357)</li>
+          <li>Layers panel: thumbnail sizes, Layer Bounds box and artboard child thumbnails (#20343, #20344, #20362)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.4" date="2026-12-09">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.4</url>
+      <description>
+        <ul>
+          <li>Magic Wand: refuse a group target with Sample All Layers off</li>
+          <li>Magic Wand: warn "No pixels are selected." when a click leaves nothing selected</li>
+          <li>Object Selection: clicks on uniform, group or empty targets</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.3" date="2026-12-07">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.3</url>
+      <description>
+        <ul>
+          <li>Automation: bridge tests wait for the fake server's connection reports</li>
+          <li>automation: workspace tests remove the temp folders they make</li>
+          <li>Raw: apply a DNG's LinearizationTable when the file also has an OpcodeList1</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.2" date="2026-12-06">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.2</url>
+      <description>
+        <ul>
+          <li>Selection Brush: select.brush command, closed-stroke fill and the tool (#20337, #20338, #20339)</li>
+          <li>Selection Brush: options bar with Add/Subtract, Opacity, Size and Hardness</li>
+          <li>Selection Brush: live selection preview during the drag</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.1" date="2026-12-06">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.1</url>
+      <description>
+        <ul>
+          <li>Integration batch integration-photocraft-20261205-38 by @autocraft-bot[bot] in</li>
+          <li>Crop: a new crop rectangle's start corner snaps</li>
+          <li>Crop: handle drags snap without drawing smart guides</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.23.1</url>
+      <description>
+        <ul>
+          <li>fix(ui): keep the Color Sampler cursor while a sampler is dragged</li>
+          <li>fix(ui): the Arbitrary angle rounds in f64 and keeps that value</li>
+          <li>Remove tool: 19 px brush after Reset Tool and on first use</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.23.0</url>
+      <description>
+        <ul>
+          <li>Magnetic Lasso: Caps Lock swaps in the Width circle cursor</li>
+          <li>fix(engine): the Magic Eraser measures Tolerance by colour spread</li>
+          <li>fix(ui): Shift plus a digit sets the Pencil's Opacity</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.22.0</url>
+      <description>
+        <ul>
+          <li>fix(export): preserve high-quality JPEG colour detail in Export As</li>
+          <li>Integration batch 19: epic PRs (WIP)</li>
+          <li>fix(transform): a click on another layer's pixels commits the box; the next click picks it (#11100, #8208)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.21.0</url>
+      <description>
+        <ul>
+          <li>Save the flattened document at full size into .pcraft files as an option</li>
+          <li>Add guarded scratch storage and owned memory supervision</li>
+          <li>Save: stop doubling the encoded file in memory</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.2" date="2026-11-05">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.20.2</url>
+      <description>
+        <p>Upstream release 0.20.2.</p>
+      </description>
+    </release>
+    <release version="0.20.1" date="2026-11-03">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>Add editable arrowheads to Line tool</li>
+          <li>Integration batch 11: 9 ATN PRs on main</li>
+          <li>Prefer an installed pattern ID over a colliding name in ATN import</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and release docs</li>
+          <li>Keep brush state intact when a preset tip fails to load</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-10-31">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Correct updatetransport comment: Flatpak sandbox now has network</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Package: never overwrite one link's copy with another, list a missing link once</li>
+          <li>Fix CPU pixel grid stroke width on HiDPI displays</li>
+          <li>Image Rotation › Arbitrary turns unlinked layer masks</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>az</lang>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.soundcraft</id>
   <launchable type="desktop-id">ai.storyteller.soundcraft.desktop</launchable>
@@ -98,8 +98,123 @@
         <p xml:lang="zh-Hans">SoundCraft v0.21.0 提升了跨跳转与片段边界时的 MIDI 播放稳定性，新增总线发送声像与静音自动化，优化音频回调欠载监测与电平表精度，并新增法语、西班牙语和简体中文界面翻译。</p>
       </description>
     </release>
+    <release version="0.20.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.20.1</url>
+      <description>
+        <ul>
+          <li>CI: nightly release dry run</li>
+          <li>Release: SoundCraft v0.20.0 on main</li>
+          <li>Take audio file formats from craft-audio; remove crates/audio-io</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.20.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Import: refuse sample-rate conversions that grow audio more than 128-fold</li>
+          <li>Consolidate: run clip effects over the clip and a bounded tail</li>
+          <li>packaging: use [[ for bash tests (SonarCloud S7688)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.19.0" date="2026-11-09">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.19.0</url>
+      <description>
+        <ul>
+          <li>fix(ui): Left and Right arrows centre the Edit window on the selection</li>
+          <li>fix(engine): Bounce Stems and Export Clips work in the web build</li>
+          <li>fix(ui): the Sub counter opens its format menu, as the Main counter does</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.18.0" date="2026-11-06">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>clap-host tests: load plugins only from a freshly created private temp directory</li>
+          <li>MIDI: index controller dedup by channel and kind</li>
+          <li>Mixer: match automation lanes to insert parameters in one merge</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-11-05">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.17.1</url>
+      <description>
+        <p>Upstream release 0.17.1.</p>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-03">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Keep score export notes when bars are shorter than a sixteenth</li>
+          <li>Export only the MIDI notes a trimmed clip still plays</li>
+          <li>AIFF: test that a negative channel count is rejected</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-01">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Updates: shared check-result dialog from craft-update</li>
+          <li>docs: tidy agent, contributor and release docs</li>
+          <li>Clip menu: act on the whole edit selection when the right-clicked clip is part of it</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-10-31">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Grant network access so update checks can reach GitHub</li>
+          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Reject out-of-range timecode fields so Min:Secs strings fall through</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-10-28">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>Migrate SoundCraft to egui 0.37</li>
+          <li>Follow-ups to #1058: Auto Pan keeps the stereo image, paste and Strip Silence fixes</li>
+          <li>Meters: keep every block's peak until the UI takes it</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.1" date="2026-10-25">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.13.1</url>
+      <description>
+        <ul>
+          <li>chore(deps): bump the cargo-dependencies group across 1 directory with 11 updates by @dependabot[bot] in</li>
+          <li>style: normalize the prores DCT basis literals (SonarCloud rust:S7454)</li>
+          <li>style: use [[ ]], named locals and explicit returns in packaging scripts (SonarCloud S7688/S7679/S7682)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.12.1" date="2026-10-22">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.12.1</url>
+      <description>
+        <ul>
+          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
+          <li>security: enforce HTTPS on curl downloads (SonarCloud S6506)</li>
+          <li>README: the app icon above the title</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.11.0" date="2026-10-21">
+      <url type="details">https://github.com/storytold/soundcraft/releases/tag/v0.11.0</url>
+      <description>
+        <ul>
+          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
+          <li>Skip CodeRabbit reviews on Dependabot PRs</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>es</lang>
     <lang>fr</lang>

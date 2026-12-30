@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>rocks.spotifast.Spotifast</id>
   <launchable type="desktop-id">rocks.spotifast.Spotifast.desktop</launchable>
@@ -135,8 +135,147 @@
         </ul>
       </description>
     </release>
+    <release version="0.18.0" date="2026-12-07">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.18.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.18 gets a new coat of paint: its buttons, menus, dialogs, sliders and song lists are now drawn by fastframe-ui, the same components as ZapFast and TonePush, with...</li>
+          <li>A new look, made of shared parts. Buttons, menus, dialogs, sliders and the song table now come from fastframe-ui, so Spotifast looks and behaves like its sibling apps. Menus...</li>
+          <li>Text in Inter's display cut, which is narrower, so more of a long title fits. By @crmne.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.3" date="2026-11-29">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.17.3</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.17.3 gets Soloist playing again on Linux and on Windows machines where its newest build crashes, and stops the log from filling the disk. Songs no longer stall...</li>
+          <li>The Flatpak keeps its sign-ins sealed with a key from the Secret portal, instead of reading the keyring every app shares. You sign in once more after updating, and your desktop...</li>
+          <li>The log stays under 10 MiB. It rotates instead of growing, and a log over 100 MiB left by an older version is removed at start. By @crmne.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.2" date="2026-11-17">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.17.2</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.17.2 gets Soloist playing again on Windows, where Spotify's newest build of it crashes on start, and fixes songs that wouldn't start: a song picked on your phone, a...</li>
+          <li>Updates install themselves. A copy that updates itself downloads the new version and installs it the next time Spotifast starts, or right away if you restart. Updates have...</li>
+          <li>The heart opens a checklist of your playlists, with their covers, as on Spotify's phone app: tick or untick Liked Songs and any playlist in one place. By @Espaye in #1151.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.1" date="2026-11-03">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.17.1</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.17.1 opens the mini player in Spotifast Wide on a new install, and takes away a haze that Hyprland drew round skins. If you missed 0.17, it brought Windows Media...</li>
+          <li>New installs open the mini player in Spotifast Wide, our own skin. A skin you already chose, the classic one included, stays. By @crmne.</li>
+          <li>No more grey haze round skins on Hyprland. Its blur showed through the see-through part of a skin's window. By @crmne.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.17.0" date="2026-11-03">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.17.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.17 makes Windows Media Player skins real, and brings two of our own, Spotifast Tall and Spotifast Wide, with MilkDrop in their glass. Skins now run their own...</li>
+          <li>Windows Media Player skins of our own. Spotifast Tall is a small white ceramic ribbon round a smoked-glass core, made to live at the side of your screen. A thread of green...</li>
+          <li>Windows Media Player skins run as they were made. Their scripts run in a sandbox with no access to your files, the network or other programs. Every view works: drawers...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.16.0" date="2026-11-01">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.16.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.16 brings Windows Media Player skins, alongside the Winamp ones. Artist pages gain monthly listeners and upcoming releases, Settings shows what your storage holds...</li>
+          <li>Windows Media Player skins. Spotifast can now wear a Windows Media Player skin as well as a Winamp one. By @davorb.</li>
+          <li>See an artist's monthly listeners on their page. By @Espaye.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.0" date="2026-10-31">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.15.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.15 adds Spotify Soloist, Spotify's own player for listening outside the Spotify app, with lossless support. Setup guides you through downloading it from Spotify...</li>
+          <li>Listen through Spotify Soloist. New listeners and people updating are guided through setup, with a built-in-player option at every step. Soloist appears as This computer and...</li>
+          <li>EQ and visualizers with Soloist on Linux and Mac. Linux uses PipeWire; macOS 14.2 or newer uses a private audio route after you allow System Audio Recording. Only Spotifast's...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.2" date="2026-10-26">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.14.2</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.14.2 fixes signing in for the first time. Until now, Spotifast signed in through ncspot's Spotify app, and its developer has closed that app to other apps, so a...</li>
+          <li>Sign in with your own free Spotify app, guided on the sign-in screen. The screen shows each step: open Spotify's developer dashboard, create an app with the redirect URI it...</li>
+          <li>Local files play at any sample rate, including 48 kHz, hi-res and mono files, instead of only 44.1 kHz stereo. By @crmne; thanks @PeeblyWeeb.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.1" date="2026-10-20">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.14.1</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.14.1 fixes music dropping out on Linux.</li>
+          <li>Music plays without dropouts on Linux. 0.14.0 kept too little sound ready for PipeWire, so playback stuttered. Spotifast now keeps 200 ms of sound queued, and the visualizers...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-10-20">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.14.0 starts with your computer, plays the local files in your playlists, shows what the people you follow are listening to, and fills Home with what you played...</li>
+          <li>Home with what you played last and Your top mixes, and what the people you follow are listening to (demo content).</li>
+          <li>Start Spotifast with your computer, with its window or in the tray. Choose under Settings → Playback on this computer → Start with your computer. It is your system's own...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.3" date="2026-10-15">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.13.3</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.13.3 strengthens sign-in, cover art downloads, MilkDrop preset loading and playback connections. It keeps tokens and credentials out of debug logs and makes...</li>
+          <li>Sign-in no longer gets held up by another program on your computer. The local sign-in listener now limits how long it waits for each connection and how much it reads. By @crmne.</li>
+          <li>MilkDrop preset packs stay inside the presets folder. Pack entries must name a single .milk file, including on Windows. By @crmne.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.2" date="2026-10-14">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.13.2</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.13.2 keeps Windows from marking it as not responding in the tray, stops MilkDrop from stalling the window, reconnects playback by itself after a network drop, and...</li>
+          <li>Your screen's rate on the visualizer frame-rate dial, without opening MilkDrop first. Spotifast now asks the monitor showing the window how often it refreshes. By @dennisgr7.</li>
+          <li>A header tint for custom palettes, and a header wash that scrolls with the page. A palette's new tint colour gives page headers a wash when album art doesn't colour them, and...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.1" date="2026-10-14">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.13.1</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.13.1 stops the window from freezing while the disk is busy, checks that a Google Cast speaker is genuine before signing it in, opens full-screen lyrics with F, and...</li>
+          <li>Google Cast speakers must prove they are genuine. Before it sends a Cast speaker anything, Spotifast now asks it to prove it is a real Google Cast device, as Chrome does, and...</li>
+          <li>F opens and closes full-screen lyrics, when no text field has focus. By @PixelAsh6.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2026-10-13">
+      <url type="details">https://github.com/crmne/spotifast/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>Spotifast 0.13.0 plays on Google Cast speakers, checks the release signature before it installs an update, and comes to Windows as a Windows Installer package. It also speaks...</li>
+          <li>Play on Google Cast speakers and groups. Cast speakers and speaker groups now appear in the device picker. Turn on local playback, pick the speaker, and Spotifast starts...</li>
+          <li>Updates must carry the release's signature. Spotifast now installs an update only when the release's checksums.txt has a valid Ed25519 signature from the Spotifast release key...</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>de</lang>
     <lang>es</lang>

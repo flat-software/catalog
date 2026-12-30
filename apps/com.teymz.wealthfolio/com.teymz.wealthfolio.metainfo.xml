@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>com.teymz.wealthfolio</id>
   <launchable type="desktop-id">com.teymz.wealthfolio.desktop</launchable>
@@ -91,8 +91,148 @@
         <p xml:lang="zh-Hans">Wealthfolio 3.14.1，增强投资组合分析功能，提供 x86_64 与 ARM64 双架构 Linux 版本并修复多项稳定性问题。</p>
       </description>
     </release>
+    <release version="3.14.0" date="2026-12-19">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.14.0</url>
+      <description>
+        <ul>
+          <li>This release adds payees and recurring payments, and rebuilds the Performance page.</li>
+          <li>Payees. Each transaction can have a payee, kept apart from your bank's own text. See your top payees and what you spend with each, filter by payee, and rename, merge or give a...</li>
+          <li>Payee suggestions and rules. The app suggests clean names from your bank's text for you to check in one list, and offers rules so future transactions get their payee on their own.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.13.1" date="2026-11-19">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.1</url>
+      <description>
+        <ul>
+          <li>A fix release focused on getting your numbers right: decimals, CSV imports,</li>
+          <li>Fee and tax lines in activity forms. Break a trade's fee or tax, or a</li>
+          <li>See where your cash is. Click a cash row in Holdings to see that currency</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.13.0" date="2026-11-11">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.0</url>
+      <description>
+        <ul>
+          <li>Contribution limits. Open a limit to see what counts toward it, and leave</li>
+          <li>Match transfers. Find transfers whose two sides came in separately and</li>
+          <li>Past periods. The dashboard and Insights → Spending get Previous</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.12.0" date="2026-11-01">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.12.0</url>
+      <description>
+        <ul>
+          <li>3.12.0 adds seven themes, a text size setting, and gain and loss colours for</li>
+          <li>Themes. Seven new themes join Classic: Signature, Ember, Cupertino,</li>
+          <li>Text size. Settings → Appearance → Text size: Small, Default, Large or</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.11.0" date="2026-10-23">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.11.0</url>
+      <description>
+        <ul>
+          <li>3.11.0 adds running balances, Arabic with a right-to-left layout, per-currency number formats and currency exchanges within an account. The interface is rebuilt on new...</li>
+          <li>Running balances. Cash and credit-card accounts show the balance after each activity, so you can check imports against a bank statement. Spending → Transactions shows it too...</li>
+          <li>Activity lists grouped by day. The Activities page and an account's Activities tab open each day with a header, like Spending's transactions. (#2139, #2088)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.10.0" date="2026-10-14">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.10.0</url>
+      <description>
+        <ul>
+          <li>3.10.0 introduces a new calculation engine and adds cost basis methods, loan tracking and encrypted cloud backups.</li>
+          <li>New portfolio engine. Holdings, cash, valuations and returns now come from one engine on desktop, mobile and the server. It fixes many edge cases in transfers, shorts, splits...</li>
+          <li>Cost basis methods. Each transaction-tracked account can use FIFO, weighted average cost (WAC), LIFO or HIFO. Not yet supported: cross-account ACB and picking specific lots...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.9.1" date="2026-09-27">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.9.1</url>
+      <description>
+        <ul>
+          <li>Bug fixes for device sync, portfolio returns, and startup.</li>
+          <li>Faster, smaller encrypted device transfers, with broker holdings included and clearer pairing progress.</li>
+          <li>Consistent holdings-account returns after full and partial recalculations.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.9.0" date="2026-09-26">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.9.0</url>
+      <description>
+        <ul>
+          <li>3.9 adds separate profiles, app locking, optional database encryption, and portable backups. Insights and Spending get more controls, and device setup is simpler.</li>
+          <li>Profiles and app lock. Keep each person’s finances in a separate profile. Set a password, lock after inactivity, and recover access with a recovery code. Existing data remains...</li>
+          <li>Encryption and recovery. Native apps can encrypt their local database. Export password-protected portable backups, preview a backup before restoring it, and recover on another...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.8.0" date="2026-09-07">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.8.0</url>
+      <description>
+        <ul>
+          <li>3.8 focuses on fixes to cash balances, net worth, spending totals, imports, and retirement calculations. It also includes activity-list improvements, new planning options, and...</li>
+          <li>List performance. Spending and investment lists load as you scroll and render only the rows in view.</li>
+          <li>Filtered and selected totals. See net totals for filtered or selected spending transactions. Foreign currencies have separate totals, with a converted total when rates are...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.7.0" date="2026-08-19">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.7.0</url>
+      <description>
+        <ul>
+          <li>3.7.0 adds closed positions and cash to the holdings table, ships Japanese and Korean locales, separates UI language from regional formatting, and rebuilds the add-on runtime...</li>
+          <li>Exact contract multipliers. Multipliers are deserialized from the cloud holdings contract, persisted canonically on the shared asset, and captured per position snapshot — so...</li>
+          <li>One asset identity per instrument. A broker instrument could be filed twice — once from the activity path, once from holdings — so transaction-derived and broker-reported...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.3" date="2026-08-07">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.6.3</url>
+      <description>
+        <ul>
+          <li>A stability release. No new surface area, just making the app fast, light and correct on large portfolios with long histories.</li>
+          <li>Valuation no longer spikes memory. Long histories were expanded into dense daily clones before valuation, which could push the app out of memory. Valuation now walks a sparse...</li>
+          <li>Performance statistics no longer time out. Transfer economics come straight from the asset instead of being rebuilt through daily snapshots, and identical cold calculations are...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.2" date="2026-07-13">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.6.2</url>
+      <description>
+        <ul>
+          <li>A correctness release: improved portfolio returns and tax/split/dividend accounting, plus fixes for issues after the major add-on platform overhaul.</li>
+          <li>Holding returns now exclude FX. Cross-currency transferred securities could report inflated returns (e.g. +120%) by folding exchange-rate movement into security performance...</li>
+          <li>Dividend-adjusted history fixed for MarketData.app — its adjusted closes were double-counting separately booked dividend cash activities, overstating returns. Run a full...</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.1" date="2026-07-07">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.6.1</url>
+      <description>
+        <ul>
+          <li>Add-on sandbox now loads on Windows. WebView2 (Chromium) enforces frame-ancestors, which 'none' was silently blocking — every add-on failed with a sandbox load timeout. Relaxed...</li>
+          <li>Provider quotes prioritized over broker fallbacks for more accurate pricing.</li>
+          <li>Add-on sandbox background tracks the live host theme — no more stale dark background after the app resolves its real theme.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.0" date="2026-07-05">
+      <url type="details">https://github.com/wealthfolio/wealthfolio/releases/tag/v3.6.0</url>
+      <description>
+        <ul>
+          <li>Wealthfolio now speaks 5 languages, opens up to AI agents over the Model Context Protocol, adds OIDC single sign-on for self-hosters, and ships short positions, activity taxes...</li>
+          <li>Pin add-ons to your navigation. Add-ons with a page can now be pinned to the sidebar, floating bar, and mobile nav from Settings → Add-ons for one-tap access.</li>
+          <li>Add-on runtime refactor. The add-on sandbox was hardened with brokered route rendering, theme propagation, CSS asset support, and host-owned loading/error states — no more...</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
     <lang>ar</lang>
     <lang>de</lang>

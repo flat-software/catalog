@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <component type="desktop-application">
   <id>ai.storyteller.anicraft</id>
   <launchable type="desktop-id">ai.storyteller.anicraft.desktop</launchable>
@@ -105,8 +105,38 @@
         <p xml:lang="zh-Hans">AniCraft v0.3.0 新增动态 PNG 与 WebP 导出、逐图层洋葱皮与轮廓模式、独立的影片测试预览窗口、模板与 SVG 图库导入，并进一步优化了键盘操作与无障碍支持。</p>
       </description>
     </release>
+    <release version="0.2.1" date="2026-11-12">
+      <url type="details">https://github.com/storytold/anicraft/releases/tag/v0.2.1</url>
+      <description>
+        <ul>
+          <li>ci: run Harden-Runner on every job</li>
+          <li>feat(actions): ActionScript small logic: variables, expressions, loops, property reads, enter-frame and keys (M6)</li>
+          <li>feat(symbols): 9-slice scaling for symbols (M2)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/anicraft/releases/tag/v0.2.0</url>
+      <description>
+        <ul>
+          <li>feat(timeline): onion skin markers, tint, outlines and Edit Multiple Frames (M1)</li>
+          <li>feat(stroke): caps, joins, miter limit, dashed and dotted lines (M7)</li>
+          <li>feat(motion): motion path anchors pinned to frames (M2)</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-11-11">
+      <url type="details">https://github.com/storytold/anicraft/releases/tag/v0.1.0</url>
+      <description>
+        <ul>
+          <li>feat(export): SVG frame export</li>
+          <li>feat(import): Import to Stage for SVG drawings</li>
+          <li>feat(timeline): shape tweens</li>
+        </ul>
+      </description>
+    </release>
   </releases>
-  <languages>
+<languages>
     <lang>en</lang>
   </languages>
   <custom>
