@@ -31,6 +31,8 @@ const TriggerButton = tiwi(Button)`
   gap-1.5
   px-2!
   text-[13px]
+  data-popup-open:bg-wash!
+  data-popup-open:text-ink!
 `;
 
 const TriggerValue = tiwi(BaseSelect.Value)`
