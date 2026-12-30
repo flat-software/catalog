@@ -1,4 +1,5 @@
 import {createContext, type FC, type ReactNode, useContext, useEffect, useState} from "react";
+import {flushSync} from "react-dom";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -6,7 +7,7 @@ interface ThemeContextValue {
   mode: ThemeMode;
   resolved: "light" | "dark";
   setMode: (mode: ThemeMode) => void;
-  cycle: () => void;
+  cycle: (originEl?: HTMLElement | null) => void;
 }
 
 const STORAGE_KEY = "flatport-theme";
@@ -62,10 +63,42 @@ export const ThemeProvider: FC<{children: ReactNode}> = ({children}) => {
     }
   };
 
-  const cycle = () => {
+  const cycle = (originEl?: HTMLElement | null) => {
     const next: ThemeMode =
       mode === "system" ? (resolved === "dark" ? "light" : "dark") : mode === "dark" ? "light" : "dark";
-    setMode(next);
+
+    const root = document.documentElement;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startViewTransition =
+      typeof document.startViewTransition === "function"
+        ? document.startViewTransition.bind(document)
+        : null;
+
+    if (!startViewTransition || prefersReducedMotion) {
+      setMode(next);
+      return;
+    }
+
+    if (originEl) {
+      const rect = originEl.getBoundingClientRect();
+      root.style.setProperty("--theme-transition-x", `${rect.left + rect.width / 2}px`);
+      root.style.setProperty("--theme-transition-y", `${rect.top + rect.height / 2}px`);
+    } else {
+      root.style.setProperty("--theme-transition-x", "50vw");
+      root.style.setProperty("--theme-transition-y", "0px");
+    }
+
+    root.classList.add("theme-transition");
+    const transition = startViewTransition(() => {
+      root.classList.toggle("dark", next === "dark");
+      flushSync(() => {
+        setMode(next);
+      });
+    });
+
+    void transition.finished.finally(() => {
+      root.classList.remove("theme-transition");
+    });
   };
 
   return (

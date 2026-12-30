@@ -282,17 +282,31 @@ function walkFiles(dir: string): string[] {
 
 const SUPPORTED_STORE_LOCALES = ["en", "fr", "de", "es", "ja", "ko", "zh-Hans"] as const;
 const PRIMARY_PNG_RE = /^(?:icon)?\d+\.png$/i;
+const PRIMARY_DARK_PNG_RE = /^(?:icon)?\d+-dark\.png$/i;
 const DESKTOP_KEY_LOCALE_RE = /^([A-Za-z0-9-]+)\[([^\]]+)\]$/;
 
 function isPrimaryIcon(filePath: string, appId: string): boolean {
   const name = path.basename(filePath).toLowerCase();
-  if (name.includes("symbolic")) return false;
+  if (name.includes("symbolic") || name.includes("-dark.")) return false;
   const appIdLower = appId.toLowerCase();
   if (name.endsWith(".svg")) {
     return name === "icon.svg" || name === "scalable.svg" || name === `${appIdLower}.svg`;
   }
   if (name.endsWith(".png")) {
     return PRIMARY_PNG_RE.test(name) || name === `${appIdLower}.png`;
+  }
+  return false;
+}
+
+function isPrimaryDarkIcon(filePath: string, appId: string): boolean {
+  const name = path.basename(filePath).toLowerCase();
+  if (name.includes("symbolic") || !name.includes("-dark.")) return false;
+  const appIdLower = appId.toLowerCase();
+  if (name.endsWith(".png")) {
+    return PRIMARY_DARK_PNG_RE.test(name) || name === `${appIdLower}-dark.png`;
+  }
+  if (name.endsWith(".svg")) {
+    return name === "icon-dark.svg" || name === `${appIdLower}-dark.svg`;
   }
   return false;
 }
@@ -315,20 +329,39 @@ function pickLargestPng(pngs: string[]): string | null {
 function pickBestIcon(appDir: string, appId?: string): string | null {
   const resolvedAppId = appId ?? path.basename(appDir);
   const files = walkFiles(path.join(appDir, "icons"));
-  const allSvgs = files.filter(
-    (f) => f.toLowerCase().endsWith(".svg") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
-  const allPngs = files.filter(
-    (f) => f.toLowerCase().endsWith(".png") && !path.basename(f).toLowerCase().includes("symbolic")
-  );
+  const allPngs = files.filter((f) => {
+    const name = path.basename(f).toLowerCase();
+    return name.endsWith(".png") && !name.includes("symbolic") && !name.includes("-dark.");
+  });
+  const allSvgs = files.filter((f) => {
+    const name = path.basename(f).toLowerCase();
+    return name.endsWith(".svg") && !name.includes("symbolic") && !name.includes("-dark.");
+  });
+
+  // Prefer canonical raster PNGs (matching Flatpak exports); keep SVGs as source assets.
+  const primaryPngs = allPngs.filter((f) => isPrimaryIcon(f, resolvedAppId));
+  if (primaryPngs.length > 0) return pickLargestPng(primaryPngs);
+  if (allPngs.length > 0) return pickLargestPng(allPngs);
 
   const primarySvgs = allSvgs.filter((f) => isPrimaryIcon(f, resolvedAppId));
   if (primarySvgs.length > 0) return primarySvgs[0];
-  const primaryPngs = allPngs.filter((f) => isPrimaryIcon(f, resolvedAppId));
-  if (primaryPngs.length > 0) return pickLargestPng(primaryPngs);
+  return allSvgs[0] ?? null;
+}
 
-  if (allSvgs.length > 0) return allSvgs[0];
-  return pickLargestPng(allPngs);
+function pickBestDarkIcon(appDir: string, appId?: string): string | null {
+  const resolvedAppId = appId ?? path.basename(appDir);
+  const files = walkFiles(path.join(appDir, "icons"));
+  const darkPngs = files.filter((f) => {
+    const name = path.basename(f).toLowerCase();
+    return name.endsWith(".png") && isPrimaryDarkIcon(f, resolvedAppId);
+  });
+  if (darkPngs.length > 0) return pickLargestPng(darkPngs);
+
+  const darkSvgs = files.filter((f) => {
+    const name = path.basename(f).toLowerCase();
+    return name.endsWith(".svg") && isPrimaryDarkIcon(f, resolvedAppId);
+  });
+  return darkSvgs[0] ?? null;
 }
 
 function normalizeDesktopLocale(raw: string): [string, number] | null {
@@ -1324,8 +1357,10 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const appMediaDir = path.join(mediaDir, appId);
 
     let iconPath: string | null = null;
+    let iconDarkPath: string | null = null;
     let iconUrl: string | null = null;
     const bestIcon = pickBestIcon(appDir, appId);
+    const bestDarkIcon = pickBestDarkIcon(appDir, appId);
     const iconAccent = extractIconAccent(appDir, bestIcon);
     if (bestIcon) {
       const ext = path.extname(bestIcon).toLowerCase();
@@ -1336,6 +1371,16 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       if (copyMedia) {
         fs.mkdirSync(appMediaDir, {recursive: true});
         fs.copyFileSync(bestIcon, path.join(appMediaDir, destName));
+      }
+    }
+    if (bestDarkIcon) {
+      const ext = path.extname(bestDarkIcon).toLowerCase();
+      const hash = shortFileHash(bestDarkIcon);
+      const destName = `icon-dark.${hash}${ext}`;
+      iconDarkPath = `/media/${appId}/${destName}`;
+      if (copyMedia) {
+        fs.mkdirSync(appMediaDir, {recursive: true});
+        fs.copyFileSync(bestDarkIcon, path.join(appMediaDir, destName));
       }
     }
 
@@ -1693,6 +1738,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       validation,
       icon: iconUrl,
       icon_path: iconPath,
+      ...(iconDarkPath ? {icon_dark_path: iconDarkPath} : {}),
       ...(iconAccent ? {icon_accent: iconAccent} : {}),
       flatpakref_path: flatpakrefPath,
       flatpakref_url: flatpakrefUrl,
@@ -1793,6 +1839,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
+      ...(app.icon_dark_path ? {icon_dark_path: app.icon_dark_path} : {}),
       ...(app.icon_accent ? {icon_accent: app.icon_accent} : {}),
       included_apps_count: app.included_apps.length,
       ...(app.pricing ? {pricing: app.pricing} : {}),
@@ -1856,6 +1903,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     provenance: app.provenance,
     network_access: app.network_access,
     icon_path: app.icon_path,
+    ...(app.icon_dark_path ? {icon_dark_path: app.icon_dark_path} : {}),
     ...(app.icon_accent ? {icon_accent: app.icon_accent} : {}),
     included_apps_count: app.included_apps.length,
     ...(app.pricing ? {pricing: app.pricing} : {}),
@@ -1927,6 +1975,7 @@ export function buildPublishersList(): PublisherSummary[] {
   for (const [slug, group] of groups.entries()) {
     const name = group[0].developer || group[0].id;
     const cats = [...new Set(group.map((a) => getPrimaryCategory(a.categories)))];
+    const iconApps = group.filter((a) => Boolean(a.icon_path)).slice(0, 4);
     summaries.push({
       slug,
       name,
@@ -1935,7 +1984,8 @@ export function buildPublishersList(): PublisherSummary[] {
       silverCount: group.filter((a) => a.validation.badge === "silver").length,
       compatibleCount: group.filter((a) => a.validation.badge === "compatible").length,
       arm64Count: group.filter((a) => a.arches.includes("aarch64")).length,
-      icons: group.map((a) => a.icon_path).filter((p): p is string => Boolean(p)).slice(0, 4),
+      icons: iconApps.map((a) => a.icon_path as string),
+      darkIcons: iconApps.map((a) => a.icon_dark_path ?? null),
       categories: cats,
     });
   }
@@ -1970,6 +2020,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       provenance: app.provenance,
       network_access: app.network_access,
       icon_path: app.icon_path,
+      ...(app.icon_dark_path ? {icon_dark_path: app.icon_dark_path} : {}),
       ...(app.icon_accent ? {icon_accent: app.icon_accent} : {}),
       included_apps_count: app.included_apps.length,
       ...(app.pricing ? {pricing: app.pricing} : {}),
@@ -1995,6 +2046,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
     }
   }
 
+  const iconApps = group.filter((a) => Boolean(a.icon_path)).slice(0, 4);
   return {
     slug,
     name,
@@ -2003,7 +2055,8 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
     silverCount: group.filter((a) => a.validation.badge === "silver").length,
     compatibleCount: group.filter((a) => a.validation.badge === "compatible").length,
     arm64Count: group.filter((a) => a.arches.includes("aarch64")).length,
-    icons: group.map((a) => a.icon_path).filter((p): p is string => Boolean(p)).slice(0, 4),
+    icons: iconApps.map((a) => a.icon_path as string),
+    darkIcons: iconApps.map((a) => a.icon_dark_path ?? null),
     categories: [...new Set(apps.map((a) => a.category))],
     apps,
     website,

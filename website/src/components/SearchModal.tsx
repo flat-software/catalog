@@ -29,6 +29,7 @@ interface SearchPublisherItem {
   name: string;
   appCount: number;
   icons: string[];
+  darkIcons: (string | null)[];
   categories: string[];
 }
 
@@ -384,16 +385,16 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
     const items: SearchPublisherItem[] = [];
     for (const [slug, group] of map.entries()) {
       const name = group[0].developer || group[0].id;
-      const icons = group
-        .map((a) => a.icon_path)
-        .filter((p): p is string => Boolean(p))
-        .slice(0, 4);
+      const iconApps = group.filter((a) => Boolean(a.icon_path)).slice(0, 4);
+      const icons = iconApps.map((a) => a.icon_path as string);
+      const darkIcons = iconApps.map((a) => a.icon_dark_path ?? null);
       const categories = [...new Set(group.map((a) => a.category))];
       items.push({
         slug,
         name,
         appCount: group.length,
         icons,
+        darkIcons,
         categories,
       });
     }
@@ -622,7 +623,12 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                           onClick={() => selectItem({kind: "app", key: itemKey, app})}
                         >
                           <ResultMain>
-                            <AppIcon src={app.icon_path} name={app.name} size="sm" />
+                            <AppIcon
+                              src={app.icon_path}
+                              darkSrc={app.icon_dark_path}
+                              name={app.name}
+                              size="sm"
+                            />
                             <ResultText>
                               <ResultTitle>{app.name}</ResultTitle>
                               <ResultSummary>{localizedSummary}</ResultSummary>
@@ -683,10 +689,11 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                           <ResultMain>
                             {isMulti ? (
                               <PublisherThumb $multi $single={false}>
-                                {pub.icons.slice(0, 4).map((icon) => (
+                                {pub.icons.slice(0, 4).map((icon, iconIdx) => (
                                   <AppIcon
                                     key={icon}
                                     src={icon}
+                                    darkSrc={pub.darkIcons[iconIdx]}
                                     name={pub.name}
                                     size="sm"
                                     className="size-full!"
@@ -694,7 +701,12 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                                 ))}
                               </PublisherThumb>
                             ) : pub.icons[0] ? (
-                              <AppIcon src={pub.icons[0]} name={pub.name} size="sm" />
+                              <AppIcon
+                                src={pub.icons[0]}
+                                darkSrc={pub.darkIcons[0]}
+                                name={pub.name}
+                                size="sm"
+                              />
                             ) : (
                               <PublisherThumb $single $multi={false}>
                                 <Building2 size={16} className="text-zinc-400" />

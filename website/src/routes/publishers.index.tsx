@@ -115,6 +115,7 @@ function PublishersPage() {
                       <AppIcon
                         key={icon}
                         src={icon}
+                        darkSrc={pub.darkIcons?.[idx]}
                         name={pub.name}
                         size="sm"
                         className={idx > 0 ? "relative" : undefined}

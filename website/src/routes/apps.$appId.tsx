@@ -700,7 +700,12 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
       >
         <HeaderTop>
           <AppIdentity>
-            <AppIcon src={app.icon_path} name={app.name} size="lg" />
+            <AppIcon
+              src={app.icon_path}
+              darkSrc={app.icon_dark_path}
+              name={app.name}
+              size="lg"
+            />
             <div className="min-w-0 max-sm:contents">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
@@ -900,7 +905,12 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   const subSummary = subApp.summaries[locale] ?? subApp.summary;
                   return (
                     <IncludedAppTile key={subApp.id}>
-                      <AppIcon src={subApp.icon_path || app.icon_path} name={subName} size="sm" />
+                      <AppIcon
+                        src={subApp.icon_path || app.icon_path}
+                        darkSrc={subApp.icon_path ? undefined : app.icon_dark_path}
+                        name={subName}
+                        size="sm"
+                      />
                       <div className="min-w-0 flex-1">
                         <IncludedAppName>{subName}</IncludedAppName>
                         {subSummary ? <IncludedAppSummary>{subSummary}</IncludedAppSummary> : null}

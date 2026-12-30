@@ -231,7 +231,12 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
         <div>
           <TopRow>
             <Identity>
-              <AppIcon src={app.icon_path} name={localizedName} size="md" />
+              <AppIcon
+                src={app.icon_path}
+                darkSrc={app.icon_dark_path}
+                name={localizedName}
+                size="md"
+              />
               <TitleBlock>
                 <AppTitle title={localizedName}>{localizedName}</AppTitle>
                 <DeveloperRow>

@@ -583,6 +583,26 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     return [...videoItems, ...shotItems];
   }, [orderedScreenshots, videos]);
 
+  const stageAspectRatio = useMemo(() => {
+    const firstVideo = videos?.find((v) => v.width && v.height);
+    if (firstVideo?.width && firstVideo?.height) {
+      return `${firstVideo.width} / ${firstVideo.height}`;
+    }
+    const ratios = orderedScreenshots
+      .filter((s) => s.width && s.height)
+      .map((s) => (s.width as number) / (s.height as number));
+    if (ratios.length > 0) {
+      const min = Math.min(...ratios);
+      const max = Math.max(...ratios);
+      if (max / min <= 1.03) {
+        const avg = ratios.reduce((a, b) => a + b, 0) / ratios.length;
+        const clamped = Math.min(Math.max(avg, 4 / 3), 2.4);
+        return clamped.toFixed(4);
+      }
+    }
+    return undefined;
+  }, [orderedScreenshots, videos]);
+
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -903,7 +923,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   return (
     <div className="surface min-w-0 p-3 sm:p-4">
       <Stage>
-        <StageFrame>
+        <StageFrame style={stageAspectRatio ? {aspectRatio: stageAspectRatio} : undefined}>
           <ScrollTrack
             ref={trackRef}
             data-scroll-restoration-id={`gallery-track:${scrollId}`}
