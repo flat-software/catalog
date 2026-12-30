@@ -95,10 +95,10 @@ const SelectItemRow = tiwi(BaseSelect.Item)`
   items-center
   gap-3
   rounded-md
-  px-3
-  py-2
-  text-[13.5px]
-  font-medium
+  px-2.5
+  py-1.5
+  text-[13px]
+  font-normal
   text-zinc-700
   outline-none
   select-none
@@ -106,6 +106,7 @@ const SelectItemRow = tiwi(BaseSelect.Item)`
   transition-colors
   data-highlighted:bg-coral-50
   data-highlighted:text-zinc-950
+  data-selected:font-medium
   data-selected:text-zinc-950
   dark:text-zinc-300
   dark:data-highlighted:bg-coral-500/10
