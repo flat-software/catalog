@@ -83,8 +83,8 @@ msgstr "/月"
 msgid "/yr"
 msgstr "/年"
 
-#: src/components/CatalogView.tsx:509
-#: src/components/CatalogView.tsx:924
+#: src/components/CatalogView.tsx:519
+#: src/components/CatalogView.tsx:930
 msgid "A–Z"
 msgstr "名前順 (A–Z)"
 
@@ -104,7 +104,7 @@ msgstr "{targetName} の README や公式サイトに公式 Flatport バッジ�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "Flatport を一度追加するだけで、{totalCount} 本の検証済みアプリをソフトウェアセンターや端末から Flathub と並べてインストール・自動更新できます。"
 
-#: src/components/CatalogView.tsx:803
+#: src/components/CatalogView.tsx:814
 msgid "Add Flatport Repository"
 msgstr "Flatportリポジトリを追加"
 
@@ -123,7 +123,7 @@ msgstr "Flatportリポジトリを追加"
 msgid "Age rating"
 msgstr "対象年齢"
 
-#: src/components/CatalogView.tsx:671
+#: src/components/CatalogView.tsx:679
 msgid "All"
 msgstr "すべて"
 
@@ -211,7 +211,7 @@ msgstr "ゴールド、シルバー、または互換バッジが付与される
 msgid "Blood and combat injuries"
 msgstr "出血および戦闘による負傷描写"
 
-#: src/components/CatalogView.tsx:956
+#: src/components/CatalogView.tsx:962
 #: src/routes/tiers.index.tsx:408
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
@@ -257,7 +257,7 @@ msgstr "ローカルのコンパイラ、Git、ターミナルなど、隔離環
 msgid "Cartoon violence"
 msgstr "アニメ調の暴力表現"
 
-#: src/components/CatalogView.tsx:750
+#: src/components/CatalogView.tsx:761
 #: src/components/Footer.tsx:83
 #: src/components/Header.tsx:201
 msgid "Catalog"
@@ -267,7 +267,7 @@ msgstr "カタログ"
 msgid "Catalog JSON:"
 msgstr "カタログJSON:"
 
-#: src/components/CatalogView.tsx:883
+#: src/components/CatalogView.tsx:889
 #: src/components/SearchModal.tsx:572
 msgid "Clear search"
 msgstr "検索をクリア"
@@ -471,8 +471,8 @@ msgstr "例：Helium Browserをインストール"
 msgid "Fantasy violence"
 msgstr "ファンタジー暴力表現"
 
-#: src/components/CatalogView.tsx:505
-#: src/components/CatalogView.tsx:910
+#: src/components/CatalogView.tsx:515
+#: src/components/CatalogView.tsx:916
 msgid "Featured"
 msgstr "おすすめ順"
 
@@ -570,7 +570,7 @@ msgstr "歴史的紛争への言及"
 msgid "Historical references to slavery"
 msgstr "奴隷制に関する歴史的言及"
 
-#: src/components/CatalogView.tsx:808
+#: src/components/CatalogView.tsx:819
 msgid "How tiers work"
 msgstr "信頼レベルを見る"
 
@@ -702,7 +702,7 @@ msgstr "言語"
 msgid "Languages"
 msgstr "対応言語"
 
-#: src/components/CatalogView.tsx:842
+#: src/components/CatalogView.tsx:848
 msgid "Latest verified releases across Flatport"
 msgstr "Flatportで新しく検証されたリリース"
 
@@ -726,7 +726,7 @@ msgstr "制限付きオンラインチャット"
 msgid "Limited voice chat"
 msgstr "制限付きボイスチャット"
 
-#: src/components/CatalogView.tsx:966
+#: src/components/CatalogView.tsx:972
 msgid "Load more"
 msgstr "もっと読み込む"
 
@@ -735,8 +735,12 @@ msgid "Markdown (GitHub README)"
 msgstr "Markdown（GitHub README）"
 
 #: src/lib/i18n.tsx:54
-msgid "Media & Audio"
-msgstr "メディア・オーディオ"
+msgid "Media"
+msgstr "メディア"
+
+#: src/lib/i18n.tsx:54
+#~ msgid "Media & Audio"
+#~ msgstr "メディア・オーディオ"
 
 #: src/lib/i18n.tsx:91
 msgid "Media Folders"
@@ -787,13 +791,13 @@ msgstr "{developerName} のほかのアプリ"
 msgid "More install options"
 msgstr "その他のインストール方法"
 
-#: src/components/CatalogView.tsx:507
-#: src/components/CatalogView.tsx:917
+#: src/components/CatalogView.tsx:517
+#: src/components/CatalogView.tsx:923
 msgid "Most installed"
 msgstr "インストール数順"
 
-#: src/components/CatalogView.tsx:508
-#: src/components/CatalogView.tsx:921
+#: src/components/CatalogView.tsx:518
+#: src/components/CatalogView.tsx:927
 msgid "Most Starred"
 msgstr "スター数順"
 
@@ -814,7 +818,7 @@ msgstr "パッケージ化済み。実機での動作検証待ちです。"
 msgid "Next item"
 msgstr "次の項目"
 
-#: src/components/CatalogView.tsx:939
+#: src/components/CatalogView.tsx:945
 msgid "No apps match those filters."
 msgstr "条件に合うアプリが見つかりません。"
 
@@ -846,7 +850,7 @@ msgstr "公式の掲載価格です。地域や税金により実際の価格が
 msgid "Official pricing"
 msgstr "公式料金ページ"
 
-#: src/components/CatalogView.tsx:773
+#: src/components/CatalogView.tsx:784
 msgid "on ARM"
 msgstr "ARM対応"
 
@@ -979,7 +983,7 @@ msgstr "有料のランダムアイテム・ルートボックス"
 msgid "Reading & Notes"
 msgstr "読書・ノート"
 
-#: src/components/CatalogView.tsx:788
+#: src/components/CatalogView.tsx:799
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "すぐにインストールでき、自動で最新に保たれ、明確なプライバシー保護を備えたアプリを Intel・AMD・ARM のパソコンへ。"
 
@@ -991,13 +995,13 @@ msgstr "現金を賭けるギャンブル"
 msgid "Realistic combat and violence"
 msgstr "写実的な戦闘・暴力表現"
 
-#: src/components/CatalogView.tsx:506
-#: src/components/CatalogView.tsx:913
+#: src/components/CatalogView.tsx:516
+#: src/components/CatalogView.tsx:919
 msgid "Recently updated"
 msgstr "最近の更新順"
 
-#: src/components/CatalogView.tsx:835
-#: src/components/CatalogView.tsx:839
+#: src/components/CatalogView.tsx:841
+#: src/components/CatalogView.tsx:845
 msgid "Recently Updated"
 msgstr "最近のアップデート"
 
@@ -1025,7 +1029,7 @@ msgstr "問題を報告"
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
-#: src/components/CatalogView.tsx:895
+#: src/components/CatalogView.tsx:901
 msgid "Reset filters"
 msgstr "条件をリセット"
 
@@ -1119,7 +1123,7 @@ msgstr "連絡先および共同作業の招待を共有"
 msgid "Shares user profile info with other users"
 msgstr "他のユーザーにプロフィール情報を共有"
 
-#: src/components/CatalogView.tsx:878
+#: src/components/CatalogView.tsx:884
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{totalCount}件中 {shownCount}件を表示"
 
@@ -1151,11 +1155,11 @@ msgstr "擬似ギャンブル要素"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "高解像度ディスプレイでのスケーリングやクリップボード共有など、細かな挙動が一部異なる場合があります。"
 
-#: src/components/CatalogView.tsx:903
+#: src/components/CatalogView.tsx:909
 msgid "Sort apps"
 msgstr "並び替え"
 
-#: src/components/CatalogView.tsx:856
+#: src/components/CatalogView.tsx:862
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
@@ -1208,7 +1212,7 @@ msgstr "すべての年齢層に適しています。"
 msgid "Supported"
 msgstr "サポート中"
 
-#: src/components/CatalogView.tsx:731
+#: src/components/CatalogView.tsx:741
 #: src/routes/apps.$appId.tsx:801
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName}対応"
@@ -1229,7 +1233,7 @@ msgstr "端末コマンド"
 msgid "Terminal install instructions…"
 msgstr "ターミナルでの導入手順…"
 
-#: src/components/CatalogView.tsx:813
+#: src/components/CatalogView.tsx:824
 msgid "Terminal setup"
 msgstr "ターミナルで設定"
 
@@ -1276,7 +1280,7 @@ msgstr "トレーラー {trailerNum}"
 msgid "Trust & Verification"
 msgstr "信頼性と安全性"
 
-#: src/components/CatalogView.tsx:779
+#: src/components/CatalogView.tsx:790
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 
@@ -1288,7 +1292,7 @@ msgstr "実機テスト済みの信頼できる Linux デスクトップアプ�
 msgid "Try another name, category, or App ID."
 msgstr "別のキーワードやカテゴリ、App IDでお試しください。"
 
-#: src/components/CatalogView.tsx:942
+#: src/components/CatalogView.tsx:948
 msgid "Try clearing your search or switching tiers."
 msgstr "検索語をクリアするか、別の条件をお試しください。"
 
@@ -1360,7 +1364,7 @@ msgstr "{verifiedDate} に検証"
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
-#: src/components/CatalogView.tsx:765
+#: src/components/CatalogView.tsx:776
 msgid "verified apps"
 msgstr "検証済みアプリ"
 

@@ -99,7 +99,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const Hero = tiwi.section`
   surface harbor-banner relative isolate mt-4 flex items-center overflow-hidden
-  rounded-[10px] p-5 pb-[48%] sm:mt-5 sm:p-7 sm:pb-[44%]
+  rounded-[10px] p-5 pt-[47%] sm:mt-5 sm:p-7 sm:pt-[44%]
   md:min-h-[min(23vw,17rem)] md:py-7 lg:px-8 xl:px-9
 `;
 
@@ -130,44 +130,25 @@ const StatValue = tiwi.span`
   font-semibold text-ink
 `;
 
-const StickyFilterShell = tiwi.div`
+const FilterBarWrap = tiwi.div`
   sticky
-  top-14
-  z-30
-  border-b
-  border-rule
-  bg-panel/80
-  backdrop-saturate-150
-  backdrop-blur-xl
-`;
-
-const StickyFilterInner = tiwi.div`
-  page-width
-  flex
-  flex-col
-  gap-1.5
-  py-2
-  lg:h-12
-  lg:flex-row
-  lg:items-center
-  lg:gap-3
-  lg:py-0
-`;
-
-const HomeFilterBar = tiwi.div`
-  sticky
-  top-14
+  top-[57px]
   z-30
   -mx-2
-  mt-4
   px-2
-  py-2
+  py-2.5
   bg-canvas/90
   backdrop-blur-xl
-  sm:mt-5
+  border-b
+  border-transparent
+  transition-colors
+  duration-150
+  ${{
+    stuck: `border-rule!`,
+  }}
 `;
 
-const HomeFilterInner = tiwi.div`
+const FilterBarInner = tiwi.div`
   flex
   flex-col
   gap-2
@@ -182,12 +163,9 @@ const CategoryBar = tiwi.div`
   min-w-0
   flex-1
   items-center
-  gap-1
+  gap-1.5
   overflow-x-auto
   py-0.5
-  ${{
-    elevated: `category-list-elevated gap-1.5`,
-  }}
 `;
 
 const ControlsGroup = tiwi.div`
@@ -200,6 +178,12 @@ const ControlsGroup = tiwi.div`
   [scrollbar-width:none]
   [&::-webkit-scrollbar]:hidden
 `;
+
+const ToggleSwitch: FC = () => (
+  <span className="switch-track" aria-hidden="true">
+    <span className="switch-thumb" />
+  </span>
+);
 
 const QueryChip = tiwi(ButtonBase)`
   inline-flex
@@ -397,7 +381,31 @@ export const CatalogView: FC<CatalogViewProps> = ({
 
   const activeCategorySlug = resolvedCategory === "all" ? null : toCategorySlug(resolvedCategory);
   const categoryBarRef = useRef<HTMLDivElement>(null);
+  const stickySentinelRef = useRef<HTMLDivElement>(null);
+  const [isBarStuck, setIsBarStuck] = useState(false);
   const [catScrollEdges, setCatScrollEdges] = useState({left: false, right: false});
+
+  useEffect(() => {
+    if (!showHero) {
+      const onScroll = () => setIsBarStuck(window.scrollY > 4);
+      onScroll();
+      window.addEventListener("scroll", onScroll, {passive: true});
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+    const sentinel = stickySentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsBarStuck(!entry.isIntersecting);
+        }
+      },
+      {rootMargin: "-58px 0px 0px 0px", threshold: 0},
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [showHero]);
 
   const updateCatScrollEdges = useCallback(() => {
     const el = categoryBarRef.current;
@@ -652,13 +660,11 @@ export const CatalogView: FC<CatalogViewProps> = ({
     basePath,
   );
   const goldActive = tierFilter === "gold";
-  const toggleClass = showHero ? "filter-toggle filter-toggle-elevated" : "filter-toggle";
 
   const filterBarContent = (
     <>
       <CategoryBar
         ref={categoryBarRef}
-        $elevated={showHero}
         onScroll={updateCatScrollEdges}
         style={categoryMaskStyle}
       >
@@ -696,7 +702,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
           target={goldToggleTarget}
           search={cleanSearch}
           active={goldActive}
-          baseClassName={toggleClass}
+          baseClassName="filter-toggle"
         >
           <Award
             size={13}
@@ -707,22 +713,24 @@ export const CatalogView: FC<CatalogViewProps> = ({
             }
           />
           <span>{i18n._(TIER_LABELS.gold)}</span>
+          <ToggleSwitch />
         </CatalogFilterLink>
 
         <button
           type="button"
-          className={toggleClass}
+          className="filter-toggle"
           onClick={toggleArmOnly}
           aria-pressed={armOnly}
         >
           <Cpu size={13} />
           <span>ARM64</span>
+          <ToggleSwitch />
         </button>
 
         {locale !== "en" ? (
           <button
             type="button"
-            className={toggleClass}
+            className="filter-toggle"
             onClick={toggleLocaleOnly}
             aria-pressed={localeOnly}
           >
@@ -730,6 +738,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
             <span>
               <Trans>Supports {currentLangName}</Trans>
             </span>
+            <ToggleSwitch />
           </button>
         ) : null}
       </ControlsGroup>
@@ -819,18 +828,13 @@ export const CatalogView: FC<CatalogViewProps> = ({
         </div>
       ) : null}
 
-      {!showHero ? (
-        <StickyFilterShell>
-          <StickyFilterInner>{filterBarContent}</StickyFilterInner>
-        </StickyFilterShell>
-      ) : null}
-
       <div className="page-width">
         {showHero ? (
-          <HomeFilterBar>
-            <HomeFilterInner>{filterBarContent}</HomeFilterInner>
-          </HomeFilterBar>
+          <div ref={stickySentinelRef} className="mt-3 h-px -mb-px sm:mt-4" aria-hidden="true" />
         ) : null}
+        <FilterBarWrap $stuck={isBarStuck}>
+          <FilterBarInner>{filterBarContent}</FilterBarInner>
+        </FilterBarWrap>
         {showHero && !hasFilters && recentlyUpdatedApps.length > 0 ? (
           <DiscoverySection aria-label={t`Recently Updated`}>
             <DiscoveryHeader>
