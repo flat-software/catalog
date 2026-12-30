@@ -22,11 +22,11 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# Treffer} other {# Treffer}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1212
+#: src/routes/apps.$appId.tsx:1268
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, one {# ältere Version anzeigen} other {# ältere Versionen anzeigen}}"
 
-#: src/routes/apps.$appId.tsx:1710
+#: src/routes/apps.$appId.tsx:1784
 msgid "{appName} Age Rating"
 msgstr "Altersfreigabe für {appName}"
 
@@ -38,11 +38,11 @@ msgstr "{appName} ist geeignet ab {age}"
 msgid "{appName} is suitable for all ages"
 msgstr "{appName} ist für alle Altersgruppen geeignet"
 
-#: src/routes/apps.$appId.tsx:1654
+#: src/routes/apps.$appId.tsx:1728
 msgid "{appName} Languages"
 msgstr "Sprachen von {appName}"
 
-#: src/routes/apps.$appId.tsx:1785
+#: src/routes/apps.$appId.tsx:1859
 msgid "{appName} License"
 msgstr "Lizenz für {appName}"
 
@@ -58,24 +58,24 @@ msgstr "{count} Versionen in 30 Tagen"
 msgid "{count} releases in 90 days"
 msgstr "{count} Versionen in 90 Tagen"
 
-#: src/routes/apps.$appId.tsx:688
+#: src/routes/apps.$appId.tsx:739
 msgid "{downloadSizeFormatted} download"
 msgstr "{downloadSizeFormatted} Download"
 
-#: src/routes/apps.$appId.tsx:809
+#: src/routes/apps.$appId.tsx:865
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, one {Enthält # App} other {Enthält # Apps}}"
 
-#: src/routes/apps.$appId.tsx:865
+#: src/routes/apps.$appId.tsx:921
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} Installationen / 30 T."
 
 #: src/components/AppCard.tsx:293
-#: src/routes/apps.$appId.tsx:862
+#: src/routes/apps.$appId.tsx:918
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "{installsFormatted} Installationen in 30 Tagen"
 
-#: src/routes/apps.$appId.tsx:1493
+#: src/routes/apps.$appId.tsx:1567
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, one {# Sprache} other {# Sprachen}}"
 
@@ -96,7 +96,7 @@ msgstr "/Jahr"
 msgid "A–Z"
 msgstr "A–Z"
 
-#: src/routes/apps.$appId.tsx:1052
+#: src/routes/apps.$appId.tsx:1108
 msgid "About {appName}"
 msgstr "Über {appName}"
 
@@ -126,8 +126,8 @@ msgstr "Quelle hinzufügen"
 msgid "Add the Flatport repository"
 msgstr "Flatport-Quelle hinzufügen"
 
-#: src/routes/apps.$appId.tsx:1389
-#: src/routes/apps.$appId.tsx:1503
+#: src/routes/apps.$appId.tsx:1450
+#: src/routes/apps.$appId.tsx:1577
 msgid "Age rating"
 msgstr "Altersfreigabe"
 
@@ -155,11 +155,11 @@ msgstr "Erlaubt direkten Webcam-Zugriff für Videoanrufe und Kameraaufnahmen, bi
 msgid "App ID copied"
 msgstr "App-ID kopiert"
 
-#: src/routes/apps.$appId.tsx:1667
+#: src/routes/apps.$appId.tsx:1741
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "In dieser Installation enthaltene Oberflächensprachen ({languagesCount})."
 
-#: src/routes/apps.$appId.tsx:1305
+#: src/routes/apps.$appId.tsx:1361
 msgid "Approved by the app's developer"
 msgstr "Vom Entwickler der App freigegeben"
 
@@ -175,7 +175,7 @@ msgstr "Apps von {pubName}"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "Apps bleiben sicher isoliert ohne pauschalen Zugriff auf deinen Rechner oder persönlichen Ordner: jede Zusatzberechtigung, etwa für Entwickler-Befehle, wird auf der App-Seite klar gekennzeichnet."
 
-#: src/routes/apps.$appId.tsx:1428
+#: src/routes/apps.$appId.tsx:1492
 msgid "Architectures"
 msgstr "Architekturen"
 
@@ -195,11 +195,11 @@ msgstr "Automatisierte Build-Prüfung, SBOM und Herkunftsnachweise für {appName
 msgid "Automatic, unified updates"
 msgstr "Automatische, einheitliche Updates"
 
-#: src/routes/apps.$appId.tsx:718
+#: src/routes/apps.$appId.tsx:774
 msgid "Back to Catalog"
 msgstr "Zurück zum Katalog"
 
-#: src/routes/apps.$appId.tsx:1767
+#: src/routes/apps.$appId.tsx:1841
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Basierend auf standardisierten OARS-1.1-Metadaten für die Kindersicherung unter Linux."
 
@@ -207,11 +207,11 @@ msgstr "Basierend auf standardisierten OARS-1.1-Metadaten für die Kindersicheru
 msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 msgstr "Bevor eine App ein Gold-, Silber- oder Kompatibel-Abzeichen erhält, durchläuft sie unsere automatischen Sicherheits- und Qualitätsprüfungen."
 
-#: src/lib/contentRating.ts:147
+#: src/lib/contentRating.ts:153
 msgid "Blood and combat injuries"
 msgstr "Blut und Kampfverletzungen"
 
-#: src/lib/contentRating.ts:186
+#: src/lib/contentRating.ts:192
 msgid "Brief artistic or non-sexual nudity"
 msgstr "Kurze künstlerische oder nicht-sexuelle Nacktheit"
 
@@ -220,7 +220,7 @@ msgstr "Kurze künstlerische oder nicht-sexuelle Nacktheit"
 msgid "Browse all {totalCount} apps"
 msgstr "Alle {totalCount} Apps entdecken"
 
-#: src/routes/apps.$appId.tsx:1628
+#: src/routes/apps.$appId.tsx:1702
 msgid "Browse full catalog →"
 msgstr "Gesamten Katalog ansehen →"
 
@@ -229,7 +229,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Entdecke die unabhängigen Entwickler, Open-Source-Teams und Unternehmen hinter den Apps auf Flatport."
 
 #: src/components/BuildReportModal.tsx:238
-#: src/routes/apps.$appId.tsx:1581
+#: src/routes/apps.$appId.tsx:1655
 msgid "Build & security report"
 msgstr "Build- & Sicherheitsbericht"
 
@@ -249,7 +249,7 @@ msgstr "Transparent aus öffentlichem Open-Source-Code gebaut"
 msgid "Built-in safety standards across all tiers"
 msgstr "Sicherheitsstandards auf allen Stufen"
 
-#: src/routes/apps.$appId.tsx:773
+#: src/routes/apps.$appId.tsx:829
 msgid "by"
 msgstr "von"
 
@@ -257,7 +257,7 @@ msgstr "von"
 msgid "Can run commands and developer tools outside its sandbox, such as local compilers, Git, or terminals."
 msgstr "Kann Befehle und Entwickler-Tools außerhalb der Sandbox ausführen: etwa lokale Compiler, Git oder Terminals."
 
-#: src/lib/contentRating.ts:132
+#: src/lib/contentRating.ts:138
 msgid "Cartoon violence"
 msgstr "Comic-Gewalt"
 
@@ -284,12 +284,12 @@ msgstr "Suche leeren"
 #: src/components/InstallSplitButton.tsx:416
 #: src/components/SearchModal.tsx:578
 #: src/components/SearchModal.tsx:758
-#: src/routes/apps.$appId.tsx:1658
-#: src/routes/apps.$appId.tsx:1698
-#: src/routes/apps.$appId.tsx:1714
-#: src/routes/apps.$appId.tsx:1773
-#: src/routes/apps.$appId.tsx:1789
-#: src/routes/apps.$appId.tsx:1896
+#: src/routes/apps.$appId.tsx:1732
+#: src/routes/apps.$appId.tsx:1772
+#: src/routes/apps.$appId.tsx:1788
+#: src/routes/apps.$appId.tsx:1847
+#: src/routes/apps.$appId.tsx:1863
+#: src/routes/apps.$appId.tsx:1970
 #: src/routes/publishers.$slug.tsx:334
 #: src/routes/publishers.$slug.tsx:403
 msgid "Close"
@@ -315,28 +315,28 @@ msgstr "Kompatibel"
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "Kompatible Apps nutzen den klassischen Anzeige-Kompatibilitätsmodus (XWayland) oder speziellen Hardwarezugriff, solange die volle Unterstützung für moderne Linux-Displays noch in Arbeit ist."
 
-#: src/lib/contentRating.ts:125
+#: src/lib/contentRating.ts:131
 msgid "Contains no advertising or monetary transactions"
 msgstr "Enthält keine Werbung oder Geldtransaktionen"
 
-#: src/lib/contentRating.ts:117
+#: src/lib/contentRating.ts:121
 msgid "Contains no profanity or vulgar language"
 msgstr "Enthält keine Kraftausdrücke oder vulgäre Sprache"
 
-#: src/lib/contentRating.ts:109
+#: src/lib/contentRating.ts:111
 msgid "Contains no references to drugs, alcohol, or tobacco"
 msgstr "Enthält keine Hinweise auf Drogen, Alkohol oder Tabak"
 
-#: src/lib/contentRating.ts:113
+#: src/lib/contentRating.ts:116
 msgid "Contains no sexual content or nudity"
 msgstr "Enthält keine sexuellen Inhalte oder Nacktheit"
 
-#: src/lib/contentRating.ts:105
+#: src/lib/contentRating.ts:106
 msgid "Contains no violence"
 msgstr "Enthält keine Gewalt"
 
-#: src/routes/apps.$appId.tsx:843
-#: src/routes/apps.$appId.tsx:1458
+#: src/routes/apps.$appId.tsx:899
+#: src/routes/apps.$appId.tsx:1535
 msgid "Controller"
 msgstr "Controller"
 
@@ -373,7 +373,7 @@ msgstr "Installationsbefehl kopieren"
 msgid "Copy run command"
 msgstr "Startbefehl kopieren"
 
-#: src/lib/contentRating.ts:221
+#: src/lib/contentRating.ts:227
 msgid "Crude or slapstick humor"
 msgstr "Derber oder Slapstick-Humor"
 
@@ -386,35 +386,35 @@ msgstr "Nur für mich (--user)"
 msgid "Dark background"
 msgstr "Dunkler Hintergrund"
 
-#: src/lib/contentRating.ts:207
+#: src/lib/contentRating.ts:213
 msgid "Depictions of adultery"
 msgstr "Darstellungen von Untreue"
 
-#: src/lib/contentRating.ts:157
+#: src/lib/contentRating.ts:163
 msgid "Depictions of desecration"
 msgstr "Darstellungen von Entweihung"
 
-#: src/lib/contentRating.ts:227
+#: src/lib/contentRating.ts:233
 msgid "Depictions of discrimination"
 msgstr "Darstellungen von Diskriminierung"
 
-#: src/lib/contentRating.ts:167
+#: src/lib/contentRating.ts:173
 msgid "Depictions of human or animal sacrifice"
 msgstr "Darstellungen von Menschen- oder Tieropfern"
 
-#: src/lib/contentRating.ts:202
+#: src/lib/contentRating.ts:208
 msgid "Depictions of prostitution"
 msgstr "Darstellungen von Prostitution"
 
-#: src/lib/contentRating.ts:197
+#: src/lib/contentRating.ts:203
 msgid "Depictions of same-sex relationships"
 msgstr "Darstellungen gleichgeschlechtlicher Beziehungen"
 
-#: src/lib/contentRating.ts:152
+#: src/lib/contentRating.ts:158
 msgid "Depictions of sexual violence"
 msgstr "Darstellungen sexueller Gewalt"
 
-#: src/lib/contentRating.ts:162
+#: src/lib/contentRating.ts:168
 msgid "Depictions of slavery"
 msgstr "Darstellungen von Sklaverei"
 
@@ -426,7 +426,7 @@ msgstr "Design & Foto"
 msgid "Desktop Apps"
 msgstr "Desktop-Apps"
 
-#: src/routes/apps.$appId.tsx:1396
+#: src/routes/apps.$appId.tsx:1454
 msgid "Details"
 msgstr "Details"
 
@@ -436,9 +436,9 @@ msgstr "Erkennt deinen USB-Lizenzschlüssel zum Freischalten von Pro-Funktionen.
 
 #: src/components/AppCard.tsx:247
 #: src/components/AppCard.tsx:248
-#: src/routes/apps.$appId.tsx:760
-#: src/routes/apps.$appId.tsx:761
-#: src/routes/apps.$appId.tsx:766
+#: src/routes/apps.$appId.tsx:816
+#: src/routes/apps.$appId.tsx:817
+#: src/routes/apps.$appId.tsx:822
 msgid "Developer Approved"
 msgstr "Vom Entwickler bestätigt"
 
@@ -474,28 +474,28 @@ msgstr "Lädt bei der Installation die offizielle App mit kryptografischer Prüf
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "Lädt die offizielle App während der Installation vom Entwickler herunter und prüft ihren digitalen Fingerabdruck auf Unverändertheit."
 
-#: src/lib/contentRating.ts:108
+#: src/lib/contentRating.ts:109
 msgid "Drugs"
 msgstr "Drogen"
 
-#: src/routes/apps.$appId.tsx:1587
+#: src/routes/apps.$appId.tsx:1661
 #: src/routes/publishers.$slug.tsx:299
 msgid "Embed badge"
 msgstr "Badge einbetten"
 
-#: src/lib/contentRating.ts:173
+#: src/lib/contentRating.ts:179
 msgid "Encouragement of alcohol use"
 msgstr "Verherrlichung oder Förderung von Alkoholkonsum"
 
-#: src/lib/contentRating.ts:178
+#: src/lib/contentRating.ts:184
 msgid "Encouragement of illicit drug use"
 msgstr "Verherrlichung oder Förderung illegaler Drogen"
 
-#: src/lib/contentRating.ts:183
+#: src/lib/contentRating.ts:189
 msgid "Encouragement of tobacco use"
 msgstr "Verherrlichung oder Förderung von Tabakkonsum"
 
-#: src/routes/apps.$appId.tsx:1491
+#: src/routes/apps.$appId.tsx:1565
 msgid "English only"
 msgstr "Nur Englisch"
 
@@ -536,23 +536,23 @@ msgstr "Jedes Stufenabzeichen basiert auf echten Praxistests auf Linux-Computern
 msgid "Example: install Helium Browser"
 msgstr "Beispiel: Helium Browser installieren"
 
-#: src/lib/contentRating.ts:203
+#: src/lib/contentRating.ts:209
 msgid "Explicit depictions of prostitution"
 msgstr "Explizite Darstellungen von Prostitution"
 
-#: src/lib/contentRating.ts:188
+#: src/lib/contentRating.ts:194
 msgid "Explicit nudity"
 msgstr "Explizite Nacktheit"
 
-#: src/lib/contentRating.ts:193
+#: src/lib/contentRating.ts:199
 msgid "Explicit sexual themes"
 msgstr "Explizite sexuelle Themen"
 
-#: src/lib/contentRating.ts:213
+#: src/lib/contentRating.ts:219
 msgid "Explicitly sexualized appearance"
 msgstr "Explizit sexualisierte Darstellung"
 
-#: src/lib/contentRating.ts:137
+#: src/lib/contentRating.ts:143
 msgid "Fantasy violence"
 msgstr "Fantasy-Gewalt"
 
@@ -570,15 +570,15 @@ msgstr "Empfohlene Apps"
 msgid "First time? Add Flatport remote"
 msgstr "Neu hier? Flatport-Quelle hinzufügen"
 
-#: src/routes/apps.$appId.tsx:1016
+#: src/routes/apps.$appId.tsx:1072
 msgid "Free"
 msgstr "Kostenlos"
 
-#: src/lib/contentRating.ts:133
+#: src/lib/contentRating.ts:139
 msgid "Frequent cartoon violence"
 msgstr "Häufige Comic-Gewalt"
 
-#: src/lib/contentRating.ts:268
+#: src/lib/contentRating.ts:274
 msgid "Frequent or targeted advertisements"
 msgstr "Häufige oder personalisierte Werbung"
 
@@ -611,28 +611,28 @@ msgstr "Gold-Apps fühlen sich auf modernen Linux-Displays mit gestochen scharfe
 msgid "GPU Hardware Access"
 msgstr "GPU-Hardwarezugriff"
 
-#: src/lib/contentRating.ts:148
+#: src/lib/contentRating.ts:154
 msgid "Graphic blood and gore"
 msgstr "Drastische Blut- und Gewaltdarstellungen"
 
-#: src/lib/contentRating.ts:168
+#: src/lib/contentRating.ts:174
 msgid "Graphic depictions of human or animal sacrifice"
 msgstr "Drastische Darstellungen von Menschen- oder Tieropfern"
 
-#: src/lib/contentRating.ts:153
+#: src/lib/contentRating.ts:159
 msgid "Graphic depictions of sexual violence"
 msgstr "Drastische Darstellungen sexueller Gewalt"
 
-#: src/routes/apps.$appId.tsx:1103
+#: src/routes/apps.$appId.tsx:1159
 msgid "Graphics"
 msgstr "Grafik"
 
-#: src/routes/apps.$appId.tsx:851
-#: src/routes/apps.$appId.tsx:1469
+#: src/routes/apps.$appId.tsx:907
+#: src/routes/apps.$appId.tsx:1543
 msgid "Graphics tablet"
 msgstr "Grafiktablett"
 
-#: src/routes/apps.$appId.tsx:1253
+#: src/routes/apps.$appId.tsx:1309
 msgid "Hardware-tested by Flatport"
 msgstr "Von Flatport auf echter Hardware getestet"
 
@@ -656,17 +656,21 @@ msgstr "Hat dauerhaften Lese- und Schreibzugriff auf deinen Bilder-Ordner, statt
 msgid "Has ongoing read and write access to your Videos folder instead of asking file by file."
 msgstr "Hat dauerhaften Lese- und Schreibzugriff auf deinen Videos-Ordner, statt bei jeder Datei einzeln nachzufragen."
 
-#: src/routes/apps.$appId.tsx:1210
+#: src/routes/apps.$appId.tsx:1266
 msgid "Hide older releases"
 msgstr "Ältere Versionen ausblenden"
 
-#: src/lib/contentRating.ts:156
+#: src/lib/contentRating.ts:162
 msgid "Historical references to conflict"
 msgstr "Historische Bezüge zu Konflikten"
 
-#: src/lib/contentRating.ts:161
+#: src/lib/contentRating.ts:167
 msgid "Historical references to slavery"
 msgstr "Historische Bezüge zu Sklaverei"
+
+#: src/routes/apps.$appId.tsx:1436
+msgid "How Flatport tiers work →"
+msgstr "So funktionieren Flatport-Stufen →"
 
 #: src/components/CatalogView.tsx:802
 msgid "How tiers work"
@@ -676,7 +680,7 @@ msgstr "Stufen im Überblick"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/lib/contentRating.ts:267
+#: src/lib/contentRating.ts:273
 msgid "In-app advertisements"
 msgstr "Werbung in der App"
 
@@ -686,7 +690,7 @@ msgstr "Werbung in der App"
 msgid "In-app purchases"
 msgstr "In-App-Käufe"
 
-#: src/lib/contentRating.ts:258
+#: src/lib/contentRating.ts:264
 msgid "In-app purchases or digital storefront"
 msgstr "In-App-Käufe oder digitaler Store"
 
@@ -694,7 +698,7 @@ msgstr "In-App-Käufe oder digitaler Store"
 msgid "Inactive"
 msgstr "Inaktiv"
 
-#: src/routes/apps.$appId.tsx:934
+#: src/routes/apps.$appId.tsx:990
 msgid "Included in this package"
 msgstr "In diesem Paket enthalten"
 
@@ -706,7 +710,7 @@ msgstr "Standard bei jeder App"
 msgid "Infrequent"
 msgstr "Selten"
 
-#: src/routes/apps.$appId.tsx:1447
+#: src/routes/apps.$appId.tsx:1511
 msgid "Input"
 msgstr "Eingabe"
 
@@ -751,20 +755,20 @@ msgstr "Flatport einrichten"
 msgid "Install for your account without administrator privileges."
 msgstr "Installiert für dein Konto ohne Administratorrechte."
 
-#: src/routes/apps.$appId.tsx:1354
+#: src/routes/apps.$appId.tsx:1410
 msgid "Install Notes"
 msgstr "Installationshinweise"
 
 #: src/components/BuildReportModal.tsx:370
-#: src/routes/apps.$appId.tsx:1437
+#: src/routes/apps.$appId.tsx:1501
 msgid "Install size"
 msgstr "Installationsgröße"
 
-#: src/routes/apps.$appId.tsx:942
+#: src/routes/apps.$appId.tsx:998
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "Mit {appName} landen diese {includedCount} Apps direkt in deinem Starter."
 
-#: src/routes/apps.$appId.tsx:940
+#: src/routes/apps.$appId.tsx:996
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "Mit {appName} landet diese App direkt in deinem Starter."
 
@@ -776,27 +780,27 @@ msgstr "Für Erwachsene ab 18 Jahren gedacht."
 msgid "Intense"
 msgstr "Stark"
 
-#: src/lib/contentRating.ts:208
+#: src/lib/contentRating.ts:214
 msgid "Intense depictions of adultery"
 msgstr "Ausgeprägte Darstellungen von Untreue"
 
-#: src/lib/contentRating.ts:158
+#: src/lib/contentRating.ts:164
 msgid "Intense depictions of desecration"
 msgstr "Intensive Darstellungen von Entweihung"
 
-#: src/lib/contentRating.ts:198
+#: src/lib/contentRating.ts:204
 msgid "Intense depictions of same-sex relationships"
 msgstr "Ausgeprägte Darstellungen gleichgeschlechtlicher Beziehungen"
 
-#: src/lib/contentRating.ts:163
+#: src/lib/contentRating.ts:169
 msgid "Intense depictions of slavery"
 msgstr "Intensive Darstellungen von Sklaverei"
 
-#: src/lib/contentRating.ts:138
+#: src/lib/contentRating.ts:144
 msgid "Intense fantasy violence"
 msgstr "Intensive Fantasy-Gewalt"
 
-#: src/lib/contentRating.ts:143
+#: src/lib/contentRating.ts:149
 msgid "Intense realistic violence"
 msgstr "Intensive realistische Gewalt"
 
@@ -804,7 +808,7 @@ msgstr "Intensive realistische Gewalt"
 msgid "Internet & Mail"
 msgstr "Internet & Mail"
 
-#: src/routes/apps.$appId.tsx:1281
+#: src/routes/apps.$appId.tsx:1337
 msgid "Isolated sandbox, plus direct access to the specific items listed below"
 msgstr "Abgeschirmte Umgebung, plus direkter Zugriff auf die unten aufgeführten Bereiche"
 
@@ -812,19 +816,20 @@ msgstr "Abgeschirmte Umgebung, plus direkter Zugriff auf die unten aufgeführten
 msgid "Issues"
 msgstr "Fehler"
 
+#: src/routes/apps.$appId.tsx:1516
+#: src/routes/apps.$appId.tsx:1519
+msgid "Keyboard"
+msgstr "Tastatur"
+
 #: src/components/Header.tsx:252
 msgid "Language"
 msgstr "Sprache"
 
-#: src/routes/apps.$appId.tsx:1480
+#: src/routes/apps.$appId.tsx:1554
 msgid "Languages"
 msgstr "Sprachen"
 
-#: src/routes/apps.$appId.tsx:1380
-msgid "Learn how Gold, Silver & Compatible tiers work →"
-msgstr "So funktionieren Gold, Silber & Kompatibel →"
-
-#: src/routes/apps.$appId.tsx:1520
+#: src/routes/apps.$appId.tsx:1594
 msgid "License"
 msgstr "Lizenz"
 
@@ -832,11 +837,11 @@ msgstr "Lizenz"
 msgid "Light background"
 msgstr "Heller Hintergrund"
 
-#: src/lib/contentRating.ts:231
+#: src/lib/contentRating.ts:237
 msgid "Limited online chat"
 msgstr "Eingeschränkter Online-Chat"
 
-#: src/lib/contentRating.ts:236
+#: src/lib/contentRating.ts:242
 msgid "Limited voice chat"
 msgstr "Eingeschränkter Sprachchat"
 
@@ -848,7 +853,7 @@ msgstr "Mehr laden"
 msgid "Markdown (GitHub README)"
 msgstr "Markdown (GitHub-README)"
 
-#: src/lib/contentRating.ts:223
+#: src/lib/contentRating.ts:229
 msgid "Mature or explicit humor"
 msgstr "Erwachsener oder expliziter Humor"
 
@@ -860,7 +865,7 @@ msgstr "Medien"
 msgid "Media Folders"
 msgstr "Medienordner"
 
-#: src/routes/apps.$appId.tsx:1095
+#: src/routes/apps.$appId.tsx:1151
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
@@ -868,39 +873,39 @@ msgstr "Arbeitsspeicher"
 msgid "Mild"
 msgstr "Leicht"
 
-#: src/lib/contentRating.ts:131
+#: src/lib/contentRating.ts:137
 msgid "Mild cartoon violence"
 msgstr "Leichte Comic-Gewalt"
 
-#: src/lib/contentRating.ts:146
+#: src/lib/contentRating.ts:152
 msgid "Mild depictions of injury or blood"
 msgstr "Leichte Darstellungen von Verletzungen oder Blut"
 
-#: src/lib/contentRating.ts:136
+#: src/lib/contentRating.ts:142
 msgid "Mild fantasy violence"
 msgstr "Leichte Fantasy-Gewalt"
 
-#: src/lib/contentRating.ts:216
+#: src/lib/contentRating.ts:222
 msgid "Mild language"
 msgstr "Leichte Kraftausdrücke"
 
-#: src/lib/contentRating.ts:141
+#: src/lib/contentRating.ts:147
 msgid "Mild realistic violence"
 msgstr "Leichte realistische Gewalt"
 
-#: src/lib/contentRating.ts:226
+#: src/lib/contentRating.ts:232
 msgid "Mild references to discrimination"
 msgstr "Leichte Hinweise auf Diskriminierung"
 
-#: src/lib/contentRating.ts:211
+#: src/lib/contentRating.ts:217
 msgid "Mild suggestive outfits or appearance"
 msgstr "Leicht freizügige Kleidung oder Erscheinung"
 
-#: src/lib/contentRating.ts:191
+#: src/lib/contentRating.ts:197
 msgid "Mild suggestive themes"
 msgstr "Leichte anzügliche Themen"
 
-#: src/routes/apps.$appId.tsx:1078
+#: src/routes/apps.$appId.tsx:1134
 msgid "Minimum"
 msgstr "Minimum"
 
@@ -908,19 +913,19 @@ msgstr "Minimum"
 msgid "Moderate"
 msgstr "Mittel"
 
-#: src/lib/contentRating.ts:217
+#: src/lib/contentRating.ts:223
 msgid "Moderate profanity"
 msgstr "Mäßige Kraftausdrücke"
 
-#: src/lib/contentRating.ts:232
+#: src/lib/contentRating.ts:238
 msgid "Moderated online chat"
 msgstr "Moderierter Online-Chat"
 
-#: src/lib/contentRating.ts:124
+#: src/lib/contentRating.ts:129
 msgid "Money"
 msgstr "Geld"
 
-#: src/routes/apps.$appId.tsx:1600
+#: src/routes/apps.$appId.tsx:1674
 msgid "More by {developerName}"
 msgstr "Mehr von {developerName}"
 
@@ -938,6 +943,11 @@ msgstr "Meistinstalliert"
 #: src/components/CatalogView.tsx:902
 msgid "Most Starred"
 msgstr "Meiste Sterne"
+
+#: src/routes/apps.$appId.tsx:1524
+#: src/routes/apps.$appId.tsx:1527
+msgid "Mouse"
+msgstr "Maus"
 
 #: src/lib/i18n.tsx:87
 msgid "Music Folder"
@@ -960,15 +970,39 @@ msgstr "Nächstes Element"
 msgid "No apps match those filters."
 msgstr "Keine passenden Apps gefunden."
 
+#: src/lib/contentRating.ts:110
+msgid "No Drugs"
+msgstr "Keine Drogen"
+
 #: src/components/SearchModal.tsx:585
 msgid "No matching apps or publishers"
 msgstr "Keine Treffer gefunden"
 
-#: src/lib/contentRating.ts:121
+#: src/lib/contentRating.ts:115
+msgid "No Nudity"
+msgstr "Keine Nacktheit"
+
+#: src/lib/contentRating.ts:130
+msgid "No Purchases or Ads"
+msgstr "Keine Käufe oder Werbung"
+
+#: src/lib/contentRating.ts:125
+msgid "No Social Features"
+msgstr "Keine sozialen Funktionen"
+
+#: src/lib/contentRating.ts:126
 msgid "No social features or online chat"
 msgstr "Keine sozialen Funktionen oder Online-Chat"
 
-#: src/routes/apps.$appId.tsx:1415
+#: src/lib/contentRating.ts:120
+msgid "No Strong Language"
+msgstr "Keine vulgäre Sprache"
+
+#: src/lib/contentRating.ts:105
+msgid "No Violence"
+msgstr "Keine Gewalt"
+
+#: src/routes/apps.$appId.tsx:1479
 msgid "No violence, mature themes, or online chat declared."
 msgstr "Keine Gewalt, Erwachseneninhalte oder Online-Chats angegeben."
 
@@ -976,11 +1010,11 @@ msgstr "Keine Gewalt, Erwachseneninhalte oder Online-Chats angegeben."
 msgid "Not updated in {years}+ years"
 msgstr "Seit über {years} Jahren nicht aktualisiert"
 
-#: src/lib/contentRating.ts:112
+#: src/lib/contentRating.ts:114
 msgid "Nudity"
 msgstr "Nacktheit"
 
-#: src/lib/contentRating.ts:266
+#: src/lib/contentRating.ts:272
 msgid "Occasional product placement"
 msgstr "Gelegentliche Produktplatzierungen"
 
@@ -988,15 +1022,15 @@ msgstr "Gelegentliche Produktplatzierungen"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "Offizielle Entwicklerversion, von Flatport gepackt und signiert"
 
-#: src/routes/apps.$appId.tsx:1884
+#: src/routes/apps.$appId.tsx:1958
 msgid "Official license & terms"
 msgstr "Offizielle Lizenzbedingungen"
 
-#: src/routes/apps.$appId.tsx:1043
+#: src/routes/apps.$appId.tsx:1099
 msgid "Official listed pricing. Final price may vary by region or tax."
 msgstr "Offizielle Listenpreise. Der tatsächliche Preis kann je nach Region oder Steuern abweichen."
 
-#: src/routes/apps.$appId.tsx:991
+#: src/routes/apps.$appId.tsx:1047
 msgid "Official pricing"
 msgstr "Offizielle Preise"
 
@@ -1012,19 +1046,19 @@ msgstr "einmalig"
 msgid "Open"
 msgstr "Öffnen"
 
-#: src/lib/contentRating.ts:241
+#: src/lib/contentRating.ts:247
 msgid "Optional account or profile sharing"
 msgstr "Optionale Konto- oder Profilfreigabe"
 
-#: src/lib/contentRating.ts:251
+#: src/lib/contentRating.ts:257
 msgid "Optional contact discovery"
 msgstr "Optionale Kontaktsuche"
 
-#: src/lib/contentRating.ts:246
+#: src/lib/contentRating.ts:252
 msgid "Optional location sharing"
 msgstr "Optionale Standortfreigabe"
 
-#: src/lib/contentRating.ts:257
+#: src/lib/contentRating.ts:263
 msgid "Optional paid upgrades"
 msgstr "Optionale kostenpflichtige Upgrades"
 
@@ -1036,7 +1070,7 @@ msgstr "OSTree-Commit"
 msgid "OSTree Remote:"
 msgstr "OSTree-Remote:"
 
-#: src/routes/apps.$appId.tsx:1423
+#: src/routes/apps.$appId.tsx:1487
 msgid "Package Details"
 msgstr "Paketdetails"
 
@@ -1048,11 +1082,11 @@ msgstr "Kostenpflichtig"
 msgid "Paid license"
 msgstr "Kostenpflichtige Lizenz"
 
-#: src/lib/contentRating.ts:256
+#: src/lib/contentRating.ts:262
 msgid "Paid license or optional subscription"
 msgstr "Kostenpflichtige Lizenz oder optionales Abo"
 
-#: src/lib/contentRating.ts:187
+#: src/lib/contentRating.ts:193
 msgid "Partial or frequent nudity"
 msgstr "Teilweise oder häufige Nacktheit"
 
@@ -1081,7 +1115,7 @@ msgstr "Vorschau"
 msgid "Previous item"
 msgstr "Vorheriges Element"
 
-#: src/routes/apps.$appId.tsx:979
+#: src/routes/apps.$appId.tsx:1035
 msgid "Pricing"
 msgstr "Preise"
 
@@ -1089,7 +1123,7 @@ msgstr "Preise"
 msgid "Private by default"
 msgstr "Standardmäßig privat"
 
-#: src/routes/apps.$appId.tsx:1087
+#: src/routes/apps.$appId.tsx:1143
 msgid "Processor"
 msgstr "Prozessor"
 
@@ -1097,7 +1131,7 @@ msgstr "Prozessor"
 msgid "Productivity"
 msgstr "Produktivität"
 
-#: src/routes/apps.$appId.tsx:1542
+#: src/routes/apps.$appId.tsx:1616
 msgid "Project Website"
 msgstr "Projekt-Website"
 
@@ -1105,12 +1139,12 @@ msgstr "Projekt-Website"
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "Wird automatisch auf Gold hochgestuft, sobald die App keine zusätzlichen Berechtigungen mehr benötigt."
 
-#: src/routes/apps.$appId.tsx:635
-#: src/routes/apps.$appId.tsx:1866
+#: src/routes/apps.$appId.tsx:686
+#: src/routes/apps.$appId.tsx:1940
 msgid "Proprietary"
 msgstr "Proprietär"
 
-#: src/lib/contentRating.ts:243
+#: src/lib/contentRating.ts:249
 msgid "Public user profiles and online presence"
 msgstr "Öffentliche Nutzerprofile und Online-Status"
 
@@ -1125,11 +1159,11 @@ msgstr "Anbieter-Website"
 msgid "Publishers"
 msgstr "Anbieter"
 
-#: src/lib/contentRating.ts:262
+#: src/lib/contentRating.ts:268
 msgid "Randomized paid items or loot boxes"
 msgstr "Zufällige Kaufobjekte oder Lootboxen"
 
-#: src/routes/apps.$appId.tsx:2031
+#: src/routes/apps.$appId.tsx:2105
 msgid "Read more"
 msgstr "Mehr lesen"
 
@@ -1141,11 +1175,11 @@ msgstr "Lesen & Notizen"
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards, for Intel, AMD, and ARM computers."
 msgstr "Sofort installierbar, automatisch aktuell und mit klarem Datenschutz: für Intel-, AMD- und ARM-Computer."
 
-#: src/lib/contentRating.ts:263
+#: src/lib/contentRating.ts:269
 msgid "Real-money gambling"
 msgstr "Glücksspiel um echtes Geld"
 
-#: src/lib/contentRating.ts:142
+#: src/lib/contentRating.ts:148
 msgid "Realistic combat and violence"
 msgstr "Realistische Kämpfe und Gewalt"
 
@@ -1159,51 +1193,51 @@ msgstr "Zuletzt aktualisiert"
 msgid "Recently Updated"
 msgstr "Zuletzt aktualisiert"
 
-#: src/routes/apps.$appId.tsx:1080
+#: src/routes/apps.$appId.tsx:1136
 msgid "Recommended"
 msgstr "Empfohlen"
 
-#: src/routes/apps.$appId.tsx:704
+#: src/routes/apps.$appId.tsx:760
 msgid "Recommends a game controller"
 msgstr "Empfiehlt einen Gamecontroller"
 
-#: src/routes/apps.$appId.tsx:710
+#: src/routes/apps.$appId.tsx:766
 msgid "Recommends a graphics tablet"
 msgstr "Empfiehlt ein Grafiktablett"
 
-#: src/lib/contentRating.ts:206
+#: src/lib/contentRating.ts:212
 msgid "References to adultery"
 msgstr "Hinweise auf Untreue"
 
-#: src/lib/contentRating.ts:171
+#: src/lib/contentRating.ts:177
 msgid "References to alcohol"
 msgstr "Hinweise auf Alkohol"
 
-#: src/lib/contentRating.ts:166
+#: src/lib/contentRating.ts:172
 msgid "References to human or animal sacrifice"
 msgstr "Hinweise auf Menschen- oder Tieropfer"
 
-#: src/lib/contentRating.ts:176
+#: src/lib/contentRating.ts:182
 msgid "References to illicit drugs"
 msgstr "Hinweise auf illegale Drogen"
 
-#: src/lib/contentRating.ts:201
+#: src/lib/contentRating.ts:207
 msgid "References to prostitution"
 msgstr "Hinweise auf Prostitution"
 
-#: src/lib/contentRating.ts:196
+#: src/lib/contentRating.ts:202
 msgid "References to same-sex relationships"
 msgstr "Hinweise auf gleichgeschlechtliche Beziehungen"
 
-#: src/lib/contentRating.ts:151
+#: src/lib/contentRating.ts:157
 msgid "References to sexual violence"
 msgstr "Hinweise auf sexuelle Gewalt"
 
-#: src/lib/contentRating.ts:181
+#: src/lib/contentRating.ts:187
 msgid "References to tobacco"
 msgstr "Hinweise auf Tabak"
 
-#: src/routes/apps.$appId.tsx:1137
+#: src/routes/apps.$appId.tsx:1193
 msgid "Release Notes"
 msgstr "Versionshinweise"
 
@@ -1215,19 +1249,19 @@ msgstr "Offizielles Release"
 msgid "Repo Manifest:"
 msgstr "Repo-Manifest:"
 
-#: src/routes/apps.$appId.tsx:1550
+#: src/routes/apps.$appId.tsx:1624
 msgid "Report an Issue"
 msgstr "Problem melden"
 
-#: src/routes/apps.$appId.tsx:1571
+#: src/routes/apps.$appId.tsx:1645
 msgid "Report packaging issue"
 msgstr "Paketierungsproblem melden"
 
-#: src/routes/apps.$appId.tsx:702
+#: src/routes/apps.$appId.tsx:758
 msgid "Requires a game controller"
 msgstr "Erfordert einen Gamecontroller"
 
-#: src/routes/apps.$appId.tsx:708
+#: src/routes/apps.$appId.tsx:764
 msgid "Requires a graphics tablet"
 msgstr "Erfordert ein Grafiktablett"
 
@@ -1235,7 +1269,7 @@ msgstr "Erfordert ein Grafiktablett"
 msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
-#: src/routes/apps.$appId.tsx:1356
+#: src/routes/apps.$appId.tsx:1412
 msgid "Reviewed Permissions & Notes"
 msgstr "Geprüfte Berechtigungen"
 
@@ -1251,7 +1285,7 @@ msgstr "Führe diesen Befehl im Terminal aus, um die App direkt über Flatport z
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "Führe diesen Befehl im Terminal aus, um alle {appsCount} Apps von {pubName} auf einmal zu installieren."
 
-#: src/routes/apps.$appId.tsx:1266
+#: src/routes/apps.$appId.tsx:1322
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "Läuft im Anzeige-Kompatibilitätsmodus (XWayland)"
 
@@ -1260,7 +1294,7 @@ msgstr "Läuft im Anzeige-Kompatibilitätsmodus (XWayland)"
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "Läuft nativ auf modernen Displays, mit geprüftem Zugriff auf bestimmte Ordner, Hardware oder Entwicklertools."
 
-#: src/routes/apps.$appId.tsx:1264
+#: src/routes/apps.$appId.tsx:1320
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "Läuft flüssig auf modernen Linux-Displays (Wayland)"
 
@@ -1304,7 +1338,7 @@ msgstr "Einrichten"
 msgid "Setup Guide"
 msgstr "Anleitung"
 
-#: src/lib/contentRating.ts:192
+#: src/lib/contentRating.ts:198
 msgid "Sexual themes"
 msgstr "Sexuelle Themen"
 
@@ -1312,27 +1346,27 @@ msgstr "Sexuelle Themen"
 msgid "Shared System Keychain"
 msgstr "Gemeinsamer System-Schlüsselbund"
 
-#: src/lib/contentRating.ts:247
+#: src/lib/contentRating.ts:253
 msgid "Shares approximate location with other users"
 msgstr "Teilt den ungefähren Standort mit anderen Nutzern"
 
-#: src/lib/contentRating.ts:252
+#: src/lib/contentRating.ts:258
 msgid "Shares contact details with collaborators"
 msgstr "Teilt Kontaktdaten mit Mitwirkenden"
 
-#: src/lib/contentRating.ts:253
+#: src/lib/contentRating.ts:259
 msgid "Shares contacts and collaboration invites"
 msgstr "Teilt Kontakte und Einladungen zur Zusammenarbeit"
 
-#: src/lib/contentRating.ts:248
+#: src/lib/contentRating.ts:254
 msgid "Shares exact location with other users"
 msgstr "Teilt den genauen Standort mit anderen Nutzern"
 
-#: src/lib/contentRating.ts:242
+#: src/lib/contentRating.ts:248
 msgid "Shares user profile info with other users"
 msgstr "Teilt Profilinformationen mit anderen Nutzern"
 
-#: src/routes/apps.$appId.tsx:2031
+#: src/routes/apps.$appId.tsx:2105
 msgid "Show less"
 msgstr "Weniger anzeigen"
 
@@ -1356,11 +1390,11 @@ msgstr "Silber"
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "Silber-Apps laufen genauso flüssig wie Gold-Apps, haben aber direkten Zugriff auf eine bestimmte Ressource außerhalb ihrer abgeschirmten Umgebung: etwa deine Ordner Dokumente, Bilder oder Musik, deine Webcam oder lokale Entwicklertools."
 
-#: src/routes/apps.$appId.tsx:1622
+#: src/routes/apps.$appId.tsx:1696
 msgid "Similar apps"
 msgstr "Ähnliche Apps"
 
-#: src/lib/contentRating.ts:261
+#: src/lib/contentRating.ts:267
 msgid "Simulated gambling mechanics"
 msgstr "Simuliertes Glücksspiel"
 
@@ -1368,7 +1402,7 @@ msgstr "Simuliertes Glücksspiel"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "Kleinere Details wie die Skalierung auf hochauflösenden Bildschirmen oder die Zwischenablage können sich leicht anders verhalten."
 
-#: src/lib/contentRating.ts:120
+#: src/lib/contentRating.ts:124
 msgid "Social"
 msgstr "Soziales"
 
@@ -1388,23 +1422,23 @@ msgstr "Bleibt zusammen mit deinen anderen Apps automatisch aktuell: ganz ohne z
 msgid "Steady"
 msgstr "Regelmäßig"
 
-#: src/routes/apps.$appId.tsx:1111
+#: src/routes/apps.$appId.tsx:1167
 msgid "Storage"
 msgstr "Speicherplatz"
 
-#: src/lib/contentRating.ts:228
+#: src/lib/contentRating.ts:234
 msgid "Strong depictions of discrimination"
 msgstr "Starke Darstellungen von Diskriminierung"
 
-#: src/lib/contentRating.ts:218
+#: src/lib/contentRating.ts:224
 msgid "Strong language"
 msgstr "Derbe Sprache"
 
-#: src/lib/contentRating.ts:116
+#: src/lib/contentRating.ts:119
 msgid "Strong Language"
 msgstr "Ausdrucksweise"
 
-#: src/routes/apps.$appId.tsx:1277
+#: src/routes/apps.$appId.tsx:1333
 msgid "Strongest privacy protection: only accesses files you choose to open"
 msgstr "Stärkster Datenschutz: greift nur auf Dateien zu, die du öffnest"
 
@@ -1416,7 +1450,7 @@ msgstr "Stärkster Datenschutz: Greift ausschließlich auf Dateien zu, die du ge
 msgid "Subscription required"
 msgstr "Abo erforderlich"
 
-#: src/lib/contentRating.ts:212
+#: src/lib/contentRating.ts:218
 msgid "Suggestive outfits or appearance"
 msgstr "Freizügige Kleidung oder Erscheinung"
 
@@ -1442,19 +1476,19 @@ msgid "Supported"
 msgstr "Aktuell"
 
 #: src/components/CatalogView.tsx:719
-#: src/routes/apps.$appId.tsx:827
+#: src/routes/apps.$appId.tsx:883
 msgid "Supports {currentLangName}"
 msgstr "Auf {currentLangName}"
 
-#: src/routes/apps.$appId.tsx:705
+#: src/routes/apps.$appId.tsx:761
 msgid "Supports game controllers"
 msgstr "Unterstützt Gamecontroller"
 
-#: src/routes/apps.$appId.tsx:711
+#: src/routes/apps.$appId.tsx:767
 msgid "Supports graphics tablets"
 msgstr "Unterstützt Grafiktabletts"
 
-#: src/routes/apps.$appId.tsx:1071
+#: src/routes/apps.$appId.tsx:1127
 msgid "System Requirements"
 msgstr "Systemanforderungen"
 
@@ -1487,7 +1521,7 @@ msgstr "Auf echter Hardware auf modernen Linux-Displays (Wayland) getestet."
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "Getestet für zuverlässige Installation und reibungslosen Start direkt ab Werk."
 
-#: src/routes/apps.$appId.tsx:1870
+#: src/routes/apps.$appId.tsx:1944
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "Diese App ist proprietäre Software und unterliegt den offiziellen Lizenzbedingungen des Herstellers. Der Quellcode steht nicht unter einer freien Lizenz."
 
@@ -1509,7 +1543,7 @@ msgstr "Trailer"
 msgid "Trailer {trailerNum}"
 msgstr "Trailer {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1238
+#: src/routes/apps.$appId.tsx:1294
 msgid "Trust & Verification"
 msgstr "Vertrauen & Sicherheit"
 
@@ -1529,11 +1563,11 @@ msgstr "Probier einen anderen Namen, eine Kategorie oder eine App-ID."
 msgid "Try clearing your search or switching tiers."
 msgstr "Suche zurücksetzen oder eine andere Stufe wählen."
 
-#: src/lib/contentRating.ts:233
+#: src/lib/contentRating.ts:239
 msgid "Unrestricted online text chat"
 msgstr "Uneingeschränkter Online-Textchat"
 
-#: src/lib/contentRating.ts:238
+#: src/lib/contentRating.ts:244
 msgid "Unrestricted online voice chat"
 msgstr "Uneingeschränkter Online-Sprachchat"
 
@@ -1565,15 +1599,15 @@ msgstr "Gestern aktualisiert"
 msgid "USB License Dongle"
 msgstr "USB-Lizenzdongle"
 
-#: src/lib/contentRating.ts:172
+#: src/lib/contentRating.ts:178
 msgid "Use of alcohol"
 msgstr "Alkoholkonsum"
 
-#: src/lib/contentRating.ts:177
+#: src/lib/contentRating.ts:183
 msgid "Use of illicit drugs"
 msgstr "Konsum illegaler Drogen"
 
-#: src/lib/contentRating.ts:182
+#: src/lib/contentRating.ts:188
 msgid "Use of tobacco"
 msgstr "Tabakkonsum"
 
@@ -1629,34 +1663,35 @@ msgstr "Sehr aktiv"
 msgid "Videos Folder"
 msgstr "Ordner Videos"
 
-#: src/routes/apps.$appId.tsx:818
-#: src/routes/apps.$appId.tsx:1509
+#: src/routes/apps.$appId.tsx:874
+#: src/routes/apps.$appId.tsx:1445
+#: src/routes/apps.$appId.tsx:1583
 msgid "View age rating details"
 msgstr "Details zur Altersfreigabe ansehen"
 
-#: src/routes/apps.$appId.tsx:1846
+#: src/routes/apps.$appId.tsx:1920
 msgid "View full SPDX license text"
 msgstr "Vollständigen SPDX-Lizenztext öffnen"
 
-#: src/routes/apps.$appId.tsx:884
-#: src/routes/apps.$appId.tsx:1526
+#: src/routes/apps.$appId.tsx:940
+#: src/routes/apps.$appId.tsx:1600
 msgid "View license"
 msgstr "Lizenz ansehen"
 
 #: src/components/BuildReportModal.tsx:493
-#: src/routes/apps.$appId.tsx:1561
+#: src/routes/apps.$appId.tsx:1635
 msgid "View Manifest on GitHub"
 msgstr "Manifest auf GitHub ansehen"
 
-#: src/routes/apps.$appId.tsx:1607
+#: src/routes/apps.$appId.tsx:1681
 msgid "View publisher page →"
 msgstr "Anbieterseite →"
 
-#: src/routes/apps.$appId.tsx:1486
+#: src/routes/apps.$appId.tsx:1560
 msgid "View supported languages"
 msgstr "Unterstützte Sprachen ansehen"
 
-#: src/routes/apps.$appId.tsx:1314
+#: src/routes/apps.$appId.tsx:1370
 msgid "View verification"
 msgstr "Nachweis ansehen"
 
@@ -1664,11 +1699,11 @@ msgstr "Nachweis ansehen"
 msgid "Violence"
 msgstr "Gewalt"
 
-#: src/lib/contentRating.ts:237
+#: src/lib/contentRating.ts:243
 msgid "Voice chat with teammates or contacts"
 msgstr "Sprachchat mit Teammitgliedern oder Kontakten"
 
-#: src/lib/contentRating.ts:222
+#: src/lib/contentRating.ts:228
 msgid "Vulgar humor"
 msgstr "Vulgärer Humor"
 
@@ -1681,16 +1716,16 @@ msgstr "Hinweise"
 msgid "Webcam Access"
 msgstr "Webcam-Zugriff"
 
-#: src/routes/apps.$appId.tsx:921
+#: src/routes/apps.$appId.tsx:977
 msgid "Why Flatport"
 msgstr "Warum Flatport"
 
 #: src/components/SearchModal.tsx:423
-#: src/routes/apps.$appId.tsx:835
+#: src/routes/apps.$appId.tsx:891
 msgid "Works offline"
 msgstr "Offline nutzbar"
 
-#: src/routes/apps.$appId.tsx:1294
+#: src/routes/apps.$appId.tsx:1350
 msgid "Works offline: no internet access required or granted"
 msgstr "Funktioniert offline: kein Internetzugriff nötig oder erlaubt"
 

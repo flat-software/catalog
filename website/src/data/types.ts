@@ -170,6 +170,8 @@ export interface CatalogContentRating {
 export type InputSupportLevel = "required" | "recommended" | "supported";
 
 export interface CatalogInputSupport {
+  keyboard?: InputSupportLevel;
+  pointing?: InputSupportLevel;
   gamepad?: InputSupportLevel;
   tablet?: InputSupportLevel;
 }

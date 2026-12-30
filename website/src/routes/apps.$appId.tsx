@@ -7,6 +7,7 @@ import {
   Banknote,
   Check,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   Code2,
   Cpu,
@@ -16,11 +17,13 @@ import {
   Gamepad2,
   Heart,
   Info,
+  Keyboard,
   Languages,
   Layers,
   Lock,
   MessageSquareWarning,
   Monitor,
+  Mouse,
   Package,
   PenTool,
   Scale,
@@ -474,6 +477,54 @@ const LicenseDetailBtn = tiwi(ButtonBase)`
   underline-offset-4
 `;
 
+const InputIconChip = tiwi.span`
+  group/input
+  relative
+  inline-flex
+  size-7
+  items-center
+  justify-center
+  rounded-md
+  bg-black/[0.045]
+  text-zinc-700
+  transition-colors
+  hover:bg-black/[0.08]
+  focus-visible:outline-2
+  focus-visible:outline-offset-2
+  focus-visible:outline-accent
+  dark:bg-white/[0.07]
+  dark:text-zinc-200
+  dark:hover:bg-white/[0.12]
+`;
+
+const InputIconTooltip = tiwi.span`
+  pointer-events-none
+  invisible
+  absolute
+  right-0
+  bottom-full
+  z-40
+  mb-1.5
+  whitespace-nowrap
+  rounded-md
+  bg-zinc-900
+  px-2
+  py-1
+  text-[11px]
+  font-medium
+  text-white
+  opacity-0
+  shadow-md
+  transition-[opacity,visibility]
+  duration-150
+  group-hover/input:visible
+  group-hover/input:opacity-100
+  group-focus-visible/input:visible
+  group-focus-visible/input:opacity-100
+  dark:bg-zinc-100
+  dark:text-zinc-950
+`;
+
 const ModalCard = tiwi.div`
   well p-4
 `;
@@ -695,8 +746,13 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
   const ageCategories = ageRating ? buildOarsCategoryBreakdown(i18n, ageRating) : [];
   const isGameApp = categoryKey === "Games";
   const showHeaderAgeChip = Boolean(ageBracketLabel && (isGameApp || ageBracket >= 12));
+  const keyboardSupport = app.input_support?.keyboard ?? null;
+  const pointingSupport = app.input_support?.pointing ?? null;
   const gamepadSupport = app.input_support?.gamepad ?? null;
   const tabletSupport = app.input_support?.tablet ?? null;
+  const hasAnyInputSupport = Boolean(
+    keyboardSupport || pointingSupport || gamepadSupport || tabletSupport,
+  );
   const gamepadTitle =
     gamepadSupport === "required"
       ? t`Requires a game controller`
@@ -1375,47 +1431,55 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <p className="mt-4 border-t border-rule pt-3">
               <Link
                 to="/tiers"
-                className="text-xs font-medium text-accent hover:underline underline-offset-4"
+                className="text-xs font-medium text-accent hover:underline underline-offset-4 whitespace-nowrap"
               >
-                <Trans>Learn how Gold, Silver &amp; Compatible tiers work →</Trans>
+                <Trans>How Flatport tiers work →</Trans>
               </Link>
             </p>
           </Section>
 
           {isGameApp && ageRating && ageBracketLabel ? (
-            <Section>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <SectionTitle>
+            <button
+              type="button"
+              onClick={() => setAgeRatingModalOpen(true)}
+              aria-label={t`View age rating details`}
+              className="product-card group block w-full h-auto! cursor-pointer p-4! sm:p-5! text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span className="section-title group-hover:text-coral-700 dark:group-hover:text-coral-400 transition-colors">
                   <Trans>Age rating</Trans>
-                </SectionTitle>
-                <button
-                  type="button"
-                  onClick={() => setAgeRatingModalOpen(true)}
-                  className="cursor-pointer text-xs font-medium text-accent hover:underline underline-offset-4 transition-colors"
-                >
-                  <Trans>Details</Trans>
-                </button>
-              </div>
-              <div className="mt-3 flex items-center gap-3.5">
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-medium text-accent group-hover:underline underline-offset-4">
+                  <span>
+                    <Trans>Details</Trans>
+                  </span>
+                  <ChevronRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </span>
+              <span className="mt-3 flex items-center gap-3.5">
                 <span
                   className={`inline-flex shrink-0 items-center justify-center rounded-[8px] px-3 py-2 text-2xl font-semibold tracking-tight ${AGE_BRACKET_TONES[ageBracket]}`}
                 >
                   {ageBracketLabel}
                 </span>
-                <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <span className="block text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                   {getAgeBracketSummary(i18n, ageRating.age)}
-                </p>
-              </div>
+                </span>
+              </span>
               {ageDescriptors.length > 0 ? (
-                <p className="mt-3 border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <span className="mt-3 block border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                   {ageDescriptors.map((d) => d.label).join(" · ")}
-                </p>
+                </span>
               ) : (
-                <p className="mt-3 border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <span className="mt-3 block border-t border-stone-100 pt-2.5 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                   <Trans>No violence, mature themes, or online chat declared.</Trans>
-                </p>
+                </span>
               )}
-            </Section>
+            </button>
           ) : null}
 
           <Section className="pb-4!">
@@ -1441,34 +1505,44 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   </DetailVal>
                 </DetailRow>
               ) : null}
-              {gamepadSupport || tabletSupport ? (
-                <DetailRow>
+              {hasAnyInputSupport ? (
+                <DetailRow className="items-center!">
                   <DetailTerm>
                     <Trans>Input</Trans>
                   </DetailTerm>
                   <DetailVal>
-                    <span className="inline-flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
+                    <span className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                      {keyboardSupport ? (
+                        <InputIconChip tabIndex={0} aria-label={t`Keyboard`}>
+                          <Keyboard size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
+                            <Trans>Keyboard</Trans>
+                          </InputIconTooltip>
+                        </InputIconChip>
+                      ) : null}
+                      {pointingSupport ? (
+                        <InputIconChip tabIndex={0} aria-label={t`Mouse`}>
+                          <Mouse size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
+                            <Trans>Mouse</Trans>
+                          </InputIconTooltip>
+                        </InputIconChip>
+                      ) : null}
                       {gamepadSupport ? (
-                        <span
-                          className="inline-flex items-center gap-1"
-                          title={gamepadTitle}
-                        >
-                          <Gamepad2 size={13} className="shrink-0 text-muted" />
-                          <span>
+                        <InputIconChip tabIndex={0} aria-label={gamepadTitle}>
+                          <Gamepad2 size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
                             <Trans>Controller</Trans>
-                          </span>
-                        </span>
+                          </InputIconTooltip>
+                        </InputIconChip>
                       ) : null}
                       {tabletSupport ? (
-                        <span
-                          className="inline-flex items-center gap-1"
-                          title={tabletTitle}
-                        >
-                          <PenTool size={13} className="shrink-0 text-muted" />
-                          <span>
+                        <InputIconChip tabIndex={0} aria-label={tabletTitle}>
+                          <PenTool size={15} aria-hidden="true" />
+                          <InputIconTooltip role="tooltip">
                             <Trans>Graphics tablet</Trans>
-                          </span>
-                        </span>
+                          </InputIconTooltip>
+                        </InputIconChip>
                       ) : null}
                     </span>
                   </DetailVal>
