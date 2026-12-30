@@ -129,9 +129,9 @@ const SearchBox = tiwi.div`
 `;
 
 const SearchInput = tiwi.input`
-  h-11 w-full rounded-xl border border-rule bg-panel hover:border-(--hover-rule) pl-10 pr-9
+  h-11 w-full rounded-xl bg-panel shadow-[var(--surface-shadow)] pl-10 pr-9
   text-base text-ink text-ellipsis placeholder:text-sm placeholder:text-muted transition-shadow
-  focus:border-coral-500 focus:outline-none focus:ring-3 focus:ring-coral-500/15
+  focus:outline-none focus:ring-2 focus:ring-coral-500/35
   sm:text-sm [&::-webkit-search-cancel-button]:hidden
 `;
 
@@ -225,11 +225,11 @@ const CategoryBar = tiwi.div`
 `;
 
 const TierBar = tiwi.div`
-  tier-list flex max-w-full flex-wrap items-center rounded-xl border border-rule bg-wash p-1 max-sm:grow max-sm:justify-between
+  tier-list flex max-w-full flex-wrap items-center rounded-xl bg-wash p-1 max-sm:grow max-sm:justify-between
 `;
 
 const ResultsHeader = tiwi.div`
-  mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border [&_button]:border-rule [&_button]:bg-panel
+  mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border-0 [&_button]:bg-panel [&_button]:shadow-[var(--surface-shadow)]
   text-[13px] font-medium text-muted
 `;
 
@@ -518,7 +518,7 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
       </Hero>
 
       <CatalogLayout>
-        <aside className="min-w-0 lg:surface lg:p-2.5">
+        <aside className="min-w-0 lg:sticky lg:top-[5.25rem] lg:surface lg:p-2.5 lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto">
           <CategoryBar ref={categoryBar}>
             <CatalogFilterLink
               target={allCategoriesTarget}

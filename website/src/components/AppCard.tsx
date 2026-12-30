@@ -1,7 +1,7 @@
 import {Plural, useLingui} from "@lingui/react/macro";
 import {Link} from "@tanstack/react-router";
 import {BadgeCheck, Download, Layers, Star, Tag as TagIcon} from "lucide-react";
-import type {FC} from "react";
+import type {CSSProperties, FC} from "react";
 import tiwi from "tiwi";
 import {
   type CatalogAppSummary,
@@ -41,7 +41,7 @@ const Summary = tiwi.p`
 `;
 
 const FooterRow = tiwi.div`
-  mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-rule pt-3 text-xs text-muted
+  mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-1 text-xs text-muted
 `;
 
 const Metric = tiwi.span`
@@ -57,9 +57,13 @@ export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
     ? i18n._(CATEGORY_LABELS[app.category])
     : app.category;
 
+  const cardStyle = app.icon_accent
+    ? ({"--glow-rgb": app.icon_accent} as CSSProperties)
+    : undefined;
+
   return (
     <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full min-w-0 rounded-2xl">
-      <Card>
+      <Card style={cardStyle}>
         <Identity>
           <AppIcon src={app.icon_path} name={localizedName} size="md" />
           <div className="min-w-0">

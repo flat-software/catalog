@@ -41,8 +41,6 @@ const StageFrame = tiwi.div`
   overflow-hidden
   rounded-xl
   bg-wash
-  ring-1
-  ring-rule
 `;
 
 const ScrollTrack = tiwi.div`

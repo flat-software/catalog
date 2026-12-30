@@ -23,12 +23,12 @@ const Frame = tiwi.span`
   inline-block
   shrink-0
   select-none
-  [&>svg]:drop-shadow-[0_1px_1px_rgb(20_18_15/0.10)]
+  [&>svg]:drop-shadow-[0_2px_4px_rgb(20_18_15/0.10)]
   ${{
     size: {
       sm: `size-10`,
-      md: `well size-16 rounded-[18px] p-1.5`,
-      lg: `size-18 rounded-[20px] border border-rule bg-panel/75 p-1.5 sm:size-30 sm:rounded-[30px] sm:p-2.5`,
+      md: `size-14`,
+      lg: `size-18 sm:size-26`,
     },
   }}
 `;
