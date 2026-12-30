@@ -95,7 +95,7 @@ const Actions = tiwi.div`
   ml-auto
   flex
   items-center
-  gap-0.5
+  gap-1.5
   sm:gap-2
 `;
 
