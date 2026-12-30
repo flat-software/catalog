@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.gnome.Showtime</id>
+  <launchable type="desktop-id">org.gnome.Showtime.desktop</launchable>
+  <name>Showtime</name>
+  <summary>Watch videos without distraction</summary>
+  <summary xml:lang="de">Videos ohne Ablenkung ansehen</summary>
+  <summary xml:lang="es">Mira vídeos sin distracciones</summary>
+  <summary xml:lang="fr">Regardez des vidéos sans distraction</summary>
+  <summary xml:lang="ja">余計な表示なしで動画を楽しむ</summary>
+  <summary xml:lang="ko">방해 없이 동영상을 감상하세요</summary>
+  <summary xml:lang="zh-Hans">专注观看视频，不受打扰</summary>
+  <developer id="org.gnome">
+    <name>The GNOME Project</name>
+  </developer>
+  <url type="homepage">https://apps.gnome.org/Showtime/</url>
+  <url type="bugtracker">https://gitlab.gnome.org/GNOME/showtime/-/work_items</url>
+  <url type="contribute">https://welcome.gnome.org/app/Showtime/</url>
+  <url type="translate">https://l10n.gnome.org/module/showtime/</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/GNOME/showtime</url>
+  <project_group>GNOME</project_group>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <branding>
+    <color type="primary" scheme_preference="light">#9aa9ee</color>
+    <color type="primary" scheme_preference="dark">#4b3e81</color>
+  </branding>
+  <description>
+    <p>Showtime is GNOME's modern video player, designed for watching movies and local video files without clutter. Its borderless window keeps the focus entirely on the frame, with minimalist playback controls that fade away while you watch.</p>
+    <p>Built on GTK4, Libadwaita, and GStreamer with hardware-accelerated decoding, Showtime includes adjustable playback speed, multiple audio language and native-resolution subtitle tracks, video rotation, repeat mode, playback position memory, and instant frame screenshots.</p>
+    <p xml:lang="de">Showtime ist der moderne Videoplayer von GNOME zum ablenkungsfreien Abspielen von Filmen und lokalen Videodateien. Das rahmenlose Fenster hält den Fokus ganz auf dem Bild, während schlichte Steuerelemente beim Zuschauen automatisch ausgeblendet werden.</p>
+    <p xml:lang="de">Auf Basis von GTK4, Libadwaita und GStreamer mit Hardwarebeschleunigung bietet Showtime einstellbare Wiedergabegeschwindigkeit, mehrere Tonspuren und gestochen scharfe Untertitel in nativer Bildschirmauflösung, Videodrehung, Wiederholungsmodus, gespeicherte Wiedergabepositionen und schnelle Einzelbild-Screenshots.</p>
+    <p xml:lang="es">Showtime es el reproductor de vídeo moderno de GNOME, diseñado para ver películas y archivos de vídeo locales sin distracciones. Su ventana sin bordes centra toda la atención en la imagen, con controles minimalistas que desaparecen al reproducir.</p>
+    <p xml:lang="es">Basado en GTK4, Libadwaita y GStreamer con decodificación acelerada por hardware, Showtime ofrece velocidad de reproducción ajustable, múltiples pistas de audio y subtítulos a resolución nativa, rotación de vídeo, modo de repetición, memoria de posición y capturas de pantalla al instante.</p>
+    <p xml:lang="fr">Showtime est le lecteur vidéo moderne de GNOME, conçu pour regarder vos films et fichiers vidéo locaux en toute simplicité. Sa fenêtre sans bordure met entièrement l'image en valeur, avec des commandes minimalistes qui s'effacent pendant la lecture.</p>
+    <p xml:lang="fr">Conçu avec GTK4, Libadwaita et GStreamer avec décodage matériel accéléré, Showtime propose une vitesse de lecture réglable, plusieurs pistes audio et sous-titres en résolution native, la rotation vidéo, le mode répétition, la mémorisation de la position et des captures d'écran instantanées.</p>
+    <p xml:lang="ja">Showtime は、映画やローカル動画ファイルを快適に再生するために設計された GNOME のモダンな動画プレイヤーです。枠のないウィンドウが映像に集中できる環境を作り、再生中はシンプルな操作コントロールが自動で消えます。</p>
+    <p xml:lang="ja">GTK4、Libadwaita、ハードウェアアクセラレーション対応の GStreamer を基盤とし、再生速度の調整、複数音声トラックとネイティブ解像度での字幕表示、動画の回転、リピート再生、再生位置の記憶、スクリーンショット撮影に対応しています。</p>
+    <p xml:lang="ko">Showtime은 영화와 로컬 동영상 파일을 깔끔하게 감상할 수 있도록 설계된 GNOME의 최신 동영상 플레이어입니다. 테두리 없는 창이 영상에만 집중하게 해 주며, 감상하는 동안 간결한 재생 컨트롤이 자동으로 사라집니다.</p>
+    <p xml:lang="ko">하드웨어 가속 디코딩을 지원하는 GTK4, Libadwaita, GStreamer 기반으로 제작되었으며 재생 속도 조절, 다중 오디오 트랙 및 기본 해상도 자막, 화면 회전, 반복 재생, 재생 위치 기억, 즉시 스크린샷 저장 기능을 제공합니다.</p>
+    <p xml:lang="zh-Hans">Showtime 是 GNOME 现代化的视频播放器，专为简洁流畅地观看电影和本地视频文件而设计。无边框窗口让画面成为焦点，极简播放控件会在观看时自动淡出。</p>
+    <p xml:lang="zh-Hans">基于 GTK4、Libadwaita 与支持硬件加速解码的 GStreamer 构建，Showtime 提供可调播放速度、多音轨与原生分辨率字幕、视频旋转、循环播放、播放进度记忆以及快捷画面截图功能。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Widescreen movie playback with fading overlay controls and seek bar</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Showtime/screenshots/01-playback-widescreen.png</image>
+      <caption xml:lang="de">Breitbild-Filmwiedergabe mit ausblendbaren Bedienelementen und Zeitleiste</caption>
+      <caption xml:lang="es">Reproducción panorámica con controles superpuestos que se atenúan y barra de progreso</caption>
+      <caption xml:lang="fr">Lecture de film au format large avec commandes en surimpression discrètes et barre de progression</caption>
+      <caption xml:lang="ja">自動で隠れるオーバーレイ操作とシークバーを備えたワイド映画の再生画面</caption>
+      <caption xml:lang="ko">자동으로 사라지는 오버레이 컨트롤과 탐색 막대가 있는 와이드스크린 영화 재생 화면</caption>
+      <caption xml:lang="zh-Hans">配备自动淡出浮层控件与进度条的宽屏电影播放界面</caption>
+    </screenshot>
+    <screenshot>
+      <caption>Borderless 16:9 video window with skip buttons, volume, and playback options</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Showtime/screenshots/02-playback-controls.png</image>
+      <caption xml:lang="de">Rahmenloses 16:9-Videofenster mit Sprungtasten, Lautstärke und Wiedergabeoptionen</caption>
+      <caption xml:lang="es">Ventana de vídeo 16:9 sin bordes con botones de salto, volumen y opciones de reproducción</caption>
+      <caption xml:lang="fr">Fenêtre vidéo 16:9 sans bordure avec saut de 10 secondes, volume et options de lecture</caption>
+      <caption xml:lang="ja">10秒スキップ、音量調整、再生オプションを備えた枠なしの16:9動画ウィンドウ</caption>
+      <caption xml:lang="ko">10초 이동 버튼, 음량 조절, 재생 옵션을 갖춘 테두리 없는 16:9 동영상 창</caption>
+      <caption xml:lang="zh-Hans">带有快进快退按钮、音量控制与播放选项的无边框 16:9 视频窗口</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="50.1.1" date="2026-11-21">
+      <url type="details">https://gitlab.gnome.org/GNOME/showtime/-/releases/50.1.1</url>
+      <description>
+        <ul>
+          <li>Various bug fixes and stability improvements.</li>
+          <li xml:lang="de">Verschiedene Fehlerbehebungen und Stabilitätsverbesserungen.</li>
+          <li xml:lang="es">Correcciones de errores varias y mejoras de estabilidad.</li>
+          <li xml:lang="fr">Diverses corrections de bugs et améliorations de stabilité.</li>
+          <li xml:lang="ja">各種バグ修正と安定性の向上。</li>
+          <li xml:lang="ko">다양한 버그 수정 및 안정성 개선.</li>
+          <li xml:lang="zh-Hans">修复多项问题并提升整体稳定性。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="50.0" date="2026-03-14">
+      <url type="details">https://gitlab.gnome.org/GNOME/showtime/-/releases/50.0</url>
+      <description>
+        <ul>
+          <li>Videos with partially missing codec plugins can now still be attempted for playback.</li>
+          <li xml:lang="de">Videos mit teilweise fehlenden Codec-Plugins können nun dennoch abgespielt werden.</li>
+          <li xml:lang="es">Ahora se puede intentar reproducir vídeos aunque falte parcialmente algún complemento de códec.</li>
+          <li xml:lang="fr">Les vidéos dont certains greffons de codecs manquent peuvent désormais tout de même être lancées.</li>
+          <li xml:lang="ja">一部のコーデックプラグインが不足している動画でも再生を試みられるようになりました。</li>
+          <li xml:lang="ko">일부 코덱 플러그인이 누락된 동영상도 재생을 시도할 수 있도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">部分编解码器插件缺失的视频现在仍可尝试播放。</li>
+          <li>Smaller quality-of-life refinements across the player.</li>
+          <li xml:lang="de">Kleinere Verbesserungen der Benutzerfreundlichkeit im gesamten Player.</li>
+          <li xml:lang="es">Pequeñas mejoras de comodidad en todo el reproductor.</li>
+          <li xml:lang="fr">Petites améliorations d'ergonomie dans l'ensemble du lecteur.</li>
+          <li xml:lang="ja">プレイヤー全体の細かな使いやすさを改善しました。</li>
+          <li xml:lang="ko">플레이어 전반의 세세한 사용성을 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">播放器整体体验细节优化。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="49.1" date="2025-11-22">
+      <url type="details">https://gitlab.gnome.org/GNOME/showtime/-/releases/49.1</url>
+      <description>
+        <ul>
+          <li>Window resizing now stays centered on supported systems.</li>
+          <li xml:lang="de">Beim Ändern der Fenstergröße bleibt das Fenster auf unterstützten Systemen nun zentriert.</li>
+          <li xml:lang="es">Al cambiar el tamaño de la ventana, ahora permanece centrada en los sistemas compatibles.</li>
+          <li xml:lang="fr">Le redimensionnement de la fenêtre reste désormais centré sur les systèmes pris en charge.</li>
+          <li xml:lang="ja">対応環境でウィンドウサイズを変更した際、画面中央を維持するようになりました。</li>
+          <li xml:lang="ko">지원되는 시스템에서 창 크기를 조절할 때 창이 화면 중앙을 유지합니다.</li>
+          <li xml:lang="zh-Hans">在受支持的系统上调整窗口大小时，窗口现在会保持居中。</li>
+          <li>Screenshots can now be saved to any directory of your choice through the file portal.</li>
+          <li xml:lang="de">Screenshots lassen sich über das Dateiportal in einem beliebigen Ordner speichern.</li>
+          <li xml:lang="es">Las capturas de pantalla ahora pueden guardarse en cualquier carpeta mediante el portal de archivos.</li>
+          <li xml:lang="fr">Les captures d'écran peuvent désormais être enregistrées dans le dossier de votre choix via le portail de fichiers.</li>
+          <li xml:lang="ja">ファイルポータル経由でスクリーンショットを任意のフォルダに保存できるようになりました。</li>
+          <li xml:lang="ko">파일 포털을 통해 원하는 폴더에 스크린샷을 저장할 수 있게 되었습니다.</li>
+          <li xml:lang="zh-Hans">现在可通过文件门户将截图保存到任意指定目录。</li>
+          <li>The application name now displays correctly in the system Sound settings panel.</li>
+          <li xml:lang="de">Der Anwendungsname wird im Klang-Bereich der Systemeinstellungen nun korrekt angezeigt.</li>
+          <li xml:lang="es">El nombre de la aplicación ahora aparece correctamente en el panel de Sonido de Configuración.</li>
+          <li xml:lang="fr">Le nom de l'application s'affiche désormais correctement dans le panneau Son des Paramètres.</li>
+          <li xml:lang="ja">設定のサウンドパネルにアプリ名が正しく表示されるようになりました。</li>
+          <li xml:lang="ko">시스템 설정의 사운드 패널에 앱 이름이 올바르게 표시됩니다.</li>
+          <li xml:lang="zh-Hans">应用名称现在可正确显示在系统设置的声音面板中。</li>
+          <li>Localization improvements for right-to-left languages.</li>
+          <li xml:lang="de">Verbesserte Lokalisierung für Sprachen mit Schreibrichtung von rechts nach links.</li>
+          <li xml:lang="es">Mejoras de localización para idiomas de escritura de derecha a izquierda.</li>
+          <li xml:lang="fr">Améliorations de la localisation pour les langues s'écrivant de droite à gauche.</li>
+          <li xml:lang="ja">右から左へ書く言語向けのローカライズを改善しました。</li>
+          <li xml:lang="ko">오른쪽에서 왼쪽으로 쓰는 언어의 현지화를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了从右向左书写语言的本地化显示。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="49.0" date="2025-09-13">
+      <url type="details">https://gitlab.gnome.org/GNOME/showtime/-/releases/49.0</url>
+      <description>
+        <ul>
+          <li>Playback now resumes automatically after seeking and remembers the Repeat toggle across restarts.</li>
+          <li xml:lang="de">Die Wiedergabe läuft nach dem Spulen automatisch weiter und merkt sich die Wiederholen-Option über Neustarts hinweg.</li>
+          <li xml:lang="es">La reproducción ahora se reanuda tras avanzar o retroceder y recuerda la opción Repetir al reiniciar.</li>
+          <li xml:lang="fr">La lecture reprend désormais après un déplacement dans la vidéo et conserve l'option Répéter après redémarrage.</li>
+          <li xml:lang="ja">シーク後に再生が自動で再開され、リピート設定が再起動後も保持されるようになりました。</li>
+          <li xml:lang="ko">탐색 후 재생이 자동으로 이어지며, 반복 옵션이 앱 재시작 후에도 유지됩니다.</li>
+          <li xml:lang="zh-Hans">拖动进度后现在会自动恢复播放，且重复播放选项在重启后得以保留。</li>
+          <li>Improved options menu layout, multi-window behavior, and button click targets.</li>
+          <li xml:lang="de">Verbessertes Layout des Optionsmenüs, besseres Verhalten mit mehreren Fenstern und größere Klickflächen.</li>
+          <li xml:lang="es">Mejorado el diseño del menú de opciones, el uso con varias ventanas y las áreas clicables de los botones.</li>
+          <li xml:lang="fr">Disposition du menu d'options améliorée, meilleure gestion multi-fenêtres et zones cliquables élargies.</li>
+          <li xml:lang="ja">オプションメニューの配置、複数ウィンドウの動作、ボタンのクリック領域を改善しました。</li>
+          <li xml:lang="ko">옵션 메뉴 배치, 다중 창 동작, 버튼 클릭 영역을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">优化了选项菜单布局、多窗口体验以及按钮点击区域。</li>
+          <li>Fixed scroll-wheel seeking, symlinked video playback, and restoring previous playback positions.</li>
+          <li xml:lang="de">Spulen per Mausrad, Wiedergabe symbolisch verknüpfter Videos und Wiederherstellung der letzten Position behoben.</li>
+          <li xml:lang="es">Corregido el desplazamiento con la rueda del ratón, la reproducción de enlaces simbólicos y la recuperación de la última posición.</li>
+          <li xml:lang="fr">Correction du défilement à la molette, de la lecture via liens symboliques et de la reprise de position.</li>
+          <li xml:lang="ja">スクロールによるシーク、シンボリックリンク動画の再生、前回の再生位置復元に関する不具合を修正しました。</li>
+          <li xml:lang="ko">마우스 휠 탐색, 심볼릭 링크 동영상 재생, 이전 재생 위치 복원 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了滚轮调节进度、符号链接视频播放以及上次播放位置恢复问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="48.1" date="2025-05-03">
+      <url type="details">https://gitlab.gnome.org/GNOME/showtime/-/releases/48.1</url>
+      <description>
+        <ul>
+          <li>Improved overlay styling to keep more of the video visible during playback.</li>
+          <li xml:lang="de">Überarbeitetes Overlay-Design, damit während der Wiedergabe mehr vom Video sichtbar bleibt.</li>
+          <li xml:lang="es">Estilo de superposición mejorado para mostrar más contenido del vídeo durante la reproducción.</li>
+          <li xml:lang="fr">Apparence de la surimpression affinée pour laisser davantage de place à la vidéo.</li>
+          <li xml:lang="ja">オーバーレイのデザインを見直し、再生中により広く映像が見えるようになりました。</li>
+          <li xml:lang="ko">오버레이 스타일을 개선해 재생 중 영상이 더 넓게 보이도록 했습니다.</li>
+          <li xml:lang="zh-Hans">优化了浮层样式，使播放时能呈现更多视频画面。</li>
+          <li>Subtitles now render sharply at the display's native resolution.</li>
+          <li xml:lang="de">Untertitel werden nun gestochen scharf in der nativen Auflösung des Bildschirms gerendert.</li>
+          <li xml:lang="es">Los subtítulos ahora se renderizan con nitidez a la resolución nativa de la pantalla.</li>
+          <li xml:lang="fr">Les sous-titres s'affichent désormais nettement à la résolution native de l'écran.</li>
+          <li xml:lang="ja">字幕がディスプレイのネイティブ解像度でくっきり描画されるようになりました。</li>
+          <li xml:lang="ko">자막이 디스플레이의 기본 해상도로 선명하게 렌더링됩니다.</li>
+          <li xml:lang="zh-Hans">字幕现在会按显示器的原生分辨率清晰渲染。</li>
+          <li>Moved the buffering spinner to the top right and paused playback while seeking.</li>
+          <li xml:lang="de">Die Pufferanzeige wurde nach oben rechts verschoben und die Wiedergabe pausiert beim Spulen.</li>
+          <li xml:lang="es">El indicador de carga se movió a la esquina superior derecha y la reproducción se pausa al buscar.</li>
+          <li xml:lang="fr">Indicateur de mise en mémoire tampon déplacé en haut à droite et mise en pause pendant la recherche.</li>
+          <li xml:lang="ja">バッファリング表示を右上へ移動し、シーク中に再生を一時停止するようにしました。</li>
+          <li xml:lang="ko">버퍼링 표시기를 오른쪽 상단으로 옮기고 탐색 중 재생이 일시 정지되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">将缓冲指示器移至右上角，并在拖动进度时自动暂停播放。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+    <internet>offline-only</internet>
+  </supports>
+  <content_rating type="oars-1.1" />
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

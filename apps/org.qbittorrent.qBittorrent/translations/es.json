@@ -1,0 +1,36 @@
+{
+  "summary": "Cliente BitTorrent gratuito y de código abierto",
+  "description": [
+    "qBittorrent es un cliente BitTorrent rápido, sin anuncios y de código abierto creado con Qt6 y libtorrent-rasterbar. Gestiona transferencias con control detallado sobre rastreadores, pares, horarios de ancho de banda, descarga secuencial, canales RSS, filtrado de IP y creación de torrents.",
+    "Incluye una interfaz web integrada para control remoto, motor de búsqueda extensible, soporte para complementos Lua, IPv6 y redirección de puertos UPnP o NAT-PMP. Compilado desde el código fuente para sistemas Linux Intel, AMD y ARM, guardando las descargas en tu carpeta Descargas y manteniendo privados el resto de tus directorios personales."
+  ],
+  "captions": [
+    "Ventana principal con transferencias activas y filtros en la barra lateral en Linux",
+    "Detalles ampliados de transferencia con progreso por piezas, disponibilidad y métricas de velocidad"
+  ],
+  "releases": {
+    "5.3.2": [
+      "• Se corrigieron cierres inesperados al salir tras completar descargas y al fusionar rastreadores en un torrent eliminado",
+      "• Se unificó la granularidad del progreso entre torrents y archivos y se corrigió el mapeo de rutas al renombrar carpetas",
+      "• Se mejoraron los enlaces de complementos Lua para TorrentOperatingMode, campos editables de ShareLimitsMode y objetos Tag",
+      "• Se evitó la caducidad de conexiones de la interfaz web a mitad de una solicitud y se abrió Transferencias cuando la pestaña guardada está oculta"
+    ],
+    "5.3.1": [
+      "• Se corrigió el rechazo de rastreadores WebTorrent en enlaces magnet y se preservaron las cadenas de consulta codificadas",
+      "• Se mejoró la fiabilidad del almacenamiento de datos de reanudación y se aseguró que las tareas en cola terminen antes de cerrar",
+      "• Se corrigió el diseño de contenido para nombres de archivo deduplicados y se permitió renombrar archivos con nombres no válidos",
+      "• Se conservaron las URL de semillas web al editarlas en la interfaz web y se mejoró la persistencia de sesiones de búsqueda"
+    ],
+    "5.3.0": [
+      "• Se añadió filtrado por infohash en la lista de torrents, bloqueo de rangos IP y opción para cumplir todos los límites de compartición",
+      "• Se añadió el botón Abrir carpeta de destino en la barra de herramientas, Copiar ruta en la pestaña Contenido y la columna Contribución en pares",
+      "• Se añadió un icono de bandeja monocromo adaptable, métricas de latencia de solicitud y anuncios en cola, y soporte para el parámetro so en enlaces magnet",
+      "• Se amplió la interfaz web con espacio libre en disco, descarga de archivos completados, controles de pausa de sesión y ordenación secundaria"
+    ],
+    "5.2.4": [
+      "• Se corrigió el renombrado que solo cambia mayúsculas o minúsculas y la resolución de rutas relativas de temas desde la carpeta de configuración",
+      "• Se corrigió un cierre inesperado al abrir una segunda instancia mientras se muestra el aviso legal",
+      "• Se añadió un diálogo compartido en la interfaz web para añadir varios torrents y se restringieron los enlaces de RSS y búsqueda a HTTP y HTTPS"
+    ]
+  }
+}

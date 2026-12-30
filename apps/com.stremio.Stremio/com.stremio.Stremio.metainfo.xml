@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.stremio.Stremio</id>
+  <launchable type="desktop-id">com.stremio.Stremio.desktop</launchable>
+  <name>Stremio</name>
+  <summary>Modern media center for movies, series, and live streams</summary>
+  <summary xml:lang="de">Modernes Mediacenter für Filme, Serien und Livestreams</summary>
+  <summary xml:lang="es">Centro multimedia moderno para películas, series y emisiones en directo</summary>
+  <summary xml:lang="fr">Centre multimédia moderne pour films, séries et flux en direct</summary>
+  <summary xml:lang="ja">映画・ドラマ・ライブ配信を楽しめるモダンなメディアセンター</summary>
+  <summary xml:lang="ko">영화, 시리즈, 라이브 스트리밍을 위한 최신 미디어 센터</summary>
+  <summary xml:lang="zh-Hans">用于电影、剧集与直播流的现代媒体中心</summary>
+  <developer id="com.stremio">
+    <name>Stremio</name>
+  </developer>
+  <url type="homepage">https://www.stremio.com/</url>
+  <url type="bugtracker">https://github.com/Stremio/stremio-linux-shell/issues</url>
+  <url type="vcs-browser">https://github.com/Stremio/stremio-linux-shell</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <branding>
+    <color type="primary" scheme_preference="light">#9C97D8</color>
+    <color type="primary" scheme_preference="dark">#2E286D</color>
+  </branding>
+  <description>
+    <p>Stremio is a modern media center built natively for Linux with GTK4, libadwaita, WebKitGTK, and libmpv. Organize your favorite movies, series, and channels in one clean library with add-on support and synchronized progress across devices.</p>
+    <p>Enjoy smooth 4K HDR playback powered by hardware-accelerated video decoding, styled ASS and SRT subtitle rendering, desktop media controls via MPRIS, and an integrated local streaming server.</p>
+    <p xml:lang="de">Stremio ist ein modernes Mediacenter, das nativ für Linux mit GTK4, libadwaita, WebKitGTK und libmpv entwickelt wurde. Organisiere deine Lieblingsfilme, Serien und Kanäle in einer übersichtlichen Bibliothek mit Add-on-Unterstützung und synchronisiertem Fortschritt über alle Geräte hinweg.</p>
+    <p xml:lang="de">Genieße flüssige 4K-HDR-Wiedergabe mit hardwarebeschleunigter Videodekodierung, gestalteten ASS- und SRT-Untertiteln, Desktop-Mediensteuerung über MPRIS und einem integrierten lokalen Streaming-Server.</p>
+    <p xml:lang="es">Stremio es un centro multimedia moderno creado de forma nativa para Linux con GTK4, libadwaita, WebKitGTK y libmpv. Organiza tus películas, series y canales favoritos en una biblioteca limpia con soporte para complementos y progreso sincronizado entre dispositivos.</p>
+    <p xml:lang="es">Disfruta de reproducción fluida en 4K HDR gracias a la decodificación de vídeo acelerada por hardware, subtítulos ASS y SRT con estilo, controles multimedia de escritorio mediante MPRIS y un servidor local de streaming integrado.</p>
+    <p xml:lang="fr">Stremio est un centre multimédia moderne conçu nativement pour Linux avec GTK4, libadwaita, WebKitGTK et libmpv. Organisez vos films, séries et chaînes préférés dans une bibliothèque claire avec prise en charge des extensions et synchronisation de la progression entre vos appareils.</p>
+    <p xml:lang="fr">Profitez d'une lecture fluide en 4K HDR grâce au décodage vidéo accéléré par le matériel, au rendu soigné des sous-titres ASS et SRT, aux commandes multimédias du bureau via MPRIS et à un serveur de streaming local intégré.</p>
+    <p xml:lang="ja">Stremio は GTK4、libadwaita、WebKitGTK、libmpv を用いて Linux 向けにネイティブ設計されたモダンなメディアセンターです。お気に入りの映画、ドラマ、チャンネルをすっきりしたライブラリで整理でき、アドオン対応やデバイス間の視聴履歴同期も備えています。</p>
+    <p xml:lang="ja">ハードウェア支援による滑らかな 4K HDR 再生、スタイル付きの ASS や SRT 字幕表示、MPRIS 経由のデスクトップメディア操作、内蔵ローカルストリーミングサーバーを利用できます。</p>
+    <p xml:lang="ko">Stremio는 GTK4, libadwaita, WebKitGTK, libmpv를 사용해 Linux용으로 네이티브 제작된 최신 미디어 센터입니다. 애드온 지원과 기기 간 시청 기록 동기화를 바탕으로 좋아하는 영화, 시리즈, 채널을 깔끔한 라이브러리에 정리할 수 있습니다.</p>
+    <p xml:lang="ko">하드웨어 가속 비디오 디코딩으로 부드러운 4K HDR 재생을 지원하며, 스타일이 적용된 ASS 및 SRT 자막 렌더링, MPRIS 기반 데스크톱 미디어 제어, 내장 로컬 스트리밍 서버를 제공합니다.</p>
+    <p xml:lang="zh-Hans">Stremio 是一款基于 GTK4、libadwaita、WebKitGTK 与 libmpv 为 Linux 原生打造的现代媒体中心。它可将你喜爱的电影、剧集和频道整合在清爽的媒体库中，支持扩展插件及跨设备播放进度同步。</p>
+    <p xml:lang="zh-Hans">借助硬件加速视频解码，你可以流畅观看 4K HDR 影片，并获得 ASS 与 SRT 样式字幕渲染、基于 MPRIS 的桌面媒体控制以及内置本地流媒体服务。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.stremio.Stremio/screenshots/01-home.png</image>
+      <caption>Discover movies and series with instant previews and category filters</caption>
+      <caption xml:lang="de">Entdecke Filme und Serien mit Sofortvorschau und Kategoriefiltern</caption>
+      <caption xml:lang="es">Descubre películas y series con vistas previas instantáneas y filtros por categoría</caption>
+      <caption xml:lang="fr">Découvrez des films et des séries avec aperçus instantanés et filtres par catégorie</caption>
+      <caption xml:lang="ja">カテゴリフィルタと即時プレビューで映画やシリーズを探索</caption>
+      <caption xml:lang="ko">즉시 미리보기와 카테고리 필터로 영화와 시리즈 탐색</caption>
+      <caption xml:lang="zh-Hans">通过即时预览与分类筛选发现电影和剧集</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.stremio.Stremio/screenshots/02-details.png</image>
+      <caption>Browse series metadata, cast information, trailers, and season episode lists</caption>
+      <caption xml:lang="de">Durchsuche Serieninfos, Besetzung, Trailer und Episodenlisten nach Staffeln</caption>
+      <caption xml:lang="es">Explora detalles de series, reparto, tráilers y listas de episodios por temporada</caption>
+      <caption xml:lang="fr">Parcourez les fiches de séries, la distribution, les bandes-annonces et les épisodes par saison</caption>
+      <caption xml:lang="ja">作品詳細、キャスト情報、予告編、シーズン別エピソード一覧を表示</caption>
+      <caption xml:lang="ko">시리즈 상세 정보, 출연진, 예고편, 시즌별 에피소드 목록 확인</caption>
+      <caption xml:lang="zh-Hans">浏览剧集简介、演职员信息、预告片以及分季剧集列表</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.stremio.Stremio/screenshots/03-player.png</image>
+      <caption>Watch videos in the integrated libmpv player with audio, speed, and subtitle controls</caption>
+      <caption xml:lang="de">Sieh Videos im integrierten libmpv-Player mit Audio-, Geschwindigkeits- und Untertitelsteuerung</caption>
+      <caption xml:lang="es">Reproduce vídeos en el reproductor libmpv integrado con controles de audio, velocidad y subtítulos</caption>
+      <caption xml:lang="fr">Regardez vos vidéos dans le lecteur libmpv intégré avec réglages audio, vitesse et sous-titres</caption>
+      <caption xml:lang="ja">音声・再生速度・字幕を自在に切り替えられる内蔵 libmpv プレーヤー</caption>
+      <caption xml:lang="ko">오디오, 재생 속도, 자막 제어가 가능한 내장 libmpv 플레이어</caption>
+      <caption xml:lang="zh-Hans">在内置 libmpv 播放器中自由调节音轨、倍速与字幕</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="1.3.1" date="2026-12-07">
+      <url type="details">https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.3.1</url>
+      <description>
+        <ul>
+          <li>Fixed bold subtitle text rendering during video playback</li>
+          <li xml:lang="de">Darstellung fetter Untertitel während der Videowiedergabe korrigiert</li>
+          <li xml:lang="es">Corregido el renderizado de subtítulos en negrita durante la reproducción</li>
+          <li xml:lang="fr">Correction de l'affichage des sous-titres en gras pendant la lecture vidéo</li>
+          <li xml:lang="ja">再生中の太字字幕が正しく描画されない問題を修正</li>
+          <li xml:lang="ko">동영상 재생 중 굵은 자막이 올바르게 표시되지 않던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复视频播放过程中粗体字幕显示异常的问题</li>
+          <li>Fixed window borders remaining visible when decorations are disabled</li>
+          <li xml:lang="de">Problem behoben, bei dem Fensterrahmen trotz deaktivierter Dekorationen sichtbar blieben</li>
+          <li xml:lang="es">Corregido el borde de ventana que permanecía visible al desactivar las decoraciones</li>
+          <li xml:lang="fr">Correction des bordures de fenêtre restant visibles lorsque les décorations sont désactivées</li>
+          <li xml:lang="ja">ウィンドウ装飾を無効にした際に枠線が残る問題を修正</li>
+          <li xml:lang="ko">창 장식을 비활성화해도 창 테두리가 남아 있던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复关闭窗口装饰后窗口边框仍然可见的问题</li>
+          <li>Fixed UI freezes on the proprietary NVIDIA graphics driver</li>
+          <li xml:lang="de">Einfrieren der Oberfläche auf dem proprietären NVIDIA-Grafiktreiber behoben</li>
+          <li xml:lang="es">Solucionados los bloqueos de interfaz en el controlador propietario de NVIDIA</li>
+          <li xml:lang="fr">Correction des blocages de l'interface avec le pilote graphique propriétaire NVIDIA</li>
+          <li xml:lang="ja">NVIDIA プロプライエタリドライバ環境で UI がフリーズする問題を修正</li>
+          <li xml:lang="ko">NVIDIA 독점 그래픽 드라이버에서 UI가 멈추던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复在 NVIDIA 闭源显卡驱动下界面卡死的问题</li>
+          <li>Fixed trailers failing to play inside the details view</li>
+          <li xml:lang="de">Problem behoben, bei dem Trailer in der Detailansicht nicht abgespielt wurden</li>
+          <li xml:lang="es">Corregido el fallo al reproducir tráilers desde la vista de detalles</li>
+          <li xml:lang="fr">Correction de la lecture des bandes-annonces dans la vue des détails</li>
+          <li xml:lang="ja">詳細画面で予告編が再生できない問題を修正</li>
+          <li xml:lang="ko">상세 화면에서 예고편이 재생되지 않던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复详情页中预告片无法播放的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-11-17">
+      <url type="details">https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.3.0</url>
+      <description>
+        <ul>
+          <li>Added preferences for custom mpv configuration files and disabling window decorations</li>
+          <li xml:lang="de">Einstellungen für eigene mpv-Konfigurationsdateien und das Ausblenden von Fensterdekorationen hinzugefügt</li>
+          <li xml:lang="es">Añadidas preferencias para usar archivos de configuración mpv personalizados y desactivar decoraciones de ventana</li>
+          <li xml:lang="fr">Ajout de préférences pour définir un fichier de configuration mpv personnalisé et masquer les décorations de fenêtre</li>
+          <li xml:lang="ja">カスタム mpv 設定ファイルの指定とウィンドウ装飾の無効化設定を追加</li>
+          <li xml:lang="ko">사용자 지정 mpv 설정 파일 선택 및 창 장식 숨기기 환경설정 추가</li>
+          <li xml:lang="zh-Hans">新增自定义 mpv 配置文件路径以及关闭窗口装饰的偏好设置</li>
+          <li>Reduced CPU usage during video playback and improved ASS subtitle styling</li>
+          <li xml:lang="de">CPU-Auslastung während der Wiedergabe gesenkt und das Styling von ASS-Untertiteln verbessert</li>
+          <li xml:lang="es">Reducido el uso de CPU durante la reproducción y mejorado el estilo de subtítulos ASS</li>
+          <li xml:lang="fr">Réduction de l'utilisation du processeur pendant la lecture et amélioration du style des sous-titres ASS</li>
+          <li xml:lang="ja">動画再生中の CPU 負荷を軽減し、ASS 字幕のスタイル描画を改善</li>
+          <li xml:lang="ko">동영상 재생 중 CPU 사용량을 줄이고 ASS 자막 스타일 표시 개선</li>
+          <li xml:lang="zh-Hans">降低视频播放时的 CPU 占用并改进 ASS 字幕样式渲染</li>
+          <li>Fixed black windows caused by incompatible host font caches and media controls staying permanently active</li>
+          <li xml:lang="de">Schwarze Fenster durch inkompatible Host-Schriftcaches sowie dauerhaft aktive Mediensteuerungen behoben</li>
+          <li xml:lang="es">Corregidas las ventanas en negro por cachés de fuentes del sistema y los controles multimedia siempre activos</li>
+          <li xml:lang="fr">Correction des fenêtres noires liées aux caches de polices du système et des commandes multimédias restant toujours actives</li>
+          <li xml:lang="ja">ホストのフォントキャッシュ起因の黒画面とメディア操作が常時有効になる不具合を修正</li>
+          <li xml:lang="ko">호스트 글꼴 캐시 충돌로 화면이 검게 나오던 문제와 미디어 제어가 항상 켜져 있던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复宿主机字体缓存不兼容导致的黑屏以及媒体控制始终保持开启的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.2.2" date="2026-10-07">
+      <url type="details">https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.2.2</url>
+      <description>
+        <ul>
+          <li>Fixed rendering glitches introduced by newer WebKitGTK releases</li>
+          <li xml:lang="de">Darstellungsfehler nach neueren WebKitGTK-Aktualisierungen behoben</li>
+          <li xml:lang="es">Corregidos fallos de renderizado provocados por versiones recientes de WebKitGTK</li>
+          <li xml:lang="fr">Correction des anomalies d'affichage introduites par les versions récentes de WebKitGTK</li>
+          <li xml:lang="ja">新しい WebKitGTK 更新に伴う描画不具合を修正</li>
+          <li xml:lang="ko">최신 WebKitGTK 업데이트로 발생한 렌더링 오류 수정</li>
+          <li xml:lang="zh-Hans">修复较新版本 WebKitGTK 带来的界面渲染异常</li>
+          <li>Fixed the video player loading indefinitely after a stream error</li>
+          <li xml:lang="de">Endloses Laden im Videoplayer nach fehlgeschlagenen Streams korrigiert</li>
+          <li xml:lang="es">Solucionado el bloqueo de carga infinita del reproductor cuando falla una transmisión</li>
+          <li xml:lang="fr">Correction du chargement infini du lecteur vidéo après l'échec d'un flux</li>
+          <li xml:lang="ja">ストリーム読み込み失敗時にプレーヤーが読み込み中のままになる問題を修正</li>
+          <li xml:lang="ko">스트림 불러오기에 실패했을 때 플레이어가 무한 로딩에 빠지던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复流媒体加载失败后播放器无限转圈加载的问题</li>
+          <li>Fixed copying stream and page URLs to the system clipboard</li>
+          <li xml:lang="de">Kopieren von Stream- und Seiten-URLs in die Zwischenablage behoben</li>
+          <li xml:lang="es">Corregida la copia de enlaces de vídeo y páginas al portapapeles del sistema</li>
+          <li xml:lang="fr">Correction de la copie d'URL dans le presse-papiers du système</li>
+          <li xml:lang="ja">URL をクリップボードへコピーできない問題を修正</li>
+          <li xml:lang="ko">URL을 시스템 클립보드에 복사할 수 없던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复无法将链接复制到系统剪贴板的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.2.1" date="2026-09-29">
+      <url type="details">https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.2.1</url>
+      <description>
+        <ul>
+          <li>Reduced background CPU activity while the application is idle</li>
+          <li xml:lang="de">CPU-Aktivität im Leerlauf weiter reduziert</li>
+          <li xml:lang="es">Reducida la actividad de CPU en segundo plano cuando la aplicación está inactiva</li>
+          <li xml:lang="fr">Réduction de l'activité processeur en arrière-plan lorsque l'application est inactive</li>
+          <li xml:lang="ja">待機中のバックグラウンド CPU 使用量を削減</li>
+          <li xml:lang="ko">앱이 유휴 상태일 때 백그라운드 CPU 사용량 감소</li>
+          <li xml:lang="zh-Hans">降低应用处于空闲状态时的后台 CPU 占用</li>
+          <li>Fixed the window header bar not always hiding in fullscreen mode</li>
+          <li xml:lang="de">Problem behoben, bei dem die Titelleiste im Vollbildmodus nicht immer ausgeblendet wurde</li>
+          <li xml:lang="es">Corregido el problema que impedía ocultar siempre la barra superior en pantalla completa</li>
+          <li xml:lang="fr">Correction de la barre d'en-tête qui ne se masquait pas toujours en mode plein écran</li>
+          <li xml:lang="ja">フルスクリーン時にウィンドウのヘッダーバーが隠れない場合がある問題を修正</li>
+          <li xml:lang="ko">전체 화면 전환 시 창 헤더 바가 항상 숨겨지지 않던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复全屏模式下窗口标题栏未能始终自动隐藏的问题</li>
+          <li>Fixed desktop media control registration in edge cases</li>
+          <li xml:lang="de">Registrierung der Desktop-Mediensteuerung in Sonderfällen korrigiert</li>
+          <li xml:lang="es">Corregido el registro de los controles multimedia del escritorio en casos concretos</li>
+          <li xml:lang="fr">Correction de l'enregistrement des commandes multimédias du bureau dans certains cas particuliers</li>
+          <li xml:lang="ja">一部の環境でデスクトップのメディア操作が登録されない問題を修正</li>
+          <li xml:lang="ko">특정 환경에서 데스크톱 미디어 제어가 등록되지 않던 문제 수정</li>
+          <li xml:lang="zh-Hans">修复特定场景下桌面媒体控制注册失败的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-08-03">
+      <url type="details">https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.2.0</url>
+      <description>
+        <ul>
+          <li>Resolved random application freezes during browsing and playback</li>
+          <li xml:lang="de">Zufälliges Einfrieren der Anwendung beim Stöbern und Abspielen behoben</li>
+          <li xml:lang="es">Resueltos los bloqueos aleatorios de la aplicación al navegar y reproducir contenido</li>
+          <li xml:lang="fr">Résolution des blocages aléatoires de l'application pendant la navigation et la lecture</li>
+          <li xml:lang="ja">閲覧中や再生中にアプリがランダムにフリーズする問題を解消</li>
+          <li xml:lang="ko">탐색 및 재생 중 앱이 무작위로 멈추던 문제 해결</li>
+          <li xml:lang="zh-Hans">解决浏览和播放过程中应用随机卡死的问题</li>
+          <li>Added playback session activity reporting and improved desktop integration</li>
+          <li xml:lang="de">Wiedergabestatus-Meldungen und Desktop-Integration verbessert</li>
+          <li xml:lang="es">Añadido el informe de actividad de reproducción y mejorada la integración con el escritorio</li>
+          <li xml:lang="fr">Ajout du suivi d'état de session de lecture et amélioration de l'intégration au bureau</li>
+          <li xml:lang="ja">再生セッションの状態連携とデスクトップ統合を強化</li>
+          <li xml:lang="ko">재생 세션 상태 연동과 데스크톱 통합 기능 개선</li>
+          <li xml:lang="zh-Hans">新增播放会话状态反馈并完善桌面环境集成</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+  </languages>
+  <translation type="gettext">stremio</translation>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

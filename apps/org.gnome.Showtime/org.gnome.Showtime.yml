@@ -1,0 +1,43 @@
+app-id: org.gnome.Showtime
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: showtime
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+
+modules:
+  - name: showtime
+    buildsystem: meson
+    builddir: true
+    post-install:
+      - rm -f /app/share/icons/hicolor/scalable/apps/org.gnome.Showtime.svg
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/showtime/50/showtime-50.1.1.tar.xz
+        sha256: 6918222ef2e823ee06b8b63493e9c16317f01b8fb52148dfaaebde14443b4ebe
+        x-checker-data:
+          type: gnome
+          name: showtime
+          is-important: true
+
+  - name: flatport-assets
+    buildsystem: simple
+    build-commands:
+      - rm -f /app/share/icons/hicolor/scalable/apps/org.gnome.Showtime.svg
+      - install -Dm644 org.gnome.Showtime.desktop /app/share/applications/org.gnome.Showtime.desktop
+      - install -Dm644 org.gnome.Showtime.metainfo.xml /app/share/metainfo/org.gnome.Showtime.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.gnome.Showtime.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.gnome.Showtime.png
+    sources:
+      - type: file
+        path: org.gnome.Showtime.desktop
+      - type: file
+        path: org.gnome.Showtime.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

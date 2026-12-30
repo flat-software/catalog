@@ -1,0 +1,41 @@
+{
+  "summary": "Visor de documentos moderno de GNOME para PDF, DjVu, TIFF y cómics",
+  "description": [
+    "Papers es el visor de documentos moderno de GNOME construido con Rust, GTK4 y Libadwaita. Abre archivos PDF, DjVu, TIFF y cómics (CBZ, CBR, CBT, CB7) con renderizado HiDPI nítido y una interfaz limpia y adaptable.",
+    "Recorre documentos extensos con miniaturas grandes de página, índices estructurados, marcadores, adjuntos y búsqueda integrada en la barra lateral. Rellena formularios PDF interactivos, consulta propiedades del documento y lee con comodidad en modo nocturno de color preciso o en modo presentación a pantalla completa.",
+    "Anota documentos con resaltados, subrayados, tachados, notas de texto libre y trazos de tinta a mano alzada, o inserta firmas visuales y verifica firmas digitales criptográficas completamente sin conexión."
+  ],
+  "captions": [
+    "Vista de documentos GTK4 limpia con navegación por índice en la barra lateral",
+    "Miniaturas grandes de alta resolución para explorar archivos PDF de varias páginas",
+    "Búsqueda integrada en la barra lateral junto a la página activa"
+  ],
+  "releases": {
+    "51.1": [
+      "• Mejoras de accesibilidad en el diálogo de contraseña para lectores de pantalla y navegación por teclado.",
+      "• Se corrigió un cierre inesperado al usar las bibliotecas de Papers integradas en otras aplicaciones.",
+      "• Traducciones de la interfaz actualizadas en los idiomas compatibles."
+    ],
+    "51.0": [
+      "• Se añadió soporte para insertar firmas visuales directamente en documentos PDF.",
+      "• Adopción de la nueva API de ajuste de GTK para una nitidez superior con escalado fraccional.",
+      "• Mejoras en la navegación por teclado, el cambio de página al desplazarse en modo no continuo y la compatibilidad con DjVu.",
+      "• Las anotaciones de texto libre ahora se imprimen de forma predeterminada, se centran al insertarlas y se pulieron las propiedades del documento y el diseño de firmas."
+    ],
+    "50.0": [
+      "• Se incorporaron herramientas de edición para tinta a mano alzada y anotaciones de texto libre.",
+      "• Flujo de anotaciones mejorado con avisos para deshacer eliminaciones y menú de edición en la barra lateral.",
+      "• Anuncio de resultados de búsqueda para lectores de pantalla junto con mejor información de diagnóstico y acción para copiar correos."
+    ],
+    "49.0": [
+      "• Incorporación al conjunto principal de aplicaciones de GNOME como visor moderno en GTK4.",
+      "• Menú contextual simplificado para crear y modificar anotaciones con mayor rapidez.",
+      "• Mejoras en el escalado fraccional, rendimiento de selección de texto y soporte inicial para lectores de pantalla."
+    ],
+    "48.0": [
+      "• Ventanas de anotación rediseñadas con selector de color y opciones de subrayado, tachado y ondulado en el menú contextual.",
+      "• Se añadió la verificación de firmas digitales junto con el firmado de documentos.",
+      "• Modo nocturno con mejor precisión cromática que preserva los tonos entre ventanas abiertas y barra lateral de adjuntos renovada."
+    ]
+  }
+}
