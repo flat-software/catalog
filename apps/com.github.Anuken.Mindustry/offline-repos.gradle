@@ -1,0 +1,39 @@
+gradle.beforeSettings { settings ->
+    settings.pluginManagement {
+        repositories {
+            all { repo ->
+                if (!(repo instanceof MavenArtifactRepository) || repo.url.scheme != 'file') {
+                    remove(repo)
+                }
+            }
+            maven {
+                url = uri("file:///run/build/mindustry/maven-repo")
+            }
+        }
+    }
+}
+
+gradle.beforeProject { proj ->
+    proj.buildscript {
+        repositories {
+            all { repo ->
+                if (!(repo instanceof MavenArtifactRepository) || repo.url.scheme != 'file') {
+                    remove(repo)
+                }
+            }
+            maven {
+                url = uri("file:///run/build/mindustry/maven-repo")
+            }
+        }
+    }
+    proj.repositories {
+        all { repo ->
+            if (!(repo instanceof MavenArtifactRepository) || repo.url.scheme != 'file') {
+                remove(repo)
+            }
+        }
+        maven {
+            url = uri("file:///run/build/mindustry/maven-repo")
+        }
+    }
+}

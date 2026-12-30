@@ -1,6 +1,7 @@
 {
   "id": "com.flectar.mail",
   "packaging": "hosted",
+  "provenance": "source",
   "arches": [
     "x86_64",
     "aarch64"
@@ -8,7 +9,9 @@
   "runtime": "org.freedesktop.Platform//26.08",
   "build": {
     "manifest": "com.flectar.mail.yml",
-    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
   },
   "validation": {
     "badge": "gold",

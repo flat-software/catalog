@@ -2,8 +2,15 @@ app-id: rocks.zapfast.ZapFast
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.llvm22
 command: zapfast
 separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
 
 finish-args:
   - --share=network
@@ -21,8 +28,16 @@ modules:
 
   - name: zapfast
     buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm22/bin
+      env:
+        CARGO_HOME: /run/build/zapfast/cargo
+        CARGO_NET_OFFLINE: "true"
+        LIBCLANG_PATH: /usr/lib/sdk/llvm22/lib
+        FASTFRAME_EGUI_BIDI: "1"
     build-commands:
-      - install -Dm755 zapfast /app/libexec/zapfast
+      - cargo build --release --locked --offline
+      - install -Dm755 target/release/zapfast /app/libexec/zapfast
       - install -Dm755 zapfast.sh /app/bin/zapfast
       - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
       - |
@@ -39,30 +54,15 @@ modules:
 
     sources:
       - type: archive
-        url: https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
-        sha256: 4e846e4429eddbc7db8a6a9d6fd4688bcb2e9c6ba2b9b95305bf682514265ca0
-        only-arches:
-          - x86_64
+        url: https://github.com/crmne/zapfast/archive/refs/tags/v0.23.0.tar.gz
+        sha256: 650daccf616f4164946cd4efa37c0022125e92ad840df3a1fe227418c08cc5fa
         x-checker-data:
           type: json
           url: https://api.github.com/repos/crmne/zapfast/releases/latest
-          version-query: .tag_name | sub("^v"; "")
-          url-query: >
-            .assets[] | select(.name=="zapfast-v" + $version +
-            "-x86_64-unknown-linux-gnu.tar.gz") | .browser_download_url
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/crmne/zapfast/archive/refs/tags/" + .tag_name + ".tar.gz"'
 
-      - type: archive
-        url: https://github.com/crmne/zapfast/releases/download/v0.23.0/zapfast-v0.23.0-aarch64-unknown-linux-gnu.tar.gz
-        sha256: f7f1cfa13e9a790602ea20a04620fb0e947e4779b4f59becbdcbb5bd645f98fe
-        only-arches:
-          - aarch64
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/crmne/zapfast/releases/latest
-          version-query: .tag_name | sub("^v"; "")
-          url-query: >
-            .assets[] | select(.name=="zapfast-v" + $version +
-            "-aarch64-unknown-linux-gnu.tar.gz") | .browser_download_url
+      - cargo-sources.json
 
       - type: file
         path: zapfast.sh
