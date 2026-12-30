@@ -45,11 +45,12 @@ await writeWorkerConfig({
     domains: ["flatport.org"],
     env: {
       ASSETS: {type: "assets"},
+      SITE_ASSETS: {type: "r2", name: "catalog"},
     },
     assets: {
       htmlHandling: "auto-trailing-slash",
       notFoundHandling: "404-page",
-      runWorkerFirst: ["/assets/*", "/media/*"],
+      runWorkerFirst: ["/assets/*", "/media/*", "/__tsr/*"],
     },
   },
   manifest: {
