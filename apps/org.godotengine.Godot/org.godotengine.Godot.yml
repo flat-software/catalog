@@ -37,9 +37,13 @@ modules:
     buildsystem: simple
     cleanup:
       - '*'
+    build-options:
+      strip: false
+      no-debuginfo: true
     build-commands:
-      - mkdir -p /app/accesskit-c
-      - cp -r include lib /app/accesskit-c/
+      - mkdir -p /app/accesskit-c/lib
+      - cp -r include /app/accesskit-c/
+      - cp -r lib/linux /app/accesskit-c/lib/
     sources:
       - type: archive
         url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.23.1/accesskit-c-0.23.1.zip

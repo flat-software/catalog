@@ -70,7 +70,7 @@ modules:
       - rm -f src-tauri/rust-toolchain.toml
       - npm ci --offline --ignore-scripts --cache=/run/build/rapidraw/flatpak-node/npm-cache
       - npm run build
-      - cargo build --release --locked --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
+      - cargo build --release --offline --features tauri/custom-protocol --manifest-path src-tauri/Cargo.toml
       - install -Dm755 src-tauri/target/release/RapidRAW /app/libexec/RapidRAW
       - install -Dm755 rapidraw.sh /app/bin/rapidraw
       - mkdir -p /app/lib/RapidRAW
