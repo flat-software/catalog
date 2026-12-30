@@ -297,7 +297,10 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
             ) : null}
             {app.github_stars !== null ? (
               <StatBadge title={`${app.github_stars.toLocaleString()} GitHub stars`}>
-                <Star size={11} className="fill-amber-400 text-amber-500 dark:text-amber-400" />
+                <Star
+                  size={11}
+                  className="-translate-y-[0.75px] fill-amber-400 text-amber-500 dark:text-amber-400"
+                />
                 <span>{formatStarCount(app.github_stars)}</span>
               </StatBadge>
             ) : null}
