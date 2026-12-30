@@ -38,7 +38,6 @@ const TriggerButton = tiwi(Button)`
 const TriggerValue = tiwi(BaseSelect.Value)`
   truncate
   leading-snug
-  -translate-y-[0.5px]
 `;
 
 const TriggerIcon = tiwi(ChevronDown)`

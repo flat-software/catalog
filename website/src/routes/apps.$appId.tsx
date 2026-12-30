@@ -810,7 +810,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
           {installsCompact && installsFormatted ? (
             <span title={t`${installsFormatted} installs in the last 30 days`}>
               <Download size={12} />
-              <span className="font-mono">
+              <span>
                 <Trans>{installsCompact} installs / 30d</Trans>
               </span>
             </span>
@@ -823,7 +823,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
               title={`${app.github_repo} · ${app.github_stars.toLocaleString()} GitHub stars`}
             >
               <Star size={12} className="text-amber-500 fill-amber-400/30 dark:text-amber-400 dark:fill-amber-400/25" />
-              <span className="font-mono">{formatStarCount(app.github_stars)}</span>
+              <span>{formatStarCount(app.github_stars)}</span>
             </a>
           ) : null}
           {licenseLabel ? (
@@ -1373,7 +1373,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                   <DetailTerm>
                     <Trans>Install size</Trans>
                   </DetailTerm>
-                  <DetailVal className="font-mono text-xs" title={installSizeTitle}>
+                  <DetailVal title={installSizeTitle}>
                     {installSizeFormatted}
                   </DetailVal>
                 </DetailRow>
