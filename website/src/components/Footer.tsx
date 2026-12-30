@@ -4,8 +4,9 @@ import type {FC} from "react";
 import tiwi from "tiwi";
 
 const FooterShell = tiwi.footer`
-  mt-16
-  sm:mt-24
+  mt-12
+  sm:mt-16
+  bg-panel/70
   border-t
   border-rule
 `;

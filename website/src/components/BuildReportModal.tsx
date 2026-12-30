@@ -33,9 +33,7 @@ interface BuildReportModalProps {
 }
 
 const ArchSection = tiwi.div`
-  border-t
-  border-rule
-  pt-5
+  well p-4
 `;
 
 const ArchHeader = tiwi.div`

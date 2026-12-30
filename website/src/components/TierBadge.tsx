@@ -30,9 +30,9 @@ const Dot = tiwi.span`
   justify-center
   ${{
     tier: {
-      gold: `text-[#ae7312] dark:text-[#e7b75f]`,
-      silver: `text-zinc-500 dark:text-zinc-400`,
-      compatible: `text-[#56738c] dark:text-[#91aec6]`,
+      gold: `text-[#aa6c0c] dark:text-[#e7b75f] [&_svg]:fill-[#f6b649]/25`,
+      silver: `text-[#636e88] dark:text-[#acb7ce] [&_svg]:fill-[#8694ac]/15`,
+      compatible: `text-[#2b7973] dark:text-[#78bbb9]`,
       pending: `text-stone-400 dark:text-zinc-500`,
     },
   }}

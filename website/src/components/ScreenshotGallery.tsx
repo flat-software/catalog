@@ -90,6 +90,7 @@ const VideoPlayBtn = tiwi(ButtonBase)`
   size-14
   sm:size-17
   rounded-full
+  ring-1 ring-inset ring-white/25
   bg-coral-600
   text-white
   hover:bg-coral-500
@@ -133,6 +134,7 @@ const ThumbPlayDot = tiwi.span`
   items-center
   justify-center
   rounded-full
+  ring-1 ring-inset ring-white/25
   bg-coral-600
   text-white
 `;
@@ -187,6 +189,7 @@ const NavArrow = tiwi(ButtonBase)`
   z-10
   size-9
   rounded-full
+  border border-white/20
   bg-black/55
   text-white
   backdrop-blur-sm
@@ -212,6 +215,7 @@ const ExpandButton = tiwi(ButtonBase)`
   z-10
   gap-1.5
   rounded-md
+  border border-white/20
   bg-black/55
   px-3
   py-1.5
@@ -261,7 +265,7 @@ const ThumbButton = tiwi(ButtonBase)`
   bg-wash
   transition-[opacity,box-shadow]
   ${{
-    active: `ring-2 ring-coral-600 ring-offset-2 ring-offset-canvas`,
+    active: `ring-2 ring-coral-600 ring-offset-2 ring-offset-panel`,
     inactive: `opacity-65 hover:opacity-100`,
   }}
 `;
@@ -574,7 +578,13 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
     const videoItems: GalleryItem[] = videos.map((video, videoIndex) => ({
       kind: "video",
       key: `video:${video.hls_url ?? video.webm_url}:${videoIndex}`,
-      video,
+      // Use locally bundled artwork for both the stage and lightbox previews.
+      video: {
+        ...video,
+        poster_url: video.poster_url?.startsWith("/media/")
+          ? video.poster_url
+          : orderedScreenshots[videoIndex]?.path ?? null,
+      },
       videoIndex,
     }));
     return [...videoItems, ...shotItems];
@@ -898,7 +908,7 @@ export const ScreenshotGallery: FC<ScreenshotGalleryProps> = ({
   const next = () => goTo(index + 1);
 
   return (
-    <div>
+    <div className="surface min-w-0 p-3 sm:p-4">
       <Stage>
         <StageFrame>
           <ScrollTrack

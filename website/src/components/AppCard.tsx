@@ -17,10 +17,11 @@ import {TierBadge} from "./TierBadge";
 
 interface AppCardProps {
   app: CatalogAppSummary;
+  recent?: boolean;
 }
 
 const Card = tiwi.article`
-  list-entry flex flex-col gap-3
+  product-card flex flex-col gap-3
 `;
 
 const Identity = tiwi.div`
@@ -32,7 +33,7 @@ const AppTitle = tiwi.h3`
 `;
 
 const DeveloperRow = tiwi.div`
-  mt-0.5 flex items-center gap-1 text-xs text-muted
+  mt-0.5 flex items-center gap-1 text-[13px] text-muted
 `;
 
 const Summary = tiwi.p`
@@ -40,30 +41,24 @@ const Summary = tiwi.p`
 `;
 
 const FooterRow = tiwi.div`
-  mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted
+  mt-auto flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-rule pt-3 text-xs text-muted
 `;
 
 const Metric = tiwi.span`
   inline-flex items-center gap-1
 `;
 
-export const AppCard: FC<AppCardProps> = ({app}) => {
+export const AppCard: FC<AppCardProps> = ({app, recent = false}) => {
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
-  const hasArm64 = app.arches.includes("aarch64");
   const localizedName = app.names?.[locale] ?? app.name;
   const localizedSummary = app.summaries[locale] ?? app.summary;
   const localizedCategory = CATEGORY_LABELS[app.category]
     ? i18n._(CATEGORY_LABELS[app.category])
     : app.category;
-  const installsFormatted = hasDisplayableInstalls(app.installs_30d)
-    ? app.installs_30d.toLocaleString()
-    : null;
-
-  const pricingLabel = app.pricing ? getPricingTagLabel(i18n, app.pricing) : null;
 
   return (
-    <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full">
+    <Link to="/apps/$appId" params={{appId: app.slug}} className="block h-full min-w-0 rounded-2xl">
       <Card>
         <Identity>
           <AppIcon src={app.icon_path} name={localizedName} size="md" />
@@ -81,46 +76,70 @@ export const AppCard: FC<AppCardProps> = ({app}) => {
                 </span>
               ) : null}
             </DeveloperRow>
-            <p className="truncate text-xs text-muted" title={localizedCategory}>
-              {localizedCategory}
-            </p>
+            {!recent && (
+              <p className="truncate text-xs text-muted" title={localizedCategory}>
+                {localizedCategory}
+              </p>
+            )}
           </div>
         </Identity>
         <Summary title={localizedSummary}>{localizedSummary}</Summary>
         <FooterRow>
           <TierBadge tier={app.badge} />
-          <span>{hasArm64 ? "ARM64" : "x86_64"}</span>
-
-          {app.included_apps_count > 0 ? (
-            <Metric>
-              <Layers size={12} />
-              <Plural value={app.included_apps_count} one="# app" other="# apps" />
-            </Metric>
-          ) : null}
-          {pricingLabel ? (
-            <span title={pricingLabel} aria-label={pricingLabel}>
-              <TagIcon size={13} />
-            </span>
-          ) : null}
-          {installsFormatted && app.installs_30d != null ? (
-            <Metric title={t`${installsFormatted} installs in the last 30 days`}>
-              <Download size={12} />
-              <span>{formatInstallCount(app.installs_30d)}</span>
-            </Metric>
-          ) : null}
-          {app.github_stars !== null ? (
-            <Metric title={`${app.github_stars.toLocaleString()} GitHub stars`}>
-              <Star size={12} />
-              <span>{formatStarCount(app.github_stars)}</span>
-            </Metric>
-          ) : null}
+          {!recent && <AppMetrics app={app} />}
           {app.latest_version ? (
-            <span className="ml-auto [overflow-wrap:anywhere]" title={`v${app.latest_version}`}>
+            <span
+              className={recent ? "md:max-[74rem]:ml-auto" : "ml-auto [overflow-wrap:anywhere]"}
+              title={`v${app.latest_version}`}
+            >
               v{formatShortVersion(app.latest_version)}
             </span>
           ) : null}
+          {recent && (
+            <time className="ml-auto md:max-[74rem]:w-full">{app.latest_release_date}</time>
+          )}
         </FooterRow>
       </Card>
     </Link>
   );
 };
+
+function AppMetrics({app}: {app: CatalogAppSummary}) {
+  const {i18n, t} = useLingui();
+  const hasArm64 = app.arches.includes("aarch64");
+  const installsFormatted = hasDisplayableInstalls(app.installs_30d)
+    ? app.installs_30d.toLocaleString()
+    : null;
+
+  const pricingLabel = app.pricing ? getPricingTagLabel(i18n, app.pricing) : null;
+
+  return (
+    <>
+      <span>{hasArm64 ? "ARM64" : "x86_64"}</span>
+
+      {app.included_apps_count > 0 ? (
+        <Metric>
+          <Layers size={12} />
+          <Plural value={app.included_apps_count} one="# app" other="# apps" />
+        </Metric>
+      ) : null}
+      {pricingLabel ? (
+        <span title={pricingLabel} aria-label={pricingLabel}>
+          <TagIcon size={13} />
+        </span>
+      ) : null}
+      {installsFormatted && app.installs_30d != null ? (
+        <Metric title={t`${installsFormatted} installs in the last 30 days`}>
+          <Download size={12} />
+          <span>{formatInstallCount(app.installs_30d)}</span>
+        </Metric>
+      ) : null}
+      {app.github_stars !== null ? (
+        <Metric title={`${app.github_stars.toLocaleString()} GitHub stars`}>
+          <Star size={12} />
+          <span>{formatStarCount(app.github_stars)}</span>
+        </Metric>
+      ) : null}
+    </>
+  );
+}

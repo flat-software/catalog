@@ -23,13 +23,12 @@ const Frame = tiwi.span`
   inline-block
   shrink-0
   select-none
-  drop-shadow-[0_2px_2px_rgba(31,25,16,0.09)]
-  dark:drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)]
+  [&>svg]:drop-shadow-[0_1px_1px_rgb(20_18_15/0.10)]
   ${{
     size: {
       sm: `size-10`,
-      md: `size-14`,
-      lg: `size-19 sm:size-26`,
+      md: `well size-16 rounded-[18px] p-1.5`,
+      lg: `size-18 rounded-[20px] border border-rule bg-panel/75 p-1.5 sm:size-30 sm:rounded-[30px] sm:p-2.5`,
     },
   }}
 `;
@@ -79,7 +78,7 @@ export const AppIcon: FC<AppIconProps> = ({
                 dominantBaseline="middle"
                 fill="#71717a"
                 fontSize="44"
-                fontWeight="700"
+                fontWeight="600"
                 fontFamily="Inter, -apple-system, sans-serif"
               >
                 {name.slice(0, 1).toUpperCase()}

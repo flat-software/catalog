@@ -91,8 +91,7 @@ const BackLink = tiwi(Link)`
 `;
 
 const Hero = tiwi.section`
-  mt-6
-  pb-5
+  warm-stage mt-5 p-5 sm:p-7
 `;
 
 const HeroRow = tiwi.div`
@@ -107,11 +106,12 @@ const HeroRow = tiwi.div`
 const Identity = tiwi.div`
   flex
   items-center
-  gap-5
+  gap-4
   min-w-0
 `;
 
 const MosaicWrap = tiwi.div`
+  rounded-2xl border border-rule bg-panel/75 p-1.5
   size-18
   sm:size-20
   shrink-0
@@ -125,7 +125,7 @@ const MosaicWrap = tiwi.div`
 `;
 
 const PubTitle = tiwi.h1`
-  display-title
+  display-title max-sm:text-2xl
 `;
 
 const StatsBar = tiwi.div`
@@ -169,9 +169,7 @@ const ToggleRow = tiwi.div`
 `;
 
 const DrawerCard = tiwi.div`
-  border-t
-  border-rule
-  pt-4
+  well p-3
 `;
 
 const DrawerTrigger = tiwi(CollapsibleTrigger)`

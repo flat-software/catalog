@@ -119,36 +119,36 @@ const BackLink = tiwi(Link)`
 `;
 
 const HeaderTop = tiwi.div`
-  mt-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between
+  flex flex-col gap-5 p-5 sm:p-7 md:flex-row md:items-center md:justify-between
 `;
 
 const AppIdentity = tiwi.div`
-  flex items-start gap-4 sm:items-center sm:gap-6 min-w-0
+  grid min-w-0 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:gap-6
 `;
 
 const AppName = tiwi.h1`
-  text-[1.75rem] font-semibold tracking-[-0.045em] leading-tight sm:text-[2.5rem]
+  text-[clamp(1.375rem,7vw,1.75rem)] font-semibold tracking-[-0.03em] leading-tight sm:text-[2.5rem]
 `;
 
 const AppSummary = tiwi.p`
-  mt-2 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed
+  col-span-full mt-1 max-w-2xl text-sm sm:mt-2 sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed
 `;
 
 const MetaBar = tiwi.div`
-  mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-y border-rule py-4
+  flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-b-2xl border-t border-rule bg-panel/70 px-5 py-3.5 sm:px-7
   text-[13px] font-medium text-muted
   [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*>svg]:shrink-0
   [&_a]:text-ink [&_a:hover]:text-accent [&_button]:text-ink [&_button:hover]:text-accent
 `;
 
 const LanguageGrid = tiwi.div`
-  grid grid-cols-1 gap-x-6 sm:grid-cols-2
+  grid grid-cols-1 gap-2 sm:grid-cols-2
 `;
 
 const LanguageTile = tiwi.div`
-  flex items-center justify-between gap-3 border-t border-rule py-2.5
+  well flex min-w-0 items-center justify-between gap-2 px-3 py-2.5
   ${{
-    active: `[&_span]:text-accent`,
+    active: `border-coral-600/30 [&_span]:text-accent`,
   }}
 `;
 
@@ -157,15 +157,15 @@ const DeveloperApprovedLink = tiwi.a`
 `;
 
 const WhyFlatport = tiwi.section`
-  border-l-2 border-coral-600 pl-5 sm:pl-6
+  warm-stage border-coral-600/20 p-5 sm:p-6
 `;
 
 const MainLayout = tiwi.div`
-  mt-7 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start xl:gap-14
+  mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_22rem]
 `;
 
 const Section = tiwi.section`
-  min-w-0 border-t border-rule pt-7 first:border-none first:pt-0
+  surface min-w-0 p-5 sm:p-6
 `;
 
 const SectionTitle = tiwi.h2`
@@ -195,12 +195,12 @@ const IncludedAppsGrid = tiwi.div`
   mt-5
   grid
   grid-cols-1
-  gap-x-7
-  gap-y-5
+  gap-3
   sm:grid-cols-2
 `;
 
 const IncludedAppTile = tiwi.div`
+  well p-4
   flex
   items-start
   gap-3.5
@@ -244,7 +244,7 @@ const PricingGrid = tiwi.div`
   mt-4
   grid
   grid-cols-1
-  gap-6
+  gap-3
   ${{
     one: `sm:max-w-lg`,
     two: `sm:grid-cols-2`,
@@ -253,10 +253,7 @@ const PricingGrid = tiwi.div`
 `;
 
 const PricingPlanTile = tiwi.div`
-  min-w-0
-  border-t
-  border-rule
-  pt-4
+  well min-w-0 p-4
 `;
 
 const PricingPlanName = tiwi.h3`
@@ -305,17 +302,16 @@ const PricingPlanSummary = tiwi.p`
 `;
 
 const SpecsGrid = tiwi.div`
-  mt-6
+  mt-4
   grid
   grid-cols-1
-  gap-x-6
-  gap-y-5
+  gap-3
   sm:grid-cols-2
   sm:gap-y-4
 `;
 
 const SpecCard = tiwi.div`
-  min-w-0
+  well min-w-0 p-4
   only:col-span-full
   sm:row-span-5
   sm:grid
@@ -380,8 +376,7 @@ const TrustIcon = tiwi.span`
 
 const DisclosureBox = tiwi.div`
   mt-5
-  bg-wash
-  rounded-lg
+  well
   p-4
 `;
 
@@ -452,11 +447,7 @@ const LicenseDetailBtn = tiwi(ButtonBase)`
 `;
 
 const ModalCard = tiwi.div`
-  border-t
-  border-rule
-  pt-4
-  first:border-0
-  first:pt-0
+  well p-4
 `;
 
 interface SpdxLicenseMeta {
@@ -685,61 +676,63 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
         </span>
       </BackLink>
 
-      <section>
+      <section className="warm-stage mt-5">
         <HeaderTop>
           <AppIdentity>
             <AppIcon src={app.icon_path} name={app.name} size="lg" />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <AppName>{app.name}</AppName>
-                {isCatalogTier(app.validation.badge) ? (
-                  <Link
-                    to="/tiers/$tier"
-                    params={{tier: app.validation.badge}}
-                    className="inline-flex hover:underline underline-offset-4"
-                  >
+            <div className="min-w-0 max-sm:contents">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <AppName>{app.name}</AppName>
+                  {isCatalogTier(app.validation.badge) ? (
+                    <Link
+                      to="/tiers/$tier"
+                      params={{tier: app.validation.badge}}
+                      className="inline-flex hover:underline underline-offset-4"
+                    >
+                      <TierBadge tier={app.validation.badge} size="md" />
+                    </Link>
+                  ) : (
                     <TierBadge tier={app.validation.badge} size="md" />
-                  </Link>
-                ) : (
-                  <TierBadge tier={app.validation.badge} size="md" />
-                )}
-                {developerApproved ? (
-                  <DeveloperApprovedLink
-                    href={developerApproved.proof_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    title={
-                      developerApproved.date
-                        ? `${t`Developer Approved`} (${developerApproved.date})`
-                        : t`Developer Approved`
-                    }
+                  )}
+                  {developerApproved ? (
+                    <DeveloperApprovedLink
+                      href={developerApproved.proof_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={
+                        developerApproved.date
+                          ? `${t`Developer Approved`} (${developerApproved.date})`
+                          : t`Developer Approved`
+                      }
+                    >
+                      <BadgeCheck size={15} strokeWidth={2.25} />
+                      <span>
+                        <Trans>Developer Approved</Trans>
+                      </span>
+                      <ExternalLink size={12} className="opacity-70" />
+                    </DeveloperApprovedLink>
+                  ) : null}
+                </div>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  <Trans>by</Trans>{" "}
+                  <Link
+                    to="/publishers/$slug"
+                    params={{slug: publisherSlug}}
+                    className="font-medium text-zinc-800 hover:text-coral-600 underline decoration-stone-300 underline-offset-3 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-coral-400 transition-colors"
                   >
-                    <BadgeCheck size={15} strokeWidth={2.25} />
-                    <span>
-                      <Trans>Developer Approved</Trans>
-                    </span>
-                    <ExternalLink size={12} className="opacity-70" />
-                  </DeveloperApprovedLink>
-                ) : null}
+                    {developerName}
+                  </Link>
+                  {app.latest_release?.version ? (
+                    <>
+                      {" · "}
+                      <span className="text-[13px]" title={`v${app.latest_release.version}`}>
+                        v{formatShortVersion(app.latest_release.version)}
+                      </span>
+                    </>
+                  ) : null}
+                </p>
               </div>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                <Trans>by</Trans>{" "}
-                <Link
-                  to="/publishers/$slug"
-                  params={{slug: publisherSlug}}
-                  className="font-medium text-zinc-800 hover:text-coral-600 underline decoration-stone-300 underline-offset-3 dark:text-zinc-200 dark:decoration-zinc-700 dark:hover:text-coral-400 transition-colors"
-                >
-                  {developerName}
-                </Link>
-                {app.latest_release?.version ? (
-                  <>
-                    {" · "}
-                    <span className="text-[13px]" title={`v${app.latest_release.version}`}>
-                      v{formatShortVersion(app.latest_release.version)}
-                    </span>
-                  </>
-                ) : null}
-              </p>
               <AppSummary>{activeSummary}</AppSummary>
             </div>
           </AppIdentity>
@@ -833,7 +826,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
       </section>
 
       <MainLayout>
-        <div className="min-w-0 space-y-9">
+        <div className="min-w-0 space-y-5">
           <ScreenshotGallery
             key={app.id}
             appId={app.id}
@@ -1063,8 +1056,8 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     <SectionTitle>
                       <Trans>Release Notes</Trans>
                     </SectionTitle>
-                    <div className="mt-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="well mt-4 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-accent">
                         <span className="text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
                           v{latestRelease.version}
                         </span>
@@ -1080,7 +1073,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     {olderReleases.length > 0 ? (
                       <CollapsibleRoot open={showOlderReleases} onOpenChange={setShowOlderReleases}>
                         <CollapsiblePanel>
-                          <div className="mt-4 pt-4 border-t border-stone-100 dark:border-zinc-800 divide-y divide-stone-100 dark:divide-zinc-800">
+                          <div className="mt-3 space-y-3">
                             {olderReleases.map((rel, relIdx) => {
                               const relNotes = rel.notes_i18n?.[locale]?.length
                                 ? rel.notes_i18n[locale]
@@ -1088,7 +1081,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                               return (
                                 <div
                                   key={`${rel.version}-${rel.date}-${relIdx}`}
-                                  className="py-4 first:pt-0 last:pb-0"
+                                  className="well p-4"
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-[15px] font-semibold tracking-tight [overflow-wrap:anywhere]">
@@ -1135,7 +1128,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             : null}
         </div>
 
-        <aside className="min-w-0 space-y-7 [&_h2]:text-lg">
+        <aside className="min-w-0 space-y-5 [&_h2]:text-lg [&>section]:p-5">
           <Section>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <SectionTitle>
@@ -1285,7 +1278,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 ) : null}
               </div>
               <div className="mt-3 flex items-center gap-3.5">
-                <span className="inline-flex shrink-0 items-center text-3xl font-semibold tracking-tight">
+                <span className="well inline-flex shrink-0 items-center px-3 py-2 text-2xl font-semibold tracking-tight">
                   {ageBracketLabel}
                 </span>
                 <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -1413,8 +1406,10 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 </DetailRow>
               ) : null}
             </DetailList>
+          </Section>
 
-            <div className="mt-4 border-t border-rule pt-3">
+          <Section>
+            <div className="divide-y divide-rule">
               {app.urls.homepage ? (
                 <ExtLinkBtn href={app.urls.homepage} target="_blank" rel="noreferrer">
                   <span>
@@ -1600,7 +1595,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <div className="space-y-4">
               <ModalCard>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 min-w-12 items-center justify-center rounded-xl border border-stone-200 bg-white px-2.5 font-mono text-base font-bold text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
+                  <span className="inline-flex h-10 min-w-12 items-center justify-center rounded-xl border border-stone-200 bg-white px-2.5 font-mono text-base font-semibold text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
                     {ageBracketLabel}
                   </span>
                   <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">

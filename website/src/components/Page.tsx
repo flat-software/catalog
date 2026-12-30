@@ -8,9 +8,9 @@ interface PageProps {
 
 const layouts = {
   catalog: "page-width",
-  guide: "mx-auto max-w-4xl px-5 pt-10 sm:px-8 sm:pt-14",
+  guide: "mx-auto max-w-4xl px-5 pt-5 sm:px-8 sm:pt-8",
   detail: "page-width pt-6 sm:pt-8",
-  directory: "page-width pt-10 sm:pt-14",
+  directory: "page-width pt-5 sm:pt-8",
 };
 
 export function Page({children, layout = "catalog"}: PageProps) {
