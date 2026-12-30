@@ -145,7 +145,7 @@
 }
 
 @utility product-card {
-  @apply surface h-full min-w-0 p-3.5 xl:p-4;
+  @apply surface h-full min-w-0 p-4.5 sm:p-5;
   background-image: radial-gradient(
     ellipse at top left,
     rgb(var(--glow-rgb, 148 152 162) / var(--glow-alpha, 12%)),
@@ -184,16 +184,20 @@
   }
 
   .catalog-filter {
-    @apply inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[6px]
-      px-2 py-1.5 text-[12.5px] font-medium text-muted
+    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px]
+      px-2 py-1 text-[12.5px] font-medium text-muted
       transition-colors hover:bg-wash hover:text-ink;
   }
 
   .category-list {
     scrollbar-width: none;
 
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
     .catalog-filter {
-      @apply bg-panel shadow-[var(--surface-shadow)] px-2.5 py-1.5;
+      @apply px-2.5 py-1.5;
     }
 
     .is-selected {
@@ -202,10 +206,10 @@
   }
 
   .tier-list .catalog-filter {
-    @apply gap-1.5 px-2 py-1.5 max-sm:gap-1 max-sm:px-1.5 max-sm:text-xs;
+    @apply gap-1.5 px-2 py-1 text-xs max-sm:gap-1 max-sm:px-1.5;
 
     span {
-      @apply text-xs font-normal opacity-80;
+      @apply text-[11px] font-normal opacity-75;
     }
 
     &.is-selected {

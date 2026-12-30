@@ -155,7 +155,6 @@ function SetupPage() {
           <CopyCommand
             label={<Trans>Update all installed apps</Trans>}
             command="flatpak update"
-            tone="light"
           />
         </div>
       </Card>

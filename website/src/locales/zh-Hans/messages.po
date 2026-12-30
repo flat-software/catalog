@@ -9,7 +9,7 @@ msgstr ""
 
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
-#: src/components/AppCard.tsx:151
+#: src/components/AppCard.tsx:247
 #: src/components/SearchModal.tsx:710
 #: src/routes/publishers.$slug.tsx:230
 #: src/routes/publishers.index.tsx:125
@@ -42,11 +42,11 @@ msgstr "{appName} 许可证"
 msgid "{appName} trailer"
 msgstr "{appName} 预告片"
 
-#: src/lib/maintenance.ts:129
+#: src/lib/maintenance.ts:70
 msgid "{count} releases in 30 days"
 msgstr "30 天内发布 {count} 个版本"
 
-#: src/lib/maintenance.ts:133
+#: src/lib/maintenance.ts:74
 msgid "{count} releases in 90 days"
 msgstr "90 天内发布 {count} 个版本"
 
@@ -62,7 +62,7 @@ msgstr "{includedCount, plural, other {包含 # 款应用}}"
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} 次安装 / 30天"
 
-#: src/components/AppCard.tsx:161
+#: src/components/AppCard.tsx:266
 #: src/routes/apps.$appId.tsx:820
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "近 30 天安装 {installsFormatted} 次"
@@ -83,8 +83,8 @@ msgstr "/月"
 msgid "/yr"
 msgstr "/年"
 
-#: src/components/CatalogView.tsx:356
-#: src/components/CatalogView.tsx:681
+#: src/components/CatalogView.tsx:514
+#: src/components/CatalogView.tsx:906
 msgid "A–Z"
 msgstr "名称 (A–Z)"
 
@@ -92,7 +92,7 @@ msgstr "名称 (A–Z)"
 msgid "About {appName}"
 msgstr "关于 {appName}"
 
-#: src/lib/maintenance.ts:7
+#: src/lib/maintenance.ts:8
 msgid "Active"
 msgstr "活跃"
 
@@ -104,13 +104,13 @@ msgstr "将官方 Flatport 徽章添加到 {targetName} 的 README 或官网。"
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal—right alongside Flathub."
 msgstr "只需添加一次 Flatport，即可在软件中心或终端中安装并自动更新全部 {totalCount} 款已验证应用，与 Flathub 完美并存。"
 
-#: src/components/CatalogView.tsx:502
+#: src/components/CatalogView.tsx:719
 msgid "Add Flatport Repository"
 msgstr "添加 Flatport 软件源"
 
-#: src/components/Header.tsx:263
 #: src/components/Header.tsx:264
-#: src/components/Header.tsx:269
+#: src/components/Header.tsx:265
+#: src/components/Header.tsx:270
 msgid "Add Repo"
 msgstr "添加软件源"
 
@@ -123,7 +123,8 @@ msgstr "添加 Flatport 软件源"
 msgid "Age rating"
 msgstr "年龄分级"
 
-#: src/components/CatalogView.tsx:543
+#: src/components/CatalogView.tsx:751
+#: src/components/CatalogView.tsx:778
 msgid "All"
 msgstr "全部"
 
@@ -136,8 +137,8 @@ msgid "All automated checks passed"
 msgstr "所有自动化检查均已通过"
 
 #: src/components/CatalogView.tsx:591
-msgid "All Categories"
-msgstr "全部分类"
+#~ msgid "All Categories"
+#~ msgstr "全部分类"
 
 #: src/routes/publishers.$slug.tsx:209
 msgid "All Publishers"
@@ -211,6 +212,7 @@ msgstr "每款应用在获得金牌、银牌或兼容徽章前，都必须通过
 msgid "Blood and combat injuries"
 msgstr "出血与战斗受伤画面"
 
+#: src/components/CatalogView.tsx:938
 #: src/routes/tiers.index.tsx:408
 msgid "Browse all {totalCount} apps"
 msgstr "浏览全部 {totalCount} 款应用"
@@ -256,16 +258,17 @@ msgstr "可在隔离环境之外运行命令和开发工具，例如本地编译
 msgid "Cartoon violence"
 msgstr "卡通暴力"
 
+#: src/components/CatalogView.tsx:666
 #: src/components/Footer.tsx:83
-#: src/components/Header.tsx:200
+#: src/components/Header.tsx:201
 msgid "Catalog"
 msgstr "应用目录"
 
-#: src/routes/setup.tsx:195
+#: src/routes/setup.tsx:194
 msgid "Catalog JSON:"
 msgstr "目录 JSON："
 
-#: src/components/CatalogView.tsx:534
+#: src/components/CatalogView.tsx:865
 #: src/components/SearchModal.tsx:572
 msgid "Clear search"
 msgstr "清除搜索"
@@ -314,15 +317,15 @@ msgid "Content advisories"
 msgstr "内容提示"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:241
 msgid "Copied"
 msgstr "已复制"
 
 #: src/components/BuildReportModal.tsx:330
-#: src/components/CopyCommand.tsx:101
-#: src/components/CopyCommand.tsx:104
+#: src/components/CopyCommand.tsx:103
+#: src/components/CopyCommand.tsx:106
 #: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
 #: src/components/EmbedBadgeModal.tsx:237
@@ -379,8 +382,8 @@ msgstr "详情"
 msgid "Detects your physical hardware license key connected over USB to unlock pro features."
 msgstr "检测通过 USB 连接的物理许可密钥，以解锁专业功能。"
 
-#: src/components/AppCard.tsx:86
-#: src/components/AppCard.tsx:87
+#: src/components/AppCard.tsx:220
+#: src/components/AppCard.tsx:221
 #: src/routes/apps.$appId.tsx:725
 #: src/routes/apps.$appId.tsx:726
 #: src/routes/apps.$appId.tsx:731
@@ -453,7 +456,7 @@ msgstr "所有应用都在同一处清爽统一更新，不会在后台各自弹
 msgid "Every extra permission is reviewed by Flatport and explained in plain language on the app page."
 msgstr "每一项额外权限均由 Flatport 审核，并在应用详情页用通俗易懂的语言说明。"
 
-#: src/routes/setup.tsx:171
+#: src/routes/setup.tsx:170
 msgid "Every release and catalog update on Flatport is signed with two independent keys for seamless key rotation. Both public keys are included in <0>repo.flatpakrepo</0>."
 msgstr "Flatport 的每次版本发布与目录更新均使用两把独立密钥签名，以实现无缝密钥轮换。两把公钥均已包含在 <0>repo.flatpakrepo</0> 中。"
 
@@ -469,8 +472,8 @@ msgstr "示例：安装 Helium 浏览器"
 msgid "Fantasy violence"
 msgstr "奇幻暴力"
 
-#: src/components/CatalogView.tsx:352
-#: src/components/CatalogView.tsx:667
+#: src/components/CatalogView.tsx:510
+#: src/components/CatalogView.tsx:892
 msgid "Featured"
 msgstr "精选推荐"
 
@@ -568,7 +571,7 @@ msgstr "涉及历史冲突的内容"
 msgid "Historical references to slavery"
 msgstr "涉及奴隶制的历史内容"
 
-#: src/components/CatalogView.tsx:507
+#: src/components/CatalogView.tsx:724
 msgid "How tiers work"
 msgstr "了解认证等级"
 
@@ -586,7 +589,7 @@ msgstr "应用内购买"
 msgid "In-app purchases or digital storefront"
 msgstr "应用内购买或数字商店"
 
-#: src/lib/maintenance.ts:10
+#: src/lib/maintenance.ts:11
 msgid "Inactive"
 msgstr "停止更新"
 
@@ -598,7 +601,7 @@ msgstr "包含的应用"
 msgid "Included with every app"
 msgstr "全站标配"
 
-#: src/lib/maintenance.ts:9
+#: src/lib/maintenance.ts:10
 msgid "Infrequent"
 msgstr "更新较少"
 
@@ -692,7 +695,7 @@ msgstr "运行在隔离沙箱中，并直接访问下方列出的特定项目"
 msgid "Issues"
 msgstr "存在问题"
 
-#: src/components/Header.tsx:231
+#: src/components/Header.tsx:232
 msgid "Language"
 msgstr "语言"
 
@@ -700,7 +703,7 @@ msgstr "语言"
 msgid "Languages"
 msgstr "支持语言"
 
-#: src/components/CatalogView.tsx:617
+#: src/components/CatalogView.tsx:829
 msgid "Latest verified releases across Flatport"
 msgstr "Flatport 最新实测发布的版本"
 
@@ -723,6 +726,10 @@ msgstr "受限在线聊天"
 #: src/lib/contentRating.ts:80
 msgid "Limited voice chat"
 msgstr "受限语音聊天"
+
+#: src/components/CatalogView.tsx:948
+msgid "Load more"
+msgstr "加载更多"
 
 #: src/components/EmbedBadgeModal.tsx:206
 msgid "Markdown (GitHub README)"
@@ -781,13 +788,13 @@ msgstr "{developerName} 的更多应用"
 msgid "More install options"
 msgstr "更多安装选项"
 
-#: src/components/CatalogView.tsx:354
-#: src/components/CatalogView.tsx:674
+#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:899
 msgid "Most installed"
 msgstr "最多安装"
 
-#: src/components/CatalogView.tsx:355
-#: src/components/CatalogView.tsx:678
+#: src/components/CatalogView.tsx:513
+#: src/components/CatalogView.tsx:903
 msgid "Most Starred"
 msgstr "最多星标"
 
@@ -808,7 +815,7 @@ msgstr "已完成打包，正在等待真机测试。"
 msgid "Next item"
 msgstr "下一项"
 
-#: src/components/CatalogView.tsx:696
+#: src/components/CatalogView.tsx:921
 msgid "No apps match those filters."
 msgstr "未找到匹配的应用。"
 
@@ -820,7 +827,7 @@ msgstr "未找到相关结果"
 msgid "No violence, mature themes, online chat, or in-app purchases declared."
 msgstr "未声明包含暴力、成人主题、在线聊天或应用内购买内容。"
 
-#: src/lib/maintenance.ts:122
+#: src/lib/maintenance.ts:63
 msgid "Not updated in {years}+ years"
 msgstr "已超过 {years} 年未更新"
 
@@ -840,7 +847,7 @@ msgstr "以上为官方标价，实际价格可能因地区或税费而有所不
 msgid "Official pricing"
 msgstr "官方定价"
 
-#: src/components/CatalogView.tsx:474
+#: src/components/CatalogView.tsx:689
 msgid "on ARM"
 msgstr "款支持 ARM"
 
@@ -868,7 +875,7 @@ msgstr "可选付费升级"
 msgid "OSTree commit"
 msgstr "OSTree 提交"
 
-#: src/routes/setup.tsx:183
+#: src/routes/setup.tsx:182
 msgid "OSTree Remote:"
 msgstr "OSTree 地址："
 
@@ -959,7 +966,7 @@ msgid "Publisher Website"
 msgstr "发布者官网"
 
 #: src/components/Footer.tsx:86
-#: src/components/Header.tsx:203
+#: src/components/Header.tsx:204
 #: src/components/SearchModal.tsx:649
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
@@ -973,7 +980,7 @@ msgstr "付费随机道具或战利品箱"
 msgid "Reading & Notes"
 msgstr "阅读与笔记"
 
-#: src/components/CatalogView.tsx:487
+#: src/components/CatalogView.tsx:704
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards—for Intel, AMD, and ARM computers."
 msgstr "即装即用、自动保持更新，并具备清晰透明的隐私保护——支持 Intel、AMD 与 ARM 电脑。"
 
@@ -985,13 +992,13 @@ msgstr "真实货币赌博"
 msgid "Realistic combat and violence"
 msgstr "写实战斗与暴力"
 
-#: src/components/CatalogView.tsx:353
-#: src/components/CatalogView.tsx:670
+#: src/components/CatalogView.tsx:511
+#: src/components/CatalogView.tsx:895
 msgid "Recently updated"
 msgstr "最近更新"
 
-#: src/components/CatalogView.tsx:610
-#: src/components/CatalogView.tsx:614
+#: src/components/CatalogView.tsx:822
+#: src/components/CatalogView.tsx:826
 msgid "Recently Updated"
 msgstr "最近更新"
 
@@ -1007,7 +1014,7 @@ msgstr "更新日志"
 msgid "Repackaged upstream"
 msgstr "官方发行版"
 
-#: src/routes/setup.tsx:189
+#: src/routes/setup.tsx:188
 msgid "Repo Manifest:"
 msgstr "软件源清单："
 
@@ -1019,7 +1026,7 @@ msgstr "反馈问题"
 msgid "Report packaging issue"
 msgstr "反馈打包问题"
 
-#: src/components/CatalogView.tsx:652
+#: src/components/CatalogView.tsx:877
 msgid "Reset filters"
 msgstr "重置筛选"
 
@@ -1069,26 +1076,26 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "截图 {shotNum}"
 
-#: src/components/Header.tsx:217
-#: src/components/Header.tsx:219
+#: src/components/Header.tsx:218
+#: src/components/Header.tsx:220
 #: src/components/SearchModal.tsx:538
 msgid "Search apps and publishers"
 msgstr "搜索应用与发布者"
 
 #: src/components/CatalogView.tsx:444
-msgid "Search apps, developers, or App IDs..."
-msgstr "搜索应用、发布者或 App ID…"
+#~ msgid "Search apps, developers, or App IDs..."
+#~ msgstr "搜索应用、发布者或 App ID…"
 
 #: src/components/SearchModal.tsx:539
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "搜索应用、发布者、分类或 App ID…"
 
-#: src/components/Header.tsx:223
+#: src/components/Header.tsx:224
 msgid "Search…"
 msgstr "搜索…"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:209
+#: src/components/Header.tsx:210
 msgid "Setup"
 msgstr "安装指南"
 
@@ -1113,15 +1120,15 @@ msgstr "共享联系人与协作邀请"
 msgid "Shares user profile info with other users"
 msgstr "与其他用户共享个人资料信息"
 
-#: src/components/CatalogView.tsx:641
+#: src/components/CatalogView.tsx:860
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "显示 {shownCount} / {totalCount} 款应用"
 
-#: src/routes/setup.tsx:201
+#: src/routes/setup.tsx:200
 msgid "Signing Key 1:"
 msgstr "签名密钥 1："
 
-#: src/routes/setup.tsx:207
+#: src/routes/setup.tsx:206
 msgid "Signing Key 2:"
 msgstr "签名密钥 2："
 
@@ -1145,11 +1152,11 @@ msgstr "模拟赌博机制"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "在高分辨率屏幕缩放或剪贴板共享等小细节上，表现可能略有不同。"
 
-#: src/components/CatalogView.tsx:660
+#: src/components/CatalogView.tsx:885
 msgid "Sort apps"
 msgstr "排序方式"
 
-#: src/components/CatalogView.tsx:623
+#: src/components/CatalogView.tsx:838
 msgid "Sort by recent"
 msgstr "按更新时间看"
 
@@ -1157,7 +1164,7 @@ msgstr "按更新时间看"
 msgid "Stays up to date automatically alongside your other apps—no extra update popups."
 msgstr "随其他应用一起自动保持最新，不会弹出额外的更新窗口。"
 
-#: src/lib/maintenance.ts:8
+#: src/lib/maintenance.ts:9
 msgid "Steady"
 msgstr "稳定更新"
 
@@ -1202,7 +1209,7 @@ msgstr "适合所有年龄段用户。"
 msgid "Supported"
 msgstr "受支持"
 
-#: src/components/CatalogView.tsx:577
+#: src/components/CatalogView.tsx:812
 #: src/routes/apps.$appId.tsx:801
 msgid "Supports {currentLangName}"
 msgstr "支持{currentLangName}"
@@ -1211,7 +1218,7 @@ msgstr "支持{currentLangName}"
 msgid "System Requirements"
 msgstr "系统要求"
 
-#: src/routes/setup.tsx:167
+#: src/routes/setup.tsx:166
 msgid "Technical Details & Signing Keys"
 msgstr "技术详情与签名密钥"
 
@@ -1223,7 +1230,7 @@ msgstr "终端命令"
 msgid "Terminal install instructions…"
 msgstr "终端安装说明…"
 
-#: src/components/CatalogView.tsx:512
+#: src/components/CatalogView.tsx:729
 msgid "Terminal setup"
 msgstr "终端安装"
 
@@ -1249,12 +1256,12 @@ msgid "This application is proprietary software distributed under the vendor's o
 msgstr "此应用为专有软件，按开发商官方许可协议分发，源代码未以开源协议开放修改或再分发。"
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:206
+#: src/components/Header.tsx:207
 msgid "Tiers"
 msgstr "认证等级"
 
-#: src/components/Header.tsx:253
 #: src/components/Header.tsx:254
+#: src/components/Header.tsx:255
 msgid "Toggle dark mode"
 msgstr "切换主题"
 
@@ -1270,7 +1277,7 @@ msgstr "预告片 {trailerNum}"
 msgid "Trust & Verification"
 msgstr "信任与安全"
 
-#: src/components/CatalogView.tsx:480
+#: src/components/CatalogView.tsx:695
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "值得信赖的 Linux 桌面应用，<0>全线真机实测。</0>"
 
@@ -1282,7 +1289,7 @@ msgstr "全线真机实测的值得信赖的 Linux 桌面应用"
 msgid "Try another name, category, or App ID."
 msgstr "试试其他名称、分类或 App ID。"
 
-#: src/components/CatalogView.tsx:699
+#: src/components/CatalogView.tsx:924
 msgid "Try clearing your search or switching tiers."
 msgstr "试试清除搜索关键词或切换其他筛选条件。"
 
@@ -1298,23 +1305,23 @@ msgstr "无限制在线语音聊天"
 msgid "Update all installed apps"
 msgstr "更新所有已安装应用"
 
-#: src/lib/maintenance.ts:112
+#: src/lib/maintenance.ts:53
 msgid "Updated {days} days ago"
 msgstr "{days} 天前更新"
 
-#: src/lib/maintenance.ts:119
+#: src/lib/maintenance.ts:60
 msgid "Updated {months} months ago"
 msgstr "{months} 个月前更新"
 
-#: src/lib/maintenance.ts:115
+#: src/lib/maintenance.ts:56
 msgid "Updated {weeks} weeks ago"
 msgstr "{weeks} 周前更新"
 
-#: src/lib/maintenance.ts:110
+#: src/lib/maintenance.ts:51
 msgid "Updated today"
 msgstr "今天更新"
 
-#: src/lib/maintenance.ts:111
+#: src/lib/maintenance.ts:52
 msgid "Updated yesterday"
 msgstr "昨天更新"
 
@@ -1354,7 +1361,7 @@ msgstr "验证于 {verifiedDate}"
 msgid "Verified & signed"
 msgstr "经过验证与签名"
 
-#: src/components/CatalogView.tsx:466
+#: src/components/CatalogView.tsx:681
 msgid "verified apps"
 msgstr "款已验证应用"
 
@@ -1367,7 +1374,7 @@ msgstr "真实硬件实测"
 msgid "Verified Vendor Download"
 msgstr "官方校验下载"
 
-#: src/lib/maintenance.ts:6
+#: src/lib/maintenance.ts:7
 msgid "Very Active"
 msgstr "非常活跃"
 

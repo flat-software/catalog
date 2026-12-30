@@ -3,11 +3,12 @@ import {useLocale} from "../lib/i18n";
 
 interface PageProps {
   children: ReactNode;
-  layout?: "catalog" | "guide" | "detail" | "directory";
+  layout?: "catalog" | "flush" | "guide" | "detail" | "directory";
 }
 
 const layouts = {
   catalog: "page-width",
+  flush: "",
   guide: "mx-auto max-w-4xl px-5 pt-5 sm:px-8 sm:pt-8",
   detail: "page-width pt-6 sm:pt-8",
   directory: "page-width pt-5 sm:pt-8",

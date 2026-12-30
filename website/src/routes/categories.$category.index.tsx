@@ -51,6 +51,7 @@ function CategoryCatalogPage() {
       initialCategory={categorySlug}
       initialTier="all"
       search={search}
+      showHero={false}
     />
   );
 }

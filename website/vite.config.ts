@@ -39,6 +39,7 @@ export default defineConfig({
         concurrency: 12,
         failOnError: true,
         filter: ({path}) =>
+          !path.includes("?") &&
           !path.endsWith(".flatpakrepo") &&
           !path.endsWith(".flatpakref") &&
           !path.endsWith(".json") &&

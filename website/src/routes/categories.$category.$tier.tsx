@@ -66,6 +66,7 @@ function CategoryTierCatalogPage() {
       initialCategory={categorySlug}
       initialTier={tier}
       search={search}
+      showHero={false}
     />
   );
 }

@@ -48,6 +48,7 @@ function TierCatalogPage() {
       initialCategory="all"
       initialTier={tier}
       search={search}
+      showHero={false}
     />
   );
 }

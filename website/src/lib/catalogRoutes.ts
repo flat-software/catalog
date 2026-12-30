@@ -17,6 +17,7 @@ export interface HomeSearchParams extends CatalogSearchParams {
 
 export type CatalogLinkTarget =
   | {to: "/"; params?: undefined}
+  | {to: "/browse"; params?: undefined}
   | {to: "/categories/$category"; params: {category: string}}
   | {to: "/tiers/$tier"; params: {tier: CatalogTier}}
   | {to: "/categories/$category/$tier"; params: {category: string; tier: CatalogTier}};
@@ -95,6 +96,7 @@ export function buildCatalogPath(
 export function buildCatalogLinkTarget(
   categorySlug?: string | null,
   tier?: CatalogTier | "all" | null,
+  basePath: "/" | "/browse" = "/",
 ): CatalogLinkTarget {
   const cat = categorySlug && categorySlug !== "all" ? categorySlug : null;
   const validTier = tier && tier !== "all" && isCatalogTier(tier) ? tier : null;
@@ -116,7 +118,7 @@ export function buildCatalogLinkTarget(
       params: {tier: validTier},
     };
   }
-  return {to: "/"};
+  return {to: basePath};
 }
 
 function parseBoolParam(val: unknown): boolean | undefined {

@@ -17,19 +17,22 @@ import {
   type LucideIcon,
   MessagesSquare,
   Monitor,
-  Search,
   ShieldCheck,
   Terminal,
   Wrench,
   X,
 } from "lucide-react";
-import {type FC, type ReactNode, useCallback, useEffect, useMemo, useRef} from "react";
+import {
+  type CSSProperties,
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import tiwi from "tiwi";
-import {AppCard} from "./AppCard";
-import {Harbor} from "./Harbor";
-import {Page} from "./Page";
-import {Button, ButtonBase} from "./ui/Button";
-import {Select, SelectItem} from "./ui/Select";
 import {
   appSupportsLocale,
   type CatalogIndexPayload,
@@ -48,13 +51,24 @@ import {
   toCategorySlug,
 } from "../lib/catalogRoutes";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
+import {AppCard} from "./AppCard";
+import {Harbor} from "./Harbor";
+import {Page} from "./Page";
+import {Button, ButtonBase} from "./ui/Button";
+import {Select, SelectItem} from "./ui/Select";
 
 export interface CatalogViewProps {
   readonly data: CatalogIndexPayload;
   readonly initialCategory: string; // "all" or category slug
   readonly initialTier: "all" | CatalogTier;
   readonly search: CatalogSearchParams;
+  readonly showHero?: boolean;
+  readonly paginateHome?: boolean;
+  readonly infiniteScroll?: boolean;
 }
+
+const HOME_APP_LIMIT = 18;
+const INFINITE_BATCH_SIZE = 24;
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "Media & Audio": Headphones,
@@ -115,40 +129,104 @@ const StatValue = tiwi.span`
   font-semibold text-ink
 `;
 
-const CatalogLayout = tiwi.div`
-  mt-4 space-y-3 sm:mt-5
+const StickyFilterShell = tiwi.div`
+  sticky
+  top-14
+  z-30
+  border-b
+  border-rule
+  bg-panel/80
+  backdrop-saturate-150
+  backdrop-blur-xl
+  ${{
+    spaced: `mt-4 border-t sm:mt-5`,
+  }}
 `;
 
-const SearchRow = tiwi.div`
-  flex flex-wrap items-center gap-x-3 gap-y-2.5
+const StickyFilterInner = tiwi.div`
+  page-width
+  flex
+  flex-col
+  gap-1.5
+  py-2
+  lg:h-12
+  lg:flex-row
+  lg:items-center
+  lg:gap-3
+  lg:py-0
 `;
 
-const SearchBox = tiwi.div`
-  relative min-w-0 grow basis-64
+const CategoryBar = tiwi.div`
+  category-list
+  flex
+  min-w-0
+  flex-1
+  items-center
+  gap-0.5
+  overflow-x-auto
 `;
 
-const SearchInput = tiwi.input`
-  h-9.5 w-full rounded-[8px] bg-panel shadow-[var(--surface-shadow)] pl-9 pr-8
-  text-sm text-ink text-ellipsis placeholder:text-[13px] placeholder:text-muted transition-shadow
-  focus:outline-none focus:ring-2 focus:ring-coral-500/35
-  [&::-webkit-search-cancel-button]:hidden
+const ControlsGroup = tiwi.div`
+  flex
+  shrink-0
+  items-center
+  gap-2
+  overflow-x-auto
+  [scrollbar-width:none]
+  [&::-webkit-scrollbar]:hidden
 `;
 
-const ClearSearch = tiwi(ButtonBase)`
-  absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:text-ink
-`;
-
-const FilterGroup = tiwi.div`
-  flex flex-wrap items-center gap-2 text-xs text-muted
+const TierBar = tiwi.div`
+  tier-list
+  inline-flex
+  shrink-0
+  items-center
+  rounded-[7px]
+  bg-wash
+  p-0.5
 `;
 
 const FilterToggle = tiwi(ButtonBase)`
-  h-9.5 gap-2 rounded-[8px] bg-panel shadow-[var(--surface-shadow)] px-3 font-medium text-muted
-  hover:text-ink aria-pressed:bg-coral-50 aria-pressed:text-accent dark:aria-pressed:bg-coral-500/15
-  [&>svg]:shrink-0 after:shrink-0
-  after:h-3.5 after:w-6 after:rounded-full after:bg-stone-300 dark:after:bg-zinc-600
-  after:[background-image:radial-gradient(circle_at_7px_center,white_4.5px,transparent_5.5px)]
-  aria-pressed:after:bg-coral-600 dark:aria-pressed:after:bg-coral-500 aria-pressed:after:rotate-180
+  h-7.5
+  shrink-0
+  gap-1.5
+  rounded-[7px]
+  bg-wash
+  px-2.5
+  text-xs
+  font-medium
+  text-muted
+  hover:text-ink
+  aria-pressed:bg-coral-50
+  aria-pressed:text-accent
+  dark:aria-pressed:bg-coral-500/15
+  [&>svg]:shrink-0
+  after:shrink-0
+  after:h-3
+  after:w-5
+  after:rounded-full
+  after:bg-stone-300
+  dark:after:bg-zinc-600
+  after:[background-image:radial-gradient(circle_at_6px_center,white_4px,transparent_4.5px)]
+  aria-pressed:after:bg-coral-600
+  dark:aria-pressed:after:bg-coral-500
+  aria-pressed:after:rotate-180
+`;
+
+const QueryChip = tiwi(ButtonBase)`
+  inline-flex
+  h-6
+  items-center
+  gap-1
+  rounded-md
+  bg-coral-50
+  px-2
+  text-xs
+  font-medium
+  text-accent
+  hover:bg-coral-100
+  dark:bg-coral-500/15
+  dark:hover:bg-coral-500/25
 `;
 
 interface CatalogFilterLinkProps {
@@ -167,6 +245,18 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({target, search, active, 
       return (
         <Link
           to="/"
+          search={search}
+          resetScroll={false}
+          className={className}
+          aria-current={ariaCurrent}
+        >
+          {children}
+        </Link>
+      );
+    case "/browse":
+      return (
+        <Link
+          to="/browse"
           search={search}
           resetScroll={false}
           className={className}
@@ -217,19 +307,21 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({target, search, active, 
   }
 };
 
-const CategoryBar = tiwi.div`
-  category-list
-  flex items-center gap-1.5 overflow-x-auto py-0.5 max-lg:-mx-5 max-lg:px-5
-  lg:flex-wrap lg:overflow-visible
-`;
-
-const TierBar = tiwi.div`
-  tier-list flex max-w-full flex-wrap items-center rounded-[8px] bg-wash p-0.5 max-sm:grow max-sm:justify-between
-`;
-
 const ResultsHeader = tiwi.div`
-  mt-4 mb-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 [&_button]:border-0 [&_button]:bg-panel [&_button]:shadow-[var(--surface-shadow)]
-  text-xs font-medium text-muted
+  mt-5
+  mb-3
+  flex
+  flex-wrap
+  items-center
+  justify-between
+  gap-x-3
+  gap-y-2
+  [&_button]:border-0
+  [&_button]:bg-panel
+  [&_button]:shadow-[var(--surface-shadow)]
+  text-xs
+  font-medium
+  text-muted
 `;
 
 const DiscoverySection = tiwi.section`
@@ -237,27 +329,48 @@ const DiscoverySection = tiwi.section`
 `;
 
 const DiscoveryHeader = tiwi.div`
-  mb-2.5 flex flex-wrap items-center justify-between gap-2
+  mb-2.5
+  flex
+  flex-wrap
+  items-center
+  justify-between
+  gap-2
 `;
 
 const DiscoveryTitleRow = tiwi.div`
-  flex flex-wrap items-baseline gap-x-2.5 gap-y-1
+  flex
+  flex-wrap
+  items-baseline
+  gap-x-2.5
+  gap-y-1
 `;
 
 const DiscoverySubtitle = tiwi.span`
-  hidden xl:inline text-xs text-muted
-`;
-
-const DiscoveryActionBtn = tiwi(ButtonBase)`
-  gap-1.5 whitespace-nowrap rounded-sm text-xs font-medium text-muted hover:text-accent
+  hidden
+  xl:inline
+  text-xs
+  text-muted
 `;
 
 const DiscoveryGrid = tiwi.div`
-  recent-apps grid grid-cols-1 gap-3.5 md:grid-cols-3
+  grid
+  grid-cols-1
+  gap-3.5
+  sm:grid-cols-2
+  lg:grid-cols-3
 `;
 
 const EmptyState = tiwi.div`
   surface py-16 text-center
+`;
+
+const BrowseFooter = tiwi.div`
+  mt-8
+  flex
+  flex-col
+  items-center
+  justify-center
+  gap-2
 `;
 
 const TIER_ORDER: Record<TierBadgeId, number> = {
@@ -267,7 +380,15 @@ const TIER_ORDER: Record<TierBadgeId, number> = {
   pending: 3,
 };
 
-export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initialTier, search}) => {
+export const CatalogView: FC<CatalogViewProps> = ({
+  data,
+  initialCategory,
+  initialTier,
+  search,
+  showHero = false,
+  paginateHome = false,
+  infiniteScroll = false,
+}) => {
   const {apps, stats, categories} = data;
   const navigate = useNavigate();
   const {locale} = useLocale();
@@ -280,19 +401,56 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
   }, [categories, initialCategory]);
 
   const activeCategorySlug = resolvedCategory === "all" ? null : toCategorySlug(resolvedCategory);
-  const categoryBar = useRef<HTMLDivElement>(null);
+  const categoryBarRef = useRef<HTMLDivElement>(null);
+  const [catScrollEdges, setCatScrollEdges] = useState({left: false, right: false});
+
+  const updateCatScrollEdges = useCallback(() => {
+    const el = categoryBarRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setCatScrollEdges((prev) =>
+      prev.left === left && prev.right === right ? prev : {left, right},
+    );
+  }, []);
+
   useEffect(() => {
-    const bar = categoryBar.current;
-    const current = bar?.querySelector<HTMLElement>(".is-selected");
-    if (!bar || !current || bar.scrollWidth <= bar.clientWidth) return;
-    const offset = current.getBoundingClientRect().left - bar.getBoundingClientRect().left;
-    if (offset < 0 || offset + current.offsetWidth > bar.clientWidth) {
-      bar.scrollLeft += offset - (bar.clientWidth - current.offsetWidth) / 2;
+    const bar = categoryBarRef.current;
+    if (!bar) return;
+    const current = bar.querySelector<HTMLElement>(".is-selected");
+    if (current && bar.scrollWidth > bar.clientWidth) {
+      const offset = current.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+      if (offset < 0 || offset + current.offsetWidth > bar.clientWidth) {
+        bar.scrollLeft += offset - (bar.clientWidth - current.offsetWidth) / 2;
+      }
     }
-  }, [activeCategorySlug, locale]);
+    updateCatScrollEdges();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateCatScrollEdges);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [activeCategorySlug, locale, updateCatScrollEdges]);
+
+  const categoryMaskStyle = useMemo<CSSProperties | undefined>(() => {
+    if (catScrollEdges.left && catScrollEdges.right) {
+      const mask =
+        "linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)";
+      return {maskImage: mask, WebkitMaskImage: mask};
+    }
+    if (catScrollEdges.right) {
+      const mask = "linear-gradient(to right, black calc(100% - 24px), transparent)";
+      return {maskImage: mask, WebkitMaskImage: mask};
+    }
+    if (catScrollEdges.left) {
+      const mask = "linear-gradient(to right, transparent, black 24px)";
+      return {maskImage: mask, WebkitMaskImage: mask};
+    }
+    return undefined;
+  }, [catScrollEdges]);
 
   const tierFilter: "all" | CatalogTier = initialTier;
   const activeTier: CatalogTier | null = tierFilter === "all" ? null : tierFilter;
+  const basePath: "/" | "/browse" = showHero ? "/" : "/browse";
 
   const cleanSearch = useMemo(() => cleanCatalogSearch(search), [search]);
   const query = cleanSearch.q ?? "";
@@ -301,8 +459,8 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
   const sortBy: SortOption = cleanSearch.sort ?? "featured";
 
   const currentTarget = useMemo(
-    () => buildCatalogLinkTarget(activeCategorySlug, activeTier),
-    [activeCategorySlug, activeTier],
+    () => buildCatalogLinkTarget(activeCategorySlug, activeTier, basePath),
+    [activeCategorySlug, activeTier, basePath],
   );
 
   const updateSearch = useCallback(
@@ -318,8 +476,8 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
     [cleanSearch, currentTarget, navigate],
   );
 
-  const setQuery = useCallback(
-    (value: string) => updateSearch({q: value || undefined}, {replace: true}),
+  const clearQuery = useCallback(
+    () => updateSearch({q: undefined}, {replace: true}),
     [updateSearch],
   );
   const toggleArmOnly = useCallback(
@@ -441,9 +599,50 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
     armOnly ||
     localeOnly;
 
-  const searchPlaceholder = t`Search apps, developers, or App IDs...`;
+  const isHomePreview = paginateHome && !hasFilters && effectiveSortBy === "featured";
+  const useInfiniteScroll = infiniteScroll && !isHomePreview;
+
+  const [visibleCount, setVisibleCount] = useState(INFINITE_BATCH_SIZE);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setVisibleCount(INFINITE_BATCH_SIZE);
+  }, [resolvedCategory, tierFilter, query, armOnly, localeOnly, effectiveSortBy]);
+
+  const displayedApps = useMemo(() => {
+    if (isHomePreview) {
+      return filteredApps.slice(0, HOME_APP_LIMIT);
+    }
+    if (useInfiniteScroll) {
+      return filteredApps.slice(0, visibleCount);
+    }
+    return filteredApps;
+  }, [filteredApps, isHomePreview, useInfiniteScroll, visibleCount]);
+
+  const hasMoreInfinite = useInfiniteScroll && visibleCount < filteredApps.length;
+
+  const loadMore = useCallback(() => {
+    setVisibleCount((prev) => Math.min(prev + INFINITE_BATCH_SIZE, filteredApps.length));
+  }, [filteredApps.length]);
+
+  useEffect(() => {
+    if (!hasMoreInfinite) return;
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadMore();
+        }
+      },
+      {rootMargin: "320px 0px"},
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMoreInfinite, loadMore]);
+
   const currentLangName = LOCALE_LABELS[locale];
-  const shownCount = filteredApps.length;
+  const shownCount = isHomePreview ? displayedApps.length : filteredApps.length;
   const totalCount = stats.total;
 
   const resetSearch = useMemo<CatalogSearchParams>(
@@ -451,120 +650,156 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
     [sortBy],
   );
 
-  const allCategoriesTarget = buildCatalogLinkTarget(null, activeTier);
+  const allCategoriesTarget = buildCatalogLinkTarget(null, activeTier, basePath);
+
+  const browseHeading = useMemo(() => {
+    const catName =
+      resolvedCategory !== "all"
+        ? CATEGORY_LABELS[resolvedCategory]
+          ? i18n._(CATEGORY_LABELS[resolvedCategory])
+          : resolvedCategory
+        : null;
+    const tierName = tierFilter !== "all" ? i18n._(TIER_LABELS[tierFilter]) : null;
+    if (catName && tierName) return `${catName} · ${tierName}`;
+    if (catName) return catName;
+    if (tierName) return tierName;
+    return t`Catalog`;
+  }, [resolvedCategory, tierFilter, i18n, t]);
 
   return (
-    <Page>
-      <Hero>
-        <Harbor />
-        <div className="relative min-w-0 md:w-[57%] xl:w-[56%]">
-          <StatsRow>
-            <StatItem>
-              <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
-              <StatValue>{stats.total}</StatValue>
-              <span>
-                <Trans>verified apps</Trans>
-              </span>
-            </StatItem>
-            {isArmClient ? (
-              <StatItem>
-                <Cpu size={15} className="text-muted" />
-                <StatValue>{stats.arm64}</StatValue>
-                <span>
-                  <Trans>on ARM</Trans>
-                </span>
-              </StatItem>
-            ) : null}
-          </StatsRow>
-          <HeroTitle>
-            <Trans>
-              Trusted Linux desktop apps,{" "}
-              <span className="text-[#b44936] dark:text-coral-400">tested on real hardware.</span>
-            </Trans>
-          </HeroTitle>
+    <Page layout="flush">
+      {showHero ? (
+        <div className="page-width">
+          <Hero>
+            <Harbor />
+            <div className="relative min-w-0 md:w-[57%] xl:w-[56%]">
+              <StatsRow>
+                <StatItem>
+                  <ShieldCheck size={15} className="text-coral-600 dark:text-coral-400" />
+                  <StatValue>{stats.total}</StatValue>
+                  <span>
+                    <Trans>verified apps</Trans>
+                  </span>
+                </StatItem>
+                {isArmClient ? (
+                  <StatItem>
+                    <Cpu size={15} className="text-muted" />
+                    <StatValue>{stats.arm64}</StatValue>
+                    <span>
+                      <Trans>on ARM</Trans>
+                    </span>
+                  </StatItem>
+                ) : null}
+              </StatsRow>
+              <HeroTitle>
+                <Trans>
+                  Trusted Linux desktop apps,{" "}
+                  <span className="text-[#b44936] dark:text-coral-400">
+                    tested on real hardware.
+                  </span>
+                </Trans>
+              </HeroTitle>
 
-          <HeroSubtitle>
-            <Trans>
-              Ready to install, kept up to date automatically, and built with clear privacy
-              safeguards—for Intel, AMD, and ARM computers.
-            </Trans>
-          </HeroSubtitle>
+              <HeroSubtitle>
+                <Trans>
+                  Ready to install, kept up to date automatically, and built with clear privacy
+                  safeguards—for Intel, AMD, and ARM computers.
+                </Trans>
+              </HeroSubtitle>
 
-          <HeroActions>
-            <Button
-              variant="primary"
-              size="md"
-              className="gap-2 max-sm:px-2 max-sm:text-[13px]"
-              render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
-            >
-              <Download size={15} />
-              <span>
-                <Trans>Add Flatport Repository</Trans>
-              </span>
-            </Button>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 max-sm:justify-center">
-              <Link to="/tiers" className="hover:text-accent">
-                <Trans>How tiers work</Trans>
-                <ArrowRight size={14} />
-              </Link>
-              <Link to="/setup" className="text-muted hover:text-ink">
-                <Terminal size={15} />
-                <Trans>Terminal setup</Trans>
-              </Link>
+              <HeroActions>
+                <Button
+                  variant="primary"
+                  size="md"
+                  className="gap-2 max-sm:px-2 max-sm:text-[13px]"
+                  render={<a href="/repo.flatpakrepo" download="flatport.flatpakrepo" />}
+                >
+                  <Download size={15} />
+                  <span>
+                    <Trans>Add Flatport Repository</Trans>
+                  </span>
+                </Button>
+                <div className="flex flex-wrap gap-x-4 gap-y-2 max-sm:justify-center">
+                  <Link to="/tiers" className="hover:text-accent">
+                    <Trans>How tiers work</Trans>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link to="/setup" className="text-muted hover:text-ink">
+                    <Terminal size={15} />
+                    <Trans>Terminal setup</Trans>
+                  </Link>
+                </div>
+              </HeroActions>
             </div>
-          </HeroActions>
+          </Hero>
         </div>
-      </Hero>
+      ) : null}
 
-      <CatalogLayout>
-        <SearchRow>
-          <SearchBox>
-            <Search
-              size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
-            />
-            <SearchInput
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={searchPlaceholder}
-              aria-label={searchPlaceholder}
-            />
-            {query ? (
-              <ClearSearch onClick={() => setQuery("")} aria-label={t`Clear search`}>
-                <X size={14} />
-              </ClearSearch>
-            ) : null}
-          </SearchBox>
-
-          <TierBar>
-            {(
-              [
-                ["all", t`All`, stats.total],
-                ["gold", i18n._(TIER_LABELS.gold), stats.gold],
-                ["silver", i18n._(TIER_LABELS.silver), stats.silver],
-                ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
-              ] as const
-            ).map(([key, label, count]) => {
-              const target = buildCatalogLinkTarget(
-                activeCategorySlug,
-                key === "all" ? null : key,
-              );
-              const isActive = tierFilter === key;
+      <StickyFilterShell $spaced={showHero}>
+        <StickyFilterInner>
+          <CategoryBar
+            ref={categoryBarRef}
+            onScroll={updateCatScrollEdges}
+            style={categoryMaskStyle}
+          >
+            <CatalogFilterLink
+              target={allCategoriesTarget}
+              search={cleanSearch}
+              active={resolvedCategory === "all"}
+            >
+              <LayoutGrid size={14} className="text-coral-600 dark:text-coral-500" />
+              <Trans>All</Trans>
+            </CatalogFilterLink>
+            {categories.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat] ?? Monitor;
+              const slug = toCategorySlug(cat);
+              const target = buildCatalogLinkTarget(slug, activeTier, basePath);
+              const isActive = resolvedCategory === cat;
               return (
                 <CatalogFilterLink
-                  key={key}
+                  key={cat}
                   target={target}
                   search={cleanSearch}
                   active={isActive}
                 >
-                  {label} <span>{count}</span>
+                  <Icon size={14} className={CATEGORY_COLORS[cat]} />
+                  {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
                 </CatalogFilterLink>
               );
             })}
-          </TierBar>
+          </CategoryBar>
 
-          <FilterGroup>
+          <div className="hidden h-5 w-px shrink-0 bg-rule lg:block" aria-hidden="true" />
+
+          <ControlsGroup>
+            <TierBar>
+              {(
+                [
+                  ["all", t`All`, stats.total],
+                  ["gold", i18n._(TIER_LABELS.gold), stats.gold],
+                  ["silver", i18n._(TIER_LABELS.silver), stats.silver],
+                  ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
+                ] as const
+              ).map(([key, label, count]) => {
+                const target = buildCatalogLinkTarget(
+                  activeCategorySlug,
+                  key === "all" ? null : key,
+                  basePath,
+                );
+                const isActive = tierFilter === key;
+                return (
+                  <CatalogFilterLink
+                    key={key}
+                    target={target}
+                    search={cleanSearch}
+                    active={isActive}
+                  >
+                    {label} <span>{count}</span>
+                  </CatalogFilterLink>
+                );
+              })}
+            </TierBar>
+
             <FilterToggle onClick={toggleArmOnly} aria-pressed={armOnly}>
               <Cpu size={13} />
               <span>ARM64</span>
@@ -578,130 +813,148 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
                 </span>
               </FilterToggle>
             ) : null}
-          </FilterGroup>
-        </SearchRow>
+          </ControlsGroup>
+        </StickyFilterInner>
+      </StickyFilterShell>
 
-        <CategoryBar ref={categoryBar}>
-          <CatalogFilterLink
-            target={allCategoriesTarget}
-            search={cleanSearch}
-            active={resolvedCategory === "all"}
-          >
-            <LayoutGrid size={15} className="text-coral-600 dark:text-coral-500" />
-            <Trans>All Categories</Trans>
-          </CatalogFilterLink>
-          {categories.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat] ?? Monitor;
-            const slug = toCategorySlug(cat);
-            const target = buildCatalogLinkTarget(slug, activeTier);
-            const isActive = resolvedCategory === cat;
-            return (
-              <CatalogFilterLink key={cat} target={target} search={cleanSearch} active={isActive}>
-                <Icon size={15} className={CATEGORY_COLORS[cat]} />
-                {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
-              </CatalogFilterLink>
-            );
-          })}
-        </CategoryBar>
-
-        <div className="min-w-0">
-
-          {!hasFilters && recentlyUpdatedApps.length > 0 ? (
-            <DiscoverySection aria-label={t`Recently Updated`}>
-              <DiscoveryHeader>
-                <DiscoveryTitleRow>
-                  <h2 className="section-title">
-                    <Trans>Recently Updated</Trans>
-                  </h2>
-                  <DiscoverySubtitle>
-                    <Trans>Latest verified releases across Flatport</Trans>
-                  </DiscoverySubtitle>
-                </DiscoveryTitleRow>
-                {effectiveSortBy !== "updated" ? (
-                  <DiscoveryActionBtn onClick={() => setSortBy("updated")}>
-                    <span>
-                      <Trans>Sort by recent</Trans>
-                    </span>
-                    <ArrowRight size={12} />
-                  </DiscoveryActionBtn>
-                ) : null}
-              </DiscoveryHeader>
-
-              <DiscoveryGrid>
-                {recentlyUpdatedApps.map((app) => (
-                  <AppCard key={app.id} app={app} recent />
-                ))}
-              </DiscoveryGrid>
-            </DiscoverySection>
-          ) : null}
-
-          <ResultsHeader>
-            <div className="flex flex-wrap items-center gap-3">
-              <span>
-                <Trans>
-                  Showing {shownCount} of {totalCount} apps
-                </Trans>
-              </span>
-              {hasFilters ? (
-                <Link
-                  to="/"
-                  search={resetSearch}
-                  resetScroll={false}
-                  className="inline-flex items-center whitespace-nowrap rounded-sm text-accent hover:underline underline-offset-4 transition-colors"
-                >
-                  <Trans>Reset filters</Trans>
-                </Link>
-              ) : null}
-            </div>
-            <div>
-              <Select<SortOption>
-                value={effectiveSortBy}
-                onValueChange={setSortBy}
-                label={t`Sort apps`}
-                selectedLabel={sortLabels[effectiveSortBy]}
-                leadingIcon={
-                  <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+      <div className="page-width">
+        {showHero && !hasFilters && recentlyUpdatedApps.length > 0 ? (
+          <DiscoverySection aria-label={t`Recently Updated`}>
+            <DiscoveryHeader>
+              <DiscoveryTitleRow>
+                <h2 className="section-title">
+                  <Trans>Recently Updated</Trans>
+                </h2>
+                <DiscoverySubtitle>
+                  <Trans>Latest verified releases across Flatport</Trans>
+                </DiscoverySubtitle>
+              </DiscoveryTitleRow>
+              <ButtonBase
+                type="button"
+                onClick={() =>
+                  void navigate({
+                    to: "/browse",
+                    search: {sort: "updated"},
+                  })
                 }
+                className="gap-1.5 whitespace-nowrap rounded-sm text-xs font-medium text-muted hover:text-accent"
               >
-                <SelectItem value="featured">
-                  <Trans>Featured</Trans>
-                </SelectItem>
-                <SelectItem value="updated">
-                  <Trans>Recently updated</Trans>
-                </SelectItem>
-                {hasInstallStats ? (
-                  <SelectItem value="installed">
-                    <Trans>Most installed</Trans>
-                  </SelectItem>
-                ) : null}
-                <SelectItem value="stars">
-                  <Trans>Most Starred</Trans>
-                </SelectItem>
-                <SelectItem value="az">
-                  <Trans>A–Z</Trans>
-                </SelectItem>
-              </Select>
-            </div>
-          </ResultsHeader>
+                <span>
+                  <Trans>Sort by recent</Trans>
+                </span>
+                <ArrowRight size={12} />
+              </ButtonBase>
+            </DiscoveryHeader>
 
-          {filteredApps.length > 0 ? (
-            <section className="app-grid lg:max-[72rem]:grid-cols-2">
-              {filteredApps.map((app) => (
+            <DiscoveryGrid>
+              {recentlyUpdatedApps.map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
-            </section>
-          ) : (
-            <EmptyState>
-              <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                <Trans>No apps match those filters.</Trans>
-              </p>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                <Trans>Try clearing your search or switching tiers.</Trans>
-              </p>
-            </EmptyState>
-          )}
-        </div>
-      </CatalogLayout>
+            </DiscoveryGrid>
+          </DiscoverySection>
+        ) : null}
+
+        <ResultsHeader>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            {!showHero ? (
+              <h1 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+                {browseHeading}
+              </h1>
+            ) : null}
+            <span>
+              <Trans>
+                Showing {shownCount} of {totalCount} apps
+              </Trans>
+            </span>
+            {query ? (
+              <QueryChip type="button" onClick={clearQuery} aria-label={t`Clear search`}>
+                <span>“{query}”</span>
+                <X size={12} />
+              </QueryChip>
+            ) : null}
+            {hasFilters ? (
+              <Link
+                to={basePath}
+                search={resetSearch}
+                resetScroll={false}
+                className="inline-flex items-center whitespace-nowrap rounded-sm text-accent hover:underline underline-offset-4 transition-colors"
+              >
+                <Trans>Reset filters</Trans>
+              </Link>
+            ) : null}
+          </div>
+          <div>
+            <Select<SortOption>
+              value={effectiveSortBy}
+              onValueChange={setSortBy}
+              label={t`Sort apps`}
+              selectedLabel={sortLabels[effectiveSortBy]}
+              leadingIcon={
+                <ArrowUpDown size={13} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+              }
+            >
+              <SelectItem value="featured">
+                <Trans>Featured</Trans>
+              </SelectItem>
+              <SelectItem value="updated">
+                <Trans>Recently updated</Trans>
+              </SelectItem>
+              {hasInstallStats ? (
+                <SelectItem value="installed">
+                  <Trans>Most installed</Trans>
+                </SelectItem>
+              ) : null}
+              <SelectItem value="stars">
+                <Trans>Most Starred</Trans>
+              </SelectItem>
+              <SelectItem value="az">
+                <Trans>A–Z</Trans>
+              </SelectItem>
+            </Select>
+          </div>
+        </ResultsHeader>
+
+        {displayedApps.length > 0 ? (
+          <section className="app-grid">
+            {displayedApps.map((app) => (
+              <AppCard key={app.id} app={app} />
+            ))}
+          </section>
+        ) : (
+          <EmptyState>
+            <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              <Trans>No apps match those filters.</Trans>
+            </p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              <Trans>Try clearing your search or switching tiers.</Trans>
+            </p>
+          </EmptyState>
+        )}
+
+        {isHomePreview && filteredApps.length > HOME_APP_LIMIT ? (
+          <BrowseFooter>
+            <Button
+              variant="solid"
+              size="lg"
+              className="gap-2 px-5"
+              render={<Link to="/browse" />}
+            >
+              <span>
+                <Trans>Browse all {totalCount} apps</Trans>
+              </span>
+              <ArrowRight size={15} />
+            </Button>
+          </BrowseFooter>
+        ) : null}
+
+        {hasMoreInfinite ? (
+          <BrowseFooter ref={sentinelRef}>
+            <Button variant="outline" size="md" onClick={loadMore}>
+              <Trans>Load more</Trans>
+            </Button>
+          </BrowseFooter>
+        ) : null}
+      </div>
     </Page>
   );
 };
