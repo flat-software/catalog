@@ -11,12 +11,10 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "silver",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
-    "disclosures": [
-      "pictures-folder-access"
-    ],
+    "sandbox": "strict",
+    "disclosures": [],
     "tested": {
       "version": "0.27.0",
       "arch": [
@@ -52,14 +50,14 @@
           "name": "Figma Professional",
           "amount": "$16",
           "period": "month",
-          "summary": "Per full seat billed annually; unlimited files and shared libraries.",
+          "summary": "Per full seat billed annually. Unlimited files and shared libraries.",
           "summary_i18n": {
-            "de": "Pro Vollplatz jährlich; unbegrenzte Dateien und geteilte Bibliotheken.",
-            "es": "Por puesto anual; archivos ilimitados y bibliotecas compartidas.",
-            "fr": "Par poste complet (annuel) ; fichiers illimités et bibliothèques partagées.",
-            "ja": "年額・1席あたり；無制限ファイルと共有ライブラリに対応。",
-            "ko": "연간 결제 기준 좌석당; 무제한 파일 및 공유 라이브러리 제공.",
-            "zh-Hans": "按年计费（每完整席位）；无限文件与团队共享组件库。"
+            "de": "Pro Vollplatz jährlich. Unbegrenzte Dateien und geteilte Bibliotheken.",
+            "es": "Por puesto anual. Archivos ilimitados y bibliotecas compartidas.",
+            "fr": "Par poste complet (annuel). Fichiers illimités et bibliothèques partagées.",
+            "ja": "年額・1席あたり。無制限ファイルと共有ライブラリに対応。",
+            "ko": "연간 결제 기준 좌석당. 무제한 파일 및 공유 라이브러리 제공.",
+            "zh-Hans": "按年计费（每完整席位）。无限文件与团队共享组件库。"
           },
           "prices": {
             "USD": "$16",
@@ -72,14 +70,14 @@
           "name": "Figma Organization",
           "amount": "$55",
           "period": "month",
-          "summary": "Per full seat billed annually; org-wide design systems and SSO.",
+          "summary": "Per full seat billed annually. Org-wide design systems and SSO.",
           "summary_i18n": {
-            "de": "Pro Vollplatz jährlich; unternehmensweite Designsysteme und SSO.",
-            "es": "Por puesto anual; sistemas de diseño para toda la organización y SSO.",
-            "fr": "Par poste complet (annuel) ; design systems d'entreprise et SSO.",
-            "ja": "年額・1席あたり；組織全体のデザインシステムとSSO管理。",
-            "ko": "연간 결제 기준 좌석당; 전사 디자인 시스템 및 SSO 지원.",
-            "zh-Hans": "按年计费（每完整席位）；企业级设计系统与单点登录。"
+            "de": "Pro Vollplatz jährlich. Unternehmensweite Designsysteme und SSO.",
+            "es": "Por puesto anual. Sistemas de diseño para toda la organización y SSO.",
+            "fr": "Par poste complet (annuel). Design systems d'entreprise et SSO.",
+            "ja": "年額・1席あたり。組織全体のデザインシステムとSSO管理。",
+            "ko": "연간 결제 기준 좌석당. 전사 디자인 시스템 및 SSO 지원.",
+            "zh-Hans": "按年计费（每完整席位）。企业级设计系统与单点登录。"
           },
           "prices": {
             "USD": "$55",
