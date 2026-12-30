@@ -98,7 +98,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 const Hero = tiwi.section`
   surface harbor-banner relative isolate mt-6 flex items-center overflow-hidden
-  rounded-[10px] p-5 pt-[47%] sm:mt-7 sm:p-7 sm:pt-[44%]
+  rounded-[10px] p-5 pt-[52%] sm:mt-7 sm:p-7 sm:pt-[51%]
   md:min-h-[min(23vw,17rem)] md:py-7 lg:px-8 xl:px-9
 `;
 
@@ -117,7 +117,7 @@ const HeroActions = tiwi.div`
 `;
 
 const StatsRow = tiwi.div`
-  inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-muted
+  inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[#53565b] dark:text-[#cacbde]
 `;
 
 const StatItem = tiwi.div`
