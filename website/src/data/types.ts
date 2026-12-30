@@ -1,5 +1,22 @@
 export type TierBadgeId = "gold" | "silver" | "compatible" | "pending";
 
+export type MaintenanceTier =
+  | "very-active"
+  | "active"
+  | "steady"
+  | "infrequent"
+  | "inactive";
+
+export interface MaintenanceActivity {
+  tier: MaintenanceTier;
+  last_release_date: string;
+  days_since_last: number;
+  releases_30d: number;
+  releases_90d: number;
+  releases_365d: number;
+  total_releases: number;
+}
+
 export type AppProvenance = "source" | "repackaged" | "extra-data";
 
 export type PricingModel = "paid" | "subscription" | "freemium" | "in-app-purchases";
@@ -189,6 +206,7 @@ export interface CatalogApp {
   included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
+  maintenance?: MaintenanceActivity | null;
   installed_size?: number | null;
   download_size?: number | null;
   build_reports?: AppBuildReport[];
@@ -219,6 +237,7 @@ export interface CatalogAppSummary {
   pricing?: CatalogPricing | null;
   latest_version: string | null;
   latest_release_date?: string | null;
+  maintenance?: MaintenanceActivity | null;
 }
 
 export interface PublisherSummary {
