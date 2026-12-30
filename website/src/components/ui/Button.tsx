@@ -67,7 +67,7 @@ const ButtonLayout = tiwi(ButtonBaseLayout)`
         dark:hover:bg-white
       `,
       outline: `border border-rule bg-panel text-ink hover:bg-wash`,
-      ghost: `text-muted hover:bg-wash hover:text-ink`,
+      ghost: `text-muted hover:bg-black/[0.06] hover:text-ink dark:hover:bg-white/[0.08]`,
     },
     size: {
       sm: `

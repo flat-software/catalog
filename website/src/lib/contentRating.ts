@@ -87,6 +87,12 @@ export const OARS_LEVEL_LABELS: Record<OarsIntensity, MessageDescriptor> = {
   intense: msg`Intense`,
 };
 
+export const OARS_INTENSITY_DOT: Record<OarsIntensity, string> = {
+  mild: "bg-amber-500/80 dark:bg-amber-400/80",
+  moderate: "bg-orange-500/85 dark:bg-orange-400/85",
+  intense: "bg-rose-500/85 dark:bg-rose-400/85",
+};
+
 const OARS_CATEGORY_ORDER: readonly OarsCategoryId[] = [
   "violence",
   "drugs",
@@ -309,7 +315,7 @@ export function describeOarsAttributes(
       items.push({id, intensity, label: i18n._(desc)});
     }
   }
-  return items;
+  return items.sort((a, b) => LEVEL_RANK[b.intensity] - LEVEL_RANK[a.intensity]);
 }
 
 export function buildOarsCategoryBreakdown(
