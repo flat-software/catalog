@@ -1,0 +1,37 @@
+{
+  "id": "io.tangencylabs.fieldcraft",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.tangencylabs.fieldcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Wayland rendering and a strict offline sandbox: no internet access, no X11 fallback, and no broad folder permissions.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativem Wayland-Rendering und strenger Offline-Sandbox: kein Internetzugriff, kein X11-Fallback und keine breiten Ordnerberechtigungen.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con renderizado nativo en Wayland y un entorno aislado sin conexión: sin acceso a internet, sin X11 y sin permisos amplios de carpetas.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec rendu natif Wayland et bac à sable hors ligne strict : aucun accès réseau, aucun repli X11 et aucune permission large sur vos dossiers.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、ネイティブ Wayland 描画と厳格なオフラインサンドボックスを備えています。通信権限や X11 フォールバック、広範なフォルダアクセスはありません。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 네이티브 Wayland 렌더링과 엄격한 오프라인 샌드박스를 제공합니다. 인터넷 접근, X11 폴백, 광범위한 폴더 권한이 없습니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，采用原生 Wayland 渲染与严格离线沙盒：无网络访问权限、无 X11 回退，也无广泛文件夹访问权限。"
+    }
+  }
+}

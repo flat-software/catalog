@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.tangencylabs.fieldcraft</id>
+  <launchable type="desktop-id">io.tangencylabs.fieldcraft.desktop</launchable>
+  <name>FieldCraft</name>
+  <summary>Open-source finite element analysis and CAE modeler in Rust</summary>
+  <summary xml:lang="de">Quelloffene Finite-Elemente-Analyse und CAE-Modellierung in Rust</summary>
+  <summary xml:lang="es">Análisis por elementos finitos y modelado CAE de código abierto en Rust</summary>
+  <summary xml:lang="fr">Analyse par éléments finis et modélisation IAO open source en Rust</summary>
+  <summary xml:lang="ja">Rust 製のオープンソース有限要素解析・CAE モデラー</summary>
+  <summary xml:lang="ko">Rust로 만든 오픈소스 유한요소 해석 및 CAE 모델러</summary>
+  <summary xml:lang="zh-Hans">基于 Rust 开发的开源有限元分析与 CAE 建模工具</summary>
+  <developer id="io.tangencylabs">
+    <name>Tangency Labs</name>
+  </developer>
+  <url type="homepage">https://tangency-labs.github.io/fieldcraft/</url>
+  <url type="help">https://tangency-labs.github.io/fieldcraft/</url>
+  <url type="bugtracker">https://github.com/tangency-labs/fieldcraft/issues</url>
+  <url type="vcs-browser">https://github.com/tangency-labs/fieldcraft</url>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>FieldCraft is a fast, open-source computer-aided engineering application built in pure Rust with a hardware-accelerated Vulkan viewport.</p>
+    <p>Import SolidCraft, STEP, IGES, FreeCAD, Rhino, and mesh files, generate tetrahedral and structured or octree hexahedral meshes, define materials, loads, and boundary conditions, and solve linear static, nonlinear static, modal, thermal, explicit dynamics, and lattice Boltzmann flow problems offline.</p>
+    <p>Export verified Abaqus, Nastran, and LS-DYNA solver decks, or automate full modeling and analysis workflows through the included fieldcraft-cli command-line tool and MCP server.</p>
+    <p xml:lang="de">FieldCraft ist eine schnelle, quelloffene CAE-Anwendung in reinem Rust mit hardwarebeschleunigtem Vulkan-Viewport.</p>
+    <p xml:lang="de">Importiere SolidCraft-, STEP-, IGES-, FreeCAD-, Rhino- und Netzdateien, erstelle Tetraeder- sowie strukturierte oder Octree-Hexaedernetze, definiere Materialien, Lasten und Randbedingungen und berechne lineare und nichtlineare Statik, Modalanalysen, Wärmeleitung, explizite Dynamik sowie Lattice-Boltzmann-Strömungen komplett offline.</p>
+    <p xml:lang="de">Exportiere geprüfte Eingabedateien für Abaqus, Nastran und LS-DYNA oder automatisiere vollständige Modellierungs- und Analyseabläufe über fieldcraft-cli und den integrierten MCP-Server.</p>
+    <p xml:lang="es">FieldCraft es una aplicación rápida de ingeniería asistida por ordenador de código abierto escrita en Rust puro con un visor Vulkan acelerado por hardware.</p>
+    <p xml:lang="es">Importa archivos de SolidCraft, STEP, IGES, FreeCAD, Rhino y mallas, genera mallas tetraédricas y hexaédricas estructuradas o por octree, define materiales, cargas y condiciones de contorno, y resuelve estática lineal y no lineal, análisis modal, térmico, dinámica explícita y flujo Lattice Boltzmann sin conexión.</p>
+    <p xml:lang="es">Exporta archivos verificados para Abaqus, Nastran y LS-DYNA, o automatiza flujos completos de modelado y análisis con la herramienta fieldcraft-cli y el servidor MCP integrados.</p>
+    <p xml:lang="fr">FieldCraft est une application rapide d'ingénierie assistée par ordinateur open source, écrite en Rust pur avec une vue 3D Vulkan accélérée par le matériel.</p>
+    <p xml:lang="fr">Importez des fichiers SolidCraft, STEP, IGES, FreeCAD, Rhino et des maillages, générez des maillages tétraédriques et hexaédriques structurés ou par octree, définissez matériaux, charges et conditions aux limites, puis résolvez hors ligne des calculs statiques linéaires et non linéaires, modaux, thermiques, de dynamique explicite et d'écoulement Lattice Boltzmann.</p>
+    <p xml:lang="fr">Exportez des jeux de données vérifiés pour Abaqus, Nastran et LS-DYNA, ou automatisez vos chaînes de modélisation et d'analyse grâce à l'outil fieldcraft-cli et au serveur MCP intégrés.</p>
+    <p xml:lang="ja">FieldCraft は、ハードウェアアクセラレーション対応の Vulkan ビューポートを備えた、純粋な Rust 製の高速オープンソース CAE アプリケーションです。</p>
+    <p xml:lang="ja">SolidCraft、STEP、IGES、FreeCAD、Rhino、メッシュ形式を取り込み、四面体メッシュや構造格子・オクツリー六面体メッシュを生成し、材料・荷重・境界条件を設定して、線形静解析、非線形静解析、固有値解析、伝熱解析、陽解法動解析、格子ボルツマン流体解析をオフラインで実行できます。</p>
+    <p xml:lang="ja">検証済みの Abaqus、Nastran、LS-DYNA 入力デッキを書き出せるほか、同梱の fieldcraft-cli と MCP サーバーを使ってモデリングから解析までの手順を自動化できます。</p>
+    <p xml:lang="ko">FieldCraft는 하드웨어 가속 Vulkan 뷰포트를 갖춘 순수 Rust 기반의 빠르고 가벼운 오픈소스 CAE 애플리케이션입니다.</p>
+    <p xml:lang="ko">SolidCraft, STEP, IGES, FreeCAD, Rhino 및 메시 파일을 가져와 사면체 메시와 구조형 또는 옥트리 육면체 메시를 생성하고, 재료와 하중, 경계 조건을 정의한 뒤 선형 정적, 비선형 정적, 고유진동수, 열전달, 양해법 동적, 격자 볼츠만 유동 해석을 오프라인에서 수행할 수 있습니다.</p>
+    <p xml:lang="ko">검증된 Abaqus, Nastran, LS-DYNA 솔버 덱을 내보내거나, 내장된 fieldcraft-cli 명령줄 도구와 MCP 서버를 통해 모델링과 해석 전체 과정을 자동화할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">FieldCraft 是一款使用纯 Rust 编写、搭载硬件加速 Vulkan 视口的快速开源计算机辅助工程应用。</p>
+    <p xml:lang="zh-Hans">支持导入 SolidCraft、STEP、IGES、FreeCAD、Rhino 与网格文件，生成四面体网格以及结构化或八叉树六面体网格，定义材料、载荷与边界条件，并完全离线求解线性静力、非线性静力、模态、传热、显式动力学与格子玻尔兹曼流体问题。</p>
+    <p xml:lang="zh-Hans">可导出经过校验的 Abaqus、Nastran 与 LS-DYNA 求解器输入文件，也可通过内置的 fieldcraft-cli 命令行工具与 MCP 服务器自动化完整的建模与分析流程。</p>
+  </description>
+  <categories>
+    <category>Science</category>
+    <category>Engineering</category>
+    <category>Graphics</category>
+  </categories>
+  <keywords>
+    <keyword>FEA</keyword>
+    <keyword>FEM</keyword>
+    <keyword>CAE</keyword>
+    <keyword>finite element</keyword>
+    <keyword>hex mesh</keyword>
+    <keyword>simulation</keyword>
+  </keywords>
+  <provides>
+    <binary>fieldcraft</binary>
+    <binary>fieldcraft-cli</binary>
+    <mediatype>application/x-fieldcraft</mediatype>
+  </provides>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://flatport.org/media/io.tangencylabs.fieldcraft/screenshots/screenshot1.png</image>
+      <caption>Conforming hexahedral mesh and von Mises stress contours on a filleted bracket</caption>
+      <caption xml:lang="de">Konformes Hexaedernetz und von-Mises-Spannungskonturen an einem abgerundeten Winkel</caption>
+      <caption xml:lang="es">Malla hexaédrica conforme y contornos de tensión de von Mises en una escuadra con redondeo</caption>
+      <caption xml:lang="fr">Maillage hexaédrique conforme et contours de contrainte de von Mises sur une équerre congée</caption>
+      <caption xml:lang="ja">フィレット付きブラケットの整合六面体メッシュとミーゼス応力コンター表示</caption>
+      <caption xml:lang="ko">필렛 브래킷의 정합 육면체 메시와 폰 미세스 응력 컨투어</caption>
+      <caption xml:lang="zh-Hans">带圆角支架的协调六面体网格与范米塞斯应力云图</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/io.tangencylabs.fieldcraft/screenshots/screenshot2.png</image>
+      <caption>Nonlinear hyperelastic stress analysis of a compressed rubber seal</caption>
+      <caption xml:lang="de">Nichtlineare hyperelastische Spannungsanalyse einer komprimierten Gummidichtung</caption>
+      <caption xml:lang="es">Análisis no lineal hiperelástico de tensiones en una junta de goma comprimida</caption>
+      <caption xml:lang="fr">Analyse non linéaire hyperélastique des contraintes sur un joint en caoutchouc comprimé</caption>
+      <caption xml:lang="ja">圧縮されたゴムシールの非線形超弾性応力解析</caption>
+      <caption xml:lang="ko">압축된 고무 실의 비선형 초탄성 응력 해석</caption>
+      <caption xml:lang="zh-Hans">受压橡胶密封圈的非线性超弹性应力分析</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/io.tangencylabs.fieldcraft/screenshots/screenshot3.png</image>
+      <caption>Steady-state thermal analysis showing temperature contours on a tetrahedral mesh</caption>
+      <caption xml:lang="de">Stationäre Wärmeleitungsanalyse mit Temperaturkonturen auf einem Tetraedernetz</caption>
+      <caption xml:lang="es">Análisis térmico estacionario con contornos de temperatura sobre una malla tetraédrica</caption>
+      <caption xml:lang="fr">Analyse thermique stationnaire affichant les contours de température sur un maillage tétraédrique</caption>
+      <caption xml:lang="ja">四面体メッシュ上の温度コンターを示す定常伝熱解析</caption>
+      <caption xml:lang="ko">사면체 메시 위의 온도 분포를 보여주는 정상 상태 열전달 해석</caption>
+      <caption xml:lang="zh-Hans">四面体网格上展示温度分布的稳态传热分析</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/io.tangencylabs.fieldcraft/screenshots/screenshot4.png</image>
+      <caption>Model workspace with fixed supports, distributed pressure loads, and reference point coupling</caption>
+      <caption xml:lang="de">Modellarbeitsbereich mit festen Lagern, Flächenlasten und Referenzpunkt-Kopplung</caption>
+      <caption xml:lang="es">Espacio de modelado con apoyos fijos, cargas de presión distribuida y acoplamiento de punto de referencia</caption>
+      <caption xml:lang="fr">Espace de modélisation avec encastrements, pression répartie et couplage par point de référence</caption>
+      <caption xml:lang="ja">固定拘束、分布圧力荷重、参照点カップリングを備えたモデル設定画面</caption>
+      <caption xml:lang="ko">고정 지지, 분포 압력 하중, 기준점 커플링이 표시된 모델 설정 화면</caption>
+      <caption xml:lang="zh-Hans">包含固定约束、分布压力载荷与参考点耦合的模型设置界面</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.11.0" date="2026-12-16">
+      <url type="details">https://github.com/tangency-labs/fieldcraft/releases/tag/v0.11.0</url>
+      <description>
+        <ul>
+          <li>Introduced a redesigned interface with task-grouped ribbons, dockable panels, a unified Study panel, and a complete set of original icons.</li>
+          <li xml:lang="de">Neue Benutzeroberfläche mit aufgabenbezogener Multifunktionsleiste, andockbaren Panels, einheitlichem Studien-Panel und vollständig neuen Original-Symbolen.</li>
+          <li xml:lang="es">Interfaz rediseñada con cintas agrupadas por tarea, paneles acoplables, panel de Estudio unificado y un conjunto completo de iconos originales.</li>
+          <li xml:lang="fr">Nouvelle interface avec ruban organisé par tâche, panneaux ancrables, panneau Étude unifié et jeu complet d'icônes originales.</li>
+          <li xml:lang="ja">作業別に整理されたリボン、ドッキング可能なパネル、統合 Study パネル、オリジナルアイコン一式を備えた新デザインを導入しました。</li>
+          <li xml:lang="ko">작업별로 묶인 리본, 도킹 가능한 패널, 통합 Study 패널, 새로운 오리지널 아이콘 세트를 갖춘 디자인 시스템을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">全新界面设计，带来按任务分组的功能区、可停靠面板、统一的 Study 分析面板以及完整的原创图标集。</li>
+          <li>Moved analysis results to an embedded Zarr store inside .fc model files while keeping backward compatibility with older .fieldcraft files.</li>
+          <li xml:lang="de">Analyseergebnisse werden jetzt in einem eingebetteten Zarr-Speicher innerhalb von .fc-Modelldateien abgelegt, bei voller Kompatibilität zu älteren .fieldcraft-Dateien.</li>
+          <li xml:lang="es">Almacenamiento de resultados en un almacén Zarr integrado dentro de los archivos .fc, manteniendo compatibilidad con los archivos .fieldcraft anteriores.</li>
+          <li xml:lang="fr">Stockage des résultats d'analyse dans un dépôt Zarr intégré aux fichiers .fc, tout en conservant l'ouverture des anciens fichiers .fieldcraft.</li>
+          <li xml:lang="ja">解析結果を .fc モデルファイル内の Zarr ストアに保存する方式へ移行しつつ、従来の .fieldcraft ファイルの読み込みにも対応しています。</li>
+          <li xml:lang="ko">해석 결과를 .fc 모델 파일 내부의 Zarr 저장소에 보관하도록 전환했으며, 기존 .fieldcraft 파일과의 호환성도 유지했습니다.</li>
+          <li xml:lang="zh-Hans">分析结果现改为以内嵌 Zarr 存储格式保存在 .fc 模型文件中，同时保持对旧版 .fieldcraft 文件的兼容打开。</li>
+          <li>Added all-quadrilateral shell meshing (quad4), yield factor of safety results, two-node beam and rod members, bonded multi-body grid static solves, cyclic symmetry sectors, and 2D axisymmetric explicit dynamics.</li>
+          <li xml:lang="de">Neu hinzugefügt: reine Viereck-Schalennetze (quad4), Sicherheitsfaktoren gegen Streckgrenze, Balken- und Stabelemente zwischen zwei Knoten, verbundene Mehrkörper-Statik, zyklische Symmetrie und 2D-achsensymmetrische explizite Dynamik.</li>
+          <li xml:lang="es">Se añadieron mallas de láminas cuadriláteras (quad4), factor de seguridad frente a fluencia, barras y vigas de dos nodos, resolución estática multicuerpo con uniones, simetría cíclica y dinámica explícita axisimétrica 2D.</li>
+          <li xml:lang="fr">Ajout du maillage coque tout-quadrangle (quad4), du facteur de sécurité à la limite élastique, des poutres et barres à deux nœuds, du calcul statique multicorps lié, de la symétrie cyclique et de la dynamique explicite axisymétrique 2D.</li>
+          <li xml:lang="ja">全四角形シェルメッシュ（quad4）、降伏に対する安全率表示、2 節点ビーム・ロッド要素、結合された複数ボディの静的グリッド解析、周期対称セクター、2D 軸対称陽解法動解析を追加しました。</li>
+          <li xml:lang="ko">사각형 셸 메시(quad4), 항복 기준 안전율 결과, 2절점 빔 및 로드 부재, 결합된 다중 바디 정적 해석, 주기 대칭 섹터, 2D 축대칭 양해법 동적 요소를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增全四边形壳网格（quad4）、屈服安全系数结果、双节点梁与杆单元、多体绑定网格静力求解、循环对称扇区以及二维轴对称显式动力学单元。</li>
+          <li>Accelerated modal reduction and PSD superposition in parallel, and updated geometry import to SolidCraft v0.65.0.</li>
+          <li xml:lang="de">Beschleunigte parallele Modalreduktion und PSD-Überlagerung sowie aktualisierter Geometrieimport auf Basis von SolidCraft v0.65.0.</li>
+          <li xml:lang="es">Reducción modal y superposición PSD más rápidas en paralelo, junto con importación geométrica actualizada a SolidCraft v0.65.0.</li>
+          <li xml:lang="fr">Accélération parallèle de la réduction modale et de la superposition PSD, et mise à jour de l'import géométrique vers SolidCraft v0.65.0.</li>
+          <li xml:lang="ja">モード縮約と PSD 重ね合わせの並列処理で解析を高速化し、ジオメトリ読み込みを SolidCraft v0.65.0 ベースへ更新しました。</li>
+          <li xml:lang="ko">모드 축소와 PSD 중첩을 병렬 처리해 해석 속도를 높였고, 지오메트리 가져오기를 SolidCraft v0.65.0 기반으로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">通过并行模态缩减与 PSD 叠加加快求解速度，并将几何导入升级至 SolidCraft v0.65.0。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.10.1" date="2026-12-09">
+      <url type="details">https://github.com/tangency-labs/fieldcraft/releases/tag/v0.10.1</url>
+      <description>
+        <ul>
+          <li>Allowed picking any face or curve directly as the target of a load or boundary condition from anywhere in the workspace.</li>
+          <li xml:lang="de">Beliebige Flächen oder Kurven lassen sich jetzt direkt aus jedem Arbeitsbereich als Ziel für Lasten oder Randbedingungen auswählen.</li>
+          <li xml:lang="es">Ahora cualquier cara o curva seleccionada sirve directamente como destino de una carga o condición de contorno desde cualquier punto del espacio de trabajo.</li>
+          <li xml:lang="fr">Toute face ou courbe sélectionnée peut désormais servir directement de cible pour une charge ou une condition aux limites depuis n'importe où.</li>
+          <li xml:lang="ja">ワークスペースのどこからでも選択した面や曲線を直接荷重・境界条件の対象に指定できるようになりました。</li>
+          <li xml:lang="ko">작업 공간 어디서나 선택한 면이나 곡선을 곧바로 하중이나 경계 조건의 대상으로 지정할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">现可在工作区任意位置直接将选中的面或曲线设为载荷或边界条件目标。</li>
+          <li>Freed column space when folding side cards and made the results legend movable in the viewport.</li>
+          <li xml:lang="de">Eingeklappte Seitenkarten geben ihre Spalte frei, und die Ergebnislegende lässt sich im Viewport frei verschieben.</li>
+          <li xml:lang="es">Las tarjetas laterales plegadas liberan su columna y la leyenda de resultados puede moverse libremente en el visor.</li>
+          <li xml:lang="fr">Les cartes latérales repliées libèrent leur colonne et la légende des résultats peut être déplacée dans la vue.</li>
+          <li xml:lang="ja">サイドカードを折りたたむと列スペースが解放され、結果の凡例をビューポート内で自由に移動できるようになりました。</li>
+          <li xml:lang="ko">측면 카드를 접으면 해당 열 공간이 확보되며, 뷰포트 안에서 결과 범례를 자유롭게 이동할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">折叠侧边卡片后会自动释放所在列空间，且视口中的结果图例支持自由拖动。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.10.0" date="2026-12-08">
+      <url type="details">https://github.com/tangency-labs/fieldcraft/releases/tag/v0.10.0</url>
+      <description>
+        <ul>
+          <li>Added frictionless, cylindrical, and remote-displacement supports alongside tabular, smooth step, and periodic time amplitudes.</li>
+          <li xml:lang="de">Reibungsfreie, zylindrische und Fernverschiebungs-Lager sowie tabellarische, geglättete und periodische Zeitamplituden hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron apoyos sin fricción, cilíndricos y de desplazamiento remoto, junto con amplitudes temporales tabulares, escalón suave y periódicas.</li>
+          <li xml:lang="fr">Ajout des appuis sans frottement, cylindriques et à déplacement distant, ainsi que des amplitudes temporelles tabulaires, lisses et périodiques.</li>
+          <li xml:lang="ja">摩擦なし支持、円筒支持、遠隔変位支持と、表形式・スムースステップ・周期の時間振幅を追加しました。</li>
+          <li xml:lang="ko">무마찰, 원통형, 원격 변위 지지 조건과 함께 표 형식, 스무스 스텝, 주기형 시간 진폭을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增无摩擦支座、圆柱支座与远程位移支座，以及表格型、平滑阶跃与周期时间幅值曲线。</li>
+          <li>Added VTU solver result import with time series and scaled deformation, Netgen VOL mesh export, and support for reading Abaqus decks up to 512 MiB.</li>
+          <li xml:lang="de">VTU-Ergebnisimport mit Zeitreihen und skalierter Verformung, Netgen-VOL-Netzexport und Unterstützung für Abaqus-Decks bis 512 MiB ergänzt.</li>
+          <li xml:lang="es">Se incorporaron importación de resultados VTU con series temporales y deformación escalada, exportación de mallas Netgen VOL y lectura de archivos Abaqus de hasta 512 MiB.</li>
+          <li xml:lang="fr">Ajout de l'import de résultats VTU avec séries temporelles et déformée mise à l'échelle, de l'export de maillage Netgen VOL et de la lecture de fichiers Abaqus jusqu'à 512 Mio.</li>
+          <li xml:lang="ja">時系列と変形倍率表示に対応した VTU 解析結果インポート、Netgen VOL メッシュ書き出し、最大 512 MiB の Abaqus デッキ読み込みを追加しました。</li>
+          <li xml:lang="ko">시계열과 배율 변형을 지원하는 VTU 해석 결과 가져오기, Netgen VOL 메시 내보내기, 최대 512 MiB Abaqus 덱 읽기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增带时间序列与变形缩放的 VTU 求解结果导入、Netgen VOL 网格导出，并支持读取高达 512 MiB 的 Abaqus 输入文件。</li>
+          <li>Added two-node axisymmetric shell and three-node Timoshenko beam elements, driven waveguide port S-matrix solves, and adaptive finite cell refinement.</li>
+          <li xml:lang="de">Zweiknotige achsensymmetrische Schalen, dreiknotige Timoshenko-Balken, Wellenleiter-Port-S-Matrix-Berechnungen und adaptive Finite-Cell-Verfeinerung hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron láminas axisimétricas de dos nodos, vigas Timoshenko de tres nodos, cálculo de matriz S para puertos de guía de ondas y refinamiento adaptativo de celdas finitas.</li>
+          <li xml:lang="fr">Ajout des coques axisymétriques à deux nœuds, des poutres de Timoshenko à trois nœuds, du calcul de matrice S pour guides d'ondes et du raffinement adaptatif en méthode des cellules finies.</li>
+          <li xml:lang="ja">2 節点軸対称シェルおよび 3 節点ティモシェンコ梁要素、導波管ポート S 行列解析、適合細分化対応の有限セル法を追加しました。</li>
+          <li xml:lang="ko">2절점 축대칭 셸과 3절점 티모셴코 빔 요소, 도파관 포트 S-행렬 해석, 적응형 유한 셀 세분화를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增双节点轴对称壳与三节点 Timoshenko 梁单元、驱动波导端口 S 矩阵求解以及自适应有限单元法局部加密。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.1" date="2026-12-01">
+      <url type="details">https://github.com/tangency-labs/fieldcraft/releases/tag/v0.9.1</url>
+      <description>
+        <ul>
+          <li>Added section view clipping, smooth B-rep display alongside meshes, a dedicated buckling result type, and a finite cell solver on uniform grids.</li>
+          <li xml:lang="de">Schnittansicht, glatte B-Rep-Darstellung neben Netzen, eigener Knickanalyse-Ergebnistyp und ein Finite-Cell-Löser auf gleichmäßigen Gittern hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron vista de sección, visualización suave de B-rep junto a la malla, un tipo de resultado dedicado para pandeo y un solucionador de celdas finitas en mallas uniformes.</li>
+          <li xml:lang="fr">Ajout de la vue en coupe, de l'affichage B-rep lisse à côté du maillage, d'un type de résultat dédié au flambage et d'un solveur par cellules finies sur grille uniforme.</li>
+          <li xml:lang="ja">断面表示、メッシュと並んだ滑らかな B-rep 表示、座屈専用の解析結果型、一様グリッド上の有限セルソルバーを追加しました。</li>
+          <li xml:lang="ko">단면 보기, 메시와 함께 표시되는 매끄러운 B-rep 렌더링, 전용 좌굴 결과 유형, 균일 격자 유한 셀 솔버를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增剖面视图、与网格并排显示的平滑 B-rep 几何、专用屈曲结果类型以及均匀网格上的有限单元求解器。</li>
+          <li>Added a Korean interface translation, improved command search on narrow viewports, and fixed explicit self-contact through thin layers.</li>
+          <li xml:lang="de">Koreanische Oberfläche, verbesserte Befehlssuche in schmalen Fenstern und Behebung von explizitem Selbstkontakt durch dünne Schichten.</li>
+          <li xml:lang="es">Se incorporó traducción al coreano, mejora en la búsqueda de comandos en ventanas estrechas y corrección de autocontacto explícito en capas delgadas.</li>
+          <li xml:lang="fr">Ajout de la traduction coréenne, amélioration de la recherche de commandes sur les fenêtres étroites et correction de l'autocontact explicite sur les couches fines.</li>
+          <li xml:lang="ja">韓国語 UI 翻訳を追加し、狭い画面幅でのコマンド検索を改善するとともに、薄い層を貫通する陽解法自己接触を修正しました。</li>
+          <li xml:lang="ko">한국어 인터페이스 번역을 추가하고, 좁은 화면에서의 명령 검색을 개선했으며, 얇은 층을 통과하는 양해법 자기 접촉 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">新增韩语界面翻译，优化窄视口下的命令搜索体验，并修复薄层穿透引起的显式自接触问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.9.0" date="2026-11-30">
+      <url type="details">https://github.com/tangency-labs/fieldcraft/releases/tag/v0.9.0</url>
+      <description>
+        <ul>
+          <li>Added support for opening .sc SolidCraft designs, reading linear steps and loads from solver decks, and one-click symmetry planes for flow and heat.</li>
+          <li xml:lang="de">Öffnen von .sc-SolidCraft-Konstruktionen, Einlesen linearer Schritte und Lasten aus Solver-Decks sowie Symmetrieebenen per Klick für Strömung und Wärme hinzugefügt.</li>
+          <li xml:lang="es">Se añadió apertura de diseños .sc de SolidCraft, lectura de pasos lineales y cargas desde archivos de solucionadores y planos de simetría en un clic para flujo y calor.</li>
+          <li xml:lang="fr">Ajout de l'ouverture des conceptions SolidCraft .sc, de la lecture d'étapes linéaires et de charges depuis les decks de calcul et des plans de symétrie en un clic pour l'écoulement et la thermique.</li>
+          <li xml:lang="ja">.sc 形式の SolidCraft 設計ファイル読み込み、ソルバーデッキからの線形ステップ・荷重読み込み、流体および熱解析用のワンクリック対称面を追加しました。</li>
+          <li xml:lang="ko">.sc 형식의 SolidCraft 설계 열기, 솔버 덱의 선형 스텝 및 하중 읽기, 유동과 열 해석용 원클릭 대칭면을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增对 .sc 格式 SolidCraft 设计文件的打开支持、求解器输入文件中线性分析步与载荷的读取，以及流体和传热一键对称面。</li>
+          <li>Added a complex-symmetric harmonic response solver, stabilized lattice Boltzmann velocity inlets and pressure outlets, and added Hebrew localization with RTL layout support.</li>
+          <li xml:lang="de">Komplex-symmetrischer Löser für harmonische Analysen, stabilisierte Lattice-Boltzmann-Einlässe und Druckauslässe sowie hebräische Lokalisierung mit RTL-Unterstützung ergänzt.</li>
+          <li xml:lang="es">Se añadió un solucionador simétrico complejo para respuesta armónica, entradas de velocidad y salidas de presión estabilizadas en Lattice Boltzmann y localización al hebreo con soporte RTL.</li>
+          <li xml:lang="fr">Ajout d'un solveur symétrique complexe pour la réponse harmonique, stabilisation des entrées de vitesse et sorties de pression Lattice Boltzmann, et ajout de la localisation hébraïque avec prise en charge RTL.</li>
+          <li xml:lang="ja">調和応答向けの複素対称ソルバーを追加し、格子ボルツマン法の速度入口と圧力出口を安定化し、RTL レイアウト対応のヘブライ語ローカライズを追加しました。</li>
+          <li xml:lang="ko">조화 응답용 복소 대칭 솔버를 추가하고, 격자 볼츠만 속도 입구와 압력 출구를 안정화했으며, RTL 레이아웃을 지원하는 히브리어 현지화를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增用于谐响应分析的复对称求解器，稳定了格子玻尔兹曼速度入口与压力出口，并新增支持 RTL 排版的希伯来语本地化。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>ko</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

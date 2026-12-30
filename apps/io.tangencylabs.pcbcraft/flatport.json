@@ -1,0 +1,37 @@
+{
+  "id": "io.tangencylabs.pcbcraft",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.tangencylabs.pcbcraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Wayland rendering and a strict sandbox: no X11 fallback, no host folder grants, and both desktop and CLI tools included.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativer Wayland-Darstellung und strikter Sandbox: kein X11-Fallback, keine Host-Ordnerfreigaben, inklusive Desktop-App und CLI.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con Wayland nativo y sandbox estricto: sin respaldo X11, sin permisos a carpetas del sistema y con editor y CLI incluidos.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec rendu Wayland natif et bac à sable strict : sans repli X11, sans accès aux dossiers hôtes, avec éditeur et CLI inclus.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、ネイティブ Wayland 描画と厳格なサンドボックスを採用しています。X11 フォールバックや常時フォルダ権限なしで、デスクトップ版と CLI を同梱しています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 네이티브 Wayland 렌더링과 엄격한 샌드박스를 적용했습니다. X11 폴백이나 호스트 폴더 권한 없이 데스크톱 앱과 CLI를 함께 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，采用原生 Wayland 渲染与严格沙盒：无 X11 回退、无宿主机目录常驻权限，并同时包含桌面端与 CLI 工具。"
+    }
+  }
+}

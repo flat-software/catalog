@@ -1,0 +1,39 @@
+{
+  "summary": "Analyse par éléments finis et modélisation IAO open source en Rust",
+  "description": [
+    "FieldCraft est une application rapide d'ingénierie assistée par ordinateur open source, écrite en Rust pur avec une vue 3D Vulkan accélérée par le matériel.",
+    "Importez des fichiers SolidCraft, STEP, IGES, FreeCAD, Rhino et des maillages, générez des maillages tétraédriques et hexaédriques structurés ou par octree, définissez matériaux, charges et conditions aux limites, puis résolvez hors ligne des calculs statiques linéaires et non linéaires, modaux, thermiques, de dynamique explicite et d'écoulement Lattice Boltzmann.",
+    "Exportez des jeux de données vérifiés pour Abaqus, Nastran et LS-DYNA, ou automatisez vos chaînes de modélisation et d'analyse grâce à l'outil fieldcraft-cli et au serveur MCP intégrés."
+  ],
+  "captions": [
+    "Maillage hexaédrique conforme et contours de contrainte de von Mises sur une équerre congée",
+    "Analyse non linéaire hyperélastique des contraintes sur un joint en caoutchouc comprimé",
+    "Analyse thermique stationnaire affichant les contours de température sur un maillage tétraédrique",
+    "Espace de modélisation avec encastrements, pression répartie et couplage par point de référence"
+  ],
+  "releases": {
+    "0.11.0": [
+      "• Nouvelle interface avec ruban organisé par tâche, panneaux ancrables, panneau Étude unifié et jeu complet d'icônes originales.",
+      "• Stockage des résultats d'analyse dans un dépôt Zarr intégré aux fichiers .fc, tout en conservant l'ouverture des anciens fichiers .fieldcraft.",
+      "• Ajout du maillage coque tout-quadrangle (quad4), du facteur de sécurité à la limite élastique, des poutres et barres à deux nœuds, du calcul statique multicorps lié, de la symétrie cyclique et de la dynamique explicite axisymétrique 2D.",
+      "• Accélération parallèle de la réduction modale et de la superposition PSD, et mise à jour de l'import géométrique vers SolidCraft v0.65.0."
+    ],
+    "0.10.1": [
+      "• Toute face ou courbe sélectionnée peut désormais servir directement de cible pour une charge ou une condition aux limites depuis n'importe où.",
+      "• Les cartes latérales repliées libèrent leur colonne et la légende des résultats peut être déplacée dans la vue."
+    ],
+    "0.10.0": [
+      "• Ajout des appuis sans frottement, cylindriques et à déplacement distant, ainsi que des amplitudes temporelles tabulaires, lisses et périodiques.",
+      "• Ajout de l'import de résultats VTU avec séries temporelles et déformée mise à l'échelle, de l'export de maillage Netgen VOL et de la lecture de fichiers Abaqus jusqu'à 512 Mio.",
+      "• Ajout des coques axisymétriques à deux nœuds, des poutres de Timoshenko à trois nœuds, du calcul de matrice S pour guides d'ondes et du raffinement adaptatif en méthode des cellules finies."
+    ],
+    "0.9.1": [
+      "• Ajout de la vue en coupe, de l'affichage B-rep lisse à côté du maillage, d'un type de résultat dédié au flambage et d'un solveur par cellules finies sur grille uniforme.",
+      "• Ajout de la traduction coréenne, amélioration de la recherche de commandes sur les fenêtres étroites et correction de l'autocontact explicite sur les couches fines."
+    ],
+    "0.9.0": [
+      "• Ajout de l'ouverture des conceptions SolidCraft .sc, de la lecture d'étapes linéaires et de charges depuis les decks de calcul et des plans de symétrie en un clic pour l'écoulement et la thermique.",
+      "• Ajout d'un solveur symétrique complexe pour la réponse harmonique, stabilisation des entrées de vitesse et sorties de pression Lattice Boltzmann, et ajout de la localisation hébraïque avec prise en charge RTL."
+    ]
+  }
+}

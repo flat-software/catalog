@@ -1,0 +1,39 @@
+{
+  "summary": "Quelloffene Finite-Elemente-Analyse und CAE-Modellierung in Rust",
+  "description": [
+    "FieldCraft ist eine schnelle, quelloffene CAE-Anwendung in reinem Rust mit hardwarebeschleunigtem Vulkan-Viewport.",
+    "Importiere SolidCraft-, STEP-, IGES-, FreeCAD-, Rhino- und Netzdateien, erstelle Tetraeder- sowie strukturierte oder Octree-Hexaedernetze, definiere Materialien, Lasten und Randbedingungen und berechne lineare und nichtlineare Statik, Modalanalysen, Wärmeleitung, explizite Dynamik sowie Lattice-Boltzmann-Strömungen komplett offline.",
+    "Exportiere geprüfte Eingabedateien für Abaqus, Nastran und LS-DYNA oder automatisiere vollständige Modellierungs- und Analyseabläufe über fieldcraft-cli und den integrierten MCP-Server."
+  ],
+  "captions": [
+    "Konformes Hexaedernetz und von-Mises-Spannungskonturen an einem abgerundeten Winkel",
+    "Nichtlineare hyperelastische Spannungsanalyse einer komprimierten Gummidichtung",
+    "Stationäre Wärmeleitungsanalyse mit Temperaturkonturen auf einem Tetraedernetz",
+    "Modellarbeitsbereich mit festen Lagern, Flächenlasten und Referenzpunkt-Kopplung"
+  ],
+  "releases": {
+    "0.11.0": [
+      "• Neue Benutzeroberfläche mit aufgabenbezogener Multifunktionsleiste, andockbaren Panels, einheitlichem Studien-Panel und vollständig neuen Original-Symbolen.",
+      "• Analyseergebnisse werden jetzt in einem eingebetteten Zarr-Speicher innerhalb von .fc-Modelldateien abgelegt, bei voller Kompatibilität zu älteren .fieldcraft-Dateien.",
+      "• Neu hinzugefügt: reine Viereck-Schalennetze (quad4), Sicherheitsfaktoren gegen Streckgrenze, Balken- und Stabelemente zwischen zwei Knoten, verbundene Mehrkörper-Statik, zyklische Symmetrie und 2D-achsensymmetrische explizite Dynamik.",
+      "• Beschleunigte parallele Modalreduktion und PSD-Überlagerung sowie aktualisierter Geometrieimport auf Basis von SolidCraft v0.65.0."
+    ],
+    "0.10.1": [
+      "• Beliebige Flächen oder Kurven lassen sich jetzt direkt aus jedem Arbeitsbereich als Ziel für Lasten oder Randbedingungen auswählen.",
+      "• Eingeklappte Seitenkarten geben ihre Spalte frei, und die Ergebnislegende lässt sich im Viewport frei verschieben."
+    ],
+    "0.10.0": [
+      "• Reibungsfreie, zylindrische und Fernverschiebungs-Lager sowie tabellarische, geglättete und periodische Zeitamplituden hinzugefügt.",
+      "• VTU-Ergebnisimport mit Zeitreihen und skalierter Verformung, Netgen-VOL-Netzexport und Unterstützung für Abaqus-Decks bis 512 MiB ergänzt.",
+      "• Zweiknotige achsensymmetrische Schalen, dreiknotige Timoshenko-Balken, Wellenleiter-Port-S-Matrix-Berechnungen und adaptive Finite-Cell-Verfeinerung hinzugefügt."
+    ],
+    "0.9.1": [
+      "• Schnittansicht, glatte B-Rep-Darstellung neben Netzen, eigener Knickanalyse-Ergebnistyp und ein Finite-Cell-Löser auf gleichmäßigen Gittern hinzugefügt.",
+      "• Koreanische Oberfläche, verbesserte Befehlssuche in schmalen Fenstern und Behebung von explizitem Selbstkontakt durch dünne Schichten."
+    ],
+    "0.9.0": [
+      "• Öffnen von .sc-SolidCraft-Konstruktionen, Einlesen linearer Schritte und Lasten aus Solver-Decks sowie Symmetrieebenen per Klick für Strömung und Wärme hinzugefügt.",
+      "• Komplex-symmetrischer Löser für harmonische Analysen, stabilisierte Lattice-Boltzmann-Einlässe und Druckauslässe sowie hebräische Lokalisierung mit RTL-Unterstützung ergänzt."
+    ]
+  }
+}
