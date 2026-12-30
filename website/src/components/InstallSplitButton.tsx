@@ -62,10 +62,18 @@ const Wrapper = tiwi.div`
 `;
 
 const SplitGroup = tiwi.div`
+  relative
   inline-flex
   h-11
   items-stretch
-  rounded-xl ring-1 ring-black/10 dark:ring-white/10
+  overflow-hidden
+  rounded-lg
+  shadow-[0_1px_1px_rgb(74_25_6/10%)]
+  after:pointer-events-none
+  after:absolute
+  after:inset-0
+  after:rounded-lg
+  after:shadow-[inset_0_0_0_1px_rgb(74_25_6/12%),inset_0_2px_rgb(255_255_255/18%)]
   max-md:w-full
 `;
 
@@ -74,7 +82,9 @@ const PrimaryHalf = tiwi(ButtonBase)`
   h-full
   flex-1
   gap-2
-  rounded-l-xl shadow-none!
+  rounded-l-lg
+  shadow-none!
+  active:shadow-[inset_0_1px_3px_rgb(74_25_6/22%)]!
   px-6
   text-sm
   font-semibold
@@ -85,15 +95,19 @@ const PrimaryHalf = tiwi(ButtonBase)`
 const SplitDivider = tiwi.span`
   w-px
   self-stretch
-  bg-[#c04c38]
-  dark:bg-coral-600
+  bg-black/12
+  dark:bg-black/20
 `;
 
 const ChevronHalf = tiwi(ButtonBase)`
   action-primary
   h-full
   w-11
-  rounded-r-xl shadow-none! data-popup-open:bg-coral-400
+  rounded-r-lg
+  shadow-none!
+  active:shadow-[inset_0_1px_3px_rgb(74_25_6/22%)]!
+  data-popup-open:bg-coral-500
+  dark:data-popup-open:bg-coral-400
 `;
 
 const ChevronIcon = tiwi(ChevronDown)`
@@ -355,7 +369,7 @@ export const InstallSplitButton: FC<InstallSplitButtonProps> = ({app}) => {
                 </DrawerTrigger>
 
                 <CollapsiblePanel>
-                  <div className="mt-3 space-y-3 pt-3 border-t border-stone-100 dark:border-zinc-800">
+                  <div className="mt-3 space-y-3 pt-3 border-t border-rule">
                     <CopyCommand command={remoteAddCommand} />
                     <div className="flex justify-end">
                       <Link
