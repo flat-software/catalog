@@ -115,7 +115,7 @@ modules:
           -DFETCHCONTENT_SOURCE_DIR_WHISPER="$PWD/thirdparty-src/whisper" \
           -DFETCHCONTENT_SOURCE_DIR_HTTPLIB="$PWD/thirdparty-src/httplib" \
           -DFETCHCONTENT_SOURCE_DIR_JSON="$PWD/thirdparty-src/json"
-        cmake --build build-whisper --config Release -j"${FLATPAK_BUILDER_N_JOBS}"
+        cmake --build build-whisper --config Release -j1
         cp -P build-whisper/whisper-stt-server "$OUT_DIR/"
         for lib_dir in build-whisper/bin build-whisper; do
           if [ -d "$lib_dir" ]; then
