@@ -30,6 +30,16 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from ostree_sparse import (
+    R2Client,
+    delta_rel_dir,
+    fetch_commit_tree_from_r2,
+    object_rel_path,
+    parse_commit_file,
+    read_summary_delta_keys,
+    walk_local_commit_objects,
+)
+
 COMMIT_MAP_FILENAME = "flatport-commit-map.json"
 COMMIT_MAP_MAX_PER_APP_ARCH = 20
 COMMIT_MAP_MAX_TOTAL = 10_000
@@ -65,7 +75,29 @@ def list_refs(repo_dir: Path) -> list[str]:
 
 
 def ref_content_fingerprint(repo_dir: Path, ref: str) -> tuple[str, ...] | None:
-    """Return a deterministic fingerprint of a ref's full file tree + extra-data commit metadata."""
+    """Return a deterministic fingerprint of a ref's full file tree + extra-data commit metadata.
+
+    Reads the .commit object directly via GLib.Variant when available so it works in sparse repos
+    that do not have unchanged refs' .dirtree/.dirmeta/.filez blobs on disk.
+    """
+    rev_res = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "rev-parse", ref],
+        capture_output=True,
+        text=True,
+    )
+    if rev_res.returncode == 0:
+        rev = rev_res.stdout.strip().lower()
+        commit_path = repo_dir / object_rel_path(rev, "commit") if HEX64_RE.match(rev) else None
+        if commit_path and commit_path.is_file():
+            try:
+                info = parse_commit_file(commit_path)
+                return (
+                    str(info["root_dirtree"]),
+                    str(info["root_dirmeta"]),
+                    str(info["extra_data"]),
+                )
+            except Exception:
+                pass
     ls = subprocess.run(
         ["ostree", f"--repo={repo_dir}", "ls", "-C", ref, "/"],
         capture_output=True,
@@ -108,6 +140,7 @@ def pull_built_repos(
     source_generation: int | None = None,
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    imported_refs: set[str] | None = None,
 ) -> int:
     imported = 0
     existing_refs = set(list_refs(state_repo))
@@ -161,6 +194,8 @@ def pull_built_repos(
             cmd.extend([str(state_repo), ref])
             run(cmd)
             existing_refs.add(ref)
+            if imported_refs is not None:
+                imported_refs.add(ref)
             if source_generation is not None and (prev_gen is None or source_generation >= prev_gen):
                 gen_map[ref] = {"generation": source_generation, "sha": source_sha or ""}
             imported += 1
@@ -209,6 +244,7 @@ def _import_unpacked_repo_dir(
     source_generation: int | None = None,
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    imported_refs: set[str] | None = None,
 ) -> int:
     repo_dir = unpack_dir / "repo"
     if not (repo_dir / "config").is_file():
@@ -223,6 +259,7 @@ def _import_unpacked_repo_dir(
         source_generation=source_generation,
         source_sha=source_sha,
         ref_generations=ref_generations,
+        imported_refs=imported_refs,
     )
 
 
@@ -235,6 +272,7 @@ def import_single_tar_artifact(
     source_generation: int | None = None,
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    imported_refs: set[str] | None = None,
 ) -> int:
     """Unpack one single-app OSTree .tar, import it, and immediately delete temporary files."""
     unpack_dir = Path(tempfile.mkdtemp(prefix="ostree-unpack-", dir=work_root))
@@ -249,6 +287,7 @@ def import_single_tar_artifact(
             source_generation=source_generation,
             source_sha=source_sha,
             ref_generations=ref_generations,
+            imported_refs=imported_refs,
         )
     finally:
         shutil.rmtree(unpack_dir, ignore_errors=True)
@@ -263,6 +302,7 @@ def import_zip_tar_artifact(
     source_generation: int | None = None,
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    imported_refs: set[str] | None = None,
 ) -> int:
     """Stream .tar member(s) directly out of a GitHub Actions .zip without writing an intermediate .tar."""
     unpack_dirs: list[Path] = []
@@ -289,6 +329,7 @@ def import_zip_tar_artifact(
                     source_generation=source_generation,
                     source_sha=source_sha,
                     ref_generations=ref_generations,
+                    imported_refs=imported_refs,
                 )
             finally:
                 shutil.rmtree(unpack_dir, ignore_errors=True)
@@ -310,6 +351,7 @@ def stream_github_run_artifacts(
     source_generation: int | None = None,
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    imported_refs: set[str] | None = None,
 ) -> int:
     """Download, unpack, import, and immediately delete GitHub Actions OSTree artifacts one by one."""
     if not github_token:
@@ -365,6 +407,7 @@ def stream_github_run_artifacts(
                 source_generation=source_generation,
                 source_sha=source_sha,
                 ref_generations=ref_generations,
+                imported_refs=imported_refs,
             )
     return total_imported
 
@@ -691,6 +734,8 @@ def sanitize_appstream_branches(
     gpg_homedir: str | None,
     title: str,
     catalog_custom: dict[str, dict[str, str]] | None = None,
+    resign_summary: bool = True,
+    modified_refs: set[str] | None = None,
 ) -> list[str]:
     """Strip EVERY flathub::* key and sync authoritative FlatPort::* keys across all appstream/* and appstream2/* branches."""
     appstream_refs = [
@@ -723,6 +768,8 @@ def sanitize_appstream_branches(
 
             if ref_modified:
                 any_modified = True
+                if modified_refs is not None:
+                    modified_refs.add(ref)
                 commit_cmd = [
                     "ostree",
                     f"--repo={state_repo}",
@@ -758,21 +805,518 @@ def sanitize_appstream_branches(
             print(f"Stripped {len(all_stripped)} untrusted flathub::* key(s) from AppStream branches: {all_stripped}", flush=True)
         if total_synced:
             print(f"Synchronized FlatPort::* custom metadata for {total_synced} AppStream component entry(ies).", flush=True)
-        # Re-sign summary & indexed summaries without overwriting our sanitized appstream branches
-        summary_cmd = [
-            "flatpak",
-            "build-update-repo",
-            "--no-update-appstream",
-            f"--title={title}",
-        ]
-        for key in gpg_keys:
-            summary_cmd.append(f"--gpg-sign={key}")
-        if gpg_homedir:
-            summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
-        summary_cmd.append(str(state_repo))
-        run(summary_cmd)
+        if resign_summary:
+            # Re-sign summary & indexed summaries without overwriting our sanitized appstream branches
+            summary_cmd = [
+                "flatpak",
+                "build-update-repo",
+                "--no-update-appstream",
+                f"--title={title}",
+            ]
+            for key in gpg_keys:
+                summary_cmd.append(f"--gpg-sign={key}")
+            if gpg_homedir:
+                summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
+            summary_cmd.append(str(state_repo))
+            run(summary_cmd)
 
     return all_stripped
+
+
+def _snapshot_repo_object_and_delta_files(state_repo: Path) -> set[str]:
+    files: set[str] = set()
+    for sub in ("objects", "deltas"):
+        base = state_repo / sub
+        if base.is_dir():
+            for p in base.rglob("*"):
+                if p.is_file():
+                    files.add(p.relative_to(state_repo).as_posix())
+    return files
+
+
+def _read_all_ref_heads(state_repo: Path) -> dict[str, str]:
+    heads: dict[str, str] = {}
+    refs_dir = state_repo / "refs" / "heads"
+    if not refs_dir.is_dir():
+        return heads
+    for p in sorted(refs_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        rev = p.read_text(encoding="utf-8").strip().lower()
+        if HEX64_RE.match(rev):
+            heads[p.relative_to(refs_dir).as_posix()] = rev
+    return heads
+
+
+def sync_sparse_from_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> set[str]:
+    """Download ONLY OSTree metadata (refs, head commits, delta superblocks, and appstream* trees) from R2.
+
+    Zero .filez blobs and zero static delta part files for unchanged apps are downloaded, keeping
+    publish I/O O(changed apps) instead of O(entire catalog).
+    Returns the set of relative file paths under objects/ and deltas/ downloaded as the baseline.
+    """
+    state_repo.mkdir(parents=True, exist_ok=True)
+    r2 = R2Client(r2_uri, endpoint_url)
+    env = s3_env()
+    base = r2_uri.rstrip("/")
+
+    # 1. Top-level small metadata files
+    top_files = ["config", "summary", "summary.sig", "summary.idx", "summary.idx.sig", COMMIT_MAP_FILENAME]
+    r2.download_many(top_files, state_repo, allow_404=True, max_workers=8)
+    if not (state_repo / "config").is_file():
+        print("No existing OSTree config on R2; initializing fresh repository.", flush=True)
+        return set()
+
+    # 2. Small metadata directories (<500 tiny files total)
+    for sub in ("refs", "summaries", "delta-indexes"):
+        run_with_retry(
+            ["aws", "s3", "sync", f"{base}/{sub}", str(state_repo / sub), "--endpoint-url", endpoint_url, "--no-progress"],
+            env=env,
+        )
+    ensure_ostree_dirs(state_repo)
+
+    ref_heads = _read_all_ref_heads(state_repo)
+    head_commits = sorted(set(ref_heads.values()))
+    print(f"Sparse R2 sync: {len(ref_heads)} refs ({len(head_commits)} unique head commits).", flush=True)
+
+    # 3. Download ONLY .commit and .commitmeta for every live head commit (2 tiny files per ref)
+    commit_rels = [object_rel_path(c, "commit") for c in head_commits]
+    commitmeta_rels = [object_rel_path(c, "commitmeta") for c in head_commits]
+    r2.download_many(commit_rels, state_repo, allow_404=False, max_workers=32)
+    r2.download_many(commitmeta_rels, state_repo, allow_404=True, max_workers=32)
+
+    # 4. Download ONLY superblock files (~1-5 KiB each) for live head static deltas
+    live_heads_set = set(head_commits)
+    delta_keys = read_summary_delta_keys(state_repo / "summary")
+    superblock_rels: list[str] = []
+    for dk in delta_keys:
+        to_commit = dk.split("-", 1)[1] if "-" in dk else dk
+        if to_commit in live_heads_set:
+            superblock_rels.append(f"{delta_rel_dir(dk)}/superblock")
+    if superblock_rels:
+        r2.download_many(superblock_rels, state_repo, allow_404=True, max_workers=32)
+        print(f"Sparse R2 sync: fetched {len(superblock_rels)} static-delta superblock(s) (0 delta part files).", flush=True)
+
+    # 5. Fetch the full object trees ONLY for appstream/* and appstream2/* branches (XML + icons)
+    appstream_commits = sorted({
+        rev for ref, rev in ref_heads.items()
+        if ref.startswith(("appstream/", "appstream2/"))
+    })
+    if appstream_commits:
+        as_objs = fetch_commit_tree_from_r2(r2, state_repo, appstream_commits, include_filez=True, max_workers=32)
+        print(f"Sparse R2 sync: fetched {len(as_objs)} object(s) for {len(appstream_commits)} AppStream branch(es).", flush=True)
+
+    return _snapshot_repo_object_and_delta_files(state_repo)
+
+
+def _merge_appstream_xml_bytes(
+    existing_xml: bytes | None,
+    delta_xml: bytes | None,
+    remove_refs: set[str],
+    remove_app_ids: set[str],
+) -> bytes:
+    """Merge newly generated AppStream <component> elements into an existing AppStream XML document."""
+    if existing_xml:
+        root = ET.fromstring(existing_xml)
+    elif delta_xml:
+        delta_root = ET.fromstring(delta_xml)
+        root = ET.Element(delta_root.tag, dict(delta_root.attrib))
+    else:
+        root = ET.Element("components", {"version": "0.8", "origin": "flatpak"})
+
+    def _matches_removal(comp: ET.Element) -> bool:
+        for b in comp.findall("bundle"):
+            if b.get("type") == "flatpak" and (b.text or "").strip() in remove_refs:
+                return True
+        cid = (comp.findtext("id") or "").strip()
+        norm_id = cid.removesuffix(".desktop")
+        return cid in remove_app_ids or norm_id in remove_app_ids
+
+    kept_components: list[ET.Element] = []
+    other_children: list[ET.Element] = []
+    for child in list(root):
+        root.remove(child)
+        if child.tag == "component":
+            if not _matches_removal(child):
+                kept_components.append(child)
+        else:
+            other_children.append(child)
+
+    if delta_xml:
+        delta_root = ET.fromstring(delta_xml)
+        for comp in delta_root.findall("component"):
+            kept_components.append(comp)
+
+    kept_components.sort(key=lambda c: ((c.findtext("id") or "").strip(), (c.findtext("bundle") or "").strip()))
+    for child in other_children:
+        root.append(child)
+    for comp in kept_components:
+        root.append(comp)
+
+    out = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    if not out.endswith(b"\n"):
+        out += b"\n"
+    return out
+
+
+def merge_appstream_branches_incremental(
+    state_repo: Path,
+    imported_refs: set[str],
+    deleted_refs: set[str],
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+) -> set[str]:
+    """Incrementally update appstream/<arch> and appstream2/<arch> for imported/deleted apps without unchanged .filez."""
+    by_arch_imported: dict[str, list[str]] = {}
+    by_arch_deleted: dict[str, list[str]] = {}
+
+    for ref in sorted(imported_refs):
+        parts = ref.split("/")
+        if len(parts) == 4 and parts[0] == "app":
+            by_arch_imported.setdefault(parts[2], []).append(ref)
+    for ref in sorted(deleted_refs):
+        parts = ref.split("/")
+        if len(parts) == 4 and parts[0] == "app":
+            by_arch_deleted.setdefault(parts[2], []).append(ref)
+
+    touched_arches = sorted(set(by_arch_imported.keys()) | set(by_arch_deleted.keys()))
+    updated_branches: set[str] = set()
+    existing_refs = set(list_refs(state_repo))
+
+    for arch in touched_arches:
+        imp = by_arch_imported.get(arch, [])
+        dels = by_arch_deleted.get(arch, [])
+        remove_refs = set(imp) | set(dels)
+        remove_app_ids = {r.split("/")[1] for r in remove_refs}
+        delete_only_app_ids = {r.split("/")[1] for r in dels} - {r.split("/")[1] for r in imp}
+
+        with tempfile.TemporaryDirectory(prefix=f"flatport-as-merge-{arch}-") as td:
+            td_path = Path(td)
+            delta_checkouts: dict[str, Path] = {}
+
+            if imp:
+                tmp_repo = td_path / "tmp-repo"
+                init_repo(tmp_repo)
+                run(["ostree", f"--repo={tmp_repo}", "pull-local", str(state_repo), *imp])
+                run(["flatpak", "build-update-repo", str(tmp_repo)])
+                tmp_refs = set(list_refs(tmp_repo))
+                for br in (f"appstream/{arch}", f"appstream2/{arch}"):
+                    if br in tmp_refs:
+                        co = td_path / f"delta-{br.replace('/', '_')}"
+                        run(["ostree", f"--repo={tmp_repo}", "checkout", "-U", br, str(co)])
+                        delta_checkouts[br] = co
+
+            for br, xml_name, is_gzip in (
+                (f"appstream/{arch}", "appstream.xml.gz", True),
+                (f"appstream2/{arch}", "appstream.xml", False),
+            ):
+                if br not in existing_refs and br not in delta_checkouts:
+                    continue
+                merged_dir = td_path / f"merged-{br.replace('/', '_')}"
+                if br in existing_refs:
+                    run(["ostree", f"--repo={state_repo}", "checkout", "-U", br, str(merged_dir)])
+                else:
+                    merged_dir.mkdir(parents=True, exist_ok=True)
+
+                existing_xml_path = merged_dir / xml_name
+                existing_xml_bytes: bytes | None = None
+                if existing_xml_path.is_file():
+                    raw = existing_xml_path.read_bytes()
+                    existing_xml_bytes = gzip.decompress(raw) if is_gzip else raw
+
+                delta_co = delta_checkouts.get(br)
+                delta_xml_bytes: bytes | None = None
+                if delta_co and (delta_co / xml_name).is_file():
+                    raw_d = (delta_co / xml_name).read_bytes()
+                    delta_xml_bytes = gzip.decompress(raw_d) if is_gzip else raw_d
+
+                merged_xml = _merge_appstream_xml_bytes(
+                    existing_xml_bytes,
+                    delta_xml_bytes,
+                    remove_refs=remove_refs,
+                    remove_app_ids=remove_app_ids,
+                )
+                if is_gzip:
+                    existing_xml_path.write_bytes(gzip.compress(merged_xml, mtime=0))
+                else:
+                    existing_xml_path.write_bytes(merged_xml)
+
+                # Remove icons for deleted apps
+                icons_root = merged_dir / "icons"
+                if icons_root.is_dir() and delete_only_app_ids:
+                    for icon_file in list(icons_root.rglob("*")):
+                        if icon_file.is_file() and icon_file.stem in delete_only_app_ids:
+                            icon_file.unlink(missing_ok=True)
+
+                # Copy icons from newly generated AppStream checkout
+                if delta_co and (delta_co / "icons").is_dir():
+                    for src_icon in (delta_co / "icons").rglob("*"):
+                        if src_icon.is_file():
+                            rel = src_icon.relative_to(delta_co)
+                            dst_icon = merged_dir / rel
+                            dst_icon.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(src_icon, dst_icon)
+
+                commit_cmd = [
+                    "ostree",
+                    f"--repo={state_repo}",
+                    "commit",
+                    f"--branch={br}",
+                    "--canonical-permissions",
+                    "--subject=Incremental AppStream update",
+                ]
+                for key in gpg_keys:
+                    commit_cmd.append(f"--gpg-sign={key}")
+                if gpg_homedir:
+                    commit_cmd.append(f"--gpg-homedir={gpg_homedir}")
+                commit_cmd.append(str(merged_dir))
+                run(commit_cmd)
+                updated_branches.add(br)
+
+    return updated_branches
+
+
+def generate_static_deltas_for_refs(state_repo: Path, target_refs: set[str]) -> None:
+    """Generate from-empty static deltas only for newly imported/updated refs and prune stale local superblocks."""
+    live_heads = _read_all_ref_heads(state_repo)
+    live_commits = set(live_heads.values())
+
+    for ref in sorted(target_refs):
+        rev = live_heads.get(ref)
+        if not rev:
+            continue
+        run([
+            "ostree",
+            f"--repo={state_repo}",
+            "static-delta",
+            "generate",
+            "--empty",
+            "--if-not-exists",
+            f"--to={rev}",
+        ])
+
+    # Remove stale local delta superblocks for superseded/deleted commits so summary only advertises live heads
+    import base64
+    live_b64 = {
+        base64.b64encode(bytes.fromhex(c)).decode("ascii").rstrip("=").replace("/", "_")
+        for c in live_commits
+    }
+    deltas_root = state_repo / "deltas"
+    if deltas_root.is_dir():
+        for bucket_dir in list(deltas_root.iterdir()):
+            if not bucket_dir.is_dir():
+                continue
+            for delta_dir in list(bucket_dir.iterdir()):
+                if not delta_dir.is_dir():
+                    continue
+                full_b64 = bucket_dir.name + delta_dir.name
+                to_b64 = full_b64.split("-", 1)[1] if "-" in full_b64 else full_b64
+                if to_b64 not in live_b64:
+                    shutil.rmtree(delta_dir, ignore_errors=True)
+            if not any(bucket_dir.iterdir()):
+                bucket_dir.rmdir()
+
+
+def verify_sparse_repo_integrity(
+    state_repo: Path,
+    full_check_refs: set[str],
+    pub_keyring: Path | None,
+) -> None:
+    """Verify sparse repo integrity: all live ref commits parse cleanly, summary parses, and all
+    newly imported + appstream* refs have 100% of their object trees present locally."""
+    ensure_ostree_dirs(state_repo)
+    ref_heads = _read_all_ref_heads(state_repo)
+    for ref, rev in sorted(ref_heads.items()):
+        c_path = state_repo / object_rel_path(rev, "commit")
+        if not c_path.is_file():
+            raise RuntimeError(f"Sparse integrity check failed: missing commit {rev} for ref {ref}")
+        parse_commit_file(c_path)
+
+    must_have_full = set(full_check_refs) | {
+        r for r in ref_heads if r.startswith(("appstream/", "appstream2/"))
+    }
+    for ref in sorted(must_have_full):
+        rev = ref_heads.get(ref)
+        if not rev:
+            continue
+        objs = walk_local_commit_objects(state_repo, rev)
+        for rel in objs:
+            p = state_repo / rel
+            if not p.is_file() or p.stat().st_size == 0:
+                raise RuntimeError(f"Sparse integrity check failed for {ref}: missing/empty {rel}")
+
+    if (state_repo / "summary").is_file():
+        res = subprocess.run(
+            ["ostree", f"--repo={state_repo}", "summary", "--view"],
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode != 0:
+            raise RuntimeError(f"ostree summary --view failed on {state_repo}: {res.stderr}")
+    if pub_keyring and pub_keyring.is_file():
+        for sig_name, data_name in [("summary.sig", "summary"), ("summary.idx.sig", "summary.idx")]:
+            if (state_repo / data_name).is_file() and not (state_repo / sig_name).is_file():
+                raise RuntimeError(f"Missing expected GPG signature file: {sig_name}")
+
+
+def update_repo_metadata_sparse(
+    state_repo: Path,
+    gpg_keys: list[str],
+    gpg_homedir: str | None,
+    title: str,
+    imported_refs: set[str],
+    deleted_refs: set[str],
+    pub_keyring: Path | None = None,
+    catalog_custom: dict[str, dict[str, str]] | None = None,
+    ref_generations: dict[str, dict[str, object]] | None = None,
+) -> None:
+    """Update AppStream incrementally, sanitize FlatPort::* keys, generate deltas for changed refs, and re-sign summary."""
+    updated_as = merge_appstream_branches_incremental(
+        state_repo,
+        imported_refs=imported_refs,
+        deleted_refs=deleted_refs,
+        gpg_keys=gpg_keys,
+        gpg_homedir=gpg_homedir,
+    )
+    sanitized_as: set[str] = set()
+    sanitize_appstream_branches(
+        state_repo,
+        gpg_keys,
+        gpg_homedir,
+        title,
+        catalog_custom=catalog_custom,
+        resign_summary=False,
+        modified_refs=sanitized_as,
+    )
+    delta_targets = set(imported_refs) | {
+        r for r in (updated_as | sanitized_as) if r.startswith("appstream2/")
+    }
+    generate_static_deltas_for_refs(state_repo, delta_targets)
+
+    summary_cmd = [
+        "flatpak",
+        "build-update-repo",
+        "--no-update-appstream",
+        f"--title={title}",
+    ]
+    for key in gpg_keys:
+        summary_cmd.append(f"--gpg-sign={key}")
+    if gpg_homedir:
+        summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
+    summary_cmd.append(str(state_repo))
+    run(summary_cmd)
+
+    verify_sparse_repo_integrity(state_repo, imported_refs, pub_keyring)
+    write_commit_map(state_repo, ref_generations=ref_generations)
+
+
+def upload_atomic_sparse_to_r2(
+    state_repo: Path,
+    r2_uri: str,
+    endpoint_url: str,
+    baseline_files: set[str],
+) -> None:
+    """Upload ONLY newly created objects & deltas (leaf-before-commit), then small mutable metadata, then summary* LAST."""
+    r2 = R2Client(r2_uri, endpoint_url)
+    env = s3_env()
+    base = r2_uri.rstrip("/")
+
+    current_files = _snapshot_repo_object_and_delta_files(state_repo)
+    new_files = sorted(current_files - baseline_files)
+
+    new_commits = [
+        f for f in new_files
+        if f.startswith("objects/") and (f.endswith(".commit") or f.endswith(".commitmeta"))
+    ]
+    new_leaves_and_deltas = [f for f in new_files if f not in set(new_commits)]
+
+    print(
+        f"Sparse R2 upload: {len(new_leaves_and_deltas)} new object/delta file(s) + "
+        f"{len(new_commits)} new commit file(s) (skipping {len(baseline_files)} unchanged baseline file(s)).",
+        flush=True,
+    )
+
+    # 1a. Leaf/tree objects and new static deltas FIRST
+    if new_leaves_and_deltas:
+        r2.upload_many(
+            new_leaves_and_deltas,
+            state_repo,
+            cache_control="public, max-age=31536000, immutable",
+            max_workers=32,
+        )
+
+    # 1b. Commit + commitmeta objects ONLY after 100% of leaf/tree objects are safely on R2
+    if new_commits:
+        r2.upload_many(
+            new_commits,
+            state_repo,
+            cache_control="public, max-age=31536000, immutable",
+            max_workers=32,
+        )
+
+    # 2. Small mutable metadata dirs (delta-indexes, refs, summaries, config, flatport-commit-map.json)
+    if (state_repo / "delta-indexes").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "delta-indexes"), f"{base}/delta-indexes",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--delete",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+    if (state_repo / "refs").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "refs"), f"{base}/refs",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--delete",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+        run_with_retry(
+            [
+                "aws", "s3", "cp",
+                str(state_repo / "refs"), f"{base}/refs",
+                "--recursive",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+    if (state_repo / "summaries").exists():
+        run_with_retry(
+            [
+                "aws", "s3", "sync",
+                str(state_repo / "summaries"), f"{base}/summaries",
+                "--endpoint-url", endpoint_url,
+                "--no-progress",
+                "--cache-control", "public, max-age=300",
+            ],
+            env=env,
+        )
+    if (state_repo / "config").is_file():
+        r2.put_object(state_repo / "config", "config", cache_control="public, max-age=300")
+    commit_map_path = state_repo / COMMIT_MAP_FILENAME
+    if commit_map_path.is_file():
+        r2.put_object(
+            commit_map_path,
+            COMMIT_MAP_FILENAME,
+            cache_control="public, max-age=300",
+            content_type="application/json",
+        )
+
+    # 3. Atomic cutover: summary + summary.idx LAST
+    for fname in ("summary.sig", "summary", "summary.idx.sig", "summary.idx"):
+        fpath = state_repo / fname
+        if fpath.is_file():
+            r2.put_object(fpath, fname, cache_control="public, max-age=60")
 
 
 def update_repo_metadata(
@@ -1187,7 +1731,92 @@ def run_self_test() -> int:
             if p.exists():
                 shutil.rmtree(p)
         verify_repo_integrity(repo, None)
-        print("OSTree self-test passed cleanly.")
+
+        # Verify SPARSE mode end-to-end: strip ALL .filez/.dirtree/.dirmeta + delta parts for unchanged
+        # org.example.Test, keeping ONLY its .commit/.commitmeta + delta superblock + appstream* trees!
+        as_keep_objs: set[str] = set()
+        for as_ref in [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]:
+            as_rev = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", as_ref], text=True).strip()
+            as_keep_objs |= walk_local_commit_objects(repo, as_rev)
+        for p in list((repo / "objects").rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(repo).as_posix()
+            if rel in as_keep_objs or p.suffix in (".commit", ".commitmeta"):
+                continue
+            p.unlink()
+        for p in list((repo / "deltas").rglob("*")):
+            if p.is_file() and p.name != "superblock":
+                p.unlink()
+
+        baseline = _snapshot_repo_object_and_delta_files(repo)
+
+        # No-op skip must STILL work on org.example.Test even with 0 .dirtree/.dirmeta/.filez on disk!
+        noop_sparse = pull_built_repos(
+            repo, [stream_src], [fpr], str(gnupg),
+            source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+        )
+        assert noop_sparse == 0, f"expected sparse no-op skip 0, got {noop_sparse}"
+
+        # Import a brand-new 2nd app (org.example.Two) into the sparse repo and incrementally update metadata
+        two_src = tmp / "two-src-repo"
+        init_repo(two_src)
+        two_tree = tmp / "two-tree"
+        (two_tree / "files" / "share" / "app-info" / "xmls").mkdir(parents=True)
+        two_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<components version="0.8" origin="flatpak">\n'
+            '  <component type="desktop-application">\n'
+            '    <id>org.example.Two.desktop</id>\n'
+            '    <name>App Two</name>\n'
+            '    <summary>Second app</summary>\n'
+            '    <custom><value key="flathub::verification::verified">true</value></custom>\n'
+            '  </component>\n'
+            '</components>\n'
+        ).encode("utf-8")
+        (two_tree / "files" / "share" / "app-info" / "xmls" / "org.example.Two.xml.gz").write_bytes(
+            gzip.compress(two_xml, mtime=0)
+        )
+        (two_tree / "metadata").write_text("[Application]\nname=org.example.Two\n", encoding="utf-8")
+        ref_two = "app/org.example.Two/x86_64/stable"
+        run(["ostree", f"--repo={two_src}", "commit", "-b", ref_two, str(two_tree)])
+
+        sparse_imported: set[str] = set()
+        two_count = pull_built_repos(
+            repo, [two_src], [fpr], str(gnupg),
+            source_generation=22, source_sha="aaaa22", ref_generations=ref_gens,
+            imported_refs=sparse_imported,
+        )
+        assert two_count == 1 and sparse_imported == {ref_two}
+
+        update_repo_metadata_sparse(
+            repo,
+            [fpr],
+            str(gnupg),
+            title="flat test",
+            imported_refs=sparse_imported,
+            deleted_refs=set(),
+            catalog_custom={
+                "org.example.Test": {"FlatPort::tier": "gold", "FlatPort::sandbox": "strict"},
+                "org.example.Two": {"FlatPort::tier": "silver", "FlatPort::sandbox": "disclosed"},
+            },
+            ref_generations=ref_gens,
+        )
+        # Verify BOTH unchanged org.example.Test AND newly imported org.example.Two appear in appstream2/x86_64
+        # with 0 flathub::* keys and correct FlatPort::tier, AND both have static deltas in summary!
+        as2_xml = subprocess.check_output(["ostree", f"--repo={repo}", "cat", "appstream2/x86_64", "/appstream.xml"])
+        assert b"org.example.Test.desktop" in as2_xml, "unchanged app disappeared from incremental AppStream!"
+        assert b"org.example.Two.desktop" in as2_xml, "new app missing from incremental AppStream!"
+        assert b"flathub::" not in as2_xml.lower(), "flathub:: leaked into incremental AppStream!"
+        assert b'<value key="FlatPort::tier">silver</value>' in as2_xml
+        dkeys = read_summary_delta_keys(repo / "summary")
+        rev_one = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        rev_two = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_two], text=True).strip()
+        assert rev_one in dkeys, "unchanged app static delta disappeared from sparse summary!"
+        assert rev_two in dkeys, "new app static delta missing from sparse summary!"
+        new_upload = _snapshot_repo_object_and_delta_files(repo) - baseline
+        assert new_upload, "expected new objects/deltas to upload in sparse diff"
+        print(f"OSTree self-test (full + sparse incremental) passed cleanly ({len(new_upload)} new files in sparse delta).")
     return 0
 
 
@@ -1213,6 +1842,7 @@ def main() -> int:
     parser.add_argument("--catalog-apps-dir", type=Path, default=None, help="Directory containing authoritative apps/*/flatport.json for AppStream FlatPort::* sync (defaults to repo apps/)")
     parser.add_argument("--stream-github-run-id", default="", help="Stream ostree-* artifacts one by one from this GitHub Actions run ID instead of pre-downloading all artifacts at once")
     parser.add_argument("--github-repo", default=os.environ.get("GITHUB_REPOSITORY", ""), help="GitHub owner/repo for --stream-github-run-id")
+    parser.add_argument("--sparse", action="store_true", help="Sparse metadata-only R2 sync & incremental AppStream/delta publish (O(changed apps), zero unchanged .filez downloads)")
     args = parser.parse_args()
 
     if args.self_test:
@@ -1226,8 +1856,12 @@ def main() -> int:
     if not args.state_dir or not gpg_keys:
         parser.error("--state-dir and at least one --gpg-key (or OSTREE_GPG_KEY_ID) are required")
 
+    baseline_files: set[str] = set()
     if args.r2_uri and args.r2_endpoint:
-        sync_from_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+        if args.sparse:
+            baseline_files = sync_sparse_from_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+        else:
+            sync_from_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
 
     pub_keyring = Path(__file__).resolve().parent.parent / "keys" / "signing-keys.pub.gpg"
     had_existing = (args.state_dir / "config").is_file()
@@ -1237,10 +1871,15 @@ def main() -> int:
         # When --resign-all is used for key rotation, skip GPG verification on the old signatures pre-flight.
         preflight_keyring = None if args.resign_all else pub_keyring
         try:
-            verify_repo_integrity(args.state_dir, preflight_keyring)
+            if args.sparse:
+                verify_sparse_repo_integrity(args.state_dir, set(), preflight_keyring)
+            else:
+                verify_repo_integrity(args.state_dir, preflight_keyring)
             if args.r2_uri and args.r2_endpoint:
                 snapshot_metadata_on_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError, RuntimeError):
+            if args.sparse:
+                raise
             if not (args.r2_uri and args.r2_endpoint and restore_latest_snapshot_refs(args.state_dir, args.r2_uri, args.r2_endpoint, preflight_keyring)):
                 raise
             recovered = True
@@ -1249,6 +1888,8 @@ def main() -> int:
 
     ref_generations = load_existing_ref_generations(args.state_dir / COMMIT_MAP_FILENAME)
     mutated = False
+    imported_refs: set[str] = set()
+    deleted_refs: set[str] = set()
     for del_ref in args.delete_ref:
         del_ref = del_ref.strip()
         if not del_ref:
@@ -1256,12 +1897,14 @@ def main() -> int:
         if del_ref in set(list_refs(args.state_dir)):
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", del_ref])
             ref_generations.pop(del_ref, None)
+            deleted_refs.add(del_ref)
             mutated = True
 
     if args.prune_debug:
         debug_refs = [r for r in list_refs(args.state_dir) if r.startswith("runtime/") and ".Debug/" in r]
         for dbg in debug_refs:
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", dbg])
+            deleted_refs.add(dbg)
             mutated = True
         if debug_refs:
             print(f"Pruned {len(debug_refs)} .Debug ref(s) from {args.state_dir}.", flush=True)
@@ -1276,6 +1919,8 @@ def main() -> int:
             cmd.extend(gpg_keys)
             run(cmd)
         print(f"Re-signed {len(app_refs)} existing ref(s) with {len(gpg_keys)} key(s).")
+        # Force commitmeta files to be re-uploaded in sparse mode after re-signing
+        baseline_files = {f for f in baseline_files if not f.endswith(".commitmeta")}
         mutated = True
 
     if args.stream_github_run_id:
@@ -1289,6 +1934,7 @@ def main() -> int:
             source_generation=args.source_generation,
             source_sha=args.source_sha,
             ref_generations=ref_generations,
+            imported_refs=imported_refs,
         )
         print(f"Streamed & imported {count} ref(s) into {args.state_dir}")
         if count > 0:
@@ -1304,6 +1950,7 @@ def main() -> int:
             source_generation=args.source_generation,
             source_sha=args.source_sha,
             ref_generations=ref_generations,
+            imported_refs=imported_refs,
         )
         print(f"Imported {count} ref(s) into {args.state_dir}")
         if count > 0:
@@ -1333,21 +1980,35 @@ def main() -> int:
 
     apps_dir = args.catalog_apps_dir or (Path(__file__).resolve().parent.parent / "apps")
     catalog_custom = load_catalog_flatport_custom(apps_dir)
-    update_repo_metadata(
-        args.state_dir,
-        gpg_keys,
-        args.gpg_homedir,
-        args.prune_depth,
-        args.title,
-        pub_keyring,
-        catalog_custom=catalog_custom,
-        ref_generations=ref_generations,
-    )
-
-    if args.r2_uri and args.r2_endpoint:
-        upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
-        if args.clean:
-            clean_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+    if args.sparse:
+        update_repo_metadata_sparse(
+            args.state_dir,
+            gpg_keys,
+            args.gpg_homedir,
+            args.title,
+            imported_refs=imported_refs,
+            deleted_refs=deleted_refs,
+            pub_keyring=pub_keyring,
+            catalog_custom=catalog_custom,
+            ref_generations=ref_generations,
+        )
+        if args.r2_uri and args.r2_endpoint:
+            upload_atomic_sparse_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint, baseline_files)
+    else:
+        update_repo_metadata(
+            args.state_dir,
+            gpg_keys,
+            args.gpg_homedir,
+            args.prune_depth,
+            args.title,
+            pub_keyring,
+            catalog_custom=catalog_custom,
+            ref_generations=ref_generations,
+        )
+        if args.r2_uri and args.r2_endpoint:
+            upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
+            if args.clean:
+                clean_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
 
     return 0
 
