@@ -106,6 +106,15 @@ modules:
       - npm ci --offline --cache=/run/build/openscreen/flatpak-node/npm-cache
       - |
         set -euo pipefail
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("thirdparty-src/whisper/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp")
+        src = p.read_text(encoding="utf-8")
+        old = "    compile_count_guard slot = acquire_compile_slot();\n    compiles.push_back(std::async("
+        new = "    if (compiles.size() >= 16) { for (auto &f : compiles) f.get(); compiles.clear(); }\n    compile_count_guard slot = acquire_compile_slot();\n    compiles.push_back(std::async("
+        assert old in src, "vulkan-shaders-gen.cpp patch target not found"
+        p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        PY
         ARCH_TAG=$(node -p 'process.arch === "arm64" ? "linux-arm64" : "linux-x64"')
         OUT_DIR="$PWD/electron/native/bin/$ARCH_TAG"
         mkdir -p "$OUT_DIR"
@@ -115,7 +124,7 @@ modules:
           -DFETCHCONTENT_SOURCE_DIR_WHISPER="$PWD/thirdparty-src/whisper" \
           -DFETCHCONTENT_SOURCE_DIR_HTTPLIB="$PWD/thirdparty-src/httplib" \
           -DFETCHCONTENT_SOURCE_DIR_JSON="$PWD/thirdparty-src/json"
-        cmake --build build-whisper --config Release -j1
+        cmake --build build-whisper --config Release -j2
         cp -P build-whisper/whisper-stt-server "$OUT_DIR/"
         for lib_dir in build-whisper/bin build-whisper; do
           if [ -d "$lib_dir" ]; then
