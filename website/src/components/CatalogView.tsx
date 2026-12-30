@@ -116,12 +116,11 @@ const StatValue = tiwi.span`
 `;
 
 const CatalogLayout = tiwi.div`
-  mt-4 grid grid-cols-1 items-start gap-4
-  lg:mt-5 lg:grid-cols-[12.75rem_minmax(0,1fr)] lg:gap-5
+  mt-4 space-y-3 sm:mt-5
 `;
 
 const SearchRow = tiwi.div`
-  flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5
+  flex flex-wrap items-center gap-x-3 gap-y-2.5
 `;
 
 const SearchBox = tiwi.div`
@@ -140,16 +139,16 @@ const ClearSearch = tiwi(ButtonBase)`
 `;
 
 const FilterGroup = tiwi.div`
-  flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] text-muted
-  mt-2 lg:flex-col lg:items-stretch lg:border-t lg:border-rule lg:pt-2
+  flex flex-wrap items-center gap-2 text-xs text-muted
 `;
 
 const FilterToggle = tiwi(ButtonBase)`
-  gap-2 rounded-md py-2 font-medium hover:text-ink aria-pressed:text-accent
-  lg:justify-start! lg:px-2.5 lg:hover:bg-wash [&>svg]:shrink-0 after:shrink-0
-  after:ml-auto after:h-4 after:w-6 after:rounded-full after:bg-stone-300 dark:after:bg-zinc-600
-  after:[background-image:radial-gradient(circle_at_8px_center,white_5px,transparent_6px)]
-  aria-pressed:after:bg-coral-600 dark:aria-pressed:after:bg-coral-600 aria-pressed:after:rotate-180
+  h-9.5 gap-2 rounded-[8px] bg-panel shadow-[var(--surface-shadow)] px-3 font-medium text-muted
+  hover:text-ink aria-pressed:bg-coral-50 aria-pressed:text-accent dark:aria-pressed:bg-coral-500/15
+  [&>svg]:shrink-0 after:shrink-0
+  after:h-3.5 after:w-6 after:rounded-full after:bg-stone-300 dark:after:bg-zinc-600
+  after:[background-image:radial-gradient(circle_at_7px_center,white_4.5px,transparent_5.5px)]
+  aria-pressed:after:bg-coral-600 dark:aria-pressed:after:bg-coral-500 aria-pressed:after:rotate-180
 `;
 
 interface CatalogFilterLinkProps {
@@ -220,8 +219,8 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({target, search, active, 
 
 const CategoryBar = tiwi.div`
   category-list
-  flex gap-1 overflow-x-auto py-1 max-lg:-mx-5 max-lg:px-5
-  lg:flex-col lg:overflow-visible lg:py-0
+  flex items-center gap-1.5 overflow-x-auto py-0.5 max-lg:-mx-5 max-lg:px-5
+  lg:flex-wrap lg:overflow-visible
 `;
 
 const TierBar = tiwi.div`
@@ -518,29 +517,53 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
       </Hero>
 
       <CatalogLayout>
-        <aside className="min-w-0 lg:sticky lg:top-[4.5rem] lg:surface lg:p-2 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto">
-          <CategoryBar ref={categoryBar}>
-            <CatalogFilterLink
-              target={allCategoriesTarget}
-              search={cleanSearch}
-              active={resolvedCategory === "all"}
-            >
-              <LayoutGrid size={17} className="text-coral-600 dark:text-coral-500" />
-              <Trans>All Categories</Trans>
-            </CatalogFilterLink>
-            {categories.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat] ?? Monitor;
-              const slug = toCategorySlug(cat);
-              const target = buildCatalogLinkTarget(slug, activeTier);
-              const isActive = resolvedCategory === cat;
+        <SearchRow>
+          <SearchBox>
+            <Search
+              size={15}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
+            />
+            <SearchInput
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+            />
+            {query ? (
+              <ClearSearch onClick={() => setQuery("")} aria-label={t`Clear search`}>
+                <X size={14} />
+              </ClearSearch>
+            ) : null}
+          </SearchBox>
+
+          <TierBar>
+            {(
+              [
+                ["all", t`All`, stats.total],
+                ["gold", i18n._(TIER_LABELS.gold), stats.gold],
+                ["silver", i18n._(TIER_LABELS.silver), stats.silver],
+                ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
+              ] as const
+            ).map(([key, label, count]) => {
+              const target = buildCatalogLinkTarget(
+                activeCategorySlug,
+                key === "all" ? null : key,
+              );
+              const isActive = tierFilter === key;
               return (
-                <CatalogFilterLink key={cat} target={target} search={cleanSearch} active={isActive}>
-                  <Icon size={17} className={CATEGORY_COLORS[cat]} />
-                  {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
+                <CatalogFilterLink
+                  key={key}
+                  target={target}
+                  search={cleanSearch}
+                  active={isActive}
+                >
+                  {label} <span>{count}</span>
                 </CatalogFilterLink>
               );
             })}
-          </CategoryBar>
+          </TierBar>
+
           <FilterGroup>
             <FilterToggle onClick={toggleArmOnly} aria-pressed={armOnly}>
               <Cpu size={13} />
@@ -556,55 +579,32 @@ export const CatalogView: FC<CatalogViewProps> = ({data, initialCategory, initia
               </FilterToggle>
             ) : null}
           </FilterGroup>
-        </aside>
-        <div className="min-w-0">
-          <SearchRow>
-            <SearchBox>
-              <Search
-                size={16}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
-              />
-              <SearchInput
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-              />
-              {query ? (
-                <ClearSearch onClick={() => setQuery("")} aria-label={t`Clear search`}>
-                  <X size={14} />
-                </ClearSearch>
-              ) : null}
-            </SearchBox>
+        </SearchRow>
 
-            <TierBar>
-              {(
-                [
-                  ["all", t`All`, stats.total],
-                  ["gold", i18n._(TIER_LABELS.gold), stats.gold],
-                  ["silver", i18n._(TIER_LABELS.silver), stats.silver],
-                  ["compatible", i18n._(TIER_LABELS.compatible), stats.compatible],
-                ] as const
-              ).map(([key, label, count]) => {
-                const target = buildCatalogLinkTarget(
-                  activeCategorySlug,
-                  key === "all" ? null : key,
-                );
-                const isActive = tierFilter === key;
-                return (
-                  <CatalogFilterLink
-                    key={key}
-                    target={target}
-                    search={cleanSearch}
-                    active={isActive}
-                  >
-                    {label} <span>{count}</span>
-                  </CatalogFilterLink>
-                );
-              })}
-            </TierBar>
-          </SearchRow>
+        <CategoryBar ref={categoryBar}>
+          <CatalogFilterLink
+            target={allCategoriesTarget}
+            search={cleanSearch}
+            active={resolvedCategory === "all"}
+          >
+            <LayoutGrid size={15} className="text-coral-600 dark:text-coral-500" />
+            <Trans>All Categories</Trans>
+          </CatalogFilterLink>
+          {categories.map((cat) => {
+            const Icon = CATEGORY_ICONS[cat] ?? Monitor;
+            const slug = toCategorySlug(cat);
+            const target = buildCatalogLinkTarget(slug, activeTier);
+            const isActive = resolvedCategory === cat;
+            return (
+              <CatalogFilterLink key={cat} target={target} search={cleanSearch} active={isActive}>
+                <Icon size={15} className={CATEGORY_COLORS[cat]} />
+                {CATEGORY_LABELS[cat] ? i18n._(CATEGORY_LABELS[cat]) : cat}
+              </CatalogFilterLink>
+            );
+          })}
+        </CategoryBar>
+
+        <div className="min-w-0">
 
           {!hasFilters && recentlyUpdatedApps.length > 0 ? (
             <DiscoverySection aria-label={t`Recently Updated`}>
