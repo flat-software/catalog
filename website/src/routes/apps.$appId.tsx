@@ -142,7 +142,7 @@ const AppSummary = tiwi.p`
 
 const MetaBar = tiwi.div`
   flex flex-wrap items-center gap-2 rounded-b-[10px] bg-(--well)/75 px-4 py-3 sm:px-6
-  text-xs font-medium
+  text-xs font-medium select-none
   [&>*]:inline-flex [&>*]:items-center [&>*]:gap-1.5 [&>*]:rounded-[6px]
   [&>*]:bg-panel/95 [&>*]:dark:bg-white/[0.07] [&>*]:px-2.5 [&>*]:py-1
   [&>*]:text-zinc-700 [&>*]:dark:text-zinc-200
