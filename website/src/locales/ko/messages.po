@@ -23,11 +23,11 @@ msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {결과 #건}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1212
+#: src/routes/apps.$appId.tsx:1268
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {이전 버전 #개 더 보기}}"
 
-#: src/routes/apps.$appId.tsx:1710
+#: src/routes/apps.$appId.tsx:1784
 msgid "{appName} Age Rating"
 msgstr "{appName} 연령 등급"
 
@@ -39,11 +39,11 @@ msgstr "{appName} 권장 연령은 {age}입니다"
 msgid "{appName} is suitable for all ages"
 msgstr "{appName}은(는) 모든 연령에 적합합니다"
 
-#: src/routes/apps.$appId.tsx:1654
+#: src/routes/apps.$appId.tsx:1728
 msgid "{appName} Languages"
 msgstr "{appName} 지원 언어"
 
-#: src/routes/apps.$appId.tsx:1785
+#: src/routes/apps.$appId.tsx:1859
 msgid "{appName} License"
 msgstr "{appName} 라이선스"
 
@@ -59,24 +59,24 @@ msgstr "최근 30일간 {count}회 출시"
 msgid "{count} releases in 90 days"
 msgstr "최근 90일간 {count}회 출시"
 
-#: src/routes/apps.$appId.tsx:688
+#: src/routes/apps.$appId.tsx:739
 msgid "{downloadSizeFormatted} download"
 msgstr "다운로드 {downloadSizeFormatted}"
 
-#: src/routes/apps.$appId.tsx:809
+#: src/routes/apps.$appId.tsx:865
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, other {앱 #개 포함}}"
 
-#: src/routes/apps.$appId.tsx:865
+#: src/routes/apps.$appId.tsx:921
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact}회 설치 / 30일"
 
 #: src/components/AppCard.tsx:293
-#: src/routes/apps.$appId.tsx:862
+#: src/routes/apps.$appId.tsx:918
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "최근 30일간 {installsFormatted}회 설치"
 
-#: src/routes/apps.$appId.tsx:1493
+#: src/routes/apps.$appId.tsx:1567
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {#개 언어}}"
 
@@ -97,7 +97,7 @@ msgstr "/년"
 msgid "A–Z"
 msgstr "이름순 (A–Z)"
 
-#: src/routes/apps.$appId.tsx:1052
+#: src/routes/apps.$appId.tsx:1108
 msgid "About {appName}"
 msgstr "{appName} 소개"
 
@@ -127,8 +127,8 @@ msgstr "저장소 추가"
 msgid "Add the Flatport repository"
 msgstr "Flatport 저장소 추가"
 
-#: src/routes/apps.$appId.tsx:1389
-#: src/routes/apps.$appId.tsx:1503
+#: src/routes/apps.$appId.tsx:1450
+#: src/routes/apps.$appId.tsx:1577
 msgid "Age rating"
 msgstr "연령 등급"
 
@@ -156,11 +156,11 @@ msgstr "앱이 표준 시스템 카메라 권한 요청을 지원하기 전까�
 msgid "App ID copied"
 msgstr "App ID를 복사했습니다"
 
-#: src/routes/apps.$appId.tsx:1667
+#: src/routes/apps.$appId.tsx:1741
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "이 패키지에 포함된 앱 인터페이스 언어({languagesCount}개)입니다."
 
-#: src/routes/apps.$appId.tsx:1305
+#: src/routes/apps.$appId.tsx:1361
 msgid "Approved by the app's developer"
 msgstr "앱 개발자의 공식 승인을 받았습니다"
 
@@ -176,7 +176,7 @@ msgstr "{pubName}의 앱"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "앱은 컴퓨터 전체나 홈 폴더에 대한 포괄적 접근 없이 안전하게 격리됩니다. 개발자 명령 실행 등 추가 권한이 필요한 경우 앱 페이지에 명확히 표시됩니다."
 
-#: src/routes/apps.$appId.tsx:1428
+#: src/routes/apps.$appId.tsx:1492
 msgid "Architectures"
 msgstr "지원 아키텍처"
 
@@ -196,11 +196,11 @@ msgstr "{appName}의 자동 빌드 검증, SBOM 및 출처 증명 정보입니�
 msgid "Automatic, unified updates"
 msgstr "통합 자동 업데이트"
 
-#: src/routes/apps.$appId.tsx:718
+#: src/routes/apps.$appId.tsx:774
 msgid "Back to Catalog"
 msgstr "카탈로그로 돌아가기"
 
-#: src/routes/apps.$appId.tsx:1767
+#: src/routes/apps.$appId.tsx:1841
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Linux 자녀 보호 기능에서 사용하는 표준 OARS 1.1 메타데이터를 기반으로 합니다."
 
@@ -208,11 +208,11 @@ msgstr "Linux 자녀 보호 기능에서 사용하는 표준 OARS 1.1 메타데�
 msgid "Before any app receives a Gold, Silver, or Compatible badge, it passes our automated security and quality checks."
 msgstr "모든 앱은 골드, 실버 또는 호환 배지를 받기 전에 자동화된 보안 및 품질 검사를 통과해야 합니다."
 
-#: src/lib/contentRating.ts:147
+#: src/lib/contentRating.ts:153
 msgid "Blood and combat injuries"
 msgstr "출혈 및 전투 부상 묘사"
 
-#: src/lib/contentRating.ts:186
+#: src/lib/contentRating.ts:192
 msgid "Brief artistic or non-sexual nudity"
 msgstr "짧은 예술적 또는 비성적 노출"
 
@@ -221,7 +221,7 @@ msgstr "짧은 예술적 또는 비성적 노출"
 msgid "Browse all {totalCount} apps"
 msgstr "전체 앱 {totalCount}개 둘러보기"
 
-#: src/routes/apps.$appId.tsx:1628
+#: src/routes/apps.$appId.tsx:1702
 msgid "Browse full catalog →"
 msgstr "전체 카탈로그 보기 →"
 
@@ -230,7 +230,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Flatport에 앱을 제공하는 독립 개발자, 오픈소스 팀, 기업을 둘러보세요."
 
 #: src/components/BuildReportModal.tsx:238
-#: src/routes/apps.$appId.tsx:1581
+#: src/routes/apps.$appId.tsx:1655
 msgid "Build & security report"
 msgstr "빌드 및 보안 리포트"
 
@@ -250,7 +250,7 @@ msgstr "공개된 오픈소스 코드에서 투명하게 빌드"
 msgid "Built-in safety standards across all tiers"
 msgstr "모든 등급에 적용되는 기본 안전 기준"
 
-#: src/routes/apps.$appId.tsx:773
+#: src/routes/apps.$appId.tsx:829
 msgid "by"
 msgstr "개발:"
 
@@ -258,7 +258,7 @@ msgstr "개발:"
 msgid "Can run commands and developer tools outside its sandbox, such as local compilers, Git, or terminals."
 msgstr "로컬 컴파일러, Git, 터미널 등 격리 환경 밖의 명령과 개발 도구를 실행할 수 있습니다."
 
-#: src/lib/contentRating.ts:132
+#: src/lib/contentRating.ts:138
 msgid "Cartoon violence"
 msgstr "만화적 폭력 표현"
 
@@ -285,12 +285,12 @@ msgstr "검색어 지우기"
 #: src/components/InstallSplitButton.tsx:416
 #: src/components/SearchModal.tsx:578
 #: src/components/SearchModal.tsx:758
-#: src/routes/apps.$appId.tsx:1658
-#: src/routes/apps.$appId.tsx:1698
-#: src/routes/apps.$appId.tsx:1714
-#: src/routes/apps.$appId.tsx:1773
-#: src/routes/apps.$appId.tsx:1789
-#: src/routes/apps.$appId.tsx:1896
+#: src/routes/apps.$appId.tsx:1732
+#: src/routes/apps.$appId.tsx:1772
+#: src/routes/apps.$appId.tsx:1788
+#: src/routes/apps.$appId.tsx:1847
+#: src/routes/apps.$appId.tsx:1863
+#: src/routes/apps.$appId.tsx:1970
 #: src/routes/publishers.$slug.tsx:334
 #: src/routes/publishers.$slug.tsx:403
 msgid "Close"
@@ -316,28 +316,28 @@ msgstr "호환"
 msgid "Compatible apps use legacy display compatibility (XWayland) or specialized hardware access while full support for modern Linux displays is still in progress."
 msgstr "호환 등급 앱은 최신 Linux 디스플레이 완전 지원이 진행되는 동안 기존 디스플레이 호환 모드(XWayland)나 특수 하드웨어 접근 방식을 사용합니다."
 
-#: src/lib/contentRating.ts:125
+#: src/lib/contentRating.ts:131
 msgid "Contains no advertising or monetary transactions"
 msgstr "광고나 금전 거래가 없습니다"
 
-#: src/lib/contentRating.ts:117
+#: src/lib/contentRating.ts:121
 msgid "Contains no profanity or vulgar language"
 msgstr "욕설이나 비속어가 없습니다"
 
-#: src/lib/contentRating.ts:109
+#: src/lib/contentRating.ts:111
 msgid "Contains no references to drugs, alcohol, or tobacco"
 msgstr "약물, 음주 또는 흡연 관련 내용이 없습니다"
 
-#: src/lib/contentRating.ts:113
+#: src/lib/contentRating.ts:116
 msgid "Contains no sexual content or nudity"
 msgstr "성적 콘텐츠나 노출이 없습니다"
 
-#: src/lib/contentRating.ts:105
+#: src/lib/contentRating.ts:106
 msgid "Contains no violence"
 msgstr "폭력적인 내용이 없습니다"
 
-#: src/routes/apps.$appId.tsx:843
-#: src/routes/apps.$appId.tsx:1458
+#: src/routes/apps.$appId.tsx:899
+#: src/routes/apps.$appId.tsx:1535
 msgid "Controller"
 msgstr "컨트롤러"
 
@@ -374,7 +374,7 @@ msgstr "설치 명령 복사"
 msgid "Copy run command"
 msgstr "실행 명령 복사"
 
-#: src/lib/contentRating.ts:221
+#: src/lib/contentRating.ts:227
 msgid "Crude or slapstick humor"
 msgstr "거칠거나 슬랩스틱한 유머"
 
@@ -387,35 +387,35 @@ msgstr "현재 사용자만 (--user)"
 msgid "Dark background"
 msgstr "어두운 배경"
 
-#: src/lib/contentRating.ts:207
+#: src/lib/contentRating.ts:213
 msgid "Depictions of adultery"
 msgstr "불륜 묘사"
 
-#: src/lib/contentRating.ts:157
+#: src/lib/contentRating.ts:163
 msgid "Depictions of desecration"
 msgstr "모독적 행위 묘사"
 
-#: src/lib/contentRating.ts:227
+#: src/lib/contentRating.ts:233
 msgid "Depictions of discrimination"
 msgstr "차별 묘사"
 
-#: src/lib/contentRating.ts:167
+#: src/lib/contentRating.ts:173
 msgid "Depictions of human or animal sacrifice"
 msgstr "인간 또는 동물 희생 제의 묘사"
 
-#: src/lib/contentRating.ts:202
+#: src/lib/contentRating.ts:208
 msgid "Depictions of prostitution"
 msgstr "성매매 묘사"
 
-#: src/lib/contentRating.ts:197
+#: src/lib/contentRating.ts:203
 msgid "Depictions of same-sex relationships"
 msgstr "동성 관계 묘사"
 
-#: src/lib/contentRating.ts:152
+#: src/lib/contentRating.ts:158
 msgid "Depictions of sexual violence"
 msgstr "성폭력 묘사"
 
-#: src/lib/contentRating.ts:162
+#: src/lib/contentRating.ts:168
 msgid "Depictions of slavery"
 msgstr "노예제 묘사"
 
@@ -427,7 +427,7 @@ msgstr "디자인 및 사진"
 msgid "Desktop Apps"
 msgstr "데스크톱 앱"
 
-#: src/routes/apps.$appId.tsx:1396
+#: src/routes/apps.$appId.tsx:1454
 msgid "Details"
 msgstr "자세히"
 
@@ -437,9 +437,9 @@ msgstr "USB로 연결된 물리적 하드웨어 라이선스 키를 인식해 �
 
 #: src/components/AppCard.tsx:247
 #: src/components/AppCard.tsx:248
-#: src/routes/apps.$appId.tsx:760
-#: src/routes/apps.$appId.tsx:761
-#: src/routes/apps.$appId.tsx:766
+#: src/routes/apps.$appId.tsx:816
+#: src/routes/apps.$appId.tsx:817
+#: src/routes/apps.$appId.tsx:822
 msgid "Developer Approved"
 msgstr "개발자 승인"
 
@@ -475,28 +475,28 @@ msgstr "설치 시 공식 앱을 다운로드하고 암호화 서명 검증"
 msgid "Downloads the official app from its developer during install and checks its digital fingerprint to verify it hasn't been altered."
 msgstr "설치 시 개발사로부터 공식 앱을 직접 다운로드하고 디지털 지문을 대조해 변조 여부를 검증합니다."
 
-#: src/lib/contentRating.ts:108
+#: src/lib/contentRating.ts:109
 msgid "Drugs"
 msgstr "약물 및 음주"
 
-#: src/routes/apps.$appId.tsx:1587
+#: src/routes/apps.$appId.tsx:1661
 #: src/routes/publishers.$slug.tsx:299
 msgid "Embed badge"
 msgstr "배지 삽입"
 
-#: src/lib/contentRating.ts:173
+#: src/lib/contentRating.ts:179
 msgid "Encouragement of alcohol use"
 msgstr "음주 조장"
 
-#: src/lib/contentRating.ts:178
+#: src/lib/contentRating.ts:184
 msgid "Encouragement of illicit drug use"
 msgstr "불법 약물 사용 조장"
 
-#: src/lib/contentRating.ts:183
+#: src/lib/contentRating.ts:189
 msgid "Encouragement of tobacco use"
 msgstr "흡연 조장"
 
-#: src/routes/apps.$appId.tsx:1491
+#: src/routes/apps.$appId.tsx:1565
 msgid "English only"
 msgstr "영어만 지원"
 
@@ -537,23 +537,23 @@ msgstr "모든 등급 배지는 자체 신고가 아닌 실제 Linux 컴퓨터�
 msgid "Example: install Helium Browser"
 msgstr "예시: Helium Browser 설치"
 
-#: src/lib/contentRating.ts:203
+#: src/lib/contentRating.ts:209
 msgid "Explicit depictions of prostitution"
 msgstr "노골적인 성매매 묘사"
 
-#: src/lib/contentRating.ts:188
+#: src/lib/contentRating.ts:194
 msgid "Explicit nudity"
 msgstr "노골적인 노출"
 
-#: src/lib/contentRating.ts:193
+#: src/lib/contentRating.ts:199
 msgid "Explicit sexual themes"
 msgstr "노골적인 성적 주제"
 
-#: src/lib/contentRating.ts:213
+#: src/lib/contentRating.ts:219
 msgid "Explicitly sexualized appearance"
 msgstr "노골적으로 성적인 외형 표현"
 
-#: src/lib/contentRating.ts:137
+#: src/lib/contentRating.ts:143
 msgid "Fantasy violence"
 msgstr "판타지 폭력 표현"
 
@@ -571,15 +571,15 @@ msgstr "추천 앱"
 msgid "First time? Add Flatport remote"
 msgstr "처음이신가요? Flatport 저장소 추가"
 
-#: src/routes/apps.$appId.tsx:1016
+#: src/routes/apps.$appId.tsx:1072
 msgid "Free"
 msgstr "무료"
 
-#: src/lib/contentRating.ts:133
+#: src/lib/contentRating.ts:139
 msgid "Frequent cartoon violence"
 msgstr "빈번한 만화적 폭력 표현"
 
-#: src/lib/contentRating.ts:268
+#: src/lib/contentRating.ts:274
 msgid "Frequent or targeted advertisements"
 msgstr "빈번하거나 맞춤형인 광고"
 
@@ -612,28 +612,28 @@ msgstr "골드 등급 앱은 최신 Linux 디스플레이에서 선명하게 표
 msgid "GPU Hardware Access"
 msgstr "GPU 하드웨어 접근"
 
-#: src/lib/contentRating.ts:148
+#: src/lib/contentRating.ts:154
 msgid "Graphic blood and gore"
 msgstr "노골적인 출혈 및 잔혹한 묘사"
 
-#: src/lib/contentRating.ts:168
+#: src/lib/contentRating.ts:174
 msgid "Graphic depictions of human or animal sacrifice"
 msgstr "잔혹한 인간 또는 동물 희생 제의 묘사"
 
-#: src/lib/contentRating.ts:153
+#: src/lib/contentRating.ts:159
 msgid "Graphic depictions of sexual violence"
 msgstr "노골적인 성폭력 묘사"
 
-#: src/routes/apps.$appId.tsx:1103
+#: src/routes/apps.$appId.tsx:1159
 msgid "Graphics"
 msgstr "그래픽"
 
-#: src/routes/apps.$appId.tsx:851
-#: src/routes/apps.$appId.tsx:1469
+#: src/routes/apps.$appId.tsx:907
+#: src/routes/apps.$appId.tsx:1543
 msgid "Graphics tablet"
 msgstr "그래픽 태블릿"
 
-#: src/routes/apps.$appId.tsx:1253
+#: src/routes/apps.$appId.tsx:1309
 msgid "Hardware-tested by Flatport"
 msgstr "Flatport 실기기 테스트 완료"
 
@@ -657,17 +657,21 @@ msgstr "파일마다 확인을 요청하는 대신 사진 폴더에 지속적으
 msgid "Has ongoing read and write access to your Videos folder instead of asking file by file."
 msgstr "파일마다 확인을 요청하는 대신 동영상 폴더에 지속적으로 읽기 및 쓰기 접근 권한을 가집니다."
 
-#: src/routes/apps.$appId.tsx:1210
+#: src/routes/apps.$appId.tsx:1266
 msgid "Hide older releases"
 msgstr "이전 버전 접기"
 
-#: src/lib/contentRating.ts:156
+#: src/lib/contentRating.ts:162
 msgid "Historical references to conflict"
 msgstr "역사적 분쟁에 대한 언급"
 
-#: src/lib/contentRating.ts:161
+#: src/lib/contentRating.ts:167
 msgid "Historical references to slavery"
 msgstr "노예제에 대한 역사적 언급"
+
+#: src/routes/apps.$appId.tsx:1436
+msgid "How Flatport tiers work →"
+msgstr "Flatport 등급 안내 →"
 
 #: src/components/CatalogView.tsx:802
 msgid "How tiers work"
@@ -677,7 +681,7 @@ msgstr "등급 기준 보기"
 msgid "HTML"
 msgstr "HTML"
 
-#: src/lib/contentRating.ts:267
+#: src/lib/contentRating.ts:273
 msgid "In-app advertisements"
 msgstr "앱 내 광고"
 
@@ -687,7 +691,7 @@ msgstr "앱 내 광고"
 msgid "In-app purchases"
 msgstr "인앱 결제"
 
-#: src/lib/contentRating.ts:258
+#: src/lib/contentRating.ts:264
 msgid "In-app purchases or digital storefront"
 msgstr "인앱 결제 또는 디지털 스토어"
 
@@ -695,7 +699,7 @@ msgstr "인앱 결제 또는 디지털 스토어"
 msgid "Inactive"
 msgstr "비활성"
 
-#: src/routes/apps.$appId.tsx:934
+#: src/routes/apps.$appId.tsx:990
 msgid "Included in this package"
 msgstr "이 패키지에 포함된 앱"
 
@@ -707,7 +711,7 @@ msgstr "모든 앱 공통"
 msgid "Infrequent"
 msgstr "드문 업데이트"
 
-#: src/routes/apps.$appId.tsx:1447
+#: src/routes/apps.$appId.tsx:1511
 msgid "Input"
 msgstr "입력 장치"
 
@@ -752,20 +756,20 @@ msgstr "Flatport 설치"
 msgid "Install for your account without administrator privileges."
 msgstr "관리자 권한 없이 현재 계정에만 설치합니다."
 
-#: src/routes/apps.$appId.tsx:1354
+#: src/routes/apps.$appId.tsx:1410
 msgid "Install Notes"
 msgstr "설치 참고 사항"
 
 #: src/components/BuildReportModal.tsx:370
-#: src/routes/apps.$appId.tsx:1437
+#: src/routes/apps.$appId.tsx:1501
 msgid "Install size"
 msgstr "설치 크기"
 
-#: src/routes/apps.$appId.tsx:942
+#: src/routes/apps.$appId.tsx:998
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "{appName}을(를) 설치하면 아래 앱 {includedCount}개가 앱 런처에 추가됩니다."
 
-#: src/routes/apps.$appId.tsx:940
+#: src/routes/apps.$appId.tsx:996
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "{appName}을(를) 설치하면 이 앱이 앱 런처에 추가됩니다."
 
@@ -777,27 +781,27 @@ msgstr "성인(18세 이상) 대상입니다."
 msgid "Intense"
 msgstr "강함"
 
-#: src/lib/contentRating.ts:208
+#: src/lib/contentRating.ts:214
 msgid "Intense depictions of adultery"
 msgstr "강한 불륜 묘사"
 
-#: src/lib/contentRating.ts:158
+#: src/lib/contentRating.ts:164
 msgid "Intense depictions of desecration"
 msgstr "강한 모독적 행위 묘사"
 
-#: src/lib/contentRating.ts:198
+#: src/lib/contentRating.ts:204
 msgid "Intense depictions of same-sex relationships"
 msgstr "동성 관계의 강한 묘사"
 
-#: src/lib/contentRating.ts:163
+#: src/lib/contentRating.ts:169
 msgid "Intense depictions of slavery"
 msgstr "수위 높은 노예제 묘사"
 
-#: src/lib/contentRating.ts:138
+#: src/lib/contentRating.ts:144
 msgid "Intense fantasy violence"
 msgstr "강한 판타지 폭력 표현"
 
-#: src/lib/contentRating.ts:143
+#: src/lib/contentRating.ts:149
 msgid "Intense realistic violence"
 msgstr "강한 사실적 폭력 표현"
 
@@ -805,7 +809,7 @@ msgstr "강한 사실적 폭력 표현"
 msgid "Internet & Mail"
 msgstr "인터넷 및 메일"
 
-#: src/routes/apps.$appId.tsx:1281
+#: src/routes/apps.$appId.tsx:1337
 msgid "Isolated sandbox, plus direct access to the specific items listed below"
 msgstr "격리된 샌드박스 환경이며 아래에 명시된 항목에 직접 접근"
 
@@ -813,19 +817,20 @@ msgstr "격리된 샌드박스 환경이며 아래에 명시된 항목에 직접
 msgid "Issues"
 msgstr "문제 발견"
 
+#: src/routes/apps.$appId.tsx:1516
+#: src/routes/apps.$appId.tsx:1519
+msgid "Keyboard"
+msgstr "키보드"
+
 #: src/components/Header.tsx:252
 msgid "Language"
 msgstr "언어"
 
-#: src/routes/apps.$appId.tsx:1480
+#: src/routes/apps.$appId.tsx:1554
 msgid "Languages"
 msgstr "지원 언어"
 
-#: src/routes/apps.$appId.tsx:1380
-msgid "Learn how Gold, Silver & Compatible tiers work →"
-msgstr "골드·실버·호환 등급 안내 →"
-
-#: src/routes/apps.$appId.tsx:1520
+#: src/routes/apps.$appId.tsx:1594
 msgid "License"
 msgstr "라이선스"
 
@@ -833,11 +838,11 @@ msgstr "라이선스"
 msgid "Light background"
 msgstr "밝은 배경"
 
-#: src/lib/contentRating.ts:231
+#: src/lib/contentRating.ts:237
 msgid "Limited online chat"
 msgstr "제한된 온라인 채팅"
 
-#: src/lib/contentRating.ts:236
+#: src/lib/contentRating.ts:242
 msgid "Limited voice chat"
 msgstr "제한된 음성 채팅"
 
@@ -849,7 +854,7 @@ msgstr "더 보기"
 msgid "Markdown (GitHub README)"
 msgstr "Markdown (GitHub README)"
 
-#: src/lib/contentRating.ts:223
+#: src/lib/contentRating.ts:229
 msgid "Mature or explicit humor"
 msgstr "성인용 또는 노골적인 유머"
 
@@ -861,7 +866,7 @@ msgstr "미디어"
 msgid "Media Folders"
 msgstr "미디어 폴더"
 
-#: src/routes/apps.$appId.tsx:1095
+#: src/routes/apps.$appId.tsx:1151
 msgid "Memory"
 msgstr "메모리"
 
@@ -869,39 +874,39 @@ msgstr "메모리"
 msgid "Mild"
 msgstr "약함"
 
-#: src/lib/contentRating.ts:131
+#: src/lib/contentRating.ts:137
 msgid "Mild cartoon violence"
 msgstr "경미한 만화적 폭력 표현"
 
-#: src/lib/contentRating.ts:146
+#: src/lib/contentRating.ts:152
 msgid "Mild depictions of injury or blood"
 msgstr "경미한 부상 또는 출혈 묘사"
 
-#: src/lib/contentRating.ts:136
+#: src/lib/contentRating.ts:142
 msgid "Mild fantasy violence"
 msgstr "경미한 판타지 폭력 표현"
 
-#: src/lib/contentRating.ts:216
+#: src/lib/contentRating.ts:222
 msgid "Mild language"
 msgstr "경미한 비속어"
 
-#: src/lib/contentRating.ts:141
+#: src/lib/contentRating.ts:147
 msgid "Mild realistic violence"
 msgstr "경미한 사실적 폭력 표현"
 
-#: src/lib/contentRating.ts:226
+#: src/lib/contentRating.ts:232
 msgid "Mild references to discrimination"
 msgstr "차별에 대한 경미한 언급"
 
-#: src/lib/contentRating.ts:211
+#: src/lib/contentRating.ts:217
 msgid "Mild suggestive outfits or appearance"
 msgstr "약간 선정적인 의상 또는 외형"
 
-#: src/lib/contentRating.ts:191
+#: src/lib/contentRating.ts:197
 msgid "Mild suggestive themes"
 msgstr "경미한 선정적 주제"
 
-#: src/routes/apps.$appId.tsx:1078
+#: src/routes/apps.$appId.tsx:1134
 msgid "Minimum"
 msgstr "최소 사양"
 
@@ -909,19 +914,19 @@ msgstr "최소 사양"
 msgid "Moderate"
 msgstr "보통"
 
-#: src/lib/contentRating.ts:217
+#: src/lib/contentRating.ts:223
 msgid "Moderate profanity"
 msgstr "중간 수준의 욕설"
 
-#: src/lib/contentRating.ts:232
+#: src/lib/contentRating.ts:238
 msgid "Moderated online chat"
 msgstr "관리되는 온라인 채팅"
 
-#: src/lib/contentRating.ts:124
+#: src/lib/contentRating.ts:129
 msgid "Money"
 msgstr "결제 및 광고"
 
-#: src/routes/apps.$appId.tsx:1600
+#: src/routes/apps.$appId.tsx:1674
 msgid "More by {developerName}"
 msgstr "{developerName}의 다른 앱"
 
@@ -939,6 +944,11 @@ msgstr "설치 많은순"
 #: src/components/CatalogView.tsx:902
 msgid "Most Starred"
 msgstr "스타 많은순"
+
+#: src/routes/apps.$appId.tsx:1524
+#: src/routes/apps.$appId.tsx:1527
+msgid "Mouse"
+msgstr "마우스"
 
 #: src/lib/i18n.tsx:87
 msgid "Music Folder"
@@ -961,15 +971,39 @@ msgstr "다음 항목"
 msgid "No apps match those filters."
 msgstr "조건에 맞는 앱이 없습니다."
 
+#: src/lib/contentRating.ts:110
+msgid "No Drugs"
+msgstr "약물 및 음주 없음"
+
 #: src/components/SearchModal.tsx:585
 msgid "No matching apps or publishers"
 msgstr "일치하는 앱이나 개발사가 없습니다"
 
-#: src/lib/contentRating.ts:121
+#: src/lib/contentRating.ts:115
+msgid "No Nudity"
+msgstr "노출 및 성적 표현 없음"
+
+#: src/lib/contentRating.ts:130
+msgid "No Purchases or Ads"
+msgstr "결제 및 광고 없음"
+
+#: src/lib/contentRating.ts:125
+msgid "No Social Features"
+msgstr "소셜 기능 없음"
+
+#: src/lib/contentRating.ts:126
 msgid "No social features or online chat"
 msgstr "소셜 기능이나 온라인 채팅이 없습니다"
 
-#: src/routes/apps.$appId.tsx:1415
+#: src/lib/contentRating.ts:120
+msgid "No Strong Language"
+msgstr "거친 언어 없음"
+
+#: src/lib/contentRating.ts:105
+msgid "No Violence"
+msgstr "폭력 없음"
+
+#: src/routes/apps.$appId.tsx:1479
 msgid "No violence, mature themes, or online chat declared."
 msgstr "폭력, 성인용 주제 또는 온라인 채팅이 신고되지 않았습니다."
 
@@ -977,11 +1011,11 @@ msgstr "폭력, 성인용 주제 또는 온라인 채팅이 신고되지 않았�
 msgid "Not updated in {years}+ years"
 msgstr "{years}년 이상 업데이트 없음"
 
-#: src/lib/contentRating.ts:112
+#: src/lib/contentRating.ts:114
 msgid "Nudity"
 msgstr "노출 및 성적 표현"
 
-#: src/lib/contentRating.ts:266
+#: src/lib/contentRating.ts:272
 msgid "Occasional product placement"
 msgstr "간헐적 간접 광고"
 
@@ -989,15 +1023,15 @@ msgstr "간헐적 간접 광고"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "개발사 공식 릴리스를 Flatport가 패키징 및 서명"
 
-#: src/routes/apps.$appId.tsx:1884
+#: src/routes/apps.$appId.tsx:1958
 msgid "Official license & terms"
 msgstr "공식 라이선스 및 약관"
 
-#: src/routes/apps.$appId.tsx:1043
+#: src/routes/apps.$appId.tsx:1099
 msgid "Official listed pricing. Final price may vary by region or tax."
 msgstr "공식 안내 가격이며 지역이나 세금에 따라 실제 가격이 달라질 수 있습니다."
 
-#: src/routes/apps.$appId.tsx:991
+#: src/routes/apps.$appId.tsx:1047
 msgid "Official pricing"
 msgstr "공식 가격"
 
@@ -1013,19 +1047,19 @@ msgstr "일회성"
 msgid "Open"
 msgstr "열기"
 
-#: src/lib/contentRating.ts:241
+#: src/lib/contentRating.ts:247
 msgid "Optional account or profile sharing"
 msgstr "선택적 계정 또는 프로필 공유"
 
-#: src/lib/contentRating.ts:251
+#: src/lib/contentRating.ts:257
 msgid "Optional contact discovery"
 msgstr "선택적 연락처 찾기"
 
-#: src/lib/contentRating.ts:246
+#: src/lib/contentRating.ts:252
 msgid "Optional location sharing"
 msgstr "선택적 위치 공유"
 
-#: src/lib/contentRating.ts:257
+#: src/lib/contentRating.ts:263
 msgid "Optional paid upgrades"
 msgstr "선택적 유료 업그레이드"
 
@@ -1037,7 +1071,7 @@ msgstr "OSTree 커밋"
 msgid "OSTree Remote:"
 msgstr "OSTree 원격 주소:"
 
-#: src/routes/apps.$appId.tsx:1423
+#: src/routes/apps.$appId.tsx:1487
 msgid "Package Details"
 msgstr "패키지 정보"
 
@@ -1049,11 +1083,11 @@ msgstr "유료"
 msgid "Paid license"
 msgstr "유료 라이선스"
 
-#: src/lib/contentRating.ts:256
+#: src/lib/contentRating.ts:262
 msgid "Paid license or optional subscription"
 msgstr "유료 라이선스 또는 선택적 구독"
 
-#: src/lib/contentRating.ts:187
+#: src/lib/contentRating.ts:193
 msgid "Partial or frequent nudity"
 msgstr "부분적 또는 잦은 노출"
 
@@ -1082,7 +1116,7 @@ msgstr "미리보기"
 msgid "Previous item"
 msgstr "이전 항목"
 
-#: src/routes/apps.$appId.tsx:979
+#: src/routes/apps.$appId.tsx:1035
 msgid "Pricing"
 msgstr "가격"
 
@@ -1090,7 +1124,7 @@ msgstr "가격"
 msgid "Private by default"
 msgstr "기본 개인정보 보호"
 
-#: src/routes/apps.$appId.tsx:1087
+#: src/routes/apps.$appId.tsx:1143
 msgid "Processor"
 msgstr "프로세서"
 
@@ -1098,7 +1132,7 @@ msgstr "프로세서"
 msgid "Productivity"
 msgstr "생산성"
 
-#: src/routes/apps.$appId.tsx:1542
+#: src/routes/apps.$appId.tsx:1616
 msgid "Project Website"
 msgstr "공식 웹사이트"
 
@@ -1106,12 +1140,12 @@ msgstr "공식 웹사이트"
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "앱이 더 이상 추가 권한을 필요로 하지 않으면 자동으로 골드 등급으로 승격됩니다."
 
-#: src/routes/apps.$appId.tsx:635
-#: src/routes/apps.$appId.tsx:1866
+#: src/routes/apps.$appId.tsx:686
+#: src/routes/apps.$appId.tsx:1940
 msgid "Proprietary"
 msgstr "독점 라이선스"
 
-#: src/lib/contentRating.ts:243
+#: src/lib/contentRating.ts:249
 msgid "Public user profiles and online presence"
 msgstr "공개 사용자 프로필 및 온라인 상태 표시"
 
@@ -1126,11 +1160,11 @@ msgstr "개발사 웹사이트"
 msgid "Publishers"
 msgstr "개발사"
 
-#: src/lib/contentRating.ts:262
+#: src/lib/contentRating.ts:268
 msgid "Randomized paid items or loot boxes"
 msgstr "유료 확률형 아이템 또는 전리품 상자"
 
-#: src/routes/apps.$appId.tsx:2031
+#: src/routes/apps.$appId.tsx:2105
 msgid "Read more"
 msgstr "더 읽기"
 
@@ -1142,11 +1176,11 @@ msgstr "독서 및 메모"
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards, for Intel, AMD, and ARM computers."
 msgstr "설치만 하면 자동으로 최신 상태를 유지하고, 투명한 개인정보 보호 기준을 지킵니다. Intel, AMD, ARM 컴퓨터를 모두 지원합니다."
 
-#: src/lib/contentRating.ts:263
+#: src/lib/contentRating.ts:269
 msgid "Real-money gambling"
 msgstr "실제 현금 도박"
 
-#: src/lib/contentRating.ts:142
+#: src/lib/contentRating.ts:148
 msgid "Realistic combat and violence"
 msgstr "사실적인 전투 및 폭력 표현"
 
@@ -1160,51 +1194,51 @@ msgstr "최근 업데이트순"
 msgid "Recently Updated"
 msgstr "최근 업데이트"
 
-#: src/routes/apps.$appId.tsx:1080
+#: src/routes/apps.$appId.tsx:1136
 msgid "Recommended"
 msgstr "권장 사양"
 
-#: src/routes/apps.$appId.tsx:704
+#: src/routes/apps.$appId.tsx:760
 msgid "Recommends a game controller"
 msgstr "게임 컨트롤러 사용 권장"
 
-#: src/routes/apps.$appId.tsx:710
+#: src/routes/apps.$appId.tsx:766
 msgid "Recommends a graphics tablet"
 msgstr "그래픽 태블릿 사용 권장"
 
-#: src/lib/contentRating.ts:206
+#: src/lib/contentRating.ts:212
 msgid "References to adultery"
 msgstr "불륜에 대한 언급"
 
-#: src/lib/contentRating.ts:171
+#: src/lib/contentRating.ts:177
 msgid "References to alcohol"
 msgstr "음주에 대한 언급"
 
-#: src/lib/contentRating.ts:166
+#: src/lib/contentRating.ts:172
 msgid "References to human or animal sacrifice"
 msgstr "인간 또는 동물 희생 제의에 대한 언급"
 
-#: src/lib/contentRating.ts:176
+#: src/lib/contentRating.ts:182
 msgid "References to illicit drugs"
 msgstr "불법 약물에 대한 언급"
 
-#: src/lib/contentRating.ts:201
+#: src/lib/contentRating.ts:207
 msgid "References to prostitution"
 msgstr "성매매에 대한 언급"
 
-#: src/lib/contentRating.ts:196
+#: src/lib/contentRating.ts:202
 msgid "References to same-sex relationships"
 msgstr "동성 관계에 대한 언급"
 
-#: src/lib/contentRating.ts:151
+#: src/lib/contentRating.ts:157
 msgid "References to sexual violence"
 msgstr "성폭력에 대한 언급"
 
-#: src/lib/contentRating.ts:181
+#: src/lib/contentRating.ts:187
 msgid "References to tobacco"
 msgstr "흡연에 대한 언급"
 
-#: src/routes/apps.$appId.tsx:1137
+#: src/routes/apps.$appId.tsx:1193
 msgid "Release Notes"
 msgstr "릴리스 노트"
 
@@ -1216,19 +1250,19 @@ msgstr "공식 릴리스 패키징"
 msgid "Repo Manifest:"
 msgstr "저장소 매니페스트:"
 
-#: src/routes/apps.$appId.tsx:1550
+#: src/routes/apps.$appId.tsx:1624
 msgid "Report an Issue"
 msgstr "문제 신고"
 
-#: src/routes/apps.$appId.tsx:1571
+#: src/routes/apps.$appId.tsx:1645
 msgid "Report packaging issue"
 msgstr "패키징 문제 신고"
 
-#: src/routes/apps.$appId.tsx:702
+#: src/routes/apps.$appId.tsx:758
 msgid "Requires a game controller"
 msgstr "게임 컨트롤러 필요"
 
-#: src/routes/apps.$appId.tsx:708
+#: src/routes/apps.$appId.tsx:764
 msgid "Requires a graphics tablet"
 msgstr "그래픽 태블릿 필요"
 
@@ -1236,7 +1270,7 @@ msgstr "그래픽 태블릿 필요"
 msgid "Reset filters"
 msgstr "필터 초기화"
 
-#: src/routes/apps.$appId.tsx:1356
+#: src/routes/apps.$appId.tsx:1412
 msgid "Reviewed Permissions & Notes"
 msgstr "검토된 권한 및 참고 사항"
 
@@ -1252,7 +1286,7 @@ msgstr "터미널에서 아래 명령을 실행하면 Flatport 저장소에서 �
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "터미널에서 아래 명령 한 줄을 실행하면 Flatport에서 {pubName}의 앱 {appsCount}개를 모두 설치할 수 있습니다."
 
-#: src/routes/apps.$appId.tsx:1266
+#: src/routes/apps.$appId.tsx:1322
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "디스플레이 호환 모드(XWayland)로 실행"
 
@@ -1261,7 +1295,7 @@ msgstr "디스플레이 호환 모드(XWayland)로 실행"
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "최신 디스플레이에서 네이티브로 실행되며, 검토된 특정 폴더·하드웨어·개발 도구에 접근합니다."
 
-#: src/routes/apps.$appId.tsx:1264
+#: src/routes/apps.$appId.tsx:1320
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "최신 Linux 디스플레이(Wayland)에서 매끄럽게 실행"
 
@@ -1305,7 +1339,7 @@ msgstr "설치"
 msgid "Setup Guide"
 msgstr "설치 안내"
 
-#: src/lib/contentRating.ts:192
+#: src/lib/contentRating.ts:198
 msgid "Sexual themes"
 msgstr "성적 주제"
 
@@ -1313,27 +1347,27 @@ msgstr "성적 주제"
 msgid "Shared System Keychain"
 msgstr "공유 시스템 키체인"
 
-#: src/lib/contentRating.ts:247
+#: src/lib/contentRating.ts:253
 msgid "Shares approximate location with other users"
 msgstr "다른 사용자와 대략적인 위치 공유"
 
-#: src/lib/contentRating.ts:252
+#: src/lib/contentRating.ts:258
 msgid "Shares contact details with collaborators"
 msgstr "협업자와 연락처 정보 공유"
 
-#: src/lib/contentRating.ts:253
+#: src/lib/contentRating.ts:259
 msgid "Shares contacts and collaboration invites"
 msgstr "연락처 및 협업 초대 공유"
 
-#: src/lib/contentRating.ts:248
+#: src/lib/contentRating.ts:254
 msgid "Shares exact location with other users"
 msgstr "다른 사용자와 정확한 위치 공유"
 
-#: src/lib/contentRating.ts:242
+#: src/lib/contentRating.ts:248
 msgid "Shares user profile info with other users"
 msgstr "다른 사용자와 프로필 정보 공유"
 
-#: src/routes/apps.$appId.tsx:2031
+#: src/routes/apps.$appId.tsx:2105
 msgid "Show less"
 msgstr "접기"
 
@@ -1357,11 +1391,11 @@ msgstr "실버"
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "실버 등급 앱은 골드만큼 매끄럽게 실행되지만, 문서·사진·음악 폴더, 웹캠, 로컬 개발 도구 등 샌드박스 외부의 특정 리소스에 직접 접근합니다."
 
-#: src/routes/apps.$appId.tsx:1622
+#: src/routes/apps.$appId.tsx:1696
 msgid "Similar apps"
 msgstr "비슷한 앱"
 
-#: src/lib/contentRating.ts:261
+#: src/lib/contentRating.ts:267
 msgid "Simulated gambling mechanics"
 msgstr "모의 사행성 게임 요소"
 
@@ -1369,7 +1403,7 @@ msgstr "모의 사행성 게임 요소"
 msgid "Small details like display scaling on high-resolution screens or clipboard sharing may behave slightly differently."
 msgstr "고해상도 화면의 배율 조정이나 클립보드 공유 같은 세부 동작이 다소 다르게 작동할 수 있습니다."
 
-#: src/lib/contentRating.ts:120
+#: src/lib/contentRating.ts:124
 msgid "Social"
 msgstr "소셜"
 
@@ -1389,23 +1423,23 @@ msgstr "별도의 업데이트 팝업 없이 다른 앱들과 함께 자동으�
 msgid "Steady"
 msgstr "꾸준함"
 
-#: src/routes/apps.$appId.tsx:1111
+#: src/routes/apps.$appId.tsx:1167
 msgid "Storage"
 msgstr "저장 공간"
 
-#: src/lib/contentRating.ts:228
+#: src/lib/contentRating.ts:234
 msgid "Strong depictions of discrimination"
 msgstr "강한 차별 묘사"
 
-#: src/lib/contentRating.ts:218
+#: src/lib/contentRating.ts:224
 msgid "Strong language"
 msgstr "강한 비속어 및 욕설"
 
-#: src/lib/contentRating.ts:116
+#: src/lib/contentRating.ts:119
 msgid "Strong Language"
 msgstr "언어 표현"
 
-#: src/routes/apps.$appId.tsx:1277
+#: src/routes/apps.$appId.tsx:1333
 msgid "Strongest privacy protection: only accesses files you choose to open"
 msgstr "최고 수준의 개인정보 보호: 직접 선택한 파일만 접근"
 
@@ -1417,7 +1451,7 @@ msgstr "최고 수준의 개인정보 보호: 시스템 파일 선택창에서 �
 msgid "Subscription required"
 msgstr "구독 필요"
 
-#: src/lib/contentRating.ts:212
+#: src/lib/contentRating.ts:218
 msgid "Suggestive outfits or appearance"
 msgstr "선정적인 의상 또는 외형"
 
@@ -1443,19 +1477,19 @@ msgid "Supported"
 msgstr "지원 중"
 
 #: src/components/CatalogView.tsx:719
-#: src/routes/apps.$appId.tsx:827
+#: src/routes/apps.$appId.tsx:883
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName} 지원"
 
-#: src/routes/apps.$appId.tsx:705
+#: src/routes/apps.$appId.tsx:761
 msgid "Supports game controllers"
 msgstr "게임 컨트롤러 지원"
 
-#: src/routes/apps.$appId.tsx:711
+#: src/routes/apps.$appId.tsx:767
 msgid "Supports graphics tablets"
 msgstr "그래픽 태블릿 지원"
 
-#: src/routes/apps.$appId.tsx:1071
+#: src/routes/apps.$appId.tsx:1127
 msgid "System Requirements"
 msgstr "시스템 요구 사항"
 
@@ -1488,7 +1522,7 @@ msgstr "최신 Linux 디스플레이(Wayland)에서 실기기 테스트를 완�
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "설치 직후 안정적으로 실행되는지 테스트했습니다."
 
-#: src/routes/apps.$appId.tsx:1870
+#: src/routes/apps.$appId.tsx:1944
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "이 앱은 개발사의 공식 약관과 라이선스 계약에 따라 배포되는 독점 소프트웨어입니다. 소스 코드는 수정이나 재배포용으로 공개되지 않았습니다."
 
@@ -1510,7 +1544,7 @@ msgstr "소개 영상"
 msgid "Trailer {trailerNum}"
 msgstr "소개 영상 {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1238
+#: src/routes/apps.$appId.tsx:1294
 msgid "Trust & Verification"
 msgstr "신뢰 및 검증"
 
@@ -1530,11 +1564,11 @@ msgstr "다른 앱 이름, 카테고리 또는 App ID로 검색해 보세요."
 msgid "Try clearing your search or switching tiers."
 msgstr "검색어를 지우거나 다른 등급을 선택해 보세요."
 
-#: src/lib/contentRating.ts:233
+#: src/lib/contentRating.ts:239
 msgid "Unrestricted online text chat"
 msgstr "제한 없는 온라인 텍스트 채팅"
 
-#: src/lib/contentRating.ts:238
+#: src/lib/contentRating.ts:244
 msgid "Unrestricted online voice chat"
 msgstr "제한 없는 온라인 음성 채팅"
 
@@ -1566,15 +1600,15 @@ msgstr "어제 업데이트됨"
 msgid "USB License Dongle"
 msgstr "USB 라이선스 동글"
 
-#: src/lib/contentRating.ts:172
+#: src/lib/contentRating.ts:178
 msgid "Use of alcohol"
 msgstr "음주 묘사"
 
-#: src/lib/contentRating.ts:177
+#: src/lib/contentRating.ts:183
 msgid "Use of illicit drugs"
 msgstr "불법 약물 사용 묘사"
 
-#: src/lib/contentRating.ts:182
+#: src/lib/contentRating.ts:188
 msgid "Use of tobacco"
 msgstr "흡연 묘사"
 
@@ -1630,34 +1664,35 @@ msgstr "매우 활발"
 msgid "Videos Folder"
 msgstr "비디오 폴더"
 
-#: src/routes/apps.$appId.tsx:818
-#: src/routes/apps.$appId.tsx:1509
+#: src/routes/apps.$appId.tsx:874
+#: src/routes/apps.$appId.tsx:1445
+#: src/routes/apps.$appId.tsx:1583
 msgid "View age rating details"
 msgstr "연령 등급 세부 정보 보기"
 
-#: src/routes/apps.$appId.tsx:1846
+#: src/routes/apps.$appId.tsx:1920
 msgid "View full SPDX license text"
 msgstr "SPDX 라이선스 전문 보기"
 
-#: src/routes/apps.$appId.tsx:884
-#: src/routes/apps.$appId.tsx:1526
+#: src/routes/apps.$appId.tsx:940
+#: src/routes/apps.$appId.tsx:1600
 msgid "View license"
 msgstr "라이선스 보기"
 
 #: src/components/BuildReportModal.tsx:493
-#: src/routes/apps.$appId.tsx:1561
+#: src/routes/apps.$appId.tsx:1635
 msgid "View Manifest on GitHub"
 msgstr "GitHub에서 매니페스트 보기"
 
-#: src/routes/apps.$appId.tsx:1607
+#: src/routes/apps.$appId.tsx:1681
 msgid "View publisher page →"
 msgstr "개발사 페이지 보기 →"
 
-#: src/routes/apps.$appId.tsx:1486
+#: src/routes/apps.$appId.tsx:1560
 msgid "View supported languages"
 msgstr "지원 언어 보기"
 
-#: src/routes/apps.$appId.tsx:1314
+#: src/routes/apps.$appId.tsx:1370
 msgid "View verification"
 msgstr "승인 내역 보기"
 
@@ -1665,11 +1700,11 @@ msgstr "승인 내역 보기"
 msgid "Violence"
 msgstr "폭력"
 
-#: src/lib/contentRating.ts:237
+#: src/lib/contentRating.ts:243
 msgid "Voice chat with teammates or contacts"
 msgstr "팀원 또는 연락처와의 음성 채팅"
 
-#: src/lib/contentRating.ts:222
+#: src/lib/contentRating.ts:228
 msgid "Vulgar humor"
 msgstr "저속한 유머"
 
@@ -1682,16 +1717,16 @@ msgstr "경고"
 msgid "Webcam Access"
 msgstr "웹캠 접근"
 
-#: src/routes/apps.$appId.tsx:921
+#: src/routes/apps.$appId.tsx:977
 msgid "Why Flatport"
 msgstr "Flatport만의 장점"
 
 #: src/components/SearchModal.tsx:423
-#: src/routes/apps.$appId.tsx:835
+#: src/routes/apps.$appId.tsx:891
 msgid "Works offline"
 msgstr "오프라인 사용 가능"
 
-#: src/routes/apps.$appId.tsx:1294
+#: src/routes/apps.$appId.tsx:1350
 msgid "Works offline: no internet access required or granted"
 msgstr "오프라인 전용: 인터넷 연결 불필요 및 차단"
 

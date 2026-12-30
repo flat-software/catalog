@@ -202,7 +202,7 @@
   @apply surface h-full min-w-0 p-4.5 sm:p-5;
   transition: background-color 160ms, box-shadow 160ms, translate 160ms;
 
-  &:hover, :focus-visible > & {
+  &:hover, &:focus-visible, :focus-visible > & {
     background-color: var(--hover-panel);
     box-shadow: var(--surface-shadow-hover);
     translate: 0 -1px;

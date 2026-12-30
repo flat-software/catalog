@@ -791,7 +791,12 @@ function parseMetainfo(filePath: string) {
       for (const rk of kids) {
         if (nodeTag(rk) !== "control") continue;
         const ctrl = nodeText(nodeChildren(rk, "control")).toLowerCase();
-        if (ctrl === "gamepad" || ctrl === "tablet") {
+        if (
+          ctrl === "keyboard" ||
+          ctrl === "pointing" ||
+          ctrl === "gamepad" ||
+          ctrl === "tablet"
+        ) {
           const prev = inputSupport[ctrl];
           if (!prev || rank[level] > rank[prev]) {
             inputSupport[ctrl] = level;

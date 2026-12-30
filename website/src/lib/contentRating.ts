@@ -98,30 +98,36 @@ const OARS_CATEGORY_ORDER: readonly OarsCategoryId[] = [
 
 const OARS_CATEGORY_META: Record<
   OarsCategoryId,
-  {title: MessageDescriptor; none: MessageDescriptor}
+  {title: MessageDescriptor; noneTitle: MessageDescriptor; none: MessageDescriptor}
 > = {
   violence: {
     title: msg`Violence`,
+    noneTitle: msg`No Violence`,
     none: msg`Contains no violence`,
   },
   drugs: {
     title: msg`Drugs`,
+    noneTitle: msg`No Drugs`,
     none: msg`Contains no references to drugs, alcohol, or tobacco`,
   },
   sex: {
     title: msg`Nudity`,
+    noneTitle: msg`No Nudity`,
     none: msg`Contains no sexual content or nudity`,
   },
   language: {
     title: msg`Strong Language`,
+    noneTitle: msg`No Strong Language`,
     none: msg`Contains no profanity or vulgar language`,
   },
   social: {
     title: msg`Social`,
+    noneTitle: msg`No Social Features`,
     none: msg`No social features or online chat`,
   },
   money: {
     title: msg`Money`,
+    noneTitle: msg`No Purchases or Ads`,
     none: msg`Contains no advertising or monetary transactions`,
   },
 };
@@ -343,7 +349,7 @@ export function buildOarsCategoryBreakdown(
     const meta = OARS_CATEGORY_META[catId];
     return {
       id: catId,
-      title: i18n._(meta.title),
+      title: i18n._(level === "none" ? meta.noneTitle : meta.title),
       level,
       description:
         items.length > 0 ? items.map((item) => item.label).join(". ") + "." : i18n._(meta.none),
