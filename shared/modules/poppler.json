@@ -11,7 +11,12 @@
         {
           "type": "archive",
           "url": "https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz",
-          "sha256": "c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74"
+          "sha256": "c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74",
+          "x-checker-data": {
+            "type": "html",
+            "url": "https://poppler.freedesktop.org/",
+            "pattern": "(poppler-data-([\\d.]+)\\.tar\\.gz)"
+          }
         }
       ]
     },
@@ -39,7 +44,12 @@
         {
           "type": "archive",
           "url": "https://poppler.freedesktop.org/poppler-26.07.0.tar.xz",
-          "sha256": "304832f48f8a47fdca90c6b6d1f684e68f37c10c9a0726f345f4ca9df4ca01e2"
+          "sha256": "304832f48f8a47fdca90c6b6d1f684e68f37c10c9a0726f345f4ca9df4ca01e2",
+          "x-checker-data": {
+            "type": "html",
+            "url": "https://poppler.freedesktop.org/",
+            "pattern": "(poppler-([\\d.]+)\\.tar\\.xz)"
+          }
         }
       ]
     }

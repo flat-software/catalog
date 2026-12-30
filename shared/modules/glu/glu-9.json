@@ -5,7 +5,12 @@
     {
       "type": "archive",
       "url": "https://archive.mesa3d.org/glu/glu-9.0.3.tar.xz",
-      "sha256": "bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f"
+      "sha256": "bd43fe12f374b1192eb15fe20e45ff456b9bc26ab57f0eee919f96ca0f8a330f",
+      "x-checker-data": {
+        "type": "html",
+        "url": "https://archive.mesa3d.org/glu/",
+        "pattern": "(glu-(9\\.[\\d.]+)\\.tar\\.xz)"
+      }
     }
   ],
   "cleanup": [ "/include", "/lib/*.a", "/lib/*.la", "/lib/pkgconfig" ]

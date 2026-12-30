@@ -1,0 +1,89 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits",
+    ":automergeDigest"
+  ],
+  "timezone": "UTC",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "prConcurrentLimit": 8,
+  "prHourlyLimit": 4,
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "Group all GitHub Actions updates into one weekly PR with pinned SHA digests",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "pinDigests": true
+    },
+    {
+      "description": "Track CI container image digests (flatpak-github-actions, external-data-checker)",
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "CI container images",
+      "pinDigests": false,
+      "automerge": false
+    },
+    {
+      "description": "Group minor and patch updates for website/ dependencies",
+      "matchFileNames": [
+        "website/package.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "website dependencies (minor/patch)"
+    },
+    {
+      "description": "Group minor and patch updates for Cloudflare Workers (dl-stats, release-notify)",
+      "matchFileNames": [
+        "workers/*/package.json"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Cloudflare Workers dependencies (minor/patch)"
+    },
+    {
+      "description": "Never touch Flatpak app manifests (managed by flatpak-external-data-checker)",
+      "matchFileNames": [
+        "apps/**"
+      ],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Track docker:// container images in GitHub Actions workflows",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uses:\\s*docker://(?<depName>[^:@\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "Track inline # renovate: annotated tool versions in GitHub Actions workflows",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z0-9_]+=\"v?(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ]
+}
