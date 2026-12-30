@@ -8,8 +8,10 @@ tags:
 separate-locales: false
 
 finish-args:
+  - --share=ipc
   - --share=network
   - --socket=wayland
+  - --socket=x11
   - --device=dri
   - --socket=pulseaudio
   - --talk-name=org.kde.StatusNotifierWatcher
@@ -44,6 +46,8 @@ modules:
   - name: spokenly
     buildsystem: simple
     build-commands:
+      - gcc -O2 -Wall -Wextra check-layer-shell.c -o check-layer-shell $(pkg-config --cflags --libs wayland-client)
+      - install -Dm755 check-layer-shell /app/libexec/check-layer-shell
       - install -Dm755 apply_extra.sh /app/bin/apply_extra
       - install -Dm755 spokenly.sh /app/bin/spokenly
       - install -Dm644 app.spokenly.Spokenly.desktop /app/share/applications/app.spokenly.Spokenly.desktop
@@ -67,6 +71,8 @@ modules:
         url: https://cdn.spokenly.app/releases/linux/Spokenly_1.5.25_arm64.deb
         sha256: 26e448a64f06b734d5965afab68a5354b3e0dca4ff89ba3998109b5a0965b673
         size: 32782696
+      - type: file
+        path: check-layer-shell.c
       - type: file
         path: apply_extra.sh
       - type: file
