@@ -1,0 +1,21 @@
+{
+  "summary": "Efectos visuales por nodos, composición 3D y gráficos en movimiento",
+  "description": [
+    "Fusion Studio es una estación independiente de efectos visuales, composición 3D, realidad virtual y gráficos en movimiento utilizada en largometrajes, televisión y publicidad.",
+    "Crea efectos visuales complejos con un flujo claro basado en nodos en lugar de capas anidadas. Conecta incrustación por croma, rotoscopia, pintura vectorial, seguimiento de cámara, flujo óptico y composición de píxeles profundos en un diagrama ágil y fácil de ajustar.",
+    "Trabaja en un entorno 3D real que combina tomas reales con escenas USD, Alembic y FBX, iluminación física, niebla volumétrica, sistemas de partículas 3D y herramientas Krokodove. La aceleración por GPU y el renderizado en red ilimitado mantienen fluidas las composiciones de alta resolución."
+  ],
+  "captions": [
+    "Visor 3D dual y vista previa de composición con grafo de nodos e inspector de renderizado por hardware",
+    "Proyección de cámara 3D y composición VFX multiplano con flujo de nodos en directo"
+  ],
+  "releases": {
+    "21.2.2": [
+      "Esta actualización añade compatibilidad con Blackmagic RAW 6.1 y corrige varios problemas de materiales, visores, archivos EXR y scripts.",
+      "• Se añadió compatibilidad con el SDK Blackmagic RAW 6.1.",
+      "• Se corrigió un problema al conectar dos materiales OpenPBR.",
+      "• Se mejoró el guardado y carga de LUT en el búfer del visor y la recuperación ante errores al leer archivos EXR.",
+      "• Se corrigieron los resultados de Shape GetPoints en Fuses, las API de métricas de fuente y el rendimiento y estabilidad generales."
+    ]
+  }
+}

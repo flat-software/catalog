@@ -1,0 +1,106 @@
+app-id: com.blackmagicdesign.FusionStudio
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: com.blackmagicdesign.FusionStudio
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=pulseaudio
+  - --socket=x11
+  - --device=dri
+  # USB license key.
+  - --device=usb
+  - --usb=vnd:096e
+  # Common media folders.
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  # Removable media and network shares.
+  - --filesystem=xdg-run/gvfs
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  # Writeable locations.
+  - --persist=.fusion
+  - --persist=.local/share/BlackmagicDesign
+  - --persist=Documents/BlackmagicDesign
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  # Dependencies.
+  - ../../shared/modules/glu/glu-9.json
+
+  - name: libxcrypt
+    buildsystem: autotools
+    config-opts:
+      - --enable-obsolete-api=glibc
+    cleanup:
+      - /include
+      - /lib/*.a
+      - /lib/*.la
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: git
+        url: https://github.com/besser82/libxcrypt.git
+        commit: 174c24d6e87aeae631bc0a7bb1ba983cf8def4de
+
+  # Fusion Studio.
+  - name: fusion
+    buildsystem: simple
+    build-commands:
+      - chmod +x setup.sh
+      - ./setup.sh
+
+      - |
+        for s in 48 64 128 256 512; do
+          install -Dm644 icon${s}.png /app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png
+        done
+
+      - install -Dm755 fusion.sh /app/bin/${FLATPAK_ID}
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo
+
+    sources:
+      - type: archive
+        dest-filename: fusion.zip
+        url: http://localhost:5173/download/4a63a12437be486e87d250baed04d1d9
+        sha256: c49e6d43f3092bd5421ca538823ada377495ca5d661fc225d7327711ab12e9f4
+        x-checker-data:
+          type: json
+          url: http://localhost:5173/version/stable
+          version-query: .version
+          url-query: .url
+
+      - type: file
+        path: shell/setup.sh
+
+      - type: file
+        path: shell/fusion.sh
+
+      - type: file
+        path: com.blackmagicdesign.FusionStudio.desktop
+
+      - type: file
+        path: com.blackmagicdesign.FusionStudio.metainfo.xml
+
+      - type: file
+        path: icons/icon48.png
+
+      - type: file
+        path: icons/icon64.png
+
+      - type: file
+        path: icons/icon128.png
+
+      - type: file
+        path: icons/icon256.png
+
+      - type: file
+        path: icons/icon512.png
