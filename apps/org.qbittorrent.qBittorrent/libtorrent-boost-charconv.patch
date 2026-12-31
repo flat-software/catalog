@@ -1,0 +1,13 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -991,6 +991,10 @@ if(webtorrent)
+         target_link_libraries(torrent-rasterbar PUBLIC datachannel-static)
+     endif()
+     target_compile_definitions(torrent-rasterbar PRIVATE BOOST_JSON_HEADER_ONLY)
++    if (Boost_VERSION VERSION_GREATER_EQUAL 1.93)
++        find_public_dependency(Boost REQUIRED COMPONENTS charconv)
++        target_link_libraries(torrent-rasterbar PUBLIC Boost::charconv)
++    endif()
+ endif()
+ 
+ if(IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}")

@@ -30,15 +30,13 @@ modules:
     subdir: contrib/minizip
     sources:
       - type: archive
-        url: https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz
-        sha256: d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
+        url: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz
+        sha256: 4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c
         x-checker-data:
           type: anitya
           project-id: 5303
           stable-only: true
           url-template: https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.xz
-      - type: patch
-        path: minizip-ints-h.patch
       - type: script
         dest: contrib/minizip/
         dest-filename: autogen.sh
@@ -57,8 +55,8 @@ modules:
       - install -Dm644 -t /app/share/licenses/botan license.txt
     sources:
       - type: archive
-        url: https://botan.randombit.net/releases/Botan-3.13.0.tar.xz
-        sha256: 12f5a8358890bbee82edfe9d2e7769b0a610b6dd0e0698aea13d20a675d84620
+        url: https://botan.randombit.net/releases/Botan-3.14.1.tar.xz
+        sha256: 5b85cba0f014d344eb8e9919aee0a3bdc31e16acb05816410025be9bee1e0930
         x-checker-data:
           type: html
           url: https://botan.randombit.net/releases/
