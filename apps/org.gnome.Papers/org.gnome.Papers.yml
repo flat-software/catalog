@@ -132,6 +132,7 @@ modules:
       - |
         for s in 48 64 128 256 512; do
           install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.gnome.Papers.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.gnome.Papers-dark.png"
         done
     sources:
       - type: file

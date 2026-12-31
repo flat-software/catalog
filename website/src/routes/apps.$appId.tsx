@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   BadgeCheck,
   Banknote,
+  Bug,
   Check,
   ChevronDown,
   ChevronRight,
@@ -14,7 +15,10 @@ import {
   Download,
   ExternalLink,
   FileCheck2,
+  FileCode2,
+  Flag,
   Gamepad2,
+  Globe,
   Heart,
   Info,
   Keyboard,
@@ -443,10 +447,11 @@ const DetailVal = tiwi.dd`
 `;
 
 const ExtLinkBtn = tiwi.a`
+  group
   inline-flex
   items-center
-  justify-between
-  gap-2
+  justify-start
+  gap-2.5
   w-full
   rounded-md
   py-2
@@ -455,11 +460,12 @@ const ExtLinkBtn = tiwi.a`
   hover:text-accent
   transition-colors
   [&_svg]:shrink-0
+  [&_svg]:transition-colors
 `;
 
 const ActionLinkBtn = tiwi(ButtonBase)`
-  justify-between!
-  gap-2
+  justify-start!
+  gap-2.5
   w-full
   rounded-md
   py-2
@@ -467,6 +473,9 @@ const ActionLinkBtn = tiwi(ButtonBase)`
   font-medium
   hover:text-accent
   [&_svg]:shrink-0
+  [&_svg]:text-zinc-400
+  hover:[&_svg]:text-accent
+  [&_svg]:transition-colors
 `;
 
 const LicenseDetailBtn = tiwi(ButtonBase)`
@@ -1626,18 +1635,26 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             <div className="divide-y divide-rule">
               {app.urls.homepage ? (
                 <ExtLinkBtn href={app.urls.homepage} target="_blank" rel="noreferrer">
+                  <Globe size={15} className="text-zinc-400 group-hover:text-accent" />
                   <span>
                     <Trans>Project Website</Trans>
                   </span>
-                  <ExternalLink size={14} className="text-zinc-400" />
+                  <ExternalLink
+                    size={13}
+                    className="ml-auto text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-400 dark:group-hover:text-zinc-400"
+                  />
                 </ExtLinkBtn>
               ) : null}
               {app.urls.bugtracker ? (
                 <ExtLinkBtn href={app.urls.bugtracker} target="_blank" rel="noreferrer">
+                  <Bug size={15} className="text-zinc-400 group-hover:text-accent" />
                   <span>
                     <Trans>Report an Issue</Trans>
                   </span>
-                  <ExternalLink size={14} className="text-zinc-400" />
+                  <ExternalLink
+                    size={13}
+                    className="ml-auto text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-400 dark:group-hover:text-zinc-400"
+                  />
                 </ExtLinkBtn>
               ) : null}
               <ExtLinkBtn
@@ -1645,36 +1662,44 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                 target="_blank"
                 rel="noreferrer"
               >
+                <FileCode2 size={15} className="text-zinc-400 group-hover:text-accent" />
                 <span>
                   <Trans>View Manifest on GitHub</Trans>
                 </span>
-                <ExternalLink size={14} className="text-zinc-400" />
+                <ExternalLink
+                  size={13}
+                  className="ml-auto text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-400 dark:group-hover:text-zinc-400"
+                />
               </ExtLinkBtn>
               <ExtLinkBtn
                 href={`https://github.com/flatport/catalog/issues/new?title=${encodeURIComponent(`[${app.id}] `)}&labels=packaging`}
                 target="_blank"
                 rel="noreferrer"
               >
+                <Flag size={15} className="text-zinc-400 group-hover:text-accent" />
                 <span>
                   <Trans>Report packaging issue</Trans>
                 </span>
-                <ExternalLink size={14} className="text-zinc-400" />
+                <ExternalLink
+                  size={13}
+                  className="ml-auto text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-400 dark:group-hover:text-zinc-400"
+                />
               </ExtLinkBtn>
               <ActionLinkBtn
                 type="button"
                 data-testid="build-report-trigger"
                 onClick={() => setBuildReportOpen(true)}
               >
+                <FileCheck2 size={15} />
                 <span>
                   <Trans>Build &amp; security report</Trans>
                 </span>
-                <FileCheck2 size={14} className="text-zinc-400" />
               </ActionLinkBtn>
               <ActionLinkBtn type="button" onClick={() => setBadgeModalOpen(true)}>
+                <Code2 size={15} />
                 <span>
                   <Trans>Embed badge</Trans>
                 </span>
-                <Code2 size={14} className="text-zinc-400" />
               </ActionLinkBtn>
             </div>
           </Section>
