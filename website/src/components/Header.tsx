@@ -165,8 +165,9 @@ export const Header: FC<HeaderProps> = ({apps}) => {
   const {pathname} = useLocation();
   const isCatalogRoute =
     pathname === "/browse" ||
+    pathname.startsWith("/browse/") ||
     pathname.startsWith("/categories/") ||
-    /^\/tiers\/(gold|silver|compatible)\/?$/.test(pathname);
+    /^\/tiers\/(gold|silver|compatible)(?:\/|$)/.test(pathname);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

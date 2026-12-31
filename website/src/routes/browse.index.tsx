@@ -1,12 +1,22 @@
-import {createFileRoute} from "@tanstack/react-router";
+import {createFileRoute, redirect} from "@tanstack/react-router";
 import {CatalogView} from "../components/CatalogView";
 import {SITE_ORIGIN} from "../data/types";
-import {validateCatalogSearch} from "../lib/catalogRoutes";
+import {stripSortFromSearch, validateCatalogSearch} from "../lib/catalogRoutes";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
-export const Route = createFileRoute("/browse")({
+export const Route = createFileRoute("/browse/")({
   validateSearch: validateCatalogSearch,
+  beforeLoad: ({search}) => {
+    if (search.sort) {
+      throw redirect({
+        to: "/browse/$sort",
+        params: {sort: search.sort},
+        search: stripSortFromSearch(search),
+        replace: true,
+      });
+    }
+  },
   loader: () => getCatalogIndex(),
   head: () => ({
     meta: buildOgMeta({
@@ -30,6 +40,7 @@ function BrowsePage() {
       data={data}
       initialCategory="all"
       initialTier="all"
+      initialSort="featured"
       search={search}
       showHero={false}
       infiniteScroll

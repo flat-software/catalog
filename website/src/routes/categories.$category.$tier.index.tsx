@@ -1,10 +1,11 @@
-import {createFileRoute, notFound} from "@tanstack/react-router";
+import {createFileRoute, notFound, redirect} from "@tanstack/react-router";
 import {CatalogView} from "../components/CatalogView";
 import {NotFoundView} from "../components/NotFoundView";
 import {SITE_ORIGIN} from "../data/types";
 import {
   findCategoryBySlug,
   normalizeCatalogTier,
+  stripSortFromSearch,
   TIER_ENGLISH_NAMES,
   toCategorySlug,
   validateCatalogSearch,
@@ -12,8 +13,21 @@ import {
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
 import {getCatalogIndex} from "../server/catalogFns";
 
-export const Route = createFileRoute("/categories/$category/$tier")({
+export const Route = createFileRoute("/categories/$category/$tier/")({
   validateSearch: validateCatalogSearch,
+  beforeLoad: ({params, search}) => {
+    if (search.sort) {
+      const tier = normalizeCatalogTier(params.tier);
+      if (tier) {
+        throw redirect({
+          to: "/categories/$category/$tier/sort/$sort",
+          params: {category: params.category, tier, sort: search.sort},
+          search: stripSortFromSearch(search),
+          replace: true,
+        });
+      }
+    }
+  },
   loader: async ({params}) => {
     const tier = normalizeCatalogTier(params.tier);
     if (!tier) {
@@ -67,6 +81,7 @@ function CategoryTierCatalogPage() {
       data={data}
       initialCategory={categorySlug}
       initialTier={tier}
+      initialSort="featured"
       search={search}
       showHero={false}
     />

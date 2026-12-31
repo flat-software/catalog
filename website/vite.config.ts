@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import {defineConfig, type Plugin} from "vite";
-import {syncCatalogAssets} from "./src/server/catalog.ts";
+import {getPrerenderSortPaths, syncCatalogAssets} from "./src/server/catalog.ts";
 
 function flatportCatalogPlugin(): Plugin {
   let synced = false;
@@ -43,6 +43,16 @@ export default defineConfig({
             exclude: true,
           },
         },
+        ...getPrerenderSortPaths().map((path) => ({
+          path,
+          prerender: {
+            enabled: true,
+            crawlLinks: false,
+          },
+          sitemap: {
+            exclude: true,
+          },
+        })),
       ],
       prerender: {
         enabled: true,

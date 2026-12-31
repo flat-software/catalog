@@ -3,8 +3,8 @@ import {CatalogView} from "../components/CatalogView";
 import {SITE_ORIGIN} from "../data/types";
 import {
   buildCatalogLinkTarget,
-  cleanCatalogSearch,
   findCategoryBySlug,
+  stripSortFromSearch,
   toCategorySlug,
   validateHomeSearch,
 } from "../lib/catalogRoutes";
@@ -24,18 +24,16 @@ export const Route = createFileRoute("/")({
       }
     }
     const matchedTier = search.tier ?? null;
-    if (matchedSlug || matchedTier) {
-      const target = buildCatalogLinkTarget(matchedSlug, matchedTier);
+    if (matchedSlug || matchedTier || search.sort) {
+      const target = buildCatalogLinkTarget(
+        matchedSlug,
+        matchedTier,
+        "/browse",
+        search.sort ?? null,
+      );
       throw redirect({
         ...target,
-        search: cleanCatalogSearch(search),
-        replace: true,
-      });
-    }
-    if (search.sort) {
-      throw redirect({
-        to: "/browse",
-        search: cleanCatalogSearch(search),
+        search: stripSortFromSearch(search),
         replace: true,
       });
     }

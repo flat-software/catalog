@@ -3,6 +3,7 @@ import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import {CATALOG_TIER_SLUGS, SORT_SLUGS, toCategorySlug} from "../lib/catalogRoutes.ts";
 
 function shortFileHash(filePath: string): string {
   return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 10);
@@ -1863,6 +1864,31 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   }
 
   return apps;
+}
+
+export function getPrerenderSortPaths(): string[] {
+  const index = buildCatalogIndex();
+  const paths: string[] = [];
+  for (const sort of SORT_SLUGS) {
+    paths.push(`/browse/${sort}`);
+  }
+  for (const tier of CATALOG_TIER_SLUGS) {
+    for (const sort of SORT_SLUGS) {
+      paths.push(`/tiers/${tier}/sort/${sort}`);
+    }
+  }
+  for (const cat of index.categories) {
+    const slug = toCategorySlug(cat);
+    for (const sort of SORT_SLUGS) {
+      paths.push(`/categories/${slug}/sort/${sort}`);
+    }
+    for (const tier of CATALOG_TIER_SLUGS) {
+      for (const sort of SORT_SLUGS) {
+        paths.push(`/categories/${slug}/${tier}/sort/${sort}`);
+      }
+    }
+  }
+  return paths;
 }
 
 export function syncCatalogAssets(): void {

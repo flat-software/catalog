@@ -46,7 +46,9 @@ import {
   type CatalogTier,
   cleanCatalogSearch,
   findCategoryBySlug,
+  type NonFeaturedSort,
   type SortOption,
+  stripSortFromSearch,
   toCategorySlug,
 } from "../lib/catalogRoutes";
 import {CATEGORY_LABELS, LOCALE_LABELS, TIER_LABELS, useLocale} from "../lib/i18n";
@@ -60,6 +62,7 @@ export interface CatalogViewProps {
   readonly data: CatalogIndexPayload;
   readonly initialCategory: string; // "all" or category slug
   readonly initialTier: "all" | CatalogTier;
+  readonly initialSort?: SortOption;
   readonly search: CatalogSearchParams;
   readonly showHero?: boolean;
   readonly paginateHome?: boolean;
@@ -241,10 +244,36 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({
           {children}
         </Link>
       );
+    case "/browse/$sort":
+      return (
+        <Link
+          to="/browse/$sort"
+          params={target.params}
+          search={search}
+          resetScroll={false}
+          className={className}
+          aria-current={ariaCurrent}
+        >
+          {children}
+        </Link>
+      );
     case "/categories/$category":
       return (
         <Link
           to="/categories/$category"
+          params={target.params}
+          search={search}
+          resetScroll={false}
+          className={className}
+          aria-current={ariaCurrent}
+        >
+          {children}
+        </Link>
+      );
+    case "/categories/$category/sort/$sort":
+      return (
+        <Link
+          to="/categories/$category/sort/$sort"
           params={target.params}
           search={search}
           resetScroll={false}
@@ -267,10 +296,36 @@ const CatalogFilterLink: FC<CatalogFilterLinkProps> = ({
           {children}
         </Link>
       );
+    case "/tiers/$tier/sort/$sort":
+      return (
+        <Link
+          to="/tiers/$tier/sort/$sort"
+          params={target.params}
+          search={search}
+          resetScroll={false}
+          className={className}
+          aria-current={ariaCurrent}
+        >
+          {children}
+        </Link>
+      );
     case "/categories/$category/$tier":
       return (
         <Link
           to="/categories/$category/$tier"
+          params={target.params}
+          search={search}
+          resetScroll={false}
+          className={className}
+          aria-current={ariaCurrent}
+        >
+          {children}
+        </Link>
+      );
+    case "/categories/$category/$tier/sort/$sort":
+      return (
+        <Link
+          to="/categories/$category/$tier/sort/$sort"
           params={target.params}
           search={search}
           resetScroll={false}
@@ -342,6 +397,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
   data,
   initialCategory,
   initialTier,
+  initialSort,
   search,
   showHero = false,
   paginateHome = false,
@@ -434,19 +490,21 @@ export const CatalogView: FC<CatalogViewProps> = ({
   const basePath: "/" | "/browse" = showHero ? "/" : "/browse";
 
   const cleanSearch = useMemo(() => cleanCatalogSearch(search), [search]);
+  const filterSearch = useMemo(() => stripSortFromSearch(cleanSearch), [cleanSearch]);
   const query = cleanSearch.q ?? "";
   const armOnly = Boolean(cleanSearch.arm);
   const localeOnly = locale !== "en" && Boolean(cleanSearch.lang);
-  const sortBy: SortOption = cleanSearch.sort ?? "featured";
+  const sortBy: SortOption = initialSort ?? cleanSearch.sort ?? "featured";
+  const activeSort: NonFeaturedSort | null = sortBy === "featured" ? null : sortBy;
 
   const currentTarget = useMemo(
-    () => buildCatalogLinkTarget(activeCategorySlug, activeTier, basePath),
-    [activeCategorySlug, activeTier, basePath],
+    () => buildCatalogLinkTarget(activeCategorySlug, activeTier, basePath, activeSort),
+    [activeCategorySlug, activeTier, basePath, activeSort],
   );
 
   const updateSearch = useCallback(
     (patch: Partial<CatalogSearchParams>, options?: {replace?: boolean}) => {
-      const next = cleanCatalogSearch({...cleanSearch, ...patch});
+      const next = stripSortFromSearch(cleanCatalogSearch({...filterSearch, ...patch}));
       void navigate({
         ...currentTarget,
         search: next,
@@ -454,7 +512,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
         resetScroll: false,
       });
     },
-    [cleanSearch, currentTarget, navigate],
+    [filterSearch, currentTarget, navigate],
   );
 
   const clearQuery = useCallback(
@@ -471,18 +529,16 @@ export const CatalogView: FC<CatalogViewProps> = ({
   );
   const setSortBy = useCallback(
     (value: SortOption) => {
-      const nextSort = value === "featured" ? undefined : value;
-      if (showHero && nextSort) {
-        const next = cleanCatalogSearch({...cleanSearch, sort: nextSort});
-        void navigate({
-          to: "/browse",
-          search: next,
-        });
-        return;
-      }
-      updateSearch({sort: nextSort});
+      const nextSort: NonFeaturedSort | null = value === "featured" ? null : value;
+      const targetBase: "/" | "/browse" = showHero ? (nextSort ? "/browse" : "/") : "/browse";
+      const target = buildCatalogLinkTarget(activeCategorySlug, activeTier, targetBase, nextSort);
+      void navigate({
+        ...target,
+        search: filterSearch,
+        resetScroll: showHero && Boolean(nextSort),
+      });
     },
-    [showHero, cleanSearch, navigate, updateSearch],
+    [showHero, activeCategorySlug, activeTier, filterSearch, navigate],
   );
 
   const hasInstallStats = useMemo(
@@ -643,16 +699,17 @@ export const CatalogView: FC<CatalogViewProps> = ({
   const shownCount = isHomePreview ? displayedApps.length : filteredApps.length;
   const totalCount = stats.total;
 
-  const resetSearch = useMemo<CatalogSearchParams>(
-    () => (sortBy === "featured" ? {} : {sort: sortBy}),
-    [sortBy],
+  const resetTarget = useMemo(
+    () => buildCatalogLinkTarget(null, null, basePath, activeSort),
+    [basePath, activeSort],
   );
 
-  const allCategoriesTarget = buildCatalogLinkTarget(null, activeTier, basePath);
+  const allCategoriesTarget = buildCatalogLinkTarget(null, activeTier, basePath, activeSort);
   const goldToggleTarget = buildCatalogLinkTarget(
     activeCategorySlug,
     tierFilter === "gold" ? null : "gold",
     basePath,
+    activeSort,
   );
   const goldActive = tierFilter === "gold";
 
@@ -665,7 +722,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
       >
         <CatalogFilterLink
           target={allCategoriesTarget}
-          search={cleanSearch}
+          search={filterSearch}
           active={resolvedCategory === "all"}
         >
           <LayoutGrid size={14} className="text-coral-600 dark:text-coral-500" />
@@ -674,13 +731,13 @@ export const CatalogView: FC<CatalogViewProps> = ({
         {categories.map((cat) => {
           const Icon = CATEGORY_ICONS[cat] ?? Monitor;
           const slug = toCategorySlug(cat);
-          const target = buildCatalogLinkTarget(slug, activeTier, basePath);
+          const target = buildCatalogLinkTarget(slug, activeTier, basePath, activeSort);
           const isActive = resolvedCategory === cat;
           return (
             <CatalogFilterLink
               key={cat}
               target={target}
-              search={cleanSearch}
+              search={filterSearch}
               active={isActive}
             >
               <Icon size={14} className={CATEGORY_COLORS[cat]} />
@@ -695,7 +752,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
       <ControlsGroup>
         <CatalogFilterLink
           target={goldToggleTarget}
-          search={cleanSearch}
+          search={filterSearch}
           active={goldActive}
           baseClassName="filter-toggle"
         >
@@ -839,8 +896,8 @@ export const CatalogView: FC<CatalogViewProps> = ({
                 type="button"
                 onClick={() =>
                   void navigate({
-                    to: "/browse",
-                    search: {sort: "updated"},
+                    to: "/browse/$sort",
+                    params: {sort: "updated"},
                   })
                 }
                 className="gap-1.5 whitespace-nowrap rounded-sm text-xs font-medium text-muted hover:text-accent"
@@ -879,14 +936,14 @@ export const CatalogView: FC<CatalogViewProps> = ({
               </QueryChip>
             ) : null}
             {hasFilters ? (
-              <Link
-                to={basePath}
-                search={resetSearch}
-                resetScroll={false}
-                className="inline-flex items-center whitespace-nowrap rounded-sm text-accent hover:underline underline-offset-4 transition-colors"
+              <CatalogFilterLink
+                target={resetTarget}
+                search={{}}
+                active={false}
+                baseClassName="inline-flex items-center whitespace-nowrap rounded-sm text-accent hover:underline underline-offset-4 transition-colors"
               >
                 <Trans>Reset filters</Trans>
-              </Link>
+              </CatalogFilterLink>
             ) : null}
           </div>
           <div>
