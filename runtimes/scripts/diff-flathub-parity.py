@@ -48,6 +48,15 @@ def gh_api_json(url: str, token: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+class _DropAuthOnRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None:
+            new_req.remove_header("Authorization")
+            new_req.remove_header("authorization")
+        return new_req
+
+
 def download_artifact_zip(url: str, dst: Path, token: str) -> None:
     headers = {
         "Authorization": f"Bearer {token}",
@@ -55,8 +64,9 @@ def download_artifact_zip(url: str, dst: Path, token: str) -> None:
         "X-GitHub-Api-Version": GITHUB_API_VERSION,
         "User-Agent": "flatport-runtime-parity/1.0",
     }
+    opener = urllib.request.build_opener(_DropAuthOnRedirect())
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=600) as resp, dst.open("wb") as fh:
+    with opener.open(req, timeout=600) as resp, dst.open("wb") as fh:
         shutil.copyfileobj(resp, fh, length=1024 * 1024)
 
 
