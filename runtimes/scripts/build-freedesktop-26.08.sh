@@ -128,15 +128,14 @@ fi
 
 # Read pinned metadata from runtimes/pins.json without requiring jq.
 read_pin_field() {
-  local expr="$1"
-  python3 - "${PINS_FILE}" "${expr}" <<'PY'
+  python3 - "${PINS_FILE}" "$@" <<'PY'
 import json, sys
 
 with open(sys.argv[1], encoding="utf-8") as fh:
     data = json.load(fh)
 
 cur = data
-for part in sys.argv[2].split("."):
+for part in sys.argv[2:]:
     cur = cur[part]
 
 if isinstance(cur, list):
@@ -147,12 +146,12 @@ else:
 PY
 }
 
-UPSTREAM_REPO="$(read_pin_field "runtimes.freedesktop-26.08.repo")"
-UPSTREAM_BRANCH="$(read_pin_field "runtimes.freedesktop-26.08.branch")"
-UPSTREAM_COMMIT="$(read_pin_field "runtimes.freedesktop-26.08.commit")"
-BST_ELEMENT="$(read_pin_field "runtimes.freedesktop-26.08.bst_element")"
-ARTIFACT_CACHE="$(read_pin_field "runtimes.freedesktop-26.08.cas_cache.artifact_cache")"
-SOURCE_CACHE="$(read_pin_field "runtimes.freedesktop-26.08.cas_cache.source_cache")"
+UPSTREAM_REPO="$(read_pin_field runtimes freedesktop-26.08 repo)"
+UPSTREAM_BRANCH="$(read_pin_field runtimes freedesktop-26.08 branch)"
+UPSTREAM_COMMIT="$(read_pin_field runtimes freedesktop-26.08 commit)"
+BST_ELEMENT="$(read_pin_field runtimes freedesktop-26.08 bst_element)"
+ARTIFACT_CACHE="$(read_pin_field runtimes freedesktop-26.08 cas_cache artifact_cache)"
+SOURCE_CACHE="$(read_pin_field runtimes freedesktop-26.08 cas_cache source_cache)"
 
 INCLUDE_I386=0
 if [[ "${ARCH}" == "x86_64" && "${SKIP_I386}" -eq 0 ]]; then
@@ -299,21 +298,21 @@ import_ref_list() {
   done
 }
 
-mapfile -t NATIVE_RUNTIME_REFS < <(read_pin_field "runtimes.freedesktop-26.08.target_refs.${ARCH}.runtime")
+mapfile -t NATIVE_RUNTIME_REFS < <(read_pin_field runtimes freedesktop-26.08 target_refs "${ARCH}" runtime)
 echo "==> Exporting native ${ARCH} runtime refs into ${OUT_REPO}"
 import_ref_list "${CHECKOUT_NATIVE}" "${NATIVE_RUNTIME_REFS[@]}"
 
 EXPECTED_REFS=("${NATIVE_RUNTIME_REFS[@]}")
 
 if [[ "${INCLUDE_SDK}" -eq 1 ]]; then
-  mapfile -t NATIVE_SDK_REFS < <(read_pin_field "runtimes.freedesktop-26.08.target_refs.${ARCH}.sdk")
+  mapfile -t NATIVE_SDK_REFS < <(read_pin_field runtimes freedesktop-26.08 target_refs "${ARCH}" sdk)
   echo "==> Exporting native ${ARCH} SDK refs into ${OUT_REPO}"
   import_ref_list "${CHECKOUT_NATIVE}" "${NATIVE_SDK_REFS[@]}"
   EXPECTED_REFS+=("${NATIVE_SDK_REFS[@]}")
 fi
 
 if [[ "${ARCH}" == "x86_64" && "${SKIP_I386}" -eq 0 ]]; then
-  mapfile -t COMPAT_I386_REFS < <(read_pin_field "runtimes.freedesktop-26.08.target_refs.x86_64.compat_i386")
+  mapfile -t COMPAT_I386_REFS < <(read_pin_field runtimes freedesktop-26.08 target_refs x86_64 compat_i386)
   echo "==> Exporting x86_64 32-bit compatibility refs (Compat.i386, GL32, VAAPI.i386, codecs_extra.i386)"
   import_ref_list "${CHECKOUT_I686}" "${COMPAT_I386_REFS[@]}"
   EXPECTED_REFS+=("${COMPAT_I386_REFS[@]}")
