@@ -23,7 +23,7 @@ Flatport intentionally separates **plain-language user surfaces** from **power-u
 Keep these surfaces focused on real-world benefits, safety, and clarity:
 
 - **Home hero & footer** (`website/src/routes/index.tsx`, `website/src/components/Footer.tsx`)
-- **App `<summary>` and `<description>`** (`apps/<app-id>/<app-id>.metainfo.xml` + `translations/*.json`)
+- **App `<summary>`, `<description>`, and `<releases>` notes** (`apps/<app-id>/<app-id>.metainfo.xml` + `translations/*.json`)
 - **"Why Flatport" callout** (`store.why_flatport` + `store.why_flatport_i18n` in `flatport.json`)
 - **Trust & Verification sidebar & permission explanations** (`website/src/routes/apps.$appId.tsx`, `TIER_SUMMARIES`, `DISCLOSURE_DETAILS`, `PROVENANCE_TRUST` in `website/src/lib/i18n.tsx`)
 - **Validation Tiers overview** (`website/src/routes/tiers.tsx`)
@@ -81,7 +81,20 @@ Put exact identifiers, hashes, runtimes, and supply-chain artifacts in these ded
 
 ---
 
-## 5. Localization Alignment
+## 5. Release Notes (Mainstream Audience)
+
+Release notes inside `<releases><release><description>` appear directly on each app's store page and in Linux software centers. Treat them like App Store "What's New" notes, never like a raw Git log:
+
+- **Write for everyday Linux desktop users.** Summarize real user-facing improvements in plain, natural English instead of pasting raw GitHub commit titles or PR logs.
+- **Strip developer and CI noise.** Remove conventional-commit prefixes (`feat(...):`, `fix(...):`, `chore:`, `ci:`, `docs:`, `refactor:`, `perf:`, `revert:`), GitHub `@handle` credits, pull-request URLs, CI/build/packaging items (such as `Harden-Runner`, `StepSecurity`, `dependabot`, or nightly dry runs), and macOS-only or Windows-only changes (such as DMG notarization, Chocolatey, or Windows installers).
+- **Use real upstream highlights, never generic filler.** Avoid placeholder copy like *"playback polish and improvements"* or *"bug fixes and stability improvements"* when real features or fixes shipped. Aim for **1 to 4 concise items** per release. Only when a minor upstream release genuinely contained internal maintenance commits alone should you summarize it cleanly in one line (for example, *"Internal stability and maintenance improvements."*).
+- **Follow clean punctuation rules.** Avoid semicolons and em-dashes in release notes so every bullet reads cleanly across languages and compact UI cards.
+- **Localize the latest release.** Keep the newest `<release>` translated across all 6 non-English storefront locales (`de`, `es`, `fr`, `ja`, `ko`, `zh-Hans`) in `apps/<app-id>/translations/*.json` and compile them with `python3 tools/compile-i18n.py --app <app-id>`.
+- **Automated enforcement.** `tools/validate.py` fails CI on raw conventional-commit prefixes, `@handle` or PR URL artifacts, and CI-only keywords in `<releases>`, and `tools/backfill-releases.py` flags any backfilled release that still needs editorial polish.
+
+---
+
+## 6. Localization Alignment
 
 Every storefront language must follow the same plain-language, wide-audience bar:
 

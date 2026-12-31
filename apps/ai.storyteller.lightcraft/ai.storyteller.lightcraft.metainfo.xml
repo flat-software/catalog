@@ -112,9 +112,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.22.0</url>
       <description>
         <ul>
-          <li>Use craft-gainmap from craft-libs for gain map metadata and arithmetic</li>
-          <li>security: bound token expansion, sanitize the name fallback, regular-file sidecar reads, recased sidecar guard</li>
-          <li>security(meta): bound namespace declarations in scope while parsing XMP</li>
+          <li>Hardened XMP metadata parsing and sidecar file handling, and switched HDR gain map math to the shared media library.</li>
         </ul>
       </description>
     </release>
@@ -122,9 +120,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.21.1</url>
       <description>
         <ul>
-          <li>security(raw): shared header-scan budget for tagged previews, tile-sized lossy JPEG budget, bound deflate tile padding</li>
-          <li>security: O(width) box-blur priming, case-insensitive download names, stats walk skips directory links</li>
-          <li>security(engine): read user-named files through the opened regular file under a byte cap</li>
+          <li>Added stricter memory and file-reading safety limits for RAW previews, JPEG tiles, and image processing.</li>
         </ul>
       </description>
     </release>
@@ -132,9 +128,8 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.21.0</url>
       <description>
         <ul>
-          <li>LRC-LIB-CATALOG-IMPORT: import Lightroom catalog backup zips directly</li>
-          <li>LR-VIEW-SURVEY: the survey fits its tiles to the photos' shapes, and tiles glide to their new places</li>
-          <li>CI: release workflow grants write permissions to the release job only</li>
+          <li>Added direct import of Lightroom catalog backup ZIP archives.</li>
+          <li>Improved Survey view tile layout and smooth tile transitions.</li>
         </ul>
       </description>
     </release>
@@ -142,9 +137,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.20.0</url>
       <description>
         <ul>
-          <li>Honor inverted Lightroom masks when importing catalog edits</li>
-          <li>LR-IMP-FORMATS: withdraw compressed ORF decoding pending provenance review</li>
-          <li>Cover DxO demosaiced Fujifilm DNGs for Kelvin white balance</li>
+          <li>Preserved inverted Lightroom masks during catalog import and improved white-balance handling for DxO demosaiced Fujifilm DNG files.</li>
         </ul>
       </description>
     </release>
@@ -152,9 +145,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.19.0</url>
       <description>
         <ul>
-          <li>Use crw craftlib</li>
-          <li>security(web): ?bench runs on demo photos in an unsaved library, never the stored one</li>
-          <li>3601: the Square Grid's badge band sits on the photo itself</li>
+          <li>Placed the Square Grid badge band directly over photos for cleaner framing.</li>
         </ul>
       </description>
     </release>
@@ -168,9 +159,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.18.0</url>
       <description>
         <ul>
-          <li>Integration batch 46 (6 community PRs)</li>
-          <li>Fix Histogram::percentile returning black when the target truncates to 0</li>
-          <li>GPU equivalence tests run on a software adapter when asked (lavapipe, WARP), for local runs on every platform</li>
+          <li>Fixed histogram percentile calculations returning pure black on low targets.</li>
         </ul>
       </description>
     </release>
@@ -178,9 +167,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.17.0</url>
       <description>
         <ul>
-          <li>Updates: shared check-result dialog from craft-update</li>
-          <li>docs: tidy agent, contributor and asset docs</li>
-          <li>Integration r3: 178 reviewed PRs</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -188,9 +175,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.16.0</url>
       <description>
         <ul>
-          <li>Grant network access so update checks can reach GitHub</li>
-          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
-          <li>deps: bump tar, zip, roxmltree, rustls-webpki and symphonia to latest</li>
+          <li>Updated core image, archive, and audio decoding libraries.</li>
         </ul>
       </description>
     </release>
@@ -198,9 +183,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.15.0</url>
       <description>
         <ul>
-          <li>Migrate LightCraft to egui 0.37 with current main preserved</li>
-          <li>feat(update): add startup update prompt modal and self-update</li>
-          <li>security: bound heic-rs 0.1.4 work around hostile HEIF containers</li>
+          <li>Upgraded the user interface toolkit and hardened HEIF image container decoding.</li>
         </ul>
       </description>
     </release>
@@ -208,9 +191,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.14.0</url>
       <description>
         <ul>
-          <li>fix: document the deliberate buffer leak during thread teardown (SonarCloud)</li>
-          <li>packaging: bash tests, named positional parameters and stderr errors (SonarCloud S7688/S7679/S7682/S7677)</li>
-          <li>Packaging: pin the signing client and appimagetool, and check their hashes</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -218,8 +199,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.13.0</url>
       <description>
         <ul>
-          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
-          <li>security: validate CLI paths/args in dev tools (SonarCloud S2083/S8707/S8705)</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -227,9 +207,7 @@
       <url type="details">https://github.com/storytold/lightcraft/releases/tag/v0.12.0</url>
       <description>
         <ul>
-          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
-          <li>security: enforce HTTPS on curl downloads (SonarCloud S6506)</li>
-          <li>Use chrono instead of hand-rolled UTC conversion</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>

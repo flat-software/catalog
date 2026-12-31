@@ -126,9 +126,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.20</url>
       <description>
         <ul>
-          <li>Support some keywords like CURRENTTIMESTAMP in SQLite default value drop-down - (dbadd37)</li>
-          <li>SelectUserNode on macOS cannot find a newly created node with a TUser, probably because nodes were refreshed too late in OnBeforePaint - (f6c5d2d)</li>
-          <li>Expect "IF NOT EXISTS" clause in trigger definition - (71af8d3)</li>
+          <li>Added support for SQLite default value keywords such as CURRENT_TIMESTAMP and IF NOT EXISTS clauses in trigger definitions.</li>
         </ul>
       </description>
     </release>
@@ -136,9 +134,8 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.19</url>
       <description>
         <ul>
-          <li>Label the new tab like the selected table, in the "Select top x rows" action - (f87cc85)</li>
-          <li>Pass LogLevel=error to the SSH command line - (923296d)</li>
-          <li>(ui) Apply "disabled painting" to tree node icons, not to the text which gets unreadable - (4b2f469)</li>
+          <li>Named new query tabs after the selected table in the Select top rows action.</li>
+          <li>Reduced SSH command-line log noise and improved readability of disabled tree node text.</li>
         </ul>
       </description>
     </release>
@@ -146,9 +143,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.18</url>
       <description>
         <ul>
-          <li>(packaging) Create .rpm package through Makefile, plus let GH action run that step in release mode - (fc728cf)</li>
-          <li>Create checkbox in advanced session setting for new ForceUnicode setting - (75a0f7f)</li>
-          <li>Create opt-out setting "ForceUnicode", for sessions which shall not force Unicode communication - (ed9a94f)</li>
+          <li>Added an advanced session ForceUnicode toggle for controlling Unicode communication per session.</li>
         </ul>
       </description>
     </release>
@@ -156,9 +151,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/12.17</url>
       <description>
         <ul>
-          <li>(packaging) Add libqt6pas dependency - (a3e6d0b)</li>
-          <li>(packaging) Ship qt6 build in deb package, enhance control file fields - (992b673)</li>
-          <li>(ui) Turn all TEdit's with NumbersOnly into TSpinEditEx - (96bb466)</li>
+          <li>Improved numeric input fields with dedicated spin-box controls and updated Qt6 Linux packaging.</li>
         </ul>
       </description>
     </release>
@@ -166,9 +159,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.16</url>
       <description>
         <ul>
-          <li>(packaging) Add libqt6pas dependency - (a3e6d0b)</li>
-          <li>(packaging) Ship qt6 build in deb package, enhance control file fields - (992b673)</li>
-          <li>(ui) Turn all TEdit's with NumbersOnly into TSpinEditEx - (96bb466)</li>
+          <li>Improved numeric input fields with dedicated spin-box controls and updated Qt6 Linux packaging.</li>
         </ul>
       </description>
     </release>
@@ -176,9 +167,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.15.1.1</url>
       <description>
         <ul>
-          <li>Add a few items to the top of the grid's header context menu - (eb9cd8b)</li>
-          <li>Add a newer FreetTDS library for Windows, from the last successful VS 2022 build on - (93bfda0)</li>
-          <li>Make grid-highlight-same-text-color part of the predefined color schemes - (7854157)</li>
+          <li>Added quick actions to the grid header context menu and included matching-text highlight colors in predefined themes.</li>
         </ul>
       </description>
     </release>
@@ -186,9 +175,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.14.1.1</url>
       <description>
         <ul>
-          <li>Shell script for creating macOS app bundle - (af24108)</li>
-          <li>Support XML formatting in grid popup text editor - (913fc9d)</li>
-          <li>Switch to grayscale icons on inactive query tabs - (917e046)</li>
+          <li>Added XML formatting in the grid popup text editor and grayscale icons for inactive query tabs.</li>
         </ul>
       </description>
     </release>
@@ -196,9 +183,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.14.0.7164</url>
       <description>
         <ul>
-          <li>Note: You can already get a preview of v13 for Windows, built on the same codebase as the Linux version. See the</li>
-          <li>3rd party updates</li>
-          <li>update SQLite library to v3.51.0</li>
+          <li>Updated the bundled SQLite library to v3.51.0.</li>
         </ul>
       </description>
     </release>
@@ -206,9 +191,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.13.1.1</url>
       <description>
         <ul>
-          <li>Sort session folders at top per setting - (93dc936)</li>
-          <li>Filter box in user manager - (b57b764)</li>
-          <li>Add checkbox "Open file after creation" to grid export dialog - (613f4d8)</li>
+          <li>Added sorting session folders at the top, a filter box in the user manager, and an Open file after creation option in grid export.</li>
         </ul>
       </description>
     </release>
@@ -216,9 +199,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/v12.13.0.7147</url>
       <description>
         <ul>
-          <li>feat: sort sessions and folders according to user locale</li>
-          <li>feat: sort session folders at top per setting</li>
-          <li>feat: filter box in user manager</li>
+          <li>Added locale-aware sorting for sessions and folders, an option to keep session folders at the top, and a user manager filter box.</li>
         </ul>
       </description>
     </release>
@@ -226,9 +207,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/12.12-Linux</url>
       <description>
         <ul>
-          <li>Get it from the download page</li>
-          <li>Most of the updates done on the Windows version, plus</li>
-          <li>Fix a bunch of compiler warnings and hints</li>
+          <li>Brought Linux builds up to date with recent upstream fixes and cleanups.</li>
         </ul>
       </description>
     </release>
@@ -236,9 +215,7 @@
       <url type="details">https://github.com/HeidiSQL/HeidiSQL/releases/tag/12.12</url>
       <description>
         <ul>
-          <li>Get it from the download page</li>
-          <li>The v12.12 release now abandons the 32 bit portable releases and nightly builds.</li>
-          <li>Issue #2254: Support for trigger editing on SQLite</li>
+          <li>Added support for editing triggers on SQLite databases.</li>
         </ul>
       </description>
     </release>

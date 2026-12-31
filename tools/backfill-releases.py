@@ -32,9 +32,30 @@ MARKDOWN_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 MARKDOWN_CODE_RE = re.compile(r"`([^`]+)`")
 MARKDOWN_EMPH_RE = re.compile(r"(\*\*|__|\*|_)")
 HTML_TAG_RE = re.compile(r"<[^>]+>")
-PR_NOISE_RE = re.compile(r"\s*\((?:#\d+|https?://[^\s)]+)\)\s*$")
-COMMIT_LINK_RE = re.compile(r"\s*by @[\w-]+ in https?://\S+", re.IGNORECASE)
+PR_NOISE_RE = re.compile(r"\s*\((?:#\d+|PR\s*#\d+|https?://[^\s)]+|@[a-zA-Z0-9_-]+(?:\s*,?\s*@[a-zA-Z0-9_-]+)*)\)\s*", re.IGNORECASE)
+COMMIT_LINK_RE = re.compile(r"\s*(?:contributed\s+)?by\s+@[\w-]+(?:\[bot\])?(?:\s+with\s+@[\w-]+)?(?:\s+in\s+(?:https?://\S+|#\d+))?\.?", re.IGNORECASE)
+PR_URL_RE = re.compile(r"https?://github\.com/[^/\s]+/[^/\s]+/pull/\d+", re.IGNORECASE)
 URL_RE = re.compile(r"https?://\S+")
+
+# Conventional-commit prefixes to drop outright (non-user-facing) vs strip and rewrite
+SKIP_CONV_PREFIX_RE = re.compile(
+    r"^(?:ci|docs?|chore|build|test|tests|revert|style|packaging|deps|sonar|nix)(?:\([^)]+\))?!?:\s+",
+    re.IGNORECASE,
+)
+STRIP_CONV_PREFIX_RE = re.compile(
+    r"^(?:feat|fix|perf|refactor|i18n|security)(?:\([^)]+\))?!?:\s+",
+    re.IGNORECASE,
+)
+JIRA_TICKET_RE = re.compile(r"^(?:\[[A-Z]+-\d+\]\s*)+")
+SKIP_LINE_RE = re.compile(
+    r"(?:full changelog|new contributors|what'?s changed|checksums?|sha256|downloads?|install|assets?|"
+    r"verify|sponsors?|funding|merge pull request|bump\s+|harden-runner|nightly release dry run|"
+    r"dependabot|stepsecurity|renovate\[bot\]|autocraft-bot|integration batch|made their first contribution|"
+    r"thanks to @|chocolatey|mac app store|macos\s+dmg|notarization|windows\s+nsis|windows\s+installer|"
+    r"windows\s+msix|webview2|vsredist|freebsd\s+aarch64|sonarcloud|coderabbit|claude\.md|agents\.md|"
+    r"\bon\s+macos\b|\bfor\s+macos\b|\bmacos[- ]only\b|\bon\s+windows\b|\bfor\s+windows\b|\bwindows[- ]only\b)",
+    re.IGNORECASE,
+)
 
 
 def discover_github_repo(app_id: str, root: ET.Element) -> str | None:
@@ -95,32 +116,69 @@ def is_prerelease_version(ver: str) -> bool:
     return bool(re.search(r"(?:alpha|beta|rc|pre|nightly|canary|dev|preview)", ver, re.IGNORECASE))
 
 
-def clean_note_line(raw: str) -> str:
+def clean_note_line(raw: str) -> tuple[str | None, bool]:
+    """Clean a single upstream release-note line.
+
+    Returns (cleaned_text_or_None_if_skipped, needs_manual_polish).
+    """
     line = raw.strip()
     line = re.sub(r"^[-*•+]\s+", "", line)
     line = re.sub(r"^#+\s*", "", line)
     line = HTML_TAG_RE.sub("", line)
     line = MARKDOWN_LINK_RE.sub(r"\1", line)
     line = MARKDOWN_CODE_RE.sub(r"\1", line)
+
+    if SKIP_CONV_PREFIX_RE.match(line) or SKIP_LINE_RE.search(line):
+        return None, True
+
+    needs_polish = False
+    stripped_ticket = JIRA_TICKET_RE.sub("", line)
+    if stripped_ticket != line:
+        needs_polish = True
+        line = stripped_ticket
+
+    if SKIP_CONV_PREFIX_RE.match(line):
+        return None, True
+
+    stripped_conv = STRIP_CONV_PREFIX_RE.sub("", line)
+    if stripped_conv != line:
+        needs_polish = True
+        line = stripped_conv
+
+    before_gh = line
     line = COMMIT_LINK_RE.sub("", line)
-    line = PR_NOISE_RE.sub("", line)
+    line = PR_URL_RE.sub("", line)
+    line = PR_NOISE_RE.sub(" ", line)
+    if line != before_gh:
+        needs_polish = True
+
     line = URL_RE.sub("", line)
     line = MARKDOWN_EMPH_RE.sub("", line)
-    line = re.sub(r"\s+", " ", line).strip(" -–—:·")
+    # Remove trailing "in" left behind when PR URL was stripped after "by @user in <url>"
+    line = re.sub(r"\s+\bin\s*$", "", line, flags=re.IGNORECASE)
+    # Normalize forbidden punctuation for mainstream prose (no em-dashes or semicolons)
+    line = line.replace("\u2014", ", ").replace(";", ",").replace("\uff1b", ",")
+    line = re.sub(r"\s+", " ", line).strip(" -–—:·,")
+    if not line:
+        return None, True
+    if line[0].islower():
+        line = line[0].upper() + line[1:]
     if len(line) > 180:
         line = line[:177].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
-    return line
+        needs_polish = True
+    return line, needs_polish
 
 
-def extract_release_bullets(body: str, max_bullets: int = 3) -> list[str]:
+def extract_release_bullets(body: str, max_bullets: int = 3) -> tuple[list[str], bool]:
+    """Extract clean user-facing bullets from an upstream release body.
+
+    Returns (bullets, needs_manual_polish).
+    """
     if not body:
-        return []
+        return [], True
     bullets: list[str] = []
     seen: set[str] = set()
-    skip_re = re.compile(
-        r"^(?:full changelog|new contributors|what'?s changed|checksums?|sha256|downloads?|install|assets?|verify|sponsors?|funding|merge pull request|bump )",
-        re.IGNORECASE,
-    )
+    needs_polish = False
     for raw_line in body.splitlines():
         s = raw_line.strip()
         if not s or s.startswith(("<!--", "|", "```", "---", "***", "![", "<img", "<details", "</details")):
@@ -129,8 +187,10 @@ def extract_release_bullets(body: str, max_bullets: int = 3) -> list[str]:
             continue
         if not s.startswith(("-", "*", "•", "+")) and len(bullets) > 0:
             continue
-        cleaned = clean_note_line(s)
-        if len(cleaned) < 12 or skip_re.match(cleaned):
+        cleaned, line_flagged = clean_note_line(s)
+        if line_flagged:
+            needs_polish = True
+        if not cleaned or len(cleaned) < 12:
             continue
         key = cleaned.lower()
         if key in seen:
@@ -139,7 +199,9 @@ def extract_release_bullets(body: str, max_bullets: int = 3) -> list[str]:
         bullets.append(cleaned)
         if len(bullets) >= max_bullets:
             break
-    return bullets
+    if not bullets:
+        needs_polish = True
+    return bullets, needs_polish
 
 
 def parse_iso_date(raw: str | None) -> date | None:
@@ -195,6 +257,7 @@ def backfill_app(app_dir: Path, max_releases: int = 15, dry_run: bool = False) -
         return app_id, existing_count, 0, f"no-gh-releases ({repo})"
 
     to_add: list[tuple[date, str, list[str], str]] = []
+    polish_versions: list[str] = []
     seen_new_vers: set[str] = set()
     for rel in gh_releases:
         if rel.get("draft"):
@@ -220,7 +283,9 @@ def backfill_app(app_dir: Path, max_releases: int = 15, dry_run: bool = False) -
         if latest_existing_date is not None and pub_date > latest_existing_date:
             continue
         seen_new_vers.add(ver.lower())
-        bullets = extract_release_bullets(str(rel.get("body") or ""))
+        bullets, needs_polish = extract_release_bullets(str(rel.get("body") or ""))
+        if needs_polish:
+            polish_versions.append(ver)
         html_url = str(rel.get("html_url") or "").strip()
         to_add.append((pub_date, ver, bullets, html_url))
         if existing_count + len(to_add) >= max_releases:
@@ -228,6 +293,13 @@ def backfill_app(app_dir: Path, max_releases: int = 15, dry_run: bool = False) -
 
     if not to_add:
         return app_id, existing_count, 0, f"0-older-found ({repo})"
+
+    if polish_versions:
+        print(
+            f"  WARN {app_id}: manual editorial polish recommended for release(s): "
+            f"{', '.join(polish_versions)} (review before committing; see docs/COPYWRITING.md)",
+            file=sys.stderr,
+        )
 
     if not dry_run:
         # Preserve original indentation and existing elements; append older releases cleanly
@@ -238,14 +310,14 @@ def backfill_app(app_dir: Path, max_releases: int = 15, dry_run: bool = False) -
                 url_el = ET.SubElement(rel_el, "url", {"type": "details"})
                 url_el.text = html_url
             desc_el = ET.SubElement(rel_el, "description")
+            ul_el = ET.SubElement(desc_el, "ul")
             if bullets:
-                ul_el = ET.SubElement(desc_el, "ul")
                 for b in bullets:
                     li_el = ET.SubElement(ul_el, "li")
                     li_el.text = b
             else:
-                p_el = ET.SubElement(desc_el, "p")
-                p_el.text = f"Upstream release {ver}."
+                li_el = ET.SubElement(ul_el, "li")
+                li_el.text = "Internal stability and maintenance improvements."
             new_nodes.append(rel_el)
 
         # Combine existing + new sorted by date descending (keeping existing order on ties so top release stays first)
