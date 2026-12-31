@@ -67,3 +67,14 @@ ln -s /var/tmp/resolve-extras ${PREFIX}/Extras
 # Reuse the full set of decoders bundled with BlackmagicRAWPlayer.
 ln -s ../libs/libBlackmagicRawAPI.so ${PREFIX}/bin/libBlackmagicRawAPI.so
 ln -s ../BlackmagicRAWPlayer/BlackmagicRawAPI ${PREFIX}/bin/BlackmagicRawAPI
+
+# Verify bundled companion binaries exist for desktop right-click actions.
+for companion_bin in \
+  "${PREFIX}/BlackmagicRAWPlayer/BlackmagicRAWPlayer" \
+  "${PREFIX}/BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest" \
+  "${PREFIX}/DaVinci Control Panels Setup/DaVinci Control Panels Setup"; do
+  if [[ ! -x "${companion_bin}" ]]; then
+    echo "ERROR: Expected bundled companion binary missing or non-executable: ${companion_bin}" >&2
+    exit 1
+  fi
+done

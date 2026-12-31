@@ -8,3 +8,16 @@ MimeType=application/x-resolveproj;
 Categories=AudioVideo;Audio;Video;
 StartupNotify=true
 PrefersNonDefaultGPU=true
+Actions=raw-player;raw-speedtest;panels-setup;
+
+[Desktop Action raw-player]
+Name=Blackmagic RAW Player
+Exec=com.blackmagicdesign.ResolveStudio --raw-player %U
+
+[Desktop Action raw-speedtest]
+Name=Blackmagic RAW Speed Test
+Exec=com.blackmagicdesign.ResolveStudio --raw-speedtest
+
+[Desktop Action panels-setup]
+Name=DaVinci Control Panels Setup
+Exec=com.blackmagicdesign.ResolveStudio --panels-setup
