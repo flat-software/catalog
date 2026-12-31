@@ -60,8 +60,12 @@ jobs:
                   return None
 
           def run_osv(args: list[str]) -> dict:
+              cmd = ["osv-scanner", "scan", "--format=json"]
+              if Path("osv-scanner.toml").is_file():
+                  cmd.extend(["--config", "osv-scanner.toml"])
+              cmd.extend(args)
               res = subprocess.run(
-                  ["osv-scanner", "scan", "--format=json", *args],
+                  cmd,
                   capture_output=True,
                   text=True,
               )
@@ -190,15 +194,20 @@ jobs:
           print(report)
           PY
 
-      - name: Open or update rolling Dependency Audit issue
-        if: steps.scan.outputs.finding_count != '0'
+      - name: Open, update, or close rolling Dependency Audit issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FINDING_COUNT: ${{ steps.scan.outputs.finding_count }}
         run: |
           TITLE="Dependency Audit: Fixable High/Critical CVEs in bundled dependencies"
           EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"$TITLE\"" --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
-          if [ -n "$EXISTING" ]; then
-            gh issue edit "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/osv-report.md
-          else
-            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body-file /tmp/osv-report.md
+          if [ "$FINDING_COUNT" != "0" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/osv-report.md
+            else
+              gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body-file /tmp/osv-report.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/osv-report.md
+            gh issue close "$EXISTING" --repo "${{ github.repository }}" --reason completed
           fi

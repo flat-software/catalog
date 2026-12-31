@@ -1,0 +1,39 @@
+# Flatport OSV dependency audit triage / VEX allowlist.
+# Used by `.github/workflows/dependency-audit.yml` (`osv-scanner --config osv-scanner.toml`).
+# Every entry MUST have a clear upstream justification and a finite `ignoreUntil` date
+# so triaged advisories are automatically re-evaluated on schedule.
+
+[[IgnoredVulns]]
+id = "GHSA-6vhm-j9h7-f9gh"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (AutoMapper 13.0.1, CVE-2026-128082): local DoS via uncontrolled recursion; upstream osu! cannot bump to AutoMapper 15+ due to commercial license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-gpwp-5797-mjff"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (AutoMapper 13.0.1, CVE-2026-128081): local DoS via uncontrolled recursion bypassing MaxDepth; upstream osu! cannot bump to AutoMapper 15+ due to commercial license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-rvv3-g6hj-g44x"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (AutoMapper 13.0.1, CVE-2026-32933): local DoS via uncontrolled recursion; upstream osu! cannot bump to AutoMapper 15+ due to commercial license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-j3p4-wp97-rph4"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106113): HistogramEqualization filter OOB (unused by osu!); upstream ppy/osu-framework#6839 holds on 3.1.11 due to Six Labors commercial split-license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-j9gm-c75j-xc9q"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106110): TIFF CCITT T4 encoder buffer overflow (unused by osu!); upstream ppy/osu-framework#6839 holds on 3.1.11 due to Six Labors commercial split-license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-jjfr-hcj7-qf5w"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106115): TIFF CCITT T6 encoder buffer overflow (unused by osu!); upstream ppy/osu-framework#6839 holds on 3.1.11 due to Six Labors commercial split-license change. Sandboxed Flatpak; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "GHSA-v76p-62qx-wwq2"
+ignoreUntil = 2027-03-31
+reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106118): tiled fax TIFF decoder OOB write; upstream ppy/osu-framework#6839 holds on 3.1.11 due to Six Labors commercial split-license change. Mitigated by Wayland-only Flatpak sandbox with zero host filesystem access; re-check quarterly."
