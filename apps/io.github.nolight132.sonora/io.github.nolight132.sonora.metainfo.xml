@@ -3,13 +3,13 @@
   <id>io.github.nolight132.sonora</id>
   <launchable type="desktop-id">io.github.nolight132.sonora.desktop</launchable>
   <name>Sonora</name>
-  <summary>Native GPU-accelerated music player built with Rust and GPUI</summary>
-  <summary xml:lang="de">Nativer, GPU-beschleunigter Musikplayer mit Rust und GPUI</summary>
-  <summary xml:lang="es">Reproductor de música nativo acelerado por GPU creado con Rust y GPUI</summary>
-  <summary xml:lang="fr">Lecteur de musique natif accéléré par GPU conçu avec Rust et GPUI</summary>
-  <summary xml:lang="ja">RustとGPUIで構築されたネイティブGPU高速化音楽プレイヤー</summary>
-  <summary xml:lang="ko">Rust와 GPUI로 만든 네이티브 GPU 가속 음악 플레이어</summary>
-  <summary xml:lang="zh-Hans">采用 Rust 与 GPUI 打造的原生 GPU 加速音乐播放器</summary>
+  <summary>Native music player for Spotify, Apple Music, Jellyfin, and local libraries</summary>
+  <summary xml:lang="de">Nativer Musikplayer für Spotify, Apple Music, Jellyfin und lokale Mediatheken</summary>
+  <summary xml:lang="es">Reproductor de música nativo para Spotify, Apple Music, Jellyfin y bibliotecas locales</summary>
+  <summary xml:lang="fr">Lecteur de musique natif pour Spotify, Apple Music, Jellyfin et bibliothèques locales</summary>
+  <summary xml:lang="ja">Spotify・Apple Music・Jellyfin・ローカル音源対応のネイティブ音楽プレイヤー</summary>
+  <summary xml:lang="ko">Spotify, Apple Music, Jellyfin 및 로컬 라이브러리를 위한 네이티브 음악 플레이어</summary>
+  <summary xml:lang="zh-Hans">支持 Spotify、Apple Music、Jellyfin 与本地曲库的原生音乐播放器</summary>
   <developer id="io.github.nolight132">
     <name>Sonora Contributors</name>
   </developer>
@@ -19,19 +19,19 @@
   <project_license>GPL-3.0-only</project_license>
   <metadata_license>CC0-1.0</metadata_license>
   <description>
-    <p>Sonora is a fast, native GPU-accelerated music player built with Rust and GPUI for both local audio libraries and self-hosted music servers including Jellyfin, Plex, and Subsonic.</p>
+    <p>Sonora is a fast, native GPU-accelerated music player built with Rust and GPUI that brings together streaming services (Spotify, Apple Music, YouTube Music, Tidal, Deezer, and SoundCloud), self-hosted servers (Jellyfin, Plex, and Subsonic), and local audio libraries in one interface.</p>
     <p>Enjoy crisp typography, synced lyrics, gapless playback, desktop media controls, and strong privacy protection across Intel, AMD, and ARM computers.</p>
-    <p xml:lang="de">Sonora ist ein schneller, GPU-beschleunigter Musikplayer aus Rust und GPUI für lokale Musikbibliotheken sowie selbstgehostete Server wie Jellyfin, Plex und Subsonic.</p>
+    <p xml:lang="de">Sonora ist ein schneller, nativer GPU-beschleunigter Musikplayer aus Rust und GPUI, der Streaming-Dienste (Spotify, Apple Music, YouTube Music, Tidal, Deezer und SoundCloud), selbstgehostete Server (Jellyfin, Plex und Subsonic) sowie lokale Musikbibliotheken in einer Oberfläche vereint.</p>
     <p xml:lang="de">Genieße klare Typografie, synchronisierte Liedtexte, lückenlose Wiedergabe, Desktop-Mediensteuerung und starken Datenschutz auf Intel-, AMD- und ARM-Computern.</p>
-    <p xml:lang="es">Sonora es un reproductor de música nativo y veloz construido con Rust y GPUI para bibliotecas locales y servidores propios como Jellyfin, Plex y Subsonic.</p>
+    <p xml:lang="es">Sonora es un reproductor de música nativo y rápido creado con Rust y GPUI que reúne servicios de streaming (Spotify, Apple Music, YouTube Music, Tidal, Deezer y SoundCloud), servidores propios (Jellyfin, Plex y Subsonic) y bibliotecas locales en una sola interfaz.</p>
     <p xml:lang="es">Disfruta de una tipografía cuidada, letras sincronizadas, reproducción sin pausas, controles multimedia de escritorio y sólida protección de privacidad en ordenadores Intel, AMD y ARM.</p>
-    <p xml:lang="fr">Sonora est un lecteur de musique natif et rapide conçu avec Rust et GPUI pour vos bibliothèques locales et serveurs auto-hébergés tels que Jellyfin, Plex et Subsonic.</p>
+    <p xml:lang="fr">Sonora est un lecteur de musique natif et rapide conçu avec Rust et GPUI qui réunit services de streaming (Spotify, Apple Music, YouTube Music, Tidal, Deezer et SoundCloud), serveurs auto-hébergés (Jellyfin, Plex et Subsonic) et bibliothèques locales dans une seule interface.</p>
     <p xml:lang="fr">Profitez d'une typographie soignée, de paroles synchronisées, d'une lecture sans blanc, des contrôles multimédias du bureau et d'une protection solide sur Intel, AMD et ARM.</p>
-    <p xml:lang="ja">Sonoraは、ローカル音楽ライブラリやJellyfin、Plex、Subsonicなどのセルフホストサーバーに対応した、Rust＆GPUI製の高速ネイティブ音楽プレイヤーです。</p>
+    <p xml:lang="ja">SonoraはRustとGPUIで構築された高速なネイティブ音楽プレイヤーです。Spotify、Apple Music、YouTube Music、Tidal、Deezer、SoundCloudなどのストリーミングサービス、Jellyfin・Plex・Subsonicといったセルフホストサーバー、そしてローカルの音楽ライブラリを一つの画面に統合します。</p>
     <p xml:lang="ja">洗練されたタイポグラフィ、同期歌詞、ギャップレス再生、デスクトップのメディア操作に加え、Intel・AMD・ARM での安心のプライバシー保護を備えています。</p>
-    <p xml:lang="ko">Sonora는 Rust와 GPUI로 제작한 빠르고 네이티브한 GPU 가속 음악 플레이어로, 로컬 오디오 라이브러리뿐 아니라 Jellyfin, Plex, Subsonic 같은 셀프 호스팅 음악 서버도 함께 지원합니다.</p>
+    <p xml:lang="ko">Sonora는 Rust와 GPUI로 제작한 빠르고 네이티브한 음악 플레이어로, Spotify, Apple Music, YouTube Music, Tidal, Deezer, SoundCloud 같은 스트리밍 서비스와 Jellyfin, Plex, Subsonic 셀프 호스팅 서버, 로컬 음악 라이브러리를 하나의 인터페이스에서 함께 즐길 수 있습니다.</p>
     <p xml:lang="ko">Intel, AMD, ARM 컴퓨터 전반에서 선명한 타이포그래피, 동기화된 가사, 끊김 없는(Gapless) 재생, 데스크톱 미디어 제어와 강력한 개인정보 보호를 제공합니다.</p>
-    <p xml:lang="zh-Hans">Sonora 是一款使用 Rust 与 GPUI 开发的轻量原生音乐播放器，支持本地音乐库以及 Jellyfin、Plex 与 Subsonic 等自托管音乐服务器。</p>
+    <p xml:lang="zh-Hans">Sonora 是一款采用 Rust 与 GPUI 打造的轻量原生音乐播放器，将流媒体服务（Spotify、Apple Music、YouTube Music、Tidal、Deezer 与 SoundCloud）、自托管服务器（Jellyfin、Plex 与 Subsonic）以及本地音频曲库整合在同一界面中。</p>
     <p xml:lang="zh-Hans">畅享精致排版、同步歌词、无缝播放与桌面媒体控制，并在 Intel、AMD 与 ARM 电脑上提供可靠的隐私保护。</p>
   </description>
   <screenshots>

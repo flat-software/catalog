@@ -172,14 +172,16 @@ const ResultRow = tiwi(ButtonBase)`
   items-center
   justify-between
   gap-3
-  rounded-xl border border-transparent
+  rounded-[12px]
+  border
   px-2.5
   py-2.5
   text-left
-  transition-colors
+  transition-[background-color,border-color,box-shadow]
+  duration-120
   ${{
-    active: `border-coral-600/20 bg-coral-50 text-ink dark:bg-coral-500/10`,
-    inactive: `text-zinc-800 hover:bg-stone-50 dark:text-zinc-200 dark:hover:bg-zinc-800/40`,
+    active: `border-coral-600/20 bg-linear-to-r from-[#fff3ee] via-[#fcf7f4] to-[#f8f7f3] text-ink shadow-[0_1px_3px_rgb(182_61_46/8%),inset_0_1px_rgb(255_255_255/85%)] dark:border-coral-500/25 dark:bg-linear-to-r dark:from-[#2a1f22] dark:via-[#212028] dark:to-[#1d212b] dark:shadow-[inset_0_1px_rgb(253_124_92/14%),0_4px_12px_-6px_rgb(0_0_0/55%)]`,
+    inactive: `border-transparent text-zinc-800 hover:bg-stone-50/70 dark:text-zinc-200 dark:hover:bg-zinc-800/30`,
   }}
 `;
 
@@ -217,6 +219,22 @@ const ResultMeta = tiwi.div`
   shrink-0
   items-center
   gap-2
+`;
+
+const EnterHint = tiwi.span`
+  hidden
+  sm:inline-flex
+  size-5
+  shrink-0
+  items-center
+  justify-center
+  text-accent/80
+  transition-opacity
+  duration-100
+  ${{
+    visible: `opacity-100`,
+    hidden: `opacity-0`,
+  }}
 `;
 
 const PublisherThumb = tiwi.div`
@@ -373,7 +391,7 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
   const optionRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const publishers = useMemo<SearchPublisherItem[]>(() => {
     const map = new Map<string, CatalogAppSummary[]>();
@@ -478,15 +496,16 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
   useEffect(() => {
     if (open) {
       setQuery("");
-      setActiveIndex(0);
+      setActiveIndex(-1);
     }
   }, [open]);
 
   useEffect(() => {
-    setActiveIndex(0);
+    setActiveIndex(query.trim().length > 0 ? 0 : -1);
   }, [query]);
 
   useEffect(() => {
+    if (activeIndex < 0) return;
     const activeItem = flatItems[activeIndex];
     if (!activeItem) return;
     const node = optionRefs.current.get(activeItem.key);
@@ -513,10 +532,12 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % flatItems.length);
+      setActiveIndex((prev) => (prev < 0 ? 0 : (prev + 1) % flatItems.length));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + flatItems.length) % flatItems.length);
+      setActiveIndex((prev) =>
+        prev < 0 ? flatItems.length - 1 : (prev - 1 + flatItems.length) % flatItems.length
+      );
     } else if (e.key === "Home") {
       e.preventDefault();
       setActiveIndex(0);
@@ -524,7 +545,7 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
       e.preventDefault();
       setActiveIndex(flatItems.length - 1);
     } else if (e.key === "Enter") {
-      const target = flatItems[activeIndex];
+      const target = activeIndex >= 0 ? flatItems[activeIndex] : undefined;
       if (target) {
         e.preventDefault();
         selectItem(target);
@@ -532,7 +553,7 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
     }
   };
 
-  const activeItem = flatItems[activeIndex];
+  const activeItem = activeIndex >= 0 ? flatItems[activeIndex] : undefined;
   const hasQuery = query.trim().length > 0;
   const pubOffset = appResults.length;
 
@@ -636,12 +657,9 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                           </ResultMain>
                           <ResultMeta>
                             <TierBadge tier={app.badge} size="sm" />
-                            {isActive ? (
-                              <CornerDownLeft
-                                size={13}
-                                className="hidden sm:block text-zinc-400 dark:text-zinc-500"
-                              />
-                            ) : null}
+                            <EnterHint $visible={isActive} $hidden={!isActive} aria-hidden="true">
+                              <CornerDownLeft size={13} className="-translate-y-[0.5px]" />
+                            </EnterHint>
                           </ResultMeta>
                         </ResultRow>
                       );
@@ -721,12 +739,9 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
                             <PublisherCount>
                               <Plural value={pub.appCount} one="# app" other="# apps" />
                             </PublisherCount>
-                            {isActive ? (
-                              <CornerDownLeft
-                                size={13}
-                                className="hidden sm:block text-zinc-400 dark:text-zinc-500"
-                              />
-                            ) : null}
+                            <EnterHint $visible={isActive} $hidden={!isActive} aria-hidden="true">
+                              <CornerDownLeft size={13} className="-translate-y-[0.5px]" />
+                            </EnterHint>
                           </ResultMeta>
                         </ResultRow>
                       );
