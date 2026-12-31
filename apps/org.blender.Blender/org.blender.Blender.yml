@@ -103,6 +103,20 @@ modules:
         url: https://github.com/DLTcollab/sse2neon/archive/227cc413fb2d50b2a10073087be96b59d5364aea.tar.gz
         sha256: 3427a495743bb6fd1b5f9f806b80f57d67b1ac7ccf39a5f44aedd487fd7e6da1
 
+  - name: spirv-headers
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    cleanup:
+      - /include
+      - /share/cmake
+      - /share/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz
+        sha256: 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07
+
   - name: onetbb
     only-arches:
       - aarch64
@@ -785,6 +799,7 @@ modules:
       - -j2
     build-options:
       no-debuginfo: true
+      cxxflags: -I/app/include
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DCMAKE_INSTALL_PREFIX=/app/blender
