@@ -1,0 +1,95 @@
+{
+  "id": "com.notesnook.Notesnook",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.notesnook.Notesnook.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to launch for Intel, AMD, and ARM computers with crisp scaling on modern displays and unified automatic updates. Keeps your personal folders private by accessing only the files you choose to open, with isolated per-app key storage.",
+    "why_flatport_i18n": {
+      "de": "Sofort startklar für Intel-, AMD- und ARM-Computer mit scharfer Darstellung auf modernen Displays und automatischen Updates. Deine persönlichen Ordner bleiben privat, da nur bewusst ausgewählte Dateien geöffnet werden, inklusive isolierter App-Schlüsselspeicherung.",
+      "es": "Listo para abrir en equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas unificadas. Mantiene privadas tus carpetas personales al acceder solo a los archivos que eliges abrir, con almacenamiento aislado de claves.",
+      "fr": "Prêt à lancer sur les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques unifiées. Vos dossiers personnels restent privés en n'accédant qu'aux fichiers que vous ouvrez, avec un stockage isolé des clés.",
+      "ja": "Intel、AMD、ARM のパソコンですぐに使え、モダンなディスプレイでの鮮明な表示と自動アップデートに対応します。開くよう選んだファイルのみにアクセスして個人フォルダのプライバシーを守り、アプリ専用の隔離された鍵ストレージを備えます。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 바로 실행할 수 있으며 최신 디스플레이의 선명한 배율과 통합 자동 업데이트를 지원합니다. 직접 선택한 파일에만 접근해 개인 폴더의 프라이버시를 지키고 앱별 격리된 키 저장소를 사용합니다.",
+      "zh-Hans": "适用于 Intel、AMD 与 ARM 电脑，安装后即可启动，支持现代显示器清晰缩放与统一自动更新。应用仅访问你主动选择打开的文件，保护个人文件夹隐私，并提供按应用隔离的密钥存储。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$1.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Unlimited end-to-end encrypted notes across every device with up to 50 notebooks and 50 MB monthly attachment uploads.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Ende-zu-Ende-verschlüsselte Notizen auf allen Geräten mit bis zu 50 Notizbüchern und 50 MB Anhängen pro Monat.",
+            "es": "Notas ilimitadas con cifrado de extremo a extremo en todos tus dispositivos, hasta 50 cuadernos y 50 MB mensuales en adjuntos.",
+            "fr": "Notes illimitées chiffrées de bout en bout sur tous vos appareils, jusqu'à 50 carnets et 50 Mo de pièces jointes par mois.",
+            "ja": "すべてのデバイスで無制限のエンドツーエンド暗号化ノート、最大50冊のノートブック、月50MBの添付に対応。",
+            "ko": "모든 기기에서 무제한 종단 간 암호화 노트, 최대 50개 노트북, 월 50MB 첨부 파일 업로드를 제공합니다.",
+            "zh-Hans": "全设备无限量端到端加密笔记，支持最多 50 个笔记本以及每月 50 MB 附件上传。"
+          }
+        },
+        {
+          "name": "Essential",
+          "amount": "$1.99",
+          "period": "month",
+          "summary": "Adds 1 GB monthly encrypted storage, 100 MB file uploads, 500 notebooks, full quality images, and app lock.",
+          "summary_i18n": {
+            "de": "Erweitert um 1 GB monatlichen verschlüsselten Speicher, 100-MB-Dateien, 500 Notizbücher, Bilder in voller Qualität und App-Sperre.",
+            "es": "Añade 1 GB mensual de almacenamiento cifrado, archivos de hasta 100 MB, 500 cuadernos, imágenes en calidad original y bloqueo de app.",
+            "fr": "Ajoute 1 Go de stockage chiffré par mois, des fichiers jusqu'à 100 Mo, 500 carnets, des images en pleine qualité et le verrouillage.",
+            "ja": "月1GBの暗号化ストレージ、100MBまでのファイル、500冊のノートブック、高画質画像、アプリロックを追加します。",
+            "ko": "월 1GB 암호화 저장소, 최대 100MB 파일 업로드, 500개 노트북, 원본 화질 이미지, 앱 잠금을 추가합니다.",
+            "zh-Hans": "提供每月 1 GB 加密存储、单文件 100 MB 上限、500 个笔记本、原图保存及应用锁。"
+          },
+          "prices": {
+            "USD": "$1.99"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$6.99",
+          "period": "month",
+          "summary": "Includes 10 GB monthly encrypted storage, 1 GB file uploads, unlimited notebooks and colors, and full backup tools.",
+          "summary_i18n": {
+            "de": "Enthält 10 GB monatlichen verschlüsselten Speicher, 1-GB-Dateien, unbegrenzte Notizbücher und Farben sowie alle Backup-Funktionen.",
+            "es": "Incluye 10 GB mensuales de almacenamiento cifrado, archivos de hasta 1 GB, cuadernos y colores ilimitados y copias avanzadas.",
+            "fr": "Inclut 10 Go de stockage chiffré par mois, des fichiers jusqu'à 1 Go, carnets et couleurs illimités et outils complets de sauvegarde.",
+            "ja": "月10GBの暗号化ストレージ、1GBまでのファイル、無制限のノートブックとカラー、充実したバックアップ機能を搭載します。",
+            "ko": "월 10GB 암호화 저장소, 최대 1GB 파일 업로드, 무제한 노트북과 색상, 전체 백업 도구를 포함합니다.",
+            "zh-Hans": "包含每月 10 GB 加密存储、单文件 1 GB 上限、无限笔记本与颜色标签以及完整备份工具。"
+          },
+          "prices": {
+            "USD": "$6.99"
+          }
+        }
+      ],
+      "url": "https://notesnook.com/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-workspace-light.png",
+      "screenshots/02-workspace-dark.png",
+      "screenshots/03-notebooks-light.png",
+      "screenshots/04-reminders-dark.png"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "com.vivaldi.Vivaldi",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.vivaldi.Vivaldi.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official Vivaldi build during install for Intel, AMD, and ARM computers. Runs smoothly on modern displays and keeps your Documents, Photos, Music, and Videos private until you choose to share a file.",
+    "screenshots": [
+      "screenshots/01-startpage-light.png",
+      "screenshots/02-startpage-dark.png",
+      "screenshots/03-sidebar-panels.png",
+      "screenshots/04-layout-presets.png"
+    ],
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation das offizielle Vivaldi-Paket für Intel-, AMD- und ARM-Computer herunter. Läuft flüssig auf modernen Displays und hält Dokumente, Fotos, Musik und Videos privat, bis du gezielt eine Datei auswählst.",
+      "es": "Descarga la compilación oficial de Vivaldi al instalarlo en ordenadores Intel, AMD y ARM. Funciona con fluidez en pantallas modernas y mantiene privados tus Documentos, Fotos, Música y Vídeos hasta que eliges compartir un archivo.",
+      "fr": "Télécharge la version officielle de Vivaldi lors de l'installation sur les ordinateurs Intel, AMD et ARM. Profitez d'un affichage fluide sur les écrans modernes tout en gardant vos Documents, Photos, Musique et Vidéos privés.",
+      "ja": "インストール時に Intel・AMD・ARM 向けの公式 Vivaldi ビルドを取得します。モダンなディスプレイで滑らかに動作し、あなたが明示的に選ぶまでドキュメントや写真、音楽、動画フォルダのプライバシーを守ります。",
+      "ko": "설치 시 Intel, AMD, ARM 컴퓨터용 공식 Vivaldi 빌드를 다운로드합니다. 최신 디스플레이에서 매끄럽게 동작하며, 직접 공유를 선택하기 전까지 문서, 사진, 음악, 동영상 폴더를 안전하게 지킵니다.",
+      "zh-Hans": "安装时自动获取适用于 Intel、AMD 与 ARM 电脑的官方 Vivaldi 版本。在现代显示器上运行流畅清晰，在你主动选择文件之前，始终保护文档、图片、音乐与视频文件夹的隐私。"
+    }
+  }
+}
