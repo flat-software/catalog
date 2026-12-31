@@ -118,13 +118,14 @@
       "notes": "Freedesktop 25.08+ provides multimedia codec support via source-built org.freedesktop.Platform.codecs-extra//26.08-extra."
     },
     "freedesktop-25.08-extensions": {
-      "status": "planned",
+      "status": "active",
       "build_system": "buildstream",
       "repo": "https://gitlab.com/freedesktop-sdk/freedesktop-sdk.git",
       "branch": "release/25.08",
       "commit": "1253b56e8f7319f6e21ba62578e97196a6c1454b",
       "flatpak_branch": "25.08",
       "flatpak_branch_extra": "25.08-extra",
+      "container_image": "registry.gitlab.com/freedesktop-sdk/infrastructure/freedesktop-sdk-docker-images/bst2:fad9b5013a28aa390dea0e8afa5446c526a67229",
       "bst_element": "flatpak-release-repo.bst",
       "cas_cache": {
         "artifact_cache": "https://cache.freedesktop-sdk.io:11001",
@@ -155,7 +156,7 @@
       "notes": "Extension-only set required by org.kde.Platform//6.10 (and org.kde.Platform//6.11 if added), because both KDE 6.10 and 6.11 stand on freedesktop 25.08 (versions=25.08;25.08-extra;1.4)."
     },
     "gnome-51": {
-      "status": "planned",
+      "status": "active",
       "build_system": "buildstream",
       "repo": "https://gitlab.gnome.org/GNOME/gnome-build-meta.git",
       "branch": "gnome-51",
@@ -204,13 +205,14 @@
       "notes": "GNOME 51 stands on freedesktop-sdk 26.08.x and mounts freedesktop 26.08 extensions (GL, codecs-extra, VAAPI) directly."
     },
     "kde-6.10": {
-      "status": "planned",
+      "status": "active",
       "build_system": "flatpak-builder",
       "repo": "https://invent.kde.org/packaging/flatpak-kde-runtime.git",
       "branch": "qt6.10",
       "commit": "efeed6d6e8a7e698fa0699d6ab95cfb37d595089",
       "flatpak_branch": "6.10",
       "base_freedesktop_branch": "25.08",
+      "container_image": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08",
       "upstream_qt6_11_reference": {
         "branch": "qt6.11",
         "commit": "c4e3756e5c1e093f96990780e4c17e29ae43bc32",
@@ -251,10 +253,18 @@
   },
   "extra_data_extensions": {
     "gl_nvidia": {
-      "status": "required_before_cutover",
+      "status": "active",
       "mechanism": "extra-data",
       "flatpak_branch": "1.4",
       "gc_prune": false,
+      "container_image": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+      "arches": [
+        "x86_64",
+        "aarch64"
+      ],
+      "baseline_versions": [
+        "620.85.02"
+      ],
       "upstream_metadata_repo": "https://github.com/flathub/org.freedesktop.Platform.GL.nvidia.git",
       "upstream_metadata_branch": "master",
       "upstream_metadata_commit": "d287adf18323d9b3b8c5893fc7b089f51cc4071f",

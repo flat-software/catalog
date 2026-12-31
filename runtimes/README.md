@@ -86,37 +86,25 @@ Audited directly from all 112 manifests under `apps/` (`112` on `x86_64`, `98` o
 
 ---
 
-## How BuildStream Builds & Exports Runtimes
+## Build Scripts & Targets
 
-### 1. Reproducible Checkout + Public CAS Cache
+All five runtime and extension targets are pinned in [`pins.json`](./pins.json) and wired into [`.github/workflows/build-runtimes.yml`](../.github/workflows/build-runtimes.yml):
 
-`runtimes/scripts/build-freedesktop-26.08.sh` reads `runtimes/pins.json`, checks out `freedesktop-sdk` at the exact pinned commit (`54059bef8f1ade4a78e8a87fdcf46b1cfbc405e8`), and generates a read-only `buildstream.conf` pointing at the upstream public CAS cache (`https://cache.freedesktop-sdk.io:11001`, `push: false`).
+| Target (`runtime` input) | Script | Build System & Container | Exported Refs |
+| --- | --- | --- | --- |
+| `freedesktop-26.08` | [`build-freedesktop-26.08.sh`](./scripts/build-freedesktop-26.08.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | `Platform`, `Locale`, `GL.default`, `codecs-extra`, `VAAPI.*`, `Sdk`, `Sdk.Locale` + `x86_64` `i686` compat pass (`Compat.i386`, `GL32.default`, `VAAPI.*.i386`, `codecs_extra.i386`) |
+| `freedesktop-25.08-extensions` | [`build-freedesktop-25.08-extensions.sh`](./scripts/build-freedesktop-25.08-extensions.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | Extension-only `25.08` / `25.08-extra` set (`GL.default`, `codecs-extra`, plus `VAAPI.Intel` & `VAAPI.nvidia` on `x86_64`) required by KDE `6.10` |
+| `gnome-51` | [`build-gnome-51.sh`](./scripts/build-gnome-51.sh) | BuildStream (`bst2:0fadcdca...`), `gbm.gnome.org:11003` + `cache.freedesktop-sdk.io:11001`, `-o arch <arch>` on `flatpak/runtimes-repo.bst` | `org.gnome.Platform//51`, `org.gnome.Platform.Locale//51`, plus optional `org.gnome.Sdk//51` & `org.gnome.Sdk.Locale//51` |
+| `gl-nvidia` | [`build-gl-nvidia.sh`](./scripts/build-gl-nvidia.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-26.08`), `extra-data` + static `NoRuntime` `apply_extra` | `org.freedesktop.Platform.GL.nvidia-*//1.4` (`x86_64` & `aarch64`) + `GL32.nvidia-*//1.4` (`x86_64`), zero proprietary binary redistribution |
+| `kde-6.10` | [`build-kde-6.10.sh`](./scripts/build-kde-6.10.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-25.08`), pinned `flatpak-kde-runtime` `qt6.10` | `org.kde.Platform//6.10`, `org.kde.Platform.Locale//6.10`, plus optional `org.kde.Sdk//6.10` |
 
-Because the commit matches upstream `release/26.08`, BuildStream pulls prebuilt elements from the public CAS cache whenever cache keys match and only builds locally on a cache miss, keeping CI runs fast while preserving full source reproducibility.
+### BuildStream & OSTree Export Invariants
 
-### 2. Native + 32-bit Compat Passes
+1. **No `--hardlinks` on `bare-user-only` checkouts**: All BuildStream scripts run `bst artifact checkout` without `--hardlinks` so non-standard Unix file modes remain intact for `ostree fsck`.
+2. **Selective export + prune + `ostree fsck`**: Every script imports only allowlisted refs via `flatpak build-commit-from --no-update-summary --disable-fsync`, drops unreferenced intermediate commits with `ostree prune --refs-only --depth=0`, and verifies repository integrity with `ostree fsck` before packaging.
+3. **Permanent NVIDIA GC guard**: `tools/gc-ostree-r2.py` enforces `repo_rules.gc_never_prune_ref_prefixes` (`runtime/org.freedesktop.Platform.GL.nvidia-`, `runtime/org.freedesktop.Platform.GL32.nvidia-`), retaining every NVIDIA ref's full commit chain regardless of `--prune-depth`.
 
-- **Native pass (`x86_64` or `aarch64`)**:
-  ```bash
-  bst --config "$BST_CONF" \
-    -o bootstrap_build_arch "$ARCH" \
-    -o target_arch "$ARCH" \
-    build flatpak-release-repo.bst
-  ```
-- **32-bit compat pass (`x86_64` only)**:
-  ```bash
-  bst --config "$BST_CONF" \
-    -o bootstrap_build_arch x86_64 \
-    -o target_arch i686 \
-    build flatpak-release-repo.bst
-  ```
-  Upstream `flatpak-release-repo.bst` defines `copy-refs` when `target_arch == 'i686'`, exporting `Compat.i386`, `GL32.default` (`26.08` & `26.08-extra`), `VAAPI.Intel.i386`, `VAAPI.nvidia.i386`, and `codecs_extra.i386` directly under `x86_64`.
-
-### 3. Selective OSTree Export & Verification
-
-The script checks out `flatpak-release-repo.bst` (`bare-user-only`), initializes an `archive-z2` output OSTree repo, and imports **only** the allowlisted runtime (and optional SDK) refs from `runtimes/pins.json` via `flatpak build-commit-from --no-update-summary --disable-fsync` (preserving monotonic current timestamps rather than reusing upstream's fixed epoch). This keeps upstream `.Debug`, `.Docs`, and diagnostic utility refs (`clinfo`, `glxinfo`, `vainfo`, `vdpauinfo`, `vulkaninfo`) out of Flatport's repository. Finally, it asserts every expected ref is present and passes `ostree fsck`.
-
-### 4. Publishing Runtime Refs Without Touching App Refs
+### Publishing Runtime Refs Without Touching App Refs
 
 When `.github/workflows/build-runtimes.yml` is dispatched with `publish: true`, it invokes the existing atomic publisher:
 
@@ -145,21 +133,30 @@ How this stays completely safe for published apps:
 ### Dry-Run in GitHub Actions (Default)
 
 Trigger **Actions → Build Runtimes (OSTree)** (`workflow_dispatch`) with:
-- `runtime`: `freedesktop-26.08`
+- `runtime`: `freedesktop-26.08`, `freedesktop-25.08-extensions`, `gnome-51`, `gl-nvidia`, or `kde-6.10`
 - `arches`: `both` (or `x86_64` / `aarch64`)
-- `include_sdk`: `true`
+- `include_sdk`: `true` (applies to `freedesktop-26.08`, `gnome-51`, `kde-6.10`)
+- `nvidia_versions`: `baseline` (`620.85.02`), `production`, `all`, or comma-separated versions (for `gl-nvidia`)
 - `publish`: `false` *(default — builds, verifies refs, attests provenance, uploads artifacts; never touches R2)*
 
-### Running the Build Script Inside the Pinned BuildStream Container
+### Running the Build Scripts Inside Their Pinned Containers
 
 ```bash
-./runtimes/scripts/build-freedesktop-26.08.sh \
-  --arch x86_64 \
-  --workdir /tmp/bst-work \
-  --out-repo /tmp/runtime-repo
-```
+# Freedesktop 26.08 (inside bst2:fad9b501...)
+./runtimes/scripts/build-freedesktop-26.08.sh --arch x86_64 --workdir /tmp/bst-work --out-repo /tmp/runtime-repo
 
-Pass `--no-sdk` to export only `Platform` + extensions, or `--skip-i386` on `x86_64` to skip the 32-bit compatibility pass during quick smoke tests.
+# Freedesktop 25.08 extensions for KDE 6.10 (inside bst2:fad9b501...)
+./runtimes/scripts/build-freedesktop-25.08-extensions.sh --arch x86_64 --workdir /tmp/bst-2508 --out-repo /tmp/ext-repo
+
+# GNOME 51 (inside bst2:0fadcdca...)
+./runtimes/scripts/build-gnome-51.sh --arch x86_64 --workdir /tmp/bst-gnome51 --out-repo /tmp/gnome-repo
+
+# NVIDIA extra-data extensions (inside flatpak-github-actions:freedesktop-26.08)
+./runtimes/scripts/build-gl-nvidia.sh --arch x86_64 --versions baseline --workdir /tmp/gl-nvidia --out-repo /tmp/nvidia-repo
+
+# KDE 6.10 (inside flatpak-github-actions:freedesktop-25.08)
+./runtimes/scripts/build-kde-6.10.sh --arch x86_64 --workdir /tmp/kde-6.10 --out-repo /tmp/kde-repo
+```
 
 ---
 

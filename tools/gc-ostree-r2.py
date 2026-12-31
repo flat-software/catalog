@@ -32,6 +32,32 @@ from ostree_sparse import (
 
 DELETE_BATCH_SIZE = 1000
 
+DEFAULT_NEVER_PRUNE_REF_PREFIXES: tuple[str, ...] = (
+    "runtime/org.freedesktop.Platform.GL.nvidia-",
+    "runtime/org.freedesktop.Platform.GL32.nvidia-",
+)
+
+
+def load_never_prune_ref_prefixes(pins_path: Path | None = None) -> tuple[str, ...]:
+    """Load permanent GC-protected ref prefixes from runtimes/pins.json, always keeping NVIDIA GL defaults."""
+    prefixes: list[str] = list(DEFAULT_NEVER_PRUNE_REF_PREFIXES)
+    candidate = pins_path or (Path(__file__).resolve().parent.parent / "runtimes" / "pins.json")
+    if candidate.is_file():
+        try:
+            data = json.loads(candidate.read_text(encoding="utf-8"))
+            configured = data.get("repo_rules", {}).get("gc_never_prune_ref_prefixes") or []
+            for item in configured:
+                if isinstance(item, str) and item and item not in prefixes:
+                    prefixes.append(item)
+        except Exception as exc:
+            print(f"WARNING: Could not read gc_never_prune_ref_prefixes from {candidate}: {exc}", file=sys.stderr)
+    return tuple(prefixes)
+
+
+def is_never_prune_ref(ref: str, never_prune_prefixes: tuple[str, ...] = DEFAULT_NEVER_PRUNE_REF_PREFIXES) -> bool:
+    """Return True if ref matches any permanent never-prune prefix (e.g. NVIDIA GL/GL32 extensions)."""
+    return any(ref.startswith(prefix) for prefix in never_prune_prefixes)
+
 
 def s3_env() -> dict[str, str]:
     env = os.environ.copy()
@@ -87,8 +113,12 @@ def compute_reachable_from_local_metadata(
     ref_heads: dict[str, str],
     prune_depth: int,
     appstream_depth: int = 1,
+    never_prune_prefixes: tuple[str, ...] = DEFAULT_NEVER_PRUNE_REF_PREFIXES,
 ) -> tuple[set[str], set[str], set[str]]:
     """Walk kept commits using local .commit + .dirtree files only (no .filez needed).
+
+    Refs matching never_prune_prefixes (e.g. NVIDIA GL/GL32 extensions) retain their entire
+    parent commit chain regardless of prune_depth so older host drivers stay rollback-safe.
 
     Returns (reachable_object_rels, kept_head_commits, kept_all_commits).
     """
@@ -97,11 +127,15 @@ def compute_reachable_from_local_metadata(
     kept_all_commits: set[str] = set()
 
     for ref, head in sorted(ref_heads.items()):
-        depth_limit = appstream_depth if ref.startswith(("appstream/", "appstream2/")) else prune_depth
+        keep_full_chain = is_never_prune_ref(ref, never_prune_prefixes)
+        depth_limit: int | None = None if keep_full_chain else max(
+            1, appstream_depth if ref.startswith(("appstream/", "appstream2/")) else prune_depth
+        )
         cur: str | None = head
         seen_chain: set[str] = set()
-        for _ in range(max(1, depth_limit)):
-            if not cur or cur in seen_chain:
+        steps = 0
+        while cur and cur not in seen_chain:
+            if depth_limit is not None and steps >= depth_limit:
                 break
             commit_rel = object_rel_path(cur, "commit")
             commit_path = meta_repo / commit_rel
@@ -115,6 +149,7 @@ def compute_reachable_from_local_metadata(
             reachable_objects.add(object_rel_path(cur, "commitmeta"))
             info = parse_commit_file(commit_path)
             cur = info.get("parent") if isinstance(info.get("parent"), str) else None
+            steps += 1
 
     return reachable_objects, kept_head_commits, kept_all_commits
 
@@ -233,6 +268,24 @@ def run_self_test() -> int:
             revs.append(rev)
             subprocess.run(["ostree", f"--repo={repo}", "static-delta", "generate", "--empty", f"--to={rev}"], check=True)
 
+        # Commit v1, v2, v3 for an NVIDIA GL extension ref; ALL 3 commits + objects MUST NEVER be pruned
+        nvidia_ref = "runtime/org.freedesktop.Platform.GL.nvidia-620-85-02/x86_64/1.4"
+        nvidia_revs: list[str] = []
+        for idx in (1, 2, 3):
+            t = tmp / f"nvidia-tree-{idx}"
+            (t / "files").mkdir(parents=True)
+            (t / "files" / "apply_extra").write_text(f"nvidia-extra-v{idx}\n", encoding="utf-8")
+            (t / "metadata").write_text(
+                "[Runtime]\nname=org.freedesktop.Platform.GL.nvidia-620-85-02\n",
+                encoding="utf-8",
+            )
+            rev = subprocess.check_output(
+                ["ostree", f"--repo={repo}", "commit", "-b", nvidia_ref, str(t)],
+                text=True,
+            ).strip()
+            nvidia_revs.append(rev)
+            subprocess.run(["ostree", f"--repo={repo}", "static-delta", "generate", "--empty", f"--to={rev}"], check=True)
+
         # Simulate R2 key inventory before deleting local .filez (proving GC never reads .filez!)
         now = datetime(2026, 12, 30, 12, 0, 0, tzinfo=timezone.utc)
         old_ts = (now - timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -256,11 +309,24 @@ def run_self_test() -> int:
         for p in list((repo / "objects").rglob("*.filez")):
             p.unlink()
 
-        ref_heads = {"app/org.example.GcTest/x86_64/stable": revs[-1]}
-        reachable, kept_heads, kept_commits = compute_reachable_from_local_metadata(repo, ref_heads, prune_depth=2)
-        assert kept_heads == {revs[2]}
-        assert kept_commits == {revs[2], revs[1]}, f"Expected v3+v2 kept, got {kept_commits}"
-        assert object_rel_path(revs[0], "commit") not in reachable, "v1 commit should be unreachable"
+        never_prune_prefixes = load_never_prune_ref_prefixes()
+        ref_heads = {
+            "app/org.example.GcTest/x86_64/stable": revs[-1],
+            nvidia_ref: nvidia_revs[-1],
+        }
+        reachable, kept_heads, kept_commits = compute_reachable_from_local_metadata(
+            repo,
+            ref_heads,
+            prune_depth=2,
+            never_prune_prefixes=never_prune_prefixes,
+        )
+        assert kept_heads == {revs[2], nvidia_revs[2]}
+        assert kept_commits == {revs[2], revs[1], nvidia_revs[2], nvidia_revs[1], nvidia_revs[0]}, (
+            f"Expected app v3+v2 and ALL 3 nvidia commits kept, got {kept_commits}"
+        )
+        assert object_rel_path(revs[0], "commit") not in reachable, "v1 app commit should be unreachable"
+        for idx, nv_rev in enumerate(nvidia_revs, start=1):
+            assert object_rel_path(nv_rev, "commit") in reachable, f"NVIDIA commit v{idx} must never be pruned"
 
         to_delete, too_young = compute_garbage_keys(
             all_items, "repo", reachable, kept_heads, now=now, min_age_hours=24.0
@@ -273,6 +339,11 @@ def run_self_test() -> int:
         assert f"repo/{delta_rel_dir(revs[2])}/superblock" not in del_keys
         assert f"repo/{object_rel_path(revs[2], 'commit')}" not in del_keys
         assert f"repo/{object_rel_path(revs[1], 'commit')}" not in del_keys
+        for idx, nv_rev in enumerate(nvidia_revs, start=1):
+            assert f"repo/{object_rel_path(nv_rev, 'commit')}" not in del_keys, (
+                f"NVIDIA commit v{idx} must never be flagged for deletion"
+            )
+        assert f"repo/{delta_rel_dir(nvidia_revs[2])}/superblock" not in del_keys
         assert young_orphan in young_keys and young_orphan not in del_keys
         print(f"Metadata-only R2 GC self-test passed cleanly ({len(del_keys)} garbage keys, {len(young_keys)} spared by grace window).")
     return 0
@@ -321,14 +392,26 @@ def main() -> int:
 
         print(f"Loaded {len(ref_heads)} live refs from R2.", flush=True)
 
-        # Follow parent commit chains up to prune_depth (downloading ONLY .commit files first)
+        never_prune_prefixes = load_never_prune_ref_prefixes()
+
+        # Follow parent commit chains up to prune_depth (downloading ONLY .commit files first).
+        # Never-prune refs (e.g. NVIDIA GL/GL32 extensions) retain their entire parent commit chain.
         commits_to_walk: set[str] = set()
+        protected_refs = 0
         for ref, head in sorted(ref_heads.items()):
-            depth_limit = 1 if ref.startswith(("appstream/", "appstream2/")) else args.prune_depth
+            keep_full_chain = is_never_prune_ref(ref, never_prune_prefixes)
+            if keep_full_chain:
+                protected_refs += 1
+            depth_limit: int | None = None if keep_full_chain else (
+                1 if ref.startswith(("appstream/", "appstream2/")) else max(1, args.prune_depth)
+            )
             cur: str | None = head
-            for _ in range(max(1, depth_limit)):
-                if not cur:
+            seen_chain: set[str] = set()
+            steps = 0
+            while cur and cur not in seen_chain:
+                if depth_limit is not None and steps >= depth_limit:
                     break
+                seen_chain.add(cur)
                 c_rel = object_rel_path(cur, "commit")
                 if not (meta_repo / c_rel).is_file():
                     ok = r2.get_object(c_rel, meta_repo / c_rel, allow_404=True)
@@ -337,12 +420,22 @@ def main() -> int:
                 commits_to_walk.add(cur)
                 info = parse_commit_file(meta_repo / c_rel)
                 cur = info.get("parent") if isinstance(info.get("parent"), str) else None
+                steps += 1
+
+        if protected_refs:
+            print(
+                f"Protected {protected_refs} never-prune ref(s) matching {list(never_prune_prefixes)} (full commit history retained).",
+                flush=True,
+            )
 
         print(f"Fetching .dirtree metadata for {len(commits_to_walk)} kept commit(s) (0 .filez downloads)...", flush=True)
         fetch_commit_tree_from_r2(r2, meta_repo, sorted(commits_to_walk), include_filez=False, include_dirmeta=False, max_workers=32)
 
         reachable_objects, kept_heads, kept_commits = compute_reachable_from_local_metadata(
-            meta_repo, ref_heads, prune_depth=args.prune_depth
+            meta_repo,
+            ref_heads,
+            prune_depth=args.prune_depth,
+            never_prune_prefixes=never_prune_prefixes,
         )
         if not reachable_objects:
             raise RuntimeError("Computed empty reachable object set; refusing to delete anything.")
