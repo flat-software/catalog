@@ -264,6 +264,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    build-options:
+      cxxflags: -include cstdint
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DYAML_BUILD_SHARED_LIBS=ON
@@ -431,6 +433,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    build-options:
+      cxxflags: -include cstdint
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DNO_LIB=OFF
@@ -517,6 +521,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    build-options:
+      cxxflags: -include cstdint
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DALEMBIC_SHARED_LIBS=ON
@@ -584,6 +590,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    build-options:
+      cxxflags: -include cstdint
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DBUILD_SHARED_LIBS=ON
@@ -644,6 +652,8 @@ modules:
   - name: potrace
     only-arches:
       - aarch64
+    build-options:
+      cflags: -std=gnu17
     config-opts:
       - --with-libpotrace
       - --disable-static
@@ -666,6 +676,7 @@ modules:
     builddir: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_C_STANDARD=17
       - -DBUILD_SHARED_LIBS=ON
       - -DLIBHPDF_EXAMPLES=OFF
       - -DLIBHPDF_ENABLE_EXCEPTIONS=ON
