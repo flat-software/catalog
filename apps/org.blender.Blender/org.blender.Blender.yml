@@ -27,7 +27,10 @@ add-extensions:
     autoprune-unless: active-gl-driver
 
 modules:
+  # Official x86_64 prebuilt binary links against glibc's legacy libcrypt.so.1.
   - name: libxcrypt
+    only-arches:
+      - x86_64
     build-options:
       cflags: -Wno-error=discarded-qualifiers
     config-opts:
@@ -46,28 +49,19 @@ modules:
         sha256: 71513a31c01a428bccd5367a32fd95f115d6dac50fb5b60c779d5c7942aec071
 
   - name: blender
+    only-arches:
+      - x86_64
     buildsystem: simple
     build-options:
       no-debuginfo: true
       strip: false
     build-commands:
-      - mkdir -p /app/blender /app/lib/GL
+      - mkdir -p /app/blender
       - tar --no-same-owner --strip-components=1 -xJf blender.tar.xz -C /app/blender
       - test -x /app/blender/blender
-      - install -Dm755 blender.sh /app/bin/blender
-      - install -Dm644 org.blender.Blender.desktop /app/share/applications/org.blender.Blender.desktop
-      - install -Dm644 org.blender.Blender.metainfo.xml /app/share/metainfo/org.blender.Blender.metainfo.xml
-      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.blender.Blender.png
-      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.blender.Blender.png
-      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.blender.Blender-dark.png
-      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.blender.Blender-dark.png
-      - rm -rf /app/share/icons/hicolor/scalable
-      - /app/bin/blender --version
     sources:
       - type: file
         dest-filename: blender.tar.xz
-        only-arches:
-          - x86_64
         url: https://mirrors.dotsrc.org/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
         mirror-urls:
           - https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
@@ -84,6 +78,808 @@ modules:
             - https://ftp.halifax.rwth-aachen.de/blender/release/Blender$major.$minor/blender-$version-linux-x64.tar.xz
             - https://mirrors.ocf.berkeley.edu/blender/release/Blender$major.$minor/blender-$version-linux-x64.tar.xz
           is-main-source: true
+
+  # ---------------------------------------------------------------------------
+  # Native aarch64 source build dependencies (not in org.freedesktop.Sdk//26.08)
+  # ---------------------------------------------------------------------------
+
+  - name: sse2neon
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 sse2neon.h /app/include/sse2neon.h
+    cleanup:
+      - /include
+    sources:
+      - type: archive
+        url: https://github.com/DLTcollab/sse2neon/archive/227cc413fb2d50b2a10073087be96b59d5364aea.tar.gz
+        sha256: 3427a495743bb6fd1b5f9f806b80f57d67b1ac7ccf39a5f44aedd487fd7e6da1
+
+  - name: onetbb
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DTBB_TEST=OFF
+      - -DTBB_STRICT=OFF
+      - -DTBBMALLOC_BUILD=ON
+      - -DTBBMALLOC_PROXY_BUILD=ON
+      - -DTBB_DISABLE_HWLOC_AUTOMATIC_SEARCH=ON
+      - -DTBB_SET_SOVERSION=ON
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2022.3.0.tar.gz
+        sha256: 01598a46c1162c27253a0de0236f520fd8ee8166e9ebb84a4243574f88e6e50a
+
+  - name: eigen
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_TESTING=OFF
+      - -DEIGEN_BUILD_TESTING=OFF
+      - -DEIGEN_BUILD_DOC=OFF
+      - -DEIGEN_BUILD_DEMOS=OFF
+    cleanup:
+      - /include
+      - /share/eigen3
+      - /share/pkgconfig
+    sources:
+      - type: archive
+        url: https://gitlab.com/libeigen/eigen/-/archive/8a1083e9bf41b91fdea6546681f806154efdc25a/eigen-8a1083e9bf41b91fdea6546681f806154efdc25a.tar.gz
+        sha256: cc28a84fdec496c6777596350ea805519bf10f717d21044ae6ba3dd562183a26
+
+  - name: imath
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.2.2.tar.gz
+        sha256: b4275d83fb95521510e389b8d13af10298ed5bed1c8e13efd961d91b1105e462
+
+  - name: libdeflate
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DLIBDEFLATE_BUILD_STATIC_LIB=OFF
+      - -DLIBDEFLATE_BUILD_SHARED_LIB=ON
+      - -DLIBDEFLATE_BUILD_GZIP=OFF
+      - -DLIBDEFLATE_BUILD_TESTS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.23.tar.gz
+        sha256: 1ab18349b9fb0ce8a0ca4116bded725be7dcbfa709e19f6f983d99df1fb8b25f
+
+  - name: openjph
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DOJPH_BUILD_EXECUTABLES=OFF
+      - -DOJPH_BUILD_TESTS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/aous72/OpenJPH/archive/refs/tags/0.25.2.tar.gz
+        sha256: ae5f09562cb811cb2fb881c5eb74583e18db941848cfa3c35787e2580f3defc6
+
+  - name: openexr
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DOPENEXR_BUILD_BOTH_STATIC_SHARED=OFF
+      - -DOPENEXR_BUILD_TOOLS=OFF
+      - -DOPENEXR_INSTALL_TOOLS=OFF
+      - -DOPENEXR_BUILD_EXAMPLES=OFF
+      - -DOPENEXR_INSTALL_EXAMPLES=OFF
+      - -DOPENEXR_BUILD_PYTHON=OFF
+      - -DBUILD_TESTING=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.4.10.tar.gz
+        sha256: b61ae2d0fa4872c5f5fc45618f107945df37c0eba4853263091b949c513d3319
+
+  - name: pugixml
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DPUGIXML_BUILD_TESTS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/zeux/pugixml/releases/download/v1.16/pugixml-1.16.tar.gz
+        sha256: 4cee1ca4aad395170f4c7a07824f3bdd41f28316c6e1e1090a1425b278ec0b4b
+
+  - name: robin-map
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    cleanup:
+      - /include
+      - /share/cmake
+    sources:
+      - type: archive
+        url: https://github.com/Tessil/robin-map/archive/refs/tags/v1.3.0.tar.gz
+        sha256: a8424ad3b0affd4c57ed26f0f3d8a29604f0e1f2ef2089f497f614b1c94c7236
+
+  - name: yaml-cpp
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DYAML_BUILD_SHARED_LIBS=ON
+      - -DYAML_CPP_BUILD_TESTS=OFF
+      - -DYAML_CPP_BUILD_TOOLS=OFF
+      - -DYAML_CPP_BUILD_CONTRIB=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz
+        sha256: fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16
+
+  - name: pystring
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - g++ $CXXFLAGS -O2 -fPIC -shared -Wl,-soname,libpystring.so.0 pystring.cpp -o libpystring.so.0
+      - install -Dm755 libpystring.so.0 /app/lib/libpystring.so.0
+      - ln -s libpystring.so.0 /app/lib/libpystring.so
+      - install -Dm644 pystring.h /app/include/pystring/pystring.h
+    cleanup:
+      - /include
+    sources:
+      - type: archive
+        url: https://github.com/imageworks/pystring/archive/refs/tags/v1.1.3.tar.gz
+        sha256: 358a56e756e701836b69a31c75d3d9d41c34d447cf7b3775bbd5620dcd3203d9
+
+  - name: minizip-ng
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DMZ_FETCH_LIBS=OFF
+      - -DMZ_COMPAT=ON
+      - -DMZ_ZLIB=ON
+      - -DMZ_ZLIB_FLAVOR=zlib
+      - -DMZ_BZIP2=OFF
+      - -DMZ_LZMA=OFF
+      - -DMZ_ZSTD=OFF
+      - -DMZ_LIBCOMP=OFF
+      - -DMZ_PKCRYPT=OFF
+      - -DMZ_WZAES=OFF
+      - -DMZ_OPENSSL=OFF
+      - -DMZ_SIGNING=OFF
+      - -DMZ_PPMD=OFF
+      - -DMZ_ICONV=OFF
+      - -DMZ_BUILD_TESTS=OFF
+      - -DMZ_BUILD_UNIT_TESTS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/zlib-ng/minizip-ng/archive/refs/tags/4.2.2.tar.gz
+        sha256: 71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac
+
+  - name: opencolorio
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DOCIO_BUILD_APPS=OFF
+      - -DOCIO_BUILD_DOCS=OFF
+      - -DOCIO_BUILD_TESTS=OFF
+      - -DOCIO_BUILD_GPU_TESTS=OFF
+      - -DOCIO_BUILD_PYTHON=OFF
+      - -DOCIO_BUILD_NUKE=OFF
+      - -DOCIO_BUILD_JAVA=OFF
+      - -DOCIO_INSTALL_EXT_PACKAGES=NONE
+      - -DOCIO_USE_SSE=OFF
+      - -DOCIO_WARNING_AS_ERROR=OFF
+      - -Dpystring_ROOT=/app
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/refs/tags/v2.5.0.tar.gz
+        sha256: 124e2bfa8a9071959d6ddbb64ffbf78d3f6fe3c923ae23e96a6bbadde1af55b6
+
+  - name: openimageio
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DLINKSTATIC=OFF
+      - -DOIIO_BUILD_TESTS=OFF
+      - -DOIIO_BUILD_TOOLS=OFF
+      - -DSTOP_ON_WARNING=OFF
+      - -DOpenImageIO_BUILD_MISSING_DEPS=none
+      - -DUSE_PYTHON=OFF
+      - -DUSE_QT=OFF
+      - -DUSE_OPENCV=OFF
+      - -DUSE_FREETYPE=OFF
+      - -DUSE_GIF=OFF
+      - -DUSE_PTEX=OFF
+      - -DUSE_DCMTK=OFF
+      - -DUSE_NUKE=OFF
+      - -DUSE_OPENVDB=OFF
+      - -DUSE_LIBRAW=OFF
+      - -DUSE_FFMPEG=OFF
+      - -DUSE_JXL=OFF
+      - -DUSE_OPENJPEG=ON
+      - -DUSE_WEBP=ON
+      - -DUSE_LIBHEIF=ON
+      - -DUSE_TBB=ON
+      - -DUSE_SIMD=0
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/v3.1.16.0.tar.gz
+        sha256: 5af7221be05bbe69d7ec4eb74b5656c6d15b8d1a332410d6af937b1df48647c0
+
+  - name: embree
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DEMBREE_ISPC_SUPPORT=OFF
+      - -DEMBREE_TUTORIALS=OFF
+      - -DEMBREE_STATIC_LIB=OFF
+      - -DEMBREE_RAY_MASK=ON
+      - -DEMBREE_FILTER_FUNCTION=ON
+      - -DEMBREE_BACKFACE_CULLING=OFF
+      - -DEMBREE_BACKFACE_CULLING_CURVES=ON
+      - -DEMBREE_BACKFACE_CULLING_SPHERES=ON
+      - -DEMBREE_TASKING_SYSTEM=TBB
+      - -DEMBREE_ARM=ON
+      - -DEMBREE_ISA_NEON=ON
+      - -DEMBREE_ISA_NEON2X=ON
+      - -DEMBREE_IGNORE_CMAKE_CXX_FLAGS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /share/doc
+      - /share/man
+    sources:
+      - type: archive
+        url: https://github.com/RenderKit/embree/archive/refs/tags/v4.4.1.tar.gz
+        sha256: dcf338cc61b636c871ccf370e673bfd380c5ecb71ce49ad50f28e1d4ec9995dc
+
+  - name: opensubdiv
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DNO_LIB=OFF
+      - -DNO_EXAMPLES=ON
+      - -DNO_TUTORIALS=ON
+      - -DNO_REGRESSION=ON
+      - -DNO_PTEX=ON
+      - -DNO_DOC=ON
+      - -DNO_OMP=ON
+      - -DNO_TBB=OFF
+      - -DNO_CUDA=ON
+      - -DNO_OPENCL=ON
+      - -DNO_CLEW=ON
+      - -DNO_OPENGL=OFF
+      - -DNO_METAL=ON
+      - -DNO_DX=ON
+      - -DNO_TESTS=ON
+      - -DNO_GLTESTS=ON
+      - -DNO_GLEW=ON
+      - -DNO_GLFW=ON
+      - -DNO_GLFW_X11=ON
+    cleanup:
+      - /include
+    sources:
+      - type: archive
+        url: https://github.com/PixarAnimationStudios/OpenSubdiv/archive/refs/tags/v3_7_0.tar.gz
+        sha256: f843eb49daf20264007d807cbc64516a1fed9cdb1149aaf84ff47691d97491f9
+
+  - name: c-blosc
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_C_STANDARD=17
+      - -DBUILD_SHARED=ON
+      - -DBUILD_STATIC=OFF
+      - -DBUILD_TESTS=OFF
+      - -DBUILD_FUZZERS=OFF
+      - -DBUILD_BENCHMARKS=OFF
+      - -DDEACTIVATE_SNAPPY=ON
+      - -DPREFER_EXTERNAL_LZ4=ON
+      - -DPREFER_EXTERNAL_ZLIB=ON
+      - -DPREFER_EXTERNAL_ZSTD=ON
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/Blosc/c-blosc/archive/refs/tags/v1.21.6.tar.gz
+        sha256: 9fcd60301aae28f97f1301b735f966cc19e7c49b6b4321b839b4579a0c156f38
+
+  - name: openvdb
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DUSE_STATIC_DEPENDENCIES=OFF
+      - -DTBB_USE_STATIC_LIBS=OFF
+      - -DOPENVDB_CORE_SHARED=ON
+      - -DOPENVDB_CORE_STATIC=OFF
+      - -DOPENVDB_BUILD_BINARIES=OFF
+      - -DOPENVDB_BUILD_UNITTESTS=OFF
+      - -DOPENVDB_BUILD_PYTHON_MODULE=OFF
+      - -DOPENVDB_BUILD_NANOVDB=ON
+      - -DNANOVDB_BUILD_TOOLS=OFF
+      - -DUSE_NANOVDB=ON
+      - -DOPENVDB_USE_DELAYED_LOADING=OFF
+      - -DUSE_BLOSC=ON
+      - -DUSE_ZLIB=ON
+    cleanup:
+      - /include
+      - /lib/cmake
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/openvdb/archive/refs/tags/v13.0.0.tar.gz
+        sha256: 4d6a91df5f347017496fe8d22c3dbb7c4b5d7289499d4eb4d53dd2c75bb454e1
+
+  - name: alembic
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DALEMBIC_SHARED_LIBS=ON
+      - -DUSE_PYALEMBIC=OFF
+      - -DUSE_ARNOLD=OFF
+      - -DUSE_MAYA=OFF
+      - -DUSE_PRMAN=OFF
+      - -DUSE_HDF5=OFF
+      - -DUSE_TESTS=OFF
+      - -DUSE_BINARIES=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+    sources:
+      - type: archive
+        url: https://github.com/alembic/alembic/archive/refs/tags/1.8.8.tar.gz
+        sha256: ba1f34544608ef7d3f68cafea946ec9cc84792ddf9cda3e8d5590821df71f6c6
+
+  - name: abseil
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_STANDARD=20
+      - -DBUILD_SHARED_LIBS=ON
+      - -DABSL_PROPAGATE_CXX_STD=ON
+      - -DABSL_BUILD_TESTING=OFF
+      - -DABSL_USE_EXTERNAL_GOOGLETEST=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/abseil/abseil-cpp/releases/download/20250814.1/abseil-cpp-20250814.1.tar.gz
+        sha256: 1692f77d1739bacf3f94337188b78583cf09bab7e420d2dc6c5605a4f86785a1
+
+  - name: ceres
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DBUILD_BENCHMARKS=OFF
+      - -DBUILD_EXAMPLES=OFF
+      - -DUSE_CUDA=OFF
+      - -DSUITESPARSE=OFF
+      - -DLAPACK=OFF
+      - -DEIGENMETIS=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+    sources:
+      - type: archive
+        url: https://github.com/ceres-solver/ceres-solver/archive/0c70ed3a1a2d6ba47c06c7e8b3b040880bc474db.tar.gz
+        sha256: bf0bcc78fae884e59dd893693e52510da7cc6866a7444fdae9ba8f19eae266cd
+
+  - name: draco
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DDRACO_TESTS=OFF
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/cmake
+    sources:
+      - type: archive
+        url: https://github.com/google/draco/archive/refs/tags/1.5.7.tar.gz
+        sha256: bf6b105b79223eab2b86795363dfe5e5356050006a96521477973aba8f036fe1
+
+  - name: meshoptimizer
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DMESHOPT_BUILD_SHARED_LIBS=ON
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/zeux/meshoptimizer/archive/refs/tags/v1.1.tar.gz
+        sha256: b787011f81b4b3069c2f9065b7c191efdd4189a49be32ba5282dd5579f05261a
+
+  - name: manifold
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DMANIFOLD_JSBIND=OFF
+      - -DMANIFOLD_CBIND=OFF
+      - -DMANIFOLD_PYBIND=OFF
+      - -DMANIFOLD_PAR=ON
+      - -DMANIFOLD_CROSS_SECTION=OFF
+      - -DMANIFOLD_EXPORT=OFF
+      - -DMANIFOLD_DEBUG=OFF
+      - -DMANIFOLD_TEST=OFF
+      - -DMANIFOLD_DOWNLOADS=OFF
+      - -DTRACY_ENABLE=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/elalish/manifold/archive/refs/tags/v3.5.2.tar.gz
+        sha256: 35cb5e0d78882f461ec39b17d8f09c2aceca761356f3ce948e3f3908289b8f2e
+
+  - name: potrace
+    only-arches:
+      - aarch64
+    config-opts:
+      - --with-libpotrace
+      - --disable-static
+      - --enable-shared
+    cleanup:
+      - /bin
+      - /include
+      - /lib/*.la
+      - /share/doc
+      - /share/man
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/potrace/1.16/potrace-1.16.tar.gz
+        sha256: be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc
+
+  - name: libharu
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DLIBHPDF_EXAMPLES=OFF
+      - -DLIBHPDF_ENABLE_EXCEPTIONS=ON
+    cleanup:
+      - /include
+    sources:
+      - type: archive
+        url: https://github.com/libharu/libharu/archive/refs/tags/v2.4.5.tar.gz
+        sha256: 0ed3eacf3ceee18e40b6adffbc433f1afbe3c93500291cd95f1477bffe6f24fc
+
+  - name: ispc
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/ispc /app/bin/ispc
+    cleanup:
+      - "*"
+    sources:
+      - type: archive
+        url: https://github.com/ispc/ispc/releases/download/v1.30.0/ispc-v1.30.0-linux.aarch64.tar.gz
+        sha256: 509399c399ec162d746889458a10cc13797a1aed1c0164b2bd3faddf7d023f13
+
+  - name: openimagedenoise
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DOIDN_APPS=OFF
+      - -DOIDN_DEVICE_CPU=ON
+      - -DOIDN_DEVICE_CUDA=OFF
+      - -DOIDN_DEVICE_HIP=OFF
+      - -DOIDN_DEVICE_SYCL=OFF
+      - -DOIDN_FILTER_RTLIGHTMAP=OFF
+      - -DOIDN_WARN_AS_ERRORS=OFF
+      - -DTBB_ROOT=/app
+      - -DISPC_EXECUTABLE=/app/bin/ispc
+      - -DISPC_FLAGS_RELEASE:STRING=-O3 --cpu=cortex-a78
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/RenderKit/oidn/releases/download/v2.5.0/oidn-2.5.0.src.tar.gz
+        sha256: 96c3a46122759803d5f6701ffba4bef6eac0981dced5279e66f2815e3ed3c2cc
+
+  - name: python-deps
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=/app --no-build-isolation --no-deps numpy zstandard requests urllib3 idna charset-normalizer certifi cattrs attrs typing-extensions tomli-w
+    cleanup:
+      - /bin/f2py
+      - /bin/numpy-config
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+        sha256: 06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c
+      - type: file
+        url: https://files.pythonhosted.org/packages/19/4f/131b1bf895614cbd2da5b60a75b560b00bfaf54534a2d851a29fa33231ec/zstandard-0.26.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+        sha256: d1be22620cbd3b717f2c5c3b34cc5bfc7074bfa42965cab1754ceec27eb55576
+      - type: file
+        url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+        sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+      - type: file
+        url: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
+        sha256: 12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
+      - type: file
+        url: https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl
+        sha256: 31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+      - type: file
+        url: https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl
+        sha256: 96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132
+      - type: file
+        url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+        sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+      - type: file
+        url: https://files.pythonhosted.org/packages/e8/cf/22794a399d99480486120e26e879ef008e21f5e85274c2ed591d568bb326/cattrs-26.2.1-py3-none-any.whl
+        sha256: a12aaa3453dc8f633a815293179f08b7421ed18d2575c459c3c736f840beac24
+      - type: file
+        url: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
+        sha256: c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+      - type: file
+        url: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
+        sha256: 481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+      - type: file
+        url: https://files.pythonhosted.org/packages/c7/18/c86eb8e0202e32dd3df50d43d7ff9854f8e0603945ff398974c1d91ac1ef/tomli_w-1.2.0-py3-none-any.whl
+        sha256: 188306098d013b691fcadc011abd66727d3c414c571bb01b1a174ba8c983cf90
+
+  - name: blender-aarch64
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    build-options:
+      no-debuginfo: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/app/blender
+      - -DCMAKE_PREFIX_PATH=/app
+      - -DCMAKE_INSTALL_RPATH=/app/lib
+      - -DWITH_INSTALL_PORTABLE=ON
+      - -DWITH_LIBS_PRECOMPILED=OFF
+      - -DWITH_STATIC_LIBS=OFF
+      - -DWITH_BUILDINFO=OFF
+      - -DWITH_LINKER_MOLD=OFF
+      - -DWITH_LINKER_LLD=ON
+      - -DWITH_NINJA_POOL_JOBS=ON
+      - -DPYTHON_VERSION=3.14
+      - -DPYTHON_ROOT_DIR=/usr
+      - -DPYTHON_INCLUDE_DIR=/usr/include/python3.14
+      - -DPYTHON_INCLUDE_CONFIG_DIR=/usr/include/aarch64-linux-gnu/python3.14
+      - -DPYTHON_LIBRARY=/usr/lib/aarch64-linux-gnu/libpython3.14.so
+      - -DPYTHON_LIBPATH=/usr/lib
+      - -DPYTHON_EXECUTABLE=/usr/bin/python3
+      - -DWITH_PYTHON_INSTALL=OFF
+      - -DWITH_PYTHON_NUMPY=ON
+      - -DPYTHON_NUMPY_PATH=/app/lib/python3.14/site-packages
+      - -DPYTHON_NUMPY_INCLUDE_DIRS=/app/lib/python3.14/site-packages/numpy/_core/include
+      - -DSSE2NEON_ROOT_DIR=/app
+      - -DEMBREE_ROOT_DIR=/app
+      - -DOPENSUBDIV_ROOT_DIR=/app
+      - -DOPENVDB_ROOT_DIR=/app
+      - -DNANOVDB_ROOT_DIR=/app
+      - -DBLOSC_ROOT_DIR=/app
+      - -DALEMBIC_ROOT_DIR=/app
+      - -DOPENIMAGEDENOISE_ROOT_DIR=/app
+      - -DPUGIXML_ROOT_DIR=/app
+      - -DPOTRACE_ROOT_DIR=/app
+      - -DHARU_ROOT_DIR=/app
+      - -DGMP_ROOT_DIR=/usr
+      - -DWITH_GHOST_WAYLAND=ON
+      - -DWITH_GHOST_WAYLAND_DYNLOAD=OFF
+      - -DWITH_GHOST_CSD=ON
+      - -DWITH_GHOST_DBUS=ON
+      - -DWITH_GHOST_X11=OFF
+      - -DWITH_VULKAN_BACKEND=ON
+      - -DWITH_OPENGL_BACKEND=ON
+      - -DWITH_CYCLES=ON
+      - -DWITH_EMBREE=ON
+      - -DWITH_OPENIMAGEDENOISE=ON
+      - -DWITH_CYCLES_OSL=OFF
+      - -DWITH_CYCLES_PATH_GUIDING=OFF
+      - -DWITH_CYCLES_DEVICE_CUDA=OFF
+      - -DWITH_CYCLES_DEVICE_OPTIX=OFF
+      - -DWITH_CYCLES_DEVICE_HIP=OFF
+      - -DWITH_CYCLES_DEVICE_ONEAPI=OFF
+      - -DWITH_OPENSUBDIV=ON
+      - -DWITH_OPENVDB=ON
+      - -DWITH_OPENVDB_BLOSC=ON
+      - -DWITH_NANOVDB=ON
+      - -DWITH_ALEMBIC=ON
+      - -DWITH_DRACO=ON
+      - -DWITH_MESHOPTIMIZER=ON
+      - -DWITH_KTX=OFF
+      - -DWITH_MANIFOLD=ON
+      - -DWITH_GMP=ON
+      - -DWITH_POTRACE=ON
+      - -DWITH_HARU=ON
+      - -DWITH_PUGIXML=ON
+      - -DWITH_FFTW3=ON
+      - -DWITH_LIBMV=ON
+      - -DWITH_CODEC_FFMPEG=ON
+      - -DWITH_CODEC_SNDFILE=ON
+      - -DWITH_OPENAL=ON
+      - -DWITH_PULSEAUDIO=ON
+      - -DWITH_PIPEWIRE=ON
+      - -DWITH_JACK=OFF
+      - -DWITH_RUBBERBAND=OFF
+      - -DWITH_IMAGE_OPENJPEG=ON
+      - -DWITH_IMAGE_WEBP=ON
+      - -DWITH_INTERNATIONAL=ON
+      - -DWITH_USD=OFF
+      - -DWITH_HYDRA=OFF
+      - -DWITH_MATERIALX=OFF
+      - -DWITH_JOLT=OFF
+      - -DWITH_OPENTIMELINEIO=OFF
+      - -DWITH_XR_OPENXR=OFF
+      - -DWITH_INPUT_NDOF=OFF
+      - -DWITH_SYSTEM_FREETYPE=ON
+      - -DWITH_TBB=ON
+      - -DWITH_TBB_MALLOC_PROXY=ON
+    sources:
+      - type: archive
+        url: https://mirrors.dotsrc.org/blender/source/blender-5.3.1.tar.xz
+        mirror-urls:
+          - https://ftp.nluug.nl/pub/graphics/blender/source/blender-5.3.1.tar.xz
+          - https://ftp.halifax.rwth-aachen.de/blender/source/blender-5.3.1.tar.xz
+          - https://mirrors.ocf.berkeley.edu/blender/source/blender-5.3.1.tar.xz
+        sha256: 784779a55687f1aeefecf5505c53fb4dc33825835f8423893cca60100b454b4d
+        x-checker-data:
+          type: anitya
+          project-id: 201
+          stable-only: true
+          url-template: https://mirrors.dotsrc.org/blender/source/blender-$version.tar.xz
+          mirror-url-templates:
+            - https://ftp.nluug.nl/pub/graphics/blender/source/blender-$version.tar.xz
+            - https://ftp.halifax.rwth-aachen.de/blender/source/blender-$version.tar.xz
+            - https://mirrors.ocf.berkeley.edu/blender/source/blender-$version.tar.xz
+
+  # Shared launcher, desktop entry, metainfo, icons, and smoke test for both arches.
+  - name: blender-integration
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/GL
+      - test -x /app/blender/blender
+      - install -Dm755 blender.sh /app/bin/blender
+      - install -Dm644 org.blender.Blender.desktop /app/share/applications/org.blender.Blender.desktop
+      - install -Dm644 org.blender.Blender.metainfo.xml /app/share/metainfo/org.blender.Blender.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.blender.Blender.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.blender.Blender.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.blender.Blender-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.blender.Blender-dark.png
+      - rm -rf /app/share/icons/hicolor/scalable
+      - /app/bin/blender --version
+      - /app/bin/blender --background --python-expr "import bpy, numpy, requests, zstandard, cattrs; print('Blender Python OK', bpy.app.version_string, numpy.__version__)"
+    sources:
       - type: file
         path: blender.sh
       - type: file
