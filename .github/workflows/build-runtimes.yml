@@ -1,0 +1,271 @@
+name: Build Runtimes (OSTree)
+
+on:
+  workflow_dispatch:
+    inputs:
+      runtime:
+        description: "Runtime target to build from pinned upstream sources"
+        required: true
+        type: choice
+        default: freedesktop-26.08
+        options:
+          - freedesktop-26.08
+      arches:
+        description: "Target architectures to build"
+        required: true
+        type: choice
+        default: both
+        options:
+          - both
+          - x86_64
+          - aarch64
+      include_sdk:
+        description: "Also export org.freedesktop.Sdk and SDK Locale refs"
+        required: false
+        type: boolean
+        default: true
+      publish:
+        description: "Publish signed runtime refs to dl.flatport.org/repo/ (KEEP FALSE until cutover checklist passes)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      runtime: ${{ steps.plan.outputs.runtime }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build runtime matrix from runtimes/pins.json
+        id: plan
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+          from pathlib import Path
+
+          pins = json.loads(Path("runtimes/pins.json").read_text(encoding="utf-8"))
+          runtime_key = os.environ["INPUT_RUNTIME"]
+          arches_choice = os.environ["INPUT_ARCHES"]
+
+          rt = pins["runtimes"].get(runtime_key)
+          if not rt:
+              raise SystemExit(f"Unknown runtime '{runtime_key}' in runtimes/pins.json")
+          if rt.get("status") != "active":
+              raise SystemExit(
+                  f"Runtime '{runtime_key}' has status '{rt.get('status')}' and is not yet enabled for CI builds."
+              )
+
+          runner_for_arch = {
+              "x86_64": "ubuntu-latest",
+              "aarch64": "ubuntu-24.04-arm",
+          }
+
+          selected_arches = rt["arches"] if arches_choice == "both" else [arches_choice]
+          targets = []
+          for arch in selected_arches:
+              if arch not in rt["arches"]:
+                  raise SystemExit(f"Arch '{arch}' is not supported by runtime '{runtime_key}'")
+              targets.append({
+                  "runtime": runtime_key,
+                  "arch": arch,
+                  "runner": runner_for_arch[arch],
+                  "container": rt["container_image"],
+                  "commit": rt["commit"],
+                  "artifact_name": f"ostree-runtime-{runtime_key}-{arch}",
+              })
+
+          print(f"runtime={runtime_key}")
+          print(f"matrix={json.dumps(targets, separators=(',', ':'))}")
+          PY
+        env:
+          INPUT_RUNTIME: ${{ inputs.runtime }}
+          INPUT_ARCHES: ${{ inputs.arches }}
+
+  build-freedesktop:
+    needs: plan
+    if: needs.plan.outputs.runtime == 'freedesktop-26.08'
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.plan.outputs.matrix) }}
+    container:
+      image: ${{ matrix.target.container }}
+      options: --privileged
+      volumes:
+        - /:/hostfs
+
+    steps:
+      - name: Maximize build disk space
+        run: |
+          df -h / /hostfs/mnt || df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h / /hostfs/mnt || df -h
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build and export freedesktop-26.08 OSTree refs
+        run: |
+          WORK_ROOT="/hostfs/mnt/flatport-runtime"
+          if [ ! -d /hostfs/mnt ] || [ ! -w /hostfs/mnt ]; then
+            WORK_ROOT="/tmp/flatport-runtime"
+          fi
+          rm -rf "${WORK_ROOT}/repo"
+          mkdir -p "${WORK_ROOT}"
+
+          SDK_FLAG="--include-sdk"
+          if [ "${{ inputs.include_sdk }}" != "true" ]; then
+            SDK_FLAG="--no-sdk"
+          fi
+
+          bash runtimes/scripts/build-freedesktop-26.08.sh \
+            --arch "${{ matrix.target.arch }}" \
+            --pins "${PWD}/runtimes/pins.json" \
+            --workdir "${WORK_ROOT}" \
+            --cache-dir "${WORK_ROOT}/bst-cache" \
+            --out-repo "${WORK_ROOT}/repo" \
+            "${SDK_FLAG}"
+
+          {
+            echo "### Exported Runtime Refs (${{ matrix.target.runtime }} / ${{ matrix.target.arch }})"
+            echo ""
+            echo "Pinned commit: \`${{ matrix.target.commit }}\`"
+            echo "Publish mode: \`${{ inputs.publish }}\`"
+            echo ""
+            echo '```text'
+            ostree --repo="${WORK_ROOT}/repo" refs | sort
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          tar -C "${WORK_ROOT}" -cf "${{ matrix.target.artifact_name }}.tar" repo
+          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/bst-cache"
+          df -h / /hostfs/mnt || df -h
+
+      - name: Attest SLSA build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: "${{ matrix.target.artifact_name }}.tar"
+
+      - name: Upload runtime OSTree artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target.artifact_name }}
+          path: ${{ matrix.target.artifact_name }}.tar
+          retention-days: 3
+
+  publish-runtimes:
+    needs: [plan, build-freedesktop]
+    if: ${{ inputs.publish == true && needs.build-freedesktop.result == 'success' }}
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: publish-ostree
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged
+      volumes:
+        - /:/hostfs
+
+    steps:
+      - name: Maximize publish disk space
+        run: |
+          df -h / /hostfs/mnt || df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h / /hostfs/mnt || df -h
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Publish signed runtime OSTree refs to R2
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_OSTREE_URI: ${{ vars.R2_OSTREE_URI }}
+          R2_ENDPOINT_URL: ${{ vars.R2_ENDPOINT_URL }}
+          OSTREE_GPG_PRIVATE_KEY: ${{ secrets.OSTREE_GPG_PRIVATE_KEY }}
+          OSTREE_GPG_KEY_ID: ${{ vars.OSTREE_GPG_KEY_ID }}
+        run: |
+          if [ -z "$OSTREE_GPG_PRIVATE_KEY" ] || [ -z "$R2_OSTREE_URI" ] || [ -z "$R2_ENDPOINT_URL" ] || [ -z "$AWS_ACCESS_KEY_ID" ]; then
+            echo "::error::OSTree R2/GPG secrets are required when publish=true."
+            exit 1
+          fi
+
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+            unzip -q /tmp/awscliv2.zip -d /tmp
+            /tmp/aws/install
+            rm -rf /tmp/awscliv2.zip /tmp/aws
+          fi
+
+          aws configure set default.s3.max_concurrent_requests 64
+          aws configure set default.s3.max_queue_size 4000
+
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          printf '%s' "$OSTREE_GPG_PRIVATE_KEY" | base64 -d | gpg --batch --import
+
+          STATE_DIR="/tmp/ostree-state"
+          if [ -d /hostfs/mnt ] && [ -w /hostfs/mnt ]; then
+            STATE_DIR="/hostfs/mnt/ostree-state"
+          fi
+          rm -rf "$STATE_DIR"
+
+          git config --global --add safe.directory "$PWD"
+          SOURCE_GEN="$(git rev-list --count HEAD)"
+          SOURCE_SHA="${{ github.sha }}"
+
+          python3 tools/publish-ostree.py \
+            --sparse \
+            --state-dir "$STATE_DIR" \
+            --gpg-homedir "$GNUPGHOME" \
+            --delete-imported \
+            --prune-depth 2 \
+            --prune-debug \
+            --source-generation "$SOURCE_GEN" \
+            --source-sha "$SOURCE_SHA" \
+            --stream-github-run-id "${{ github.run_id }}" \
+            --github-repo "${{ github.repository }}"
+          df -h / /hostfs/mnt || df -h

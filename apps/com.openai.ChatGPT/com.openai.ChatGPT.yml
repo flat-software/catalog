@@ -20,6 +20,13 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For voice conversations and spoken prompts
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachgespräche und gesprochene Eingaben
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para conversaciones por voz y mensajes hablados
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les conversations vocales et les requêtes parlées
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=音声会話や音声による入力のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 대화와 음성 프롬프트 입력을 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音对话和语音输入提问
 
 modules:
   - name: chatgpt

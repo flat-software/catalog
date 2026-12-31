@@ -22,6 +22,20 @@ finish-args:
   - --talk-name=org.kde.StatusNotifierWatcher
   - --persist=.local/state
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --metadata=X-Sandbox-Permissions=microphone=To record voice messages and join voice and video calls
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachnachrichten aufzunehmen und an Anrufen teilzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar mensajes de voz y unirte a llamadas y videollamadas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des messages vocaux et passer des appels
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ボイスメッセージの録音や音声・ビデオ通話のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 메시지 녹음과 음성 및 영상 통화를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于录制语音消息以及参与语音和视频通话
+  - --metadata=X-Sandbox-Permissions=camera=For video calls and taking photos in chats
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Videoanrufe und Fotos in Chats
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para videollamadas y hacer fotos en los chats
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo et prendre des photos dans les discussions
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオ通話やチャットでの写真撮影のため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=영상 통화와 채팅에서 사진 촬영을 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频通话和在聊天中拍照
 
 modules:
   - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json

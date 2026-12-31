@@ -16,6 +16,13 @@ finish-args:
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.freedesktop.ScreenSaver
   - --env=INTEL_DEBUG=norbc
+  - --metadata=X-Sandbox-Permissions=microphone=For in-game squad voice chat
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für den Squad-Sprachchat im Spiel
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para el chat de voz de escuadrón en el juego
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour le chat vocal d'escouade en jeu
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ゲーム内の分隊ボイスチャットのため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=게임 내 분대 음성 채팅을 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于游戏内小队语音聊天
 
 modules:
   - name: warthunder

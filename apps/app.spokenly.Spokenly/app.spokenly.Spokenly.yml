@@ -18,6 +18,13 @@ finish-args:
   - --talk-name=org.freedesktop.Notifications
   - --filesystem=xdg-run/tray-icon:create
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --metadata=X-Sandbox-Permissions=microphone=To dictate text with your voice
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Text per Sprache zu diktieren
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para dictar texto con tu voz
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour dicter du texte avec votre voix
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=音声でテキストを入力するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성으로 텍스트를 받아쓰기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于通过语音听写输入文本
 
 modules:
   - ../../shared/modules/intltool-0.51.json

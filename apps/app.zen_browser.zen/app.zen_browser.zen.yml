@@ -16,6 +16,20 @@ finish-args:
   - --talk-name=org.freedesktop.Notifications
   - --env=MOZ_ENABLE_WAYLAND=1
   - --env=MOZ_DBUS_REMOTE=1
+  - --metadata=X-Sandbox-Permissions=microphone=For web calls, voice input, and online meetings
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Webanrufe, Spracheingabe und Online-Meetings
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para llamadas web, entrada de voz y reuniones en línea
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les appels web, la saisie vocale et les réunions en ligne
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=Web通話、音声入力、オンライン会議のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=웹 통화, 음성 입력 및 온라인 회의를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于网页通话、语音输入和在线会议
+  - --metadata=X-Sandbox-Permissions=camera=For video calls, web meetings, and camera websites
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Videoanrufe, Web-Meetings und Websites mit Kamerazugriff
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para videollamadas, reuniones web y sitios con cámara
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo, les réunions web et les sites avec caméra
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオ通話、Web会議、カメラを使うWebサイトのため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=영상 통화, 웹 회의 및 카메라를 사용하는 웹사이트를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频通话、网页会议和使用摄像头的网站
 
 modules:
   - name: zen-browser

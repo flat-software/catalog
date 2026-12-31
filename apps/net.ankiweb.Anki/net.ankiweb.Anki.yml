@@ -31,6 +31,13 @@ finish-args:
   - --env=IBUS_USE_PORTAL=1
   - --env=QT_SCALE_FACTOR_ROUNDING_POLICY=round
   - --env=PATH=/app/bin:/usr/bin:/app/texlive/bin/x86_64-linux:/app/texlive/bin/aarch64-linux
+  - --metadata=X-Sandbox-Permissions=microphone=To record pronunciation audio for flashcards
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Aussprache-Audio für Lernkarten aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar audio de pronunciación para tus tarjetas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer la prononciation sur vos cartes mémoire
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=フラッシュカードの発音音声を録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=플래시카드용 발음 오디오를 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于为记忆卡片录制发音音频
 
 cleanup:
   - '*.a'

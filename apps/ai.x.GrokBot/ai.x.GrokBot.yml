@@ -19,6 +19,13 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For voice chat and spoken prompts
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachchat und gesprochene Eingaben
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para el chat de voz y las indicaciones habladas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour le chat vocal et les requêtes parlées
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ボイスチャットや音声入力のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 채팅과 음성 프롬프트 입력을 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音聊天和语音输入指令
 
 modules:
   - name: grok-bot

@@ -1,0 +1,91 @@
+app-id: org.kartkrew.RingRacers
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: ringracers
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+  - --device=input
+  - --persist=.ringracers
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - '*.a'
+  - '*.la'
+
+modules:
+  - ../../shared/modules/glu/glu-9.json
+
+  - name: libyuv
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: git
+        url: https://salsa.debian.org/debian/libyuv.git
+        commit: 8f0761d7b98aa402548983b2f823e5c1e81d687b
+        x-checker-data:
+          type: git
+          tag-pattern: ^debian/([\d.]+-[\d]+)$
+
+  - name: ringracers
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DCMAKE_C_FLAGS=-g1 -O3
+      - -DCMAKE_CXX_FLAGS=-g1 -O3 -fpermissive
+      - -DSRB2_CONFIG_DEV_BUILD=OFF
+      - -DSRB2_CONFIG_ENABLE_DISCORDRPC=OFF
+      - -DSRB2_SDL2_EXE_NAME=ringracers
+    post-install:
+      - install -Dm755 /app/ringracers /app/bin/ringracers.bin
+      - rm -f /app/ringracers
+      - install -Dm755 ../ringracers.sh /app/bin/ringracers
+      - install -Dm644 ../org.kartkrew.RingRacers.desktop /app/share/applications/org.kartkrew.RingRacers.desktop
+      - install -Dm644 ../org.kartkrew.RingRacers.metainfo.xml /app/share/metainfo/org.kartkrew.RingRacers.metainfo.xml
+      - install -Dm644 ../icon256.png /app/share/icons/hicolor/256x256/apps/org.kartkrew.RingRacers.png
+      - install -Dm644 ../icon512.png /app/share/icons/hicolor/512x512/apps/org.kartkrew.RingRacers.png
+      - install -Dm644 ../app-data.json /app/share/app-data/app-data.json
+      - mkdir -p /app/share/ringracers
+      - cp -a ../ringracers-data/. /app/share/ringracers/
+    sources:
+      - type: archive
+        url: https://github.com/KartKrewDev/RingRacers/archive/refs/tags/v2.4.tar.gz
+        sha256: f9f3970b9398783c3ba07bcd10ddb0256086896ce81cdfbe0457593ed04e9fcb
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/KartKrewDev/RingRacers/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/KartKrewDev/RingRacers/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: archive
+        url: https://github.com/KartKrewDev/RingRacers/releases/download/v2.4/Dr.Robotnik.s-Ring-Racers-v2.4-Assets.zip
+        sha256: eebad71b872c20f3323425bc4f4321b9b6256472bc485010d0a73c43fe0af120
+        dest: ringracers-data
+        dest-filename: assets.zip
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/KartKrewDev/RingRacers/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name | test("Assets\\.zip$")) | .browser_download_url'
+      - type: file
+        path: ringracers.sh
+      - type: file
+        path: org.kartkrew.RingRacers.desktop
+      - type: file
+        path: org.kartkrew.RingRacers.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: app-data.json

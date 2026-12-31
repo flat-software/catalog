@@ -19,6 +19,20 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For voice channels, calls, and voice messages
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachkanäle, Anrufe und Sprachnachrichten
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para canales de voz, llamadas y mensajes de voz
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les salons vocaux, les appels et les messages vocaux
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ボイスチャンネル、通話、ボイスメッセージのため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 채널, 통화 및 음성 메시지를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音频道、通话和语音消息
+  - --metadata=X-Sandbox-Permissions=camera=For video calls and sharing your webcam in voice channels
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Videoanrufe und deine Webcam in Sprachkanälen
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para videollamadas y compartir tu cámara en canales de voz
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo et partager votre caméra dans les salons
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオ通話やボイスチャンネルでのカメラ共有のため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=영상 통화와 음성 채널의 웹캠 공유를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频通话以及在语音频道中共享摄像头
 
 modules:
   - name: vesktop

@@ -10,6 +10,13 @@ finish-args:
   - --socket=wayland
   - --device=dri
   - --socket=pulseaudio
+  - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers for video projects
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare für Videoprojekte aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off para proyectos de vídeo
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off pour vos projets vidéo
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=動画プロジェクトのナレーションを録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=동영상 프로젝트의 내레이션을 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于为视频项目录制旁白
 
 modules:
   - name: concat
