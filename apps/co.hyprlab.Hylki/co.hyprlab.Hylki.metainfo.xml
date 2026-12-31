@@ -88,6 +88,41 @@
     <internet>always</internet>
   </requires>
   <releases>
+    <release version="2.4.0" date="2026-12-31">
+      <url type="details">https://github.com/hyprlab/hylki/releases/tag/v2.4.0</url>
+      <description>
+        <ul>
+          <li>Added calendar event invitations with attendee responses and move notifications, plus event colors for Google calendars.</li>
+          <li xml:lang="de">Einladungen für Kalendertermine mit Teilnehmerantworten und Benachrichtigungen beim Verschieben sowie Terminfarben für Google-Kalender hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron invitaciones a eventos del calendario con respuestas de asistentes y avisos al mover reuniones, además de colores de eventos para calendarios de Google.</li>
+          <li xml:lang="fr">Ajout des invitations aux événements du calendrier avec suivi des réponses et notifications en cas de déplacement, ainsi que les couleurs d'événements pour Google Agenda.</li>
+          <li xml:lang="ja">カレンダー予定への招待機能、参加者の返答表示、日程変更時の通知、Google カレンダーの予定カラーを追加しました。</li>
+          <li xml:lang="ko">캘린더 일정 초대, 참석자 응답 표시, 일정 변경 알림과 Google 캘린더 일정 색상을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增日历活动邀请、受邀人回复状态和变更通知，并支持 Google 日历事件颜色。</li>
+          <li>Added message list grouping by sender or participants, full PDF attachment previews, View Source, and online-account contacts without extra GNOME contact services.</li>
+          <li xml:lang="de">Gruppierung der Nachrichtenliste nach Absender oder Beteiligten, vollständige PDF-Anhangsvorschau, Quelltextansicht und Kontakte aus Online-Konten ohne zusätzliche GNOME-Kontaktdienste hinzugefügt.</li>
+          <li xml:lang="es">Se añadió la agrupación de la lista de mensajes por remitente o participantes, vista previa completa de archivos PDF adjuntos, Ver código fuente y contactos de cuentas en línea sin servicios adicionales de contactos de GNOME.</li>
+          <li xml:lang="fr">Ajout du regroupement de la liste des messages par expéditeur ou participants, de l'aperçu complet des pièces jointes PDF, de l'affichage de la source et des contacts des comptes en ligne sans services de contacts GNOME supplémentaires.</li>
+          <li xml:lang="ja">送信者や参加者ごとのメッセージ一覧グループ化、PDF 添付ファイルの全ページプレビュー、ソース表示、追加の GNOME 連絡先サービス不要でのオンラインアカウント連絡先表示を追加しました。</li>
+          <li xml:lang="ko">보낸 사람 또는 참여자별 메시지 목록 그룹화, PDF 첨부 파일 전체 미리보기, 원본 보기, 추가 GNOME 연락처 서비스 없이 온라인 계정 연락처 불러오기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增按发件人或参与者分组的消息列表、完整 PDF 附件预览、查看邮件源码，以及无需额外 GNOME 联系人服务即可读取在线账户联系人。</li>
+          <li>Improved mail filters with drag-and-drop ordering, cross-account moves, Stop Processing rules, and on-demand runs via Ctrl+Y or the command palette.</li>
+          <li xml:lang="de">E-Mail-Filter verbessert mit Sortieren per Drag-and-drop, kontoübergreifendem Verschieben, Regeln zum Beenden der Verarbeitung sowie manuellem Ausführen über Strg+Y oder die Befehlspalette.</li>
+          <li xml:lang="es">Se mejoraron los filtros de correo con reordenación mediante arrastrar y soltar, traslado entre cuentas, reglas para detener el procesamiento y ejecución manual con Ctrl+Y o desde la paleta de comandos.</li>
+          <li xml:lang="fr">Amélioration des filtres de messagerie avec réorganisation par glisser-déposer, déplacement entre comptes, règles d'arrêt du traitement et exécution à la demande via Ctrl+Y ou la palette de commandes.</li>
+          <li xml:lang="ja">ドラッグ＆ドロップでの並び替え、アカウントをまたいだ移動、以降の処理停止ルール、Ctrl+Y またはコマンドパレットからの手動実行など、メールフィルターを強化しました。</li>
+          <li xml:lang="ko">드래그 앤 드롭 순서 변경, 계정 간 이동, 추가 처리 중지 규칙, Ctrl+Y 또는 명령 팔레트에서 수동 실행 등 메일 필터 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进邮件过滤器，支持拖拽排序、跨账户移动邮件、停止后续处理规则，以及通过 Ctrl+Y 或命令面板按需运行过滤器。</li>
+          <li>Fixed Yahoo and AOL bulk delete and move issues, Microsoft 365 OAuth IMAP sign-in, Outlook contact display names, duplicate attachment downloads, and calendar touchpad scrolling.</li>
+          <li xml:lang="de">Fehler beim Massenlöschen und Verschieben bei Yahoo und AOL, bei der Microsoft-365-OAuth-Anmeldung über IMAP, bei Outlook-Kontaktnamen, bei doppelt geladenen Anhängen sowie beim Touchpad-Scrollen im Kalender behoben.</li>
+          <li xml:lang="es">Se corrigieron problemas al eliminar y mover mensajes en lote en Yahoo y AOL, el inicio de sesión OAuth de Microsoft 365 por IMAP, los nombres de contactos de Outlook, las descargas duplicadas de adjuntos y el desplazamiento con panel táctil en el calendario.</li>
+          <li xml:lang="fr">Correction des suppressions et déplacements en masse sur Yahoo et AOL, de la connexion IMAP OAuth Microsoft 365, des noms de contacts Outlook, des téléchargements en double de pièces jointes et du défilement au pavé tactile dans le calendrier.</li>
+          <li xml:lang="ja">Yahoo や AOL での一括削除と移動、Microsoft 365 の IMAP OAuth サインイン、Outlook の連絡先表示名、添付ファイルの重複ダウンロード、カレンダーでのタッチパッドスクロールの不具合を修正しました。</li>
+          <li xml:lang="ko">Yahoo 및 AOL 대량 삭제·이동 문제, Microsoft 365 OAuth IMAP 로그인, Outlook 연락처 이름 표시, 첨부 파일 중복 다운로드, 캘린더 터치패드 스크롤 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复 Yahoo 和 AOL 批量删除与移动异常、Microsoft 365 OAuth IMAP 登录、Outlook 联系人显示名称、附件重复下载以及日历触控板滚动问题。</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.3.2" date="2026-12-27">
       <url>https://github.com/hyprlab/hylki/releases/tag/v2.3.2</url>
       <description>

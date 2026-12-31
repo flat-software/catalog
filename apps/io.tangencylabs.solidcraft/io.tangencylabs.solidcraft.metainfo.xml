@@ -79,6 +79,34 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.79.0" date="2026-12-31">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.79.0</url>
+      <description>
+        <ul>
+          <li>Added interactive viewport drag handles for resizing base shapes, hole dimensions, Shell, Dome, Bounding Solid, and pattern spacing.</li>
+          <li xml:lang="de">Interaktive Ziehpunkte im Ansichtsfenster zum Ändern der Größe von Grundformen, Bohrungsmaßen, Schale, Kuppel, Begrenzungskörper und Musterabständen hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron controles interactivos de arrastre en la vista 3D para cambiar el tamaño de formas base, dimensiones de agujeros, Vaciado, Domo, Sólido envolvente y espaciado de patrones.</li>
+          <li xml:lang="fr">Ajout de poignées interactives dans la vue 3D pour redimensionner directement les formes de base, les dimensions de perçage, les fonctions Coque, Dôme, Solide englobant et l'espacement des répétitions.</li>
+          <li xml:lang="ja">ビューポート上のドラッグハンドルを追加し、基本形状、穴の寸法、シェル、ドーム、境界ソリッド、パターンの間隔を直接サイズ調整できるようになりました。</li>
+          <li xml:lang="ko">뷰포트에서 직접 드래그해 기본 도형, 구멍 치수, 셸, 돔, 경계 솔리드, 패턴 간격을 조절할 수 있는 크기 조절 핸들을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增视口交互式拖拽手柄，可直接调整基础几何体、孔尺寸、抽壳、圆顶、包围实体以及阵列间距。</li>
+          <li>Added Sweep Square to Faces, box-shaped Section Analysis cuts, Close Ends for thin-wall extrudes, Keep edges for chamfers, four-sided Boundary Surface curvature, and quick reverse and 90-degree controls for revolute joints.</li>
+          <li xml:lang="de">Austragung rechtwinklig zu Flächen, kastenförmige Schnittanalysen, Enden schließen bei dünnwandigen Extrusionen, Kanten beibehalten bei Fasen, vierseitige Krümmung für Begrenzungsflächen sowie schnelles Umkehren und 90-Grad-Drehen bei Drehgelenken hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron Barrido perpendicular a caras, cortes en caja en Análisis de sección, Cerrar extremos en extrusiones de pared delgada, Conservar aristas en chaflanes, curvatura en cuatro lados para Superficie de contorno y controles rápidos de inversión y giro de 90 grados para uniones giratorias.</li>
+          <li xml:lang="fr">Ajout du balayage perpendiculaire aux faces, des coupes en boîte dans l'analyse de section, de la fermeture des extrémités pour les extrusions à paroi mince, de la conservation des arêtes pour les chanfreins, de la courbure sur quatre côtés pour les surfaces limites et des commandes rapides d'inversion et de rotation à 90 degrés pour les liaisons pivot.</li>
+          <li xml:lang="ja">スイープの面に対する垂直配置、断面解析のボックスカット、薄肉押し出しの端面を閉じる機能、面取りのエッジ保持、境界サーフェスの4辺曲率、回転ジョイントの方向反転と90度回転コントロールを追加しました。</li>
+          <li xml:lang="ko">면에 수직 스윕, 단면 분석의 상자 절단, 얇은 벽 돌출의 끝 닫기, 모따기의 모서리 유지, 경계 곡면의 4면 곡률, 회전 조인트의 방향 반전 및 90도 회전 컨트롤을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增垂直于面扫掠、剖面分析盒状剖切、薄壁拉伸封闭端面、倒角保留边、边界曲面四边曲率，以及旋转副快速反向和 90 度旋转控制。</li>
+          <li>Updated AI Assistant and MCP file access permissions so installed agents follow the Make edits or Ask first permission setting, while MCP servers can still restrict folder access with the allow-path option.</li>
+          <li xml:lang="de">Dateizugriffsrechte für KI-Assistent und MCP angepasst, sodass installierte Agenten der Berechtigungseinstellung für direktes Bearbeiten oder vorheriges Nachfragen folgen, während MCP-Server den Ordnerzugriff weiterhin mit der Option allow-path einschränken können.</li>
+          <li xml:lang="es">Se actualizaron los permisos de acceso a archivos del Asistente de IA y MCP para que los agentes instalados sigan el modo de permiso elegido (editar directamente o preguntar primero), mientras que los servidores MCP siguen pudiendo limitar carpetas con la opción allow-path.</li>
+          <li xml:lang="fr">Mise à jour des autorisations d'accès aux fichiers de l'Assistant IA et de MCP afin que les agents installés suivent le mode d'autorisation choisi (modifier ou demander d'abord), tandis que les serveurs MCP peuvent toujours limiter l'accès aux dossiers avec l'option allow-path.</li>
+          <li xml:lang="ja">AI アシスタントと MCP のファイルアクセス権限を見直し、インストール済みエージェントは編集許可または事前確認の設定に従うようになり、MCP サーバーでは引き続き allow-path オプションでフォルダーアクセスを制限できます。</li>
+          <li xml:lang="ko">AI 어시스턴트와 MCP 파일 접근 권한을 업데이트해 설치된 에이전트가 편집 허용 또는 먼저 묻기 권한 설정을 따르도록 했으며, MCP 서버는 계속 allow-path 옵션으로 폴더 접근을 제한할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">更新了 AI 助手和 MCP 的文件访问权限，已安装的代理现在遵循直接编辑或先询问的权限设置，同时 MCP 服务器仍可通过 allow-path 选项限制文件夹访问范围。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.78.0" date="2026-12-30">
       <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.78.0</url>
       <description>
