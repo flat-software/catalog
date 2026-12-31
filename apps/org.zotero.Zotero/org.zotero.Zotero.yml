@@ -1,0 +1,73 @@
+app-id: org.zotero.Zotero
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: zotero
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=cups
+  - --device=dri
+  - --persist=.zotero
+  - --persist=Zotero
+  - --talk-name=org.freedesktop.Notifications
+  - --own-name=org.mozilla.zotero.*
+  - --env=MOZ_ENABLE_WAYLAND=1
+  - --env=MOZ_DBUS_REMOTE=1
+  - --env=MOZ_APP_REMOTINGNAME=org.zotero.Zotero
+  - --env=GTK_USE_PORTAL=1
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: zotero
+    buildsystem: simple
+    build-options:
+      no-debuginfo: true
+      strip: false
+    build-commands:
+      - mkdir -p /app/lib/zotero
+      - tar --no-same-owner --strip-components=1 -xJf zotero.tar.xz -C /app/lib/zotero
+      - test -x /app/lib/zotero/zotero-bin
+      - rm -f /app/lib/zotero/updater /app/lib/zotero/updater.ini /app/lib/zotero/icons/updater.png /app/lib/zotero/set_launcher_icon
+      - install -Dm644 policies.json /app/lib/zotero/distribution/policies.json
+      - install -Dm755 zotero.sh /app/bin/zotero
+      - install -Dm644 org.zotero.Zotero.desktop /app/share/applications/org.zotero.Zotero.desktop
+      - install -Dm644 org.zotero.Zotero.metainfo.xml /app/share/metainfo/org.zotero.Zotero.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.zotero.Zotero.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.zotero.Zotero.png
+    sources:
+      - type: file
+        dest-filename: zotero.tar.xz
+        only-arches:
+          - x86_64
+        url: https://download.zotero.org/client/release/11.0.1/Zotero-11.0.1_linux-x86_64.tar.xz
+        sha256: 97afeecde99d333ead5ba62d2b6b6fe9cf691e2434ac936eb66ca134e8e7d4b7
+        x-checker-data:
+          type: rotating-url
+          url: https://www.zotero.org/download/client/dl?channel=release&platform=linux-x86_64
+          pattern: https://download.zotero.org/client/release/[0-9.]+/Zotero-([0-9.]+)_linux-x86_64.tar.xz
+          is-main-source: true
+      - type: file
+        dest-filename: zotero.tar.xz
+        only-arches:
+          - aarch64
+        url: https://download.zotero.org/client/release/11.0.1/Zotero-11.0.1_linux-arm64.tar.xz
+        sha256: f22d966782c0dfc492f33ddfbf366c30c3fd51873419708771c63f8d0745c311
+        x-checker-data:
+          type: rotating-url
+          url: https://www.zotero.org/download/client/dl?channel=release&platform=linux-arm64
+          pattern: https://download.zotero.org/client/release/[0-9.]+/Zotero-([0-9.]+)_linux-arm64.tar.xz
+      - type: file
+        path: policies.json
+      - type: file
+        path: zotero.sh
+      - type: file
+        path: org.zotero.Zotero.desktop
+      - type: file
+        path: org.zotero.Zotero.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

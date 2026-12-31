@@ -1,0 +1,71 @@
+app-id: io.beekeeperstudio.Studio
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: beekeeper-studio
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=ssh-auth
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+  - --env=BEEKEEPER_DISABLE_UPDATES=1
+
+modules:
+  - name: beekeeper-studio
+    buildsystem: simple
+    build-commands:
+      - mkdir -p stage
+      - bsdtar -xOf beekeeper-studio.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C stage
+      - mv "stage/opt/Beekeeper Studio" /app/beekeeper-studio
+      - rm -f /app/beekeeper-studio/resources/app-update.yml
+      - rm -rf /app/beekeeper-studio/resources/public/icons/win /app/beekeeper-studio/resources/public/icons/mac
+      - sed -i 's/^checkForUpdatesDisabled = false/checkForUpdatesDisabled = true/' /app/beekeeper-studio/resources/default.config.ini
+      - printf 'flatpak\n' > /app/beekeeper-studio/resources/package-type
+      - install -Dm644 stage/usr/share/mime/packages/beekeeper-studio.xml /app/share/mime/packages/io.beekeeperstudio.Studio.xml
+      - install -Dm755 beekeeper-studio.sh /app/bin/beekeeper-studio
+      - install -Dm644 io.beekeeperstudio.Studio.desktop /app/share/applications/io.beekeeperstudio.Studio.desktop
+      - install -Dm644 io.beekeeperstudio.Studio.metainfo.xml /app/share/metainfo/io.beekeeperstudio.Studio.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.beekeeperstudio.Studio.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.beekeeperstudio.Studio.png
+      - rm -rf stage
+    sources:
+      - type: file
+        dest-filename: beekeeper-studio.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.7/beekeeper-studio_6.3.7_amd64.deb
+        sha256: dec894506006982b1ecb8ec8ebe249d8760123eb5c9af789b0c14bd709561a3f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/beekeeper-studio/beekeeper-studio/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^beekeeper-studio_[0-9].*_amd64\\.deb$")) | .browser_download_url
+          is-main-source: true
+      - type: file
+        dest-filename: beekeeper-studio.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.7/beekeeper-studio_6.3.7_arm64.deb
+        sha256: 109d5267fa90146910844321c0afb8c95c408b17a95c50616df657658d817490
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/beekeeper-studio/beekeeper-studio/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^beekeeper-studio_[0-9].*_arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: beekeeper-studio.sh
+      - type: file
+        path: io.beekeeperstudio.Studio.desktop
+      - type: file
+        path: io.beekeeperstudio.Studio.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
