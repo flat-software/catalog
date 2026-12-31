@@ -14,10 +14,10 @@ function flatportCatalogPlugin(): Plugin {
   };
   return {
     name: "flatport-catalog-assets",
-    buildStart() {
+    configResolved() {
       runSync();
     },
-    configureServer() {
+    buildStart() {
       runSync();
     },
   };

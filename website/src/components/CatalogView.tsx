@@ -489,6 +489,7 @@ export const CatalogView: FC<CatalogViewProps> = ({
 
   const sortLabels: Record<SortOption, string> = {
     featured: t`Featured`,
+    added: t`Recently added`,
     updated: t`Recently updated`,
     installed: t`Most installed`,
     stars: t`Most Starred`,
@@ -542,6 +543,11 @@ export const CatalogView: FC<CatalogViewProps> = ({
         );
       })
       .sort((a, b) => {
+        if (effectiveSortBy === "added") {
+          const aMs = a.added_at ? Date.parse(a.added_at) : 0;
+          const bMs = b.added_at ? Date.parse(b.added_at) : 0;
+          if (bMs !== aMs) return bMs - aMs;
+        }
         if (effectiveSortBy === "updated") {
           const dateDiff = (b.latest_release_date ?? "").localeCompare(a.latest_release_date ?? "");
           if (dateDiff !== 0) return dateDiff;
@@ -885,6 +891,9 @@ export const CatalogView: FC<CatalogViewProps> = ({
             >
               <SelectItem value="featured">
                 <Trans>Featured</Trans>
+              </SelectItem>
+              <SelectItem value="added">
+                <Trans>Recently added</Trans>
               </SelectItem>
               <SelectItem value="updated">
                 <Trans>Recently updated</Trans>

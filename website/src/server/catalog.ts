@@ -1,10 +1,46 @@
 import {XMLParser} from "fast-xml-parser";
+import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
 function shortFileHash(filePath: string): string {
   return createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 10);
+}
+
+let cachedAddedAtMap: Record<string, string> | null = null;
+
+function readAddedAtMap(appsDir: string): Record<string, string> {
+  if (cachedAddedAtMap) return cachedAddedAtMap;
+  const repoRoot = path.dirname(appsDir);
+  const map: Record<string, string> = {};
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "--diff-filter=A", "--name-only", "--format=COMMIT %cI", "--", "apps/*/flatport.json"],
+      {cwd: repoRoot, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 8 * 1024 * 1024},
+    );
+    let currentTs = "";
+    for (const rawLine of out.split("\n")) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (line.startsWith("COMMIT ")) {
+        currentTs = line.slice("COMMIT ".length).trim();
+        continue;
+      }
+      if (currentTs && line.startsWith("apps/") && line.endsWith("/flatport.json")) {
+        const appId = line.slice("apps/".length, -"/flatport.json".length);
+        if (appId && !appId.includes("/")) {
+          // Overwrite as we walk backwards in history so earliest add wins
+          map[appId] = currentTs;
+        }
+      }
+    }
+  } catch {
+    // Ignore if git history is unavailable
+  }
+  cachedAddedAtMap = map;
+  return map;
 }
 import {
   type AppBuildReport,
@@ -1252,6 +1288,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const installStatsMap = readInstallStats(publicDir);
   const buildReportsMap = readBuildReports(websiteRoot);
   const publishedAppsMap = readPublishedApps(websiteRoot);
+  const addedAtMap = readAddedAtMap(appsDir);
   const skippedUnpublished: string[] = [];
   let gpgKey = "";
 
@@ -1775,6 +1812,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       included_apps: includedApps,
       latest_release: info.releases[0] ?? null,
       releases: info.releases,
+      ...(addedAtMap[meta.id] ? {added_at: addedAtMap[meta.id]} : {}),
       ...(computeMaintenanceActivity(info.releases)
         ? {maintenance: computeMaintenanceActivity(info.releases)}
         : {}),
@@ -1873,6 +1911,7 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
+      ...(app.added_at ? {added_at: app.added_at} : {}),
       ...(app.maintenance ? {maintenance: app.maintenance} : {}),
     };
   });
@@ -1937,6 +1976,7 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     ...(app.pricing ? {pricing: app.pricing} : {}),
     latest_version: app.latest_release?.version ?? null,
     latest_release_date: app.latest_release?.date || null,
+    ...(app.added_at ? {added_at: app.added_at} : {}),
     ...(app.maintenance ? {maintenance: app.maintenance} : {}),
   };
 }
@@ -2054,6 +2094,7 @@ export function findCatalogPublisher(slug: string): PublisherDetail | null {
       ...(app.pricing ? {pricing: app.pricing} : {}),
       latest_version: app.latest_release?.version ?? null,
       latest_release_date: app.latest_release?.date || null,
+      ...(app.added_at ? {added_at: app.added_at} : {}),
       ...(app.maintenance ? {maintenance: app.maintenance} : {}),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));

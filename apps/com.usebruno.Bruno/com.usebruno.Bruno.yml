@@ -185,6 +185,8 @@ modules:
       - install -Dm644 com.usebruno.Bruno.metainfo.xml /app/share/metainfo/com.usebruno.Bruno.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.usebruno.Bruno.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.usebruno.Bruno.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/com.usebruno.Bruno-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/com.usebruno.Bruno-dark.png
       - install -Dm644 license.md /app/share/licenses/com.usebruno.Bruno/LICENSE
     sources:
       - type: archive

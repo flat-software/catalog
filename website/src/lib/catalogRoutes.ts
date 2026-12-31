@@ -1,6 +1,6 @@
 import type {TierBadgeId} from "../data/types";
 
-export type SortOption = "featured" | "updated" | "installed" | "stars" | "az";
+export type SortOption = "featured" | "added" | "updated" | "installed" | "stars" | "az";
 export type CatalogTier = "gold" | "silver" | "compatible";
 
 export interface CatalogSearchParams {
@@ -35,6 +35,7 @@ export const TIER_ENGLISH_NAMES: Record<CatalogTier, string> = {
 };
 
 const VALID_SORTS = new Set<Exclude<SortOption, "featured">>([
+  "added",
   "updated",
   "installed",
   "stars",

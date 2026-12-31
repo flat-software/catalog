@@ -217,6 +217,7 @@ export interface CatalogApp {
   included_apps: IncludedApp[];
   latest_release: CatalogRelease | null;
   releases: CatalogRelease[];
+  added_at?: string | null;
   maintenance?: MaintenanceActivity | null;
   installed_size?: number | null;
   download_size?: number | null;
@@ -249,6 +250,7 @@ export interface CatalogAppSummary {
   pricing?: CatalogPricing | null;
   latest_version: string | null;
   latest_release_date?: string | null;
+  added_at?: string | null;
   maintenance?: MaintenanceActivity | null;
 }
 
