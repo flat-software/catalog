@@ -14,7 +14,7 @@ import {getCatalogIndex} from "../server/catalogFns";
 export const Route = createFileRoute("/")({
   validateSearch: validateHomeSearch,
   beforeLoad: async ({search}) => {
-    if (!search.category && !search.tier) return;
+    if (!search.category && !search.tier && !search.sort) return;
     let matchedSlug: string | null = null;
     if (search.category) {
       const data = await getCatalogIndex();
@@ -28,6 +28,13 @@ export const Route = createFileRoute("/")({
       const target = buildCatalogLinkTarget(matchedSlug, matchedTier);
       throw redirect({
         ...target,
+        search: cleanCatalogSearch(search),
+        replace: true,
+      });
+    }
+    if (search.sort) {
+      throw redirect({
+        to: "/browse",
         search: cleanCatalogSearch(search),
         replace: true,
       });
