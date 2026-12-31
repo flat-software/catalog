@@ -1274,7 +1274,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                           </div>
                         </CollapsiblePanel>
 
-                        <div className="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800">
+                        <div className="mt-4">
                           <CollapsibleTrigger>
                             <span>
                               {showOlderReleases ? (

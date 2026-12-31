@@ -45,45 +45,35 @@
     <p xml:lang="zh-Hans">Pass Monitor 可检测弱密码或重复使用的密码，并在凭据泄露时及时提醒。可选的离线访问模式让您在没有网络连接的情况下也能解锁和检索密码库。</p>
   </description>
   <screenshots>
-    <screenshot type="default">
+    <screenshot environment="gnome:dark" type="default">
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/01-vault-logins.png</image>
-      <caption>Encrypted desktop vault with saved logins, masked passwords, and built-in TOTP codes</caption>
-      <caption xml:lang="de">Verschlüsselter Desktop-Tresor mit gespeicherten Zugangsdaten, maskierten Passwörtern und integrierten TOTP-Codes</caption>
-      <caption xml:lang="es">Bóveda cifrada de escritorio con accesos guardados, contraseñas ocultas y códigos TOTP integrados</caption>
-      <caption xml:lang="fr">Coffre-fort chiffré sur le bureau avec identifiants enregistrés, mots de passe masqués et codes TOTP intégrés</caption>
-      <caption xml:lang="ja">保存済みログイン、マスクされたパスワード、内蔵TOTPコードを備えた暗号化デスクトップ保管庫</caption>
-      <caption xml:lang="ko">저장된 로그인, 가려진 비밀번호, 내장 TOTP 코드를 갖춘 암호화 데스크톱 보관함</caption>
-      <caption xml:lang="zh-Hans">支持已保存登录凭据、隐藏密码与内置 TOTP 动态码的桌面端加密密码库</caption>
+      <caption>Encrypted desktop vault displaying saved logins, one-time codes, and the built-in password generator</caption>
+      <caption xml:lang="de">Verschlüsselter Desktop-Tresor mit gespeicherten Zugangsdaten, Einmalcodes und integriertem Passwortgenerator</caption>
+      <caption xml:lang="es">Bóveda cifrada de escritorio con accesos guardados, códigos de un solo uso y generador de contraseñas integrado</caption>
+      <caption xml:lang="fr">Coffre-fort chiffré sur le bureau affichant identifiants enregistrés, codes à usage unique et générateur de mots de passe intégré</caption>
+      <caption xml:lang="ja">保存済みログイン、ワンタイムコード、内蔵パスワードジェネレーターを備えた暗号化デスクトップ保管庫</caption>
+      <caption xml:lang="ko">저장된 로그인, 일회용 인증 코드, 내장 비밀번호 생성기를 한눈에 보는 암호화 데스크톱 금고</caption>
+      <caption xml:lang="zh-Hans">展示已保存登录信息、一次性验证码和内置密码生成器的加密桌面保险库</caption>
     </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/02-vault-sharing.png</image>
-      <caption>End-to-end encrypted vault sharing for family members and teams</caption>
-      <caption xml:lang="de">Ende-zu-Ende-verschlüsselte Tresorfreigabe für Familie und Teams</caption>
-      <caption xml:lang="es">Compartición de bóvedas cifrada de extremo a extremo para familias y equipos</caption>
-      <caption xml:lang="fr">Partage de coffres chiffré de bout en bout pour les familles et les équipes</caption>
-      <caption xml:lang="ja">家族やチーム向けのエンドツーエンド暗号化による保管庫共有</caption>
-      <caption xml:lang="ko">가족과 팀을 위한 종단간 암호화 보관함 공유</caption>
-      <caption xml:lang="zh-Hans">面向家庭与团队的端到端加密密码库共享功能</caption>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/02-passkeys.png</image>
+      <caption>Passwordless sign-in with cross-device passkey management and linked account details</caption>
+      <caption xml:lang="de">Passwortlose Anmeldung mit geräteübergreifender Passkey-Verwaltung und verknüpften Kontodetails</caption>
+      <caption xml:lang="es">Inicio de sesión sin contraseña con gestión de passkeys entre dispositivos y detalles de cuentas vinculadas</caption>
+      <caption xml:lang="fr">Connexion sans mot de passe avec gestion multi-appareils des clés d’accès et détails des comptes liés</caption>
+      <caption xml:lang="ja">複数デバイス間でパスキーと関連アカウント詳細を管理できるパスワードレスログイン</caption>
+      <caption xml:lang="ko">기기 간 패스키 관리와 연결된 계정 정보를 지원하는 비밀번호 없는 로그인</caption>
+      <caption xml:lang="zh-Hans">支持跨设备通行密钥管理与关联账号详情的无密码登录</caption>
     </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/03-passkeys.png</image>
-      <caption>Passwordless sign-in with cross-device passkey management</caption>
-      <caption xml:lang="de">Passwortloses Anmelden mit geräteübergreifender Passkey-Verwaltung</caption>
-      <caption xml:lang="es">Inicio de sesión sin contraseña con gestión de llaves de acceso entre dispositivos</caption>
-      <caption xml:lang="fr">Connexion sans mot de passe avec gestion des clés d'accès sur tous vos appareils</caption>
-      <caption xml:lang="ja">クロスデバイスでパスキーを管理できるパスワードレスログイン</caption>
-      <caption xml:lang="ko">기기 간 패스키 관리를 통한 비밀번호 없는 로그인</caption>
-      <caption xml:lang="zh-Hans">支持跨设备管理通行密钥的无密码登录体验</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/04-email-aliases.png</image>
-      <caption>Hide-my-email aliases that forward mail while protecting your real address</caption>
-      <caption xml:lang="de">Hide-my-Email-Aliase, die E-Mails weiterleiten und deine echte Adresse schützen</caption>
-      <caption xml:lang="es">Alias de correo que reenvían mensajes mientras protegen tu dirección real</caption>
-      <caption xml:lang="fr">Alias d'adresse e-mail qui transfèrent vos messages tout en protégeant votre véritable adresse</caption>
-      <caption xml:lang="ja">本来のメールアドレスを守りながらメールを転送するメールエイリアス機能</caption>
-      <caption xml:lang="ko">실제 주소를 보호하면서 메일을 전달하는 숨김 이메일 별칭</caption>
-      <caption xml:lang="zh-Hans">转发邮件同时保护真实地址的隐藏邮箱别名</caption>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/me.proton.Pass/screenshots/03-custom-items.png</image>
+      <caption>Custom vault item templates for Wi-Fi networks, API credentials, software licenses, and file attachments</caption>
+      <caption xml:lang="de">Benutzerdefinierte Tresorvorlagen für WLAN-Netzwerke, API-Zugangsdaten, Softwarelizenzen und Dateianhänge</caption>
+      <caption xml:lang="es">Plantillas personalizadas de bóveda para redes Wi-Fi, credenciales de API, licencias de software y archivos adjuntos</caption>
+      <caption xml:lang="fr">Modèles d’éléments personnalisés pour réseaux Wi-Fi, identifiants API, licences logicielles et pièces jointes</caption>
+      <caption xml:lang="ja">Wi-Fi ネットワーク、API 認証情報、ソフトウェアライセンス、添付ファイル向けのカスタム項目テンプレート</caption>
+      <caption xml:lang="ko">Wi-Fi 네트워크, API 자격 증명, 소프트웨어 라이선스, 파일 첨부를 위한 맞춤 항목 템플릿</caption>
+      <caption xml:lang="zh-Hans">面向 Wi-Fi 网络、API 凭据、软件许可证与文件附件的自定义保险库条目模板</caption>
     </screenshot>
   </screenshots>
   <branding>
