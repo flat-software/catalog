@@ -82,7 +82,7 @@ modules:
   - name: libshumate
     buildsystem: meson
     config-opts:
-      - -Dgir=false
+      - -Dgir=true
       - -Dvapi=false
       - -Dgtk_doc=false
     sources:
