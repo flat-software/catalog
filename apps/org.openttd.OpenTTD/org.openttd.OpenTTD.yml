@@ -94,6 +94,8 @@ modules:
       - install -Dm644 ../org.openttd.OpenTTD.metainfo.xml /app/share/metainfo/org.openttd.OpenTTD.metainfo.xml
       - install -Dm644 ../icon256.png /app/share/icons/hicolor/256x256/apps/org.openttd.OpenTTD.png
       - install -Dm644 ../icon512.png /app/share/icons/hicolor/512x512/apps/org.openttd.OpenTTD.png
+      - install -Dm644 ../icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.openttd.OpenTTD-dark.png
+      - install -Dm644 ../icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.openttd.OpenTTD-dark.png
       - install -Dm644 ../app-data.json /app/share/app-data/app-data.json
     sources:
       - type: archive
@@ -116,12 +118,16 @@ modules:
       - type: file
         path: icons/icon512.png
       - type: file
+        path: icons/icon256-dark.png
+      - type: file
+        path: icons/icon512-dark.png
+      - type: file
         path: app-data.json
 
   - name: openttd-opengfx
     buildsystem: simple
     build-commands:
-      - tar -xf opengfx-*.tar && rm opengfx-*.tar
+      - tar --no-same-owner -xf opengfx-*.tar && rm opengfx-*.tar
       - mkdir -p /app/share/games/openttd/baseset
       - mv opengfx-* /app/share/games/openttd/baseset/opengfx
     sources:
@@ -137,7 +143,7 @@ modules:
   - name: openttd-openmsx
     buildsystem: simple
     build-commands:
-      - tar -xf openmsx-*.tar && rm openmsx-*.tar
+      - tar --no-same-owner -xf openmsx-*.tar && rm openmsx-*.tar
       - mkdir -p /app/share/games/openttd/baseset
       - mv openmsx-* /app/share/games/openttd/baseset/openmsx
     sources:
@@ -153,7 +159,7 @@ modules:
   - name: openttd-opensfx
     buildsystem: simple
     build-commands:
-      - tar -xf opensfx-*.tar && rm opensfx-*.tar
+      - tar --no-same-owner -xf opensfx-*.tar && rm opensfx-*.tar
       - mkdir -p /app/share/games/openttd/baseset
       - mv opensfx-* /app/share/games/openttd/baseset/opensfx
     sources:
