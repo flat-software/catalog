@@ -55,6 +55,40 @@ modules:
         if [ -f /app/bar/resources/app.asar ] && command -v patch-electron-desktop-filename >/dev/null 2>&1; then
           patch-electron-desktop-filename /app/bar/resources/app.asar || true
         fi
+        # Electron 45 (Node.js 24): reassigning `process.env = { ...originalEnv }` detaches
+        # Node's C++ environ proxy so child_process.spawn(pr-downloader) drops PRD_* env vars.
+        # Mutate process.env in-place with an exact equal-length replacement in app.asar.
+        python3 - << 'PY'
+        from pathlib import Path
+        p = Path("/app/bar/resources/app.asar")
+        data = p.read_bytes()
+        old = (
+            b"function setCurrentConfig(setup) {\n"
+            b"\tprocess.env = { ...originalEnv };\n"
+            b"\tif (setup) {\n"
+            b"\t\tfor (const key in setup.env_variables) {\n"
+            b"\t\t\tif (!(key in process.env)) {\n"
+            b"\t\t\t\tprocess.env[key] = setup.env_variables[key];\n"
+            b"\t\t\t}\n"
+            b"\t\t}\n"
+            b"\t}\n"
+            b"\tcurrentConfig = setup;\n"
+            b"}"
+        )
+        new_body = (
+            b"function setCurrentConfig(s){"
+            b"for(const k in process.env)k in originalEnv||delete process.env[k];"
+            b"if(s)for(const k in s.env_variables)k in process.env||(process.env[k]=s.env_variables[k]);"
+            b"currentConfig=s;"
+        )
+        assert old in data, "setCurrentConfig not found in BAR app.asar"
+        pad = len(old) - len(new_body) - 1
+        assert pad >= 0, f"replacement too long ({len(new_body) + 1} > {len(old)})"
+        new = new_body + (b" " * pad) + b"}"
+        assert len(new) == len(old)
+        p.write_bytes(data.replace(old, new, 1))
+        print(f"Patched setCurrentConfig in-place ({len(old)} bytes)")
+        PY
       # Copy addr2line so the Recoil engine can symbolize crash stacktraces
       - |
         set -euo pipefail
