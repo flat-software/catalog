@@ -1,0 +1,21 @@
+{
+  "summary": "Émulateur de terminal rapide, natif et accéléré par le GPU",
+  "description": [
+    "Ghostty est un émulateur de terminal rapide et complet doté d'une interface native pour le bureau Linux. Plutôt que de vous faire choisir entre vitesse, fonctionnalités modernes et intégration native, Ghostty réunit les trois dès l'ouverture.",
+    "Son moteur de rendu dédié accéléré par le GPU garde le texte, les ligatures, les émojis et les caractères semi-graphiques d'une netteté exemplaire, même avec une mise à l'échelle fractionnaire. Onglets intégrés, volets scindés déplaçables par glisser-déposer, palette de commandes, recherche dans l'historique et centaines de thèmes de couleurs simplifient le travail quotidien.",
+    "Ghostty prend en charge l'intégralité du protocole graphique Kitty avec animations et placement d'images, le presse-papiers enrichi, l'intégration automatique pour Bash, Zsh, Fish, Elvish et Nushell, ainsi que des sessions SSH distantes sans réglage manuel de terminfo."
+  ],
+  "captions": [
+    "Fenêtre de bureau Linux native avec typographie nette et rendu en couleurs vraies",
+    "Palette de commandes intégrée pour rechercher des actions et des raccourcis clavier",
+    "Recherche interactive dans l'historique avec résultats mis en évidence dans le terminal"
+  ],
+  "releases": {
+    "1.4.0": [
+      "• Ajout de la compression transparente de l'historique, réduisant de 70 % à 90 % la mémoire des pages inactives et portant la limite par défaut à 50 Mo.",
+      "• Prise en charge complète du protocole graphique Kitty avec images animées, placements relatifs, décodage plus rapide et protocole de presse-papiers enrichi Kitty.",
+      "• Nouveau moteur de rendu OpenGL à triple tampon pour un texte plus net en mise à l'échelle fractionnaire, ainsi que réorganisation des volets scindés par glisser-déposer.",
+      "• Ajout de la commande ghostty +ssh pour des connexions distantes fluides et correctifs de sécurité pour la protection du collage, les images et le mode de contrôle tmux."
+    ]
+  }
+}

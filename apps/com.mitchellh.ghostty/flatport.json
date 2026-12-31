@@ -1,0 +1,38 @@
+{
+  "id": "com.mitchellh.ghostty",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.mitchellh.ghostty.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with GPU-accelerated rendering, crisp fractional display scaling, and automatic updates. Limits configuration access to Ghostty's own settings folder instead of reading your entire home directory.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit GPU-beschleunigter Darstellung, scharfer gebrochener Skalierung und automatischen Updates. Beschränkt den Konfigurationszugriff auf den eigenen Ghostty-Ordner statt dein gesamtes Benutzerverzeichnis zu lesen.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con renderizado acelerado por GPU, escalado fraccional nítido y actualizaciones automáticas. Limita el acceso de configuración a la carpeta propia de Ghostty en lugar de leer toda tu carpeta personal.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec rendu accéléré par le GPU, mise à l'échelle fractionnaire nette et mises à jour automatiques. Limite l'accès aux réglages au dossier de Ghostty plutôt qu'à l'ensemble de votre dossier personnel.",
+      "ja": "Intel、AMD、ARM の各パソコン向けにソースからビルドされ、GPUアクセラレーション描画、高精細な小数倍率スケーリング、自動アップデートに対応。ホームフォルダ全体ではなく Ghostty 専用の設定フォルダのみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, GPU 가속 렌더링과 선명한 소수점 배율 조정, 자동 업데이트를 지원합니다. 홈 폴더 전체 대신 Ghostty 전용 설정 폴더만 접근합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持 GPU 加速渲染、清晰的小数倍率缩放与自动更新。仅访问 Ghostty 专属配置目录，而不读取你的整个主目录。"
+    }
+  }
+}

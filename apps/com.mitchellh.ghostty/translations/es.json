@@ -1,0 +1,21 @@
+{
+  "summary": "Emulador de terminal rápido, nativo y acelerado por GPU",
+  "description": [
+    "Ghostty es un emulador de terminal rápido y completo con una interfaz nativa para el escritorio Linux. En lugar de obligarte a elegir entre velocidad, funciones modernas e integración nativa, Ghostty ofrece las tres desde el primer momento.",
+    "Su motor de renderizado dedicado con aceleración por GPU mantiene el texto, las ligaduras, los emojis y los caracteres de dibujo de cuadros nítidos incluso con escalado fraccional de pantalla. Las pestañas integradas, los paneles divididos arrastrables, la paleta de comandos con búsqueda, la búsqueda en el historial y cientos de temas de color facilitan el trabajo diario.",
+    "Ghostty incluye compatibilidad completa con animaciones e imágenes del protocolo gráfico de Kitty, portapapeles enriquecido, integración automática con Bash, Zsh, Fish, Elvish y Nushell, y sesiones SSH remotas sin configuración manual de terminfo."
+  ],
+  "captions": [
+    "Ventana nativa de escritorio Linux con tipografía nítida y renderizado en color real",
+    "Paleta de comandos integrada para buscar acciones y atajos de teclado",
+    "Búsqueda interactiva en el historial con coincidencias resaltadas en la terminal"
+  ],
+  "releases": {
+    "1.4.0": [
+      "• Compresión transparente del historial que reduce entre un 70 % y un 90 % el uso de memoria inactiva y amplía el límite predeterminado a 50 MB.",
+      "• Soporte completo del protocolo gráfico de Kitty con imágenes animadas, ubicaciones relativas, análisis de imágenes más rápido y portapapeles enriquecido de Kitty.",
+      "• Nuevo renderizador OpenGL con triple búfer para texto más nítido con escalado fraccional de pantalla y reorganización de paneles divididos arrastrando y soltando.",
+      "• Nuevo asistente ghostty +ssh para sesiones remotas sin fricciones y correcciones de seguridad en la protección de pegado, manejo de imágenes y modo de control de tmux."
+    ]
+  }
+}
