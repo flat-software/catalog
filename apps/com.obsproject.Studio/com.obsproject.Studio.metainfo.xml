@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.obsproject.Studio</id>
+  <launchable type="desktop-id">com.obsproject.Studio.desktop</launchable>
+  <name>OBS Studio</name>
+  <summary>Open-source video recording and live streaming studio</summary>
+  <summary xml:lang="de">Open-Source-Studio für Videoaufnahmen und Livestreams</summary>
+  <summary xml:lang="es">Estudio de código abierto para grabación de video y transmisión en vivo</summary>
+  <summary xml:lang="fr">Studio open source d'enregistrement vidéo et de diffusion en direct</summary>
+  <summary xml:lang="ja">オープンソースの動画録画・ライブ配信スタジオ</summary>
+  <summary xml:lang="ko">오픈소스 동영상 녹화 및 라이브 스트리밍 스튜디오</summary>
+  <summary xml:lang="zh-Hans">开源视频录制与实时直播推流工作室</summary>
+  <developer id="com.obsproject">
+    <name>OBS Project</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#DCE4F7</color>
+    <color type="primary" scheme_preference="dark">#284CB8</color>
+  </branding>
+  <url type="homepage">https://obsproject.com/</url>
+  <url type="bugtracker">https://github.com/obsproject/obs-studio/issues</url>
+  <url type="help">https://obsproject.com/help</url>
+  <url type="donation">https://obsproject.com/contribute</url>
+  <url type="contact">https://obsproject.com/forum/</url>
+  <url type="translate">https://crowdin.com/project/obs-studio</url>
+  <url type="vcs-browser">https://github.com/obsproject/obs-studio</url>
+  <project_license>GPL-2.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>OBS Studio is free and open-source software for high-performance real-time video recording, compositing, and live streaming. Combine unlimited scenes made from PipeWire Wayland screen and window captures, webcams, capture cards, images, text, media files, and embedded browser sources, then switch between them with customizable transitions and stingers.</p>
+    <p>Fine-tune audio with a multi-track mixer featuring per-source filters for noise suppression, noise gate, compressor, gain, and VST plugins. Arrange the modular dock interface to match your workflow, preview edits before going live in Studio Mode, monitor up to eight scenes at once with Multiview, and record or broadcast with hardware-accelerated encoding.</p>
+    <p xml:lang="de">OBS Studio ist eine kostenlose Open-Source-Software für leistungsstarke Videoaufnahmen, Bildkomposition und Livestreams in Echtzeit. Kombiniere beliebig viele Szenen aus PipeWire-Wayland-Bildschirm- und Fensteraufnahmen, Webcams, Capture-Karten, Bildern, Text, Mediendateien und eingebetteten Browserquellen und wechsle mit anpassbaren Übergängen und Stingern dazwischen.</p>
+    <p xml:lang="de">Optimiere den Ton mit einem mehrspurigen Audiomixer samt Filtern pro Quelle für Rauschunterdrückung, Noise Gate, Kompressor, Verstärkung und VST-Plugins. Passe die modulare Dock-Oberfläche frei an deinen Ablauf an, prüfe Änderungen vor dem Sendestart im Studio-Modus, behalte bis zu acht Szenen im Multiview im Blick und nutze Hardware-beschleunigte Kodierung.</p>
+    <p xml:lang="es">OBS Studio es software libre y de código abierto para grabación de video, composición y transmisión en directo de alto rendimiento en tiempo real. Combina escenas ilimitadas con capturas de pantalla y ventanas en Wayland mediante PipeWire, cámaras web, capturadoras, imágenes, texto, archivos multimedia y fuentes de navegador integradas, cambiando entre ellas con transiciones personalizables y stingers.</p>
+    <p xml:lang="es">Ajusta el audio con un mezclador multipista que incluye filtros por fuente como supresión de ruido, puerta de ruido, compresor, ganancia y complementos VST. Organiza la interfaz modular por paneles según tu flujo de trabajo, revisa cambios antes de emitir en el Modo Estudio, supervisa hasta ocho escenas a la vez con Multivista y graba o emite con codificación acelerada por hardware.</p>
+    <p xml:lang="fr">OBS Studio est un logiciel libre et open source dédié à l'enregistrement vidéo, au compositing et à la diffusion en direct hautes performances en temps réel. Assemblez un nombre illimité de scènes mêlant captures d'écran et de fenêtres Wayland via PipeWire, webcams, cartes d'acquisition, images, textes, médias et sources navigateur intégrées, puis passez de l'une à l'autre avec des transitions personnalisables.</p>
+    <p xml:lang="fr">Affinez le son grâce à une table de mixage multipiste offrant des filtres par source comme la suppression du bruit, le noise gate, le compresseur, le gain et les greffons VST. Agencez librement les panneaux modulaires, préparez vos scènes avant de les publier en mode Studio, surveillez jusqu'à huit scènes en vue multiple et profitez de l'encodage matériel.</p>
+    <p xml:lang="ja">OBS Studio は高性能なリアルタイム動画録画、合成、ライブ配信のための無料オープンソースソフトウェアです。PipeWire 経由の Wayland 画面およびウィンドウキャプチャ、ウェブカメラ、キャプチャボード、画像、テキスト、メディアファイル、内蔵ブラウザソースを組み合わせた無制限のシーンを作成し、カスタマイズ可能なトランジションやスティンガーで切り替えられます。</p>
+    <p xml:lang="ja">ノイズ抑制、ノイズゲート、コンプレッサー、ゲイン、VST プラグインをソースごとに適用できるマルチトラック音声ミキサーを備えています。モジュラー式のドック画面を自由に配置でき、スタジオモードで配信前に映像を確認し、マルチビューで最大 8 つのシーンを同時監視しながらハードウェアエンコードで録画や配信を行えます。</p>
+    <p xml:lang="ko">OBS Studio는 고성능 실시간 동영상 녹화, 화면 합성, 라이브 스트리밍을 위한 무료 오픈소스 소프트웨어입니다. PipeWire 기반 Wayland 화면 및 창 캡처, 웹캠, 캡처 카드, 이미지, 텍스트, 미디어 파일, 내장 브라우저 소스로 무제한 장면을 구성하고 사용자 정의 전환과 스팅어로 매끄럽게 전환할 수 있습니다.</p>
+    <p xml:lang="ko">소음 억제, 노이즈 게이트, 컴프레서, 게인 및 VST 플러그인을 소스별로 적용하는 멀티트랙 오디오 믹서를 제공합니다. 모듈형 도크 인터페이스를 작업 흐름에 맞게 배치하고, 스튜디오 모드에서 송출 전 장면을 미리 확인하며, 멀티뷰로 최대 8개 장면을 동시에 모니터링하면서 하드웨어 가속 인코딩으로 녹화와 방송을 진행할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">OBS Studio 是一款免费开源的高性能实时视频录制、画面合成与直播推流软件。你可以自由组合基于 PipeWire 的 Wayland 屏幕与窗口采集、摄像头、采集卡、图片、文字、媒体文件以及内置浏览器源来创建无限场景，并通过可自定义的转场与 Stinger 动画平滑切换。</p>
+    <p xml:lang="zh-Hans">内置多轨音频混音器，支持为每个音频源单独添加噪声抑制、噪声门、压缩器、增益以及 VST 插件滤镜。你可以按需排列模块化停靠面板，在工作室模式中先预览再推送上线，使用多视图同时监控多达八个场景，并借助硬件加速编码进行高效录制与推流。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.obsproject.Studio/screenshots/01-streaming-workspace.jpg</image>
+      <caption>Live streaming workspace with scene switching, webcam overlay, stream chat, audio mixer, and broadcast controls</caption>
+      <caption xml:lang="de">Livestream-Arbeitsbereich mit Szenenwechsel, Webcam-Overlay, Stream-Chat, Audiomixer und Sendesteuerung</caption>
+      <caption xml:lang="es">Espacio de transmisión en vivo con cambio de escenas, cámara web superpuesta, chat, mezclador de audio y controles</caption>
+      <caption xml:lang="fr">Espace de diffusion en direct avec changement de scènes, incrustation webcam, chat intégré, table de mixage audio et commandes</caption>
+      <caption xml:lang="ja">シーン切替、ウェブカメラ重ね合わせ、配信チャット、音声ミキサー、配信コントロールを備えたライブ配信画面</caption>
+      <caption xml:lang="ko">장면 전환, 웹캠 오버레이, 방송 채팅, 오디오 믹서, 제어 패널을 갖춘 라이브 스트리밍 작업 공간</caption>
+      <caption xml:lang="zh-Hans">包含场景切换、摄像头叠加、直播聊天、音频混音器与推流控制的直播工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.obsproject.Studio/screenshots/02-studio-mode.jpg</image>
+      <caption>Studio Mode with side-by-side Preview and Program monitors, quick transitions, and real-time audio meters</caption>
+      <caption xml:lang="de">Studio-Modus mit nebeneinanderliegender Vorschau- und Programmansicht, Schnellübergängen und Echtzeit-Pegelanzeigen</caption>
+      <caption xml:lang="es">Modo Estudio con monitores de Vista previa y Programa lado a lado, transiciones rápidas y medidores de audio en tiempo real</caption>
+      <caption xml:lang="fr">Mode Studio avec moniteurs Aperçu et Programme côte à côte, transitions rapides et vumètres audio en temps réel</caption>
+      <caption xml:lang="ja">プレビューとプログラム画面を並べて確認できるスタジオモード、クイックトランジション、リアルタイム音声メーター</caption>
+      <caption xml:lang="ko">미리보기와 프로그램 모니터를 나란히 배치한 스튜디오 모드, 빠른 전환 및 실시간 오디오 레벨 미터</caption>
+      <caption xml:lang="zh-Hans">配备预览与节目双监视器、快速转场与实时音频电平表的工作室模式</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.obsproject.Studio/screenshots/03-multiview-monitor.png</image>
+      <caption>Multiview display for monitoring Preview, Program, and multiple live scenes simultaneously</caption>
+      <caption xml:lang="de">Multiview-Ansicht zur gleichzeitigen Überwachung von Vorschau, Programm und mehreren Live-Szenen</caption>
+      <caption xml:lang="es">Vista múltiple para supervisar Vista previa, Programa y varias escenas activas al mismo tiempo</caption>
+      <caption xml:lang="fr">Affichage Multivue pour contrôler simultanément l'Aperçu, le Programme et plusieurs scènes en direct</caption>
+      <caption xml:lang="ja">プレビュー、プログラム、複数のライブシーンを同時に監視できるマルチビュー表示</caption>
+      <caption xml:lang="ko">미리보기, 프로그램 및 여러 라이브 장면을 한눈에 모니터링하는 멀티뷰 화면</caption>
+      <caption xml:lang="zh-Hans">可同时监控预览画面、节目输出与多个实时场景的多视图界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.obsproject.Studio/screenshots/04-modular-docks.jpg</image>
+      <caption>Customizable modular dock layout for screen capture, live coding broadcasts, and docked stream chat</caption>
+      <caption xml:lang="de">Anpassbares modulares Dock-Layout für Bildschirmaufnahmen, Live-Coding-Streams und angedockten Chat</caption>
+      <caption xml:lang="es">Diseño modular personalizable con paneles acoplables para captura de pantalla, transmisiones de programación y chat integrado</caption>
+      <caption xml:lang="fr">Interface modulaire personnalisable pour la capture d'écran, les sessions de développement en direct et le chat ancré</caption>
+      <caption xml:lang="ja">画面キャプチャ、ライブコーディング配信、ドッキングした配信チャット向けの自由なモジュラードック構成</caption>
+      <caption xml:lang="ko">화면 캡처, 라이브 코딩 방송 및 도킹된 채팅창에 맞춘 사용자 정의 모듈형 도크 레이아웃</caption>
+      <caption xml:lang="zh-Hans">适用于屏幕采集、实时编程直播与停靠聊天窗口的可自定义模块化面板布局</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Recorder</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <supports>
+    <internet>offline-only</internet>
+    <control>touch</control>
+  </supports>
+  <provides>
+    <binary>obs</binary>
+  </provides>
+  <releases>
+    <release version="33.1.0" date="2026-12-29">
+      <url>https://github.com/obsproject/obs-studio/releases/tag/33.1.0</url>
+      <description>
+        <ul>
+          <li>Added support for VST3 filters on audio sources</li>
+          <li xml:lang="de">Unterstützung für VST3-Filter auf Audioquellen hinzugefügt</li>
+          <li xml:lang="es">Se añadió compatibilidad con filtros VST3 en fuentes de audio</li>
+          <li xml:lang="fr">Ajout de la prise en charge des filtres VST3 sur les sources audio</li>
+          <li xml:lang="ja">音声ソースに対する VST3 フィルタのサポートを追加</li>
+          <li xml:lang="ko">오디오 소스에서 VST3 필터 지원을 추가했습니다</li>
+          <li xml:lang="zh-Hans">为音频源新增 VST3 滤镜支持</li>
+          <li>Added minimum version checks for certain third-party plugins to improve stability and prevent crashes</li>
+          <li xml:lang="de">Mindestversionsprüfungen für bestimmte Drittanbieter-Plugins zur besseren Stabilität ergänzt</li>
+          <li xml:lang="es">Se añadieron comprobaciones de versión mínima para ciertos complementos de terceros para mejorar la estabilidad</li>
+          <li xml:lang="fr">Ajout d'une vérification de version minimale pour certains greffons tiers afin d'améliorer la stabilité</li>
+          <li xml:lang="ja">安定性向上とクラッシュ防止のため、一部のサードパーティ製プラグインに最小バージョン要件を追加</li>
+          <li xml:lang="ko">안정성을 높이고 충돌을 방지하기 위해 일부 서드파티 플러그인의 최소 버전 확인 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">为部分第三方插件新增最低版本检查以提升稳定性并减少崩溃</li>
+          <li>Restored previous Decklink audio output behavior to prevent audio desync issues</li>
+          <li xml:lang="de">Bisheriges Decklink-Audioausgabeverhalten zur Vermeidung von Tonversatz wiederhergestellt</li>
+          <li xml:lang="es">Se restauró el comportamiento anterior de salida de audio Decklink para evitar desincronizaciones</li>
+          <li xml:lang="fr">Restauration du comportement précédent de la sortie audio Decklink pour éviter les décalages sonores</li>
+          <li xml:lang="ja">音声のズレを防ぐため Decklink 音声出力の動作を以前の仕様へ復元</li>
+          <li xml:lang="ko">오디오 싱크 어긋남 문제를 방지하기 위해 Decklink 오디오 출력 동작을 이전 방식으로 복원했습니다</li>
+          <li xml:lang="zh-Hans">恢复此前版本的 Decklink 音频输出行为以避免音画不同步问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="33.0.3" date="2026-11-22">
+      <url>https://github.com/obsproject/obs-studio/releases/tag/33.0.3</url>
+      <description>
+        <ul>
+          <li>Fixed a Linux crash related to browser source memory allocation</li>
+          <li xml:lang="de">Linux-Absturz im Zusammenhang mit der Speicherzuweisung von Browserquellen behoben</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado en Linux relacionado con la asignación de memoria en fuentes de navegador</li>
+          <li xml:lang="fr">Correction d'un plantage sous Linux lié à l'allocation mémoire des sources navigateur</li>
+          <li xml:lang="ja">Linux でブラウザソースのメモリ確保に関連して発生するクラッシュを修正</li>
+          <li xml:lang="ko">Linux에서 브라우저 소스 메모리 할당과 관련된 충돌을 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复 Linux 平台上与浏览器源内存分配相关的崩溃问题</li>
+          <li>Fixed Hybrid MP4 recordings failing to split by time</li>
+          <li xml:lang="de">Fehler behoben, durch den Hybrid-MP4-Aufnahmen nicht zeitbasiert geteilt wurden</li>
+          <li xml:lang="es">Se corrigió el fallo al dividir grabaciones en formato Hybrid MP4 por tiempo</li>
+          <li xml:lang="fr">Correction du découpage temporel défaillant pour les enregistrements Hybrid MP4</li>
+          <li xml:lang="ja">Hybrid MP4 録画で時間によるファイル分割が機能しない不具合を修正</li>
+          <li xml:lang="ko">Hybrid MP4 녹화가 시간 기준으로 분할되지 않던 문제를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复 Hybrid MP4 录制无法按时间自动分段的问题</li>
+          <li>Fixed crashes during shutdown with open native dialogs and when source properties changed while subdialogs were open</li>
+          <li xml:lang="de">Abstürze beim Beenden mit offenen nativen Dialogen sowie bei Quellenänderungen mit geöffneten Unterdialogen behoben</li>
+          <li xml:lang="es">Se corrigieron cierres al salir con cuadros nativos abiertos y al modificar propiedades de fuentes con subdiálogos activos</li>
+          <li xml:lang="fr">Correction de plantages à la fermeture avec des boîtes de dialogue natives ouvertes ou lors de modifications de propriétés</li>
+          <li xml:lang="ja">ネイティブダイアログを開いたまま終了する際やサブダイアログ表示中にソース設定を変更した際のクラッシュを修正</li>
+          <li xml:lang="ko">네이티브 대화 상자가 열린 상태에서 종료하거나 하위 대화 상자 표시 중 소스 속성이 변경될 때 발생하던 충돌을 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复原生对话框打开时退出程序以及子对话框打开时更改源属性导致的崩溃</li>
+        </ul>
+      </description>
+    </release>
+    <release version="33.0.1" date="2026-10-29">
+      <url>https://github.com/obsproject/obs-studio/releases/tag/33.0.1</url>
+      <description>
+        <ul>
+          <li>Fixed plugins failing to load in Flatpak packages</li>
+          <li xml:lang="de">Fehler behoben, durch den Plugins in Flatpak-Paketen nicht geladen wurden</li>
+          <li xml:lang="es">Se corrigió el error que impedía cargar complementos en paquetes Flatpak</li>
+          <li xml:lang="fr">Correction du chargement des greffons dans les paquets Flatpak</li>
+          <li xml:lang="ja">Flatpak パッケージでプラグインが読み込まれない不具合を修正</li>
+          <li xml:lang="ko">Flatpak 패키지에서 플러그인이 로드되지 않던 문제를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复 Flatpak 安装包中插件无法正常加载的问题</li>
+          <li>Fixed startup crashes and deadlocks when signed into Twitch and YouTube integrations</li>
+          <li xml:lang="de">Abstürze und Deadlocks beim Start mit angemeldeten Twitch- und YouTube-Integrationen behoben</li>
+          <li xml:lang="es">Se corrigieron cierres al iniciar y bloqueos al iniciar sesión con integraciones de Twitch y YouTube</li>
+          <li xml:lang="fr">Correction de plantages au démarrage et de blocages lors de la connexion aux intégrations Twitch et YouTube</li>
+          <li xml:lang="ja">Twitch および YouTube 連携にログインした状態で発生する起動時クラッシュやデッドロックを修正</li>
+          <li xml:lang="ko">Twitch 및 YouTube 연동 로그인 상태에서 발생하던 시작 충돌과 교착 상태를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复登录 Twitch 与 YouTube 集成账号后启动崩溃与死锁的问题</li>
+          <li>Fixed a memory leak in the image slideshow source and a race condition in browser panel sizing</li>
+          <li xml:lang="de">Speicherleck in der Bild-Diashow-Quelle und Race Condition bei der Größenanpassung von Browser-Docks behoben</li>
+          <li xml:lang="es">Se corrigió una fuga de memoria en la galería de imágenes y una condición de carrera al dimensionar paneles de navegador</li>
+          <li xml:lang="fr">Correction d'une fuite mémoire dans la source diaporama d'images et d'un problème de dimensionnement des panneaux navigateur</li>
+          <li xml:lang="ja">画像スライドショーソースのメモリリークとブラウザドックのサイズ計算時の競合状態を修正</li>
+          <li xml:lang="ko">이미지 슬라이드쇼 소스의 메모리 누수와 브라우저 도크 크기 조정 시 경쟁 상태를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复图像幻灯片源的内存泄漏以及浏览器面板尺寸调整时的竞态条件</li>
+        </ul>
+      </description>
+    </release>
+    <release version="33.0.0" date="2026-10-23">
+      <url>https://github.com/obsproject/obs-studio/releases/tag/33.0.0</url>
+      <description>
+        <ul>
+          <li>Updated the embedded Chromium browser framework from 127 to 150 for browser sources and docks</li>
+          <li xml:lang="de">Eingebettetes Chromium-Framework CEF für Browserquellen und Docks von Version 127 auf 150 aktualisiert</li>
+          <li xml:lang="es">Se actualizó el motor Chromium integrado CEF de la versión 127 a la 150 para fuentes y paneles de navegador</li>
+          <li xml:lang="fr">Mise à jour du moteur Chromium embarqué CEF de la version 127 à la version 150 pour les sources et panneaux navigateur</li>
+          <li xml:lang="ja">ブラウザソースおよびドック向けの内蔵 Chromium フレームワーク CEF を 127 から 150 へ更新</li>
+          <li xml:lang="ko">브라우저 소스와 도크용 내장 Chromium 프레임워크 CEF를 127에서 150으로 업데이트했습니다</li>
+          <li xml:lang="zh-Hans">将浏览器源与面板内置的 Chromium 框架 CEF 从 127 升级至 150</li>
+          <li>Overhauled plugin loading with dedicated directories for bundled core plugins and third-party plugins</li>
+          <li xml:lang="de">Plugin-Ladevorgang mit getrennten Verzeichnissen für integrierte Kern-Plugins und Drittanbieter-Plugins überarbeitet</li>
+          <li xml:lang="es">Se rediseñó la carga de complementos con directorios dedicados para módulos principales y complementos de terceros</li>
+          <li xml:lang="fr">Refonte du chargement des greffons avec des répertoires distincts pour les modules intégrés et tiers</li>
+          <li xml:lang="ja">プラグイン読み込みを刷新し、標準プラグインとサードパーティ製プラグインの配置ディレクトリを分離</li>
+          <li xml:lang="ko">기본 플러그인과 서드파티 플러그인의 경로를 분리하도록 플러그인 로딩 구조를 전면 개편했습니다</li>
+          <li xml:lang="zh-Hans">全面重构插件加载机制，为核心内置插件与第三方插件提供独立目录</li>
+          <li>Improved preview source snapping with visual guides and full-axis alignment</li>
+          <li xml:lang="de">Einrasten von Quellen in der Vorschau mit visuellen Hilfslinien und Ausrichtung entlang der gesamten Achse verbessert</li>
+          <li xml:lang="es">Se mejoró el ajuste magnético de fuentes en la vista previa con guías visuales y alineación en todo el eje</li>
+          <li xml:lang="fr">Amélioration de l'aimantation des sources dans l'aperçu avec repères visuels et alignement sur tout l'axe</li>
+          <li xml:lang="ja">プレビュー上のソーススナップ機能を強化し、視覚的なガイドと軸全体での整列に対応</li>
+          <li xml:lang="ko">시각적 안내선과 전체 축 정렬을 지원하도록 미리보기 소스 스냅 기능을 개선했습니다</li>
+          <li xml:lang="zh-Hans">改进预览画面中的源吸附对齐功能，新增视觉参考线并支持全轴对齐</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>gd</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>lo</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mn</lang>
+    <lang>ms</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>oc</lang>
+    <lang>pa</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tl</lang>
+    <lang>tr</lang>
+    <lang>tt</lang>
+    <lang>ug</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">direct-camera-v4l2,videos-folder-access</value>
+  </custom>
+</component>

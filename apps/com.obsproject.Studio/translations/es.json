@@ -1,0 +1,35 @@
+{
+  "summary": "Estudio de código abierto para grabación de video y transmisión en vivo",
+  "description": [
+    "OBS Studio es software libre y de código abierto para grabación de video, composición y transmisión en directo de alto rendimiento en tiempo real. Combina escenas ilimitadas con capturas de pantalla y ventanas en Wayland mediante PipeWire, cámaras web, capturadoras, imágenes, texto, archivos multimedia y fuentes de navegador integradas, cambiando entre ellas con transiciones personalizables y stingers.",
+    "Ajusta el audio con un mezclador multipista que incluye filtros por fuente como supresión de ruido, puerta de ruido, compresor, ganancia y complementos VST. Organiza la interfaz modular por paneles según tu flujo de trabajo, revisa cambios antes de emitir en el Modo Estudio, supervisa hasta ocho escenas a la vez con Multivista y graba o emite con codificación acelerada por hardware."
+  ],
+  "captions": [
+    "Espacio de transmisión en vivo con cambio de escenas, cámara web superpuesta, chat, mezclador de audio y controles",
+    "Modo Estudio con monitores de Vista previa y Programa lado a lado, transiciones rápidas y medidores de audio en tiempo real",
+    "Vista múltiple para supervisar Vista previa, Programa y varias escenas activas al mismo tiempo",
+    "Diseño modular personalizable con paneles acoplables para captura de pantalla, transmisiones de programación y chat integrado"
+  ],
+  "releases": {
+    "33.1.0": [
+      "• Se añadió compatibilidad con filtros VST3 en fuentes de audio",
+      "• Se añadieron comprobaciones de versión mínima para ciertos complementos de terceros para mejorar la estabilidad",
+      "• Se restauró el comportamiento anterior de salida de audio Decklink para evitar desincronizaciones"
+    ],
+    "33.0.3": [
+      "• Se corrigió un cierre inesperado en Linux relacionado con la asignación de memoria en fuentes de navegador",
+      "• Se corrigió el fallo al dividir grabaciones en formato Hybrid MP4 por tiempo",
+      "• Se corrigieron cierres al salir con cuadros nativos abiertos y al modificar propiedades de fuentes con subdiálogos activos"
+    ],
+    "33.0.1": [
+      "• Se corrigió el error que impedía cargar complementos en paquetes Flatpak",
+      "• Se corrigieron cierres al iniciar y bloqueos al iniciar sesión con integraciones de Twitch y YouTube",
+      "• Se corrigió una fuga de memoria en la galería de imágenes y una condición de carrera al dimensionar paneles de navegador"
+    ],
+    "33.0.0": [
+      "• Se actualizó el motor Chromium integrado CEF de la versión 127 a la 150 para fuentes y paneles de navegador",
+      "• Se rediseñó la carga de complementos con directorios dedicados para módulos principales y complementos de terceros",
+      "• Se mejoró el ajuste magnético de fuentes en la vista previa con guías visuales y alineación en todo el eje"
+    ]
+  }
+}

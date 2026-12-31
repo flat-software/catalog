@@ -1,0 +1,661 @@
+app-id: org.inkscape.Inkscape
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: inkscape
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --socket=cups
+  - --share=network
+  - --unset-env=GTK_MODULES
+
+cleanup:
+  - /bin/gsl-*
+  - /bin/poppler-glib-demo
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /man
+  - /share/aclocal
+  - /share/devhelp
+  - /share/doc
+  - /share/gc
+  - /share/gir-1.0
+  - /share/gtk-doc
+  - /share/info
+  - /share/man
+  - /share/pkgconfig
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: boost
+    buildsystem: simple
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/libboost_*.so
+      - /lib/libboost_*.a
+    build-commands:
+      - ./bootstrap.sh --prefix=/app --with-libraries=filesystem,stacktrace
+      - ./b2 install variant=release link=shared runtime-link=shared cxxflags="$CXXFLAGS" linkflags="$LDFLAGS" --prefix=/app -j $FLATPAK_BUILDER_N_JOBS
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.90.0/source/boost_1_90_0.tar.bz2
+        sha256: 49551aff3b22cbc5c5a9ed3dbc92f0e23ea50a0f7325b0d198b705e8ee3fc305
+        x-checker-data:
+          type: anitya
+          project-id: 6845
+          stable-only: true
+          url-template: https://archives.boost.io/release/$version/source/boost_${major}_${minor}_${patch}.tar.bz2
+
+  - name: libsigc++-2
+    buildsystem: meson
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/libsigc++/2.12/libsigc++-2.12.1.tar.xz
+        sha256: a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843
+        x-checker-data:
+          type: anitya
+          project-id: 1711
+          stable-only: true
+          versions:
+            "<": "3.0.0"
+          url-template: https://download.gnome.org/sources/libsigc++/$major.$minor/libsigc++-$version.tar.xz
+
+  - name: gsl
+    config-opts:
+      - --disable-static
+    sources:
+      - type: archive
+        url: https://ftp.gnu.org/gnu/gsl/gsl-2.9.tar.gz
+        sha256: 9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e
+        x-checker-data:
+          type: anitya
+          project-id: 1267
+          stable-only: true
+          url-template: https://ftp.gnu.org/gnu/gsl/gsl-$version.tar.gz
+
+  - name: boehmgc
+    config-opts:
+      - --disable-static
+    sources:
+      - type: archive
+        url: https://github.com/bdwgc/bdwgc/releases/download/v8.2.12/gc-8.2.12.tar.gz
+        sha256: 42e5194ad06ab6ffb806c83eb99c03462b495d979cda782f3c72c08af833cd4e
+        x-checker-data:
+          type: anitya
+          project-id: 10912
+          stable-only: true
+          url-template: https://github.com/bdwgc/bdwgc/releases/download/v$version/gc-$version.tar.gz
+    modules:
+      - name: libatomic_ops
+        config-opts:
+          - --enable-shared
+          - --disable-static
+        sources:
+          - type: archive
+            url: https://github.com/bdwgc/libatomic_ops/releases/download/v7.10.2/libatomic_ops-7.10.2.tar.gz
+            sha256: f42f07e6ebe9ae10d36ba234bfa233c9f8d46f54b0298956ee373b42baaac6e8
+            x-checker-data:
+              type: anitya
+              project-id: 1554
+              stable-only: true
+              url-template: https://github.com/bdwgc/libatomic_ops/releases/download/v$version/libatomic_ops-$version.tar.gz
+
+  - name: cairomm
+    buildsystem: meson
+    config-opts:
+      - -Dbuild-documentation=false
+      - -Dbuild-examples=false
+      - -Dbuild-tests=false
+    cleanup:
+      - /lib/cairomm-1.0
+    sources:
+      - type: archive
+        url: https://www.cairographics.org/releases/cairomm-1.14.6.tar.xz
+        sha256: 7e0d5c7f29175d573a03ab5c45aef63f48dd91a5caf335a404cd763e4b7cea4a
+        x-checker-data:
+          type: anitya
+          project-id: 249
+          stable-only: true
+          versions:
+            "<": "1.15.0"
+          url-template: https://www.cairographics.org/releases/cairomm-$version.tar.xz
+
+  - name: glibmm
+    buildsystem: meson
+    config-opts:
+      - -Dbuild-documentation=false
+      - -Dbuild-examples=false
+    cleanup:
+      - /lib/glibmm-2.4
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/glibmm/2.66/glibmm-2.66.10.tar.xz
+        sha256: 2b61780203aed98e701d3ea57c8f353e7c8ada9706a79be782f6c5153dd035c0
+        x-checker-data:
+          type: anitya
+          project-id: 1181
+          stable-only: true
+          versions:
+            "<": "2.67.0"
+          url-template: https://download.gnome.org/sources/glibmm/$major.$minor/glibmm-$version.tar.xz
+
+  - name: pangomm
+    buildsystem: meson
+    config-opts:
+      - -Dbuild-documentation=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/pangomm/2.46/pangomm-2.46.5.tar.xz
+        sha256: 38ca0b050b065de4e3da0c182df657437757063bbf0c4b6c9567ddba019b1d68
+        x-checker-data:
+          type: anitya
+          project-id: 2588
+          stable-only: true
+          versions:
+            "<": "2.47.0"
+          url-template: https://download.gnome.org/sources/pangomm/$major.$minor/pangomm-$version.tar.xz
+
+  - name: atkmm
+    buildsystem: meson
+    config-opts:
+      - -Dbuild-documentation=false
+    cleanup:
+      - /lib/atkmm-1.6
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/atkmm/2.28/atkmm-2.28.5.tar.xz
+        sha256: ae449192a582a2582a95e0602b15d792bbd639e836339b81ef916aa87540ac5c
+        x-checker-data:
+          type: anitya
+          project-id: 133
+          stable-only: true
+          versions:
+            "<": "2.29.0"
+          url-template: https://download.gnome.org/sources/atkmm/$major.$minor/atkmm-$version.tar.xz
+
+  - name: gtkmm
+    buildsystem: meson
+    config-opts:
+      - -Dbuild-documentation=false
+      - -Dbuild-demos=false
+      - -Dbuild-tests=false
+    cleanup:
+      - /lib/gtkmm-3.0
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gtkmm/3.24/gtkmm-3.24.11.tar.xz
+        sha256: 19e383c82d5dd89db275e00b82864e90414d4c3fb3d100b2f996bcc2338a4cc7
+        x-checker-data:
+          type: anitya
+          project-id: 1277
+          stable-only: true
+          versions:
+            "<": "4.0.0"
+          url-template: https://download.gnome.org/sources/gtkmm/$major.$minor/gtkmm-$version.tar.xz
+
+  - name: potrace
+    config-opts:
+      - --with-libpotrace
+      - --disable-static
+    build-options:
+      cflags: -std=gnu17
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/potrace/1.16/potrace-1.16.tar.gz
+        sha256: be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc
+        x-checker-data:
+          type: anitya
+          project-id: 3705
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/potrace/$version/potrace-$version.tar.gz
+
+  - name: poppler
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_QT5_TESTS=OFF
+      - -DBUILD_QT6_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+      - -DBUILD_MANUAL_TESTS=OFF
+      - -DENABLE_GOBJECT_INTROSPECTION=OFF
+      - -DENABLE_UTILS=OFF
+      - -DENABLE_CPP=OFF
+      - -DENABLE_LIBOPENJPEG=openjpeg2
+      - -DENABLE_BOOST=OFF
+      - -DENABLE_NSS3=OFF
+      - -DENABLE_GPGME=OFF
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=OFF
+      - -DENABLE_UNSTABLE_API_ABI_HEADERS=ON
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.08.0.tar.xz
+        sha256: dc906e68cea698109706ac6aa3d2c9d4512fcfcac42d90b8afcda486d1b9abd0
+        x-checker-data:
+          type: anitya
+          project-id: 3686
+          stable-only: true
+          versions:
+            "<": "26.09.0"
+          url-template: https://poppler.freedesktop.org/poppler-$version.tar.xz
+    modules:
+      - name: popplerdata
+        buildsystem: cmake-ninja
+        builddir: true
+        sources:
+          - type: archive
+            url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
+            sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+            x-checker-data:
+              type: anitya
+              project-id: 3687
+              stable-only: true
+              url-template: https://poppler.freedesktop.org/poppler-data-$version.tar.gz
+
+  - name: ghostscript
+    config-opts:
+      - --disable-cups
+      - --disable-dbus
+      - --disable-gtk
+      - --without-tesseract
+      - --without-libpaper
+      - --without-pdftoraster
+    make-args:
+      - so
+    make-install-args:
+      - soinstall
+    post-install:
+      - mv -f /app/bin/gsc /app/bin/gs
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /share/ghostscript/*/doc
+      - /share/ghostscript/*/examples
+    sources:
+      - type: archive
+        url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz
+        sha512: 1f5eca6953784490fe91fb4210a536c5e47b83cd03a3f779baaa2cc940ed96f3b57b34d03101a6c8a1fbb2bcee07247d2aadc889c23f41eaca560c2daa860689
+      - type: shell
+        commands:
+          - cp -p /usr/share/automake-*/config.{sub,guess} freetype/builds/unix/
+          - cp -p /usr/share/automake-*/config.{sub,guess} ijs/
+          - cp -p /usr/share/automake-*/config.{sub,guess} jpeg/
+          - cp -p /usr/share/automake-*/config.{sub,guess} libpng/
+          - cp -p /usr/share/automake-*/config.{sub,guess} lcms2mt/
+          - cp -p /usr/share/automake-*/config.{sub,guess} tiff/config/
+          - rm -rf libpng/pngread.c
+
+  - name: double-conversion
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_SHARED_LIBS=ON
+    sources:
+      - type: archive
+        url: https://github.com/google/double-conversion/archive/refs/tags/v3.4.0.tar.gz
+        sha256: 42fd4d980ea86426e457b24bdfa835a6f5ad9517ddb01cdb42b99ab9c8dd5dc9
+        dest-filename: double-conversion-3.4.0.tar.gz
+        x-checker-data:
+          type: anitya
+          project-id: 12194
+          stable-only: true
+          url-template: https://github.com/google/double-conversion/archive/refs/tags/v$version.tar.gz
+
+  - name: librevenge
+    config-opts:
+      - --disable-static
+      - --disable-tests
+      - --disable-werror
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/libwpd/librevenge/librevenge-0.0.7/librevenge-0.0.7.tar.xz
+        sha256: 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
+        x-checker-data:
+          type: anitya
+          project-id: 5832
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/libwpd/librevenge/librevenge-$version/librevenge-$version.tar.xz
+
+  - name: libwpd
+    config-opts:
+      - --disable-static
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /bin/wpd*
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-0.10.3/libwpd-0.10.3.tar.xz
+        sha256: 2465b0b662fdc5d4e3bebcdc9a79027713fb629ca2bff04a3c9251fdec42dd09
+        x-checker-data:
+          type: anitya
+          project-id: 1775
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-$version/libwpd-$version.tar.xz
+      - type: patch
+        path: patches/libwpd-fix.patch
+      - type: shell
+        commands:
+          - cp -p /usr/share/automake-*/config.{sub,guess} .
+
+  - name: libwpg
+    config-opts:
+      - --disable-static
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /bin/wpg*
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/libwpg/libwpg/libwpg-0.3.5/libwpg-0.3.5.tar.xz
+        sha256: c877a89043fd8b7683e16debc78f53bf6bb0a8995575ac0d9e59cd134de44ddb
+        x-checker-data:
+          type: anitya
+          project-id: 1776
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/libwpg/libwpg/libwpg-$version/libwpg-$version.tar.xz
+
+  - name: libvisio
+    config-opts:
+      - --disable-static
+      - --disable-tests
+      - --disable-werror
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /bin/vsd*
+      - /bin/vss*
+    sources:
+      - type: archive
+        url: https://dev-www.libreoffice.org/src/libvisio/libvisio-0.1.12.tar.xz
+        sha256: f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01
+        x-checker-data:
+          type: anitya
+          project-id: 1766
+          stable-only: true
+          url-template: https://dev-www.libreoffice.org/src/libvisio/libvisio-$version.tar.xz
+
+  - name: libcdr
+    config-opts:
+      - --disable-static
+      - --disable-tests
+      - --disable-werror
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /bin/cmx*
+      - /bin/cdr*
+    sources:
+      - type: archive
+        url: https://dev-www.libreoffice.org/src/libcdr/libcdr-0.1.11.tar.xz
+        sha256: 63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d
+        x-checker-data:
+          type: anitya
+          project-id: 1581
+          stable-only: true
+          url-template: https://dev-www.libreoffice.org/src/libcdr/libcdr-$version.tar.xz
+
+  - name: gspell
+    buildsystem: meson
+    config-opts:
+      - -Dgspell_app=false
+      - -Dgobject_introspection=false
+      - -Dvapi=false
+      - -Dgtk_doc=false
+      - -Dtests=false
+      - -Dinstall_tests=false
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gspell/1.14/gspell-1.14.6.tar.xz
+        sha256: d02a6f1ff3cf324798f184062a6777302ef4b325deab277d8469d3816c69282d
+        x-checker-data:
+          type: anitya
+          project-id: 11268
+          stable-only: true
+          url-template: https://download.gnome.org/sources/gspell/$major.$minor/gspell-$version.tar.xz
+
+  - name: graphicsmagick
+    config-opts:
+      - --enable-shared
+      - --disable-static
+      - --with-quantum-depth=16
+      - --with-magick_plus_plus
+      - --with-threads
+      - --without-x
+      - --without-perl
+      - --without-dps
+      - --without-gslib
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.50/GraphicsMagick-1.3.50.tar.xz
+        sha256: 86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f
+        x-checker-data:
+          type: anitya
+          project-id: 1248
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/$version/GraphicsMagick-$version.tar.xz
+
+  - name: python3-pybind11
+    buildsystem: simple
+    cleanup:
+      - "*"
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} "pybind11" --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/33/fd/8762f7ee3e4e4be6d1d846cffb4916dd9bb02b2f800d3603718a0efe494c/pybind11-3.1.0-py3-none-any.whl
+        sha256: b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0
+        x-checker-data:
+          type: pypi
+          name: pybind11
+          packagetype: bdist_wheel
+
+  - name: python3-extensions-deps
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} appdirs cssselect tinycss2 scour requests "cachecontrol[filecache]" --no-build-isolation
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} lxml --ignore-installed --no-build-isolation
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} Pillow --no-build-isolation
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} numpy --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/3b/00/2344469e2084fb287c2e0b57b72910309874c3245463acd6cf5e3db69324/appdirs-1.4.4-py2.py3-none-any.whl
+        sha256: a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128
+        x-checker-data:
+          type: pypi
+          name: appdirs
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/8d/4b/fb590767eef526df867d79f1ebfaf737ce85365a752fa1f4cc428497da7d/cachecontrol-0.15.0-py3-none-any.whl
+        sha256: 10b7ab4387355ad9361d5b89bc0f6758e48099017be173241c4e0f20d9e1dad2
+        x-checker-data:
+          type: pypi
+          name: cachecontrol
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+        sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+        x-checker-data:
+          type: pypi
+          name: certifi
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl
+        sha256: 96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132
+        x-checker-data:
+          type: pypi
+          name: charset-normalizer
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/08/ae/f24b3aac56ba91a29c9d3a31c07a9ad4e9eb500e5d212742bb6d348edaef/cssselect-1.6.0-py3-none-any.whl
+        sha256: 6df6eab9b264c0f2092a6e386b33610e1684a25e27925ecebe25e3d97cbf3525
+        x-checker-data:
+          type: pypi
+          name: cssselect
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl
+        sha256: 4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b
+        x-checker-data:
+          type: pypi
+          name: filelock
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl
+        sha256: 31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+        x-checker-data:
+          type: pypi
+          name: idna
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
+        sha256: 6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6
+        x-checker-data:
+          type: pypi
+          name: lxml
+          packagetype: sdist
+      - type: file
+        url: https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz
+        sha256: 475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c
+        x-checker-data:
+          type: pypi
+          name: msgpack
+          packagetype: sdist
+      - type: file
+        url: https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz
+        sha256: 6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f
+        x-checker-data:
+          type: pypi
+          name: numpy
+          packagetype: sdist
+      - type: file
+        url: https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz
+        sha256: cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510
+        x-checker-data:
+          type: pypi
+          name: pillow
+          packagetype: sdist
+      - type: file
+        url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+        sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+        x-checker-data:
+          type: pypi
+          name: requests
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/75/19/f519ef8aa2f379935a44212c5744e2b3a46173bf04e0110fb7f4af4028c9/scour-0.38.2.tar.gz
+        sha256: 6881ec26660c130c5ecd996ac6f6b03939dd574198f50773f2508b81a68e0daf
+        x-checker-data:
+          type: pypi
+          name: scour
+          packagetype: sdist
+      - type: file
+        url: https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl
+        sha256: 4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+        x-checker-data:
+          type: pypi
+          name: six
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/60/45/c7b5c3168458db837e8ceab06dc77824e18202679d0463f0e8f002143a97/tinycss2-1.5.1-py3-none-any.whl
+        sha256: 3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661
+        x-checker-data:
+          type: pypi
+          name: tinycss2
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
+        sha256: 12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
+        x-checker-data:
+          type: pypi
+          name: urllib3
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl
+        sha256: 7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b
+        x-checker-data:
+          type: pypi
+          name: webencodings
+          packagetype: bdist_wheel
+
+  - name: inkscape
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_TESTING=OFF
+      - -DWITH_INTERNAL_2GEOM=ON
+      - -DWITH_IMAGE_MAGICK=OFF
+      - -DWITH_GRAPHICS_MAGICK=ON
+      - -DWITH_X11=OFF
+    build-options:
+      cxxflags: -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
+    post-install:
+      - ln -sf /run/host/usr/share/color /app/share/color
+    sources:
+      - type: archive
+        url: https://inkscape.org/gallery/item/59505/inkscape-1.4.4.tar.xz
+        sha256: bbce5753a1e08b871a5cf16c665eb060700aaab9a6a379dc63f4c4d9b3b8856e
+        x-checker-data:
+          is-important: true
+          type: anitya
+          project-id: 1383
+          stable-only: true
+          versions:
+            "<": "1.5.0"
+          url-template: https://media.inkscape.org/dl/resources/file/inkscape-$version.tar.xz
+      - type: patch
+        path: patches/inkscape-1.4.4-poppler-26.08.0.patch
+
+  - name: inkscape-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/inkscape /app/bin/inkscape-bin
+      - install -Dm755 inkscape.sh /app/bin/inkscape
+      - /app/bin/inkscape --version
+      - rm -f /app/share/applications/org.inkscape.Inkscape.desktop
+      - rm -f /app/share/metainfo/org.inkscape.Inkscape.appdata.xml
+      - install -Dm644 org.inkscape.Inkscape.desktop /app/share/applications/org.inkscape.Inkscape.desktop
+      - install -Dm644 org.inkscape.Inkscape.metainfo.xml /app/share/metainfo/org.inkscape.Inkscape.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/org.inkscape.Inkscape.png
+      - |
+        for s in 48 64 128 256 512; do
+          install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.inkscape.Inkscape.png"
+          install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.inkscape.Inkscape-dark.png"
+        done
+    sources:
+      - type: file
+        path: inkscape.sh
+      - type: file
+        path: org.inkscape.Inkscape.desktop
+      - type: file
+        path: org.inkscape.Inkscape.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

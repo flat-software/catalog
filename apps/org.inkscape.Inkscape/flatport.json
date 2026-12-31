@@ -1,0 +1,39 @@
+{
+  "id": "org.inkscape.Inkscape",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.inkscape.Inkscape.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/multipage-export.png",
+      "screenshots/gradient-typography.png",
+      "screenshots/layers-typography.png",
+      "screenshots/split-view-nodes.png"
+    ],
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland rendering, GPU acceleration, and a strict sandbox. Files stay protected via the system file picker with no broad home folder permissions, while supporting printing and built-in extension browsing.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer mit nativem Wayland-Rendering, GPU-Beschleunigung und strenger Sandbox gebaut. Dateien bleiben über den System-Dateidialog ohne pauschale Benutzerordner-Rechte geschützt, während Drucken und der integrierte Erweiterungsbrowser unterstützt werden.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con renderizado nativo en Wayland, aceleración GPU y un entorno aislado estricto. Tus archivos permanecen protegidos mediante el selector del sistema sin permisos amplios sobre tu carpeta personal, con soporte para impresión y gestor de extensiones.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec rendu natif Wayland, accélération GPU et bac à sable strict. Vos fichiers restent protégés via le sélecteur système sans accès global au dossier personnel, tout en prenant en charge l'impression et le gestionnaire d'extensions intégré.",
+      "ja": "Intel、AMD、ARM 向けに Flatport でソースからビルドされ、ネイティブ Wayland 描画、GPU アクセラレーション、厳格なサンドボックスを備えています。ホームフォルダへの広範な権限を使わずシステムファイルピッカーでファイルを保護しつつ、印刷と拡張機能ブラウザーに対応します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스부터 직접 빌드되어 네이티브 Wayland 렌더링, GPU 가속, 엄격한 샌드박스를 제공합니다. 광범위한 홈 폴더 권한 없이 시스템 파일 선택기로 파일을 보호하면서 인쇄와 내장 확장 기능 브라우저를 지원합니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源码直接构建，具备原生 Wayland 渲染、GPU 加速与严格沙盒。无需主目录广域权限，通过系统文件选择器安全访问文件，同时支持打印与内置扩展浏览。"
+    }
+  }
+}

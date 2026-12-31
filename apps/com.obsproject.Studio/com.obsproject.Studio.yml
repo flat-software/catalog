@@ -1,0 +1,226 @@
+app-id: com.obsproject.Studio
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: obs
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --device=all
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --filesystem=xdg-videos:create
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=VST_PATH=/app/extensions/Plugins/vst
+  - --metadata=X-Sandbox-Permissions=microphone=To record microphone audio for streams and recordings
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Mikrofon-Audio für Livestreams und Aufnahmen aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar audio del micrófono en transmisiones y grabaciones
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer le son du microphone lors de vos diffusions et enregistrements
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=配信や録画でマイク音声を録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=방송과 녹화에서 마이크 오디오를 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在直播和录制中采集麦克风音频
+  - --metadata=X-Sandbox-Permissions=camera=To capture webcam and video devices for streams and recordings
+  - --metadata=X-Sandbox-Permissions=camera[de]=Um Webcams und Videogeräte für Livestreams und Aufnahmen einzubinden
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para capturar cámaras web y dispositivos de video en transmisiones y grabaciones
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour capturer vos webcams et périphériques vidéo dans vos diffusions et enregistrements
+  - --metadata=X-Sandbox-Permissions=camera[ja]=配信や録画でウェブカメラや映像機器をキャプチャするため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=방송과 녹화에서 웹캠과 비디오 장치를 캡처하기 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于在直播和录制中采集摄像头和视频设备画面
+
+add-extensions:
+  com.obsproject.Studio.Plugin:
+    directory: plugins
+    versions: 'stable;test'
+    subdirectories: true
+    add-ld-path: lib
+    merge-dirs: 'lib/obs-modules/plugins;share/obs/obs-modules/plugins;lib/obs-plugins;share/obs/obs-plugins'
+    no-autodownload: true
+    autodelete: true
+  org.freedesktop.LinuxAudio.Plugins:
+    directory: extensions/Plugins
+    version: '26.08'
+    add-ld-path: lib
+    merge-dirs: vst
+    subdirectories: true
+    no-autodownload: true
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/doc
+  - /share/man
+  - /share/gtk-doc
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: obs-deps-buildstream-base
+    buildsystem: simple
+    build-commands:
+      - tar -xvf base.tar.xz -C /
+    sources:
+      - type: file
+        dest-filename: base.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-base-x86_64-2026-09-24.tar.xz
+        sha256: 480a98e55b51566603b6ea0ee28dbeddaefc1e172d18fb72f16ab9d941794c79
+      - type: file
+        dest-filename: base.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-base-aarch64-2026-09-24.tar.xz
+        sha256: 2d758ac390d8973c5ece958762e53a893abe5a7926911fed425db4e7cf233e9c
+
+  - name: obs-deps-buildstream-devel
+    buildsystem: simple
+    build-commands:
+      - tar -xvf devel.tar.xz -C /
+    sources:
+      - type: file
+        dest-filename: devel.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devel-x86_64-2026-09-24.tar.xz
+        sha256: c15e10e46054150d927bd81880dfbcc71641658395b84cdaad3f572920481f4a
+      - type: file
+        dest-filename: devel.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devel-aarch64-2026-09-24.tar.xz
+        sha256: f418c00b95f74767c250dbe93809e7adafb9ca5f624c8b6f010229dad01a1972
+
+  - name: obs-deps-buildstream-devtools
+    buildsystem: simple
+    build-commands:
+      - tar -xvf devtools.tar.xz -C /
+    cleanup:
+      - '*'
+    sources:
+      - type: file
+        dest-filename: devtools.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devtools-x86_64-2026-09-24.tar.xz
+        sha256: f5ba4578cade6bfd3670340e7eeb0f31876b39e29bc978b5ed47da7de03ffc70
+      - type: file
+        dest-filename: devtools.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-devtools-aarch64-2026-09-24.tar.xz
+        sha256: 9160126a7d5c3a999455973361ce58798713eafd983db5786c2560fbee6436e6
+
+  - name: obs-deps-buildstream-qt
+    buildsystem: simple
+    build-commands:
+      - tar -xvf qt.tar.xz -C /
+    sources:
+      - type: file
+        dest-filename: qt.tar.xz
+        only-arches:
+          - x86_64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-qt-x86_64-2026-09-24.tar.xz
+        sha256: 7a4060cab48798e13be0eb9aa967dd3cb6f94209c6594eacccf3223c5c91e3de
+      - type: file
+        dest-filename: qt.tar.xz
+        only-arches:
+          - aarch64
+        url: https://github.com/obsproject/obs-deps-buildstream/releases/download/2026-09-24/flatpak-qt-aarch64-2026-09-24.tar.xz
+        sha256: e848237fca4e9130b180bcc4f9d94a6688a391643aef6cdc9415e65d68c4eda9
+
+  - name: cef
+    build-options:
+      no-debuginfo: true
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/cef/libcef_dll_wrapper
+      - cp -R ./include /app/cef
+      - cp -R ./Release /app/cef
+      - cp -R ./Resources /app/cef
+      - cp -R ./build/libcef_dll_wrapper/libcef_dll_wrapper.a /app/cef/libcef_dll_wrapper
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://cdn-fastly.obsproject.com/downloads/cef_binary_7871_linux_x86_64_v2.tar.xz
+        sha256: 3f5c74f8c4c4b24dbbe9ff4cff7ba764aa4d0a72127b96976342e4360e435db3
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://cdn-fastly.obsproject.com/downloads/cef_binary_7871_linux_aarch64_v2.tar.xz
+        sha256: a6f04ea5a1a0555d683f2dafa663e0704a0ea954d703dee4cab5ff67ba074ad0
+
+  - name: obs
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - '-DCMAKE_INCLUDE_PATH=/app/include;/usr/include'
+      - -DOBS_VERSION_OVERRIDE=33.1.0
+      - -DENABLE_FLATPAK=ON
+      - -DENABLE_WAYLAND=ON
+      - -DENABLE_BROWSER=ON
+      - -DCEF_ROOT_DIR=/app/cef
+      - -DENABLE_ALSA=OFF
+      - -DENABLE_PULSEAUDIO=ON
+      - -DENABLE_JACK=ON
+      - -DENABLE_VLC=OFF
+      - -DENABLE_AJA=ON
+      - -DENABLE_LIBFDK=ON
+      - -DENABLE_DECKLINK=OFF
+      - -DENABLE_VST3=OFF
+    build-options:
+      arch:
+        x86_64:
+          config-opts:
+            - -DENABLE_QSV11=ON
+        aarch64:
+          config-opts:
+            - -DENABLE_QSV11=OFF
+    post-install:
+      - install -d /app/plugins
+      - install -d /app/extensions/Plugins
+      - install -Dm644 ../COPYING /app/share/licenses/com.obsproject.Studio/COPYING
+    sources:
+      - type: archive
+        url: https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Sources.tar.gz
+        sha256: 857a7b297dc812718f0116cb07329e6fead64ad0a06114f2265626cf2660fa5b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/obsproject/obs-studio/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "OBS-Studio-" + $version + "-Sources.tar.gz") | .browser_download_url
+          is-main-source: true
+
+  - name: obs-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/obs /app/bin/obs.bin
+      - install -Dm755 obs.sh /app/bin/obs
+      - rm -f /app/share/applications/com.obsproject.Studio.desktop
+      - rm -f /app/share/metainfo/com.obsproject.Studio.metainfo.xml /app/share/metainfo/com.obsproject.Studio.appdata.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/com.obsproject.Studio.*
+      - install -Dm644 com.obsproject.Studio.desktop /app/share/applications/com.obsproject.Studio.desktop
+      - install -Dm644 com.obsproject.Studio.metainfo.xml /app/share/metainfo/com.obsproject.Studio.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.obsproject.Studio.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.obsproject.Studio.png
+      - QT_QPA_PLATFORM=offscreen /app/bin/obs --version
+    sources:
+      - type: file
+        path: obs.sh
+      - type: file
+        path: com.obsproject.Studio.desktop
+      - type: file
+        path: com.obsproject.Studio.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
