@@ -1,0 +1,31 @@
+{
+  "summary": "Espacio de trabajo de IA multimodelo para chat, agentes, bases de conocimiento y modelos locales",
+  "description": [
+    "Cherry Studio es un espacio de trabajo de IA de código abierto para escritorio que reúne modelos en la nube, modelos locales, asistentes personalizables y agentes autónomos en un solo lugar. Conecta OpenAI, Anthropic, Gemini, DeepSeek y proveedores de API compatibles, o ejecuta modelos GGUF locales directamente junto a Ollama y LM Studio.",
+    "Crea agentes de IA propios con espacios dedicados, Skills, tareas programadas e integraciones con servidores del Model Context Protocol (MCP). Organiza carpetas, PDF, archivos de Office, notas en Markdown y páginas web en bases de conocimiento locales con recuperación integrada y pruebas de precisión.",
+    "Trabaja con fluidez mediante pestañas con renderizado completo de Markdown, resaltado de código, fórmulas matemáticas, diagramas Mermaid, creación de imágenes, traducción de textos y documentos, y dictado por voz. Mantén tus conversaciones y bases de conocimiento almacenadas localmente con temas claros y oscuros personalizables."
+  ],
+  "captions": [
+    "Espacio de conversación multimodelo con asistentes personalizados y diagramas Mermaid renderizados",
+    "Espacio de agentes de IA creando entregables con ejecución paso a paso de herramientas",
+    "Base de conocimiento local con carpetas y documentos Markdown, PDF y Office con pruebas de recuperación",
+    "Centro unificado de proveedores para APIs en la nube, Ollama, LM Studio, modelos locales, MCP y Skills"
+  ],
+  "releases": {
+    "2.2.12": [
+      "Ejecuta modelos de chat GGUF de forma local con recomendaciones según tu hardware, detección de NPU, descargas paralelas reanudables y una biblioteca rediseñada de Modelos Locales.",
+      "Se añadieron filas independientes por proveedor en Servicios de Modelos, perfiles para Gemini Helium y Hunyuan 4.1 Flash, y grupos compactos de proceso en vivo en las conversaciones.",
+      "Mejoras en los comentarios de progreso de agentes, resúmenes de archivos en la línea de tiempo de herramientas, valores predeterminados para sesiones con worktree y verificación firmada del catálogo de extensiones."
+    ],
+    "2.2.11": [
+      "Se incorporaron controles individuales y aprobación automática por herramienta para herramientas y habilidades integradas de agentes dentro de Extensiones.",
+      "El análisis de uso se movió a Ajustes con seguimiento unificado de agentes locales, resúmenes por agente y exportación en CSV o Excel.",
+      "Se añadieron los perfiles de Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan y Kimi K3.2 Flash, junto con reordenación de modelos fijados mediante arrastre y una vista de Archivo."
+    ],
+    "2.2.10": [
+      "Se estrenó un banco de trabajo de agentes con paneles acoplables de archivos, terminal y revisión de cambios, además de proyectos aislados con Git worktree y revisión de PR de GitHub.",
+      "Se introdujeron tareas programadas en segundo plano con historial de ejecuciones, hilos de informes y controles para pausar o reanudar.",
+      "Se sumó un Centro de Extensiones unificado para Agentes, Skills, servidores MCP y complementos, junto con navegación intercambiable entre barra lateral y pestañas."
+    ]
+  }
+}

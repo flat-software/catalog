@@ -1,0 +1,84 @@
+app-id: com.notesnook.Notesnook
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: notesnook
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+
+  - name: notesnook
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        OFFSET="$(python3 -c '
+        import struct
+        with open("notesnook.AppImage", "rb") as f:
+            hdr = f.read(64)
+        e_shoff = struct.unpack_from("<Q", hdr, 40)[0]
+        e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
+        print(e_shoff + e_shentsize * e_shnum)
+        ')"
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d /app/notesnook notesnook.AppImage
+        rm -f /app/bin/unsquashfs
+        rm -f /app/notesnook/resources/app-update.yml /app/notesnook/chrome-sandbox
+        if [ -f /app/notesnook/resources/app.asar ] && command -v patch-electron-desktop-filename >/dev/null 2>&1; then
+          patch-electron-desktop-filename /app/notesnook/resources/app.asar || true
+        fi
+        chmod -R u+w,a+rX,a-s /app/notesnook
+        test -x /app/notesnook/notesnook
+        test -f /app/notesnook/resources/app.asar
+      - install -Dm755 notesnook.sh /app/bin/notesnook
+      - install -Dm644 com.notesnook.Notesnook.desktop /app/share/applications/com.notesnook.Notesnook.desktop
+      - install -Dm644 com.notesnook.Notesnook.metainfo.xml /app/share/metainfo/com.notesnook.Notesnook.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.notesnook.Notesnook.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.notesnook.Notesnook.png
+    sources:
+      - type: file
+        dest-filename: notesnook.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/streetwriters/notesnook/releases/download/v3.4.15/notesnook_linux_x86_64.AppImage
+        sha256: 168a7c01ee351e2652a933cca82a17b5df33c3b70ba80cc466984f29770202c7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/streetwriters/notesnook/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "notesnook_linux_x86_64.AppImage") | .browser_download_url
+      - type: file
+        dest-filename: notesnook.AppImage
+        only-arches:
+          - aarch64
+        url: https://github.com/streetwriters/notesnook/releases/download/v3.4.15/notesnook_linux_arm64.AppImage
+        sha256: 49abd85999340d9770de87a5fa911e86966ed8e4aa42e075b5f143f2a3260d3e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/streetwriters/notesnook/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "notesnook_linux_arm64.AppImage") | .browser_download_url
+      - type: file
+        path: notesnook.sh
+      - type: file
+        path: com.notesnook.Notesnook.desktop
+      - type: file
+        path: com.notesnook.Notesnook.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

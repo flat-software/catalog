@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.beekeeperstudio.Studio</id>
+  <launchable type="desktop-id">io.beekeeperstudio.Studio.desktop</launchable>
+  <name>Beekeeper Studio</name>
+  <summary>Modern SQL editor and database manager for PostgreSQL, MySQL, SQLite, and more</summary>
+  <summary xml:lang="de">Moderner SQL-Editor und Datenbankmanager für PostgreSQL, MySQL, SQLite und mehr</summary>
+  <summary xml:lang="es">Editor SQL y gestor de bases de datos moderno para PostgreSQL, MySQL, SQLite y más</summary>
+  <summary xml:lang="fr">Éditeur SQL et gestionnaire de bases de données moderne pour PostgreSQL, MySQL, SQLite et plus</summary>
+  <summary xml:lang="ja">PostgreSQL、MySQL、SQLite などに対応するモダンな SQL エディタ＆データベースマネージャー</summary>
+  <summary xml:lang="ko">PostgreSQL, MySQL, SQLite 등을 지원하는 최신 SQL 에디터 및 데이터베이스 관리자</summary>
+  <summary xml:lang="zh-Hans">支持 PostgreSQL、MySQL、SQLite 等数据库的现代 SQL 编辑器与数据库管理工具</summary>
+  <developer id="io.beekeeperstudio">
+    <name>Beekeeper Studio, Inc.</name>
+  </developer>
+  <url type="homepage">https://www.beekeeperstudio.io/</url>
+  <url type="bugtracker">https://github.com/beekeeper-studio/beekeeper-studio/issues</url>
+  <url type="help">https://docs.beekeeperstudio.io/</url>
+  <url type="vcs-browser">https://github.com/beekeeper-studio/beekeeper-studio</url>
+  <url type="donation">https://github.com/sponsors/beekeeper-studio</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Beekeeper Studio is a fast, modern SQL editor and database manager designed to make browsing data, writing queries, and inspecting schemas effortless. Connect securely to PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, DuckDB, CockroachDB, ClickHouse, Redis, and more with built-in SSL and SSH tunneling.</p>
+    <p>Work across multiple tabbed queries with schema-aware autocomplete, syntax highlighting, saved queries, and a keyboard-driven command palette. Browse and edit table rows in a clean spreadsheet view with instant filtering, inspect nested records in the collapsible JSON sidebar, and explore table relationships with visual entity relationship diagrams.</p>
+    <p>Customize your workspace with community themes and plugins, export filtered results to CSV, JSON, Excel, or SQL, and use the optional AI Shell to explore unfamiliar schemas and draft queries faster.</p>
+    <p xml:lang="de">Beekeeper Studio ist ein schneller, moderner SQL-Editor und Datenbankmanager für müheloses Durchsuchen von Daten, Schreiben von Abfragen und Prüfen von Schemas. Verbinde dich sicher per SSL und SSH-Tunnel mit PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, DuckDB, CockroachDB, ClickHouse, Redis und weiteren Datenbanken.</p>
+    <p xml:lang="de">Arbeite in mehreren Abfrage-Tabs mit schemaabhängiger Autovervollständigung, Syntaxhervorhebung, gespeicherten Abfragen und einer tastaturgesteuerten Befehlspalette. Durchsuche und bearbeite Tabellenzeilen in einer übersichtlichen Tabellenansicht mit Sofortfiltern, prüfe verschachtelte Einträge in der einklappbaren JSON-Seitenleiste und erkunde Tabellenbeziehungen in visuellen ER-Diagrammen.</p>
+    <p xml:lang="de">Passe deinen Arbeitsbereich mit Community-Themes und Plugins an, exportiere gefilterte Ergebnisse nach CSV, JSON, Excel oder SQL und nutze die optionale AI Shell, um unbekannte Schemas zu erkunden und SQL-Abfragen schneller zu entwerfen.</p>
+    <p xml:lang="es">Beekeeper Studio es un editor SQL y gestor de bases de datos rápido y moderno diseñado para explorar datos, escribir consultas e inspeccionar esquemas sin esfuerzo. Conéctate de forma segura a PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, DuckDB, CockroachDB, ClickHouse, Redis y más con SSL y túneles SSH integrados.</p>
+    <p xml:lang="es">Trabaja en varias pestañas de consultas con autocompletado consciente del esquema, resaltado de sintaxis, consultas guardadas y una paleta de comandos rápida por teclado. Explora y edita filas en una vista de hoja de cálculo con filtros instantáneos, inspecciona registros anidados en la barra lateral JSON plegable y visualiza las relaciones entre tablas mediante diagramas entidad-relación.</p>
+    <p xml:lang="es">Personaliza tu espacio de trabajo con temas y plugins de la comunidad, exporta resultados filtrados a CSV, JSON, Excel o SQL, y utiliza el AI Shell opcional para analizar esquemas nuevos y redactar consultas más rápido.</p>
+    <p xml:lang="fr">Beekeeper Studio est un éditeur SQL et gestionnaire de bases de données rapide et moderne conçu pour parcourir vos données, écrire des requêtes et inspecter vos schémas simplement. Connectez-vous en toute sécurité à PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, DuckDB, CockroachDB, ClickHouse, Redis et bien d'autres avec SSL et tunnels SSH intégrés.</p>
+    <p xml:lang="fr">Travaillez sur plusieurs onglets de requêtes grâce à l'autocomplétion adaptée au schéma, la coloration syntaxique, les requêtes enregistrées et une palette de commandes au clavier. Parcourez et modifiez les lignes dans une vue tabulaire avec filtrage instantané, inspectez les données imbriquées dans le panneau latéral JSON rétractable et explorez les relations entre tables via des diagrammes entité-association.</p>
+    <p xml:lang="fr">Personnalisez votre espace de travail avec des thèmes et plugins communautaires, exportez vos résultats filtrés en CSV, JSON, Excel ou SQL, et profitez de l'AI Shell en option pour explorer des schémas inconnus et rédiger vos requêtes plus vite.</p>
+    <p xml:lang="ja">Beekeeper Studio は、データの閲覧、クエリの作成、スキーマの確認を軽快に行えるモダンな SQL エディタ兼データベースマネージャーです。SSL や SSH トンネリングを標準搭載し、PostgreSQL、MySQL、MariaDB、SQLite、SQL Server、DuckDB、CockroachDB、ClickHouse、Redis などに安全に接続できます。</p>
+    <p xml:lang="ja">スキーマ補完、シンタックスハイライト、保存済みクエリ、キーボード操作のコマンドパレットを備え、複数タブで快適に作業できます。スプレッドシート風の画面で即座にフィルタリングや行編集ができ、折りたたみ可能な JSON サイドバーでネストされたデータを確認したり、視覚的な ER 図でテーブル間の関係を把握したりできます。</p>
+    <p xml:lang="ja">コミュニティテーマやプラグインで作業環境を自由にカスタマイズでき、フィルタリング済みの結果を CSV、JSON、Excel、SQL へエクスポート可能です。オプションの AI Shell を使えば、初めてのスキーマ調査や SQL クエリの作成も素早く進められます。</p>
+    <p xml:lang="ko">Beekeeper Studio는 데이터 탐색, 쿼리 작성, 스키마 확인을 손쉽게 처리할 수 있는 빠르고 현대적인 SQL 에디터이자 데이터베이스 관리자입니다. 내장 SSL 및 SSH 터널링을 통해 PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, DuckDB, CockroachDB, ClickHouse, Redis 등에 안전하게 연결할 수 있습니다.</p>
+    <p xml:lang="ko">스키마 기반 자동완성, 구문 강조, 저장된 쿼리, 키보드 중심 명령 팔레트를 활용해 여러 쿼리 탭에서 효율적으로 작업할 수 있습니다. 깔끔한 스프레드시트 화면에서 즉시 필터링하며 행을 편집하고, 접을 수 있는 JSON 사이드바에서 중첩 데이터를 확인하며, 시각적 ERD 다이어그램으로 테이블 관계를 파악할 수 있습니다.</p>
+    <p xml:lang="ko">커뮤니티 테마와 플러그인으로 작업 공간을 자유롭게 꾸미고, 필터링된 결과를 CSV, JSON, Excel 또는 SQL로 내보낼 수 있습니다. 선택 기능인 AI Shell을 활용하면 익숙하지 않은 스키마를 빠르게 파악하고 SQL 쿼리를 손쉽게 작성할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Beekeeper Studio 是一款快速、现代的 SQL 编辑器和数据库管理工具，让浏览数据、编写查询与检查表结构更加轻松。内置 SSL 与 SSH 隧道，可安全连接 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server、DuckDB、CockroachDB、ClickHouse、Redis 等多种数据库。</p>
+    <p xml:lang="zh-Hans">支持多标签页查询、基于结构的智能自动补全、语法高亮、查询收藏以及键盘驱动的命令面板。你可以在清晰的电子表格视图中实时筛选和编辑数据行，在可折叠的 JSON 侧边栏中查看嵌套字段，并通过可视化实体关系图直观了解数据表之间的关联。</p>
+    <p xml:lang="zh-Hans">支持使用社区主题与插件自定义工作区，将筛选结果导出为 CSV、JSON、Excel 或 SQL，还可借助可选的 AI Shell 快速探索陌生数据库结构并起草 SQL 查询。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.beekeeperstudio.Studio/screenshots/01-sql-editor.png</image>
+      <caption>SQL query editor with smart autocomplete, saved queries, and tabular results</caption>
+      <caption xml:lang="de">SQL-Abfrageeditor mit intelligenter Autovervollständigung, gespeicherten Abfragen und Ergebnistabelle</caption>
+      <caption xml:lang="es">Editor de consultas SQL con autocompletado inteligente, consultas guardadas y tabla de resultados</caption>
+      <caption xml:lang="fr">Éditeur de requêtes SQL avec autocomplétion intelligente, requêtes enregistrées et résultats tabulaires</caption>
+      <caption xml:lang="ja">スマート補完、保存済みクエリ、表形式の結果表示を備えた SQL クエリエディタ</caption>
+      <caption xml:lang="ko">스마트 자동완성, 저장된 쿼리, 표 형식 결과 보기를 갖춘 SQL 쿼리 에디터</caption>
+      <caption xml:lang="zh-Hans">具备智能自动补全、已保存查询和表格结果视图的 SQL 查询编辑器</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.beekeeperstudio.Studio/screenshots/02-table-json-viewer.png</image>
+      <caption>Interactive table data viewer with inline filters and collapsible JSON sidebar</caption>
+      <caption xml:lang="de">Interaktive Tabellenansicht mit Direktfiltern und einklappbarer JSON-Seitenleiste</caption>
+      <caption xml:lang="es">Visor interactivo de datos de tabla con filtros integrados y barra lateral JSON plegable</caption>
+      <caption xml:lang="fr">Explorateur interactif de données avec filtres intégrés et panneau latéral JSON rétractable</caption>
+      <caption xml:lang="ja">インラインフィルタと折りたたみ式 JSON サイドバーを備えた対話型テーブルデータビューア</caption>
+      <caption xml:lang="ko">인라인 필터와 접을 수 있는 JSON 사이드바가 있는 대화형 테이블 데이터 뷰어</caption>
+      <caption xml:lang="zh-Hans">支持行内筛选与可折叠 JSON 侧边栏的交互式数据表浏览器</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.beekeeperstudio.Studio/screenshots/03-erd-schema-viewer.png</image>
+      <caption>Visual entity relationship diagram showing tables, keys, and foreign key links</caption>
+      <caption xml:lang="de">Visuelles ER-Diagramm mit Tabellen, Schlüsseln und Fremdschlüsselbeziehungen</caption>
+      <caption xml:lang="es">Diagrama visual entidad-relación con tablas, claves y vínculos de claves foráneas</caption>
+      <caption xml:lang="fr">Diagramme visuel entité-association affichant tables, clés et relations de clés étrangères</caption>
+      <caption xml:lang="ja">テーブル、主キー、外部キーのつながりを可視化する ER 図ビューア</caption>
+      <caption xml:lang="ko">테이블, 키, 외래 키 연결을 한눈에 보여주는 시각적 ERD 다이어그램</caption>
+      <caption xml:lang="zh-Hans">展示数据表、主键与外键关联的可视化实体关系图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.beekeeperstudio.Studio/screenshots/04-ai-shell.png</image>
+      <caption>Built-in AI Shell that inspects database schemas and drafts SQL queries</caption>
+      <caption xml:lang="de">Integrierte AI Shell zur Schema-Analyse und Erstellung von SQL-Abfragen</caption>
+      <caption xml:lang="es">AI Shell integrado que inspecciona esquemas de bases de datos y redacta consultas SQL</caption>
+      <caption xml:lang="fr">AI Shell intégré pour inspecter les schémas de bases de données et rédiger des requêtes SQL</caption>
+      <caption xml:lang="ja">データベーススキーマを解析して SQL クエリを提案する内蔵 AI Shell</caption>
+      <caption xml:lang="ko">데이터베이스 스키마를 분석하고 SQL 쿼리를 작성해 주는 내장 AI Shell</caption>
+      <caption xml:lang="zh-Hans">可自动检查数据库结构并起草 SQL 查询的内置 AI Shell</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>Database</category>
+  </categories>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="6.3.7" date="2026-12-24">
+      <url type="details">https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.7</url>
+      <description>
+        <p>Fixes JSON cell editing in table and query result views.</p>
+        <p xml:lang="de">Behebt Probleme beim Bearbeiten von JSON-Zellen in Tabellen- und Abfrageergebnissen.</p>
+        <p xml:lang="es">Corrige la edición de celdas JSON en las vistas de tablas y resultados de consultas.</p>
+        <p xml:lang="fr">Corrige la modification des cellules JSON dans les vues de tables et de résultats de requêtes.</p>
+        <p xml:lang="ja">テーブルおよびクエリ結果ビューでの JSON セル編集に関する不具合を修正しました。</p>
+        <p xml:lang="ko">테이블 및 쿼리 결과 보기에서 JSON 셀 편집 오류를 수정했습니다.</p>
+        <p xml:lang="zh-Hans">修复了数据表和查询结果视图中编辑 JSON 单元格的问题。</p>
+      </description>
+    </release>
+    <release version="6.3.6" date="2026-12-21">
+      <url type="details">https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.6</url>
+      <description>
+        <p>Resolves extension protocol handling issues for installed plugins.</p>
+      </description>
+    </release>
+    <release version="6.3.4" date="2026-11-30">
+      <url type="details">https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.4</url>
+      <description>
+        <p>Upgrades the bundled AI Shell plugin with improved schema exploration and query assistance.</p>
+      </description>
+    </release>
+    <release version="6.3.0" date="2026-11-16">
+      <url type="details">https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.0</url>
+      <description>
+        <ul>
+          <li>Introduces Community Themes with support for browsing and installing custom themes from the plugin registry</li>
+          <li>Adds data type color coding to table and query result views and multi-select deletion for saved queries</li>
+          <li>Confirms before closing windows with unsaved tabs and improves fuzzy search matching</li>
+          <li>Updates the underlying desktop engine and fixes SurrealDB record export and JSON cell editing issues</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

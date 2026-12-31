@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.cherry_ai.CherryStudio</id>
+  <launchable type="desktop-id">com.cherry_ai.CherryStudio.desktop</launchable>
+  <name>Cherry Studio</name>
+  <summary>Multi-model AI workspace for chat, agents, knowledge bases, and local models</summary>
+  <summary xml:lang="de">KI-Arbeitsbereich für Multi-Modell-Chat, Agenten, Wissensdatenbanken und lokale Modelle</summary>
+  <summary xml:lang="es">Espacio de trabajo de IA multimodelo para chat, agentes, bases de conocimiento y modelos locales</summary>
+  <summary xml:lang="fr">Espace de travail IA multimodèle pour le chat, les agents, les bases de connaissances et les modèles locaux</summary>
+  <summary xml:lang="ja">チャット、エージェント、ナレッジベース、ローカルモデルを統合したマルチモデル AI ワークスペース</summary>
+  <summary xml:lang="ko">채팅, 에이전트, 지식 베이스, 로컬 모델을 하나로 묶은 멀티모델 AI 워크스페이스</summary>
+  <summary xml:lang="zh-Hans">集多模型对话、智能体、知识库与本地模型于一体的 AI 桌面工作站</summary>
+  <developer id="com.cherry_ai">
+    <name>CherryHQ</name>
+  </developer>
+  <url type="homepage">https://cherryai.com/</url>
+  <url type="help">https://cherryai.com/docs/en/</url>
+  <url type="bugtracker">https://github.com/CherryHQ/cherry-studio/issues</url>
+  <url type="vcs-browser">https://github.com/CherryHQ/cherry-studio</url>
+  <project_license>AGPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Cherry Studio is an open-source desktop AI workspace that brings together cloud models, local models, customizable assistants, and autonomous agents in one place. Connect OpenAI, Anthropic, Gemini, DeepSeek, and compatible API providers, or run local GGUF models directly alongside Ollama and LM Studio.</p>
+    <p>Build custom AI agents with dedicated workspaces, Skills, scheduled tasks, and Model Context Protocol (MCP) server integrations. Organize folders, PDFs, Office files, Markdown notes, and web pages into local knowledge bases with built-in retrieval and recall testing.</p>
+    <p>Work seamlessly across tabs with rich Markdown rendering, code highlighting, math formulas, Mermaid diagrams, image creation, text and document translation, and voice dictation. Keep your conversations and knowledge bases stored locally with full light and dark theme customization.</p>
+    <p xml:lang="de">Cherry Studio ist ein Open-Source-Desktop-Arbeitsbereich für KI, der Cloud-Modelle, lokale Modelle, anpassbare Assistenten und autonome Agenten an einem Ort vereint. Verbinde OpenAI, Anthropic, Gemini, DeepSeek und kompatible API-Anbieter oder führe lokale GGUF-Modelle direkt neben Ollama und LM Studio aus.</p>
+    <p xml:lang="de">Erstelle eigene KI-Agenten mit dedizierten Arbeitsbereichen, Skills, geplanten Aufgaben und Integrationen für Model Context Protocol (MCP)-Server. Organisiere Ordner, PDFs, Office-Dateien, Markdown-Notizen und Webseiten in lokalen Wissensdatenbanken mit integrierter Suche und Abruftests.</p>
+    <p xml:lang="de">Arbeite nahtlos in Tabs mit Markdown-Darstellung, Code-Hervorhebung, mathematischen Formeln, Mermaid-Diagrammen, Bilderstellung, Text- und Dokumentübersetzung sowie Sprachdiktat. Deine Unterhaltungen und Wissensdatenbanken bleiben lokal gespeichert und lassen sich mit hellen und dunklen Designs individuell anpassen.</p>
+    <p xml:lang="es">Cherry Studio es un espacio de trabajo de IA de código abierto para escritorio que reúne modelos en la nube, modelos locales, asistentes personalizables y agentes autónomos en un solo lugar. Conecta OpenAI, Anthropic, Gemini, DeepSeek y proveedores de API compatibles, o ejecuta modelos GGUF locales directamente junto a Ollama y LM Studio.</p>
+    <p xml:lang="es">Crea agentes de IA propios con espacios dedicados, Skills, tareas programadas e integraciones con servidores del Model Context Protocol (MCP). Organiza carpetas, PDF, archivos de Office, notas en Markdown y páginas web en bases de conocimiento locales con recuperación integrada y pruebas de precisión.</p>
+    <p xml:lang="es">Trabaja con fluidez mediante pestañas con renderizado completo de Markdown, resaltado de código, fórmulas matemáticas, diagramas Mermaid, creación de imágenes, traducción de textos y documentos, y dictado por voz. Mantén tus conversaciones y bases de conocimiento almacenadas localmente con temas claros y oscuros personalizables.</p>
+    <p xml:lang="fr">Cherry Studio est un espace de travail IA de bureau open source qui réunit modèles cloud, modèles locaux, assistants personnalisables et agents autonomes au même endroit. Connectez OpenAI, Anthropic, Gemini, DeepSeek et vos fournisseurs d'API compatibles, ou exécutez directement des modèles GGUF locaux aux côtés d'Ollama et de LM Studio.</p>
+    <p xml:lang="fr">Créez des agents IA sur mesure avec leurs propres espaces de travail, des Skills, des tâches planifiées et des serveurs Model Context Protocol (MCP). Organisez dossiers, PDF, documents Office, notes Markdown et pages web dans des bases de connaissances locales avec recherche intégrée et tests de rappel.</p>
+    <p xml:lang="fr">Travaillez confortablement par onglets avec un rendu Markdown complet, coloration syntaxique, formules mathématiques, diagrammes Mermaid, création d'images, traduction de textes et de documents, et dictée vocale. Conservez vos conversations et vos bases de connaissances sur votre appareil avec des thèmes clairs et sombres personnalisables.</p>
+    <p xml:lang="ja">Cherry Studio は、クラウドモデル、ローカルモデル、カスタムアシスタント、自律エージェントをひとつにまとめたオープンソースのデスクトップ AI ワークスペースです。OpenAI、Anthropic、Gemini、DeepSeek や互換 API プロバイダーに接続できるほか、Ollama や LM Studio と合わせてローカル GGUF モデルも直接実行できます。</p>
+    <p xml:lang="ja">専用のワークスペース、Skills、スケジュール実行、Model Context Protocol (MCP) サーバー連携を備えた独自 AI エージェントを構築できます。フォルダ、PDF、Office 文書、Markdown ノート、Web ページをローカルのナレッジベースに整理し、検索やリコールテストに活用できます。</p>
+    <p xml:lang="ja">タブ切り替えによる快適な操作に加え、Markdown 表示、コードハイライト、数式、Mermaid 図、画像生成、テキストや文書の翻訳、音声ディクテーションに対応しています。会話履歴とナレッジベースはローカルに保存され、ライト・ダークテーマも自由にカスタマイズできます。</p>
+    <p xml:lang="ko">Cherry Studio는 클라우드 모델, 로컬 모델, 맞춤형 어시스턴트, 자율 에이전트를 한곳에 모은 오픈소스 데스크톱 AI 워크스페이스입니다. OpenAI, Anthropic, Gemini, DeepSeek 및 호환 API 공급자를 연결하거나 Ollama와 LM Studio와 함께 로컬 GGUF 모델을 직접 실행할 수 있습니다.</p>
+    <p xml:lang="ko">전용 작업 공간, Skills, 예약 작업, Model Context Protocol(MCP) 서버 연동을 갖춘 맞춤형 AI 에이전트를 만들 수 있습니다. 폴더, PDF, Office 문서, Markdown 노트, 웹 페이지를 로컬 지식 베이스로 정리하고 내장 검색과 리콜 테스트로 정확도를 확인할 수 있습니다.</p>
+    <p xml:lang="ko">탭 기반 인터페이스에서 Markdown 렌더링, 코드 강조, 수식, Mermaid 다이어그램, 이미지 생성, 텍스트 및 문서 번역, 음성 받아쓰기를 매끄럽게 사용할 수 있습니다. 대화 기록과 지식 베이스를 로컬에 보관하며 라이트 및 다크 테마를 자유롭게 꾸밀 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Cherry Studio 是一款开源桌面 AI 工作站，将云端模型、本地模型、自定义助手与自主智能体汇聚在同一界面中。你可以接入 OpenAI、Anthropic、Gemini、DeepSeek 等主流及兼容 API 服务，也可以直接运行本地 GGUF 模型，或配合 Ollama 与 LM Studio 使用。</p>
+    <p xml:lang="zh-Hans">支持为智能体配置独立工作区、Skills 技能、定时任务以及模型上下文协议（MCP）服务器扩展。你可以把本地文件夹、PDF、Office 文档、Markdown 笔记与网页整理进本地知识库，并直接进行检索与召回测试。</p>
+    <p xml:lang="zh-Hans">提供流畅的多标签工作流，内置完整的 Markdown 渲染、代码高亮、数学公式、Mermaid 图表、图像创作、文本与文档翻译以及语音听写输入。所有对话记录与知识库数据均保存在本地，并支持明暗主题与界面个性化定制。</p>
+  </description>
+  <categories>
+    <category>Office</category>
+    <category>Utility</category>
+    <category>Development</category>
+  </categories>
+  <languages>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cherry_ai.CherryStudio/screenshots/01-chat-workspace.png</image>
+      <caption>Multi-model conversation workspace with custom assistants and rendered Mermaid diagrams</caption>
+      <caption xml:lang="de">Multi-Modell-Gesprächsbereich mit eigenen Assistenten und gerenderten Mermaid-Diagrammen</caption>
+      <caption xml:lang="es">Espacio de conversación multimodelo con asistentes personalizados y diagramas Mermaid renderizados</caption>
+      <caption xml:lang="fr">Espace de conversation multimodèle avec assistants personnalisés et diagrammes Mermaid intégrés</caption>
+      <caption xml:lang="ja">カスタムアシスタントと Mermaid 図の描画に対応したマルチモデルチャット画面</caption>
+      <caption xml:lang="ko">맞춤형 어시스턴트와 렌더링된 Mermaid 다이어그램을 지원하는 멀티모델 대화 공간</caption>
+      <caption xml:lang="zh-Hans">支持自定义助手与 Mermaid 图表渲染的多模型对话工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cherry_ai.CherryStudio/screenshots/02-agent-workspace.png</image>
+      <caption>AI agent workspace creating deliverables with step-by-step tool execution</caption>
+      <caption xml:lang="de">KI-Agenten-Arbeitsbereich beim Erstellen von Präsentationen mit schrittweiser Werkzeugausführung</caption>
+      <caption xml:lang="es">Espacio de agentes de IA creando entregables con ejecución paso a paso de herramientas</caption>
+      <caption xml:lang="fr">Espace d'agents IA produisant des livrables avec suivi étape par étape des outils exécutés</caption>
+      <caption xml:lang="ja">ステップごとのツール実行で成果物を作成する AI エージェントワークスペース</caption>
+      <caption xml:lang="ko">단계별 도구 실행으로 결과물을 완성하는 AI 에이전트 작업 공간</caption>
+      <caption xml:lang="zh-Hans">按步骤调用工具并生成成果文件的 AI 智能体工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cherry_ai.CherryStudio/screenshots/03-knowledge-base.png</image>
+      <caption>Local knowledge base organizing folders, Markdown, PDF, and Office documents with recall testing</caption>
+      <caption xml:lang="de">Lokale Wissensdatenbank für Ordner, Markdown-, PDF- und Office-Dokumente mit Abruftests</caption>
+      <caption xml:lang="es">Base de conocimiento local con carpetas y documentos Markdown, PDF y Office con pruebas de recuperación</caption>
+      <caption xml:lang="fr">Base de connaissances locale organisant dossiers et fichiers Markdown, PDF et Office avec tests de rappel</caption>
+      <caption xml:lang="ja">フォルダや Markdown、PDF、Office 文書を整理しリコールテストも行えるローカルナレッジベース</caption>
+      <caption xml:lang="ko">폴더와 Markdown, PDF, Office 문서를 정리하고 리콜 테스트를 지원하는 로컬 지식 베이스</caption>
+      <caption xml:lang="zh-Hans">整理文件夹与 Markdown、PDF、Office 文档并支持召回测试的本地知识库</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.cherry_ai.CherryStudio/screenshots/04-model-providers.png</image>
+      <caption>Unified model provider hub connecting cloud APIs, Ollama, LM Studio, local models, MCP, and Skills</caption>
+      <caption xml:lang="de">Zentrale Modellanbieter-Verwaltung für Cloud-APIs, Ollama, LM Studio, lokale Modelle, MCP und Skills</caption>
+      <caption xml:lang="es">Centro unificado de proveedores para APIs en la nube, Ollama, LM Studio, modelos locales, MCP y Skills</caption>
+      <caption xml:lang="fr">Hub unifié des fournisseurs de modèles reliant API cloud, Ollama, LM Studio, modèles locaux, MCP et Skills</caption>
+      <caption xml:lang="ja">クラウド API、Ollama、LM Studio、ローカルモデル、MCP、Skills を一元管理できるモデルプロバイダー設定</caption>
+      <caption xml:lang="ko">클라우드 API, Ollama, LM Studio, 로컬 모델, MCP, Skills를 통합 관리하는 모델 공급자 허브</caption>
+      <caption xml:lang="zh-Hans">统一管理云端 API、Ollama、LM Studio、本地模型、MCP 与 Skills 的模型服务配置中心</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+    <internet>first-run</internet>
+  </requires>
+  <releases>
+    <release version="2.2.12" date="2026-12-25">
+      <url type="details">https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.12</url>
+      <description>
+        <ul>
+          <li>Run GGUF chat models locally with hardware-aware recommendations, NPU detection, resumable parallel downloads, and a redesigned Local Models library.</li>
+          <li xml:lang="de">Lokale GGUF-Chat-Modelle mit hardwarebezogenen Empfehlungen, NPU-Erkennung, fortsetzbaren parallelen Downloads und überarbeiteter Bibliothek für lokale Modelle.</li>
+          <li xml:lang="es">Ejecuta modelos de chat GGUF de forma local con recomendaciones según tu hardware, detección de NPU, descargas paralelas reanudables y una biblioteca rediseñada de Modelos Locales.</li>
+          <li xml:lang="fr">Exécution locale de modèles de chat GGUF avec recommandations adaptées au matériel, détection NPU, téléchargements parallèles avec reprise et bibliothèque de modèles locaux repensée.</li>
+          <li xml:lang="ja">ハードウェアに応じた推奨表示、NPU 検出、再開可能な並列ダウンロード、刷新されたローカルモデルライブラリを備え、GGUF チャットモデルのローカル実行に対応しました。</li>
+          <li xml:lang="ko">하드웨어 맞춤 추천, NPU 감지, 이어받기 가능한 병렬 다운로드, 새롭게 단장한 로컬 모델 라이브러리와 함께 GGUF 채팅 모델의 로컬 실행을 지원합니다.</li>
+          <li xml:lang="zh-Hans">支持直接运行本地 GGUF 对话模型，提供硬件适配推荐、NPU 检测、支持断点续传的并行下载以及全新设计的本地模型库。</li>
+          <li>Added independent provider rows in Model Services, Gemini Helium and Hunyuan 4.1 Flash presets, and compact live process groups in conversations.</li>
+          <li xml:lang="de">Unabhängige Anbieterzeilen in den Modelldiensten, Voreinstellungen für Gemini Helium und Hunyuan 4.1 Flash sowie kompakte Live-Prozessgruppen in Unterhaltungen hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron filas independientes por proveedor en Servicios de Modelos, perfiles para Gemini Helium y Hunyuan 4.1 Flash, y grupos compactos de proceso en vivo en las conversaciones.</li>
+          <li xml:lang="fr">Ajout de lignes de fournisseurs indépendantes dans Services de modèles, des profils Gemini Helium et Hunyuan 4.1 Flash, ainsi que de groupes compacts d'exécution en direct dans les discussions.</li>
+          <li xml:lang="ja">モデルサービスでプロバイダーを独立した行として管理できるようになり、Gemini Helium と Hunyuan 4.1 Flash のプリセットおよび会話内のコンパクトなライブ処理グループを追加しました。</li>
+          <li xml:lang="ko">모델 서비스에서 공급자를 독립 행으로 관리할 수 있게 되었고 Gemini Helium과 Hunyuan 4.1 Flash 프리셋 및 대화 내 간결한 실시간 처리 그룹을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">模型服务支持将同预设服务商显示为独立行，新增 Gemini Helium 与 Hunyuan 4.1 Flash 模型预设，并默认以紧凑形式展示对话中的实时处理过程。</li>
+          <li>Improved agent progress commentary, tool timeline file summaries, worktree session defaults, and signed catalog verification for extension tarballs.</li>
+          <li xml:lang="de">Verbesserte Fortschrittskommentare für Agenten, Dateizusammenfassungen in der Werkzeug-Zeitleiste, Worktree-Sitzungsstandards und signierte Katalogprüfung für Erweiterungen.</li>
+          <li xml:lang="es">Mejoras en los comentarios de progreso de agentes, resúmenes de archivos en la línea de tiempo de herramientas, valores predeterminados para sesiones con worktree y verificación firmada del catálogo de extensiones.</li>
+          <li xml:lang="fr">Amélioration des commentaires de progression des agents, des résumés de fichiers dans la chronologie des outils, des réglages par défaut des worktrees et de la vérification signée du catalogue d'extensions.</li>
+          <li xml:lang="ja">エージェントの進行コメント、ツール履歴のファイル要約、worktree セッションの既定設定、拡張機能パッケージの署名済みカタログ検証を強化しました。</li>
+          <li xml:lang="ko">에이전트 진행 설명, 도구 타임라인 파일 요약, worktree 세션 기본값, 확장 기능 패키지의 서명 카탈로그 검증을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">增强了智能体进度说明、工具时间线的文件变更摘要、Git worktree 会话默认设置，以及扩展插件安装前的签名目录校验。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.2.11" date="2026-12-23">
+      <url type="details">https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.11</url>
+      <description>
+        <ul>
+          <li>Added individual controls and per-tool automatic approval for built-in agent tools and skills inside Extensions.</li>
+          <li xml:lang="de">Einzelsteuerungen und automatische Freigaben pro Werkzeug für integrierte Agenten-Werkzeuge und Skills in den Erweiterungen ergänzt.</li>
+          <li xml:lang="es">Se incorporaron controles individuales y aprobación automática por herramienta para herramientas y habilidades integradas de agentes dentro de Extensiones.</li>
+          <li xml:lang="fr">Ajout de contrôles individuels et de l'approbation automatique par outil pour les outils et compétences intégrés des agents dans Extensions.</li>
+          <li xml:lang="ja">拡張機能内で組み込みエージェントツールとスキルを個別に管理し、ツールごとの自動承認を設定できるようになりました。</li>
+          <li xml:lang="ko">확장 기능에서 내장 에이전트 도구와 스킬을 개별 제어하고 도구별 자동 승인을 설정할 수 있도록 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在扩展中心中新增内置智能体工具与技能的细粒度开关，并支持按工具配置自动批准规则。</li>
+          <li>Moved Usage analytics to Settings with unified local agent tracking, per-agent summaries, and CSV or Excel export.</li>
+          <li xml:lang="de">Nutzungsstatistiken in die Einstellungen verschoben, mit einheitlicher lokaler Agenten-Auswertung, Zusammenfassungen pro Agent und CSV- oder Excel-Export.</li>
+          <li xml:lang="es">El análisis de uso se movió a Ajustes con seguimiento unificado de agentes locales, resúmenes por agente y exportación en CSV o Excel.</li>
+          <li xml:lang="fr">Déplacement des statistiques d'utilisation dans les Paramètres avec suivi unifié des agents locaux, résumés par agent et export CSV ou Excel.</li>
+          <li xml:lang="ja">利用状況の分析を設定画面へ統合し、ローカルエージェント利用量の集計、エージェント別サマリー、CSV および Excel エクスポートを追加しました。</li>
+          <li xml:lang="ko">사용량 분석을 설정으로 통합하고 로컬 에이전트 통합 추적, 에이전트별 요약, CSV 및 Excel 내보내기를 지원합니다.</li>
+          <li xml:lang="zh-Hans">将用量统计移至设置页面，整合本地智能体用量汇总、按智能体查看统计以及 CSV 与 Excel 导出。</li>
+          <li>Added Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan, and Kimi K3.2 Flash presets alongside drag-to-reorder pinned models and an Archive view.</li>
+          <li xml:lang="de">Voreinstellungen für Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan und Kimi K3.2 Flash sowie Sortieren angehefteter Modelle per Drag-and-Drop und eine Archiv-Ansicht hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron los perfiles de Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan y Kimi K3.2 Flash, junto con reordenación de modelos fijados mediante arrastre y una vista de Archivo.</li>
+          <li xml:lang="fr">Ajout des profils Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan et Kimi K3.2 Flash, du réordonnancement des modèles épinglés par glisser-déposer et d'une vue Archive.</li>
+          <li xml:lang="ja">Claude Opus 5.6、Sonnet 5.6、Qwen Token Plan、Kimi K3.2 Flash のプリセットに加え、ピン留めモデルのドラッグ並び替えとアーカイブ表示を追加しました。</li>
+          <li xml:lang="ko">Claude Opus 5.6, Sonnet 5.6, Qwen Token Plan, Kimi K3.2 Flash 프리셋과 고정 모델 드래그 정렬 및 보관함 보기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Claude Opus 5.6、Sonnet 5.6、Qwen Token Plan 与 Kimi K3.2 Flash 预设，同时支持拖拽排序置顶模型与归档视图。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.2.10" date="2026-12-21">
+      <url type="details">https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.10</url>
+      <description>
+        <ul>
+          <li>Added an Agent Workbench with dockable file, terminal, and diff review panels alongside isolated Git worktree projects and GitHub PR review.</li>
+          <li xml:lang="de">Agenten-Workbench mit andockbaren Datei-, Terminal- und Diff-Prüfansichten sowie isolierten Git-Worktree-Projekten und GitHub-PR-Prüfung eingeführt.</li>
+          <li xml:lang="es">Se estrenó un banco de trabajo de agentes con paneles acoplables de archivos, terminal y revisión de cambios, además de proyectos aislados con Git worktree y revisión de PR de GitHub.</li>
+          <li xml:lang="fr">Ajout d'un établi d'agents avec panneaux ancrables pour les fichiers, le terminal et la revue des différences, ainsi que des projets isolés par Git worktree et la revue de PR GitHub.</li>
+          <li xml:lang="ja">ファイル、ターミナル、差分レビューのドッキングパネルを備えたエージェントワークベンチ、Git worktree による隔離プロジェクト、GitHub PR レビューを追加しました。</li>
+          <li xml:lang="ko">파일, 터미널, 변경 사항 검토 도킹 패널을 갖춘 에이전트 워크벤치와 격리된 Git worktree 프로젝트 및 GitHub PR 검토 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">推出智能体工作台，支持停靠文件、终端与差异审查面板，并带来隔离的 Git worktree 项目与 GitHub PR 审查能力。</li>
+          <li>Introduced background scheduled tasks with run history, reporting threads, and pause or resume controls.</li>
+          <li xml:lang="de">Geplante Hintergrundaufgaben mit Ausführungsverlauf, Berichts-Threads sowie Pause- und Fortsetzen-Steuerung hinzugefügt.</li>
+          <li xml:lang="es">Se introdujeron tareas programadas en segundo plano con historial de ejecuciones, hilos de informes y controles para pausar o reanudar.</li>
+          <li xml:lang="fr">Lancement des tâches planifiées en arrière-plan avec historique d'exécution, fils de rapport et commandes de pause ou de reprise.</li>
+          <li xml:lang="ja">実行履歴、レポート用スレッド、一時停止と再開の操作を備えたバックグラウンドのスケジュールタスクを導入しました。</li>
+          <li xml:lang="ko">실행 기록, 보고 스레드, 일시 중지 및 재개 제어를 갖춘 백그라운드 예약 작업을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">引入后台定时任务，支持查看运行历史、绑定汇报对话以及随时暂停或恢复执行。</li>
+          <li>Added a unified Extensions Center for Agents, Skills, MCP servers, and plugins along with switchable sidebar and tab navigation.</li>
+          <li xml:lang="de">Zentrales Erweiterungszentrum für Agenten, Skills, MCP-Server und Plugins sowie umschaltbare Seitenleisten- und Tab-Navigation ergänzt.</li>
+          <li xml:lang="es">Se sumó un Centro de Extensiones unificado para Agentes, Skills, servidores MCP y complementos, junto con navegación intercambiable entre barra lateral y pestañas.</li>
+          <li xml:lang="fr">Création d'un Centre d'extensions unifié pour les Agents, Skills, serveurs MCP et plugins, avec navigation commutable entre barre latérale et onglets.</li>
+          <li xml:lang="ja">エージェント、Skills、MCP サーバー、プラグインをまとめて管理できる拡張機能センターと、サイドバー・タブ切り替えナビゲーションを追加しました。</li>
+          <li xml:lang="ko">에이전트, Skills, MCP 서버, 플러그인을 통합 관리하는 확장 기능 센터와 전환 가능한 사이드바 및 탭 탐색을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增统一的扩展中心以管理智能体、Skills、MCP 服务器与插件，同时支持侧边栏与标签页导航自由切换。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

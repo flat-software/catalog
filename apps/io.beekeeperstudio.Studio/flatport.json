@@ -1,0 +1,112 @@
+{
+  "id": "io.beekeeperstudio.Studio",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.beekeeperstudio.Studio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps. Keeps your personal folders private and only accesses the database files and scripts you choose to open.",
+    "why_flatport_i18n": {
+      "de": "Sofort startklar auf Intel-, AMD- und ARM-Computern mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Deine persönlichen Ordner bleiben privat, und die App greift nur auf Datenbankdateien und Skripte zu, die du selbst öffnest.",
+      "es": "Listo para usar en equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps. Mantiene privadas tus carpetas personales y solo accede a los archivos de bases de datos y scripts que decides abrir.",
+      "fr": "Prêt à lancer sur les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps. Vos dossiers personnels restent privés et seuls les fichiers de base de données et scripts que vous ouvrez sont accessibles.",
+      "ja": "Intel・AMD・ARM の各パソコンですぐに使え、モダンなディスプレイでの高精細表示と他のアプリと一緒の自動更新に対応しています。個人フォルダのプライバシーを守り、自分で開いたデータベースファイルやスクリプトのみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 바로 실행할 수 있으며 최신 디스플레이의 선명한 배율 조정과 다른 앱과 함께하는 자동 업데이트를 지원합니다. 개인 폴더는 비공개로 유지되며 직접 연 데이터베이스 파일과 스크립트에만 접근합니다.",
+      "zh-Hans": "在 Intel、AMD 和 ARM 电脑上安装即用，享有现代显示器的清晰缩放以及与其他应用同步的自动更新。保护你的个人文件夹隐私，仅访问你主动打开的数据库文件和脚本。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$9",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Community",
+          "is_free": true,
+          "summary": "Open-source SQL editor and table browser for PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, and more.",
+          "summary_i18n": {
+            "de": "Open-Source-SQL-Editor und Tabellenbrowser für PostgreSQL, MySQL, MariaDB, SQLite, SQL Server und mehr.",
+            "es": "Editor SQL y visor de tablas de código abierto para PostgreSQL, MySQL, MariaDB, SQLite, SQL Server y más.",
+            "fr": "Éditeur SQL et explorateur de tables open source pour PostgreSQL, MySQL, MariaDB, SQLite, SQL Server et plus.",
+            "ja": "PostgreSQL、MySQL、MariaDB、SQLite、SQL Server などに対応するオープンソースの SQL エディタとテーブルビューア。",
+            "ko": "PostgreSQL, MySQL, MariaDB, SQLite, SQL Server 등을 지원하는 오픈소스 SQL 에디터 및 테이블 브라우저.",
+            "zh-Hans": "支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 等数据库的开源 SQL 编辑器与数据表浏览器。"
+          }
+        },
+        {
+          "name": "Indie",
+          "amount": "$9",
+          "period": "month",
+          "summary": "Expanded database support, power tools, unlimited plugins and themes, and lifetime access after 12 months.",
+          "summary_i18n": {
+            "de": "Erweiterte Datenbankunterstützung, Profi-Werkzeuge, unbegrenzte Plugins und Themes sowie dauerhafter Zugang nach 12 Monaten.",
+            "es": "Soporte ampliado de bases de datos, herramientas avanzadas, plugins y temas ilimitados, y acceso perpetuo tras 12 meses.",
+            "fr": "Prise en charge étendue de bases de données, outils avancés, plugins et thèmes illimités, et accès perpétuel après 12 mois.",
+            "ja": "対応データベースの拡張、高機能ツール、無制限のプラグインとテーマ、12か月継続後の永続ライセンス。",
+            "ko": "확장된 데이터베이스 지원, 고급 도구, 무제한 플러그인과 테마, 12개월 구독 후 영구 라이선스 제공.",
+            "zh-Hans": "更广泛的数据库支持、效率工具、无限插件与主题，订阅满 12 个月可享永久使用权。"
+          },
+          "prices": {
+            "USD": "$9"
+          }
+        },
+        {
+          "name": "Professional",
+          "amount": "$14",
+          "period": "month",
+          "summary": "All features unlocked across multiple devices, including AI Shell and email support.",
+          "summary_i18n": {
+            "de": "Alle Funktionen auf mehreren Geräten freigeschaltet, inklusive AI Shell und E-Mail-Support.",
+            "es": "Todas las funciones desbloqueadas en varios dispositivos, incluyendo AI Shell y soporte por correo.",
+            "fr": "Toutes les fonctionnalités débloquées sur plusieurs appareils, incluant AI Shell et assistance par e-mail.",
+            "ja": "AI Shell やメールサポートを含め、複数デバイスですべての機能を利用可能。",
+            "ko": "AI Shell과 이메일 지원을 포함해 여러 기기에서 모든 기능 잠금 해제.",
+            "zh-Hans": "在多台设备上解锁全部功能，包含 AI Shell 与电子邮件技术支持。"
+          },
+          "prices": {
+            "USD": "$14"
+          }
+        },
+        {
+          "name": "Business",
+          "amount": "$18",
+          "period": "month",
+          "summary": "Adds Snowflake support, Entra, IAM, and Kerberos authentication, air-gapped licensing, and priority support.",
+          "summary_i18n": {
+            "de": "Zusätzlich Snowflake-Unterstützung, Entra-, IAM- und Kerberos-Authentifizierung, Offline-Lizenzen und Prioritäts-Support.",
+            "es": "Añade soporte para Snowflake, autenticación Entra, IAM y Kerberos, licencias sin conexión y soporte prioritario.",
+            "fr": "Ajoute la prise en charge de Snowflake, l'authentification Entra, IAM et Kerberos, le mode hors ligne et le support prioritaire.",
+            "ja": "Snowflake 対応、Entra・IAM・Kerberos 認証、オフライン環境ライセンス、優先サポートを追加。",
+            "ko": "Snowflake 지원, Entra, IAM 및 Kerberos 인증, 오프라인 환경 라이선스, 우선 지원 추가.",
+            "zh-Hans": "新增 Snowflake 支持、Entra、IAM 与 Kerberos 身份认证、离线环境授权与优先支持。"
+          },
+          "prices": {
+            "USD": "$18"
+          }
+        }
+      ],
+      "url": "https://www.beekeeperstudio.io/pricing/"
+    },
+    "screenshots": [
+      "screenshots/01-sql-editor.png",
+      "screenshots/02-table-json-viewer.png",
+      "screenshots/03-erd-schema-viewer.png",
+      "screenshots/04-ai-shell.png"
+    ]
+  }
+}

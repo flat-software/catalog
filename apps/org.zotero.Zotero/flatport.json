@@ -1,0 +1,37 @@
+{
+  "id": "org.zotero.Zotero",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.zotero.Zotero.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Repackages official Zotero releases for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Keeps your research library isolated and only accesses external files you choose to open.",
+    "screenshots": [
+      "screenshots/01-library-light.png",
+      "screenshots/02-reader-light.png",
+      "screenshots/03-library-dark.png",
+      "screenshots/04-reader-dark.png"
+    ],
+    "why_flatport_i18n": {
+      "de": "Verpackt offizielle Zotero-Versionen für Intel-, AMD- und ARM-Computer mit scharfer Skalierung auf modernen Displays und automatischen Updates. Hält deine Forschungsbibliothek isoliert und greift nur auf externe Dateien zu, die du gezielt öffnest.",
+      "es": "Empaqueta las versiones oficiales de Zotero para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Mantiene tu biblioteca de investigación aislada y solo accede a los archivos externos que eliges abrir.",
+      "fr": "Empaquette les versions officielles de Zotero pour ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques. Garde votre bibliothèque de recherche isolée et n'accède qu'aux fichiers externes que vous choisissez d'ouvrir.",
+      "ja": "Intel、AMD、ARM の各パソコン向けに公式 Zotero リリースを収録し、モダンなディスプレイでの鮮明な表示と自動アップデートに対応します。研究ライブラリを分離して保護し、あなたが選択して開いた外部ファイルのみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터용 공식 Zotero 릴리스를 최신 디스플레이의 선명한 배율과 자동 업데이트와 함께 제공합니다. 연구 라이브러리를 안전하게 격리하고 사용자가 직접 선택한 외부 파일에만 접근합니다.",
+      "zh-Hans": "面向 Intel、AMD 和 ARM 电脑重新打包官方 Zotero 发行版，提供现代显示器上的清晰缩放与自动更新。独立隔离你的研究文献库，仅访问你主动选择打开的外部文件。"
+    }
+  }
+}
