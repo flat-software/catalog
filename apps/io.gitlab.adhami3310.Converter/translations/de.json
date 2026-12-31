@@ -1,0 +1,35 @@
+{
+  "summary": "Bilder in einer klaren Offline-Desktop-App konvertieren, skalieren und im Stapel verarbeiten",
+  "description": [
+    "Switcheroo macht das Konvertieren und Vorbereiten von Bildern schnell und mühelos. Ziehe Dateien direkt ins Fenster oder füge sie aus der Zwischenablage ein, um zwischen PNG, JPEG, WebP, AVIF, HEIC, HEIF, JPEG XL, TIFF, BMP, GIF, ICO, DDS, SVG und PDF zu wechseln.",
+    "Passe jeden Export präzise an, mit visueller Qualitätsregelung, individueller Hintergrundfarbe für transparente Ebenen, Skalierung nach Prozent oder exakten Pixeln samt Seitenverhältnis-Sperre sowie einem eigenen Pixel-Art-Modus. Außerdem lassen sich EXIF-Metadaten vor dem Teilen entfernen und die DPI für Vektor- und PDF-Vorlagen festlegen.",
+    "Wandle einzelne Fotos um oder verarbeite ganze Sammlungen gleichzeitig per paralleler Stapelverarbeitung. Exportiere mehrere Bilder gesammelt als ZIP-Archiv, füge sie zu einem mehrseitigen PDF zusammen oder zerlege animierte GIF- und WebP-Dateien in Einzelbilder, vollständig offline."
+  ],
+  "captions": [
+    "Hochauflösende Bilder mit Qualitäts-, Größen- und Metadaten-Optionen konvertieren",
+    "Mehrere Bilder im dunklen Design im Stapel in AVIF umwandeln und als ZIP speichern",
+    "Pixel-Art sauber skalieren und mehrere Bilder zu einem mehrseitigen PDF verbinden",
+    "Aus 13 Exportformaten wählen, darunter AVIF, HEIC, JPEG XL, PNG, PDF und WebP"
+  ],
+  "releases": {
+    "2.6.0": [
+      "• Option zum Entfernen von EXIF- und anderen eingebetteten Metadaten beim Konvertieren hinzugefügt.",
+      "• Fehler behoben, durch den Stapelkonvertierungen nacheinander statt gleichzeitig ausgeführt wurden.",
+      "• Plattformabhängigkeiten und Bildcodecs aktualisiert."
+    ],
+    "2.5.2": [
+      "• Absturz bei der Erkennung von Sandbox-Umgebungen auf Systemen ohne Container-Isolation behoben."
+    ],
+    "2.5.1": [
+      "• Fehlerhafte Verfügbarkeitsprüfung für Ghostscript beim Konvertieren von PDF-Dateien korrigiert."
+    ],
+    "2.5.0": [
+      "• Zugrunde liegende Systembibliotheken aktualisiert und gebündelte Abhängigkeiten vereinfacht."
+    ],
+    "2.4.0": [
+      "• Unterstützung für animierte HEIC- und HEIF-Bilder ergänzt und unnötige Alphakanäle vermieden.",
+      "• Benennung bei Stapelkonvertierungen, Umgang mit doppelten Dateien und Fehlerbehandlung beim Ablegen nicht unterstützter Formate verbessert.",
+      "• Versteckte Formatbeschränkungen entfernt, damit alle unterstützten Formate sofort sichtbar sind."
+    ]
+  }
+}

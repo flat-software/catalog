@@ -1,0 +1,37 @@
+{
+  "id": "io.github.alainm23.planify",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.alainm23.planify.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-project-light.png",
+      "screenshots/02-task-details-dark.png",
+      "screenshots/03-today-dark.png",
+      "screenshots/04-scheduled-dark.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern displays, automatic updates, and strict privacy that keeps your personal folders off-limits.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung auf modernen Bildschirmen, automatischen Updates und strengem Datenschutz ohne Zugriff auf persönliche Ordner.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas, actualizaciones automáticas y privacidad estricta que mantiene protegidas tus carpetas personales.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM, avec une mise à l'échelle nette sur les écrans modernes, des mises à jour automatiques et une confidentialité stricte qui protège vos dossiers personnels.",
+      "ja": "Intel、AMD、ARM 向けにソースから構築され、最新ディスプレイでの鮮明な表示、自動アップデート、個人フォルダにアクセスしない高いプライバシー保護を備えています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 최신 디스플레이의 선명한 배율 조정과 자동 업데이트, 개인 폴더에 접근하지 않는 엄격한 개인정보 보호를 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代显示器的清晰缩放、自动更新以及不访问个人文件夹的严格隐私保护。"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "de.haeckerfelix.Shortwave",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "de.haeckerfelix.Shortwave.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "music-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-library.png",
+      "screenshots/02-browse.png",
+      "screenshots/03-station-details.png",
+      "screenshots/04-cast-devices.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern Wayland displays, automatic updates, and access limited to your Music folder for saving recorded tracks.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit flüssiger Skalierung auf modernen Wayland-Bildschirmen, automatischen Updates und Zugriff begrenzt auf deinen Musikordner zum Speichern aufgenommener Titel.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas Wayland modernas, actualizaciones automáticas y acceso limitado a tu carpeta de Música para guardar pistas grabadas.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec mise à l'échelle nette sur les écrans Wayland modernes, mises à jour automatiques et accès limité à votre dossier Musique pour enregistrer les morceaux.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、モダンな Wayland ディスプレイでの滑らかなスケーリング、自動アップデート、録音トラックの保存に必要なミュージックフォルダのみへのアクセスを備えています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 최신 Wayland 디스플레이의 매끄러운 스케일링, 자동 업데이트, 녹음된 트랙 저장을 위한 음악 폴더로 제한된 접근 권한을 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代 Wayland 显示器的流畅缩放、自动更新，并将文件权限限制在音乐文件夹内用于保存录制的曲目。"
+    }
+  }
+}

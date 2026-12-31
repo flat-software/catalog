@@ -1,0 +1,44 @@
+{
+  "summary": "Moderner Matrix-Messenger für GNOME mit Ende-zu-Ende-Verschlüsselung",
+  "description": [
+    "Fractal ist eine Matrix-Messaging-App für GNOME, geschrieben in Rust mit GTK4 und Libadwaita. Entwickelt für alltägliche Privatgespräche ebenso wie für große Community-Räume, bleibt die anpassungsfähige Oberfläche auf breiten Desktops und kompakten Bildschirmen gleichermaßen schnell und angenehm.",
+    "Entdecke öffentliche Räume, bitte um Einladungen in geschlossene Bereiche und schreibe mit reichhaltiger Markdown- und HTML-Formatierung, Codeblöcken mit Syntaxhervorhebung, Antworten, Emoji-Reaktionen, Lesebestätigungen und Tipp-Anzeigen. Teile Dateien, Fotos, Videos, Audioclips und deinen aktuellen Standort direkt im Chatverlauf.",
+    "Schütze Unterhaltungen mit integrierter Ende-zu-Ende-Verschlüsselung, gegenseitiger Signierung, Kontowiederherstellungsschlüsseln und Geräteprüfung per QR-Code. Melde dich gleichzeitig bei mehreren Matrix-Konten per Passwort oder OAuth 2.0 Single Sign-On an und steuere Medienvorschauen pro Raum für einen ruhigen, privaten Feed."
+  ],
+  "captions": [
+    "Matrix-Raum mit eingebetteten Fotos, Emoji-Reaktionen und anpassungsfähigen GNOME-Akzentfarben",
+    "Darstellung von HTML und Markdown mit verschachtelten Listen, Erwähnungen, Spoilern und Codeblöcken",
+    "Datenschutzfreundliche Blurhash-Medienvorschauen und gruppierte Raumaktivitäten",
+    "Kontosicherheit mit verifizierter kryptografischer Identität und synchronisierter Schlüsselwiederherstellung"
+  ],
+  "releases": {
+    "14.4": [
+      "• Sicherheitsupdates für zugrunde liegende Abhängigkeiten gebündelt, um Matrix-Nachrichten und Verschlüsselung sicher und zuverlässig zu halten."
+    ],
+    "14.3": [
+      "• Rust- und Matrix-Abhängigkeiten auf die neuesten Sicherheitskorrekturen aktualisiert."
+    ],
+    "14.2": [
+      "• Aktuelle Sicherheitskorrekturen in den enthaltenen Abhängigkeiten integriert."
+    ],
+    "14.1": [
+      "• Fehler behoben, der das Ändern des Anzeigenamens in den Kontoeinstellungen auf einigen Matrix-Servern verhinderte."
+    ],
+    "14": [
+      "• Anrufraum-Symbole in der Seitenleiste, Darstellung von Anrufen im Verlauf und Benachrichtigungen bei eingehenden Anrufen hinzugefügt.",
+      "• Raumfilter in der Seitenleiste mit direktem Öffnen per Eingabetaste, klarem Leerzustand und schnellerer Raumliste für große Konten verbessert.",
+      "• Systemhinweise und nicht entschlüsselbare Ereignisse optisch klar von regulären Chatnachrichten abgehoben.",
+      "• Single Sign-On rund um OAuth 2.0 vereinfacht und das Anhängen von Dateien oder Standorten beim Bearbeiten oder Antworten deaktiviert."
+    ],
+    "13": [
+      "• Neuer Audioplayer mit verzögertem Laden, interaktiver Wellenform und Fokus auf jeweils eine aktive Wiedergabe eingeführt.",
+      "• Klicks auf Avatare von Absendern öffnen nun direkt das Benutzerprofil für eine einfachere Bedienung.",
+      "• GNOME-Dokument- und Monospace-Schriftarten für Nachrichten übernommen und die meisten Oberflächenvorlagen auf Blueprint umgestellt."
+    ],
+    "12": [
+      "• Unterstützung zum Anfordern von Raumeinladungen (Anklopfen) und für Ersteller-Berechtigungen der Matrix-Raumversion 12 hinzugefügt.",
+      "• Aktion Als ungelesen markieren im Kontextmenü, Aktivitätsanzeigen für eingeklappte Bereiche und Erwähnungen per Klick auf Absendernamen ergänzt.",
+      "• Sicherheitseinstellungen zum Ausblenden von Medienvorschauen und Einladungs-Avataren werden nun zwischen Matrix-Clients synchronisiert."
+    ]
+  }
+}

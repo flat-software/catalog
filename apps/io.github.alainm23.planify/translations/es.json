@@ -1,0 +1,39 @@
+{
+  "summary": "Gestor de tareas moderno con listas locales y sincronización con Todoist, Nextcloud y CalDAV",
+  "description": [
+    "Planify es un gestor de tareas nativo pensado para organizar proyectos personales, rutinas diarias y trabajo compartido sin distracciones. Guarda todo en local en tu equipo o sincroniza entre dispositivos con Todoist, Nextcloud, Nextcloud Deck y servidores CalDAV estándar como Radicale y Baïkal.",
+    "Organiza tu día en las vistas Hoy y Programado, que muestran los eventos del calendario del escritorio junto a tus tareas. Agrupa elementos con secciones, subtareas, etiquetas con colores personalizados, prioridades y descripciones en Markdown, o alterna entre vista de lista y tablero Kanban en cualquier proyecto.",
+    "Captura tareas al instante con fechas en lenguaje natural, repeticiones, plazos, archivos adjuntos y múltiples recordatorios por tarea. Abre proyectos o filtros en ventanas independientes, revisa el historial de cambios detallado y sigue trabajando sin conexión con sincronización automática al reconectar."
+  ],
+  "captions": [
+    "Vista de lista de proyecto con secciones plegables, fechas de vencimiento y filtros laterales en modo claro",
+    "Tablero Kanban e inspector de tareas con propiedades, etiquetas, recordatorios, subtareas y adjuntos en modo oscuro",
+    "Vista Hoy que combina eventos del calendario del escritorio con tareas vencidas y pendientes",
+    "Línea temporal Programado con próximos eventos y tareas organizados por día y mes"
+  ],
+  "releases": {
+    "4.22.1": [
+      "• Aceleración notable al ordenar tareas por nombre en listas extensas.",
+      "• Se conservó el ancho mínimo de la ventana con texto grande y se pulieron menús, descripciones emergentes y atajos.",
+      "• Se corrigieron problemas de sincronización de Todoist con secciones sin conexión, secciones abiertas que se plegaban y proyectos eliminados.",
+      "• Se corrigieron registros duplicados de recordatorios en la base de datos e importaciones de plazos de solo fecha en CalDAV."
+    ],
+    "4.22.0": [
+      "• Se añadió soporte multiventana para abrir Hoy, Programado, filtros, etiquetas y proyectos en ventanas independientes.",
+      "• Nuevos atajos de teclado para selección múltiple, deshacer eliminación y mover tareas enfocadas, además de colores personalizados para proyectos, etiquetas y secciones.",
+      "• Sincronización de plazos con CalDAV y Nextcloud y actualización inmediata para tareas creadas desde la línea de comandos.",
+      "• Rediseño de los filtros laterales, el historial de cambios y las preferencias de apariencia, con mejor diseño en ventanas estrechas y menor uso de memoria."
+    ],
+    "4.21.3": [
+      "• Se añadió la exclusión de etiquetas al filtrar por etiquetas y se mejoraron la ubicación al duplicar tareas y la detección de fechas.",
+      "• Se corrigió la mezcla de datos al restaurar copias de seguridad y los cierres inesperados tras borrar todos los datos.",
+      "• Se corrigieron los recordatorios vencidos mientras el equipo estaba suspendido para que aparezcan de inmediato al despertar."
+    ],
+    "4.21.0": [
+      "• Soporte completo sin conexión para CalDAV, Nextcloud y Nextcloud Deck junto con autenticación mediante certificados de cliente (mTLS).",
+      "• Los archivos adjuntos ahora se copian en el almacenamiento local de la aplicación para seguir abriéndose aunque se mueva el archivo original.",
+      "• Se añadieron ordenación por plazo, edición masiva de plazos, avance automático de plazos recurrentes y espera ante límites de Todoist.",
+      "• Menor consumo de memoria en vistas, calendarios y copias de seguridad, además de numerosas correcciones de sincronización e interfaz."
+    ]
+  }
+}
