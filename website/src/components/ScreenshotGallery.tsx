@@ -247,12 +247,13 @@ const CaptionBar = tiwi.div`
 `;
 
 const ThumbStrip = tiwi.div`
-  mt-3
+  mt-2.5
   flex
   gap-2
   overflow-x-auto
-  p-1
-  -mx-1
+  p-1.5
+  -mx-1.5
+  scroll-px-1.5
   [scrollbar-width:thin]
 `;
 
