@@ -470,8 +470,19 @@ export const CatalogView: FC<CatalogViewProps> = ({
     [updateSearch, localeOnly],
   );
   const setSortBy = useCallback(
-    (value: SortOption) => updateSearch({sort: value === "featured" ? undefined : value}),
-    [updateSearch],
+    (value: SortOption) => {
+      const nextSort = value === "featured" ? undefined : value;
+      if (showHero && nextSort) {
+        const next = cleanCatalogSearch({...cleanSearch, sort: nextSort});
+        void navigate({
+          to: "/browse",
+          search: next,
+        });
+        return;
+      }
+      updateSearch({sort: nextSort});
+    },
+    [showHero, cleanSearch, navigate, updateSearch],
   );
 
   const hasInstallStats = useMemo(
