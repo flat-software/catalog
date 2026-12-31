@@ -83,7 +83,9 @@ SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = 
     ),
     (
         re.compile(r"^--device=all$"),
-        {"direct-camera-v4l2", "usb-license-dongle", "gpu-hardware-access"},
+        # Terminal emulators using org.freedesktop.Flatpak (HostCommand) also need the host
+        # /dev/pts namespace (--device=all) so ttyname(3), tty(1), ps(1), and gpg work.
+        {"direct-camera-v4l2", "usb-license-dongle", "gpu-hardware-access", "host-command-access"},
         "broad device access (--device=all)",
     ),
     (
@@ -790,6 +792,7 @@ org.freedesktop.Flatpak=talk
     assert check_permissions_against_policy("org.example.Test", host_cmd_only, fake_app_meta)
     disclosed_host_cmd = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["host-command-access"]}}
     assert not check_permissions_against_policy("org.example.Test", host_cmd_only, disclosed_host_cmd)
+    assert not check_permissions_against_policy("org.example.Test", host_cmd_only + ["--device=all"], disclosed_host_cmd)
 
     # 4. OSTree listing parsing & Electron candidate selection (e.g., org.flatport.Select layout)
     sample_ls_lines = [

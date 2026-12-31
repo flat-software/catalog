@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mitchellh.ghostty</id>
+  <launchable type="desktop-id">com.mitchellh.ghostty.desktop</launchable>
+  <name>Ghostty</name>
+  <summary>Fast, native, GPU-accelerated terminal emulator</summary>
+  <summary xml:lang="de">Schneller, nativer Terminal-Emulator mit GPU-Beschleunigung</summary>
+  <summary xml:lang="es">Emulador de terminal rápido, nativo y acelerado por GPU</summary>
+  <summary xml:lang="fr">Émulateur de terminal rapide, natif et accéléré par le GPU</summary>
+  <summary xml:lang="ja">高速でネイティブなGPUアクセラレーション対応ターミナルエミュレータ</summary>
+  <summary xml:lang="ko">빠르고 네이티브한 GPU 가속 터미널 에뮬레이터</summary>
+  <summary xml:lang="zh-Hans">快速、原生的 GPU 加速终端模拟器</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="com.mitchellh">
+    <name>Mitchell Hashimoto</name>
+  </developer>
+  <url type="homepage">https://ghostty.org</url>
+  <url type="help">https://ghostty.org/docs</url>
+  <url type="bugtracker">https://github.com/ghostty-org/ghostty/discussions</url>
+  <url type="contact">https://ghostty.org/docs/help</url>
+  <url type="contribute">https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md</url>
+  <url type="translate">https://github.com/ghostty-org/ghostty/blob/main/po/README_TRANSLATORS.md</url>
+  <url type="vcs-browser">https://github.com/ghostty-org/ghostty</url>
+  <description>
+    <p>Ghostty is a fast, feature-rich terminal emulator built with a native Linux desktop interface. Instead of forcing a choice between speed, modern capabilities, and native integration, Ghostty delivers all three out of the box.</p>
+    <p>A dedicated GPU-accelerated rendering pipeline keeps text, ligatures, emoji, and box-drawing characters razor-sharp even under fractional display scaling. Built-in tabs, draggable split panes, a searchable command palette, scrollback search, and hundreds of ready-to-use color themes make daily terminal work effortless.</p>
+    <p>Ghostty supports full Kitty graphics animations and image placement, advanced clipboard handling, automatic shell integration for Bash, Zsh, Fish, Elvish, and Nushell, and seamless remote SSH sessions with zero manual terminfo setup.</p>
+    <p xml:lang="de">Ghostty ist ein schneller, funktionsreicher Terminal-Emulator mit nativer Linux-Desktop-Oberfläche. Statt zwischen Geschwindigkeit, modernen Funktionen und nativer Integration wählen zu müssen, bietet Ghostty alles drei direkt ab Werk.</p>
+    <p xml:lang="de">Eine eigene GPU-beschleunigte Rendering-Pipeline hält Schrift, Ligaturen, Emojis und Rahmenzeichen auch bei gebrochener Anzeigeskalierung gestochen scharf. Integrierte Tabs, per Drag-and-Drop verschiebbare Split-Ansichten, eine durchsuchbare Befehlspalette, Verlaufssuche und hunderte einsatzbereite Farbschemata machen die tägliche Arbeit im Terminal mühelos.</p>
+    <p xml:lang="de">Ghostty unterstützt das vollständige Kitty-Grafikprotokoll mit Animationen und Bildplatzierung, erweiterte Zwischenablage-Funktionen, automatische Shell-Integration für Bash, Zsh, Fish, Elvish und Nushell sowie reibungslose SSH-Sitzungen ohne manuelle Terminfo-Einrichtung.</p>
+    <p xml:lang="es">Ghostty es un emulador de terminal rápido y completo con una interfaz nativa para el escritorio Linux. En lugar de obligarte a elegir entre velocidad, funciones modernas e integración nativa, Ghostty ofrece las tres desde el primer momento.</p>
+    <p xml:lang="es">Su motor de renderizado dedicado con aceleración por GPU mantiene el texto, las ligaduras, los emojis y los caracteres de dibujo de cuadros nítidos incluso con escalado fraccional de pantalla. Las pestañas integradas, los paneles divididos arrastrables, la paleta de comandos con búsqueda, la búsqueda en el historial y cientos de temas de color facilitan el trabajo diario.</p>
+    <p xml:lang="es">Ghostty incluye compatibilidad completa con animaciones e imágenes del protocolo gráfico de Kitty, portapapeles enriquecido, integración automática con Bash, Zsh, Fish, Elvish y Nushell, y sesiones SSH remotas sin configuración manual de terminfo.</p>
+    <p xml:lang="fr">Ghostty est un émulateur de terminal rapide et complet doté d'une interface native pour le bureau Linux. Plutôt que de vous faire choisir entre vitesse, fonctionnalités modernes et intégration native, Ghostty réunit les trois dès l'ouverture.</p>
+    <p xml:lang="fr">Son moteur de rendu dédié accéléré par le GPU garde le texte, les ligatures, les émojis et les caractères semi-graphiques d'une netteté exemplaire, même avec une mise à l'échelle fractionnaire. Onglets intégrés, volets scindés déplaçables par glisser-déposer, palette de commandes, recherche dans l'historique et centaines de thèmes de couleurs simplifient le travail quotidien.</p>
+    <p xml:lang="fr">Ghostty prend en charge l'intégralité du protocole graphique Kitty avec animations et placement d'images, le presse-papiers enrichi, l'intégration automatique pour Bash, Zsh, Fish, Elvish et Nushell, ainsi que des sessions SSH distantes sans réglage manuel de terminfo.</p>
+    <p xml:lang="ja">Ghosttyは、Linuxデスクトップに自然に溶け込むネイティブUIを備えた高速で多機能なターミナルエミュレータです。速度、最新機能、ネイティブ統合のいずれかを妥協することなく、最初からすべてを高い水準で提供します。</p>
+    <p xml:lang="ja">専用のGPUアクセラレーション描画パイプラインにより、小数倍率スケーリング環境でも文字やリガチャ、絵文字、罫線がくっきりと表示されます。タブ、ドラッグ＆ドロップ対応の分割ペイン、コマンドパレット、スクロールバック検索、数百種類のカラーテーマを標準搭載しています。</p>
+    <p xml:lang="ja">Kittyグラフィックスプロトコルのアニメーションや相対配置に完全対応し、リッチクリップボード、Bash・Zsh・Fish・Elvish・Nushell向けの自動シェル統合、手動設定なしで使えるSSH連携も備えています。</p>
+    <p xml:lang="ko">Ghostty는 네이티브 Linux 데스크톱 인터페이스를 갖춘 빠르고 다재다능한 터미널 에뮬레이터입니다. 속도, 최신 기능, 네이티브 통합 중 하나를 포기하지 않고 세 가지를 모두 기본으로 제공합니다.</p>
+    <p xml:lang="ko">전용 GPU 가속 렌더링 파이프라인 덕분에 소수점 배율 조정 환경에서도 텍스트, 합자, 이모지, 선 그리기 문자가 선명하게 표시됩니다. 기본 탭, 드래그 앤 드롭으로 재배치할 수 있는 분할 창, 명령 팔레트, 스크롤백 검색, 수백 가지 색상 테마로 일상적인 터미널 작업을 매끄럽게 처리할 수 있습니다.</p>
+    <p xml:lang="ko">Kitty 그래픽 프로토콜의 애니메이션과 상대 배치, 리치 클립보드, Bash, Zsh, Fish, Elvish, Nushell 자동 셸 통합, 별도 terminfo 설정 없는 원격 SSH 세션까지 폭넓게 지원합니다.</p>
+    <p xml:lang="zh-Hans">Ghostty 是一款兼具速度、现代功能与原生 Linux 桌面界面的终端模拟器。你无需在性能、特性和系统融入感之间妥协，开箱即可同时获得三者。</p>
+    <p xml:lang="zh-Hans">专用 GPU 加速渲染管线让文字、连字、表情符号和制表符在小数倍率缩放下依然清晰锐利。内置标签页、可拖拽重排的分屏窗格、可搜索命令面板、回滚历史搜索以及数百款现成配色方案，让日常终端工作顺手高效。</p>
+    <p xml:lang="zh-Hans">Ghostty 完整支持 Kitty 图形协议动画与相对定位、富文本与图片剪贴板，支持 Bash、Zsh、Fish、Elvish 与 Nushell 自动 Shell 集成，并提供免手动配置 terminfo 的流畅远程 SSH 体验。</p>
+  </description>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <keywords>
+    <keyword>terminal</keyword>
+    <keyword>shell</keyword>
+    <keyword>console</keyword>
+    <keyword>command line</keyword>
+    <keyword>tty</keyword>
+    <keyword>ghostty</keyword>
+  </keywords>
+  <languages>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>eu</lang>
+    <lang>fr</lang>
+    <lang>ga</lang>
+    <lang>he</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kk</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mk</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sr</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.mitchellh.ghostty/screenshots/screenshot1.png</image>
+      <caption>Native Linux desktop window with crisp typography and true-color rendering</caption>
+      <caption xml:lang="de">Natives Linux-Desktop-Fenster mit scharfer Typografie und Echtfarben-Darstellung</caption>
+      <caption xml:lang="es">Ventana nativa de escritorio Linux con tipografía nítida y renderizado en color real</caption>
+      <caption xml:lang="fr">Fenêtre de bureau Linux native avec typographie nette et rendu en couleurs vraies</caption>
+      <caption xml:lang="ja">鮮明なタイポグラフィとトゥルーカラー描画を備えたネイティブLinuxウィンドウ</caption>
+      <caption xml:lang="ko">선명한 타이포그래피와 트루컬러 렌더링을 보여주는 네이티브 Linux 데스크톱 창</caption>
+      <caption xml:lang="zh-Hans">拥有清晰字体排印与真彩色渲染的原生 Linux 桌面窗口</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.mitchellh.ghostty/screenshots/screenshot2.png</image>
+      <caption>Built-in command palette for searching actions and keyboard shortcuts</caption>
+      <caption xml:lang="de">Integrierte Befehlspalette zum Durchsuchen von Aktionen und Tastenkürzeln</caption>
+      <caption xml:lang="es">Paleta de comandos integrada para buscar acciones y atajos de teclado</caption>
+      <caption xml:lang="fr">Palette de commandes intégrée pour rechercher des actions et des raccourcis clavier</caption>
+      <caption xml:lang="ja">アクションやキーボードショートカットを素早く探せる内蔵コマンドパレット</caption>
+      <caption xml:lang="ko">동작과 키보드 단축키를 빠르게 검색할 수 있는 내장 명령 팔레트</caption>
+      <caption xml:lang="zh-Hans">用于快速搜索操作与键盘快捷键的内置命令面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.mitchellh.ghostty/screenshots/screenshot3.png</image>
+      <caption>Interactive scrollback search with highlighted matches inside the terminal</caption>
+      <caption xml:lang="de">Interaktive Verlaufssuche mit hervorgehobenen Treffern direkt im Terminal</caption>
+      <caption xml:lang="es">Búsqueda interactiva en el historial con coincidencias resaltadas en la terminal</caption>
+      <caption xml:lang="fr">Recherche interactive dans l'historique avec résultats mis en évidence dans le terminal</caption>
+      <caption xml:lang="ja">ターミナル内で一致箇所を強調表示するインタラクティブなスクロールバック検索</caption>
+      <caption xml:lang="ko">터미널 내부에서 일치 항목을 강조 표시하는 대화형 스크롤백 검색</caption>
+      <caption xml:lang="zh-Hans">在终端内高亮匹配结果的交互式回滚历史搜索</caption>
+    </screenshot>
+  </screenshots>
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </recommends>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.4.0" date="2026-10-27">
+      <url type="details">https://ghostty.org/docs/install/release-notes/1-4-0</url>
+      <description>
+        <ul>
+          <li>Added transparent scrollback compression that cuts idle history memory use by 70% to 90% and raises the default scrollback limit to 50 MB.</li>
+          <li xml:lang="de">Transparente Verlaufskomprimierung hinzugefügt, die den Speicherbedarf inaktiver Historie um 70 % bis 90 % senkt und das Standardlimit auf 50 MB erhöht.</li>
+          <li xml:lang="es">Compresión transparente del historial que reduce entre un 70 % y un 90 % el uso de memoria inactiva y amplía el límite predeterminado a 50 MB.</li>
+          <li xml:lang="fr">Ajout de la compression transparente de l'historique, réduisant de 70 % à 90 % la mémoire des pages inactives et portant la limite par défaut à 50 Mo.</li>
+          <li xml:lang="ja">非表示のスクロールバック履歴を自動圧縮し、メモリ使用量を70%〜90%削減するとともに既定の上限を50 MBへ引き上げました。</li>
+          <li xml:lang="ko">보이지 않는 스크롤백 기록을 투명하게 압축해 메모리 사용량을 70%에서 90%까지 줄이고 기본 스크롤백 한도를 50MB로 늘렸습니다.</li>
+          <li xml:lang="zh-Hans">新增透明回滚历史压缩功能，将闲置历史内存占用降低 70% 至 90%，并将默认回滚上限提升至 50 MB。</li>
+          <li>Completed full Kitty graphics protocol support with animated images, relative placements, faster image parsing, and Kitty rich clipboard support.</li>
+          <li xml:lang="de">Vollständige Unterstützung für das Kitty-Grafikprotokoll mit animierten Bildern, relativer Positionierung, schnellerem Bild-Parsing und erweiterter Kitty-Zwischenablage ergänzt.</li>
+          <li xml:lang="es">Soporte completo del protocolo gráfico de Kitty con imágenes animadas, ubicaciones relativas, análisis de imágenes más rápido y portapapeles enriquecido de Kitty.</li>
+          <li xml:lang="fr">Prise en charge complète du protocole graphique Kitty avec images animées, placements relatifs, décodage plus rapide et protocole de presse-papiers enrichi Kitty.</li>
+          <li xml:lang="ja">アニメーション画像、相対配置、高速化された画像解析、Kittyクリップボードプロトコルを含むKittyグラフィックス仕様に完全対応しました。</li>
+          <li xml:lang="ko">애니메이션 이미지, 상대 배치, 더 빨라진 이미지 파싱, Kitty 리치 클립보드를 포함한 Kitty 그래픽 프로토콜을 완벽하게 지원합니다.</li>
+          <li xml:lang="zh-Hans">完整实现 Kitty 图形协议，支持动画图片、相对定位、更快的图像解析以及 Kitty 富剪贴板协议。</li>
+          <li>Introduced a new triple-buffered OpenGL renderer for sharper text under fractional display scaling, plus drag-and-drop split pane reordering.</li>
+          <li xml:lang="de">Neuer dreifach gepufferter OpenGL-Renderer für schärfere Schrift bei gebrochener Anzeigeskalierung sowie Neuanordnung geteilter Bereiche per Drag-and-Drop eingeführt.</li>
+          <li xml:lang="es">Nuevo renderizador OpenGL con triple búfer para texto más nítido con escalado fraccional de pantalla y reorganización de paneles divididos arrastrando y soltando.</li>
+          <li xml:lang="fr">Nouveau moteur de rendu OpenGL à triple tampon pour un texte plus net en mise à l'échelle fractionnaire, ainsi que réorganisation des volets scindés par glisser-déposer.</li>
+          <li xml:lang="ja">小数倍率スケーリングで文字をくっきり描画する新しいトリプルバッファOpenGLレンダラーと、ドラッグ＆ドロップによる分割ペインの並び替えを追加しました。</li>
+          <li xml:lang="ko">소수점 배율 조정에서도 글꼴을 선명하게 그리는 새로운 트리플 버퍼 OpenGL 렌더러와 드래그 앤 드롭 분할 창 재배치 기능을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">引入全新的三重缓冲 OpenGL 渲染器，显著提升小数倍率缩放下的文字清晰度，并支持拖拽重排分屏窗格。</li>
+          <li>Added the ghostty +ssh helper for seamless remote sessions and fixed security issues in paste protection, image handling, and tmux control mode.</li>
+          <li xml:lang="de">Neuen Helfer ghostty +ssh für reibungslose Remote-Sitzungen hinzugefügt sowie Sicherheitslücken beim Einfügeschutz, bei der Bildverarbeitung und im tmux-Steuermodus behoben.</li>
+          <li xml:lang="es">Nuevo asistente ghostty +ssh para sesiones remotas sin fricciones y correcciones de seguridad en la protección de pegado, manejo de imágenes y modo de control de tmux.</li>
+          <li xml:lang="fr">Ajout de la commande ghostty +ssh pour des connexions distantes fluides et correctifs de sécurité pour la protection du collage, les images et le mode de contrôle tmux.</li>
+          <li xml:lang="ja">リモート接続を整える ghostty +ssh コマンドを追加し、ペースト保護、画像処理、tmuxコントロールモードのセキュリティ問題を修正しました。</li>
+          <li xml:lang="ko">원격 세션을 매끄럽게 준비하는 ghostty +ssh 도구를 추가하고 붙여넣기 보호, 이미지 처리, tmux 제어 모드의 보안 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">新增 ghostty +ssh 助手以优化远程会话体验，并修复了粘贴保护、图像处理与 tmux 控制模式中的安全漏洞。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.3.1" date="2026-03-13">
+      <url type="details">https://ghostty.org/docs/install/release-notes/1-3-1</url>
+      <description>
+        <ul>
+          <li>Fixed stability and rendering regressions reported after the 1.3.0 release.</li>
+          <li>Improved keyboard input handling and scrollback search behavior on Linux.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-03-09">
+      <url type="details">https://ghostty.org/docs/install/release-notes/1-3-0</url>
+      <description>
+        <ul>
+          <li>Added interactive scrollback search with highlighted matches directly inside the terminal.</li>
+          <li>Added semantic prompt indicators, improved complex text shaping, and expanded Linux desktop integration.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access</value>
+  </custom>
+</component>

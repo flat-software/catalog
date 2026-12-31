@@ -1,0 +1,21 @@
+{
+  "summary": "Schneller, nativer Terminal-Emulator mit GPU-Beschleunigung",
+  "description": [
+    "Ghostty ist ein schneller, funktionsreicher Terminal-Emulator mit nativer Linux-Desktop-Oberfläche. Statt zwischen Geschwindigkeit, modernen Funktionen und nativer Integration wählen zu müssen, bietet Ghostty alles drei direkt ab Werk.",
+    "Eine eigene GPU-beschleunigte Rendering-Pipeline hält Schrift, Ligaturen, Emojis und Rahmenzeichen auch bei gebrochener Anzeigeskalierung gestochen scharf. Integrierte Tabs, per Drag-and-Drop verschiebbare Split-Ansichten, eine durchsuchbare Befehlspalette, Verlaufssuche und hunderte einsatzbereite Farbschemata machen die tägliche Arbeit im Terminal mühelos.",
+    "Ghostty unterstützt das vollständige Kitty-Grafikprotokoll mit Animationen und Bildplatzierung, erweiterte Zwischenablage-Funktionen, automatische Shell-Integration für Bash, Zsh, Fish, Elvish und Nushell sowie reibungslose SSH-Sitzungen ohne manuelle Terminfo-Einrichtung."
+  ],
+  "captions": [
+    "Natives Linux-Desktop-Fenster mit scharfer Typografie und Echtfarben-Darstellung",
+    "Integrierte Befehlspalette zum Durchsuchen von Aktionen und Tastenkürzeln",
+    "Interaktive Verlaufssuche mit hervorgehobenen Treffern direkt im Terminal"
+  ],
+  "releases": {
+    "1.4.0": [
+      "• Transparente Verlaufskomprimierung hinzugefügt, die den Speicherbedarf inaktiver Historie um 70 % bis 90 % senkt und das Standardlimit auf 50 MB erhöht.",
+      "• Vollständige Unterstützung für das Kitty-Grafikprotokoll mit animierten Bildern, relativer Positionierung, schnellerem Bild-Parsing und erweiterter Kitty-Zwischenablage ergänzt.",
+      "• Neuer dreifach gepufferter OpenGL-Renderer für schärfere Schrift bei gebrochener Anzeigeskalierung sowie Neuanordnung geteilter Bereiche per Drag-and-Drop eingeführt.",
+      "• Neuen Helfer ghostty +ssh für reibungslose Remote-Sitzungen hinzugefügt sowie Sicherheitslücken beim Einfügeschutz, bei der Bildverarbeitung und im tmux-Steuermodus behoben."
+    ]
+  }
+}
