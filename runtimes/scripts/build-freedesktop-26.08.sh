@@ -257,7 +257,7 @@ run_bst_pass() {
     --directory "${SRC_DIR}" \
     -o bootstrap_build_arch "${bootstrap_arch}" \
     -o target_arch "${target_arch}" \
-    artifact checkout --hardlinks "${BST_ELEMENT}" --directory "${checkout_dir}"
+    artifact checkout "${BST_ELEMENT}" --directory "${checkout_dir}"
 }
 
 # 3. Build and check out native architecture Flatpak repo.
@@ -318,9 +318,16 @@ if [[ "${ARCH}" == "x86_64" && "${SKIP_I386}" -eq 0 ]]; then
   EXPECTED_REFS+=("${COMPAT_I386_REFS[@]}")
 fi
 
-# 6. Verify exported OSTree repository integrity and exact ref presence.
+# 6. Drop unreferenced intermediate commits pulled by build-commit-from, then verify integrity and refs.
+echo "==> Pruning unreferenced intermediate objects in ${OUT_REPO}"
+ostree --repo="${OUT_REPO}" prune --refs-only --depth=0
+
 echo "==> Verifying exported OSTree repository (${OUT_REPO})"
-ostree --repo="${OUT_REPO}" fsck
+if ! ostree --repo="${OUT_REPO}" fsck; then
+  echo "ERROR: ostree fsck failed on ${OUT_REPO}; checking source checkout integrity..." >&2
+  ostree --repo="${CHECKOUT_NATIVE}" fsck >&2 || true
+  exit 1
+fi
 
 MISSING=0
 for ref in "${EXPECTED_REFS[@]}"; do
