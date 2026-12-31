@@ -31,7 +31,8 @@ modules:
     sources:
       - type: git
         url: https://salsa.debian.org/debian/libyuv.git
-        commit: 8f0761d7b98aa402548983b2f823e5c1e81d687b
+        tag: debian/0.0.1991.20261209-1
+        commit: c911a323514b04368cba64c0001ce2c60f44f014
         x-checker-data:
           type: git
           tag-pattern: ^debian/([\d.]+-[\d]+)$
@@ -65,7 +66,8 @@ modules:
           type: json
           url: https://api.github.com/repos/KartKrewDev/RingRacers/releases/latest
           version-query: .tag_name | ltrimstr("v")
-          url-query: '"https://github.com/KartKrewDev/RingRacers/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          url-query: '"https://github.com/KartKrewDev/RingRacers/archive/refs/tags/"
+            + .tag_name + ".tar.gz"'
       - type: archive
         url: https://github.com/KartKrewDev/RingRacers/releases/download/v2.4/Dr.Robotnik.s-Ring-Racers-v2.4-Assets.zip
         sha256: eebad71b872c20f3323425bc4f4321b9b6256472bc485010d0a73c43fe0af120
