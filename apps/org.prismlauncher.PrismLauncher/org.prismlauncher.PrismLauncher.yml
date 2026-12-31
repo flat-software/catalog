@@ -1,0 +1,197 @@
+app-id: org.prismlauncher.PrismLauncher
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk17
+command: prismlauncher
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --device=input
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=com.feralinteractive.GameMode
+
+cleanup:
+  - /include
+  - /lib/*.a
+  - /lib/*.la
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/cmake
+  - /share/man
+
+modules:
+  - name: cmark
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_TESTS=OFF
+    sources:
+      - type: archive
+        url: https://github.com/commonmark/cmark/archive/0.31.2.tar.gz
+        sha256: f9bc5ca38bcb0b727f0056100fac4d743e768872e3bacec7746de28f5700d697
+        x-checker-data:
+          type: anitya
+          project-id: 9159
+          stable-only: true
+          url-template: https://github.com/commonmark/cmark/archive/$version.tar.gz
+
+  - name: tomlplusplus
+    buildsystem: cmake-ninja
+    builddir: true
+    sources:
+      - type: archive
+        url: https://github.com/marzer/tomlplusplus/archive/v3.4.0.tar.gz
+        sha256: 8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/marzer/tomlplusplus/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/marzer/tomlplusplus/archive/" + $version + ".tar.gz"'
+
+  - name: libdecor
+    buildsystem: meson
+    config-opts:
+      - -Ddemo=false
+      - -Dinstall_demo=false
+      - -Dgtk=disabled
+    sources:
+      - type: archive
+        url: https://gitlab.freedesktop.org/libdecor/libdecor/-/releases/0.2.5/downloads/libdecor-0.2.5.tar.xz
+        sha256: 7fd50f780a4fee90a03f7b2c09055033e488654cbaff4a0c4bbae616bac9cd1c
+        x-checker-data:
+          type: anitya
+          project-id: 242009
+          stable-only: true
+          url-template: https://gitlab.freedesktop.org/libdecor/libdecor/-/releases/$version/downloads/libdecor-$version.tar.xz
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+
+  - name: flite
+    config-opts:
+      - --enable-shared
+      - --with-audio=pulseaudio
+    no-parallel-make: true
+    sources:
+      - type: archive
+        url: https://github.com/festvox/flite/archive/refs/tags/v2.2.tar.gz
+        sha256: ab1555fe5adc3f99f1d4a1a0eb1596d329fd6d74f1464a0097c81f53c0cf9e5c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/festvox/flite/tags
+          version-query: map(.name | select(test("^v[0-9]+\\.[0-9]+$"))) | first | sub("^v"; "")
+          url-query: '"https://github.com/festvox/flite/archive/refs/tags/v" + $version + ".tar.gz"'
+      - type: patch
+        path: patches/0001-Ez-peazy.flite.patch
+
+  - name: glfw
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DBUILD_SHARED_LIBS:BOOL=ON
+      - -DGLFW_BUILD_WAYLAND:BOOL=ON
+      - -DGLFW_BUILD_DOCS:BOOL=OFF
+      - -DGLFW_BUILD_EXAMPLES:BOOL=OFF
+      - -DGLFW_BUILD_TESTS:BOOL=OFF
+    sources:
+      - type: archive
+        url: https://github.com/glfw/glfw/archive/3.4.tar.gz
+        sha256: c038d34200234d071fae9345bc455e4a8f2f544ab60150765d7704e08f3dac01
+        x-checker-data:
+          type: anitya
+          project-id: 1180
+          stable-only: true
+          url-template: https://github.com/glfw/glfw/archive/$version.tar.gz
+      - type: patch
+        path: patches/0001-Wayland-Partially-implement-glfwSetCursorPos.patch
+      - type: patch
+        path: patches/0002-Wayland-Implement-glfwSetWindowIcon.patch
+      - type: patch
+        path: patches/0003-proceed-even-though-no-window-icon-support-on-waylan.patch
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+
+  - name: gamemode
+    buildsystem: meson
+    config-opts:
+      - -Dwith-sd-bus-provider=no-daemon
+      - -Dwith-examples=false
+    post-install:
+      - install -Dm755 ../data/gamemoderun -t /app/bin
+    sources:
+      - type: archive
+        url: https://github.com/FeralInteractive/gamemode/releases/download/1.8.2/gamemode-1.8.2.tar.xz
+        sha256: 98cd1bcf6101c92fe87f974c7776af23c7e18f29ce6ecfe572b1c39dcde5c181
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FeralInteractive/gamemode/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "gamemode-" + $version + ".tar.xz") | .browser_download_url
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /lib/libgamemodeauto.a
+
+  - name: prismlauncher
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DLauncher_BUILD_PLATFORM=flatpak
+      - -DLauncher_ENABLE_JAVA_DOWNLOADER=ON
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DBUILD_TESTING=OFF
+    build-options:
+      env:
+        JAVA_HOME: /usr/lib/sdk/openjdk17/jvm/openjdk-17
+        JAVA_COMPILER: /usr/lib/sdk/openjdk17/jvm/openjdk-17/bin/javac
+    sources:
+      - type: archive
+        url: https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-12.0.0.tar.gz
+        sha256: b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/PrismLauncher/PrismLauncher/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "PrismLauncher-" + $version + ".tar.gz") | .browser_download_url
+          is-important: true
+
+  - name: prismlauncher-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/prismlauncher /app/bin/prismlauncher.bin
+      - install -Dm755 prismlauncher.sh /app/bin/prismlauncher
+      - install -Dm755 prime-run /app/bin/prime-run
+      - rm -f /app/share/applications/org.prismlauncher.PrismLauncher.desktop
+      - rm -f /app/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/org.prismlauncher.PrismLauncher.*
+      - install -Dm644 org.prismlauncher.PrismLauncher.desktop /app/share/applications/org.prismlauncher.PrismLauncher.desktop
+      - install -Dm644 org.prismlauncher.PrismLauncher.metainfo.xml /app/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.prismlauncher.PrismLauncher.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.prismlauncher.PrismLauncher.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.prismlauncher.PrismLauncher-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.prismlauncher.PrismLauncher-dark.png
+      - QT_QPA_PLATFORM=offscreen /app/bin/prismlauncher --version
+    sources:
+      - type: file
+        path: prismlauncher.sh
+      - type: file
+        path: prime-run
+      - type: file
+        path: org.prismlauncher.PrismLauncher.desktop
+      - type: file
+        path: org.prismlauncher.PrismLauncher.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

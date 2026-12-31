@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.stellarium.Stellarium</id>
+  <launchable type="desktop-id">org.stellarium.Stellarium.desktop</launchable>
+  <name>Stellarium</name>
+  <summary>Open-source desktop planetarium with realistic 3D skies</summary>
+  <summary xml:lang="de">Open-Source-Desktop-Planetarium mit realistischem 3D-Himmel</summary>
+  <summary xml:lang="es">Planetario de escritorio de código abierto con cielos 3D realistas</summary>
+  <summary xml:lang="fr">Planétarium de bureau open source aux ciels 3D réalistes</summary>
+  <summary xml:lang="ja">リアルな 3D 星空を再現するオープンソースのデスクトッププラネタリウム</summary>
+  <summary xml:lang="ko">사실적인 3D 밤하늘을 실시간으로 구현하는 오픈소스 데스크톱 플라네타리움</summary>
+  <summary xml:lang="zh-Hans">实时渲染逼真三维星空的开源桌面天文馆</summary>
+  <developer id="org.stellarium">
+    <name>Stellarium Team</name>
+  </developer>
+  <url type="homepage">https://stellarium.org/</url>
+  <url type="bugtracker">https://github.com/Stellarium/stellarium/issues</url>
+  <url type="vcs-browser">https://github.com/Stellarium/stellarium</url>
+  <url type="faq">https://github.com/Stellarium/stellarium/wiki/FAQ</url>
+  <url type="help">https://github.com/Stellarium/stellarium/discussions</url>
+  <url type="donation">https://opencollective.com/stellarium</url>
+  <url type="translate">https://explore.transifex.com/stellarium/stellarium/</url>
+  <url type="contribute">https://github.com/Stellarium/stellarium/blob/master/CONTRIBUTING.md</url>
+  <project_license>GPL-2.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Stellarium is a free, open-source planetarium that renders realistic 3D skies in real time, showing stars, constellations, planets, nebulae, and galaxies just as you see them with the naked eye, binoculars, or a telescope. Choose any date, time, and location on Earth or across the Solar System to observe eclipses, conjunctions, and seasonal sky changes.</p>
+    <p>Ships with a catalog of more than 600,000 stars and lets you download extended catalogs reaching over 177 million stars, along with deep-sky surveys, satellite orbits, and meteor showers. Explore dozens of sky cultures from around the world, realistic atmospheric scattering, panoramic landscapes, astronomical ephemeris calculations, and a built-in scripting engine.</p>
+    <p xml:lang="de">Stellarium ist ein freies Open-Source-Planetarium, das einen realistischen 3D-Himmel in Echtzeit berechnet und Sterne, Sternbilder, Planeten, Nebel und Galaxien so zeigt, wie du sie mit bloßem Auge, Fernglas oder Teleskop siehst. Wähle ein beliebiges Datum, eine Uhrzeit und einen Standort auf der Erde oder im Sonnensystem, um Finsternisse, Konjunktionen und den Lauf der Jahreszeiten zu beobachten.</p>
+    <p xml:lang="de">Enthält einen Sternkatalog mit über 600.000 Sternen und ermöglicht den Download erweiterter Kataloge mit über 177 Millionen Sternen sowie Deep-Sky-Aufnahmen, Satellitenbahnen und Meteorströmen. Entdecke Dutzende Himmelskulturen aus aller Welt, realistische Lichtstreuung in der Atmosphäre, Panoramalandschaften, Ephemeridenberechnungen und eine integrierte Skript-Engine.</p>
+    <p xml:lang="es">Stellarium es un planetario gratuito y de código abierto que representa cielos 3D realistas en tiempo real, mostrando estrellas, constelaciones, planetas, nebulosas y galaxias tal como se ven a simple vista, con prismáticos o con telescopio. Elige cualquier fecha, hora y ubicación en la Tierra o en el sistema solar para observar eclipses, conjunciones y cambios estacionales.</p>
+    <p xml:lang="es">Incluye un catálogo de más de 600.000 estrellas y permite descargar catálogos ampliados con más de 177 millones de estrellas, además de sondeos de cielo profundo, órbitas de satélites y lluvias de meteoros. Explora decenas de culturas estelares de todo el mundo, dispersión atmosférica realista, paisajes panorámicos, cálculo de efemérides y un motor de scripts integrado.</p>
+    <p xml:lang="fr">Stellarium est un planétarium libre et open source qui affiche un ciel 3D réaliste en temps réel, avec les étoiles, constellations, planètes, nébuleuses et galaxies tels qu'observés à l'œil nu, aux jumelles ou au télescope. Choisissez n'importe quelle date, heure et position sur Terre ou dans le système solaire pour suivre les éclipses, les conjonctions et l'évolution saisonnière du ciel.</p>
+    <p xml:lang="fr">Livré avec un catalogue de plus de 600 000 étoiles, il permet de télécharger des catalogues étendus dépassant 177 millions d'étoiles, ainsi que des relevés du ciel profond, des orbites de satellites et des essaims météoritiques. Découvrez des dizaines de cultures célestes du monde entier, une diffusion atmosphérique réaliste, des paysages panoramiques, des calculs d'éphémérides et un moteur de scripts intégré.</p>
+    <p xml:lang="ja">Stellarium は、肉眼や双眼鏡、望遠鏡で見るようなリアルな 3D の星空をリアルタイムで描画する無料のオープンソース・プラネタリウムです。星や星座、惑星、星雲、銀河を精密に表示し、地球上や太陽系の任意の場所・日時から日食や惑星集合、季節ごとの星空の変化を観察できます。</p>
+    <p xml:lang="ja">60 万個以上の恒星カタログを標準収録し、1 億 7,700 万個を超える拡張星表やディープスカイ画像、人工衛星軌道、流星群データを追加取得できます。世界各地の多彩な星座文化、物理ベースの大気散乱表現、パノラマ風景、天文暦計算、内蔵スクリプトエンジンも備えています。</p>
+    <p xml:lang="ko">Stellarium은 맨눈, 쌍안경, 망원경으로 보는 것처럼 별, 별자리, 행성, 성운, 은하를 실시간 3D로 사실감 있게 그려 주는 무료 오픈소스 플라네타리움입니다. 지구와 태양계의 원하는 날짜, 시간, 위치를 자유롭게 설정해 일식과 월식, 행성 합, 계절별 밤하늘 변화를 관찰할 수 있습니다.</p>
+    <p xml:lang="ko">60만 개 이상의 항성 목록을 기본 내장하며 1억 7,700만 개가 넘는 확장 성표, 딥스카이 측광 영상, 인공위성 궤도, 유성우 데이터를 추가로 내려받을 수 있습니다. 전 세계 다양한 별자리 문화, 사실적인 대기 산란 표현, 파노라마 풍경, 천문력 계산, 내장 스크립트 엔진을 함께 제공합니다.</p>
+    <p xml:lang="zh-Hans">Stellarium 是一款免费开源的桌面天文馆软件，可实时渲染逼真的三维星空，如肉眼、双筒望远镜或天文望远镜所见般呈现恒星、星座、行星、星云与星系。你可以自由设定地球或太阳系任意天体的日期、时间与位置，观察日食月食、行星合相以及四季星空变化。</p>
+    <p xml:lang="zh-Hans">软件内置超过 60 万颗恒星的基础星表，并支持按需下载超过 1.77 亿颗恒星的扩展星表，以及深空巡天图像、人造卫星轨道和流星雨数据。同时提供世界各地数十种星空文化、物理级大气散射、全景地景、天文历表计算与内置脚本引擎。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.stellarium.Stellarium/screenshots/01-constellation-art.png</image>
+      <caption>Orion, Taurus, Canis Major, and Lepus rendered with constellation lines and classical artwork over a dense starfield</caption>
+      <caption xml:lang="de">Orion, Stier, Großer Hund und Hase mit Sternbildlinien und klassischer Illustration vor einem dichten Sternenfeld</caption>
+      <caption xml:lang="es">Orión, Tauro, Can Mayor y Lepus mostrados con líneas de constelaciones e ilustraciones clásicas sobre un denso campo estelar</caption>
+      <caption xml:lang="fr">Orion, le Taureau, le Grand Chien et le Lièvre affichés avec lignes de constellations et illustrations classiques sur un ciel étoilé dense</caption>
+      <caption xml:lang="ja">高密度な星野の上に星座線と古典的な星座絵を重ねて表示したオリオン座・おうし座・おおいぬ座・うさぎ座</caption>
+      <caption xml:lang="ko">촘촘한 별빛 위에 별자리 선과 고전 삽화로 그려낸 오리온자리, 황소자리, 큰개자리, 토끼자리</caption>
+      <caption xml:lang="zh-Hans">在繁密星野上叠加星座连线与古典星图的猎户座、金牛座、大犬座与天兔座</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.stellarium.Stellarium/screenshots/02-planetarium-sky.png</image>
+      <caption>Daytime sky simulation with realistic atmospheric scattering, equatorial coordinate grid, ecliptic, Sun telemetry, and panoramic landscape</caption>
+      <caption xml:lang="de">Tageshimmel-Simulation mit realistischer Lichtstreuung, äquatorialem Koordinatennetz, Ekliptik, Sonnendaten und Panoramalandschaft</caption>
+      <caption xml:lang="es">Simulación del cielo diurno con dispersión atmosférica realista, cuadrícula ecuatorial, eclíptica, datos del Sol y paisaje panorámico</caption>
+      <caption xml:lang="fr">Simulation du ciel diurne avec diffusion atmosphérique réaliste, grille équatoriale, écliptique, données solaires et paysage panoramique</caption>
+      <caption xml:lang="ja">リアルな大気散乱、赤道座標グリッド、黄道、太陽データ、パノラマ風景を備えた昼間の空のシミュレーション</caption>
+      <caption xml:lang="ko">사실적인 대기 산란, 적도 좌표 격자, 황도, 태양 정보, 파노라마 풍경이 어우러진 주간 하늘 시뮬레이션</caption>
+      <caption xml:lang="zh-Hans">具备真实大气散射、赤道坐标网格、黄道线、太阳参数与全景地景的白昼天空模拟</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.stellarium.Stellarium/screenshots/03-solar-analemma.png</image>
+      <caption>Astronomical Calculations Ephemeris tool plotting the yearly solar analemma alongside Mercury, Venus, and Saturn</caption>
+      <caption xml:lang="de">Ephemeriden-Werkzeug der Astronomischen Berechnungen mit jährlichem Sonnenanalemma neben Merkur, Venus und Saturn</caption>
+      <caption xml:lang="es">Herramienta de efemérides de Cálculos Astronómicos trazando el analema solar anual junto a Mercurio, Venus y Saturno</caption>
+      <caption xml:lang="fr">Outil Éphémérides des Calculs astronomiques traçant l'analemme solaire annuel aux côtés de Mercure, Vénus et Saturne</caption>
+      <caption xml:lang="ja">天文計算ツールの天体暦機能で描いた年間の太陽アナレンマと水星・金星・土星の位置</caption>
+      <caption xml:lang="ko">천문 계산 도구의 천체력 탭으로 수성, 금성, 토성과 함께 그린 연간 태양 아날렘마 궤적</caption>
+      <caption xml:lang="zh-Hans">天文计算工具中的星历表功能，与水星、金星和土星同屏绘制全年太阳日行迹曲线</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.stellarium.Stellarium/screenshots/04-milky-way.png</image>
+      <caption>Wide-field dark-sky rendering of the Milky Way galactic plane, interstellar dust lanes, nebulae, and constellation lines</caption>
+      <caption xml:lang="de">Weitwinkel-Nachthimmel mit der Milchstraße, interstellaren Staubwolken, Nebeln und feinen Sternbildlinien</caption>
+      <caption xml:lang="es">Vista de cielo oscuro en gran angular de la Vía Láctea, bandas de polvo interestelar, nebulosas y líneas de constelaciones</caption>
+      <caption xml:lang="fr">Vue grand champ de nuit profonde montrant la Voie lactée, les nuages de poussière interstellaire, les nébuleuses et les constellations</caption>
+      <caption xml:lang="ja">天の川の銀河面、星間塵の暗黒帯、星雲、星座線を広角で捉えた暗夜の星空表示</caption>
+      <caption xml:lang="ko">은하수 은하면과 성간 먼지 띠, 성운, 별자리 선을 광각으로 담은 어두운 밤하늘 화면</caption>
+      <caption xml:lang="zh-Hans">广角暗夜模式下的银河银道面、星际尘埃带、深空星云与星座连线视图</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Education</category>
+    <category>Astronomy</category>
+    <category>Science</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#4f66a8</color>
+    <color type="primary" scheme_preference="dark">#1c2254</color>
+  </branding>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-info">moderate</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>first-run</internet>
+  </recommends>
+  <provides>
+    <binary>stellarium</binary>
+    <mediatype>application/x-stellarium-script</mediatype>
+  </provides>
+  <releases>
+    <release version="26.4" date="2026-12-28">
+      <url>https://github.com/Stellarium/stellarium/releases/tag/v26.4</url>
+      <description>
+        <ul>
+          <li>Added asterism descriptions in the Modern sky culture and Solar Longitude J2000 in the Meteor Showers plugin</li>
+          <li xml:lang="de">Asterismen-Beschreibungen in der modernen Himmelskultur und Sonnenlänge J2000 im Meteorströme-Plugin ergänzt</li>
+          <li xml:lang="es">Se añadieron descripciones de asterismos en la cultura estelar moderna y longitud solar J2000 en Lluvias de Meteoros</li>
+          <li xml:lang="fr">Ajout des descriptions d'astérismes dans la culture céleste moderne et de la longitude solaire J2000 dans Essaims météoritiques</li>
+          <li xml:lang="ja">現代西洋星座文化にアステリズムの解説を追加し、流星群プラグインに太陽黄経 J2000 を導入</li>
+          <li xml:lang="ko">현대 별자리 문화에 성군 설명을 추가하고 유성우 플러그인에 태양 황경 J2000 항목을 도입했습니다</li>
+          <li xml:lang="zh-Hans">在现代星空文化中新增星群介绍，并在流星雨插件中加入太阳黄经 J2000 数值</li>
+          <li>Added midnight-crossing monthly elevation steps in AstroCalc Graphs and matching azimuth/altitude steps in Ephemeris</li>
+          <li xml:lang="de">Monatsweise Höhenschritte über Mitternacht in AstroCalc-Diagrammen sowie Azimut-/Höhenschritte in den Ephemeriden hinzugefügt</li>
+          <li xml:lang="es">Se incorporaron pasos mensuales de elevación cruzando la medianoche en Gráficos y pasos de acimut y altura en Efemérides</li>
+          <li xml:lang="fr">Ajout du passage de minuit pour l'élévation mensuelle dans Graphiques et du pas azimut/hauteur dans Éphémérides</li>
+          <li xml:lang="ja">天文計算グラフに深夜をまたぐ月別高度ステップを追加し、天体暦に方位角・高度ステップを追加</li>
+          <li xml:lang="ko">천문 계산 그래프에 자정을 넘기는 월별 고도 간격과 천체력에 방위각/고도 간격 옵션을 추가했습니다</li>
+          <li xml:lang="zh-Hans">在天文计算图表中支持跨午夜的月度高度步进，并在星历表中新增方位角/高度角步进</li>
+          <li>Added Markdown and JSON processing in the Remote Control plugin along with sRGB-aware textures</li>
+          <li xml:lang="de">Markdown- und JSON-Verarbeitung im Fernsteuerungs-Plugin sowie sRGB-bewusste Texturen ergänzt</li>
+          <li xml:lang="es">Se agregó soporte para archivos Markdown y JSON en el complemento de Control Remoto junto con texturas sRGB</li>
+          <li xml:lang="fr">Prise en charge des fichiers Markdown et JSON dans le module Contrôle à distance et amélioration des textures sRGB</li>
+          <li xml:lang="ja">リモートコントロールプラグインで Markdown と JSON ファイル処理および sRGB 対応テクスチャを追加</li>
+          <li xml:lang="ko">원격 제어 플러그인에 Markdown 및 JSON 처리와 sRGB 인식 텍스처 지원을 추가했습니다</li>
+          <li xml:lang="zh-Hans">在远程控制插件中新增 Markdown 与 JSON 文件处理，并支持 sRGB 感知纹理</li>
+          <li>Fixed planetary moon transit and event-skipping issues in AstroCalc Phenomena and corrected Saturn ring rendering from Saturn</li>
+          <li xml:lang="de">Fehler bei Monddurchgängen und übersprungenen Ereignissen in AstroCalc-Phänomenen sowie bei Saturnringen behoben</li>
+          <li xml:lang="es">Se corrigieron tránsitos de lunas planetarias, eventos omitidos en Fenómenos y el trazado de los anillos desde Saturno</li>
+          <li xml:lang="fr">Correction des transits de lunes planétaires, des événements manqués dans Phénomènes et du rendu des anneaux depuis Saturne</li>
+          <li xml:lang="ja">天文計算の現象タブでの惑星衛星通過やイベント抜け、土星から見た環の描画不具合を修正</li>
+          <li xml:lang="ko">천문 계산 현상 도구의 행성 위성 통과 누락 및 토성에서 본 고리 렌더링 오류를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复天文计算天象工具中行星卫星凌日缺失与事件跳过问题，并修正土星视角下的光环渲染</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.3" date="2026-09-28">
+      <url>https://github.com/Stellarium/stellarium/releases/tag/v26.3</url>
+      <description>
+        <ul>
+          <li>Added the new Object Visibility plugin for twilight limits and global visibility maps</li>
+          <li xml:lang="de">Neues Plugin für Objektsichtbarkeit mit Dämmerungsgrenzen und weltweiten Sichtbarkeitskarten hinzugefügt</li>
+          <li xml:lang="es">Se añadió el nuevo complemento Visibilidad de Objetos con límites crepusculares y mapas globales</li>
+          <li xml:lang="fr">Ajout du nouveau module Visibilité des objets avec limites crépusculaires et cartes mondiales de visibilité</li>
+          <li xml:lang="ja">薄明限界や世界視認性マップを表示できる新しい天体視認性プラグインを追加</li>
+          <li xml:lang="ko">박명 한계와 전 세계 관측 가능 지도를 보여 주는 새 천체 가시성 플러그인을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增天体可见性插件，支持晨昏蒙影界限与全球可见性分布图</li>
+          <li>Added the Potawatomi sky culture along with updated sky culture polygons and historical periods</li>
+          <li xml:lang="de">Potawatomi-Himmelskultur sowie aktualisierte Sternbild-Polygone und historische Zeiträume ergänzt</li>
+          <li xml:lang="es">Se incorporó la cultura estelar potawatomi junto con polígonos y periodos históricos actualizados</li>
+          <li xml:lang="fr">Ajout de la culture céleste potawatomi avec mise à jour des polygones et périodes historiques</li>
+          <li xml:lang="ja">ポタワトミ星座文化を追加し、各星座文化の領域データと時代区分を更新</li>
+          <li xml:lang="ko">포타와토미 별자리 문화를 추가하고 전체 별자리 문화의 영역과 시대 정보를 갱신했습니다</li>
+          <li xml:lang="zh-Hans">新增波塔瓦托米星空文化，并更新各星空文化的区域多边形与历史年代数据</li>
+          <li>Added Alpha-5 TLE support in the Satellites plugin and geo target distances in ArchaeoLines</li>
+          <li xml:lang="de">Unterstützung für Alpha-5-TLE-Daten im Satelliten-Plugin und Entfernungsangaben in ArchaeoLines hinzugefügt</li>
+          <li xml:lang="es">Se agregó compatibilidad con formato TLE Alpha-5 en Satélites y distancias de objetivos en ArchaeoLines</li>
+          <li xml:lang="fr">Prise en charge du format TLE Alpha-5 dans le module Satellites et affichage des distances dans ArchaeoLines</li>
+          <li xml:lang="ja">人工衛星プラグインで Alpha-5 TLE 形式に対応し、ArchaeoLines に地理目標までの距離表示を追加</li>
+          <li xml:lang="ko">인공위성 플러그인에 Alpha-5 TLE 형식 지원을, ArchaeoLines에 지리 목표 거리 표시를 추가했습니다</li>
+          <li xml:lang="zh-Hans">卫星插件新增 Alpha-5 TLE 格式支持，ArchaeoLines 新增地理目标距离标注</li>
+          <li>Added Scenery3D endpoints to the Remote Control OpenAPI specification and improved core scripting</li>
+          <li xml:lang="de">Scenery3D-Endpunkte in der OpenAPI-Spezifikation der Fernsteuerung ergänzt und Skript-Engine verbessert</li>
+          <li xml:lang="es">Se añadieron rutas de Scenery3D a la especificación OpenAPI de Control Remoto y se mejoró el motor de scripts</li>
+          <li xml:lang="fr">Ajout des points d'accès Scenery3D dans la spécification OpenAPI du Contrôle à distance et améliorations des scripts</li>
+          <li xml:lang="ja">リモートコントロールの OpenAPI 仕様に Scenery3D エンドポイントを追加し、スクリプト機能を改善</li>
+          <li xml:lang="ko">원격 제어 OpenAPI 명세에 Scenery3D 엔드포인트를 추가하고 스크립트 엔진을 개선했습니다</li>
+          <li xml:lang="zh-Hans">为远程控制 OpenAPI 规范补充 Scenery3D 接口，并改进内置脚本引擎</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.2" date="2026-06-24">
+      <url>https://github.com/Stellarium/stellarium/releases/tag/v26.2</url>
+      <description>
+        <ul>
+          <li>Added the new Planes plugin and the Chinese Yuan Dynasty sky culture with territory map data</li>
+          <li xml:lang="de">Neues Ebenen-Plugin und Himmelskultur der chinesischen Yuan-Dynastie mit Gebietsdaten hinzugefügt</li>
+          <li xml:lang="es">Se añadió el nuevo complemento Planos y la cultura estelar china de la dinastía Yuan con mapas territoriales</li>
+          <li xml:lang="fr">Ajout du nouveau module Plans et de la culture céleste chinoise de la dynastie Yuan avec données territoriales</li>
+          <li xml:lang="ja">新しい Planes プラグインと領域地図データ付きの中国・元王朝星座文化を追加</li>
+          <li xml:lang="ko">새 Planes 플러그인과 지역 지도 데이터를 포함한 중국 원나라 별자리 문화를 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增 Planes 插件以及附带地域地图数据的中国元代星空文化</li>
+          <li>Added a new lightweight atmosphere model alongside updated IAU star names</li>
+          <li xml:lang="de">Neues schlankes Atmosphärenmodell zusammen mit aktualisierten IAU-Sternnamen ergänzt</li>
+          <li xml:lang="es">Se incorporó un nuevo modelo atmosférico ligero junto con nombres de estrellas actualizados de la UAI</li>
+          <li xml:lang="fr">Ajout d'un modèle atmosphérique allégé et mise à jour des noms d'étoiles officiels de l'UAI</li>
+          <li xml:lang="ja">軽量な新大気モデルを導入し、国際天文学連合の最新恒星名を収録</li>
+          <li xml:lang="ko">새로운 경량 대기 모델을 도입하고 최신 IAU 공식 항성 이름을 반영했습니다</li>
+          <li xml:lang="zh-Hans">引入全新的轻量化大气模型，并同步最新国际天文学联合会恒星命名</li>
+          <li>Added scripting support for Equation of Time and improved Intel GLSL shader compatibility</li>
+          <li xml:lang="de">Skript-Unterstützung für die Zeitgleichung hinzugefügt und Intel-GLSL-Shader-Kompatibilität verbessert</li>
+          <li xml:lang="es">Se agregó soporte de scripts para la ecuación del tiempo y se mejoró la compatibilidad GLSL en gráficos Intel</li>
+          <li xml:lang="fr">Ajout du support de script pour l'équation du temps et amélioration de la compatibilité GLSL sur GPU Intel</li>
+          <li xml:lang="ja">均時差のスクリプト操作に対応し、Intel 環境での GLSL シェーダー互換性を改善</li>
+          <li xml:lang="ko">균시차 스크립트 명령을 추가하고 Intel GPU의 GLSL 셰이더 호환성을 개선했습니다</li>
+          <li xml:lang="zh-Hans">新增均时差脚本命令，并改善 Intel 显卡上的 GLSL 着色器兼容性</li>
+        </ul>
+      </description>
+    </release>
+    <release version="26.1" date="2026-04-05">
+      <url>https://github.com/Stellarium/stellarium/releases/tag/v26.1</url>
+      <description>
+        <ul>
+          <li>Added the Time Navigator plugin for intuitive historical and astronomical time stepping</li>
+          <li xml:lang="de">Zeitnavigator-Plugin für intuitives Vor- und Zurückspringen durch historische und astronomische Zeiträume hinzugefügt</li>
+          <li xml:lang="es">Se añadió el complemento Navegador del Tiempo para recorrer periodos históricos y astronómicos con facilidad</li>
+          <li xml:lang="fr">Ajout du module Navigateur temporel pour avancer ou reculer intuitivement dans le temps astronomique</li>
+          <li xml:lang="ja">歴史的・天文的な時刻移動を直感的に行える Time Navigator プラグインを追加</li>
+          <li xml:lang="ko">역사적 및 천문학적 시간을 직관적으로 이동할 수 있는 시간 탐색기 플러그인을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增时间导航器插件，可直观按历史与天文时间步长前后跳转</li>
+          <li>Added the Chinese Xianglin Star Chart and Manchu sky cultures</li>
+          <li xml:lang="de">Chinesische Xianglin-Sternkarten- und Mandschu-Himmelskulturen ergänzt</li>
+          <li xml:lang="es">Se incorporaron las culturas estelares china del Mapa Estelar Xianglin y manchú</li>
+          <li xml:lang="fr">Ajout des cultures célestes chinoise de la carte stellaire Xianglin et mandchoue</li>
+          <li xml:lang="ja">中国・祥麟星図および満州の星座文化を追加</li>
+          <li xml:lang="ko">중국 상린 성도와 만주 별자리 문화를 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增中国祥麟星图与满族星空文化</li>
+          <li>Added configurable grid line density and field-of-view dependent Moon enlargement</li>
+          <li xml:lang="de">Konfigurierbare Dichte für Koordinatennetze und blickfeldabhängige Mondvergrößerung hinzugefügt</li>
+          <li xml:lang="es">Se agregó densidad ajustable para cuadrículas celestes y ampliación lunar según el campo de visión</li>
+          <li xml:lang="fr">Ajout du réglage de densité des grilles célestes et de l'agrandissement lunaire adapté au champ de vision</li>
+          <li xml:lang="ja">座標グリッド線の密度調整と視野角に応じた月の拡大表示オプションを追加</li>
+          <li xml:lang="ko">좌표 격자선 밀도 조절 기능과 시야각에 따른 달 확대 옵션을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增可调坐标网格密度以及随视场角自适应的月球放大选项</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>br</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_AU</lang>
+    <lang>en_CA</lang>
+    <lang>en_GB</lang>
+    <lang>en_US</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gd</lang>
+    <lang>gl</lang>
+    <lang>gu</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>jv</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>la</lang>
+    <lang>lb</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>nb</lang>
+    <lang>ne</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sc</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>tt</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_HK</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

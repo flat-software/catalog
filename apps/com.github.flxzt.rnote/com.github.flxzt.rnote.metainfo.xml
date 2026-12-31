@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.flxzt.rnote</id>
+  <launchable type="desktop-id">com.github.flxzt.rnote.desktop</launchable>
+  <name>Rnote</name>
+  <summary>Vector-based drawing app for handwritten notes, sketching, and PDF annotation</summary>
+  <summary xml:lang="de">Vektorbasierte Zeichen-App für handschriftliche Notizen, Skizzen und PDF-Anmerkungen</summary>
+  <summary xml:lang="es">Aplicación vectorial para notas a mano, bocetos y anotación de PDF</summary>
+  <summary xml:lang="fr">Application vectorielle de prise de notes manuscrites, croquis et annotation de PDF</summary>
+  <summary xml:lang="ja">手書きノート、スケッチ、PDF 注釈向けのベクター描画アプリ</summary>
+  <summary xml:lang="ko">손글씨 노트, 스케치, PDF 주석을 위한 벡터 드로잉 앱</summary>
+  <summary xml:lang="zh-Hans">面向手写笔记、素描与 PDF 批注的矢量绘图应用</summary>
+  <developer id="net.flxzt">
+    <name>Felix Zwettler</name>
+  </developer>
+  <url type="homepage">https://rnote.flxzt.net</url>
+  <url type="bugtracker">https://github.com/flxzt/rnote/issues</url>
+  <url type="help">https://github.com/flxzt/rnote/discussions</url>
+  <url type="translate">https://hosted.weblate.org/engage/rnote/</url>
+  <url type="donation">https://github.com/sponsors/flxzt</url>
+  <url type="vcs-browser">https://github.com/flxzt/rnote</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Rnote is an open-source vector drawing app crafted for handwritten notes, freehand sketching, and annotating PDFs and images. Designed around pressure-sensitive drawing tablets and touchscreens, it models natural ink strokes with smooth, responsive pen dynamics.</p>
+    <p>Switch effortlessly between fixed page layouts, continuous vertical sheets, or an infinite canvas expanding in every direction. Customize paper colors, ruled lines, grids, and dot patterns, organize multiple notebooks across tabs, and hide toolbars in Focus Mode for distraction-free writing.</p>
+    <p>Draw crisp geometric or rough hand-sketched shapes, add formatted text with the typewriter tool, rearrange strokes with flexible selection tools, and import or export PDF, SVG, PNG, JPEG, and Xournal++ files completely offline.</p>
+    <p xml:lang="de">Rnote ist eine quelloffene Vektor-Zeichen-App für handschriftliche Notizen, freie Skizzen sowie Anmerkungen in PDF-Dateien und Bildern. Sie ist auf druckempfindliche Zeichentablets und Touchscreens ausgelegt und modelliert natürliche Tintenstriche mit flüssiger Stiftdynamik.</p>
+    <p xml:lang="de">Wechsle mühelos zwischen festen Seitenformaten, fortlaufenden vertikalen Bögen oder einer in alle Richtungen endlosen Zeichenfläche. Passe Papierfarben, Linien, Raster und Punktmuster an, organisiere mehrere Notizbücher in Tabs und blende im Fokusmodus alle Werkzeugleisten für konzentriertes Schreiben aus.</p>
+    <p xml:lang="de">Zeichne präzise geometrische oder handskizzierte Formen, füge formatierten Text mit dem Schreibmaschinen-Werkzeug ein, ordne Striche flexibel mit Auswahlwerkzeugen neu an und importiere oder exportiere PDF-, SVG-, PNG-, JPEG- und Xournal++-Dateien vollständig offline.</p>
+    <p xml:lang="es">Rnote es una aplicación de dibujo vectorial de código abierto diseñada para tomar notas a mano, hacer bocetos y anotar documentos PDF e imágenes. Pensada para tabletas gráficas sensibles a la presión y pantallas táctiles, modela trazos de tinta naturales con una respuesta fluida del lápiz.</p>
+    <p xml:lang="es">Alterna sin esfuerzo entre páginas fijas, hojas verticales continuas o un lienzo infinito en todas las direcciones. Personaliza colores de papel, renglones, cuadrículas y tramas de puntos, organiza varios cuadernos en pestañas y oculta las barras de herramientas en el modo enfoque para escribir sin distracciones.</p>
+    <p xml:lang="es">Dibuja formas geométricas precisas o de estilo boceto, inserta texto con formato mediante la herramienta de máquina de escribir, reorganiza trazos con herramientas de selección versátiles e importa o exporta archivos PDF, SVG, PNG, JPEG y Xournal++ completamente sin conexión.</p>
+    <p xml:lang="fr">Rnote est une application de dessin vectoriel open source conçue pour la prise de notes manuscrites, le croquis à main levée et l'annotation de documents PDF et d'images. Pensée pour les tablettes graphiques sensibles à la pression et les écrans tactiles, elle modélise des traits d'encre naturels avec une dynamique de stylet fluide.</p>
+    <p xml:lang="fr">Passez librement d'une mise en page fixe à un défilement vertical continu ou à une toile infinie s'étendant dans toutes les directions. Personnalisez les couleurs de papier, les lignes, les grilles et les trames de points, organisez plusieurs carnets par onglets et masquez les barres d'outils en mode concentration pour écrire sans distraction.</p>
+    <p xml:lang="fr">Tracez des formes géométriques nettes ou au rendu esquissé, ajoutez du texte mis en forme avec l'outil machine à écrire, réorganisez vos tracés grâce aux outils de sélection flexibles et importez ou exportez des fichiers PDF, SVG, PNG, JPEG et Xournal++ entièrement hors ligne.</p>
+    <p xml:lang="ja">Rnote は手書きノート、フリーハンドスケッチ、PDF や画像への注釈作成のために作られたオープンソースのベクター描画アプリです。筆圧感知ペンタブレットやタッチスクリーンに最適化されており、滑らかで自然なインクの書き心地を実現します。</p>
+    <p xml:lang="ja">固定ページレイアウト、縦方向に続く連続シート、全方向に広がる無限キャンバスを自在に切り替えられます。用紙の色や罫線、方眼、ドットパターンを自由にカスタマイズでき、タブで複数のノートを管理したり、フォーカスモードでツールバーを隠して執筆に集中したりできます。</p>
+    <p xml:lang="ja">精密な図形や手描き風シェイプの描画、タイプライターツールによる書式付きテキスト入力、柔軟な選択ツールでのストローク編集に対応し、PDF、SVG、PNG、JPEG、Xournal++ ファイルの読み込みと書き出しを完全にオフラインで行えます。</p>
+    <p xml:lang="ko">Rnote는 손글씨 필기, 자유로운 스케치, PDF 및 이미지 주석 작업을 위해 설계된 오픈소스 벡터 드로잉 앱입니다. 필압을 지원하는 펜 태블릿과 터치스크린에 맞추어 자연스럽고 부드러운 잉크 필기감을 구현합니다.</p>
+    <p xml:lang="ko">고정 페이지 레이아웃, 세로 연속 용지, 모든 방향으로 확장되는 무한 캔버스를 자유롭게 전환할 수 있습니다. 배경색과 줄 노트, 모눈, 점 패턴을 원하는 대로 설정하고, 탭으로 여러 노트를 동시에 관리하며, 집중 모드에서 도구 모음을 숨겨 필기에 몰입할 수 있습니다.</p>
+    <p xml:lang="ko">정교한 도형이나 손그림 스타일의 도형을 그리고, 타자기 도구로 서식 있는 텍스트를 입력하며, 유연한 선택 도구로 획을 편집할 수 있습니다. PDF, SVG, PNG, JPEG, Xournal++ 파일 가져오기와 내보내기를 완전히 오프라인으로 처리합니다.</p>
+    <p xml:lang="zh-Hans">Rnote 是一款开源矢量绘图应用，专为手写笔记、自由草图以及 PDF 和图片批注而打造。它针对压感数位板和触控屏深度优化，能够细腻还原自然流畅的笔迹动态。</p>
+    <p xml:lang="zh-Hans">你可以在固定页面、连续纵向纸张与向四周无限延展的画布之间轻松切换。自由定制纸张颜色、横线、网格与点阵背景，通过标签页同时整理多本笔记，并开启专注模式隐藏工具栏，沉浸于纯净书写体验。</p>
+    <p xml:lang="zh-Hans">支持绘制精准几何图形或手绘风格图形，使用打字机工具排版文本，借助灵活的选择工具调整笔迹，并可完全离线导入或导出 PDF、SVG、PNG、JPEG 与 Xournal++ 文件。</p>
+  </description>
+  <categories>
+    <category>Graphics</category>
+    <category>VectorGraphics</category>
+    <category>Office</category>
+    <category>Education</category>
+  </categories>
+  <keywords>
+    <keyword>handwriting</keyword>
+    <keyword>notes</keyword>
+    <keyword>sketching</keyword>
+    <keyword>drawing</keyword>
+    <keyword>stylus</keyword>
+    <keyword>tablet</keyword>
+    <keyword>PDF annotation</keyword>
+    <keyword>vector</keyword>
+    <keyword>whiteboard</keyword>
+  </keywords>
+  <provides>
+    <binary>rnote</binary>
+    <binary>rnote-cli</binary>
+    <mediatype>application/rnote</mediatype>
+    <mediatype>application/pdf</mediatype>
+    <mediatype>application/x-xopp</mediatype>
+    <mediatype>image/svg+xml</mediatype>
+    <mediatype>image/png</mediatype>
+    <mediatype>image/jpeg</mediatype>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffbe6f</color>
+    <color type="primary" scheme_preference="dark">#613583</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.github.flxzt.rnote/screenshots/01-canvas-overview-light.png</image>
+      <caption>Vector canvas combining handwritten notes, sketches, images, and imported PDF pages</caption>
+      <caption xml:lang="de">Vektor-Zeichenfläche mit handschriftlichen Notizen, Skizzen, Bildern und importierten PDF-Seiten</caption>
+      <caption xml:lang="es">Lienzo vectorial con notas a mano, bocetos, imágenes y páginas PDF importadas</caption>
+      <caption xml:lang="fr">Toile vectorielle réunissant notes manuscrites, croquis, images et pages PDF importées</caption>
+      <caption xml:lang="ja">手書きノート、スケッチ、画像、読み込んだ PDF ページを組み合わせたベクターキャンバス</caption>
+      <caption xml:lang="ko">손글씨 노트, 스케치, 이미지, 불러온 PDF 페이지를 함께 구성한 벡터 캔버스</caption>
+      <caption xml:lang="zh-Hans">融合手写笔记、草图、图片与导入 PDF 页面的矢量画布</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.github.flxzt.rnote/screenshots/02-selection-dark.png</image>
+      <caption>Dark grid canvas with handwritten math notes, diagrams, and selection tools</caption>
+      <caption xml:lang="de">Dunkle Rasterfläche mit handschriftlichen Mathe-Notizen, Diagrammen und Auswahlwerkzeugen</caption>
+      <caption xml:lang="es">Lienzo de cuadrícula oscura con apuntes matemáticos a mano, diagramas y herramientas de selección</caption>
+      <caption xml:lang="fr">Toile quadrillée sombre avec notes de mathématiques manuscrites, schémas et outils de sélection</caption>
+      <caption xml:lang="ja">手書きの数式ノート、図形、選択ツールを表示したダークモードの方眼キャンバス</caption>
+      <caption xml:lang="ko">손글씨 수학 필기와 도형, 선택 도구를 보여주는 다크 모드 모눈 캔버스</caption>
+      <caption xml:lang="zh-Hans">深色网格画布中展示手写数学笔记、几何图示与选择工具</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.github.flxzt.rnote/screenshots/03-pdf-annotation-light.png</image>
+      <caption>Annotating a PDF document with freehand ink strokes and formatted typewriter text</caption>
+      <caption xml:lang="de">Kommentieren eines PDF-Dokuments mit Freihand-Tinte und formatiertem Schreibmaschinentext</caption>
+      <caption xml:lang="es">Anotación de un documento PDF con tinta a mano alzada y texto formateado con máquina de escribir</caption>
+      <caption xml:lang="fr">Annotation d'un document PDF à l'encre libre et avec du texte mis en forme à la machine à écrire</caption>
+      <caption xml:lang="ja">フリーハンドのインクと書式付きタイプライターテキストで PDF 文書に注釈を記入する画面</caption>
+      <caption xml:lang="ko">자유 곡선 잉크와 서식 있는 타자기 텍스트로 PDF 문서에 주석을 다는 화면</caption>
+      <caption xml:lang="zh-Hans">使用手写墨迹与格式化打字机文本批注 PDF 文档</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.github.flxzt.rnote/screenshots/04-focus-mode-light.png</image>
+      <caption>Distraction-free focus mode showcasing full-page handwritten lecture notes</caption>
+      <caption xml:lang="de">Ablenkungsfreier Fokusmodus mit ganzseitigen handschriftlichen Vorlesungsnotizen</caption>
+      <caption xml:lang="es">Modo enfoque sin distracciones mostrando apuntes manuscritos a página completa</caption>
+      <caption xml:lang="fr">Mode concentration sans distraction affichant une page complète de notes de cours manuscrites</caption>
+      <caption xml:lang="ja">ツールバーを隠して手書きの講義ノート全体を見やすく表示するフォーカスモード</caption>
+      <caption xml:lang="ko">도구 모음을 숨기고 전체 페이지 손글씨 강의 노트에 집중하는 포커스 모드</caption>
+      <caption xml:lang="zh-Hans">无干扰专注模式下展示整页手写课堂笔记</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.github.flxzt.rnote/screenshots/05-document-settings-dark.png</image>
+      <caption>Customizing page format, background color, and grid pattern in dark mode</caption>
+      <caption xml:lang="de">Anpassen von Seitenformat, Hintergrundfarbe und Rastermuster im Dunkelmodus</caption>
+      <caption xml:lang="es">Personalización de formato de página, color de fondo y patrón de cuadrícula en modo oscuro</caption>
+      <caption xml:lang="fr">Personnalisation du format de page, de la couleur d'arrière-plan et du quadrillage en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでページサイズ、背景色、方眼パターンを細かく調整する設定パネル</caption>
+      <caption xml:lang="ko">다크 모드에서 페이지 형식, 배경색, 모눈 패턴을 설정하는 문서 설정 패널</caption>
+      <caption xml:lang="zh-Hans">深色模式下的文档设置面板，可自定义页面尺寸、背景色与网格样式</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>pointing</control>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <recommends>
+    <control>keyboard</control>
+    <control>touch</control>
+    <control>tablet</control>
+  </recommends>
+  <languages>
+    <lang>en</lang>
+    <lang>ar</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>mk</lang>
+    <lang>nb_NO</lang>
+    <lang>ne</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <releases>
+    <release version="0.14.2" date="2026-05-01">
+      <url type="details">https://github.com/flxzt/rnote/releases/tag/v0.14.2</url>
+      <description>
+        <ul>
+          <li>Fixed transparent stroke rendering on the vector canvas.</li>
+          <li xml:lang="de">Darstellung transparenter Striche auf der Vektor-Zeichenfläche behoben.</li>
+          <li xml:lang="es">Se corrigió el renderizado de trazos transparentes en el lienzo vectorial.</li>
+          <li xml:lang="fr">Correction du rendu des traits transparents sur la toile vectorielle.</li>
+          <li xml:lang="ja">ベクターキャンバス上で半透明ストロークの描画が崩れる不具合を修正しました。</li>
+          <li xml:lang="ko">벡터 캔버스에서 반투명 획이 올바르게 렌더링되지 않던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了矢量画布上透明笔迹的渲染问题。</li>
+          <li>Fixed documents drifting off center and the viewport jumping while zooming in.</li>
+          <li xml:lang="de">Abweichen der Dokumentzentrierung und Springen der Ansicht beim Hineinzoomen behoben.</li>
+          <li xml:lang="es">Se solucionó el descentrado del documento y los saltos de la vista al acercar el zoom.</li>
+          <li xml:lang="fr">Correction du décentrage des documents et des sauts de vue lors du zoom avant.</li>
+          <li xml:lang="ja">ズーム時にドキュメントの中央位置がずれたり表示が飛び跳ねたりする問題を修正しました。</li>
+          <li xml:lang="ko">확대 및 축소 시 문서가 중앙에서 벗어나거나 화면이 튀던 현상을 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复了缩放时文档偏离居中位置及视图跳动的问题。</li>
+          <li>Fixed touchscreen pinch zooming and Alt+Shift+drag zoom gestures.</li>
+          <li xml:lang="de">Pinch-to-Zoom auf Touchscreens sowie das Zoomen mit Alt+Umschalt+Ziehen korrigiert.</li>
+          <li xml:lang="es">Se corrigieron el zoom táctil con pellizco y el gesto Alt+Mayús+arrastrar.</li>
+          <li xml:lang="fr">Correction du zoom par pincement sur écran tactile et du geste Alt+Maj+glisser.</li>
+          <li xml:lang="ja">タッチスクリーンのピンチズームおよび Alt+Shift+ドラッグによるズーム操作を修正しました。</li>
+          <li xml:lang="ko">터치스크린 핀치 줌과 Alt+Shift+드래그 확대 및 축소 동작을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了触控屏双指捏合缩放以及 Alt+Shift+拖动缩放手势。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.1" date="2026-04-13">
+      <url type="details">https://github.com/flxzt/rnote/releases/tag/v0.14.1</url>
+      <description>
+        <ul>
+          <li>Updated the application icon to a cleaner, more consistent notebook style.</li>
+          <li xml:lang="de">App-Symbol auf einen klareren, einheitlicheren Notizbuch-Stil aktualisiert.</li>
+          <li xml:lang="es">Se actualizó el icono de la aplicación a un estilo de cuaderno más limpio y coherente.</li>
+          <li xml:lang="fr">Mise à jour de l'icône de l'application vers un style de carnet plus net et cohérent.</li>
+          <li xml:lang="ja">アプリアイコンをより洗練された統一感のあるノートブックデザインに刷新しました。</li>
+          <li xml:lang="ko">앱 아이콘을 더욱 깔끔하고 일관된 노트북 스타일로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了应用图标，采用更加简洁统一的笔记本风格。</li>
+          <li>Fixed files being falsely detected as removed immediately after saving.</li>
+          <li xml:lang="de">Fehler behoben, bei dem Dateien direkt nach dem Speichern fälschlich als entfernt erkannt wurden.</li>
+          <li xml:lang="es">Se corrigió la detección errónea de archivos como eliminados justo después de guardar.</li>
+          <li xml:lang="fr">Correction de la détection erronée de fichiers comme supprimés juste après l'enregistrement.</li>
+          <li xml:lang="ja">保存直後にファイルが削除されたと誤検出される不具合を修正しました。</li>
+          <li xml:lang="ko">파일을 저장한 직후 삭제된 것으로 잘못 감지되던 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了保存文件后立即被误判为已删除的问题。</li>
+          <li>Fixed pinch-to-zoom unintended scrolling, Ctrl+Scroll zooming with Caps Lock active, and grid snapping across all background pattern styles.</li>
+          <li xml:lang="de">Unbeabsichtigtes Scrollen beim Pinch-to-Zoom, Strg+Mausrad bei aktiver Feststelltaste und Rastereinrasten für alle Muster korrigiert.</li>
+          <li xml:lang="es">Se solucionaron el desplazamiento involuntario al pellizcar para hacer zoom, Ctrl+rueda con Bloq Mayús activo y el ajuste a la cuadrícula en todos los patrones.</li>
+          <li xml:lang="fr">Correction du défilement involontaire lors du zoom par pincement, du zoom Ctrl+molette avec Verr Maj activé et de l'aimantation à la grille pour tous les motifs.</li>
+          <li xml:lang="ja">ピンチズーム時の意図しないスクロール、Caps Lock 有効時の Ctrl+スクロール、すべての背景パターンでのグリッドスナップを修正しました。</li>
+          <li xml:lang="ko">핀치 줌 시 의도치 않게 스크롤되던 문제, Caps Lock이 켜진 상태의 Ctrl+스크롤 줌, 모든 배경 패턴의 격자 스냅을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了双指缩放意外触发滚动、开启大写锁定时的 Ctrl+滚轮缩放，以及所有背景图案的网格吸附问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.14.0" date="2026-03-25">
+      <url type="details">https://github.com/flxzt/rnote/releases/tag/v0.14.0</url>
+      <description>
+        <ul>
+          <li>Switched PDF rendering to the pure-Rust hayro engine to resolve long-standing PDF rendering glitches.</li>
+          <li xml:lang="de">PDF-Darstellung auf die reine Rust-Engine hayro umgestellt, um langjährige PDF-Darstellungsfehler zu beheben.</li>
+          <li xml:lang="es">Se migró el renderizado de PDF al motor hayro en Rust puro para resolver errores de visualización de PDF.</li>
+          <li xml:lang="fr">Passage du rendu PDF au moteur hayro en Rust pur afin de résoudre les défauts d'affichage PDF.</li>
+          <li xml:lang="ja">PDF 描画エンジンを純粋な Rust 製 hayro に切り替え、長年の PDF 表示不具合を解消しました。</li>
+          <li xml:lang="ko">PDF 렌더링 엔진을 순수 Rust 기반 hayro로 교체하여 기존 PDF 표시 오류를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">将 PDF 渲染引擎切换为纯 Rust 实现的 hayro，解决了长期存在的 PDF 渲染异常。</li>
+          <li>Added atomic file saving, Xournal++ text import, text formatting keyboard shortcuts, and a new CLI document creation command.</li>
+          <li xml:lang="de">Atomares Speichern, Xournal++-Textimport, Tastenkürzel für Textformatierung und einen neuen CLI-Befehl zum Erstellen von Dokumenten ergänzt.</li>
+          <li xml:lang="es">Se añadieron guardado atómico de archivos, importación de texto de Xournal++, atajos de formato de texto y creación de documentos desde CLI.</li>
+          <li xml:lang="fr">Ajout de l'enregistrement atomique, de l'importation de texte Xournal++, des raccourcis de mise en forme de texte et de la création de documents en CLI.</li>
+          <li xml:lang="ja">アトミックなファイル保存、Xournal++ テキスト読み込み、テキスト書式ショートカット、CLI の新規作成コマンドを追加しました。</li>
+          <li xml:lang="ko">원자적 파일 저장, Xournal++ 텍스트 가져오기, 텍스트 서식 단축키, CLI 문서 생성 명령을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增原子化文件保存、Xournal++ 文本导入、文本格式快捷键以及 CLI 文档创建命令。</li>
+          <li>Bundled rnote-cli alongside the desktop app and improved dialog focus, file picker behavior, and thumbnail generation reliability.</li>
+          <li xml:lang="de">rnote-cli direkt mit der Desktop-App gebündelt sowie Fokusverhalten von Dialogen, Dateiauswahl und Vorschaubilderzeugung verbessert.</li>
+          <li xml:lang="es">Se integró rnote-cli junto a la aplicación de escritorio y se mejoraron el enfoque de diálogos, el selector de archivos y la generación de miniaturas.</li>
+          <li xml:lang="fr">Intégration de rnote-cli avec l'application de bureau et amélioration du focus des boîtes de dialogue, du sélecteur de fichiers et de la génération de vignettes.</li>
+          <li xml:lang="ja">rnote-cli をデスクトップアプリに同梱し、ダイアログの初期フォーカス、ファイル選択画面の挙動、サムネイル生成の安定性を向上しました。</li>
+          <li xml:lang="ko">데스크톱 앱에 rnote-cli를 함께 포함하고 대화 상자 포커스, 파일 선택 창 동작, 썸네일 생성 안정성을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">随桌面应用内置 rnote-cli，并改进了对话框焦点、文件选择器行为以及缩略图生成稳定性。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.1" date="2025-09-09">
+      <url type="details">https://github.com/flxzt/rnote/releases/tag/v0.13.1</url>
+      <description>
+        <ul>
+          <li>Fixed occasional failures when importing PDF documents.</li>
+          <li xml:lang="de">Gelegentliche Fehler beim Importieren von PDF-Dokumenten behoben.</li>
+          <li xml:lang="es">Se corrigieron fallos ocasionales al importar documentos PDF.</li>
+          <li xml:lang="fr">Correction d'échecs occasionnels lors de l'importation de documents PDF.</li>
+          <li xml:lang="ja">PDF ドキュメントの読み込みがまれに失敗する不具合を修正しました。</li>
+          <li xml:lang="ko">PDF 문서를 가져올 때 간헐적으로 실패하던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了导入 PDF 文档时偶发失败的问题。</li>
+          <li>Restored missing Pen Style keyboard shortcuts.</li>
+          <li xml:lang="de">Versehentlich entfernte Tastenkürzel für Stiftstile wiederhergestellt.</li>
+          <li xml:lang="es">Se restauraron los atajos de teclado faltantes para el estilo de lápiz.</li>
+          <li xml:lang="fr">Restauration des raccourcis clavier manquants pour les styles de stylo.</li>
+          <li xml:lang="ja">誤って削除されていたペンスタイルのキーボードショートカットを復元しました。</li>
+          <li xml:lang="ko">실수로 제거되었던 펜 스타일 키보드 단축키를 복원했습니다.</li>
+          <li xml:lang="zh-Hans">恢复了此前意外移除的笔刷样式键盘快捷键。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.13.0" date="2025-09-06">
+      <url type="details">https://github.com/flxzt/rnote/releases/tag/v0.13.0</url>
+      <description>
+        <ul>
+          <li>Added preset saving and restoring for engine configurations along with new shape styling and highlight options.</li>
+          <li xml:lang="de">Speichern und Wiederherstellen von Engine-Voreinstellungen sowie neue Formstile und Hervorhebungsoptionen hinzugefügt.</li>
+          <li xml:lang="es">Se añadió guardado y restauración de ajustes preestablecidos del motor junto con nuevas opciones de estilo y resaltado de formas.</li>
+          <li xml:lang="fr">Ajout de la sauvegarde et de la restauration des préréglages du moteur ainsi que de nouvelles options de style et de surlignage des formes.</li>
+          <li xml:lang="ja">エンジン設定のプリセット保存と復元機能、および図形のスタイルとハイライト表示オプションを追加しました。</li>
+          <li xml:lang="ko">엔진 설정 프리셋 저장 및 복원 기능과 새로운 도형 스타일 및 강조 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增引擎配置预设的保存与恢复功能，以及更多图形样式和高亮模式选项。</li>
+          <li>Improved shape position snapping, window focus on file open, and file browser sorting and renaming.</li>
+          <li xml:lang="de">Einrasten von Formen, Fensterfokus beim Öffnen von Dateien sowie Sortierung und Umbenennung im Dateibrowser verbessert.</li>
+          <li xml:lang="es">Se mejoraron el ajuste de posición de formas, el enfoque de ventana al abrir archivos y el orden y renombrado en el explorador de archivos.</li>
+          <li xml:lang="fr">Amélioration de l'alignement des formes, du focus de la fenêtre à l'ouverture d'un fichier ainsi que du tri et du renommage dans l'explorateur intégré.</li>
+          <li xml:lang="ja">図形作成時のスナップ対応、ファイルを開いた際のウィンドウフォーカス、ファイル一覧の並び替えと名前変更を改善しました。</li>
+          <li xml:lang="ko">도형 스냅 동작, 파일을 열 때의 창 포커스, 내장 파일 탐색기의 정렬 및 이름 변경 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了绘制图形时的位置吸附、打开文件时的窗口聚焦，以及文件浏览器的排序与重命名体验。</li>
+          <li>Fixed edge cases in file saving, import cancellation progress indicators, and Xournal++ imports.</li>
+          <li xml:lang="de">Randfälle beim Speichern, Fortschrittsanzeigen beim Abbrechen von Importen und Xournal++-Importe korrigiert.</li>
+          <li xml:lang="es">Se corrigieron casos límite al guardar archivos, indicadores de progreso al cancelar importaciones y fallos en importaciones Xournal++.</li>
+          <li xml:lang="fr">Correction de cas limites à l'enregistrement, de la barre de progression lors de l'annulation d'importations et des importations Xournal++.</li>
+          <li xml:lang="ja">ファイル保存の特殊なケース、インポート中断時の進捗表示、Xournal++ 読み込みの不具合を修正しました。</li>
+          <li xml:lang="ko">파일 저장 예외 상황, 가져오기 취소 시 진행 표시줄 멈춤, Xournal++ 가져오기 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了文件保存边界情况、取消导入时进度条未停止以及 Xournal++ 导入异常。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

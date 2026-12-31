@@ -1,0 +1,41 @@
+{
+  "summary": "Vektorbasierte Zeichen-App für handschriftliche Notizen, Skizzen und PDF-Anmerkungen",
+  "description": [
+    "Rnote ist eine quelloffene Vektor-Zeichen-App für handschriftliche Notizen, freie Skizzen sowie Anmerkungen in PDF-Dateien und Bildern. Sie ist auf druckempfindliche Zeichentablets und Touchscreens ausgelegt und modelliert natürliche Tintenstriche mit flüssiger Stiftdynamik.",
+    "Wechsle mühelos zwischen festen Seitenformaten, fortlaufenden vertikalen Bögen oder einer in alle Richtungen endlosen Zeichenfläche. Passe Papierfarben, Linien, Raster und Punktmuster an, organisiere mehrere Notizbücher in Tabs und blende im Fokusmodus alle Werkzeugleisten für konzentriertes Schreiben aus.",
+    "Zeichne präzise geometrische oder handskizzierte Formen, füge formatierten Text mit dem Schreibmaschinen-Werkzeug ein, ordne Striche flexibel mit Auswahlwerkzeugen neu an und importiere oder exportiere PDF-, SVG-, PNG-, JPEG- und Xournal++-Dateien vollständig offline."
+  ],
+  "captions": [
+    "Vektor-Zeichenfläche mit handschriftlichen Notizen, Skizzen, Bildern und importierten PDF-Seiten",
+    "Dunkle Rasterfläche mit handschriftlichen Mathe-Notizen, Diagrammen und Auswahlwerkzeugen",
+    "Kommentieren eines PDF-Dokuments mit Freihand-Tinte und formatiertem Schreibmaschinentext",
+    "Ablenkungsfreier Fokusmodus mit ganzseitigen handschriftlichen Vorlesungsnotizen",
+    "Anpassen von Seitenformat, Hintergrundfarbe und Rastermuster im Dunkelmodus"
+  ],
+  "releases": {
+    "0.14.2": [
+      "• Darstellung transparenter Striche auf der Vektor-Zeichenfläche behoben.",
+      "• Abweichen der Dokumentzentrierung und Springen der Ansicht beim Hineinzoomen behoben.",
+      "• Pinch-to-Zoom auf Touchscreens sowie das Zoomen mit Alt+Umschalt+Ziehen korrigiert."
+    ],
+    "0.14.1": [
+      "• App-Symbol auf einen klareren, einheitlicheren Notizbuch-Stil aktualisiert.",
+      "• Fehler behoben, bei dem Dateien direkt nach dem Speichern fälschlich als entfernt erkannt wurden.",
+      "• Unbeabsichtigtes Scrollen beim Pinch-to-Zoom, Strg+Mausrad bei aktiver Feststelltaste und Rastereinrasten für alle Muster korrigiert."
+    ],
+    "0.14.0": [
+      "• PDF-Darstellung auf die reine Rust-Engine hayro umgestellt, um langjährige PDF-Darstellungsfehler zu beheben.",
+      "• Atomares Speichern, Xournal++-Textimport, Tastenkürzel für Textformatierung und einen neuen CLI-Befehl zum Erstellen von Dokumenten ergänzt.",
+      "• rnote-cli direkt mit der Desktop-App gebündelt sowie Fokusverhalten von Dialogen, Dateiauswahl und Vorschaubilderzeugung verbessert."
+    ],
+    "0.13.1": [
+      "• Gelegentliche Fehler beim Importieren von PDF-Dokumenten behoben.",
+      "• Versehentlich entfernte Tastenkürzel für Stiftstile wiederhergestellt."
+    ],
+    "0.13.0": [
+      "• Speichern und Wiederherstellen von Engine-Voreinstellungen sowie neue Formstile und Hervorhebungsoptionen hinzugefügt.",
+      "• Einrasten von Formen, Fensterfokus beim Öffnen von Dateien sowie Sortierung und Umbenennung im Dateibrowser verbessert.",
+      "• Randfälle beim Speichern, Fortschrittsanzeigen beim Abbrechen von Importen und Xournal++-Importe korrigiert."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "summary": "Planétarium de bureau open source aux ciels 3D réalistes",
+  "description": [
+    "Stellarium est un planétarium libre et open source qui affiche un ciel 3D réaliste en temps réel, avec les étoiles, constellations, planètes, nébuleuses et galaxies tels qu'observés à l'œil nu, aux jumelles ou au télescope. Choisissez n'importe quelle date, heure et position sur Terre ou dans le système solaire pour suivre les éclipses, les conjonctions et l'évolution saisonnière du ciel.",
+    "Livré avec un catalogue de plus de 600 000 étoiles, il permet de télécharger des catalogues étendus dépassant 177 millions d'étoiles, ainsi que des relevés du ciel profond, des orbites de satellites et des essaims météoritiques. Découvrez des dizaines de cultures célestes du monde entier, une diffusion atmosphérique réaliste, des paysages panoramiques, des calculs d'éphémérides et un moteur de scripts intégré."
+  ],
+  "captions": [
+    "Orion, le Taureau, le Grand Chien et le Lièvre affichés avec lignes de constellations et illustrations classiques sur un ciel étoilé dense",
+    "Simulation du ciel diurne avec diffusion atmosphérique réaliste, grille équatoriale, écliptique, données solaires et paysage panoramique",
+    "Outil Éphémérides des Calculs astronomiques traçant l'analemme solaire annuel aux côtés de Mercure, Vénus et Saturne",
+    "Vue grand champ de nuit profonde montrant la Voie lactée, les nuages de poussière interstellaire, les nébuleuses et les constellations"
+  ],
+  "releases": {
+    "26.4": [
+      "• Ajout des descriptions d'astérismes dans la culture céleste moderne et de la longitude solaire J2000 dans Essaims météoritiques",
+      "• Ajout du passage de minuit pour l'élévation mensuelle dans Graphiques et du pas azimut/hauteur dans Éphémérides",
+      "• Prise en charge des fichiers Markdown et JSON dans le module Contrôle à distance et amélioration des textures sRGB",
+      "• Correction des transits de lunes planétaires, des événements manqués dans Phénomènes et du rendu des anneaux depuis Saturne"
+    ],
+    "26.3": [
+      "• Ajout du nouveau module Visibilité des objets avec limites crépusculaires et cartes mondiales de visibilité",
+      "• Ajout de la culture céleste potawatomi avec mise à jour des polygones et périodes historiques",
+      "• Prise en charge du format TLE Alpha-5 dans le module Satellites et affichage des distances dans ArchaeoLines",
+      "• Ajout des points d'accès Scenery3D dans la spécification OpenAPI du Contrôle à distance et améliorations des scripts"
+    ],
+    "26.2": [
+      "• Ajout du nouveau module Plans et de la culture céleste chinoise de la dynastie Yuan avec données territoriales",
+      "• Ajout d'un modèle atmosphérique allégé et mise à jour des noms d'étoiles officiels de l'UAI",
+      "• Ajout du support de script pour l'équation du temps et amélioration de la compatibilité GLSL sur GPU Intel"
+    ],
+    "26.1": [
+      "• Ajout du module Navigateur temporel pour avancer ou reculer intuitivement dans le temps astronomique",
+      "• Ajout des cultures célestes chinoise de la carte stellaire Xianglin et mandchoue",
+      "• Ajout du réglage de densité des grilles célestes et de l'agrandissement lunaire adapté au champ de vision"
+    ]
+  }
+}
