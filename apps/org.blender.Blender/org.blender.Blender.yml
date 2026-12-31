@@ -906,6 +906,9 @@ modules:
             - https://ftp.nluug.nl/pub/graphics/blender/source/blender-$version.tar.xz
             - https://ftp.halifax.rwth-aachen.de/blender/source/blender-$version.tar.xz
             - https://mirrors.ocf.berkeley.edu/blender/source/blender-$version.tar.xz
+      - type: shell
+        commands:
+          - find source -type f -name '*.cc' -exec sed -i 's|fmt/core\.h|fmt/format.h|g' {} +
 
   # Shared launcher, desktop entry, metainfo, icons, and smoke test for both arches.
   - name: blender-integration
