@@ -49,3 +49,10 @@ python3 tools/sync-website.py
 | `silver` | **Silver** | Works great natively with specific reviewed permissions clearly disclosed in plain English (e.g., system keychain, Documents/Media folder, or direct webcam). |
 | `compatible` | **Compatible** | Tested and works reliably using compatibility mode (upstream currently requires XWayland or special hardware access). |
 | `pending` | **Pending** | Internal pre-QA state: packaged and passing static CI, awaiting hands-on verification. |
+
+## License
+
+This repository is licensed under `GPL-3.0-only` ([LICENSE](LICENSE)).
+
+- AppStream `*.metainfo.xml` files declare `<metadata_license>CC0-1.0</metadata_license>`.
+- Upstream patches and derivative artwork under `apps/<app-id>/` follow each upstream project's respective license, as declared in each app's `<project_license>` field.
