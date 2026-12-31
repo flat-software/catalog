@@ -548,12 +548,15 @@ modules:
           name: msgpack
           packagetype: sdist
       - type: file
-        url: https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz
-        sha256: 6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f
-        x-checker-data:
-          type: pypi
-          name: numpy
-          packagetype: sdist
+        only-arches:
+          - x86_64
+        url: https://files.pythonhosted.org/packages/00/45/c3eb639d9725fac8b7c9a3b349e654f3f7929b36e0d224337a8bd3c75373/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+        sha256: 36bd76d5de4638a9e9557e867de74853b309235e7fb4861a41ad8cc88b8c800a
+      - type: file
+        only-arches:
+          - aarch64
+        url: https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+        sha256: 06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c
       - type: file
         url: https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz
         sha256: cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510
