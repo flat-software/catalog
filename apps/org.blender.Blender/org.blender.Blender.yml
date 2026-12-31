@@ -403,6 +403,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    make-args:
+      - -j2
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DEMBREE_ISPC_SUPPORT=OFF
@@ -416,7 +418,7 @@ modules:
       - -DEMBREE_TASKING_SYSTEM=TBB
       - -DEMBREE_ARM=ON
       - -DEMBREE_ISA_NEON=ON
-      - -DEMBREE_ISA_NEON2X=ON
+      - -DEMBREE_ISA_NEON2X=OFF
       - -DEMBREE_IGNORE_CMAKE_CXX_FLAGS=OFF
     cleanup:
       - /include
@@ -493,6 +495,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    make-args:
+      - -j2
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DUSE_STATIC_DEPENDENCIES=OFF
@@ -705,6 +709,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    make-args:
+      - -j2
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
       - -DOIDN_APPS=OFF
@@ -775,6 +781,8 @@ modules:
       - aarch64
     buildsystem: cmake-ninja
     builddir: true
+    make-args:
+      - -j2
     build-options:
       no-debuginfo: true
     config-opts:
@@ -789,6 +797,9 @@ modules:
       - -DWITH_LINKER_MOLD=OFF
       - -DWITH_LINKER_LLD=ON
       - -DWITH_NINJA_POOL_JOBS=ON
+      - -DNINJA_MAX_NUM_PARALLEL_COMPILE_JOBS=2
+      - -DNINJA_MAX_NUM_PARALLEL_COMPILE_HEAVY_JOBS=1
+      - -DNINJA_MAX_NUM_PARALLEL_LINK_JOBS=1
       - -DPYTHON_VERSION=3.14
       - -DPYTHON_ROOT_DIR=/usr
       - -DPYTHON_INCLUDE_DIR=/usr/include/python3.14
