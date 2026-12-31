@@ -34,23 +34,32 @@ modules:
         YARN_ENABLE_NETWORK: "0"
         YARN_ENABLE_GLOBAL_CACHE: "0"
         YARN_GLOBAL_FOLDER: /run/build/standard-notes/flatpak-node/yarn-berry
-        electron_config_cache: /run/build/standard-notes/flatpak-node/cache/electron
+        ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
         ELECTRON_BUILDER_OFFLINE: "true"
     build-commands:
       - yarn install --immutable
-      - yarn workspace @standardnotes/desktop rebuild:home-server
+      - yarn workspace @standardnotes/desktop exec electron-rebuild -f -v 44.13.4 --force-abi 149 -w @standardnotes/home-server -m ./app
       - yarn build:desktop
       - |
+        set -euo pipefail
+        mkdir -p flatpak-node/electron-dist
+        unzip -q flatpak-node/electron.zip -d flatpak-node/electron-dist
+        test -x flatpak-node/electron-dist/electron
         case "${FLATPAK_ARCH}" in
           x86_64)  ARCH_FLAG="--x64" ;;
           aarch64) ARCH_FLAG="--arm64" ;;
           *) echo "Unsupported architecture ${FLATPAK_ARCH}" && exit 1 ;;
         esac
         APP_VERSION="$(node -p "require('./packages/web/package.json').version")"
+        ELECTRON_DIST="${PWD}/flatpak-node/electron-dist"
         cd packages/desktop
         yarn run webpack --config desktop.webpack.prod.js
         yarn run electron-builder --linux --dir "${ARCH_FLAG}" \
-          --publish=never "-c.extraMetadata.version=${APP_VERSION}"
+          --publish=never \
+          -c.npmRebuild=false \
+          -c.electronVersion=44.13.4 \
+          "-c.electronDist=${ELECTRON_DIST}" \
+          "-c.extraMetadata.version=${APP_VERSION}"
       - |
         rm -rf /app/standard-notes
         cp -a packages/desktop/dist/linux*-unpacked /app/standard-notes
@@ -73,6 +82,29 @@ modules:
           project-id: 146681
           tag-template: "@standardnotes/desktop@$version"
           stable-only: true
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/electron/electron/releases/download/v44.13.4/electron-v44.13.4-linux-x64.zip
+        sha256: eb06337f8f385864c3a3e40b2c49bd6ff79103ccb38183d561ec6a8b7a5f6893
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/electron/electron/releases/download/v44.13.4/electron-v44.13.4-linux-arm64.zip
+        sha256: 6f9db4954f787bc60043da3b57385bc3fad61deef49c27888e979faaefae2187
+      - type: archive
+        url: https://www.electronjs.org/headers/v44.13.4/node-v44.13.4-headers.tar.gz
+        strip-components: 1
+        sha256: ef391c1a184caef75d41ded7f610cc2eecaa79fdda43c901268444b7291d5e2f
+        dest: flatpak-node/cache/node-gyp/44.13.4
+      - type: inline
+        contents: "11"
+        dest-filename: installVersion
+        dest: flatpak-node/cache/node-gyp/44.13.4
       - node-sources.json
       - type: patch
         path: patches/add_fallback_revealer_for_linux.patch

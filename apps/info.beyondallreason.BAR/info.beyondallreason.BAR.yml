@@ -35,13 +35,23 @@ modules:
         e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
         print(e_shoff + e_shentsize * e_shnum)
         ')"
-        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d /app/bar bar.AppImage
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d bar-appimage bar.AppImage resources bin
         rm -f /app/bin/unsquashfs
+        rm -rf /app/bar
+        mkdir -p /app/bar
+        cp -a electron-dist/. /app/bar/
+        rm -f /app/bar/resources/default_app.asar /app/bar/chrome-sandbox
+        mv /app/bar/electron /app/bar/beyond-all-reason
+        cp -a bar-appimage/resources/app.asar /app/bar/resources/app.asar
+        if [ -d bar-appimage/resources/app.asar.unpacked ]; then
+          cp -a bar-appimage/resources/app.asar.unpacked /app/bar/resources/app.asar.unpacked
+        fi
+        cp -a bar-appimage/bin /app/bar/bin
+        rm -rf bar-appimage
         rm -f /app/bar/resources/app-update.yml
         chmod -R u+w,a+rX /app/bar
-        LAUNCHER="$(find /app/bar -maxdepth 1 -type f -executable ! -name 'AppRun' ! -name '*.so*' ! -name 'chrome-sandbox' ! -name 'chrome_crashpad_handler' | head -n 1)"
-        test -x "$LAUNCHER"
-        basename "$LAUNCHER" > /app/bar/.launcher-name
+        test -x /app/bar/beyond-all-reason
+        echo beyond-all-reason > /app/bar/.launcher-name
         if [ -f /app/bar/resources/app.asar ] && command -v patch-electron-desktop-filename >/dev/null 2>&1; then
           patch-electron-desktop-filename /app/bar/resources/app.asar || true
         fi
@@ -73,6 +83,18 @@ modules:
           version-query: .tag_name | ltrimstr("v")
           url-query: .assets[] | select(.name | test("^Beyond-All-Reason-[0-9].*\\.AppImage$")) | .browser_download_url
           is-main-source: true
+      - type: archive
+        dest: electron-dist
+        strip-components: 0
+        only-arches:
+          - x86_64
+        url: https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-linux-x64.zip
+        sha256: 274b637d90afc70e027efac2423161769b4ccc953c3af248d0287af6e6fe5d4c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/electron/electron/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "electron-v" + $version + "-linux-x64.zip") | .browser_download_url
       - type: file
         path: beyond-all-reason.sh
       - type: file
