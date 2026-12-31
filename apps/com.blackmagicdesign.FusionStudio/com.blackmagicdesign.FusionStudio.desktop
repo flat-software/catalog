@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Fusion Studio
+Comment=Node-based visual effects, 3D compositing, and motion graphics
+Exec=com.blackmagicdesign.FusionStudio %f
+Icon=com.blackmagicdesign.FusionStudio
+MimeType=application/x-fusioncomp;
+Categories=AudioVideo;Video;Graphics;3DGraphics;
+StartupNotify=true
+PrefersNonDefaultGPU=true
+Actions=Manager;
+
+[Desktop Action Manager]
+Name=Render Manager
+Exec=com.blackmagicdesign.FusionStudio -manager

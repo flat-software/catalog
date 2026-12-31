@@ -1,0 +1,83 @@
+{
+  "id": "com.blackmagicdesign.FusionStudio",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.blackmagicdesign.FusionStudio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "pre_build_service": {
+      "working_directory": "downloadserver",
+      "wait_on": "http-get://localhost:5173/info",
+      "node_version": "26"
+    },
+    "use_hostfs_mount": true,
+    "checker_uses_local_server": true
+  },
+  "validation": {
+    "badge": "compatible",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "media-folders-access",
+      "usb-license-dongle"
+    ],
+    "tested": {
+      "version": "21.2.2",
+      "date": "2026-12-31",
+      "environment": "ci-build-verified"
+    }
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install with automatic GPU acceleration, USB license key support, and automatic updates alongside your other apps.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar mit automatischer GPU-Beschleunigung, USB-Lizenzschlüssel-Unterstützung und automatischen Updates.",
+      "es": "Listo para abrir nada más instalarlo, con aceleración GPU automática, soporte para llave USB de licencia y actualizaciones automáticas.",
+      "fr": "Prêt à lancer dès l'installation avec accélération GPU automatique, prise en charge de la clé USB de licence et mises à jour automatiques.",
+      "ja": "インストール後すぐに起動でき、自動GPUアクセラレーション、USBライセンスキー対応、自動アップデートを備えています。",
+      "ko": "설치 직후 바로 실행할 수 있으며 자동 GPU 가속, USB 라이선스 동글 지원, 자동 업데이트를 제공합니다.",
+      "zh-Hans": "安装后即可启动，支持自动 GPU 加速、USB 加密狗授权以及随其他应用同步自动更新。"
+    },
+    "pricing": {
+      "model": "paid",
+      "free_tier": false,
+      "headline": {
+        "amount": "$295",
+        "period": "one-time"
+      },
+      "plans": [
+        {
+          "name": "Studio License",
+          "amount": "$295",
+          "period": "one-time",
+          "summary": "Perpetual license unlocking full 3D VFX compositing, VR tools, optical flow, and unlimited network rendering.",
+          "summary_i18n": {
+            "de": "Dauerlizenz für vollständiges 3D-VFX-Compositing, VR-Tools, Optical Flow und unbegrenztes Netzwerk-Rendering.",
+            "es": "Licencia perpetua con composición VFX 3D completa, herramientas VR, flujo óptico y renderizado en red ilimitado.",
+            "fr": "Licence perpétuelle incluant le compositing VFX 3D complet, les outils VR, le flux optique et le rendu réseau illimité.",
+            "ja": "本格的な3D VFXコンポジット、VRツール、オプティカルフロー、無制限ネットワークレンダーを解放する買い切り版。",
+            "ko": "완전한 3D VFX 합성, VR 도구, 옵티컬 플로우, 무제한 네트워크 렌더링을 제공하는 영구 라이선스.",
+            "zh-Hans": "永久买断授权，包含完整 3D 视觉特效合成、VR 工具、光流处理与无限制网络渲染。"
+          },
+          "prices": {
+            "USD": "$295",
+            "EUR": "€255",
+            "GBP": "£225",
+            "JPY": "¥51,980",
+            "KRW": "₩492,800",
+            "CNY": "¥2,500"
+          }
+        }
+      ],
+      "url": "https://www.blackmagicdesign.com/products/fusion"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg"
+    ]
+  }
+}
