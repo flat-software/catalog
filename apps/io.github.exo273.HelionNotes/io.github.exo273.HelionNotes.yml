@@ -32,8 +32,8 @@ modules:
             "impl Default for Preferences {\n"
             "    fn default() -> Self {\n"
             "        Self {\n"
-            "            language: \"es\".into(),\n"
-            "            dictionary: \"es_ES\".into(),\n"
+            "            language: \"en\".into(),\n"
+            "            dictionary: \"en_US\".into(),\n"
             "            enabled: true,\n"
             "        }\n"
             "    }\n"
@@ -100,24 +100,8 @@ modules:
             "    }\n"
             "}"
         )
-        old_init = (
-            "pub fn init() {\n"
-            "    let prefs = Preferences::load();\n"
-            "    let code = LANGUAGES\n"
-            "        .iter()\n"
-            "        .find(|(code, _)| *code == prefs.language)\n"
-            "        .unwrap_or(&LANGUAGES[0])\n"
-            "        .0;\n"
-            "    let _ = LOCALE.set((code.into(), catalog(code)));\n"
-            "}\n"
-            "pub fn language() -> &'static str {\n"
-            "    LOCALE.get().map_or(\"es\", |x| &x.0)\n"
-            "}"
-        )
-        new_init = old_init.replace("&LANGUAGES[0]", "&LANGUAGES[1]").replace('map_or("es"', 'map_or("en"')
         assert old_def in src, "Default target not found in src/i18n.rs"
-        assert old_init in src, "init()/language() target not found in src/i18n.rs"
-        src = src.replace(old_def, new_def, 1).replace(old_init, new_init, 1)
+        src = src.replace(old_def, new_def, 1)
         p.write_text(src, encoding="utf-8")
         PY
       - mkdir -p .flatpak-lib
@@ -133,8 +117,8 @@ modules:
       - install -Dm644 icons/LICENSE-Lucide /app/share/licenses/io.github.exo273.HelionNotes/Lucide
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-notes/archive/refs/tags/v1.0.0-rc.2.tar.gz
-        sha256: f105729f672686b4e055d431e55ea5519d775c099fd8cd75469565da0137923e
+        url: https://github.com/exo273/helion-notes/archive/refs/tags/v1.0.0-rc.27.tar.gz
+        sha256: 7e094415f6d2c45524a64f2dbeba27fc26d43422cbd89ddf8631bfc1f3ee755e
         x-checker-data:
           type: json
           url: https://api.github.com/repos/exo273/helion-notes/releases
