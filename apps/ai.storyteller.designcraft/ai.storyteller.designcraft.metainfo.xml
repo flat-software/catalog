@@ -81,9 +81,7 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.22.0</url>
       <description>
         <ul>
-          <li>revert: restore scheduled release.yml dry-run on main</li>
-          <li>packaging(linux): support co-installable nightly packages</li>
-          <li>Use the shared nightly launcher template</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -101,7 +99,7 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.20.1</url>
       <description>
         <ul>
-          <li>Release 0.20.1: repair Flatpak update checks and self-updates</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -109,9 +107,9 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.20.0</url>
       <description>
         <ul>
-          <li>Fix designCraft 0.18.0: arrowheads point the wrong way on curves whose by @autocraft-bot[bot] in</li>
-          <li>Place: a graphic dropped on a line gets its own frame and leaves the line alone</li>
-          <li>GREP: refuse subroutine calls and bound the empty-match scan</li>
+          <li>Fixed arrowheads pointing the wrong way on curved paths.</li>
+          <li>Dropping a graphic onto a line now creates its own frame instead of altering the line.</li>
+          <li>Improved GREP search safety and pattern bounds.</li>
         </ul>
       </description>
     </release>
@@ -119,9 +117,8 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.19.0</url>
       <description>
         <ul>
-          <li>Fix [Bug Report] [DesignCraft] Image content and frame don't move together</li>
-          <li>Normalize marquee rect in hit::intersectsrect</li>
-          <li>Keep Lab::hue within 0..360 for tiny negative b</li>
+          <li>Fixed image content and frames not moving together.</li>
+          <li>Improved selection marquee hit detection and Lab color hue accuracy.</li>
         </ul>
       </description>
     </release>
@@ -129,9 +126,8 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.18.0</url>
       <description>
         <ul>
-          <li>M5: keep out-and-back cubic segments in striped strokes</li>
-          <li>Pass the Linux signing key to the release workflow</li>
-          <li>About: credits tables fit without side-scrolling and their columns resize</li>
+          <li>Improved striped stroke rendering on folded cubic curves.</li>
+          <li>Made credits tables in the About dialog fit cleanly with resizable columns.</li>
         </ul>
       </description>
     </release>
@@ -145,9 +141,8 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.17.1</url>
       <description>
         <ul>
-          <li>type.char: warn when the font family or style isn't available</li>
-          <li>Space dotted paragraph border dots evenly</li>
-          <li>Keep style export tags and classes on IDML import and export</li>
+          <li>Added warnings when a requested font family or style is unavailable.</li>
+          <li>Evened out spacing for dotted paragraph borders and preserved style export tags on IDML import and export.</li>
         </ul>
       </description>
     </release>
@@ -155,9 +150,8 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.17.0</url>
       <description>
         <ul>
-          <li>Drop text variable markers in Text Only and RTF story export</li>
-          <li>Skip children of hidden groups in EPUB/HTML export</li>
-          <li>Match placed SVG font-family against legacy family and full names</li>
+          <li>Cleaned up text variable markers in Text Only and RTF exports and skipped hidden group items in EPUB and HTML exports.</li>
+          <li>Improved font-family matching for placed SVG graphics.</li>
         </ul>
       </description>
     </release>
@@ -165,9 +159,8 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.16.0</url>
       <description>
         <ul>
-          <li>Separate the CJK commands from Insert Math Expression in the Type menu</li>
-          <li>Add File &gt; Quit to the in-window menu on Windows and Linux</li>
-          <li>Spellcheck squiggles follow the text frame rotation</li>
+          <li>Separated CJK commands from Insert Math Expression in the Type menu and added File &gt; Quit to the in-window menu.</li>
+          <li>Made spellcheck underlines follow rotated text frames.</li>
         </ul>
       </description>
     </release>
@@ -175,9 +168,7 @@
       <url type="details">https://github.com/storytold/designcraft/releases/tag/v0.15.2</url>
       <description>
         <ul>
-          <li>Grant network access so update checks can reach GitHub</li>
-          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
-          <li>Show file and message dialogs without blocking the frame (fixes macOS crash)</li>
+          <li>Improved non-blocking file and message dialogs.</li>
         </ul>
       </description>
     </release>

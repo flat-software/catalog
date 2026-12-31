@@ -102,9 +102,8 @@
       <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.21.0</url>
       <description>
         <ul>
-          <li>fix(fonts): one retained-point allowance per MTEXT layout and per stroke line</li>
-          <li>fix(engine): an atomic replacement keeps the old file's group, or drops the group bits</li>
-          <li>fix: bound or confine seven name, path and file inputs</li>
+          <li>Improved font rendering memory limits for multi-line text layouts and stroke lines.</li>
+          <li>Improved file-saving safety and input validation for names, paths, and files.</li>
         </ul>
       </description>
     </release>
@@ -112,7 +111,7 @@
       <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.20.1</url>
       <description>
         <ul>
-          <li>Release 0.20.1: repair Flatpak update checks and self-updates</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -120,9 +119,7 @@
       <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.20.0</url>
       <description>
         <ul>
-          <li>Fonts: the MTEXT strip test expects a short \U+ escape to keep its digits</li>
-          <li>macOS: file dialogs no longer run inside the window's event handler (fixes #1527)</li>
-          <li>Fonts: backport the MTEXT strip test fix (#2954) to release</li>
+          <li>Improved Unicode escape handling in multi-line text formatting.</li>
         </ul>
       </description>
     </release>
@@ -130,9 +127,7 @@
       <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.19.0</url>
       <description>
         <ul>
-          <li>Stage 1 stack 3: land #2403, #1105, #1002, #1908, #1907, #2134, #2371</li>
-          <li>TEXTEDIT on an MTEXT opens it in the in-place editor (part of #842)</li>
-          <li>Let multileader text be edited (double-click, TEXTEDIT, Properties)</li>
+          <li>Added in-place text editing for MTEXT and multileader annotations via double-click, TEXTEDIT, and Properties.</li>
         </ul>
       </description>
     </release>
@@ -140,9 +135,8 @@
       <url type="details">https://github.com/storytold/cadcraft/releases/tag/v0.18.0</url>
       <description>
         <ul>
-          <li>Autosave: failures are shown, and a crash is recovered at the first relaunch</li>
-          <li>A panic in the interface saves the work and reports it (E4)</li>
-          <li>Add a security policy (E33)</li>
+          <li>Added clearer autosave warnings and automatic crash recovery on relaunch.</li>
+          <li>Added automatic work saving when recovering from unexpected interface errors.</li>
         </ul>
       </description>
     </release>

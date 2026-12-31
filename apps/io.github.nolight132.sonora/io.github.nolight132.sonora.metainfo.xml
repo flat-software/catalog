@@ -81,22 +81,38 @@
     <release version="0.55.2" date="2026-12-26">
       <url>https://github.com/sonorahq/sonora/releases/tag/v0.55.2</url>
       <description>
-        <p>Sonora 0.55.2 with dual-arch Linux binaries, playback polish, and library browsing improvements.</p>
-        <p xml:lang="de">Sonora 0.55.2 mit Linux-Builds für x86_64 und ARM64, Feinschliff bei der Wiedergabe und verbessertem Durchstöbern der Mediathek.</p>
-        <p xml:lang="es">Sonora 0.55.2 con binarios de Linux para x86_64 y ARM64, mejoras en la reproducción y una exploración más fluida de la biblioteca.</p>
-        <p xml:lang="fr">Sonora 0.55.2 avec binaires Linux x86_64 et ARM64, finitions sur la lecture et navigation améliorée dans la bibliothèque.</p>
-        <p xml:lang="ja">x86_64・ARM64 両対応の Linux バイナリ、再生体験のブラッシュアップ、ライブラリ閲覧の改善を含む Sonora 0.55.2 です。</p>
-        <p xml:lang="ko">듀얼 아키텍처 Linux 바이너리, 재생 품질 다듬기, 라이브러리 탐색 개선이 반영된 Sonora 0.55.2입니다.</p>
-        <p xml:lang="zh-Hans">Sonora 0.55.2 提供 x86_64 与 ARM64 双架构 Linux 版本，进一步打磨播放体验并优化音乐库浏览。</p>
+        <ul>
+          <li>Added Smart Shuffle mode, Last.fm sign-in without needing a personal API key, and editing or naming saved Jellyfin servers.</li>
+          <li xml:lang="de">Neuer Smart-Shuffle-Modus, Last.fm-Verbindung ohne eigenen API-Schlüssel sowie Bearbeiten und Benennen gespeicherter Jellyfin-Server.</li>
+          <li xml:lang="es">Nuevo modo de reproducción aleatoria inteligente (Smart Shuffle), conexión con Last.fm sin necesidad de una clave API propia y edición o renombrado de servidores Jellyfin guardados.</li>
+          <li xml:lang="fr">Nouveau mode lecture aléatoire intelligente (Smart Shuffle), connexion à Last.fm sans clé API personnelle et modification ou renommage des serveurs Jellyfin enregistrés.</li>
+          <li xml:lang="ja">スマートシャッフルモード、個人用 API キー不要の Last.fm 連携、保存済み Jellyfin サーバーの編集と名前設定を追加しました。</li>
+          <li xml:lang="ko">스마트 셔플 모드, 개인 API 키 없이 Last.fm 연결, 저장된 Jellyfin 서버 편집 및 이름 지정 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增智能随机播放模式、无需个人 API 密钥即可连接 Last.fm，以及编辑和命名已保存的 Jellyfin 服务器。</li>
+          <li>Improved the home page with recent plays and new releases across services, universal song links, and automatic Spotify session renewal without restarting.</li>
+          <li xml:lang="de">Verbesserte Startseite mit kürzlich gespielten Titeln und Neuerscheinungen über alle Dienste hinweg, universelle Song-Links und automatische Spotify-Sitzungserneuerung ohne Neustart.</li>
+          <li xml:lang="es">Página de inicio mejorada con reproducciones recientes y novedades en todos los servicios, enlaces universales de canciones y renovación automática de la sesión de Spotify sin reiniciar.</li>
+          <li xml:lang="fr">Page d'accueil améliorée avec les écoutes récentes et les nouveautés de tous vos services, liens universels de morceaux et renouvellement automatique de la session Spotify sans redémarrer.</li>
+          <li xml:lang="ja">全サービス横断で最近の再生や新着リリースを表示するホーム画面、ユニバーサル楽曲リンク、再起動不要の Spotify セッション自動更新に対応しました。</li>
+          <li xml:lang="ko">모든 서비스의 최근 재생 항목과 신곡을 보여주는 홈 화면, 유니버설 곡 링크, 재시작 없는 Spotify 세션 자동 갱신을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进首页以跨服务展示最近播放和新发行专辑，支持通用歌曲链接，并在无需重启的情况下自动续期 Spotify 会话。</li>
+          <li>Added smooth plain-lyrics scrolling, sing-along romanized lyrics, live equalizer profile reloading, and smoother touchpad scrolling and volume control.</li>
+          <li xml:lang="de">Flüssiges Scrollen bei einfachen Liedtexten, romanisierte Mitsing-Texte, sofortiges Neuladen von Equalizer-Profilen sowie sanfteres Touchpad-Scrollen und Lautstärkeregelung.</li>
+          <li xml:lang="es">Desplazamiento suave para letras sin sincronizar, letras romanizadas para cantar, recarga en directo de perfiles de ecualizador y desplazamiento y control de volumen más fluidos con panel táctil.</li>
+          <li xml:lang="fr">Défilement fluide des paroles simples, paroles romanisées pour chanter, rechargement en direct des profils d'égaliseur et défilement et réglage du volume plus fluides au pavé tactile.</li>
+          <li xml:lang="ja">通常歌詞の滑らかなスクロール、ローマ字歌詞の同期表示、イコライザープロファイルの即時再読み込み、タッチパッドでの滑らかなスクロールと音量調整を追加しました。</li>
+          <li xml:lang="ko">일반 가사의 부드러운 스크롤, 따라 부르기용 로마자 가사, 이퀄라이저 프로필 실시간 다시 불러오기, 더 부드러운 터치패드 스크롤과 음량 조절을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增普通歌词平滑滚动、罗马音跟唱歌词、均衡器配置实时重载，以及更顺滑的触控板滚动与音量调节。</li>
+        </ul>
       </description>
     </release>
     <release version="0.55.1" date="2026-12-20">
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.55.1</url>
       <description>
         <ul>
-          <li>fix(sonora): keep the mini player over other apps on macOS</li>
-          <li>feat(playback): add an equalizer limiter so boosts stop clipping</li>
-          <li>feat(subsonic): show the logo navidrome keeps for a radio station</li>
+          <li>Added an equalizer limiter to prevent audio clipping when boosting frequencies.</li>
+          <li>Displayed radio station logos provided by Navidrome and Subsonic servers.</li>
+          <li>Named desktop audio streams after the playing song and refined the transparent mini player.</li>
         </ul>
       </description>
     </release>
@@ -104,9 +120,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.55.0</url>
       <description>
         <ul>
-          <li>docs: remove links to the removed roadmap page</li>
-          <li>fix(i18n): complete turkish translations for v0.54.0</li>
-          <li>fix(webview): stop the windows sign-in window from breaking input as it closes</li>
+          <li>Added Apple Music Stations support and an interface zoom scale setting.</li>
+          <li>Replaced lyric break markers with animated dots and fixed Opus audio playback volume.</li>
+          <li>Fixed emoji rendering on Linux and updated Turkish and Korean interface translations.</li>
         </ul>
       </description>
     </release>
@@ -114,9 +130,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.54.0</url>
       <description>
         <ul>
-          <li>perf(state): open any playlist read before in under 0.5 s</li>
-          <li>feat(settings)!: keep only changed settings in a commented settings.toml</li>
-          <li>fix(views): centre the customize page tiles in full rows</li>
+          <li>Sped up reopening previously viewed playlists to under half a second.</li>
+          <li>Kept the settings file cleaner by saving only changed preferences.</li>
+          <li>Centered customize-page tiles cleanly into full rows.</li>
         </ul>
       </description>
     </release>
@@ -124,9 +140,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.53.0</url>
       <description>
         <ul>
-          <li>feat(i18n): Complete Korean Translation</li>
-          <li>fix(sonora): stop the flying cover from aliasing as it shrinks</li>
-          <li>feat(settings): show the artist's picture or sonora's icon as the discord badge</li>
+          <li>Added an option to show the artist image or Sonora icon as the Discord status badge.</li>
+          <li>Reduced aliasing on the shrinking cover-art animation.</li>
+          <li>Completed the Korean interface translation.</li>
         </ul>
       </description>
     </release>
@@ -134,9 +150,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.52.0</url>
       <description>
         <ul>
-          <li>fix(local): show a local song's own cover on its details page</li>
-          <li>fix(views): wrap long hyphenated lyric lines instead of clipping them</li>
-          <li>fix(views): open m3u files again with separate file and folder import</li>
+          <li>Displayed each local song's own cover art on its details page.</li>
+          <li>Wrapped long hyphenated lyric lines cleanly instead of clipping them.</li>
+          <li>Restored M3U playlist opening with separate file and folder import options.</li>
         </ul>
       </description>
     </release>
@@ -144,9 +160,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.51.1</url>
       <description>
         <ul>
-          <li>docs: drop the macos quarantine step from the install guide</li>
-          <li>feat(views): hide the dev badge with SONORADEVBADGE=0</li>
-          <li>ci: sign manual release runs only when asked</li>
+          <li>Made sorting long playlists up to five times faster and fixed clipped letters in stacked track titles.</li>
+          <li>Saved Plex downloads as standard audio files that open in any player.</li>
+          <li>Fixed advancing to the next track from the end of a queue with Repeat All enabled.</li>
         </ul>
       </description>
     </release>
@@ -154,9 +170,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.51.0</url>
       <description>
         <ul>
-          <li>feat(views): skip the confirmation for removals the toast can undo</li>
-          <li>fix(views): keep the workspace in its own theme while fullscreen opens and closes</li>
-          <li>fix(playback): wrap repeat all past unavailable songs at the end of the queue</li>
+          <li>Skipped confirmation prompts for removals that can be undone from the notification toast.</li>
+          <li>Kept the main workspace theme consistent when entering and leaving fullscreen mode.</li>
+          <li>Fixed Repeat All wrapping cleanly past unavailable tracks at the end of the queue.</li>
         </ul>
       </description>
     </release>
@@ -164,9 +180,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.3</url>
       <description>
         <ul>
-          <li>fix(music): play matched apple library songs through their library id</li>
-          <li>fix(music): say when youtube refuses the listener's network</li>
-          <li>fix(playback): play the next song when the queue mixes local files</li>
+          <li>Fixed playback of matched Apple Music library songs.</li>
+          <li>Improved error messages when YouTube rejects a network connection.</li>
+          <li>Fixed advancing to the next track when a queue mixes local and streamed songs.</li>
         </ul>
       </description>
     </release>
@@ -174,9 +190,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.2</url>
       <description>
         <ul>
-          <li>fix(ui): keep the field focused through a click on its dropdown</li>
-          <li>feat(youtube): show the creator's name on playlists</li>
-          <li>feat(appearance): option for the wider layout from before 0.50</li>
+          <li>Added a layout option to restore the wider pre-0.50 interface.</li>
+          <li>Displayed playlist creator names on YouTube playlists.</li>
+          <li>Kept text fields focused while clicking items in their dropdown menus.</li>
         </ul>
       </description>
     </release>
@@ -184,9 +200,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.1</url>
       <description>
         <ul>
-          <li>fix(views): keep a stored guest session out of the account menu</li>
-          <li>feat(music): create and edit Navidrome smart playlists</li>
-          <li>feat(ui): let go of a field on a click outside, animate its ring and tab through smart rules</li>
+          <li>Added creating and editing Navidrome smart playlists.</li>
+          <li>Kept stored guest sessions out of the account menu.</li>
+          <li>Improved focus behavior and keyboard navigation when editing smart playlist rules.</li>
         </ul>
       </description>
     </release>
@@ -194,9 +210,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.50.0</url>
       <description>
         <ul>
-          <li>feat(music): scrobble to a custom listenbrainz server</li>
-          <li>feat(views): show the full track title on hover when the player bar cuts it off</li>
-          <li>fix(pulseaudio-hosts): pulseaudio leaks when device with unsupported format is connected</li>
+          <li>Added scrobbling to custom ListenBrainz servers.</li>
+          <li>Displayed the full track title on hover when truncated in the player bar.</li>
+          <li>Fixed a PulseAudio resource leak when connecting devices with unsupported audio formats.</li>
         </ul>
       </description>
     </release>
@@ -204,9 +220,7 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.49.1</url>
       <description>
         <ul>
-          <li>fix(music): save subsonic downloads as plain audio files</li>
-          <li>feat(nix): serve the release package from sonora.cachix.org</li>
-          <li>feat(nix): pick stable, nightly or main by flake ref</li>
+          <li>Saved Subsonic downloads as plain audio files.</li>
         </ul>
       </description>
     </release>
@@ -214,9 +228,9 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.49.0</url>
       <description>
         <ul>
-          <li>perf(ci): reuse released binaries for nightly refreshes</li>
-          <li>fix(lyrics): preserve punctuation in mixed-script lyrics</li>
-          <li>feat(views): open music links from search and browsers</li>
+          <li>Added a collapsible icon-only left sidebar, an optional genre column in song lists, and an option to prioritize word-synced lyrics.</li>
+          <li>Added opening music links from search and browsers, with smoother 120 Hz fullscreen animations.</li>
+          <li>Preserved punctuation in mixed-script lyrics.</li>
         </ul>
       </description>
     </release>
@@ -224,9 +238,8 @@
       <url type="details">https://github.com/sonorahq/sonora/releases/tag/v0.48.1</url>
       <description>
         <ul>
-          <li>check for Chrome by bundle name</li>
-          <li>fix(music): recover apple lyrics across album editions</li>
-          <li>fix(views): keep the history buttons apart from the sidebar toggle</li>
+          <li>Recovered Apple Music lyrics across different album editions.</li>
+          <li>Improved lyrics padding and text-size scaling, and shortened the fullscreen controls hide delay.</li>
         </ul>
       </description>
     </release>

@@ -126,9 +126,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.2</url>
       <description>
         <ul>
-          <li>Integration batch integration-texturecraft-20261207-2 by @autocraft-bot[bot] in</li>
-          <li>fix(texturecraft-cli): redact the control token in McpArgs Debug output</li>
-          <li>fix(automation): log RPC errors instead of dropping them</li>
+          <li>Improved automation logging and redacted sensitive control tokens from CLI debug output.</li>
         </ul>
       </description>
     </release>
@@ -136,9 +134,8 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.1</url>
       <description>
         <ul>
-          <li>feat(automation): agents in the open window without the AI-MCP flag, and MCP setup with the CLI in the docs</li>
-          <li>Smooth out 8K painting, masking and filter edits with GPU layer caching and fix full-resolution previews</li>
-          <li>Add a portable playbook for project-wide optimization refactors</li>
+          <li>Improved 8K painting, masking, and filter editing smoothness with GPU layer caching and full-resolution previews.</li>
+          <li>Simplified automation setup in open project windows.</li>
         </ul>
       </description>
     </release>
@@ -146,9 +143,8 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.7.0</url>
       <description>
         <ul>
-          <li>Add an offset slider to mesh-map generators</li>
-          <li>Migrate TextureCraft UI translations to shared craft-i18n</li>
-          <li>fix(engine): reject unparseable colour parameters with an error</li>
+          <li>Added an offset slider to mesh-map generators and rejected invalid color parameter values cleanly.</li>
+          <li>Unified interface translations onto the shared localization library.</li>
         </ul>
       </description>
     </release>
@@ -156,9 +152,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.6.1</url>
       <description>
         <ul>
-          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
-          <li>CI: nightly release dry run</li>
-          <li>Fix Flatpak updates and bump to 0.6.1</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -166,9 +160,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.6.0</url>
       <description>
         <ul>
-          <li>docs: add SonarCloud badge to README</li>
-          <li>Tidy the Shader, Display, History and Log panels</li>
-          <li>Updated helpful PR guide to be more defense against memory leakages</li>
+          <li>Tidied the Shader, Display, History, and Log panels.</li>
         </ul>
       </description>
     </release>
@@ -186,9 +178,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.4.0</url>
       <description>
         <ul>
-          <li>Little helper for AGENTS.md to prevent any application name leakage</li>
-          <li>Pass the Linux signing key to the release workflow</li>
-          <li>Recover older projects with incompatible bake settings</li>
+          <li>Added recovery support for older projects with incompatible bake settings.</li>
         </ul>
       </description>
     </release>
@@ -202,9 +192,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.3.1</url>
       <description>
         <ul>
-          <li>Name unnamed OBJ parts after the file stem</li>
-          <li>Six more smart masks</li>
-          <li>geom: prevent degenerate BVH leaves when large and small triangles overlap</li>
+          <li>Added six new smart masks, named unnamed OBJ parts after the file name, and improved mesh bounding geometry stability.</li>
         </ul>
       </description>
     </release>
@@ -212,9 +200,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.3.0</url>
       <description>
         <ul>
-          <li>Retry macOS stapling and validation</li>
-          <li>New README showcase renders: storm lantern and rangefinder camera</li>
-          <li>Camera render: brassing only on edges and corners</li>
+          <li>Refined metallic edge wear rendering in showcase material presets.</li>
         </ul>
       </description>
     </release>
@@ -222,9 +208,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.2.0</url>
       <description>
         <ul>
-          <li>Use shared Craft workflows and support cross packaging</li>
-          <li>More filters: High Pass, Edge Detect, Warp Directional, Grayscale, Normal Invert</li>
-          <li>Clear coat in USD export</li>
+          <li>Added High Pass, Edge Detect, Warp Directional, Grayscale, and Normal Invert filters, plus clear coat support in USD export.</li>
         </ul>
       </description>
     </release>
@@ -232,9 +216,7 @@
       <url type="details">https://github.com/storytold/texturecraft/releases/tag/v0.1.0</url>
       <description>
         <ul>
-          <li>Skip CodeRabbit reviews on Dependabot PRs</li>
-          <li>README: the app icon above the title</li>
-          <li>New app icon: an engraved zebra, vectorized</li>
+          <li>Initial release with vectorized brand artwork and core PBR texture painting tools.</li>
         </ul>
       </description>
     </release>

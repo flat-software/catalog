@@ -98,9 +98,7 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.7.1</url>
       <description>
         <ul>
-          <li>Fixed Keybinds causing a freeze on Flatpak X11</li>
-          <li>Fixed the Keybinds page crashing</li>
-          <li>Fixed hardware encoded Streams not loading for some viewers. Try turning on Video Hardware Encoding in settings and see if it works. It will considerably increase stream...</li>
+          <li>Fixed keybinds causing freezes on X11, fixed crashes on the Keybinds page, and improved hardware-encoded stream reliability.</li>
         </ul>
       </description>
     </release>
@@ -118,9 +116,8 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.9</url>
       <description>
         <ul>
-          <li>Considerably improved Rich Presence. Now much faster and should detect way more games. Also supports full Discord RPC now, which means apps like Discord Streamkit Overlay...</li>
-          <li>fixed the Discord titlebar having no close/maximise/minimise buttons</li>
-          <li>fixed various Linux screenshare audio issues</li>
+          <li>Faster, broader Rich Presence game detection and full Discord RPC support.</li>
+          <li>Fixed missing window control buttons in the titlebar and resolved Linux screen-share audio issues.</li>
         </ul>
       </description>
     </release>
@@ -128,9 +125,7 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.8</url>
       <description>
         <ul>
-          <li>This update contains an important security fix. We strongly recommend you update as soon as possible!</li>
-          <li>Updated Electron to address the recent eMudhra certificate authority security issue which undermines trust in affected certificates. This does not mean Vesktop was compromised...</li>
-          <li>Windows Screenshare: fixed stream containing other participants' voices</li>
+          <li>Important security update updating Electron to address the eMudhra certificate authority issue.</li>
         </ul>
       </description>
     </release>
@@ -196,9 +191,7 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.1</url>
       <description>
         <ul>
-          <li>This is a small interim update to address some bugs</li>
-          <li>Added proper Vesktop splash animation, made by @khcrysalis</li>
-          <li>Added option to use nearest neighbour scaling (for pixel art) to the splash customisation</li>
+          <li>Added the Vesktop splash animation and a nearest-neighbor scaling option for pixel-art splash customization.</li>
         </ul>
       </description>
     </release>
@@ -206,9 +199,7 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.6.0</url>
       <description>
         <ul>
-          <li>This is a pretty big update that brings a change to the look of the app</li>
-          <li>Vesktop now has a new icon, including a Liquid Glass icon for MacOS</li>
-          <li>You can now customise the splash animation and tray icon</li>
+          <li>Refreshed app icon and added customizable splash animations and tray icons.</li>
         </ul>
       </description>
     </release>
@@ -216,9 +207,7 @@
       <url type="details">https://github.com/Vencord/Vesktop/releases/tag/v1.5.8</url>
       <description>
         <ul>
-          <li>Fixed spellcheck by @Covkie</li>
-          <li>Moved arrpc server into a worker thread to fix small stutters</li>
-          <li>Fixed Video Hardware Acceleration setting sometimes being wrongly disabled</li>
+          <li>Fixed spellcheck, moved the arRPC server to a worker thread to eliminate stutters, and fixed Video Hardware Acceleration toggling off unexpectedly.</li>
         </ul>
       </description>
     </release>

@@ -78,10 +78,23 @@ M96 356C96 319.8 96.37 283.31 103.9 247.9C111.43 212.49 126.91 178.11 152.51 152
 
 ---
 
-## 5. Validation & QA Checklist
+## 5. Visual Icon QA Gate
+
+Before merging any new or updated app icon, complete this visual QA gate:
+
+1. **Render a side-by-side contact sheet:** Composite the candidate icon inside the `96..928` superellipse squircle mask next to established reference catalog icons on both **light (`#f7f8fa`)** and **dark (`#18191f`)** backgrounds (and also inspect the raw unmasked `72..952` tile).
+2. **Start from official high-fidelity artwork:** Prefer official upstream SVG vectors or native macOS `.icns` artwork over crude raster re-renders or auto-traced marks.
+3. **Center optically, not blindly by bounding box:** Center asymmetric silhouettes and 3-fold rotational marks by their visual mass or rotational center rather than raw bounding-box edges so the mark never looks tilted or heavy to one side.
+4. **Verify safe-zone breathing room:** Confirm the foreground mark sits comfortably inside the `96..928` safe zone with balanced padding on every edge and corner.
+5. **Elevate dark tiles off pure black:** On dark-tile icons, lift the tile background slightly above `#000000` (or add a subtle vertical tonal gradient) so the tile edge separates cleanly from `#18191f` dark mode surfaces without disappearing.
+6. **Lock foreground alignment across light and dark variants:** When shipping paired light and dark icon variants, keep the foreground mark's scale and exact pixel position identical between both variants so switching themes never causes the glyph to jump or resize.
+
+---
+
+## 6. Validation Checklist
 
 Before submitting or updating an app icon:
 
 1. Verify `python3 tools/validate.py --no-system-tools` passes with zero icon errors.
 2. Confirm every pixel outside `72..952` (`r = 140`) is fully transparent (`alpha = 0`) and **100.0%** of pixels inside the `96..928` superellipse are fully opaque (`alpha = 255`).
-3. Visually inspect the icon in **both** views—re-cropped at `96..928` ($n = 2^{1.5}$) and raw unmasked at `72..952` (`r = 140`)—on both **light** (`#F7F8FA`) and **dark** (`#14161B`) backgrounds.
+3. Confirm the Visual Icon QA Gate contact sheet (light `#f7f8fa` and dark `#18191f`, both cropped `96..928` and raw `72..952`) shows zero corner slivers, fringe, clipping, or optical imbalance against reference catalog icons.

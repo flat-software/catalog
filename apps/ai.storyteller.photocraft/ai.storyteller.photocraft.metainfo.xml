@@ -105,9 +105,8 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.5</url>
       <description>
         <ul>
-          <li>Layers: mask overlay colour per document, kept in PSD (#20334, #20336)</li>
-          <li>Layers panel: group and multi-selection row menus (#17355, #17356, #17357)</li>
-          <li>Layers panel: thumbnail sizes, Layer Bounds box and artboard child thumbnails (#20343, #20344, #20362)</li>
+          <li>Added per-document mask overlay colors preserved in PSD files.</li>
+          <li>Added group and multi-selection context menus plus customizable thumbnail sizes and Layer Bounds in the Layers panel.</li>
         </ul>
       </description>
     </release>
@@ -125,9 +124,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.3</url>
       <description>
         <ul>
-          <li>Automation: bridge tests wait for the fake server's connection reports</li>
-          <li>automation: workspace tests remove the temp folders they make</li>
-          <li>Raw: apply a DNG's LinearizationTable when the file also has an OpcodeList1</li>
+          <li>Applied DNG LinearizationTable data alongside OpcodeList1 when opening RAW files.</li>
         </ul>
       </description>
     </release>
@@ -135,9 +132,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.2</url>
       <description>
         <ul>
-          <li>Selection Brush: select.brush command, closed-stroke fill and the tool (#20337, #20338, #20339)</li>
-          <li>Selection Brush: options bar with Add/Subtract, Opacity, Size and Hardness</li>
-          <li>Selection Brush: live selection preview during the drag</li>
+          <li>Added the Selection Brush tool with live selection preview and Add/Subtract, Opacity, Size, and Hardness controls.</li>
         </ul>
       </description>
     </release>
@@ -145,9 +140,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.24.1</url>
       <description>
         <ul>
-          <li>Integration batch integration-photocraft-20261205-38 by @autocraft-bot[bot] in</li>
-          <li>Crop: a new crop rectangle's start corner snaps</li>
-          <li>Crop: handle drags snap without drawing smart guides</li>
+          <li>Improved crop rectangle start-corner snapping and handle snapping behavior.</li>
         </ul>
       </description>
     </release>
@@ -155,9 +148,8 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.23.1</url>
       <description>
         <ul>
-          <li>fix(ui): keep the Color Sampler cursor while a sampler is dragged</li>
-          <li>fix(ui): the Arbitrary angle rounds in f64 and keeps that value</li>
-          <li>Remove tool: 19 px brush after Reset Tool and on first use</li>
+          <li>Kept the Color Sampler cursor active while dragging a sampler and improved Arbitrary rotation angle precision.</li>
+          <li>Defaulted the Remove tool brush size to 19 px on first use and after resetting.</li>
         </ul>
       </description>
     </release>
@@ -165,9 +157,8 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.23.0</url>
       <description>
         <ul>
-          <li>Magnetic Lasso: Caps Lock swaps in the Width circle cursor</li>
-          <li>fix(engine): the Magic Eraser measures Tolerance by colour spread</li>
-          <li>fix(ui): Shift plus a digit sets the Pencil's Opacity</li>
+          <li>Updated Magic Eraser tolerance to measure color spread accurately.</li>
+          <li>Added Shift plus number keys to adjust Pencil opacity and Caps Lock to toggle the Magnetic Lasso width cursor.</li>
         </ul>
       </description>
     </release>
@@ -175,9 +166,8 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.22.0</url>
       <description>
         <ul>
-          <li>fix(export): preserve high-quality JPEG colour detail in Export As</li>
-          <li>Integration batch 19: epic PRs (WIP)</li>
-          <li>fix(transform): a click on another layer's pixels commits the box; the next click picks it (#11100, #8208)</li>
+          <li>Preserved high-quality JPEG color detail in Export As.</li>
+          <li>Clicking another layer's pixels during Transform now commits the current transform cleanly.</li>
         </ul>
       </description>
     </release>
@@ -201,9 +191,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.20.1</url>
       <description>
         <ul>
-          <li>Add editable arrowheads to Line tool</li>
-          <li>Integration batch 11: 9 ATN PRs on main</li>
-          <li>Prefer an installed pattern ID over a colliding name in ATN import</li>
+          <li>Added editable arrowheads to the Line tool and improved pattern matching when importing Photoshop actions.</li>
         </ul>
       </description>
     </release>
@@ -211,9 +199,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.19.0</url>
       <description>
         <ul>
-          <li>Updates: shared check-result dialog from craft-update</li>
-          <li>docs: tidy agent, contributor and release docs</li>
-          <li>Keep brush state intact when a preset tip fails to load</li>
+          <li>Preserved active brush state when a preset brush tip fails to load.</li>
         </ul>
       </description>
     </release>
@@ -221,9 +207,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.18.0</url>
       <description>
         <ul>
-          <li>Grant network access so update checks can reach GitHub</li>
-          <li>Correct updatetransport comment: Flatpak sandbox now has network</li>
-          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -231,9 +215,7 @@
       <url type="details">https://github.com/storytold/photocraft/releases/tag/v0.17.0</url>
       <description>
         <ul>
-          <li>Package: never overwrite one link's copy with another, list a missing link once</li>
-          <li>Fix CPU pixel grid stroke width on HiDPI displays</li>
-          <li>Image Rotation › Arbitrary turns unlinked layer masks</li>
+          <li>Fixed pixel grid stroke width on HiDPI displays and rotated unlinked layer masks during Arbitrary image rotation.</li>
         </ul>
       </description>
     </release>

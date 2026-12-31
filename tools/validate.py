@@ -30,6 +30,18 @@ FORBIDDEN_CAPTION_RE = re.compile(
     r"\b(?:flat-software|flat\.software|rougeos|rouge-os|rouge\s+os)\b",
     re.IGNORECASE,
 )
+RELEASE_CONVENTIONAL_PREFIX_RE = re.compile(
+    r"^(?:feat|fix|chore|docs|ci|perf|refactor|build|style|test|revert|i18n)(?:\([^)]+\))?!?:\s+",
+    re.IGNORECASE,
+)
+RELEASE_GH_ARTIFACT_RE = re.compile(
+    r"(?:\bby\s+@[a-zA-Z0-9_-]+|\(@[a-zA-Z0-9_-]+\)|https?://github\.com/[^/\s]+/[^/\s]+/pull/\d+)",
+    re.IGNORECASE,
+)
+RELEASE_CI_ARTIFACT_RE = re.compile(
+    r"(?:Harden-Runner|nightly release dry run|dependabot|StepSecurity)",
+    re.IGNORECASE,
+)
 VALID_APPSTREAM_VIDEO_CONTAINERS = {"webm", "matroska"}
 VALID_APPSTREAM_VIDEO_CODECS = {"vp9", "av1"}
 
@@ -647,6 +659,30 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
             rel = root.find("./releases/release")
             if rel is None or not rel.get("version") or not rel.get("date"):
                 errors.append(f"{app_id}: metainfo missing <releases><release version=... date=...>")
+            for rel_el in root.findall("./releases/release"):
+                rel_ver = (rel_el.get("version") or "?").strip()
+                rdesc = rel_el.find("description")
+                if rdesc is None:
+                    continue
+                for node in rdesc.iter():
+                    if node.tag not in ("p", "li"):
+                        continue
+                    note_text = "".join(node.itertext()).strip()
+                    if not note_text:
+                        continue
+                    snippet = note_text[:90] + ("..." if len(note_text) > 90 else "")
+                    if RELEASE_CONVENTIONAL_PREFIX_RE.search(note_text):
+                        errors.append(
+                            f"{app_id}: release {rel_ver} contains raw conventional-commit prefix: {snippet!r}"
+                        )
+                    if RELEASE_GH_ARTIFACT_RE.search(note_text):
+                        errors.append(
+                            f"{app_id}: release {rel_ver} contains GitHub PR/author attribution artifact: {snippet!r}"
+                        )
+                    if RELEASE_CI_ARTIFACT_RE.search(note_text):
+                        errors.append(
+                            f"{app_id}: release {rel_ver} contains CI-only artifact: {snippet!r}"
+                        )
             screenshots = root.findall("./screenshots/screenshot")
             if not screenshots:
                 errors.append(f"{app_id}: metainfo must define at least one screenshot")

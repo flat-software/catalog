@@ -105,9 +105,7 @@
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.84</url>
       <description>
         <ul>
-          <li>三个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。</li>
-          <li>Modelflare 是 Havenbyte LLC（美国公司）运营的满血模型 API 平台，通过一个稳定低成本的网关接入 GPT、Claude、Gemini、Grok 及图像、视频等 80+ 全球 SOTA 模型。按 OpenAI 价格的优先、稳定和高级分组提供每日 65%、75%、85% 的缓存命中率保障，未达标由平台补偿差额；单笔充值 $20...</li>
-          <li>新增麒麟 / 统信 UOS 信创桌面版，提供 DEB 应用内更新和官网下载指引 (contributed by @zipg) (PR #17165)</li>
+          <li>Added desktop packaging support for additional Linux distributions and improved update guidance.</li>
         </ul>
       </description>
     </release>
@@ -115,9 +113,7 @@
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.83</url>
       <description>
         <ul>
-          <li>三个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。</li>
-          <li>PackyCode 是稳定高效的 API 中转服务商，一句话接入主流大模型，统一域名与密钥、智能容灾切换，可用性 97%；新用户首充享折扣和 $1 免费体验额度，多分组折扣低至 2 折起，提供专属 Codex/Claude Code 高速通道。活动详情入口：PackyCode</li>
-          <li>修复 SQL 编辑器在 FROM/WHERE 子句后输入空格时补全建议不再自动弹出的问题 (contributed by @zipg) (PR #17229)</li>
+          <li>Fixed SQL editor autocomplete suggestions not appearing after typing a space in FROM and WHERE clauses.</li>
         </ul>
       </description>
     </release>
@@ -125,9 +121,7 @@
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.82</url>
       <description>
         <ul>
-          <li>三个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。</li>
-          <li>星图 AstraFlow 是 UCloud 优刻得旗下的大模型平台，支持 200+ 主流大模型一键调用；新客注册享云服务 0.9 折起。活动详情入口：UCloud 优刻得</li>
-          <li>新增拦截交互式 DDL 执行的防误操作开关，开启后执行 CREATE、ALTER、DROP 等语句时直接阻断并提示 (contributed by @Evvvvvvvan) (PR #16449)</li>
+          <li>Added a safety toggle to block interactive DDL statements such as CREATE, ALTER, and DROP with a confirmation prompt.</li>
         </ul>
       </description>
     </release>
@@ -135,9 +129,7 @@
       <url type="details">https://github.com/t8y2/dbx/releases/tag/v0.6.81</url>
       <description>
         <ul>
-          <li>两个项目都入围了 AtomGit 2026 G-Star 年度评选，12.31 截止。</li>
-          <li>APINebula 是银河录像局旗下的企业级 AI 聚合平台，一个接口接入 Claude、GPT、Gemini 等主流模型，价格低至 0.6 折起；专属链接注册并在充值时填写优惠码「DBX」可享九折</li>
-          <li>SQL 格式化新增 DataGrip 风格布局，可在设置的排版风格中选择使用 (contributed by @zenisann) (PR #14995)</li>
+          <li>Added a DataGrip-style SQL formatting layout option in Settings.</li>
         </ul>
       </description>
     </release>

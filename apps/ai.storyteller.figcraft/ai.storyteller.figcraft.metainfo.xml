@@ -102,9 +102,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.20.0</url>
       <description>
         <ul>
-          <li>M3, #2345: a variant property is one row, its values edited in an Edit property window</li>
-          <li>deps: align craft-libs to 9949e08</li>
-          <li>M3, #2345: boolean, text, instance swap and slot properties get the Edit property window</li>
+          <li>Added an Edit Property window for editing variant, boolean, text, instance swap, and slot properties.</li>
         </ul>
       </description>
     </release>
@@ -122,9 +120,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.18.1</url>
       <description>
         <ul>
-          <li>CI: nightly release dry run</li>
-          <li>Release: FigCraft v0.18.0 on main</li>
-          <li>M12: Boards: mind maps in the document and engine (#2226, step 1)</li>
+          <li>Added initial document and engine support for mind maps on boards.</li>
         </ul>
       </description>
     </release>
@@ -132,9 +128,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.18.0</url>
       <description>
         <ul>
-          <li>Naming: Developer Mode in the feature-names doc and the stage paragraph</li>
-          <li>fix(ui): access preferences from home screen via shortcut and sidebar</li>
-          <li>sonar: SHA-1 image names in .fig export are the format's, not a choice</li>
+          <li>Added opening Preferences from the home screen via keyboard shortcut and sidebar.</li>
         </ul>
       </description>
     </release>
@@ -142,9 +136,8 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.17.0</url>
       <description>
         <ul>
-          <li>M3: glass's docs say which centre splay bends away from and where a shape gets no core</li>
-          <li>M9: share a file on the local network read-only, with a view-only code</li>
-          <li>M8: glass takes one sample where its colours split under 1/256 px</li>
+          <li>Added read-only local network file sharing with a view-only code.</li>
+          <li>Improved glass effect rendering quality.</li>
         </ul>
       </description>
     </release>
@@ -152,9 +145,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.16.0</url>
       <description>
         <ul>
-          <li>fix(collab): place keyed-list puts through an index within a batch</li>
-          <li>Reject fractional index in proto.interaction.remove and set</li>
-          <li>Reject fractional index in layout.setTrack</li>
+          <li>Improved collaboration batch reliability and input validation for layout tracks and interactions.</li>
         </ul>
       </description>
     </release>
@@ -168,9 +159,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.15.0</url>
       <description>
         <ul>
-          <li>M6: SVG import: a stretched image stays stretched</li>
-          <li>M8: a scaled node's spread shadow keeps its room in SVG</li>
-          <li>M8: an arc's spread shadow and mitred stroke get room for their corners</li>
+          <li>Fixed stretched images during SVG import and improved shadow and mitered stroke bounds on scaled shapes and arcs.</li>
         </ul>
       </description>
     </release>
@@ -178,9 +167,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.14.0</url>
       <description>
         <ul>
-          <li>Updates: shared check-result dialog from craft-update</li>
-          <li>docs: tidy agent, contributor and asset docs</li>
-          <li>Fix the build: unused import after the update dialog change</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -188,9 +175,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.13.1</url>
       <description>
         <ul>
-          <li>Honor CARGOBUILDTARGET in FreeBSD packaging for aarch64 release builds</li>
-          <li>M8: repair and library manifests check membership by set lookups</li>
-          <li>M8: normalising after a command runs under the panic guard (part of #1085)</li>
+          <li>Improved document repair reliability and crash protection after editing commands.</li>
         </ul>
       </description>
     </release>
@@ -198,9 +183,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.12.1</url>
       <description>
         <ul>
-          <li>Reject non-finite percent strings for lineHeight and letterSpacing</li>
-          <li>Measure distribute span to the group's outermost edge</li>
-          <li>Fix code export printing whole numbers of 2^63 or more as i64::MAX</li>
+          <li>Improved group distribution spacing, line-height and letter-spacing validation, and large integer formatting in code export.</li>
         </ul>
       </description>
     </release>
@@ -208,9 +191,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.11.2</url>
       <description>
         <ul>
-          <li>test: explain the discarded reads in the fake servers (SonarCloud rust:S7450)</li>
-          <li>packaging: bash test and function hygiene (SonarCloud S7688, S7679, S7682, S131, S7677)</li>
-          <li>packaging: use [[ for bash conditional tests (SonarCloud S7688)</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -218,9 +199,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.10.0</url>
       <description>
         <ul>
-          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
-          <li>security: enforce HTTPS on curl downloads (SonarCloud S6506)</li>
-          <li>ci: pin GitHub Actions to full commit SHA (SonarCloud S7637)</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>
@@ -228,9 +207,7 @@
       <url type="details">https://github.com/storytold/figcraft/releases/tag/v0.9.0</url>
       <description>
         <ul>
-          <li>&gt; FreeBSD aarch64 is dropped from this release. We had to cut releases, and we cannot build this target within the 5-hour CI limit for any of the Craft apps, so we are dropping...</li>
-          <li>docs: add SonarCloud and CodeRabbit badges to README</li>
-          <li>Skip CodeRabbit reviews on Dependabot PRs</li>
+          <li>Internal stability and maintenance improvements.</li>
         </ul>
       </description>
     </release>

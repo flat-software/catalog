@@ -122,9 +122,7 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.24.1</url>
       <description>
         <ul>
-          <li>.aep import: every loss detail in the prompt; no false shape loss; Orientation expressions (#3365, #3087)</li>
-          <li>ci: run Harden-Runner on every job</li>
-          <li>Updates: take craft-update from craft-libs main at 6e03f65bf</li>
+          <li>Improved After Effects project import prompts with clearer compatibility reporting and support for Orientation expressions.</li>
         </ul>
       </description>
     </release>
@@ -132,9 +130,8 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.24.0</url>
       <description>
         <ul>
-          <li>File ▸ Import: drop or pick After Effects projects to import them; name the project imports alike</li>
-          <li>Timeline: keep marquee selection anchored while scrolling</li>
-          <li>Build: take craft-libs at e11f9d9a so its workspace loads with current Cargo</li>
+          <li>Added drag-and-drop and File &gt; Import support for After Effects projects.</li>
+          <li>Kept timeline marquee selection anchored while scrolling.</li>
         </ul>
       </description>
     </release>
@@ -142,9 +139,8 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.23.1</url>
       <description>
         <ul>
-          <li>Preview: the window stays smooth while lanes render on the GPU</li>
-          <li>3357: avoid whole-layer cover for Drop Shadow</li>
-          <li>GPU render speed: footage uploaded once per frame, single-copy readback, Render Queue picks the faster renderer (2.6× on a 1080p EXR job)</li>
+          <li>Kept preview playback smooth during GPU rendering and improved GPU render queue throughput.</li>
+          <li>Refined Drop Shadow compositing bounds.</li>
         </ul>
       </description>
     </release>
@@ -152,9 +148,7 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.23.0</url>
       <description>
         <ul>
-          <li>Roto Brush: per-split scratch vectors in the parallel distance transform</li>
-          <li>Roto Brush: propagate on the band bounding box</li>
-          <li>Subspace Warp: a symmetric QR eigen solver and a banded mesh solve make plan() 5x cheaper</li>
+          <li>Improved Roto Brush tracking efficiency and accelerated Subspace Warp planning.</li>
         </ul>
       </description>
     </release>
@@ -162,9 +156,8 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.22.0</url>
       <description>
         <ul>
-          <li>OCIO config: a mismatched closing bracket ends a flow collection; multiline flows parse in linear time</li>
-          <li>Roto Brush: keep frozen mattes in a session without their model</li>
-          <li>Import: EDL source timecodes land on each file's own time</li>
+          <li>Preserved frozen Roto Brush mattes across a session and improved EDL source timecode mapping on import.</li>
+          <li>Hardened OpenColorIO configuration parsing.</li>
         </ul>
       </description>
     </release>
@@ -178,9 +171,8 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.21.0</url>
       <description>
         <ul>
-          <li>Export: write a colr atom in ProRes MOVs</li>
-          <li>Shortcuts: panel and context scopes, one chord per scope</li>
-          <li>PDF import: the encryption pre-scan reads a bounded window after each trailer</li>
+          <li>Added color metadata tagging in ProRes MOV exports and context-scoped keyboard shortcuts.</li>
+          <li>Improved PDF import safety checks.</li>
         </ul>
       </description>
     </release>
@@ -188,9 +180,7 @@
       <url type="details">https://github.com/storytold/effectcraft/releases/tag/v0.20.0</url>
       <description>
         <ul>
-          <li>Updates: shared check-result dialog from craft-update</li>
-          <li>docs: tidy agent, contributor and asset docs</li>
-          <li>i18n: Swedish (sv) interface translation</li>
+          <li>Added Swedish interface translation.</li>
         </ul>
       </description>
     </release>
