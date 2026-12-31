@@ -37,3 +37,8 @@ reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106115): TIFF CCITT 
 id = "GHSA-v76p-62qx-wwq2"
 ignoreUntil = 2027-03-31
 reason = "sh.ppy.osu (SixLabors.ImageSharp 3.1.11, CVE-2026-106118): tiled fax TIFF decoder OOB write; upstream ppy/osu-framework#6839 holds on 3.1.11 due to Six Labors commercial split-license change. Mitigated by Wayland-only Flatpak sandbox with zero host filesystem access; re-check quarterly."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-01-31
+reason = "net.ankiweb.Anki (orjson 3.13.0): fix commit 506b3fa is not yet published in a PyPI release (3.13.0 is still latest on PyPI). Re-check in 30 days once orjson 3.13.1+ lands on PyPI."
