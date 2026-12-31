@@ -5,6 +5,13 @@ sdk: org.freedesktop.Sdk
 command: blender
 separate-locales: false
 
+build-options:
+  arch:
+    aarch64:
+      no-debuginfo: true
+      env:
+        CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+
 finish-args:
   - --share=network
   - --socket=wayland
