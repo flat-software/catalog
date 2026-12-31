@@ -281,7 +281,7 @@ const PricingGrid = tiwi.div`
   grid-cols-1
   gap-3
   ${{
-    one: `sm:max-w-lg`,
+    one: `sm:grid-cols-2`,
     two: `sm:grid-cols-2`,
     three: `sm:grid-cols-3`,
   }}
@@ -334,6 +334,7 @@ const PricingPlanSummary = tiwi.p`
   mt-2
   text-[13px]
   leading-relaxed
+  text-pretty
   text-zinc-600
   dark:text-zinc-300
 `;
