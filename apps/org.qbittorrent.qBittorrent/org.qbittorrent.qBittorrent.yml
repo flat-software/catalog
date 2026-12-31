@@ -28,7 +28,7 @@ modules:
     buildsystem: simple
     build-commands:
       - ./bootstrap.sh --prefix=/app
-      - ./b2 install --with-headers cxxflags="$CXXFLAGS" linkflags="$LDFLAGS" -j $FLATPAK_BUILDER_N_JOBS
+      - ./b2 install --with-headers --with-charconv link=shared cxxflags="$CXXFLAGS" linkflags="$LDFLAGS" -j $FLATPAK_BUILDER_N_JOBS
     sources:
       - type: archive
         url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz
@@ -59,6 +59,8 @@ modules:
             sub("^v"; "")
           url-query: '"https://github.com/arvidn/libtorrent/releases/download/v" +
             $version + "/libtorrent-rasterbar-" + $version + ".tar.gz"'
+      - type: patch
+        path: libtorrent-boost-charconv.patch
 
   - name: qbittorrent
     buildsystem: cmake-ninja

@@ -266,6 +266,7 @@ modules:
           packaging @ ./packaging-26.4-py3-none-any.whl
           pathspec @ ./pathspec-1.1.1-py3-none-any.whl
           pluggy @ ./pluggy-1.7.0-py3-none-any.whl
+          tomlkit @ ./tomlkit-0.15.3-py3-none-any.whl
           trove-classifiers @ ./trove_classifiers-2026.9.21.13-py3-none-any.whl
         dest-filename: uv-constraints.txt
       - type: file
@@ -295,6 +296,13 @@ modules:
         x-checker-data:
           type: pypi
           name: pluggy
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl
+        sha256: a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1
+        x-checker-data:
+          type: pypi
+          name: tomlkit
           packagetype: bdist_wheel
       - type: file
         url: https://files.pythonhosted.org/packages/30/81/0da8afb52a71d0a4f2bd3152357b1a441e393b286374802b9d3addab4ab5/trove_classifiers-2026.9.21.13-py3-none-any.whl

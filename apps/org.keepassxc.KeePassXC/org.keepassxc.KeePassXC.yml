@@ -37,8 +37,6 @@ modules:
           project-id: 5303
           stable-only: true
           url-template: https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.xz
-      - type: patch
-        path: minizip-ints-h.patch
       - type: script
         dest: contrib/minizip/
         dest-filename: autogen.sh
