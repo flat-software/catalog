@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.darktable.Darktable</id>
+  <launchable type="desktop-id">org.darktable.Darktable.desktop</launchable>
+  <name>darktable</name>
+  <summary>Open-source photography workflow application and non-destructive RAW developer</summary>
+  <summary xml:lang="de">Open-Source-Fotografie-Workflow und nicht-destruktiver RAW-Entwickler</summary>
+  <summary xml:lang="es">Aplicación libre de flujo de trabajo fotográfico y revelado RAW no destructivo</summary>
+  <summary xml:lang="fr">Logiciel libre de flux photographique et de développement RAW non destructif</summary>
+  <summary xml:lang="ja">オープンソースの写真ワークフローアプリ兼・非破壊 RAW 現像ソフト</summary>
+  <summary xml:lang="ko">오픈소스 사진 워크플로 앱이자 비파괴 RAW 현상 소프트웨어</summary>
+  <summary xml:lang="zh-Hans">开源摄影工作流应用与无损 RAW 冲洗工具</summary>
+  <developer id="org.darktable">
+    <name>darktable developers</name>
+  </developer>
+  <url type="homepage">https://www.darktable.org/</url>
+  <url type="bugtracker">https://github.com/darktable-org/darktable/issues</url>
+  <url type="help">https://docs.darktable.org/usermanual/stable/en/</url>
+  <url type="vcs-browser">https://github.com/darktable-org/darktable</url>
+  <url type="contribute">https://www.darktable.org/development/</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>darktable is a free, open-source photography workflow application and non-destructive RAW developer. Manage your digital negatives in a fast, searchable virtual lighttable, organize collections with ratings, color labels, tags, and metadata, and develop photographs in a high-precision 32-bit floating-point darkroom.</p>
+    <p>Shape tone and color with scene-referred modules including AgX, Sigmoid, Filmic RGB, Color Balance RGB, Color Equalizer, Saturation Curve, Contrast and Texture, and Spektrafilm analog film simulation. Combine drawn, parametric, and AI-assisted object masks with live RGB parades, vectorscopes, lens correction via Lensfun, and GPU-accelerated OpenCL processing.</p>
+    <p>Work seamlessly across dedicated views for lighttable management, darkroom editing, geotagging on an interactive map, tethered camera shooting, slideshow playback, and color-managed printing. Import RAW files from hundreds of digital cameras alongside TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR, and XCF, and extend your workflow with Lua scripting.</p>
+    <p xml:lang="de">darktable ist eine freie Open-Source-Anwendung für den Fotografie-Workflow und ein nicht-destruktiver RAW-Entwickler. Verwalte deine digitalen Negative auf einem schnellen, durchsuchbaren virtuellen Leuchttisch mit Bewertungen, Farbmarkierungen, Schlagwörtern und Metadaten und entwickle Aufnahmen in einer hochpräzisen 32-Bit-Gleitkomma-Dunkelkammer.</p>
+    <p xml:lang="de">Gestalte Tonwerte und Farben mit szenenbezogenen Modulen wie AgX, Sigmoid, Filmic RGB, Farbbalance RGB, Farbegalisierer, Sättigungskurve, Kontrast und Textur sowie der analogen Filmsimulation Spektrafilm. Kombiniere gezeichnete, parametrische und KI-gestützte Objektmasken mit Live-RGB-Paraden, Vektorskopen, Objektivkorrektur über Lensfun und GPU-beschleunigter OpenCL-Verarbeitung.</p>
+    <p xml:lang="de">Wechsle nahtlos zwischen eigenen Ansichten für Leuchttisch, Dunkelkammer, Geotagging auf einer interaktiven Karte, Tethered-Shooting, Diashow und farbverwaltetem Drucken. Importiere RAW-Dateien Hunderter Digitalkameras sowie TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR und XCF und erweitere deinen Workflow mit Lua-Skripten.</p>
+    <p xml:lang="es">darktable es una aplicación libre y de código abierto para flujo de trabajo fotográfico y revelado RAW no destructivo. Organiza tus negativos digitales en una mesa de luz virtual rápida y filtrable con valoraciones, etiquetas de color, palabras clave y metadatos, y revela tus fotografías en un cuarto oscuro de alta precisión de 32 bits en punto flotante.</p>
+    <p xml:lang="es">Moldea el tono y el color con módulos referidos a escena como AgX, Sigmoid, Filmic RGB, Balance de color RGB, Ecualizador de color, Curva de saturación, Contraste y textura y la simulación de película analógica Spektrafilm. Combina máscaras dibujadas, paramétricas y de objetos asistidas por IA con desfiles RGB en vivo, vectorscopios, corrección de lentes con Lensfun y aceleración GPU mediante OpenCL.</p>
+    <p xml:lang="es">Trabaja con fluidez entre vistas dedicadas para mesa de luz, cuarto oscuro, geoetiquetado en un mapa interactivo, captura conectada desde cámara, presentación de diapositivas e impresión con gestión de color. Importa archivos RAW de cientos de cámaras digitales junto con TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR y XCF, y amplía tu flujo con scripts en Lua.</p>
+    <p xml:lang="fr">darktable est une application libre et open source dédiée au flux de travail photographique et au développement RAW non destructif. Classez vos négatifs numériques sur une table lumineuse virtuelle rapide avec notes, étiquettes de couleur, mots-clés et métadonnées, puis développez vos clichés dans une chambre noire haute précision en virgule flottante 32 bits.</p>
+    <p xml:lang="fr">Façonnez la tonalité et les couleurs avec des modules relatifs à la scène tels que AgX, Sigmoid, Filmic RVB, Balance couleur RVB, Égaliseur de couleur, Courbe de saturation, Contraste et texture et la simulation argentique Spektrafilm. Combinez masques dessinés, paramétriques et masques d'objets assistés par IA avec parade RVB en direct, vecteurscope, correction d'objectif via Lensfun et accélération GPU OpenCL.</p>
+    <p xml:lang="fr">Passez avec fluidité entre les vues dédiées à la table lumineuse, à la chambre noire, à la géolocalisation sur carte interactive, à la prise de vue connectée, au diaporama et à l'impression gérée en couleur. Importez les fichiers RAW de centaines d'appareils photo ainsi que TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR et XCF, et automatisez vos tâches avec des scripts Lua.</p>
+    <p xml:lang="ja">darktable は、自由でオープンソースの写真ワークフローアプリ兼・非破壊 RAW 現像ソフトです。高速で検索しやすい仮想ライトテーブルで評価、カラーラベル、タグ、メタデータを使ってデジタルネガを整理し、高精度な 32 ビット浮動小数点ダークルームで写真を現像できます。</p>
+    <p xml:lang="ja">AgX、Sigmoid、Filmic RGB、カラーバランス RGB、カラーイコライザー、彩度カーブ、コントラストとテクスチャ、アナログフィルムを再現する Spektrafilm などシーン参照モジュールで階調と色彩を自在に整えられます。描画マスク、パラメトリックマスク、AI オブジェクトマスクに加え、リアルタイム RGB パレード、ベクトルスコープ、Lensfun によるレンズ補正、OpenCL GPU アクセラレーションを備えています。</p>
+    <p xml:lang="ja">ライトテーブル管理、ダークルーム現像、インタラクティブ地図でのジオタグ付け、テザー撮影、スライドショー、カラーマネジメント対応の印刷まで専用ビューでシームレスに切り替えられます。数百機種のカメラ RAW に加え、TIFF、PNG、JPEG、JPEG XL、AVIF、HEIF、WebP、OpenEXR、XCF を読み込み、Lua スクリプトでワークフローを拡張できます。</p>
+    <p xml:lang="ko">darktable은 자유 오픈소스 사진 워크플로 애플리케이션이자 비파괴 RAW 현상 도구입니다. 빠르고 검색하기 쉬운 가상 라이트테이블에서 별점, 색상 라벨, 태그, 메타데이터로 디지털 네거티브를 정리하고 정밀한 32비트 부동 소수점 다크룸에서 사진을 현상할 수 있습니다.</p>
+    <p xml:lang="ko">AgX, Sigmoid, Filmic RGB, 색상 밸런스 RGB, 색상 이퀄라이저, 채도 곡선, 대비 및 질감, Spektrafilm 아날로그 필름 시뮬레이션 등 장면 참조 모듈로 톤과 색감을 정교하게 다듬으세요. 그리기 마스크, 파라메트릭 마스크, AI 객체 마스크를 실시간 RGB 퍼레이드, 벡터스코프, Lensfun 렌즈 보정, OpenCL GPU 가속과 함께 활용할 수 있습니다.</p>
+    <p xml:lang="ko">라이트테이블 관리, 다크룸 편집, 인터랙티브 지도 지오태깅, 테더링 촬영, 슬라이드쇼, 색상 관리 인쇄 전용 화면 사이를 매끄럽게 오가며 작업할 수 있습니다. 수백 종의 디지털 카메라 RAW 파일과 TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR, XCF를 지원하며 Lua 스크립트로 워크플로를 확장할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">darktable 是一款自由开源的摄影工作流应用与无损 RAW 图像冲洗软件。你可以在高速、支持筛选的虚拟看片台中通过评分、颜色标签、关键词与元数据整理数字底片，并在高精度 32 位浮点暗房中精细冲洗每一张照片。</p>
+    <p xml:lang="zh-Hans">借助 AgX、Sigmoid、Filmic RGB、色彩平衡 RGB、色彩均衡器、饱和度曲线、对比度与纹理以及 Spektrafilm 胶片模拟等场景参考模块，自由塑造影调与色彩。将手绘蒙版、参数蒙版及 AI 辅助主体蒙版与实时 RGB 分量图、矢量示波器、Lensfun 镜头校正和 OpenCL GPU 加速无缝结合。</p>
+    <p xml:lang="zh-Hans">在看片台管理、暗房修图、交互式地图地理标记、联机拍摄、幻灯片放映与色彩管理打印等专属视图之间流畅切换。支持导入数百款数码相机的 RAW 格式以及 TIFF、PNG、JPEG、JPEG XL、AVIF、HEIF、WebP、OpenEXR 与 XCF，并可通过 Lua 脚本扩展你的工作流。</p>
+  </description>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <keywords>
+    <keyword>darktable</keyword>
+    <keyword>photography</keyword>
+    <keyword>RAW developer</keyword>
+    <keyword>photo editing</keyword>
+    <keyword>lighttable</keyword>
+    <keyword>darkroom</keyword>
+    <keyword>color grading</keyword>
+    <keyword>non-destructive</keyword>
+    <keyword>film simulation</keyword>
+    <keyword>HDR</keyword>
+    <keyword>DNG</keyword>
+    <keyword>OpenEXR</keyword>
+  </keywords>
+  <provides>
+    <binary>darktable</binary>
+    <binary>darktable-cli</binary>
+    <binary>darktable-mcp</binary>
+    <mediatype>application/x-darktable</mediatype>
+    <mediatype>image/x-adobe-dng</mediatype>
+    <mediatype>image/x-canon-cr2</mediatype>
+    <mediatype>image/x-canon-cr3</mediatype>
+    <mediatype>image/x-fuji-raf</mediatype>
+    <mediatype>image/x-nikon-nef</mediatype>
+    <mediatype>image/x-olympus-orf</mediatype>
+    <mediatype>image/x-panasonic-rw2</mediatype>
+    <mediatype>image/x-sony-arw</mediatype>
+    <mediatype>image/jpeg</mediatype>
+    <mediatype>image/png</mediatype>
+    <mediatype>image/tiff</mediatype>
+    <mediatype>image/webp</mediatype>
+    <mediatype>image/avif</mediatype>
+    <mediatype>image/heif</mediatype>
+    <mediatype>image/jxl</mediatype>
+    <mediatype>image/x-exr</mediatype>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#f2e6dc</color>
+    <color type="primary" scheme_preference="dark">#202228</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://flatport.org/media/org.darktable.Darktable/screenshots/01-darkroom.jpg</image>
+      <caption>Darkroom editing with live split-screen snapshot comparison, waveform, and vectorscope</caption>
+      <caption xml:lang="de">Dunkelkammer mit geteiltem Schnappschussvergleich, Wellenform und Vektorskop</caption>
+      <caption xml:lang="es">Edición en cuarto oscuro con comparación dividida en vivo, forma de onda y vectorscopio</caption>
+      <caption xml:lang="fr">Chambre noire avec comparaison avant-après instantanée, forme d'onde et vecteurscope</caption>
+      <caption xml:lang="ja">ライブ分割スナップショット比較、波形モニター、ベクトルスコープを備えたダークルーム現像画面</caption>
+      <caption xml:lang="ko">실시간 분할 스냅샷 비교, 파형, 벡터스코프를 갖춘 다크룸 편집 화면</caption>
+      <caption xml:lang="zh-Hans">配备实时分屏快照对比、波形图与矢量示波器的暗房修图界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.darktable.Darktable/screenshots/02-lighttable.jpg</image>
+      <caption>Virtual lighttable for browsing RAW collections with ratings, color labels, and filters</caption>
+      <caption xml:lang="de">Virtueller Leuchttisch zum Verwalten von RAW-Sammlungen mit Bewertungen, Farbmarkierungen und Filtern</caption>
+      <caption xml:lang="es">Mesa de luz virtual para explorar colecciones RAW con valoraciones, etiquetas de color y filtros</caption>
+      <caption xml:lang="fr">Table lumineuse virtuelle pour parcourir les collections RAW avec notes, étiquettes et filtres</caption>
+      <caption xml:lang="ja">評価、カラーラベル、フィルターで RAW コレクションを整理できる仮想ライトテーブル</caption>
+      <caption xml:lang="ko">별점, 색상 라벨, 필터로 RAW 컬렉션을 탐색하는 가상 라이트테이블</caption>
+      <caption xml:lang="zh-Hans">支持评分、颜色标签与多条件筛选的虚拟看片台 RAW 图库管理</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.darktable.Darktable/screenshots/03-film-simulation.jpg</image>
+      <caption>Analog film simulation with the Spektrafilm tone mapper and live RGB parade</caption>
+      <caption xml:lang="de">Analoge Filmsimulation mit dem Tone-Mapper Spektrafilm und Live-RGB-Parade</caption>
+      <caption xml:lang="es">Simulación de película analógica con el mapeador tonal Spektrafilm y desfile RGB en vivo</caption>
+      <caption xml:lang="fr">Simulation de film argentique avec le module Spektrafilm et parade RVB en direct</caption>
+      <caption xml:lang="ja">Spektrafilm トーンマッパーとライブ RGB パレードによるアナログフィルムシミュレーション</caption>
+      <caption xml:lang="ko">Spektrafilm 톤 매퍼와 실시간 RGB 퍼레이드로 구현하는 아날로그 필름 시뮬레이션</caption>
+      <caption xml:lang="zh-Hans">结合 Spektrafilm 影调映射与实时 RGB 分量图的胶片质感模拟</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.darktable.Darktable/screenshots/04-masking-contrast.jpg</image>
+      <caption>Contrast and Texture module with parametric mask refinement and detailed tone controls</caption>
+      <caption xml:lang="de">Modul Kontrast und Textur mit parametrischer Maskenverfeinerung und feinen Tonwertreglern</caption>
+      <caption xml:lang="es">Módulo Contraste y textura con refinamiento paramétrico de máscaras y controles tonales</caption>
+      <caption xml:lang="fr">Module Contraste et texture avec affinage de masque paramétrique et réglages fins</caption>
+      <caption xml:lang="ja">パラメトリックマスク調整と細やかな階調制御を備えたコントラストとテクスチャモジュール</caption>
+      <caption xml:lang="ko">파라메트릭 마스크 정교화와 세밀한 톤 제어를 제공하는 대비 및 질감 모듈</caption>
+      <caption xml:lang="zh-Hans">支持参数蒙版精修与细节影调控制的对比度与纹理模块</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.darktable.Darktable/screenshots/05-print.jpg</image>
+      <caption>Color-managed print view with crop marks, margins, and custom page layouts</caption>
+      <caption xml:lang="de">Farbverwaltete Druckansicht mit Schnittmarken, Rändern und eigenen Seitenlayouts</caption>
+      <caption xml:lang="es">Vista de impresión con gestión de color, marcas de corte, márgenes y diseño de página</caption>
+      <caption xml:lang="fr">Vue d'impression avec gestion des couleurs, repères de coupe, marges et mise en page</caption>
+      <caption xml:lang="ja">トリムマーク、余白、自由なページレイアウトに対応したカラーマネジメント印刷ビュー</caption>
+      <caption xml:lang="ko">재단선, 여백, 맞춤 페이지 레이아웃을 지원하는 색상 관리 인쇄 화면</caption>
+      <caption xml:lang="zh-Hans">支持裁切标记、边距调节与自定义排版的色彩管理打印视图</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>tablet</control>
+  </supports>
+  <releases>
+    <release version="5.8.0" date="2026-12-21">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.8.0</url>
+      <description>
+        <ul>
+          <li>Introduced the Spektrafilm tone mapper modeling analog film exposure, development, optical printing, grain, halation, and diffusion.</li>
+          <li xml:lang="de">Neuer Tone-Mapper Spektrafilm zur physikalischen Simulation von Analogfilm, Entwicklung, optischem Abzug, Körnung, Halation und Diffusion.</li>
+          <li xml:lang="es">Se incorporó el mapeador tonal Spektrafilm que modela la exposición en película analógica, el revelado, la copia óptica, el grano, la halación y la difusión.</li>
+          <li xml:lang="fr">Ajout du module Spektrafilm modélisant l'exposition argentique, le développement, le tirage optique, le grain, la halation et la diffusion.</li>
+          <li xml:lang="ja">アナログフィルムの露光、現像、光学プリント、粒子、ハレーション、拡散を物理モデル化する Spektrafilm トーンマッパーを導入しました。</li>
+          <li xml:lang="ko">아날로그 필름 노출, 현상, 광학 인화, 그레인, 할레이션, 확산을 물리적으로 모델링하는 Spektrafilm 톤 매퍼를 도입했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Spektrafilm 影调映射模块，物理模拟胶片曝光、冲洗、光学印相、颗粒、光晕与柔光效果。</li>
+          <li>Added wide gamut and HDR display support on color-managed Wayland compositors in the darkroom and slideshow views.</li>
+          <li xml:lang="de">Unterstützung für großen Farbraum und HDR-Ausgabe auf farbverwalteten Wayland-Kompositoren in der Dunkelkammer und Diashow hinzugefügt.</li>
+          <li xml:lang="es">Se añadió soporte para amplia gama cromática y pantalla HDR en compositores Wayland con gestión de color en el cuarto oscuro y presentaciones.</li>
+          <li xml:lang="fr">Prise en charge du large gamut et de l'affichage HDR sur les compositeurs Wayland gérés en couleur dans la chambre noire et le diaporama.</li>
+          <li xml:lang="ja">カラーマネジメント対応の Wayland コンポジター上で、ダークルームとスライドショーの広色域および HDR 表示に対応しました。</li>
+          <li xml:lang="ko">색상 관리를 지원하는 Wayland 컴포지터에서 다크룸과 슬라이드쇼의 광색역 및 HDR 화면 출력을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在支持色彩管理的 Wayland 合成器上为暗房与幻灯片视图新增广色域与 HDR 显示支持。</li>
+          <li>Added the new Saturation Curve and Contrast and Texture scene-referred editing modules.</li>
+          <li xml:lang="de">Neue szenenbezogene Bearbeitungsmodule Sättigungskurve sowie Kontrast und Textur ergänzt.</li>
+          <li xml:lang="es">Se agregaron los nuevos módulos referidos a escena Curva de saturación y Contraste y textura.</li>
+          <li xml:lang="fr">Ajout des nouveaux modules relatifs à la scène Courbe de saturation et Contraste et texture.</li>
+          <li xml:lang="ja">シーン参照の新しい編集モジュールとして彩度カーブとコントラストとテクスチャを追加しました。</li>
+          <li xml:lang="ko">새로운 장면 참조 편집 모듈인 채도 곡선과 대비 및 질감을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增饱和度曲线与对比度与纹理两款场景参考编辑模块。</li>
+          <li>Introduced the headless darktable-mcp server and automatic bracket alignment for HDR merging.</li>
+          <li xml:lang="de">Neuen Headless-Server darktable-mcp und automatische Ausrichtung von Belichtungsreihen beim HDR-Zusammenführen eingeführt.</li>
+          <li xml:lang="es">Se estrenó el servidor sin interfaz darktable-mcp y la alineación automática de horquillados para fusión HDR.</li>
+          <li xml:lang="fr">Introduction du serveur sans interface darktable-mcp et de l'alignement automatique des expositions pour la fusion HDR.</li>
+          <li xml:lang="ja">ヘッドレス動作の darktable-mcp サーバーと、HDR 合成時の自動ブラケット位置合わせを導入しました。</li>
+          <li xml:lang="ko">헤드리스 darktable-mcp 서버와 HDR 병합 시 노출 브라켓 자동 정렬 기능을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">引入无头运行的 darktable-mcp 服务以及 HDR 合成时的曝光包围自动对齐功能。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.6.2" date="2026-10-04">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.6.2</url>
+      <description>
+        <ul>
+          <li>Fixed highlight reconstruction modes for 4-color Bayer RAW sensor files.</li>
+          <li xml:lang="de">Spitzlicht-Rekonstruktionsmodi für 4-Farb-Bayer-RAW-Sensordateien korrigiert.</li>
+          <li xml:lang="es">Se corrigieron los modos de reconstrucción de altas luces para archivos RAW con sensor Bayer de 4 colores.</li>
+          <li xml:lang="fr">Correction des modes de reconstruction des hautes lumières pour les fichiers RAW à capteur Bayer 4 couleurs.</li>
+          <li xml:lang="ja">4 色ベイヤー RAW センサーファイルでのハイライト復元モードを修正しました。</li>
+          <li xml:lang="ko">4색 베이어 RAW 센서 파일의 하이라이트 복원 모드를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了四色拜耳 RAW 传感器文件的高光重建模式问题。</li>
+          <li>Resolved focus handling and stability issues across lighttable thumbnails, import, and export workflows.</li>
+          <li xml:lang="de">Fokusverhalten und Stabilitätsprobleme bei Leuchttisch-Vorschauen sowie beim Import und Export behoben.</li>
+          <li xml:lang="es">Se resolvieron fallos de foco y estabilidad en miniaturas de la mesa de luz y en flujos de importación y exportación.</li>
+          <li xml:lang="fr">Résolution de problèmes de focus et de stabilité sur les vignettes de la table lumineuse, l'importation et l'exportation.</li>
+          <li xml:lang="ja">ライトテーブルのサムネイル表示や読み込み、書き出し処理におけるフォーカス挙動と安定性の問題を解消しました。</li>
+          <li xml:lang="ko">라이트테이블 썸네일, 가져오기, 내보내기 작업 중 발생하던 포커스 및 안정성 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">解决了看片台缩略图、导入与导出流程中的焦点异常和稳定性问题。</li>
+          <li>Updated camera support, translations, and versioned user manual documentation.</li>
+          <li xml:lang="de">Kameraunterstützung, Übersetzungen und versionierte Benutzerhandbücher aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron la compatibilidad de cámaras, las traducciones y la documentación versionada del manual.</li>
+          <li xml:lang="fr">Mise à jour de la prise en charge des boîtiers, des traductions et de la documentation versionnée du manuel.</li>
+          <li xml:lang="ja">対応カメラ、翻訳、バージョン別のユーザーマニュアルを更新しました。</li>
+          <li xml:lang="ko">지원 카메라 목록, 번역, 버전별 사용자 설명서 문서를 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了相机支持列表、界面翻译以及按版本归档的用户手册文档。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.6.1" date="2026-08-27">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.6.1</url>
+      <description>
+        <ul>
+          <li>Added automatic resume and retry handling for interrupted AI model downloads.</li>
+          <li xml:lang="de">Automatisches Fortsetzen und Wiederholen für unterbrochene Downloads von KI-Modellen hinzugefügt.</li>
+          <li xml:lang="es">Se añadió reanudación y reintento automático para descargas interrumpidas de modelos de IA.</li>
+          <li xml:lang="fr">Ajout de la reprise automatique et des nouvelles tentatives lors des téléchargements interrompus de modèles IA.</li>
+          <li xml:lang="ja">中断された AI モデルのダウンロードに対する自動再開および再試行機能を追加しました。</li>
+          <li xml:lang="ko">중단된 AI 모델 다운로드에 대한 자동 이어받기 및 재시도 처리를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为中断的 AI 模型下载新增断点续传与自动重试机制。</li>
+          <li>Preserved ratings, color labels, and manual geotags on images generated by AI denoise and upscale.</li>
+          <li xml:lang="de">Bewertungen, Farbmarkierungen und manuelle Geotags werden nun bei KI-Entrauschen und Hochskalieren übernommen.</li>
+          <li xml:lang="es">Ahora se conservan valoraciones, etiquetas de color y geoetiquetas manuales al crear imágenes con reducción de ruido y reescalado por IA.</li>
+          <li xml:lang="fr">Conservation des notes, étiquettes de couleur et coordonnées GPS manuelles lors du débruitage et de la mise à l'échelle par IA.</li>
+          <li xml:lang="ja">AI ノイズ除去およびアップスケールで生成した画像にも評価、カラーラベル、手動ジオタグを引き継ぐようにしました。</li>
+          <li xml:lang="ko">AI 노이즈 제거와 업스케일로 생성된 이미지에도 별점, 색상 라벨, 수동 지오태그가 유지되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">AI 降噪与超分生成的新图像现可完整保留评分、颜色标签和手动地理标记。</li>
+          <li>Improved UI responsiveness and fixed bugs in demosaic green equilibration and camera tethering.</li>
+          <li xml:lang="de">Reaktionsgeschwindigkeit der Oberfläche verbessert sowie Fehler bei Demosaic-Grünabgleich und Tethering behoben.</li>
+          <li xml:lang="es">Se mejoró la agilidad de la interfaz y se corrigieron errores en la equilibración verde del demosaico y en la captura conectada.</li>
+          <li xml:lang="fr">Réactivité de l'interface améliorée et correctifs pour l'équilibrage du vert en dématriçage et la capture connectée.</li>
+          <li xml:lang="ja">UI の応答性を改善し、デモザイクのグリーン均等化とテザー撮影の不具合を修正しました。</li>
+          <li xml:lang="ko">인터페이스 반응성을 높이고 디모자이크 녹색 균형 및 카메라 테더링 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">提升了界面响应速度，并修复了去马赛克绿色平衡与联机拍摄中的错误。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.6.0" date="2026-06-21">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.6.0</url>
+      <description>
+        <ul>
+          <li>Introduced an optional AI subsystem managed in preferences with on-demand model downloads.</li>
+          <li xml:lang="de">Optionales KI-Subsystem mit Verwaltung in den Einstellungen und bedarfsgesteuerten Modell-Downloads eingeführt.</li>
+          <li xml:lang="es">Se incorporó un subsistema opcional de IA gestionado desde preferencias con descargas de modelos bajo demanda.</li>
+          <li xml:lang="fr">Introduction d'un sous-système IA optionnel géré dans les préférences avec téléchargement des modèles à la demande.</li>
+          <li xml:lang="ja">環境設定からオンデマンドでモデルを管理できるオプションの AI サブシステムを導入しました。</li>
+          <li xml:lang="ko">환경설정에서 필요할 때 모델을 내려받아 관리할 수 있는 선택형 AI 하위 시스템을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">引入可选 AI 子系统，可在偏好设置中按需下载与管理模型。</li>
+          <li>Added an interactive AI object masking tool in the darkroom mask manager for rapid foreground and background segmentation.</li>
+          <li xml:lang="de">Interaktives KI-Objektmasken-Werkzeug im Maskenmanager der Dunkelkammer für schnelle Vorder- und Hintergrundsegmentierung ergänzt.</li>
+          <li xml:lang="es">Se añadió una herramienta interactiva de máscaras de objetos por IA en el gestor de máscaras del cuarto oscuro.</li>
+          <li xml:lang="fr">Ajout d'un outil interactif de masquage d'objets par IA dans le gestionnaire de masques de la chambre noire.</li>
+          <li xml:lang="ja">ダークルームのマスクマネージャーに、前景と背景を素早く切り抜ける対話型 AI オブジェクトマスクツールを追加しました。</li>
+          <li xml:lang="ko">다크룸 마스크 관리자에 전경과 배경을 빠르게 분리하는 대화형 AI 객체 마스킹 도구를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在暗房蒙版管理器中新增交互式 AI 主体蒙版工具，快速完成前景与背景分割。</li>
+          <li>Expanded camera support, color profiles, and performance optimizations across the processing pipeline.</li>
+          <li xml:lang="de">Kameraunterstützung, Farbprofile und Leistungsoptimierungen in der Verarbeitungspipeline erweitert.</li>
+          <li xml:lang="es">Se amplió la compatibilidad de cámaras, perfiles de color y optimizaciones de rendimiento en toda la canalización.</li>
+          <li xml:lang="fr">Extension de la prise en charge des appareils photo, des profils colorimétriques et des gains de performance du pipeline.</li>
+          <li xml:lang="ja">対応カメラ、カラープロファイル、処理パイプライン全体のパフォーマンス最適化を拡充しました。</li>
+          <li xml:lang="ko">지원 카메라, 색상 프로파일, 전체 처리 파이프라인의 성능 최적화를 확대했습니다.</li>
+          <li xml:lang="zh-Hans">扩展了相机支持、色彩配置文件以及整个处理管线的性能优化。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.4.1" date="2026-02-05">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.4.1</url>
+      <description>
+        <ul>
+          <li>Delivered targeted stability and bug fixes across darkroom processing modules and library management.</li>
+          <li xml:lang="de">Gezielte Stabilitäts- und Fehlerkorrekturen in Dunkelkammer-Modulen und der Bibliotheksverwaltung bereitgestellt.</li>
+          <li xml:lang="es">Se publicaron correcciones específicas de estabilidad en los módulos del cuarto oscuro y la gestión de biblioteca.</li>
+          <li xml:lang="fr">Correctifs ciblés de stabilité dans les modules de la chambre noire et la gestion de la bibliothèque.</li>
+          <li xml:lang="ja">ダークルームの処理モジュールとライブラリ管理における安定性向上と不具合修正を行いました。</li>
+          <li xml:lang="ko">다크룸 처리 모듈과 라이브러리 관리 전반의 안정성 개선 및 버그 수정을 제공했습니다.</li>
+          <li xml:lang="zh-Hans">为暗房处理模块与图库管理带来多项针对性稳定性与错误修复。</li>
+          <li>Updated camera RAW format support, white balance presets, and noise profiles.</li>
+          <li xml:lang="de">Unterstützung für Kamera-RAW-Formate, Weißabgleich-Voreinstellungen und Rauschprofile aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron el soporte de formatos RAW de cámaras, preajustes de balance de blancos y perfiles de ruido.</li>
+          <li xml:lang="fr">Mise à jour des formats RAW pris en charge, des préréglages de balance des blancs et des profils de bruit.</li>
+          <li xml:lang="ja">カメラ RAW 形式の対応機種、ホワイトバランスプリセット、ノイズプロファイルを更新しました。</li>
+          <li xml:lang="ko">카메라 RAW 포맷 지원, 화이트 밸런스 프리셋, 노이즈 프로파일을 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新了相机 RAW 格式支持、白平衡预设与降噪配置文件。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.4.0" date="2025-12-21">
+      <url type="details">https://github.com/darktable-org/darktable/releases/tag/release-5.4.0</url>
+      <description>
+        <ul>
+          <li>Added the AgX display transform tone mapper with explicit white and black point controls and natural highlight roll-off.</li>
+          <li xml:lang="de">Neuen AgX-Tone-Mapper mit gezielter Weiß- und Schwarzpunktsteuerung sowie natürlichem Spitzlichtverlauf hinzugefügt.</li>
+          <li xml:lang="es">Se añadió el mapeador tonal AgX con control preciso de punto blanco y punto negro y transición suave en altas luces.</li>
+          <li xml:lang="fr">Ajout du mappage tonal AgX offrant un contrôle précis des points blanc et noir et une transition douce dans les hautes lumières.</li>
+          <li xml:lang="ja">白点と黒点を明示的に制御でき、自然なハイライト階調を描く AgX トーンマッパーを追加しました。</li>
+          <li xml:lang="ko">화이트 포인트와 블랙 포인트를 직접 조절하고 자연스러운 하이라이트 계조를 만드는 AgX 톤 매퍼를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 AgX 影调映射模块，支持精确控制白点与黑点并呈现自然平滑的高光过渡。</li>
+          <li>Introduced Capture Sharpening in the demosaic module to recover detail lost to optical blur and diffraction.</li>
+          <li xml:lang="de">Aufnahmeschärfung im Demosaic-Modul eingeführt, um durch Optik und Beugung verlorene Details zurückzugewinnen.</li>
+          <li xml:lang="es">Se introdujo el enfoque de captura en el módulo de demosaico para recuperar detalles perdidos por difracción u óptica.</li>
+          <li xml:lang="fr">Introduction de la netteté de capture dans le module de dématriçage pour restaurer les détails atténués par la diffraction.</li>
+          <li xml:lang="ja">光学的なぼけや回折で失われたディテールを復元するキャプチャシャープニングをデモザイクモジュールに追加しました。</li>
+          <li xml:lang="ko">광학 흐림과 회절로 손실된 디테일을 복원하는 캡처 선명화 기능을 디모자이크 모듈에 도입했습니다.</li>
+          <li xml:lang="zh-Hans">在去马赛克模块中引入拍摄锐化功能，用于恢复因光学模糊和衍射损失的细节。</li>
+          <li>Added support for multiple workspaces to switch cleanly between separate photo libraries and configurations.</li>
+          <li xml:lang="de">Unterstützung für mehrere Arbeitsbereiche zum sauberen Wechsel zwischen getrennten Fotobibliotheken ergänzt.</li>
+          <li xml:lang="es">Se añadió compatibilidad con múltiples espacios de trabajo para alternar entre bibliotecas y configuraciones independientes.</li>
+          <li xml:lang="fr">Prise en charge de plusieurs espaces de travail pour basculer proprement entre bibliothèques et réglages distincts.</li>
+          <li xml:lang="ja">独立した写真ライブラリと設定をすっきり切り替えられるマルチワークスペース機能を追加しました。</li>
+          <li xml:lang="ko">서로 다른 사진 라이브러리와 설정을 깔끔하게 전환할 수 있는 다중 작업 공간 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增多工作区支持，可在不同的照片图库与配置之间清晰切换。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en_US</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>es</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hu</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko_KR</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

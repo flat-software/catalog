@@ -1,0 +1,40 @@
+{
+  "id": "fr.handbrake.ghb",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "fr.handbrake.ghb.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-summary.png",
+      "screenshots/02-video.png",
+      "screenshots/03-dimensions.png",
+      "screenshots/04-audio.png"
+    ],
+    "screenshot_upgrade_pending": true,
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with GNOME 51, native Wayland rendering, GPU hardware encoding, and a strict offline sandbox. Zero network access and zero broad folder permissions keep transcoding fully local through system file portals.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer mit GNOME 51, nativer Wayland-Darstellung, GPU-Hardware-Kodierung und strenger Offline-Sandbox gebaut. Ohne Netzwerkzugriff und ohne pauschale Ordnerrechte bleibt jede Videokonvertierung über System-Dateiportale vollständig lokal.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con GNOME 51, renderizado Wayland nativo, codificación por hardware GPU y un aislamiento sin conexión estricto. Sin acceso a la red ni permisos amplios de carpetas, toda la transcodificación permanece local mediante portales del sistema.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec GNOME 51, un rendu Wayland natif, l'encodage matériel GPU et un bac à sable hors ligne strict. Sans accès réseau ni accès global aux dossiers, le transcodage reste entièrement local via les portails de fichiers système.",
+      "ja": "Flatport で Intel・AMD・ARM 向けに GNOME 51 ベースでソースからビルドされ、ネイティブ Wayland 描画、GPU ハードウェアエンコード、厳格なオフラインサンドボックスを備えています。ネットワーク権限も広範なフォルダ権限も持たず、システムファイルポータル経由で完全にローカルで動画変換できます。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 위해 Flatport에서 GNOME 51 기반으로 소스에서 직접 빌드했으며, 네이티브 Wayland 렌더링, GPU 하드웨어 인코딩, 엄격한 오프라인 샌드박스를 제공합니다. 네트워크 권한이나 광범위한 폴더 권한 없이 시스템 파일 포털만으로 모든 영상 변환을 로컬에서 안전하게 처리합니다.",
+      "zh-Hans": "在 Flatport 上面向 Intel、AMD 与 ARM 电脑基于 GNOME 51 从源码构建，支持原生 Wayland 渲染、GPU 硬件编码与严格离线沙盒。无网络权限也无广域文件夹访问权限，所有视频转码均通过系统文件门户在本地安全完成。"
+    }
+  }
+}

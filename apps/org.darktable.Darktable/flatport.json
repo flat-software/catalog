@@ -1,0 +1,40 @@
+{
+  "id": "org.darktable.Darktable",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.darktable.Darktable.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-darkroom.jpg",
+      "screenshots/02-lighttable.jpg",
+      "screenshots/03-film-simulation.jpg",
+      "screenshots/04-masking-contrast.jpg",
+      "screenshots/05-print.jpg"
+    ],
+    "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland HDR display support, GPU acceleration, and a strict sandbox. Opens photo folders via system portals without home folder access, isolates credentials safely, and updates automatically.",
+    "why_flatport_i18n": {
+      "de": "Auf Flatport aus dem Quellcode für Intel-, AMD- und ARM-Computer mit nativer Wayland-HDR-Anzeige, GPU-Beschleunigung und strenger Sandbox gebaut. Öffnet Fotoordner über Systemportale ohne Zugriff auf den persönlichen Ordner, schützt Zugangsdaten isoliert und aktualisiert sich automatisch.",
+      "es": "Compilado desde el código fuente en Flatport para equipos Intel, AMD y ARM con pantalla HDR nativa en Wayland, aceleración GPU y un entorno aislado estricto. Abre carpetas de fotos mediante portales del sistema sin acceso a tu carpeta personal, protege tus credenciales de forma aislada y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources sur Flatport pour ordinateurs Intel, AMD et ARM avec affichage HDR Wayland natif, accélération GPU et isolation stricte. Ouvre vos dossiers photo via les portails système sans accès au dossier personnel, protège vos identifiants séparément et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM 向けに Flatport でソースからビルドされ、ネイティブ Wayland HDR 表示、GPU アクセラレーション、厳格なサンドボックスを備えています。ホームフォルダ権限なしでシステムポータル経由で写真フォルダを開き、認証情報を安全に分離しつつ自動更新されます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 Flatport에서 소스부터 직접 빌드되어 네이티브 Wayland HDR 화면 출력, GPU 가속, 엄격한 샌드박스를 제공합니다. 홈 폴더 접근 없이 시스템 포털로 사진 폴더를 열고 자격 증명을 안전하게 격리하며 자동으로 업데이트됩니다.",
+      "zh-Hans": "在 Flatport 上为 Intel、AMD 与 ARM 电脑从源码直接构建，支持原生 Wayland HDR 显示、GPU 加速与严格沙盒隔离。无需主目录权限即可通过系统门户打开照片文件夹，安全隔离凭据，并自动保持版本更新。"
+    }
+  }
+}

@@ -1,0 +1,546 @@
+app-id: org.darktable.Darktable
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: darktable
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --socket=cups
+  - --system-talk-name=org.freedesktop.ColorManager
+  - --own-name=org.darktable.service
+  - --unset-env=GTK_MODULES
+
+cleanup:
+  - /include
+  - /bin/metacopy
+  - /bin/pathtest
+  - /doc
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /lib/girepository-*
+  - /man
+  - /share/bash-completion
+  - /share/doc
+  - /share/gir-1.0
+  - /share/gtk-doc
+  - /share/man
+  - /share/vala
+  - "*.a"
+  - "*.la"
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: lua-5.4
+    buildsystem: simple
+    build-commands:
+      - make -j $FLATPAK_BUILDER_N_JOBS CFLAGS="$CFLAGS -fPIC -DLUA_USE_LINUX -DLUA_ROOT=\\\"$FLATPAK_DEST/\\\"" linux
+      - make TO_LIB=liblua.so.5.4.6 INSTALL_TOP=$FLATPAK_DEST install
+      - ln -sf liblua.so.5.4.6 $FLATPAK_DEST/lib/liblua.so
+      - ln -sf liblua.so.5.4.6 $FLATPAK_DEST/lib/liblua.so.5.4
+      - make INSTALL_TOP=${FLATPAK_DEST} pc > lua.pc
+      - cat lua.pc.in >> lua.pc
+      - install -Dm644 lua.pc $FLATPAK_DEST/lib/pkgconfig/lua.pc
+      - ln -sf lua.pc $FLATPAK_DEST/lib/pkgconfig/lua54.pc
+      - ln -sf lua.pc $FLATPAK_DEST/lib/pkgconfig/lua5.4.pc
+      - ln -sf lua.pc $FLATPAK_DEST/lib/pkgconfig/lua-5.4.pc
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /man
+    sources:
+      - type: archive
+        url: https://www.lua.org/ftp/lua-5.4.6.tar.gz
+        sha256: 7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88
+      - type: patch
+        path: patches/makefile-add-liblua.so-rule.patch
+      - type: file
+        path: patches/lua.pc.in
+      - type: patch
+        path: patches/luaconf.patch
+
+  - name: lensfun
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_FOR_SSE=0
+      - -DBUILD_FOR_SSE2=0
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    build-options:
+      arch:
+        x86_64:
+          config-opts:
+            - -DBUILD_FOR_SSE=1
+            - -DBUILD_FOR_SSE2=1
+    cleanup:
+      - /bin
+      - /lib/python3.*
+    post-install:
+      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} lxml --ignore-installed --no-build-isolation
+      - python3 lensfun_convert_db.py $PWD lensfun-git/data/db
+      - rm -rf /app/share/lensfun/version_1/*
+      - tar xvf db/version_1.tar -C /app/share/lensfun/version_1
+    sources:
+      - type: archive
+        url: https://github.com/lensfun/lensfun/archive/refs/tags/v0.3.4.tar.gz
+        sha256: dafb39c08ef24a0e2abd00d05d7341b1bf1f0c38bfcd5a4c69cf5f0ecb6db112
+      - type: file
+        url: https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz
+        sha256: 45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21
+      - type: file
+        path: lensfun_convert_db.py
+      - type: git
+        dest: lensfun-git
+        url: https://github.com/lensfun/lensfun.git
+        commit: 25dd15aed13b099d6948fb75e3721e3af7a88606
+
+  - name: inih
+    buildsystem: meson
+    config-opts:
+      - -Ddefault_library=shared
+      - -Ddistro_install=true
+      - -Dwith_INIReader=true
+    sources:
+      - type: archive
+        url: https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz
+        sha256: 5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963
+        x-checker-data:
+          type: anitya
+          project-id: 11600
+          stable-only: true
+          url-template: https://github.com/benhoyt/inih/archive/refs/tags/r$version.tar.gz
+
+  - name: exiv2
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DEXIV2_BUILD_DOC:BOOL=OFF
+      - -DEXIV2_BUILD_EXIV2_COMMAND=ON
+      - -DEXIV2_ENABLE_BMFF=ON
+      - -DEXIV2_BUILD_SAMPLES=OFF
+    sources:
+      - type: archive
+        url: https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.9.tar.gz
+        sha256: 700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef
+        x-checker-data:
+          type: anitya
+          project-id: 769
+          stable-only: true
+          url-template: https://github.com/Exiv2/exiv2/archive/refs/tags/v$version.tar.gz
+
+  - ../../shared/modules/intltool-0.51.json
+
+  - name: pugixml
+    buildsystem: cmake-ninja
+    build-options:
+      cflags: -fPIC
+      cxxflags: -fPIC
+    sources:
+      - type: archive
+        url: https://github.com/zeux/pugixml/releases/download/v1.16/pugixml-1.16.tar.gz
+        sha256: 4cee1ca4aad395170f4c7a07824f3bdd41f28316c6e1e1090a1425b278ec0b4b
+        x-checker-data:
+          type: anitya
+          project-id: 3728
+          stable-only: true
+          url-template: https://github.com/zeux/pugixml/releases/download/v$version/pugixml-$version.tar.gz
+
+  - name: libgusb
+    buildsystem: meson
+    config-opts:
+      - -Dtests=false
+      - -Ddocs=false
+      - -Dvapi=false
+    sources:
+      - type: archive
+        url: https://github.com/hughsie/libgusb/releases/download/0.4.9/libgusb-0.4.9.tar.xz
+        sha256: 9df5ef301d6a4b361002aa52cce1165a87a89744055879bdbab31e7e86f1e846
+        x-checker-data:
+          type: anitya
+          project-id: 5505
+          stable-only: true
+          url-template: https://github.com/hughsie/libgusb/releases/download/$version/libgusb-$version.tar.xz
+
+  - name: portmidi
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: https://github.com/PortMidi/portmidi/archive/refs/tags/v2.0.4.tar.gz
+        sha256: 64893e823ae146cabd3ad7f9a9a9c5332746abe7847c557b99b2577afa8a607c
+
+  - name: colord
+    buildsystem: meson
+    config-opts:
+      - -Ddaemon=false
+      - -Dsession_example=false
+      - -Dbash_completion=false
+      - -Dudev_rules=false
+      - -Dsystemd=false
+      - -Dargyllcms_sensor=false
+      - -Dsane=false
+      - -Dtests=false
+      - -Dinstalled_tests=false
+      - -Dman=false
+      - -Ddocs=false
+    sources:
+      - type: archive
+        url: https://www.freedesktop.org/software/colord/releases/colord-1.4.8.tar.xz
+        sha256: 21500bd68975312a7f0f3ce6019d9f75f42aacaa75ca7115ec720b5445406896
+        x-checker-data:
+          type: anitya
+          project-id: 10190
+          stable-only: true
+          url-template: https://www.freedesktop.org/software/colord/releases/colord-$version.tar.xz
+
+  - name: colord-gtk
+    buildsystem: meson
+    config-opts:
+      - -Dman=false
+      - -Dgtk4=false
+      - -Ddocs=false
+    sources:
+      - type: archive
+        url: https://www.freedesktop.org/software/colord/releases/colord-gtk-0.3.1.tar.xz
+        sha256: c176b889b75630a17f4e3d7ef24c09a3e12368e633496087459c8b53ac3a122d
+        x-checker-data:
+          type: anitya
+          project-id: 331
+          stable-only: true
+          url-template: https://www.freedesktop.org/software/colord/releases/colord-gtk-$version.tar.xz
+
+  - name: libgphoto2
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/gphoto/libgphoto2/releases/download/v2.5.34/libgphoto2-2.5.34.tar.bz2
+        sha256: 5df9e774eb4ab6087a193afff84dcafe9f666e3443fe29e73e6779f659ff7f28
+        x-checker-data:
+          type: anitya
+          project-id: 12558
+          stable-only: true
+          url-template: https://github.com/gphoto/libgphoto2/releases/download/v$version/libgphoto2-$version.tar.bz2
+
+  - name: libsoup-2.4
+    buildsystem: meson
+    config-opts:
+      - -Dtests=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/libsoup/2.74/libsoup-2.74.3.tar.xz
+        sha256: e4b77c41cfc4c8c5a035fcdc320c7bc6cfb75ef7c5a034153df1413fa1d92f13
+
+  - name: osm-gps-map
+    sources:
+      - type: archive
+        url: https://github.com/nzjrs/osm-gps-map/releases/download/1.2.2/osm-gps-map-1.2.2.tar.gz
+        sha256: 051383588f0fdb60f59047c6559110c35025ea72b6eca700af532c020a6b55ec
+        x-checker-data:
+          type: anitya
+          project-id: 6826
+          stable-only: true
+          url-template: https://github.com/nzjrs/osm-gps-map/releases/download/$version/osm-gps-map-$version.tar.gz
+
+  - name: openexr
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DOPENEXR_BUILD_TOOLS=OFF
+      - -DBUILD_TESTING=OFF
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.5.tar.gz
+        sha256: c31d62f76cec06f738d4521f4062b51977e3cf6fb2644a1d505de3d291d78e2d
+        x-checker-data:
+          type: anitya
+          project-id: 13289
+          stable-only: true
+          url-template: https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v$version.tar.gz
+    modules:
+      - name: imath
+        buildsystem: cmake-ninja
+        builddir: true
+        config-opts:
+          - -DBUILD_TESTING=OFF
+        cleanup:
+          - /include
+          - /lib/pkgconfig
+        sources:
+          - type: archive
+            url: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.2.3.tar.gz
+            sha256: e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8
+            x-checker-data:
+              type: anitya
+              project-id: 223366
+              stable-only: true
+              url-template: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v$version.tar.gz
+
+  - name: graphicsmagick
+    builddir: true
+    config-opts:
+      - --enable-shared
+    cleanup:
+      - /bin/GraphicsMagick*config
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/1.3.50/GraphicsMagick-1.3.50.tar.xz
+        sha256: 86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f
+        x-checker-data:
+          type: anitya
+          project-id: 1248
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/graphicsmagick/graphicsmagick/$version/GraphicsMagick-$version.tar.xz
+
+  - name: gmic
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DBUILD_LIB_STATIC=OFF
+      - -DBUILD_CLI=OFF
+      - -DBUILD_MAN=OFF
+      - -DBUILD_BASH_COMPLETION=OFF
+    cleanup:
+      - /lib/*.so
+    sources:
+      - type: archive
+        url: https://src.fedoraproject.org/repo/pkgs/gmic/gmic_4.0.3.tar.gz/sha512/98c913e3023789f846caf7a50d239c59358bb01b0e29ec23cac2f7a1ab2148208d769e1abde4cadd696d19170b61f72f1891ac53e8adb567d676fd8e080ff07a/gmic_4.0.3.tar.gz
+        sha256: 40384654ac667c8c5d86543a1b6bf6d239fb9788d76ad671325e63ac36a5f82b
+
+  - name: perl
+    no-autogen: true
+    config-opts:
+      - -des
+      - -Duseshrplib
+    build-options:
+      cflags: -fPIC
+      ldflags: -fpic
+    cleanup:
+      - /bin/corelist
+      - /bin/cpan
+      - /bin/enc*
+      - /bin/h2*
+      - /bin/instmodsh
+      - /bin/json_pp
+      - /bin/libnetcfg
+      - /bin/perlbug
+      - /bin/perldoc
+      - /bin/perlivp
+      - /bin/perlthanks
+      - /bin/piconv
+      - /bin/pl2pm
+      - /bin/pod*
+      - /bin/prove
+      - /bin/ptar*
+      - /bin/shasum
+      - /bin/splain
+      - /bin/streamzip
+      - /bin/xsubpp
+      - /bin/zipdetails
+      - /man
+      - "*.h"
+    post-install:
+      - find ${FLATPAK_DEST}/lib/perl5/ -name \*.so -exec chmod u+w {} \;
+    sources:
+      - type: archive
+        url: https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+        sha256: 3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
+      - type: script
+        dest-filename: configure
+        commands:
+          - exec ./configure.gnu $@
+
+  - name: exiftool
+    buildsystem: simple
+    build-commands:
+      - perl Makefile.PL PREFIX=${FLATPAK_DEST}
+      - make install PREFIX=${FLATPAK_DEST}
+    post-install:
+      - chmod -Rf u+w ${FLATPAK_DEST}/lib/perl5/site_perl
+    cleanup:
+      - /man
+    sources:
+      - type: archive
+        url: https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.55.tar.gz
+        sha256: 5f4c81d34ad406538c2871ad72dbfceb5d9b412b2f16cbbeb4d712d270846667
+        x-checker-data:
+          type: anitya
+          project-id: 1363
+          stable-only: true
+          url-template: https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-$version.tar.gz
+
+  - name: git
+    cleanup:
+      - /share/gitweb
+    make-args:
+      - NO_TCLTK=YesPlease
+      - INSTALL_SYMLINKS=1
+    make-install-args:
+      - NO_TCLTK=YesPlease
+      - INSTALL_SYMLINKS=1
+    post-install:
+      - find . -type f -name perllocal.pod -delete
+    sources:
+      - type: archive
+        url: https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.54.1.tar.xz
+        sha256: ca988eb9af7d8770339df7cdc38106fec8244664ff886840767cb9be3ef0e16c
+        x-checker-data:
+          type: anitya
+          project-id: 5350
+          stable-only: true
+          versions:
+            "<": "2.55"
+          url-template: https://mirrors.edge.kernel.org/pub/software/scm/git/git-$version.tar.xz
+
+  - name: potrace
+    cleanup:
+      - /bin
+    config-opts:
+      - --with-libpotrace
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/potrace/1.16/potrace-1.16.tar.gz
+        sha256: be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc
+
+  - name: onnxruntime
+    buildsystem: cmake-ninja
+    builddir: true
+    subdir: cmake
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -Donnxruntime_CMAKE_DEPS_MIRROR_DIR=../../external-deps
+      - -Donnxruntime_BUILD_SHARED_LIB=ON
+      - -Donnxruntime_BUILD_UNIT_TESTS=OFF
+      - --compile-no-warning-as-error
+    sources:
+      - type: git
+        url: https://github.com/microsoft/onnxruntime.git
+        tag: v1.27.1
+        commit: df2ba1cf8108aa63627cf4cdf8f807880b938616
+      - type: file
+        url: https://github.com/abseil/abseil-cpp/archive/refs/tags/20250814.0.zip
+        sha256: b2bdcf6682d8cb53df365bcc5d6c318a22e55821d9978a10fdb61404c026daff
+        dest: external-deps/github.com/abseil/abseil-cpp/archive/refs/tags
+        dest-filename: 20250814.0.zip
+      - type: file
+        url: https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.1.zip
+        sha256: f4300b96f7a304d4ef9bf6e0fa3ded72159f7f2d0f605bdde3e030a0dba7cf9f
+        dest: external-deps/github.com/HowardHinnant/date/archive/refs/tags
+        dest-filename: v3.0.1.zip
+      - type: file
+        url: https://github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33/eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip
+        sha256: 6a60d76351f97132669daeeb721d6bf14b008101883ad2d687a3201c5c461eb0
+        dest: external-deps/github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33
+        dest-filename: eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip
+      - type: file
+        url: https://github.com/google/flatbuffers/archive/refs/tags/v23.5.26.zip
+        sha256: 57bd580c0772fd1a726c34ab8bf05325293bc5f9c165060a898afa1feeeb95e1
+        dest: external-deps/github.com/google/flatbuffers/archive/refs/tags
+        dest-filename: v23.5.26.zip
+      - type: file
+        url: https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.zip
+        sha256: 04022b05d806eb5ff73023c280b68697d12b93e1b7267a0b22a1a39ec7578069
+        dest: external-deps/github.com/nlohmann/json/archive/refs/tags
+        dest-filename: v3.11.3.zip
+      - type: file
+        url: https://github.com/microsoft/GSL/archive/refs/tags/v4.2.1.zip
+        sha256: c9291d95f5f6e5c561990d06a589b01d89e553d0f366f0ce723dd1788e7a6076
+        dest: external-deps/github.com/microsoft/GSL/archive/refs/tags
+        dest-filename: v4.2.1.zip
+      - type: file
+        url: https://github.com/boostorg/mp11/archive/refs/tags/boost-1.82.0.zip
+        sha256: 81431bdc44c439a324e02c07ed067f8f556419fd86f2d8b486ff568df6aac899
+        dest: external-deps/github.com/boostorg/mp11/archive/refs/tags
+        dest-filename: boost-1.82.0.zip
+      - type: file
+        url: https://github.com/onnx/onnx/archive/refs/tags/v1.21.0.zip
+        sha256: b8b56570d94ecce49fee94e6380db456bb42035722b967015c9dd6459359433e
+        dest: external-deps/github.com/onnx/onnx/archive/refs/tags
+        dest-filename: v1.21.0.zip
+      - type: file
+        url: https://github.com/protocolbuffers/protobuf/archive/refs/tags/v21.12.zip
+        sha256: 6a31b662deaeb0ac35e6287bda2f3369b19836e6c9f8828d4da444346f420298
+        dest: external-deps/github.com/protocolbuffers/protobuf/archive/refs/tags
+        dest-filename: v21.12.zip
+      - type: file
+        url: https://github.com/pytorch/cpuinfo/archive/403d652dca4c1046e8145950b1c0997a9f748b57.zip
+        sha256: 357d9824b8d3f4c05f0b2287e45b4e0d982422c27b67b968eb23a643dc52b5e2
+        dest: external-deps/github.com/pytorch/cpuinfo/archive
+        dest-filename: 403d652dca4c1046e8145950b1c0997a9f748b57.zip
+      - type: file
+        url: https://github.com/google/re2/archive/refs/tags/2024-07-02.zip
+        sha256: a835fe55fbdcd8e80f38584ab22d0840662c67f2feb36bd679402da9641dc71e
+        dest: external-deps/github.com/google/re2/archive/refs/tags
+        dest-filename: 2024-07-02.zip
+      - type: file
+        url: https://github.com/dcleblanc/SafeInt/archive/refs/tags/3.0.28.zip
+        sha256: 3ffbd9a2fdff45da77da3e7269e9aa512ea43bed5c38ce8fd8f3d1068a032c3f
+        dest: external-deps/github.com/dcleblanc/SafeInt/archive/refs/tags
+        dest-filename: 3.0.28.zip
+
+  - name: darktable
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBINARY_PACKAGE_BUILD=1
+      - -DTESTBUILD_OPENCL_PROGRAMS=OFF
+      - -DUSE_AI=ON
+      - -DONNXRUNTIME_OFFLINE=ON
+    sources:
+      - type: archive
+        url: https://github.com/darktable-org/darktable/releases/download/release-5.8.0/darktable-5.8.0.tar.xz
+        sha256: 9d97cf3c3adf260efd71cc79cea9ac066c6d8395e967eba64ccf20a0e32731af
+        x-checker-data:
+          is-important: true
+          type: json
+          url: https://api.github.com/repos/darktable-org/darktable/releases/latest
+          version-query: .tag_name | sub("^release-"; "")
+          url-query: '.assets[] | select(.name == "darktable-" + $version + ".tar.xz") | .browser_download_url'
+      - type: shell
+        commands:
+          - |
+            python3 - <<'PY'
+            from pathlib import Path
+            p = Path("src/common/darktable.c")
+            src = p.read_text(encoding="utf-8")
+            old = 'g_set_prgname("org.darktable.darktable");'
+            new = 'g_set_prgname("org.darktable.Darktable");'
+            assert old in src, "Expected g_set_prgname call not found in src/common/darktable.c"
+            p.write_text(src.replace(old, new, 1), encoding="utf-8")
+            PY
+
+  - name: darktable-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - install -d /app/libexec
+      - mv /app/bin/darktable /app/libexec/darktable
+      - install -Dm755 darktable.sh /app/bin/darktable
+      - rm -f /app/share/applications/org.darktable.darktable.desktop /app/share/applications/org.darktable.Darktable.desktop
+      - rm -f /app/share/metainfo/org.darktable.darktable.appdata.xml /app/share/metainfo/org.darktable.Darktable.appdata.xml /app/share/appdata/org.darktable.darktable.appdata.xml
+      - rm -rf /app/share/icons/hicolor/scalable /app/share/icons/hicolor/*/apps/darktable.* /app/share/icons/hicolor/*/apps/org.darktable.*
+      - install -Dm644 org.darktable.Darktable.desktop /app/share/applications/org.darktable.Darktable.desktop
+      - install -Dm644 org.darktable.Darktable.metainfo.xml /app/share/metainfo/org.darktable.Darktable.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.darktable.Darktable.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.darktable.Darktable.png
+      - out="$(/app/bin/darktable --version 2>&1 || true)"; printf "%s\n" "$out"; printf "%s\n" "$out" | grep -q "darktable 5.8.0"
+    sources:
+      - type: file
+        path: darktable.sh
+      - type: file
+        path: org.darktable.Darktable.desktop
+      - type: file
+        path: org.darktable.Darktable.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

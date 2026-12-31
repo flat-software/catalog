@@ -1,0 +1,206 @@
+app-id: fr.handbrake.ghb
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.llvm22
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: ghb
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+
+add-extensions:
+  fr.handbrake.ghb.Plugin:
+    version: "1"
+    directory: extensions
+    add-ld-path: lib
+    merge-dirs: lib;bin;share;jre
+    subdirectories: true
+    no-autodownload: true
+    autodelete: true
+  org.freedesktop.Platform.amd.amf:
+    directory: lib/amf
+    version: "26.08"
+    add-ld-path: lib
+    autodelete: false
+    no-autodownload: true
+    download-if: have-kernel-module-amdgpu
+    autoprune-unless: have-kernel-module-amdgpu
+
+cleanup:
+  - /share/icons/hicolor/scalable
+
+modules:
+  - name: numactl
+    rm-configure: true
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /lib/*.a
+      - /lib/*.la
+      - /lib/*.so
+      - /share/man
+    sources:
+      - type: archive
+        url: https://github.com/numactl/numactl/archive/refs/tags/v2.0.19.tar.gz
+        sha256: 8b84ffdebfa0d730fb2fc71bb7ec96bb2d38bf76fb67246fde416a68e04125e4
+        x-checker-data:
+          type: anitya
+          project-id: 2507
+          url-template: https://github.com/numactl/numactl/archive/refs/tags/v$version.tar.gz
+
+  - name: handbrake
+    no-autogen: true
+    builddir: true
+    config-opts:
+      - --flatpak
+      - --disable-df-fetch
+      - --enable-nvenc
+      - --enable-nvdec
+      - --enable-libdovi
+    build-options:
+      append-path: /usr/lib/sdk/llvm22/bin:/usr/lib/sdk/rust-stable/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
+      env:
+        CARGO_NET_OFFLINE: "true"
+        TAR_OPTIONS: "--no-same-owner"
+      arch:
+        x86_64:
+          config-opts:
+            - --enable-qsv
+            - --enable-vce
+    post-install:
+      - install -d /app/extensions
+      - install -d /app/lib/amf
+      - rm -f /app/share/metainfo/fr.handbrake.HandBrakeCLI.metainfo.xml
+    cleanup:
+      - /etc
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /lib/*.a
+      - /lib/*.la
+      - /lib/*.so
+    sources:
+      - type: archive
+        url: https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-source.tar.bz2
+        sha256: 333af0e30046b5e1e1d5cdd81973f1fdb2a76a2265a85590d5cc74126369bd21
+        strip-components: 1
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libass-0.17.5.tar.gz
+        sha256: caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a
+        dest: download
+        dest-filename: libass-0.17.5.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/jansson-2.15.1.tar.bz2
+        sha256: f9aa4b3ec8496fee69db94f06f3d76fd4a26b012ee9bf1e917078c2cd2841881
+        dest: download
+        dest-filename: jansson-2.15.1.tar.bz2
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x264-snapshot-20250729-3222.tar.gz
+        sha256: f5a6862482c5ad63ecc77fc8d1a8344fb62827137f8e0ccaeba80b4727fae3a2
+        dest: download
+        dest-filename: x264-snapshot-20250729-3222.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x265_4.4.tar.gz
+        sha256: b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee
+        dest: download
+        dest-filename: x265_4.4.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.5.5.tar.bz2
+        sha256: afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+        dest: download
+        dest-filename: dav1d-1.5.5.tar.bz2
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libudfread-1.2.0.tar.xz
+        sha256: bb477cbd4cfbfc7787d9d05b71ee5e70430f5cfebf1297497f7e83547958050f
+        dest: download
+        dest-filename: libudfread-1.2.0.tar.xz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/SVT-AV1-4.3.1.tar.gz
+        sha256: ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
+        dest: download
+        dest-filename: SVT-AV1-4.3.1.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/zimg-snapshot-20250624.tar.gz
+        sha256: 19a96cdc266466be58be86a9271bedb1f080bf4cc14f5ed58ac39dc5b970fd17
+        dest: download
+        dest-filename: zimg-snapshot-20250624.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/ffmpeg-9.1.tar.bz2
+        sha256: 1ba978f21a9cdf3506a98afb6b410f62c42a7225b08952ff437204156dfe7bef
+        dest: download
+        dest-filename: ffmpeg-9.1.tar.bz2
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdread-7.1.1.tar.bz2
+        sha256: 6dec544f502d7af70c5a8f8f19a49ffe2daca60dbd8fc0b4ffe3597fa791c24c
+        dest: download
+        dest-filename: libdvdread-7.1.1.tar.bz2
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdnav-7.0.0.tar.bz2
+        sha256: 1363cdfaf6e92c0b574579299b5480f5867fb32989451468a28f3f402ec48787
+        dest: download
+        dest-filename: libdvdnav-7.0.0.tar.bz2
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libbluray-1.5.2.tar.bz2
+        sha256: c7e2d9946132335fd19390831df289a5a6bcc32c432d6661a01da24c0817c072
+        dest: download
+        dest-filename: libbluray-1.5.2.tar.bz2
+      - type: file
+        only-arches:
+          - x86_64
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libvpl-2.17.0.tar.gz
+        sha256: 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
+        dest: download
+        dest-filename: libvpl-2.17.0.tar.gz
+      - type: file
+        only-arches:
+          - x86_64
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/AMF-headers-v1.5.3.tar.gz
+        sha256: 0f521ad98041f8001147cded4a660127f18b1c27a801a5cd691bda1fa48381be
+        dest: download
+        dest-filename: AMF-headers-v1.5.3.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/nv-codec-headers-13.1.15.0.tar.gz
+        sha256: 52532ceade3d5c1af62624986f13cf01b63c910576b08c0c278756c5e4b41ad0
+        dest: download
+        dest-filename: nv-codec-headers-13.1.15.0.tar.gz
+      - type: file
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.4.0_vendor.tar.gz
+        sha256: d3fcafc092c65609bc358f0e763063f4861d2daa7576d3406747a31c46ce729c
+        dest: download
+        dest-filename: dovi_tool-libdovi-3.4.0_vendor.tar.gz
+
+  - name: handbrake-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/ghb /app/bin/ghb-bin
+      - install -Dm755 ghb.sh /app/bin/ghb
+      - install -Dm644 fr.handbrake.ghb.desktop /app/share/applications/fr.handbrake.ghb.desktop
+      - install -Dm644 fr.handbrake.ghb.metainfo.xml /app/share/metainfo/fr.handbrake.ghb.metainfo.xml
+      - rm -f /app/share/metainfo/fr.handbrake.HandBrakeCLI.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/fr.handbrake.ghb.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/fr.handbrake.ghb.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/fr.handbrake.ghb-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/fr.handbrake.ghb-dark.png
+      - test -x /app/bin/ghb && test -x /app/bin/ghb-bin
+      - /app/bin/HandBrakeCLI --version
+    sources:
+      - type: file
+        path: ghb.sh
+      - type: file
+        path: fr.handbrake.ghb.desktop
+      - type: file
+        path: fr.handbrake.ghb.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

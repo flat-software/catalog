@@ -1,0 +1,42 @@
+{
+  "id": "com.obsproject.Studio",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.obsproject.Studio.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "direct-camera-v4l2",
+      "videos-folder-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Wayland screen capture through PipeWire, hardware video encoding, and browser sources. Saves recordings to your Videos folder and accesses webcams directly while keeping the rest of your home directory private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit nativer Wayland-Bildschirmaufnahme über PipeWire, Hardware-Videoenkodierung und Browserquellen. Speichert Aufnahmen im Ordner Videos und nutzt Webcams direkt, während dein restlicher persönlicher Ordner privat bleibt.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con captura de pantalla nativa en Wayland mediante PipeWire, codificación de video por hardware y fuentes de navegador. Guarda grabaciones en tu carpeta Videos y accede a cámaras web manteniendo privado el resto de tu carpeta personal.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM avec capture d'écran Wayland native via PipeWire, encodage vidéo matériel et sources navigateur. Enregistre dans votre dossier Vidéos et accède directement aux webcams tout en protégeant le reste de votre dossier personnel.",
+      "ja": "Intel、AMD、ARM コンピュータ向けにソースからビルドされ、PipeWire 経由のネイティブ Wayland 画面キャプチャ、ハードウェア動画エンコード、ブラウザソースを備えます。録画はビデオフォルダに保存され、ウェブカメラに直接アクセスしつつホームフォルダの他領域は保護されます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 빌드되어 PipeWire 기반 네이티브 Wayland 화면 캡처, 하드웨어 비디오 인코딩, 브라우저 소스를 제공합니다. 녹화 파일은 동영상 폴더에 저장하고 웹캠에 직접 접근하면서도 나머지 홈 디렉터리는 안전하게 보호합니다.",
+      "zh-Hans": "为 Intel、AMD 与 ARM 电脑从源码构建，支持基于 PipeWire 的原生 Wayland 屏幕采集、硬件视频编码与浏览器源。默认将录制文件保存至视频文件夹并直接访问摄像头，同时保持其余主目录文件私密安全。"
+    },
+    "screenshots": [
+      "screenshots/01-streaming-workspace.jpg",
+      "screenshots/02-studio-mode.jpg",
+      "screenshots/03-multiview-monitor.png",
+      "screenshots/04-modular-docks.jpg"
+    ]
+  }
+}

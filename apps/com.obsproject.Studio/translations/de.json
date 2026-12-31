@@ -1,0 +1,35 @@
+{
+  "summary": "Open-Source-Studio für Videoaufnahmen und Livestreams",
+  "description": [
+    "OBS Studio ist eine kostenlose Open-Source-Software für leistungsstarke Videoaufnahmen, Bildkomposition und Livestreams in Echtzeit. Kombiniere beliebig viele Szenen aus PipeWire-Wayland-Bildschirm- und Fensteraufnahmen, Webcams, Capture-Karten, Bildern, Text, Mediendateien und eingebetteten Browserquellen und wechsle mit anpassbaren Übergängen und Stingern dazwischen.",
+    "Optimiere den Ton mit einem mehrspurigen Audiomixer samt Filtern pro Quelle für Rauschunterdrückung, Noise Gate, Kompressor, Verstärkung und VST-Plugins. Passe die modulare Dock-Oberfläche frei an deinen Ablauf an, prüfe Änderungen vor dem Sendestart im Studio-Modus, behalte bis zu acht Szenen im Multiview im Blick und nutze Hardware-beschleunigte Kodierung."
+  ],
+  "captions": [
+    "Livestream-Arbeitsbereich mit Szenenwechsel, Webcam-Overlay, Stream-Chat, Audiomixer und Sendesteuerung",
+    "Studio-Modus mit nebeneinanderliegender Vorschau- und Programmansicht, Schnellübergängen und Echtzeit-Pegelanzeigen",
+    "Multiview-Ansicht zur gleichzeitigen Überwachung von Vorschau, Programm und mehreren Live-Szenen",
+    "Anpassbares modulares Dock-Layout für Bildschirmaufnahmen, Live-Coding-Streams und angedockten Chat"
+  ],
+  "releases": {
+    "33.1.0": [
+      "• Unterstützung für VST3-Filter auf Audioquellen hinzugefügt",
+      "• Mindestversionsprüfungen für bestimmte Drittanbieter-Plugins zur besseren Stabilität ergänzt",
+      "• Bisheriges Decklink-Audioausgabeverhalten zur Vermeidung von Tonversatz wiederhergestellt"
+    ],
+    "33.0.3": [
+      "• Linux-Absturz im Zusammenhang mit der Speicherzuweisung von Browserquellen behoben",
+      "• Fehler behoben, durch den Hybrid-MP4-Aufnahmen nicht zeitbasiert geteilt wurden",
+      "• Abstürze beim Beenden mit offenen nativen Dialogen sowie bei Quellenänderungen mit geöffneten Unterdialogen behoben"
+    ],
+    "33.0.1": [
+      "• Fehler behoben, durch den Plugins in Flatpak-Paketen nicht geladen wurden",
+      "• Abstürze und Deadlocks beim Start mit angemeldeten Twitch- und YouTube-Integrationen behoben",
+      "• Speicherleck in der Bild-Diashow-Quelle und Race Condition bei der Größenanpassung von Browser-Docks behoben"
+    ],
+    "33.0.0": [
+      "• Eingebettetes Chromium-Framework CEF für Browserquellen und Docks von Version 127 auf 150 aktualisiert",
+      "• Plugin-Ladevorgang mit getrennten Verzeichnissen für integrierte Kern-Plugins und Drittanbieter-Plugins überarbeitet",
+      "• Einrasten von Quellen in der Vorschau mit visuellen Hilfslinien und Ausrichtung entlang der gesamten Achse verbessert"
+    ]
+  }
+}

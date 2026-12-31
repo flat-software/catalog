@@ -1,0 +1,39 @@
+{
+  "summary": "Open-Source-Videokonverter zum Umwandeln von Medien in moderne Formate",
+  "description": [
+    "HandBrake ist ein freier Open-Source-Videokonverter zum Umwandeln von Videos aus nahezu jedem Format in moderne, weit verbreitete Codecs. Auf Basis von GTK 4 und FFmpeg verarbeitet er einzelne Clips, Quellen mit mehreren Titeln und Stapelwarteschlangen in gleichbleibend hoher Qualität.",
+    "Kodiere in die Container MP4, MKV, MOV und WebM mit H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR und FFV1 sowie Hardwarebeschleunigung über NVIDIA NVENC, Intel Quick Sync und AMD VCN, sofern verfügbar. Dynamische Metadaten für Dolby Vision und HDR10+, mehrspuriger Surround-Ton, Untertitel und Kapitelmarkierungen bleiben erhalten.",
+    "Optimiere die Ausgabe mit integrierten Geräte- und Produktionsvoreinstellungen, konstanter Qualität oder Mehrpass-Bitratensteuerung, Zuschnitt- und Skalierungswerkzeugen sowie Video- und Audiofiltern wie BM3D-Rauschminderung, Deinterlacing, Debanding und Lautheitsnormalisierung. Das Begleitprogramm HandBrakeCLI ist für skriptgesteuerte Automatisierung ebenfalls enthalten."
+  ],
+  "captions": [
+    "Übersichtsansicht mit Live-Vorschau, Containerformat-Optionen und Voreinstellungsauswahl",
+    "Video-Encoder-Bereich mit Regler für konstante Qualität, Bildratensteuerung und Encoder-Voreinstellungen",
+    "Abmessungen-Reiter für Zuschnitt, Ausrichtung, Auflösungsgrenzen, anamorphe Skalierung und Ränder",
+    "Audiospur-Konfiguration für Codec-Auswahl, Bitrate, Mixdown, Verstärkung und Spurbenennung"
+  ],
+  "releases": {
+    "1.12.0": [
+      "• BM3D-Rauschminderung und Deband-Videofilter sowie neue Audiofilter wie Lautheitsnormalisierung, Kompressor, Limiter, Noise Gate, Dialogverstärkung und FFT-Rauschminderung hinzugefügt.",
+      "• NVIDIA-NVENC-H.264-10-Bit-High10-Kodierung, Intel-QSV-VP9-Kodierung, experimentelle AMD-VCN-Hardwaredekodierung sowie neue Voreinstellungen für AV1 NVENC 2160p 4K und VP9 QSV 1080p30 ergänzt.",
+      "• Erweiterte Encoder-Optionen für alle Encoder aktiviert, Durchleitung von Stereo-3D- und 360-Grad-Metadaten hinzugefügt sowie FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 und libdovi 3.4.0 aktualisiert."
+    ],
+    "1.11.2": [
+      "• Absturz bei verlustfreier Zwei-Pass-x265-Kodierung sowie Speicherleck bei Zwei-Pass-Kodierungen mit MPEG-4, MPEG-2, VP9 und FFV1 behoben.",
+      "• WebM-MIME-Typ unter Linux ergänzt und Erstellung der VobSub-Farbpalette in MP4-Containern korrigiert.",
+      "• FFmpeg auf 8.0.2 und SVT-AV1 auf 4.1.0 aktualisiert sowie Umgang mit nicht unterstützten Voreinstellungen verbessert."
+    ],
+    "1.11.1": [
+      "• Absturz beim Einlesen einer PCM-Audiospur aus DVD-Video- oder Blu-ray-Quellen behoben.",
+      "• Mitgeliefertes Jansson auf 2.15.0 und zlib auf 1.3.2 für höhere Zuverlässigkeit aktualisiert."
+    ],
+    "1.11.0": [
+      "• MOV-Containerausgabe, ProRes- und DNxHR-Video-Encoder mit Produktionsvoreinstellungen, PCM-Audiokodierung und Passthru sowie AMD-VCN-AV1-10-Bit-Kodierung hinzugefügt.",
+      "• Linux-GTK-4-Oberfläche auf GtkFileLauncher für Sandbox-Apps umgestellt, Tasten zum Durchschalten der Vorschau ergänzt und eine Sprachauswahl für die Oberfläche hinzugefügt.",
+      "• Speicherplatzprüfung verbessert, Preservation-FFV1-Voreinstellungen erweitert und zentrale Video- und Untertitelbibliotheken aktualisiert."
+    ],
+    "1.10.2": [
+      "• Absturz behoben, der beim Kodieren von Videoquellen mit hoher Farbtiefe auftreten konnte.",
+      "• SVT-AV1 auf 3.1.2 und HarfBuzz auf 11.4.5 für verbesserte Kodierung und Untertiteldarstellung aktualisiert."
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>fr.handbrake.ghb</id>
+  <launchable type="desktop-id">fr.handbrake.ghb.desktop</launchable>
+  <name>HandBrake</name>
+  <summary>Open-source video transcoder for converting media into modern formats</summary>
+  <summary xml:lang="de">Open-Source-Videokonverter zum Umwandeln von Medien in moderne Formate</summary>
+  <summary xml:lang="es">Transcodificador de vídeo de código abierto para convertir medios a formatos modernos</summary>
+  <summary xml:lang="fr">Transcodeur vidéo open source pour convertir vos médias vers des formats modernes</summary>
+  <summary xml:lang="ja">動画を最新フォーマットへ変換するオープンソースのビデオトランスコーダー</summary>
+  <summary xml:lang="ko">다양한 미디어를 최신 형식으로 변환하는 오픈소스 비디오 트랜스코더</summary>
+  <summary xml:lang="zh-Hans">将媒体转换为现代视频格式的开源视频转码器</summary>
+  <developer id="fr.handbrake">
+    <name>HandBrake Team</name>
+  </developer>
+  <url type="homepage">https://handbrake.fr/</url>
+  <url type="help">https://handbrake.fr/docs/</url>
+  <url type="bugtracker">https://github.com/HandBrake/HandBrake/issues</url>
+  <url type="vcs-browser">https://github.com/HandBrake/HandBrake</url>
+  <url type="translate">https://explore.transifex.com/HandBrakeProject/</url>
+  <url type="contribute">https://handbrake.fr/contribute.php</url>
+  <project_license>GPL-2.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>HandBrake is a free and open-source video transcoder built for converting video from nearly any format into modern, widely supported codecs. Built with GTK 4 and FFmpeg, it handles single clips, multi-title sources, and batch encoding queues with consistent quality.</p>
+    <p>Encode to MP4, MKV, MOV, and WebM containers using H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR, and FFV1, with hardware acceleration via NVIDIA NVENC, Intel Quick Sync, and AMD VCN where available. Preserve Dolby Vision and HDR10+ dynamic metadata, multi-track surround audio, subtitles, and chapter markers.</p>
+    <p>Fine-tune output with built-in device and production presets, constant quality or multi-pass bitrate controls, cropping and scaling tools, and advanced video and audio filters including BM3D denoising, deinterlacing, debanding, and loudness normalization. A companion HandBrakeCLI binary is also included for scripted automation.</p>
+    <p xml:lang="de">HandBrake ist ein freier Open-Source-Videokonverter zum Umwandeln von Videos aus nahezu jedem Format in moderne, weit verbreitete Codecs. Auf Basis von GTK 4 und FFmpeg verarbeitet er einzelne Clips, Quellen mit mehreren Titeln und Stapelwarteschlangen in gleichbleibend hoher Qualität.</p>
+    <p xml:lang="de">Kodiere in die Container MP4, MKV, MOV und WebM mit H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR und FFV1 sowie Hardwarebeschleunigung über NVIDIA NVENC, Intel Quick Sync und AMD VCN, sofern verfügbar. Dynamische Metadaten für Dolby Vision und HDR10+, mehrspuriger Surround-Ton, Untertitel und Kapitelmarkierungen bleiben erhalten.</p>
+    <p xml:lang="de">Optimiere die Ausgabe mit integrierten Geräte- und Produktionsvoreinstellungen, konstanter Qualität oder Mehrpass-Bitratensteuerung, Zuschnitt- und Skalierungswerkzeugen sowie Video- und Audiofiltern wie BM3D-Rauschminderung, Deinterlacing, Debanding und Lautheitsnormalisierung. Das Begleitprogramm HandBrakeCLI ist für skriptgesteuerte Automatisierung ebenfalls enthalten.</p>
+    <p xml:lang="es">HandBrake es un transcodificador de vídeo libre y de código abierto diseñado para convertir vídeos desde casi cualquier formato a códecs modernos y ampliamente compatibles. Creado con GTK 4 y FFmpeg, gestiona clips individuales, fuentes con varios títulos y colas de codificación por lotes con calidad constante.</p>
+    <p xml:lang="es">Codifica en contenedores MP4, MKV, MOV y WebM con H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR y FFV1, con aceleración por hardware mediante NVIDIA NVENC, Intel Quick Sync y AMD VCN cuando estén disponibles. Conserva metadatos dinámicos Dolby Vision y HDR10+, audio envolvente multipista, subtítulos y marcadores de capítulos.</p>
+    <p xml:lang="es">Ajusta el resultado con preajustes integrados para dispositivos y producción, control de calidad constante o tasa de bits multipasada, herramientas de recorte y escalado, y filtros avanzados de vídeo y audio como reducción de ruido BM3D, desentrelazado, eliminación de bandas y normalización de sonoridad. También incluye la herramienta HandBrakeCLI para automatización mediante scripts.</p>
+    <p xml:lang="fr">HandBrake est un transcodeur vidéo libre et open source conçu pour convertir des vidéos depuis presque n'importe quel format vers des codecs modernes et largement pris en charge. Développé avec GTK 4 et FFmpeg, il traite les séquences uniques, les sources multi-titres et les files d'encodage par lots avec une qualité constante.</p>
+    <p xml:lang="fr">Encodez vers les conteneurs MP4, MKV, MOV et WebM en H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR et FFV1, avec accélération matérielle via NVIDIA NVENC, Intel Quick Sync et AMD VCN lorsqu'elle est disponible. Préservez les métadonnées dynamiques Dolby Vision et HDR10+, l'audio surround multipiste, les sous-titres et les chapitres.</p>
+    <p xml:lang="fr">Affinez chaque export grâce aux préréglages d'appareils et de production intégrés, au contrôle de qualité constante ou de débit multipasse, aux outils de recadrage et de mise à l'échelle, et aux filtres avancés comme le débruitage BM3D, le désentrelacement, le debanding et la normalisation de sonie. L'outil HandBrakeCLI est également inclus pour l'automatisation par scripts.</p>
+    <p xml:lang="ja">HandBrake は、あらゆる形式の動画を幅広く対応する最新コーデックへ変換できる自由でオープンソースのビデオトランスコーダーです。GTK 4 と FFmpeg を基盤とし、単一クリップから複数タイトルのソース、一括エンコードキューまで安定した品質で処理します。</p>
+    <p xml:lang="ja">MP4、MKV、MOV、WebM コンテナに向けて H.264、H.265/HEVC、AV1（SVT-AV1）、VP9、ProRes、DNxHR、FFV1 でエンコードでき、対応環境では NVIDIA NVENC、Intel Quick Sync、AMD VCN のハードウェアアクセラレーションを利用できます。Dolby Vision や HDR10+ の動的メタデータ、マルチトラックのサラウンド音声、字幕、チャプターマーカーも保持します。</p>
+    <p xml:lang="ja">デバイス別や制作向けの組み込みプリセット、固定品質やマルチパスビットレート制御、クロップとスケーリング調整に加え、BM3D ノイズ除去、インターレース解除、デバンディング、ラウドネス正規化といった高度な映像・音声フィルターで出力を細かく調整できます。スクリプト自動化向けの HandBrakeCLI も同梱しています。</p>
+    <p xml:lang="ko">HandBrake는 거의 모든 형식의 동영상을 널리 호환되는 최신 코덱으로 변환할 수 있는 자유 오픈소스 비디오 트랜스코더입니다. GTK 4와 FFmpeg를 기반으로 단일 클립, 다중 타이틀 소스, 일괄 인코딩 대기열을 일관된 품질로 처리합니다.</p>
+    <p xml:lang="ko">MP4, MKV, MOV, WebM 컨테이너에 H.264, H.265/HEVC, AV1(SVT-AV1), VP9, ProRes, DNxHR, FFV1로 인코딩할 수 있으며, 지원 환경에서는 NVIDIA NVENC, Intel Quick Sync, AMD VCN 하드웨어 가속을 활용합니다. Dolby Vision과 HDR10+ 동적 메타데이터, 다중 트랙 서라운드 오디오, 자막, 챕터 마커도 그대로 유지합니다.</p>
+    <p xml:lang="ko">기기별 및 제작용 기본 프리셋, 고정 품질 또는 멀티패스 비트레이트 제어, 자르기 및 크기 조정 도구와 함께 BM3D 노이즈 제거, 디인터레이싱, 디밴딩, 라우드니스 정규화 같은 고급 영상 및 오디오 필터로 출력을 정밀하게 다듬을 수 있습니다. 스크립트 자동화를 위한 HandBrakeCLI도 함께 포함됩니다.</p>
+    <p xml:lang="zh-Hans">HandBrake 是一款自由开源的视频转码工具，可将几乎任意格式的视频转换为现代且广泛兼容的编解码格式。基于 GTK 4 与 FFmpeg 构建，无论是单个片段、多标题光盘映像还是批量编码队列都能稳定输出高质量成片。</p>
+    <p xml:lang="zh-Hans">支持输出 MP4、MKV、MOV 与 WebM 容器，涵盖 H.264、H.265/HEVC、AV1（SVT-AV1）、VP9、ProRes、DNxHR 与 FFV1 编码器，并在受支持硬件上提供 NVIDIA NVENC、Intel Quick Sync 与 AMD VCN 加速。可完整保留杜比视界与 HDR10+ 动态元数据、多轨环绕声、字幕与章节标记。</p>
+    <p xml:lang="zh-Hans">内置丰富的设备与后期制作预设，提供恒定质量或多次码率控制、裁剪与缩放工具，以及 BM3D 降噪、反交错、去色带与响度标准化等高级音视频滤镜。同时附带 HandBrakeCLI 命令行工具，便于脚本批处理与自动化。</p>
+  </description>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>AudioVideoEditing</category>
+  </categories>
+  <keywords>
+    <keyword>HandBrake</keyword>
+    <keyword>video</keyword>
+    <keyword>transcoder</keyword>
+    <keyword>converter</keyword>
+    <keyword>encoder</keyword>
+    <keyword>AV1</keyword>
+    <keyword>HEVC</keyword>
+    <keyword>H264</keyword>
+    <keyword>MP4</keyword>
+    <keyword>MKV</keyword>
+    <keyword>WebM</keyword>
+    <keyword>FFmpeg</keyword>
+  </keywords>
+  <provides>
+    <binary>ghb</binary>
+    <binary>HandBrakeCLI</binary>
+    <mediatype>application/ogg</mediatype>
+    <mediatype>application/x-extension-mp4</mediatype>
+    <mediatype>application/x-flac</mediatype>
+    <mediatype>application/x-matroska</mediatype>
+    <mediatype>application/x-ogg</mediatype>
+    <mediatype>audio/ac3</mediatype>
+    <mediatype>audio/mp4</mediatype>
+    <mediatype>audio/mpeg</mediatype>
+    <mediatype>audio/ogg</mediatype>
+    <mediatype>audio/x-flac</mediatype>
+    <mediatype>audio/x-matroska</mediatype>
+    <mediatype>audio/x-mp2</mediatype>
+    <mediatype>audio/x-mp3</mediatype>
+    <mediatype>audio/x-mpeg</mediatype>
+    <mediatype>audio/x-vorbis</mediatype>
+    <mediatype>video/mp4</mediatype>
+    <mediatype>video/mp4v-es</mediatype>
+    <mediatype>video/mpeg</mediatype>
+    <mediatype>video/msvideo</mediatype>
+    <mediatype>video/quicktime</mediatype>
+    <mediatype>video/vnd.divx</mediatype>
+    <mediatype>video/webm</mediatype>
+    <mediatype>video/x-avi</mediatype>
+    <mediatype>video/x-m4v</mediatype>
+    <mediatype>video/x-matroska</mediatype>
+    <mediatype>video/x-mpeg</mediatype>
+    <mediatype>video/x-ms-wmv</mediatype>
+    <mediatype>video/ogg</mediatype>
+    <mediatype>video/x-ogm+ogg</mediatype>
+    <mediatype>video/x-theora+ogg</mediatype>
+    <mediatype>x-content/video-dvd</mediatype>
+    <mediatype>x-content/video-vcd</mediatype>
+    <mediatype>x-content/video-svcd</mediatype>
+  </provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#87ceeb</color>
+    <color type="primary" scheme_preference="dark">#205c8d</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://flatport.org/media/fr.handbrake.ghb/screenshots/01-summary.png</image>
+      <caption>Main summary view with live frame preview, container format options, and preset selector</caption>
+      <caption xml:lang="de">Übersichtsansicht mit Live-Vorschau, Containerformat-Optionen und Voreinstellungsauswahl</caption>
+      <caption xml:lang="es">Vista principal de resumen con vista previa en vivo, opciones de contenedor y selector de preajustes</caption>
+      <caption xml:lang="fr">Vue Résumé principale avec aperçu en direct, options de conteneur et sélecteur de préréglages</caption>
+      <caption xml:lang="ja">ライブプレビュー、コンテナ形式の設定、プリセット選択を備えたメインの概要画面</caption>
+      <caption xml:lang="ko">실시간 프레임 미리보기, 컨테이너 형식 옵션, 프리셋 선택기가 있는 기본 요약 화면</caption>
+      <caption xml:lang="zh-Hans">配备实时画面预览、容器格式选项与预设选择器的摘要主界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/fr.handbrake.ghb/screenshots/02-video.png</image>
+      <caption>Video encoder panel with constant quality slider, framerate controls, and encoder preset tuning</caption>
+      <caption xml:lang="de">Video-Encoder-Bereich mit Regler für konstante Qualität, Bildratensteuerung und Encoder-Voreinstellungen</caption>
+      <caption xml:lang="es">Panel del codificador de vídeo con control deslizante de calidad constante, fotogramas por segundo y ajustes del codificador</caption>
+      <caption xml:lang="fr">Panneau d'encodage vidéo avec curseur de qualité constante, cadence d'images et réglages de l'encodeur</caption>
+      <caption xml:lang="ja">固定品質スライダー、フレームレート設定、エンコーダープリセット調整を行える映像エンコーダー画面</caption>
+      <caption xml:lang="ko">고정 품질 슬라이더, 프레임레이트 제어, 인코더 프리셋 미세 조정이 가능한 비디오 인코더 패널</caption>
+      <caption xml:lang="zh-Hans">支持恒定质量滑块、帧率控制与编码预设微调的视频编码器面板</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/fr.handbrake.ghb/screenshots/03-dimensions.png</image>
+      <caption>Dimensions tab for cropping, orientation, resolution limits, anamorphic scaling, and borders</caption>
+      <caption xml:lang="de">Abmessungen-Reiter für Zuschnitt, Ausrichtung, Auflösungsgrenzen, anamorphe Skalierung und Ränder</caption>
+      <caption xml:lang="es">Pestaña de dimensiones para recorte, orientación, límites de resolución, escalado anamórfico y bordes</caption>
+      <caption xml:lang="fr">Onglet Dimensions pour le recadrage, l'orientation, les limites de définition, la mise à l'échelle anamorphique et les bordures</caption>
+      <caption xml:lang="ja">クロップ、回転、解像度上限、アナモルフィックスケーリング、ボーダーを設定するサイズタブ</caption>
+      <caption xml:lang="ko">자르기, 방향, 해상도 제한, 아나모픽 스케일링, 테두리를 설정하는 크기 탭</caption>
+      <caption xml:lang="zh-Hans">用于裁剪、旋转方向、分辨率上限、变形缩放与边框设置的尺寸选项卡</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://flatport.org/media/fr.handbrake.ghb/screenshots/04-audio.png</image>
+      <caption>Audio track configuration for codec selection, bitrate, mixdown, gain, and track naming</caption>
+      <caption xml:lang="de">Audiospur-Konfiguration für Codec-Auswahl, Bitrate, Mixdown, Verstärkung und Spurbenennung</caption>
+      <caption xml:lang="es">Configuración de pistas de audio para elegir códec, tasa de bits, mezcla de canales, ganancia y nombre de pista</caption>
+      <caption xml:lang="fr">Configuration des pistes audio pour le choix du codec, le débit, le mixage, le gain et le nommage des pistes</caption>
+      <caption xml:lang="ja">コーデック選択、ビットレート、ミックスダウン、ゲイン、トラック名を設定できる音声トラック構成画面</caption>
+      <caption xml:lang="ko">코덱 선택, 비트레이트, 믹스다운, 게인, 트랙 이름을 구성하는 오디오 트랙 설정 화면</caption>
+      <caption xml:lang="zh-Hans">可配置编解码器、码率、声道混音、增益与轨道名称的音轨设置界面</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>touch</control>
+  </supports>
+  <languages>
+    <lang>en</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>co</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>eu</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>gl_ES</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sl_SI</lang>
+    <lang>sv</lang>
+    <lang>tr</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <releases>
+    <release version="1.12.0" date="2026-12-20">
+      <url type="details">https://github.com/HandBrake/HandBrake/releases/tag/1.12.0</url>
+      <description>
+        <ul>
+          <li>Added BM3D denoiser and Deband video filters alongside new audio filters including Loudness Normalization, Compressor, Limiter, Noise Gate, Dialogue Enhance, and FFT Denoiser.</li>
+          <li xml:lang="de">BM3D-Rauschminderung und Deband-Videofilter sowie neue Audiofilter wie Lautheitsnormalisierung, Kompressor, Limiter, Noise Gate, Dialogverstärkung und FFT-Rauschminderung hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron los filtros de vídeo BM3D y Deband junto con nuevos filtros de audio como normalización de sonoridad, compresor, limitador, puerta de ruido, mejora de diálogos y reducción de ruido FFT.</li>
+          <li xml:lang="fr">Ajout des filtres vidéo BM3D et Deband ainsi que de nouveaux filtres audio incluant normalisation de sonie, compresseur, limiteur, noise gate, mise en valeur des dialogues et débruitage FFT.</li>
+          <li xml:lang="ja">BM3D ノイズ除去や Deband の映像フィルターに加え、ラウドネス正規化、コンプレッサー、リミッター、ノイズゲート、会話強調、FFT ノイズ除去などの音声フィルターを追加しました。</li>
+          <li xml:lang="ko">BM3D 디노이저 및 디밴드 비디오 필터와 함께 라우드니스 정규화, 컴프레서, 리미터, 노이즈 게이트, 대화 강조, FFT 디노이저 등 새 오디오 필터를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 BM3D 降噪与去色带视频滤镜，并引入响度标准化、压缩器、限制器、噪声门、人声增强与 FFT 降噪等全新音频滤镜。</li>
+          <li>Added NVIDIA NVENC H.264 10-bit High10 encoding, Intel QSV VP9 encoding, experimental AMD VCN hardware decoding, and new AV1 NVENC 2160p 4K and VP9 QSV 1080p30 presets.</li>
+          <li xml:lang="de">NVIDIA-NVENC-H.264-10-Bit-High10-Kodierung, Intel-QSV-VP9-Kodierung, experimentelle AMD-VCN-Hardwaredekodierung sowie neue Voreinstellungen für AV1 NVENC 2160p 4K und VP9 QSV 1080p30 ergänzt.</li>
+          <li xml:lang="es">Se incorporó codificación NVIDIA NVENC H.264 de 10 bits High10, codificación Intel QSV VP9, decodificación experimental por hardware AMD VCN y nuevos preajustes AV1 NVENC 2160p 4K y VP9 QSV 1080p30.</li>
+          <li xml:lang="fr">Ajout de l'encodage NVIDIA NVENC H.264 10 bits High10, de l'encodage Intel QSV VP9, du décodage matériel expérimental AMD VCN et des préréglages AV1 NVENC 2160p 4K et VP9 QSV 1080p30.</li>
+          <li xml:lang="ja">NVIDIA NVENC H.264 10 ビット High10 エンコード、Intel QSV VP9 エンコード、実験的な AMD VCN ハードウェアデコード、および AV1 NVENC 2160p 4K と VP9 QSV 1080p30 の新プリセットを追加しました。</li>
+          <li xml:lang="ko">NVIDIA NVENC H.264 10비트 High10 인코딩, Intel QSV VP9 인코딩, 실험적 AMD VCN 하드웨어 디코딩 및 AV1 NVENC 2160p 4K, VP9 QSV 1080p30 프리셋을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 NVIDIA NVENC H.264 10 位 High10 编码、Intel QSV VP9 编码、实验性 AMD VCN 硬件解码，以及 AV1 NVENC 2160p 4K 与 VP9 QSV 1080p30 预设。</li>
+          <li>Enabled the advanced encoder options UI for all encoders, added stereo 3D and spherical video metadata passthru, and updated FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4, and libdovi 3.4.0.</li>
+          <li xml:lang="de">Erweiterte Encoder-Optionen für alle Encoder aktiviert, Durchleitung von Stereo-3D- und 360-Grad-Metadaten hinzugefügt sowie FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 und libdovi 3.4.0 aktualisiert.</li>
+          <li xml:lang="es">Se habilitó la interfaz de opciones avanzadas para todos los codificadores, se añadió transferencia de metadatos 3D estéreo y esféricos, y se actualizaron FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 y libdovi 3.4.0.</li>
+          <li xml:lang="fr">Activation de l'interface d'options avancées pour tous les encodeurs, ajout du transfert des métadonnées 3D stéréo et sphériques, et mise à jour de FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 et libdovi 3.4.0.</li>
+          <li xml:lang="ja">全エンコーダーで詳細オプション UI を有効化し、ステレオ 3D および全天球メタデータのパススルーを追加するとともに、FFmpeg 9.1、SVT-AV1 4.3.1、x265 4.4、libdovi 3.4.0 へ更新しました。</li>
+          <li xml:lang="ko">모든 인코더에서 고급 옵션 UI를 활성화하고 스테레오 3D 및 구면 영상 메타데이터 패스스루를 추가했으며 FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4, libdovi 3.4.0으로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">为全部编码器启用高级选项界面，支持立体 3D 与全景视频元数据直通，并升级 FFmpeg 9.1、SVT-AV1 4.3.1、x265 4.4 与 libdovi 3.4.0。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.11.2" date="2026-06-07">
+      <url type="details">https://github.com/HandBrake/HandBrake/releases/tag/1.11.2</url>
+      <description>
+        <ul>
+          <li>Fixed a crash during two-pass lossless x265 encoding and a memory leak during two-pass MPEG-4, MPEG-2, VP9, and FFV1 encodes.</li>
+          <li xml:lang="de">Absturz bei verlustfreier Zwei-Pass-x265-Kodierung sowie Speicherleck bei Zwei-Pass-Kodierungen mit MPEG-4, MPEG-2, VP9 und FFV1 behoben.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado en codificaciones x265 sin pérdida en dos pasadas y una fuga de memoria en codificaciones de dos pasadas con MPEG-4, MPEG-2, VP9 y FFV1.</li>
+          <li xml:lang="fr">Correction d'un plantage lors de l'encodage x265 sans perte en deux passes et d'une fuite mémoire lors des encodages deux passes en MPEG-4, MPEG-2, VP9 et FFV1.</li>
+          <li xml:lang="ja">2 パスのロスレス x265 エンコード時のクラッシュと、MPEG-4、MPEG-2、VP9、FFV1 の 2 パスエンコード時のメモリリークを修正しました。</li>
+          <li xml:lang="ko">2패스 무손실 x265 인코딩 중 발생하던 충돌과 MPEG-4, MPEG-2, VP9, FFV1 2패스 인코딩의 메모리 누수를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了两遍无损 x265 编码时的崩溃问题，以及 MPEG-4、MPEG-2、VP9 与 FFV1 两遍编码中的内存泄漏。</li>
+          <li>Added WebM MIME type support on Linux and fixed VobSub palette creation inside MP4 containers.</li>
+          <li xml:lang="de">WebM-MIME-Typ unter Linux ergänzt und Erstellung der VobSub-Farbpalette in MP4-Containern korrigiert.</li>
+          <li xml:lang="es">Se añadió compatibilidad con el tipo MIME WebM en Linux y se corrigió la creación de paletas VobSub en contenedores MP4.</li>
+          <li xml:lang="fr">Ajout de la prise en charge du type MIME WebM sous Linux et correction de la création de palette VobSub dans les conteneurs MP4.</li>
+          <li xml:lang="ja">Linux での WebM MIME タイプ対応を追加し、MP4 コンテナでの VobSub パレット生成を修正しました。</li>
+          <li xml:lang="ko">Linux에서 WebM MIME 유형 지원을 추가하고 MP4 컨테이너의 VobSub 팔레트 생성 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">在 Linux 上新增 WebM MIME 类型支持，并修复了 MP4 容器中 VobSub 调色板生成异常。</li>
+          <li>Updated FFmpeg to 8.0.2 and SVT-AV1 to 4.1.0 with improved handling of unsupported presets.</li>
+          <li xml:lang="de">FFmpeg auf 8.0.2 und SVT-AV1 auf 4.1.0 aktualisiert sowie Umgang mit nicht unterstützten Voreinstellungen verbessert.</li>
+          <li xml:lang="es">Se actualizaron FFmpeg a 8.0.2 y SVT-AV1 a 4.1.0 con mejor manejo de preajustes no compatibles.</li>
+          <li xml:lang="fr">Mise à jour de FFmpeg vers 8.0.2 et SVT-AV1 vers 4.1.0 avec meilleure gestion des préréglages non pris en charge.</li>
+          <li xml:lang="ja">FFmpeg を 8.0.2、SVT-AV1 を 4.1.0 へ更新し、非対応プリセットの処理を改善しました。</li>
+          <li xml:lang="ko">FFmpeg를 8.0.2로, SVT-AV1을 4.1.0으로 업데이트하고 지원되지 않는 프리셋 처리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">将 FFmpeg 更新至 8.0.2、SVT-AV1 更新至 4.1.0，并改进了对不受支持预设的处理。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.11.1" date="2026-03-22">
+      <url type="details">https://github.com/HandBrake/HandBrake/releases/tag/1.11.1</url>
+      <description>
+        <ul>
+          <li>Fixed a crash that could occur when scanning a PCM audio track in DVD-Video or Blu-ray sources.</li>
+          <li xml:lang="de">Absturz beim Einlesen einer PCM-Audiospur aus DVD-Video- oder Blu-ray-Quellen behoben.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado al analizar una pista de audio PCM en fuentes de DVD-Video o Blu-ray.</li>
+          <li xml:lang="fr">Correction d'un plantage pouvant survenir lors de l'analyse d'une piste audio PCM dans une source DVD-Vidéo ou Blu-ray.</li>
+          <li xml:lang="ja">DVD-Video や Blu-ray ソースの PCM 音声トラックをスキャンする際にクラッシュする不具合を修正しました。</li>
+          <li xml:lang="ko">DVD-Video 또는 Blu-ray 소스의 PCM 오디오 트랙을 스캔할 때 발생할 수 있던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了扫描 DVD-Video 或蓝光片源中的 PCM 音轨时可能发生的崩溃问题。</li>
+          <li>Updated bundled Jansson to 2.15.0 and zlib to 1.3.2 for improved reliability.</li>
+          <li xml:lang="de">Mitgeliefertes Jansson auf 2.15.0 und zlib auf 1.3.2 für höhere Zuverlässigkeit aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron las bibliotecas integradas Jansson a 2.15.0 y zlib a 1.3.2 para mejorar la fiabilidad.</li>
+          <li xml:lang="fr">Mise à jour des bibliothèques intégrées Jansson vers 2.15.0 et zlib vers 1.3.2 pour une fiabilité accrue.</li>
+          <li xml:lang="ja">同梱の Jansson を 2.15.0、zlib を 1.3.2 へ更新し信頼性を高めました。</li>
+          <li xml:lang="ko">안정성 향상을 위해 내장 Jansson을 2.15.0으로, zlib을 1.3.2로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">将内置 Jansson 升级至 2.15.0、zlib 升级至 1.3.2 以提升稳定性。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.11.0" date="2026-03-08">
+      <url type="details">https://github.com/HandBrake/HandBrake/releases/tag/1.11.0</url>
+      <description>
+        <ul>
+          <li>Added MOV container output, ProRes and DNxHR video encoders with Production presets, PCM audio encoding and passthru, and AMD VCN AV1 10-bit encoding.</li>
+          <li xml:lang="de">MOV-Containerausgabe, ProRes- und DNxHR-Video-Encoder mit Produktionsvoreinstellungen, PCM-Audiokodierung und Passthru sowie AMD-VCN-AV1-10-Bit-Kodierung hinzugefügt.</li>
+          <li xml:lang="es">Se añadió salida al contenedor MOV, codificadores de vídeo ProRes y DNxHR con preajustes de producción, codificación y transferencia de audio PCM, y codificación AMD VCN AV1 de 10 bits.</li>
+          <li xml:lang="fr">Ajout de la sortie conteneur MOV, des encodeurs vidéo ProRes et DNxHR avec préréglages Production, de l'encodage et du passthrough audio PCM, et de l'encodage AMD VCN AV1 10 bits.</li>
+          <li xml:lang="ja">MOV コンテナ出力、制作向けプリセット付きの ProRes および DNxHR エンコーダー、PCM 音声エンコードとパススルー、AMD VCN AV1 10 ビットエンコードを追加しました。</li>
+          <li xml:lang="ko">MOV 컨테이너 출력, 제작용 프리셋이 포함된 ProRes 및 DNxHR 비디오 인코더, PCM 오디오 인코딩 및 패스스루, AMD VCN AV1 10비트 인코딩을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 MOV 容器输出、带制作预设的 ProRes 与 DNxHR 视频编码器、PCM 音频编码与直通，以及 AMD VCN AV1 10 位编码。</li>
+          <li>Updated the Linux GTK 4 interface to use GtkFileLauncher in sandboxed apps, added preview cycling buttons on the Summary tab, and added a UI display language selector.</li>
+          <li xml:lang="de">Linux-GTK-4-Oberfläche auf GtkFileLauncher für Sandbox-Apps umgestellt, Tasten zum Durchschalten der Vorschau ergänzt und eine Sprachauswahl für die Oberfläche hinzugefügt.</li>
+          <li xml:lang="es">Se actualizó la interfaz GTK 4 en Linux para usar GtkFileLauncher en aplicaciones aisladas, se añadieron botones para alternar vistas previas en Resumen y un selector de idioma.</li>
+          <li xml:lang="fr">Mise à jour de l'interface GTK 4 Linux pour utiliser GtkFileLauncher dans les applications en bac à sable, ajout de boutons pour faire défiler les aperçus et d'un sélecteur de langue.</li>
+          <li xml:lang="ja">Linux の GTK 4 画面でサンドボックス環境向けに GtkFileLauncher を採用し、概要タブのプレビュー切替ボタンと表示言語の切替設定を追加しました。</li>
+          <li xml:lang="ko">샌드박스 앱을 위해 Linux GTK 4 인터페이스에 GtkFileLauncher를 적용하고 요약 탭 미리보기 전환 버튼과 UI 표시 언어 선택 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">Linux GTK 4 界面针对沙盒应用改用 GtkFileLauncher，并在摘要页新增预览切换按钮与界面语言切换选项。</li>
+          <li>Improved disk space calculation checks, expanded Preservation FFV1 presets, and updated core video and subtitle libraries.</li>
+          <li xml:lang="de">Speicherplatzprüfung verbessert, Preservation-FFV1-Voreinstellungen erweitert und zentrale Video- und Untertitelbibliotheken aktualisiert.</li>
+          <li xml:lang="es">Se mejoraron las comprobaciones de espacio en disco, se ampliaron los preajustes Preservation FFV1 y se actualizaron las bibliotecas principales de vídeo y subtítulos.</li>
+          <li xml:lang="fr">Amélioration du calcul d'espace disque, enrichissement des préréglages Preservation FFV1 et mise à jour des bibliothèques vidéo et de sous-titres.</li>
+          <li xml:lang="ja">ディスク空き容量チェックを改善し、Preservation FFV1 プリセットを拡充して主要な映像・字幕ライブラリを更新しました。</li>
+          <li xml:lang="ko">디스크 여유 공간 계산을 개선하고 Preservation FFV1 프리셋을 확장했으며 핵심 비디오 및 자막 라이브러리를 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">改进磁盘空间检查计算，扩充 Preservation FFV1 预设，并更新核心视频与字幕依赖库。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.10.2" date="2025-09-06">
+      <url type="details">https://github.com/HandBrake/HandBrake/releases/tag/1.10.2</url>
+      <description>
+        <ul>
+          <li>Fixed a crash that could occur when encoding high bit-depth video sources.</li>
+          <li xml:lang="de">Absturz behoben, der beim Kodieren von Videoquellen mit hoher Farbtiefe auftreten konnte.</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado que podía ocurrir al codificar vídeo con alta profundidad de color.</li>
+          <li xml:lang="fr">Correction d'un plantage pouvant survenir lors de l'encodage de sources vidéo à grande profondeur de couleur.</li>
+          <li xml:lang="ja">高ビット深度の動画ソースをエンコードする際にクラッシュする不具合を修正しました。</li>
+          <li xml:lang="ko">고비트 심도 영상 소스를 인코딩할 때 발생할 수 있던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了编码高位深视频源时可能触发的崩溃问题。</li>
+          <li>Updated SVT-AV1 to 3.1.2 and HarfBuzz to 11.4.5 for improved encoding and subtitle rendering.</li>
+          <li xml:lang="de">SVT-AV1 auf 3.1.2 und HarfBuzz auf 11.4.5 für verbesserte Kodierung und Untertiteldarstellung aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron SVT-AV1 a 3.1.2 y HarfBuzz a 11.4.5 para mejorar la codificación y el renderizado de subtítulos.</li>
+          <li xml:lang="fr">Mise à jour de SVT-AV1 vers 3.1.2 et de HarfBuzz vers 11.4.5 pour améliorer l'encodage et le rendu des sous-titres.</li>
+          <li xml:lang="ja">SVT-AV1 を 3.1.2、HarfBuzz を 11.4.5 へ更新し、エンコード品質と字幕描画を改善しました。</li>
+          <li xml:lang="ko">인코딩 및 자막 렌더링 개선을 위해 SVT-AV1을 3.1.2로, HarfBuzz를 11.4.5로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">将 SVT-AV1 更新至 3.1.2、HarfBuzz 更新至 11.4.5，改进编码表现与字幕渲染。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

@@ -1,0 +1,39 @@
+{
+  "summary": "Transcodeur vidéo open source pour convertir vos médias vers des formats modernes",
+  "description": [
+    "HandBrake est un transcodeur vidéo libre et open source conçu pour convertir des vidéos depuis presque n'importe quel format vers des codecs modernes et largement pris en charge. Développé avec GTK 4 et FFmpeg, il traite les séquences uniques, les sources multi-titres et les files d'encodage par lots avec une qualité constante.",
+    "Encodez vers les conteneurs MP4, MKV, MOV et WebM en H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR et FFV1, avec accélération matérielle via NVIDIA NVENC, Intel Quick Sync et AMD VCN lorsqu'elle est disponible. Préservez les métadonnées dynamiques Dolby Vision et HDR10+, l'audio surround multipiste, les sous-titres et les chapitres.",
+    "Affinez chaque export grâce aux préréglages d'appareils et de production intégrés, au contrôle de qualité constante ou de débit multipasse, aux outils de recadrage et de mise à l'échelle, et aux filtres avancés comme le débruitage BM3D, le désentrelacement, le debanding et la normalisation de sonie. L'outil HandBrakeCLI est également inclus pour l'automatisation par scripts."
+  ],
+  "captions": [
+    "Vue Résumé principale avec aperçu en direct, options de conteneur et sélecteur de préréglages",
+    "Panneau d'encodage vidéo avec curseur de qualité constante, cadence d'images et réglages de l'encodeur",
+    "Onglet Dimensions pour le recadrage, l'orientation, les limites de définition, la mise à l'échelle anamorphique et les bordures",
+    "Configuration des pistes audio pour le choix du codec, le débit, le mixage, le gain et le nommage des pistes"
+  ],
+  "releases": {
+    "1.12.0": [
+      "• Ajout des filtres vidéo BM3D et Deband ainsi que de nouveaux filtres audio incluant normalisation de sonie, compresseur, limiteur, noise gate, mise en valeur des dialogues et débruitage FFT.",
+      "• Ajout de l'encodage NVIDIA NVENC H.264 10 bits High10, de l'encodage Intel QSV VP9, du décodage matériel expérimental AMD VCN et des préréglages AV1 NVENC 2160p 4K et VP9 QSV 1080p30.",
+      "• Activation de l'interface d'options avancées pour tous les encodeurs, ajout du transfert des métadonnées 3D stéréo et sphériques, et mise à jour de FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 et libdovi 3.4.0."
+    ],
+    "1.11.2": [
+      "• Correction d'un plantage lors de l'encodage x265 sans perte en deux passes et d'une fuite mémoire lors des encodages deux passes en MPEG-4, MPEG-2, VP9 et FFV1.",
+      "• Ajout de la prise en charge du type MIME WebM sous Linux et correction de la création de palette VobSub dans les conteneurs MP4.",
+      "• Mise à jour de FFmpeg vers 8.0.2 et SVT-AV1 vers 4.1.0 avec meilleure gestion des préréglages non pris en charge."
+    ],
+    "1.11.1": [
+      "• Correction d'un plantage pouvant survenir lors de l'analyse d'une piste audio PCM dans une source DVD-Vidéo ou Blu-ray.",
+      "• Mise à jour des bibliothèques intégrées Jansson vers 2.15.0 et zlib vers 1.3.2 pour une fiabilité accrue."
+    ],
+    "1.11.0": [
+      "• Ajout de la sortie conteneur MOV, des encodeurs vidéo ProRes et DNxHR avec préréglages Production, de l'encodage et du passthrough audio PCM, et de l'encodage AMD VCN AV1 10 bits.",
+      "• Mise à jour de l'interface GTK 4 Linux pour utiliser GtkFileLauncher dans les applications en bac à sable, ajout de boutons pour faire défiler les aperçus et d'un sélecteur de langue.",
+      "• Amélioration du calcul d'espace disque, enrichissement des préréglages Preservation FFV1 et mise à jour des bibliothèques vidéo et de sous-titres."
+    ],
+    "1.10.2": [
+      "• Correction d'un plantage pouvant survenir lors de l'encodage de sources vidéo à grande profondeur de couleur.",
+      "• Mise à jour de SVT-AV1 vers 3.1.2 et de HarfBuzz vers 11.4.5 pour améliorer l'encodage et le rendu des sous-titres."
+    ]
+  }
+}
