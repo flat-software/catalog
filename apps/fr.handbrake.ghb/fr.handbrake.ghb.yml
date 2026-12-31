@@ -71,7 +71,7 @@ modules:
       prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
       env:
         CARGO_NET_OFFLINE: "true"
-    TAR_OPTIONS: "--no-same-owner"
+        TAR_OPTIONS: "--no-same-owner"
       arch:
         x86_64:
           config-opts:
