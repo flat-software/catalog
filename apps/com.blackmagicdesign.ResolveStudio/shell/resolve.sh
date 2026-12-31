@@ -38,4 +38,20 @@ export LD_LIBRARY_PATH="${NVIDIA_SYMLINK_DIR}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PA
 mkdir -p "${XDG_DATA_HOME}/Extras"
 ln -sfn "${XDG_DATA_HOME}/Extras" /var/tmp/resolve-extras
 
-exec /app/bin/resolve "$@"
+case "${1:-}" in
+  --raw-player)
+    shift
+    exec /app/BlackmagicRAWPlayer/BlackmagicRAWPlayer "$@"
+    ;;
+  --raw-speedtest)
+    shift
+    exec /app/BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest "$@"
+    ;;
+  --panels-setup)
+    shift
+    exec "/app/DaVinci Control Panels Setup/DaVinci Control Panels Setup" "$@"
+    ;;
+  *)
+    exec /app/bin/resolve "$@"
+    ;;
+esac
