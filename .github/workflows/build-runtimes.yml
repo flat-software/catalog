@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       runtime:
-        description: "Runtime target to build from pinned upstream sources"
+        description: "Runtime or extension target to build from pinned upstream sources"
         required: true
         type: choice
         default: freedesktop-26.08
         options:
           - freedesktop-26.08
+          - freedesktop-25.08-extensions
+          - gnome-51
+          - gl-nvidia
+          - kde-6.10
       arches:
         description: "Target architectures to build"
         required: true
@@ -20,10 +24,15 @@ on:
           - x86_64
           - aarch64
       include_sdk:
-        description: "Also export org.freedesktop.Sdk and SDK Locale refs"
+        description: "Also export Sdk (and Sdk.Locale) refs for freedesktop-26.08, gnome-51, and kde-6.10"
         required: false
         type: boolean
         default: true
+      nvidia_versions:
+        description: "NVIDIA driver versions for gl-nvidia (baseline, production, all, or comma-separated e.g. 620.85.02)"
+        required: false
+        type: string
+        default: baseline
       publish:
         description: "Publish signed runtime refs to dl.flatport.org/repo/ (KEEP FALSE until cutover checklist passes)"
         required: false
@@ -55,30 +64,43 @@ jobs:
           runtime_key = os.environ["INPUT_RUNTIME"]
           arches_choice = os.environ["INPUT_ARCHES"]
 
-          rt = pins["runtimes"].get(runtime_key)
-          if not rt:
-              raise SystemExit(f"Unknown runtime '{runtime_key}' in runtimes/pins.json")
-          if rt.get("status") != "active":
+          if runtime_key == "gl-nvidia":
+              entry = pins.get("extra_data_extensions", {}).get("gl_nvidia")
+          else:
+              entry = pins.get("runtimes", {}).get(runtime_key)
+
+          if not entry:
+              raise SystemExit(f"Unknown runtime target '{runtime_key}' in runtimes/pins.json")
+          if entry.get("status") != "active":
               raise SystemExit(
-                  f"Runtime '{runtime_key}' has status '{rt.get('status')}' and is not yet enabled for CI builds."
+                  f"Runtime target '{runtime_key}' has status '{entry.get('status')}' and is not yet enabled for CI builds."
               )
+
+          container_image = entry.get("container_image")
+          if not container_image:
+              raise SystemExit(f"Runtime target '{runtime_key}' is missing 'container_image' in runtimes/pins.json")
+
+          commit = entry.get("commit") or entry.get("upstream_metadata_commit")
+          if not commit:
+              raise SystemExit(f"Runtime target '{runtime_key}' is missing a pinned commit in runtimes/pins.json")
 
           runner_for_arch = {
               "x86_64": "ubuntu-latest",
               "aarch64": "ubuntu-24.04-arm",
           }
 
-          selected_arches = rt["arches"] if arches_choice == "both" else [arches_choice]
+          supported_arches = entry["arches"]
+          selected_arches = supported_arches if arches_choice == "both" else [arches_choice]
           targets = []
           for arch in selected_arches:
-              if arch not in rt["arches"]:
-                  raise SystemExit(f"Arch '{arch}' is not supported by runtime '{runtime_key}'")
+              if arch not in supported_arches:
+                  raise SystemExit(f"Arch '{arch}' is not supported by runtime target '{runtime_key}'")
               targets.append({
                   "runtime": runtime_key,
                   "arch": arch,
                   "runner": runner_for_arch[arch],
-                  "container": rt["container_image"],
-                  "commit": rt["commit"],
+                  "container": container_image,
+                  "commit": commit,
                   "artifact_name": f"ostree-runtime-{runtime_key}-{arch}",
               })
 
@@ -89,11 +111,10 @@ jobs:
           INPUT_RUNTIME: ${{ inputs.runtime }}
           INPUT_ARCHES: ${{ inputs.arches }}
 
-  build-freedesktop:
+  build-runtime:
     needs: plan
-    if: needs.plan.outputs.runtime == 'freedesktop-26.08'
     runs-on: ${{ matrix.target.runner }}
-    timeout-minutes: 300
+    timeout-minutes: 360
     permissions:
       contents: read
       id-token: write
@@ -129,7 +150,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Build and export freedesktop-26.08 OSTree refs
+      - name: Build and export runtime OSTree refs
+        env:
+          TARGET_RUNTIME: ${{ matrix.target.runtime }}
+          TARGET_ARCH: ${{ matrix.target.arch }}
+          TARGET_COMMIT: ${{ matrix.target.commit }}
+          ARTIFACT_NAME: ${{ matrix.target.artifact_name }}
+          INPUT_INCLUDE_SDK: ${{ inputs.include_sdk }}
+          INPUT_NVIDIA_VERSIONS: ${{ inputs.nvidia_versions }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
         run: |
           WORK_ROOT="/hostfs/mnt/flatport-runtime"
           if [ ! -d /hostfs/mnt ] || [ ! -w /hostfs/mnt ]; then
@@ -139,31 +168,76 @@ jobs:
           mkdir -p "${WORK_ROOT}"
 
           SDK_FLAG="--include-sdk"
-          if [ "${{ inputs.include_sdk }}" != "true" ]; then
+          if [ "${INPUT_INCLUDE_SDK}" != "true" ]; then
             SDK_FLAG="--no-sdk"
           fi
 
-          bash runtimes/scripts/build-freedesktop-26.08.sh \
-            --arch "${{ matrix.target.arch }}" \
-            --pins "${PWD}/runtimes/pins.json" \
-            --workdir "${WORK_ROOT}" \
-            --cache-dir "${WORK_ROOT}/bst-cache" \
-            --out-repo "${WORK_ROOT}/repo" \
-            "${SDK_FLAG}"
+          case "${TARGET_RUNTIME}" in
+            freedesktop-26.08)
+              bash runtimes/scripts/build-freedesktop-26.08.sh \
+                --arch "${TARGET_ARCH}" \
+                --pins "${PWD}/runtimes/pins.json" \
+                --workdir "${WORK_ROOT}" \
+                --cache-dir "${WORK_ROOT}/bst-cache" \
+                --out-repo "${WORK_ROOT}/repo" \
+                "${SDK_FLAG}"
+              ;;
+            freedesktop-25.08-extensions)
+              bash runtimes/scripts/build-freedesktop-25.08-extensions.sh \
+                --arch "${TARGET_ARCH}" \
+                --pins "${PWD}/runtimes/pins.json" \
+                --workdir "${WORK_ROOT}" \
+                --cache-dir "${WORK_ROOT}/bst-cache" \
+                --out-repo "${WORK_ROOT}/repo"
+              ;;
+            gnome-51)
+              bash runtimes/scripts/build-gnome-51.sh \
+                --arch "${TARGET_ARCH}" \
+                --pins "${PWD}/runtimes/pins.json" \
+                --workdir "${WORK_ROOT}" \
+                --cache-dir "${WORK_ROOT}/bst-cache" \
+                --out-repo "${WORK_ROOT}/repo" \
+                "${SDK_FLAG}"
+              ;;
+            gl-nvidia)
+              bash runtimes/scripts/build-gl-nvidia.sh \
+                --arch "${TARGET_ARCH}" \
+                --versions "${INPUT_NVIDIA_VERSIONS:-baseline}" \
+                --pins "${PWD}/runtimes/pins.json" \
+                --workdir "${WORK_ROOT}" \
+                --out-repo "${WORK_ROOT}/repo"
+              ;;
+            kde-6.10)
+              bash runtimes/scripts/build-kde-6.10.sh \
+                --arch "${TARGET_ARCH}" \
+                --pins "${PWD}/runtimes/pins.json" \
+                --workdir "${WORK_ROOT}" \
+                --cache-dir "${WORK_ROOT}/fb-cache" \
+                --out-repo "${WORK_ROOT}/repo" \
+                "${SDK_FLAG}"
+              ;;
+            *)
+              echo "ERROR: Unsupported runtime target: ${TARGET_RUNTIME}" >&2
+              exit 1
+              ;;
+          esac
 
           {
-            echo "### Exported Runtime Refs (${{ matrix.target.runtime }} / ${{ matrix.target.arch }})"
+            echo "### Exported Runtime Refs (${TARGET_RUNTIME} / ${TARGET_ARCH})"
             echo ""
-            echo "Pinned commit: \`${{ matrix.target.commit }}\`"
-            echo "Publish mode: \`${{ inputs.publish }}\`"
+            echo "Pinned commit: \`${TARGET_COMMIT}\`"
+            echo "Publish mode: \`${INPUT_PUBLISH}\`"
+            if [ "${TARGET_RUNTIME}" = "gl-nvidia" ]; then
+              echo "NVIDIA versions spec: \`${INPUT_NVIDIA_VERSIONS:-baseline}\`"
+            fi
             echo ""
             echo '```text'
             ostree --repo="${WORK_ROOT}/repo" refs | sort
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-          tar -C "${WORK_ROOT}" -cf "${{ matrix.target.artifact_name }}.tar" repo
-          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/bst-cache"
+          tar -C "${WORK_ROOT}" -cf "${ARTIFACT_NAME}.tar" repo
+          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/bst-cache" "${WORK_ROOT}/fb-cache"
           df -h / /hostfs/mnt || df -h
 
       - name: Attest SLSA build provenance
@@ -179,8 +253,8 @@ jobs:
           retention-days: 3
 
   publish-runtimes:
-    needs: [plan, build-freedesktop]
-    if: ${{ inputs.publish == true && needs.build-freedesktop.result == 'success' }}
+    needs: [plan, build-runtime]
+    if: ${{ inputs.publish == true && needs.build-runtime.result == 'success' }}
     permissions:
       contents: read
       actions: read
