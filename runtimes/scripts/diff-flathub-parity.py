@@ -28,12 +28,14 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-FLATHUB_REPO_URL = "https://dl.flathub.org/repo/"
+FLATHUB_FLATPAKREPO_URL = "https://flathub.org/repo/flathub.flatpakrepo"
 GITHUB_API_VERSION = "2022-11-28"
 
 
-def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, check=check, text=True, capture_output=True)
+def run(
+    cmd: list[str], *, check: bool = True, env: dict[str, str] | None = None
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, check=check, text=True, capture_output=True, env=env)
 
 
 def gh_api_json(url: str, token: str) -> dict:
@@ -209,45 +211,97 @@ def extract_manifest_summary(repo: Path, ref: str) -> str | None:
     return None
 
 
-def init_flathub_repo(repo_dir: Path) -> None:
-    if repo_dir.exists():
-        shutil.rmtree(repo_dir)
-    repo_dir.mkdir(parents=True, exist_ok=True)
-    run(["ostree", f"--repo={repo_dir}", "init", "--mode=bare-user-only"])
-    run([
-        "ostree",
-        f"--repo={repo_dir}",
-        "remote",
-        "add",
-        "--no-gpg-verify",
-        "flathub",
-        FLATHUB_REPO_URL,
-    ])
+def flatpak_env(user_dir: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    env["FLATPAK_USER_DIR"] = str(user_dir)
+    return env
 
 
-def list_flathub_remote_refs(repo_dir: Path) -> set[str]:
-    res = run(["ostree", f"--repo={repo_dir}", "remote", "refs", "flathub"])
+def init_flathub_user_dir(user_dir: Path) -> Path:
+    if user_dir.exists():
+        shutil.rmtree(user_dir)
+    user_dir.mkdir(parents=True, exist_ok=True)
+    run(
+        [
+            "flatpak",
+            "--user",
+            "remote-add",
+            "--if-not-exists",
+            "flathub",
+            FLATHUB_FLATPAKREPO_URL,
+        ],
+        env=flatpak_env(user_dir),
+    )
+    return user_dir / "repo"
+
+
+def list_flathub_remote_refs(user_dir: Path, arches: tuple[str, ...] = ("x86_64", "aarch64")) -> set[str]:
     refs: set[str] = set()
-    for line in res.stdout.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        if ":" in line:
-            line = line.split(":", 1)[1]
-        refs.add(line)
+    env = flatpak_env(user_dir)
+    for arch in arches:
+        res = run(
+            [
+                "flatpak",
+                "--user",
+                "remote-ls",
+                "--runtime",
+                "--all",
+                f"--arch={arch}",
+                "--columns=ref",
+                "flathub",
+            ],
+            env=env,
+        )
+        for line in res.stdout.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if not line.startswith("runtime/"):
+                line = f"runtime/{line}"
+            refs.add(line)
     return refs
 
 
-def pull_flathub_ref(repo_dir: Path, ref: str) -> bool:
-    res = run(["ostree", f"--repo={repo_dir}", "pull", "--depth=0", "flathub", ref], check=False)
+def pull_flathub_ref(user_dir: Path, ref: str) -> bool:
+    parts = ref.split("/")
+    arch = parts[2] if len(parts) >= 4 else "x86_64"
+    res = run(
+        [
+            "flatpak",
+            "--user",
+            "install",
+            "-y",
+            "--noninteractive",
+            "--no-deps",
+            "--no-related",
+            "--no-deploy",
+            f"--arch={arch}",
+            "flathub",
+            ref,
+        ],
+        check=False,
+        env=flatpak_env(user_dir),
+    )
     if res.returncode != 0:
-        print(f"  WARN: failed to pull flathub:{ref}: {res.stderr.strip()[:240]}", file=sys.stderr)
+        print(f"  WARN: failed to pull flathub:{ref}: {res.stderr.strip()[:280]}", file=sys.stderr)
         return False
     return True
 
 
+def resolve_ostree_ref(repo: Path, ref: str) -> str | None:
+    refs = set(ostree_refs(repo))
+    for cand in (f"flathub:{ref}", ref):
+        if cand in refs:
+            return cand
+    for r in refs:
+        if r.endswith(f":{ref}") or r.endswith(f"/{ref}"):
+            return r
+    return None
+
+
 def compare_ref(
     our_repo: Path,
+    fh_user_dir: Path,
     fh_repo: Path,
     ref: str,
     flathub_refs: set[str],
@@ -274,28 +328,28 @@ def compare_ref(
     if not result["in_flathub"]:
         return result
 
-    if result["is_locale_or_debug"]:
-        # For .Locale/.Debug refs, verify presence + metadata only (fast)
-        if not pull_flathub_ref(fh_repo, ref):
-            return result
-        result["pull_ok"] = True
-        o_meta = parse_ini(ostree_cat_text(our_repo, ref, "/metadata"))
-        f_meta = parse_ini(ostree_cat_text(fh_repo, f"flathub:{ref}", "/metadata"))
-        result["metadata_diffs"] = diff_ini(o_meta, f_meta)
+    if not pull_flathub_ref(fh_user_dir, ref):
         return result
-
-    if not pull_flathub_ref(fh_repo, ref):
+    fh_ref = resolve_ostree_ref(fh_repo, ref)
+    if not fh_ref:
+        print(f"  WARN: pulled {ref} but ref not found in {fh_repo}", file=sys.stderr)
         return result
     result["pull_ok"] = True
 
+    if result["is_locale_or_debug"]:
+        o_meta = parse_ini(ostree_cat_text(our_repo, ref, "/metadata"))
+        f_meta = parse_ini(ostree_cat_text(fh_repo, fh_ref, "/metadata"))
+        result["metadata_diffs"] = diff_ini(o_meta, f_meta)
+        return result
+
     o_meta = parse_ini(ostree_cat_text(our_repo, ref, "/metadata"))
-    f_meta = parse_ini(ostree_cat_text(fh_repo, f"flathub:{ref}", "/metadata"))
+    f_meta = parse_ini(ostree_cat_text(fh_repo, fh_ref, "/metadata"))
     result["metadata_diffs"] = diff_ini(o_meta, f_meta)
     result["our_manifest"] = extract_manifest_summary(our_repo, ref)
-    result["fh_manifest"] = extract_manifest_summary(fh_repo, f"flathub:{ref}")
+    result["fh_manifest"] = extract_manifest_summary(fh_repo, fh_ref)
 
     o_inv = ostree_inventory(our_repo, ref)
-    f_inv = ostree_inventory(fh_repo, f"flathub:{ref}")
+    f_inv = ostree_inventory(fh_repo, fh_ref)
     o_paths = set(o_inv)
     f_paths = set(f_inv)
     common = o_paths & f_paths
@@ -444,11 +498,11 @@ def main() -> int:
 
     work_root = Path(args.workdir)
     work_root.mkdir(parents=True, exist_ok=True)
-    fh_repo = work_root / "flathub-repo"
-    init_flathub_repo(fh_repo)
-    print("Fetching Flathub remote ref list...", flush=True)
-    flathub_refs = list_flathub_remote_refs(fh_repo)
-    print(f"Flathub advertises {len(flathub_refs)} total refs.", flush=True)
+    fh_user_dir = work_root / "flathub-user"
+    fh_repo = init_flathub_user_dir(fh_user_dir)
+    print("Fetching Flathub remote runtime ref list (x86_64 + aarch64)...", flush=True)
+    flathub_refs = list_flathub_remote_refs(fh_user_dir)
+    print(f"Flathub advertises {len(flathub_refs)} runtime refs across x86_64 + aarch64.", flush=True)
 
     run_ids = [r.strip() for r in args.run_ids.split(",") if r.strip()]
     run_reports: list[dict] = []
@@ -473,15 +527,15 @@ def main() -> int:
                 our_repo = unpack_artifact_repo(zip_path, unpack_dir)
                 zip_path.unlink(missing_ok=True)
 
-                refs = ostree_refs(our_repo)
-                print(f"  Exported {len(refs)} ref(s): {', '.join(refs)}", flush=True)
+                refs = [r for r in ostree_refs(our_repo) if r.startswith("runtime/")]
+                print(f"  Exported {len(refs)} runtime ref(s): {', '.join(refs)}", flush=True)
 
-                # Fresh per-artifact Flathub repo keeps disk usage bounded
-                init_flathub_repo(fh_repo)
+                # Fresh per-artifact Flathub user dir keeps disk usage bounded
+                fh_repo = init_flathub_user_dir(fh_user_dir)
                 comparisons: list[dict] = []
                 for ref in refs:
                     print(f"  Comparing {ref} ...", flush=True)
-                    comparisons.append(compare_ref(our_repo, fh_repo, ref, flathub_refs))
+                    comparisons.append(compare_ref(our_repo, fh_user_dir, fh_repo, ref, flathub_refs))
 
                 run_reports.append(
                     {
@@ -491,7 +545,7 @@ def main() -> int:
                     }
                 )
             # Free Flathub pulled objects after each artifact
-            shutil.rmtree(fh_repo, ignore_errors=True)
+            shutil.rmtree(fh_user_dir, ignore_errors=True)
 
     md = render_markdown(run_reports)
     out_md = Path(args.out_md)
