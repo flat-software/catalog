@@ -126,9 +126,7 @@ modules:
           type: json
           url: https://pypi.org/pypi/maturin/json
           version-query: .info.version
-          url-query: .releases | .[$version][] | select(.filename=="maturin-" + $version
-            + "-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl")
-            | .url
+          url-query: '[.releases[$version][] | select(.filename | test("manylinux.*x86_64\\.whl$"))][0].url'
       - type: file
         url: https://files.pythonhosted.org/packages/3e/4b/d1822f88cd5e855640f0e10ee00c39b9be614c1ef2f827e9792332d94b9f/maturin-1.14.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl
         sha256: 2d123337e817f8dfe23755d6760139c01104137bb63e9e20c289c547e25ec857
@@ -138,9 +136,7 @@ modules:
           type: json
           url: https://pypi.org/pypi/maturin/json
           version-query: .info.version
-          url-query: .releases | .[$version][] | select(.filename=="maturin-" + $version
-            + "-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl")
-            | .url
+          url-query: '[.releases[$version][] | select(.filename | test("manylinux.*aarch64\\.whl$"))][0].url'
     cleanup:
       - '*'
 
@@ -159,8 +155,7 @@ modules:
           type: json
           url: https://pypi.org/pypi/uv/json
           version-query: .info.version
-          url-query: .releases | .[$version][] | select(.filename=="uv-" + $version
-            + "-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl") | .url
+          url-query: '[.releases[$version][] | select(.filename | test("manylinux.*x86_64\\.whl$"))][0].url'
       - type: file
         url: https://files.pythonhosted.org/packages/a8/cd/f4a3c7377674366798c56aabd0f9a1f05687c3939f5ba857a3ea6093ff84/uv-0.13.4-py3-none-manylinux_2_28_aarch64.whl
         sha256: 7b3cdf868e5415631fe797b648c0d6945d38d388f23367bdd0b6332e80a1fcb0
@@ -170,8 +165,7 @@ modules:
           type: json
           url: https://pypi.org/pypi/uv/json
           version-query: .info.version
-          url-query: .releases | .[$version][] | select(.filename=="uv-" + $version
-            + "-py3-none-manylinux_2_28_aarch64.whl") | .url
+          url-query: '[.releases[$version][] | select(.filename | test("manylinux.*aarch64\\.whl$"))][0].url'
     cleanup:
       - '*'
 

@@ -10,6 +10,11 @@
     "Espacio de modelado de piezas 3D en tema claro con explorador de operaciones e historial"
   ],
   "releases": {
+    "0.78.0": [
+      "• Se añadieron brillo emisivo tipo LED para cuerpos, caras y componentes con exportación GLB, modos independientes de inicio y fin para Nervio y Red, y un patrón de isofotas en el Análisis de cebra.",
+      "• Se añadieron rellenos 3D Patch no planares, soporte de Cara dividida en Patrón y Simetría, cotas de conicidad en bocetos, líneas centrales en Ranura general, negrita en todas las fuentes y Proyectar en superficie sobre múltiples caras.",
+      "• Nota: Las copias de Patrón y Simetría ahora heredan el material y el color de sus operaciones de origen incluso en diseños anteriores, lo que puede actualizar el peso calculado manteniendo intacta la geometría."
+    ],
     "0.77.0": [
       "• Se añadieron desplazamiento de caras con Presionar/Tirar, redondeos en la base y crecimiento direccional para nervios y redes, engrosado de espesor variable, Revolución de forma, mediciones en cortes de Análisis de sección y holguras de orificios para impresión 3D.",
       "• Se añadieron importación de STEP comprimido (.stpZ, .step.gz) y STEP XML (.stpx), exportación de curvas de boceto a STEP/IGES, líneas centrales en planos, carpetas en el historial y apertura más rápida de diseños grandes e importaciones STEP.",
