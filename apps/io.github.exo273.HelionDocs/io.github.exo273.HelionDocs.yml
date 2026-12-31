@@ -27,15 +27,16 @@ modules:
         from pathlib import Path
         p = Path("src/i18n.rs")
         src = p.read_text(encoding="utf-8")
-        old_tr = (
-            "pub fn tr(s: &str) -> &str {\n"
-            "    static M: OnceLock<Catalog> = OnceLock::new();\n"
-            "    M.get_or_init(|| catalog(fs::read_to_string(path()).unwrap_or_default().trim()))\n"
-            "        .get(s)\n"
-            "        .map_or(s, String::as_str)\n"
+        old_cur = (
+            "fn current_language() -> &'static str {\n"
+            "    let saved = fs::read_to_string(path()).unwrap_or_default();\n"
+            "    LANGUAGES\n"
+            "        .iter()\n"
+            "        .find(|(code, _)| *code == saved.trim())\n"
+            "        .map_or(\"en\", |(code, _)| *code)\n"
             "}"
         )
-        new_tr = (
+        new_cur = (
             "fn match_locale(raw: &str) -> Option<&'static str> {\n"
             "    let tag = raw.split(['.', '@']).next()?.trim();\n"
             "    if tag.is_empty() || tag.eq_ignore_ascii_case(\"C\") || tag.eq_ignore_ascii_case(\"POSIX\") {\n"
@@ -66,27 +67,16 @@ modules:
             "    }\n"
             "    match_locale(&primary).unwrap_or(\"en\")\n"
             "}\n"
-            "fn effective_language() -> String {\n"
+            "fn current_language() -> &'static str {\n"
             "    let saved = fs::read_to_string(path()).unwrap_or_default();\n"
-            "    let saved = saved.trim();\n"
-            "    if LANGUAGES.iter().any(|(k, _)| *k == saved) {\n"
-            "        saved.to_string()\n"
-            "    } else {\n"
-            "        system_language().to_string()\n"
-            "    }\n"
-            "}\n"
-            "pub fn tr(s: &str) -> &str {\n"
-            "    static M: OnceLock<Catalog> = OnceLock::new();\n"
-            "    M.get_or_init(|| catalog(&effective_language()))\n"
-            "        .get(s)\n"
-            "        .map_or(s, String::as_str)\n"
+            "    LANGUAGES\n"
+            "        .iter()\n"
+            "        .find(|(code, _)| *code == saved.trim())\n"
+            "        .map_or_else(system_language, |(code, _)| *code)\n"
             "}"
         )
-        old_dlg = "        let current = fs::read_to_string(path()).unwrap_or_default();"
-        new_dlg = "        let current = effective_language();"
-        assert old_tr in src, "tr() target not found in src/i18n.rs"
-        assert old_dlg in src, "language_dialog() target not found in src/i18n.rs"
-        src = src.replace(old_tr, new_tr, 1).replace(old_dlg, new_dlg, 1)
+        assert old_cur in src, "current_language() target not found in src/i18n.rs"
+        src = src.replace(old_cur, new_cur, 1)
         p.write_text(src, encoding="utf-8")
         PY
       - mkdir -p .flatpak-lib
@@ -99,8 +89,8 @@ modules:
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionDocs.png
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-docs/archive/refs/tags/v1.0.0-rc.6.tar.gz
-        sha256: 6409c8e6001acd3b575198988650e7d2c7e71871d3a351ba99ce54524cb0332e
+        url: https://github.com/exo273/helion-docs/archive/refs/tags/v1.0.0-rc.27.tar.gz
+        sha256: e4718aeb39c593fd49a83f4cf4cd289734a3f67d6b46b16b137ff8f2aceb67a9
         x-checker-data:
           type: json
           url: https://api.github.com/repos/exo273/helion-docs/releases

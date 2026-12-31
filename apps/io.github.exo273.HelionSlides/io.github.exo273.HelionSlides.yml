@@ -33,8 +33,8 @@ modules:
             "impl Default for Preferences {\n"
             "    fn default() -> Self {\n"
             "        Self {\n"
-            "            language: \"es\".into(),\n"
-            "            dictionary: \"es_ES\".into(),\n"
+            "            language: \"en\".into(),\n"
+            "            dictionary: \"en_US\".into(),\n"
             "            enabled: true,\n"
             "        }\n"
             "    }\n"
@@ -101,24 +101,8 @@ modules:
             "    }\n"
             "}"
         )
-        old_init = (
-            "pub fn init() {\n"
-            "    let prefs = Preferences::load();\n"
-            "    let code = LANGUAGES\n"
-            "        .iter()\n"
-            "        .find(|(code, _)| *code == prefs.language)\n"
-            "        .unwrap_or(&LANGUAGES[0])\n"
-            "        .0;\n"
-            "    let _ = LOCALE.set((code.into(), catalog(code)));\n"
-            "}\n"
-            "pub fn language() -> &'static str {\n"
-            "    LOCALE.get().map_or(\"es\", |x| &x.0)\n"
-            "}"
-        )
-        new_init = old_init.replace("&LANGUAGES[0]", "&LANGUAGES[1]").replace('map_or("es"', 'map_or("en"')
         assert old_def in src, "Default target not found in src/i18n.rs"
-        assert old_init in src, "init()/language() target not found in src/i18n.rs"
-        src = src.replace(old_def, new_def, 1).replace(old_init, new_init, 1)
+        src = src.replace(old_def, new_def, 1)
         p.write_text(src, encoding="utf-8")
         PY
       - mkdir -p .flatpak-lib
@@ -141,8 +125,8 @@ modules:
       - install -Dm644 io.github.exo273.HelionSlides.xml /app/share/mime/packages/io.github.exo273.HelionSlides.xml
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-slides/archive/refs/tags/v1.0.0-rc.16.tar.gz
-        sha256: ff987ebe1b9a2ea61a19dfab7c98a32fe6595aea28e39e91a6e4dc60ad13657b
+        url: https://github.com/exo273/helion-slides/archive/refs/tags/v1.0.0-rc.27.tar.gz
+        sha256: 5ad77f667319a6720d2fc5e4f478b637cba88c18f78af3cfdfceab9ae03dfad5
         x-checker-data:
           type: json
           url: https://api.github.com/repos/exo273/helion-slides/releases
