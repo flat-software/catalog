@@ -1,9 +1,10 @@
-import {createFileRoute, notFound} from "@tanstack/react-router";
+import {createFileRoute, notFound, redirect} from "@tanstack/react-router";
 import {CatalogView} from "../components/CatalogView";
 import {NotFoundView} from "../components/NotFoundView";
 import {SITE_ORIGIN} from "../data/types";
 import {
   findCategoryBySlug,
+  stripSortFromSearch,
   toCategorySlug,
   validateCatalogSearch,
 } from "../lib/catalogRoutes";
@@ -12,6 +13,16 @@ import {getCatalogIndex} from "../server/catalogFns";
 
 export const Route = createFileRoute("/categories/$category/")({
   validateSearch: validateCatalogSearch,
+  beforeLoad: ({params, search}) => {
+    if (search.sort) {
+      throw redirect({
+        to: "/categories/$category/sort/$sort",
+        params: {category: params.category, sort: search.sort},
+        search: stripSortFromSearch(search),
+        replace: true,
+      });
+    }
+  },
   loader: async ({params}) => {
     const data = await getCatalogIndex();
     const categoryName = findCategoryBySlug(data.categories, params.category);
