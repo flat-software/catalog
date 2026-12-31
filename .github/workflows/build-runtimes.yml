@@ -38,6 +38,11 @@ on:
         required: false
         type: boolean
         default: false
+      publish_from_run_id:
+        description: "Publish already-built ostree-runtime-* artifacts from an existing run ID without rebuilding (requires publish=true)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -113,6 +118,7 @@ jobs:
 
   build-runtime:
     needs: plan
+    if: ${{ inputs.publish_from_run_id == '' }}
     runs-on: ${{ matrix.target.runner }}
     timeout-minutes: 360
     permissions:
@@ -254,7 +260,7 @@ jobs:
 
   publish-runtimes:
     needs: [plan, build-runtime]
-    if: ${{ inputs.publish == true && needs.build-runtime.result == 'success' }}
+    if: ${{ inputs.publish == true && (needs.build-runtime.result == 'success' || (inputs.publish_from_run_id != '' && needs.build-runtime.result == 'skipped')) }}
     permissions:
       contents: read
       actions: read
@@ -340,6 +346,6 @@ jobs:
             --prune-debug \
             --source-generation "$SOURCE_GEN" \
             --source-sha "$SOURCE_SHA" \
-            --stream-github-run-id "${{ github.run_id }}" \
+            --stream-github-run-id "${{ inputs.publish_from_run_id || github.run_id }}" \
             --github-repo "${{ github.repository }}"
           df -h / /hostfs/mnt || df -h

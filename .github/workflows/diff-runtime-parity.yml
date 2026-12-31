@@ -1,0 +1,75 @@
+name: Diff Runtime Parity vs Flathub
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: "Comma-separated Build Runtimes workflow run IDs to compare against live Flathub refs"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diff-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged
+      volumes:
+        - /:/hostfs
+
+    steps:
+      - name: Maximize disk space
+        run: |
+          df -h / /hostfs/mnt || df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h / /hostfs/mnt || df -h
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run Flathub runtime parity diff
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          WORK_ROOT="/hostfs/mnt/flatport-parity"
+          if [ ! -d /hostfs/mnt ] || [ ! -w /hostfs/mnt ]; then
+            WORK_ROOT="/tmp/flatport-parity"
+          fi
+          rm -rf "${WORK_ROOT}"
+          mkdir -p "${WORK_ROOT}"
+
+          python3 runtimes/scripts/diff-flathub-parity.py \
+            --run-ids "${INPUT_RUN_IDS}" \
+            --github-repo "${{ github.repository }}" \
+            --workdir "${WORK_ROOT}" \
+            --out-md parity-report.md \
+            --out-json parity-report.json
+
+          cat parity-report.md >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "${WORK_ROOT}"
+
+      - name: Upload parity report artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: runtime-flathub-parity-report
+          path: |
+            parity-report.md
+            parity-report.json
+          retention-days: 7
