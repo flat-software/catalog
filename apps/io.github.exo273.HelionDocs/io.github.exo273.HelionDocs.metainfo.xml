@@ -35,7 +35,7 @@
     <p xml:lang="zh-Hans">可在本地离线编辑 DOCX 与 ODT 文件，支持样式、表格、分页符、拼写检查与清晰 PDF 导出，并可按需启用 Nextcloud 同步与写作助手。</p>
   </description>
   <screenshots>
-    <screenshot type="default">
+    <screenshot type="default" environment="gnome">
       <caption>Helion Docs light theme showing a formatted report with tables and charts</caption>
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.exo273.HelionDocs/screenshots/editor-light.png</image>
       <caption xml:lang="de">Helion Docs im hellen Design mit formatiertem Bericht, Tabellen und Diagrammen</caption>
@@ -45,7 +45,7 @@
       <caption xml:lang="ko">표와 차트가 포함된 서식 보고서를 보여주는 Helion Docs 라이트 테마</caption>
       <caption xml:lang="zh-Hans">浅色主题下的 Helion Docs，展示含表格与图表的排版报告</caption>
     </screenshot>
-    <screenshot>
+    <screenshot environment="gnome:dark">
       <caption>Helion Docs dark theme with live pagination and styles</caption>
       <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.exo273.HelionDocs/screenshots/editor-dark.png</image>
       <caption xml:lang="de">Helion Docs im dunklen Design mit direkter Seitenansicht und Formatvorlagen</caption>
@@ -57,6 +57,18 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.0.0-rc.38" date="2026-12-31">
+      <url type="details">https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.38</url>
+      <description>
+        <p>Helion Docs 1.0.0-rc.38 improves OpenDocument (ODT) round trips by preserving editable titles inside frames, inline frames in tracked deletions, character borders, vector images with PNG fallbacks, and page-relative box heights, matching all 59 LibreOffice reference pages.</p>
+        <p xml:lang="de">Helion Docs 1.0.0-rc.38 verbessert den OpenDocument-Austausch (ODT) durch den Erhalt bearbeitbarer Titel in Rahmen, eingebetteter Rahmen in nachverfolgten Löschungen, Zeichenrahmen, Vektorbilder mit PNG-Ausweichbildern und seitenrelativer Rahmenhöhen und erreicht eine Übereinstimmung bei allen 59 LibreOffice-Referenzseiten.</p>
+        <p xml:lang="es">Helion Docs 1.0.0-rc.38 mejora la compatibilidad de ida y vuelta con OpenDocument (ODT) al conservar títulos editables dentro de marcos, marcos integrados en eliminaciones registradas, bordes de caracteres, imágenes vectoriales con respaldo PNG y alturas de cuadro relativas a la página, igualando las 59 páginas de referencia de LibreOffice.</p>
+        <p xml:lang="fr">Helion Docs 1.0.0-rc.38 améliore les allers-retours OpenDocument (ODT) en préservant les titres modifiables dans les cadres, les cadres intégrés dans les suppressions suivies, les bordures de caractères, les images vectorielles avec repli PNG et les hauteurs de cadre relatives à la page, avec 59 pages identiques sur 59 références LibreOffice.</p>
+        <p xml:lang="ja">Helion Docs 1.0.0-rc.38 は OpenDocument (ODT) の往復互換性を向上させ、フレーム内の編集可能なタイトル、変更履歴の削除内にあるインラインフレーム、文字枠線、PNG フォールバック付きのベクター画像、ページ基準のボックス高さを保持し、LibreOffice 参照ページ 59 ページすべてで一致します。</p>
+        <p xml:lang="ko">Helion Docs 1.0.0-rc.38은 프레임 내부의 편집 가능한 제목, 변경 추적 삭제 내 인라인 프레임, 문자 테두리, PNG 대체 이미지가 포함된 벡터 이미지, 페이지 기준 상자 높이를 유지하여 OpenDocument(ODT) 왕복 호환성을 개선했으며 LibreOffice 기준 페이지 59쪽 모두와 일치합니다.</p>
+        <p xml:lang="zh-Hans">Helion Docs 1.0.0-rc.38 提升了 OpenDocument (ODT) 往返兼容性，完整保留图文框内可编辑标题、修订删除中的内联图文框、字符边框、带 PNG 回退的矢量图片以及相对页面高度的文本框，在全部 59 页 LibreOffice 参考页面中完全匹配。</p>
+      </description>
+    </release>
     <release version="1.0.0-rc.27" date="2026-12-31">
       <url type="details">https://github.com/exo273/helion-docs/releases/tag/v1.0.0-rc.27</url>
       <description>
