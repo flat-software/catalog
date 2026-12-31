@@ -1,0 +1,44 @@
+{
+  "summary": "Cliente moderno de mensajería Matrix para GNOME con cifrado de extremo a extremo",
+  "description": [
+    "Fractal es una aplicación de mensajería Matrix para GNOME escrita en Rust con GTK4 y Libadwaita. Pensada tanto para charlas privadas cotidianas como para grandes comunidades, su interfaz adaptable se mantiene ágil y cómoda en pantallas panorámicas y compactas por igual.",
+    "Explora salas públicas, solicita acceso a espacios privados y comunícate con formato enriquecido en Markdown y HTML, bloques de código con resaltado de sintaxis, respuestas, reacciones con emojis, confirmaciones de lectura e indicadores de escritura. Comparte archivos, fotos, vídeos, clips de audio y tu ubicación actual directamente en la conversación.",
+    "Protege tus mensajes con cifrado de extremo a extremo integrado, firma cruzada, claves de recuperación de cuenta y verificación de dispositivos mediante códigos QR. Inicia sesión en varias cuentas de Matrix a la vez con contraseña o inicio de sesión único OAuth 2.0 y controla las vistas previas multimedia por sala para mantener tu espacio tranquilo y privado."
+  ],
+  "captions": [
+    "Conversación en una sala de Matrix con fotos integradas, reacciones con emojis y colores de acento de GNOME",
+    "Renderizado enriquecido de HTML y Markdown con listas anidadas, menciones, spoilers y bloques de código",
+    "Vistas previas multimedia difuminadas para mayor privacidad y resumen agrupado de cambios en la sala",
+    "Ajustes de seguridad de la cuenta con identidad criptográfica verificada y recuperación de claves sincronizada"
+  ],
+  "releases": {
+    "14.4": [
+      "• Se integraron actualizaciones de seguridad en las dependencias para mantener la mensajería y el cifrado seguros y estables."
+    ],
+    "14.3": [
+      "• Se actualizaron las dependencias de Rust y Matrix con los últimos parches de seguridad."
+    ],
+    "14.2": [
+      "• Se incorporaron correcciones de seguridad recientes en las dependencias incluidas."
+    ],
+    "14.1": [
+      "• Se corrigió un problema que impedía cambiar el nombre visible en los ajustes de cuenta en algunos servidores Matrix."
+    ],
+    "14": [
+      "• Se añadieron indicadores de salas de llamada en la barra lateral, visualización de llamadas en el historial y avisos de llamadas entrantes.",
+      "• Se mejoró el filtro de salas abriendo el primer resultado con Intro, un estado vacío claro y mayor rapidez en cuentas con muchas salas.",
+      "• Los avisos del servidor y eventos sin descifrar ahora tienen un estilo diferenciado respecto a los mensajes normales.",
+      "• Se simplificó el inicio de sesión único con OAuth 2.0 y se deshabilitó el envío de archivos o ubicación al editar o responder."
+    ],
+    "13": [
+      "• Nuevo reproductor de audio con carga diferida, forma de onda interactiva y reproducción exclusiva de una sola pista a la vez.",
+      "• Al hacer clic en el avatar de quien envía un mensaje ahora se abre directamente su perfil para un uso más ágil.",
+      "• Adopción de las tipografías de documento y monoespaciada de GNOME en los mensajes y migración de la mayoría de las vistas a Blueprint."
+    ],
+    "12": [
+      "• Soporte para solicitar invitaciones a salas y compatibilidad con los niveles de creador de la versión de sala 12 de Matrix.",
+      "• Nueva opción para marcar salas como no leídas, indicadores de actividad en secciones contraídas y mención rápida al pulsar un nombre.",
+      "• Las preferencias de seguridad para ocultar vistas previas multimedia y avatares en invitaciones ahora se sincronizan entre clientes Matrix."
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.gnome.Fractal</id>
+  <launchable type="desktop-id">org.gnome.Fractal.desktop</launchable>
+  <name>Fractal</name>
+  <summary>Modern Matrix messaging client for GNOME with end-to-end encryption</summary>
+  <summary xml:lang="de">Moderner Matrix-Messenger für GNOME mit Ende-zu-Ende-Verschlüsselung</summary>
+  <summary xml:lang="es">Cliente moderno de mensajería Matrix para GNOME con cifrado de extremo a extremo</summary>
+  <summary xml:lang="fr">Client de messagerie Matrix moderne pour GNOME avec chiffrement de bout en bout</summary>
+  <summary xml:lang="ja">エンドツーエンド暗号化対応のモダンな GNOME 向け Matrix メッセンジャー</summary>
+  <summary xml:lang="ko">종단간 암호화를 지원하는 모던 GNOME Matrix 메신저</summary>
+  <summary xml:lang="zh-Hans">支持端到端加密的现代 GNOME Matrix 聊天客户端</summary>
+  <developer id="org.gnome.fractal">
+    <name>The Fractal Team</name>
+  </developer>
+  <project_group>GNOME</project_group>
+  <url type="homepage">https://gitlab.gnome.org/World/fractal</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/World/fractal</url>
+  <url type="bugtracker">https://gitlab.gnome.org/World/fractal/work_items/</url>
+  <url type="translate">https://l10n.gnome.org/module/fractal/</url>
+  <url type="contribute">https://gitlab.gnome.org/World/fractal/-/blob/main/CONTRIBUTING.md</url>
+  <url type="donation">https://www.gnome.org/donate/</url>
+  <url type="contact">https://matrix.to/#/#fractal:gnome.org</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Fractal is a Matrix messaging app for GNOME written in Rust with GTK4 and Libadwaita. Designed for both everyday private conversations and large community rooms, its adaptive layout stays fast and comfortable on widescreen desktops and compact screens alike.</p>
+    <p>Discover public rooms, request invites to gated spaces, and communicate with rich Markdown and HTML formatting, syntax-highlighted code blocks, replies, emoji reactions, read receipts, and typing indicators. Share files, photos, videos, audio clips, and your current location directly inside the timeline.</p>
+    <p>Protect conversations with built-in end-to-end encryption, cross-signing, account recovery keys, and QR code device verification. Sign in to multiple Matrix accounts at once with password or OAuth 2.0 single sign-on, and control media previews per room to keep your feed calm and private.</p>
+    <p xml:lang="de">Fractal ist eine Matrix-Messaging-App für GNOME, geschrieben in Rust mit GTK4 und Libadwaita. Entwickelt für alltägliche Privatgespräche ebenso wie für große Community-Räume, bleibt die anpassungsfähige Oberfläche auf breiten Desktops und kompakten Bildschirmen gleichermaßen schnell und angenehm.</p>
+    <p xml:lang="de">Entdecke öffentliche Räume, bitte um Einladungen in geschlossene Bereiche und schreibe mit reichhaltiger Markdown- und HTML-Formatierung, Codeblöcken mit Syntaxhervorhebung, Antworten, Emoji-Reaktionen, Lesebestätigungen und Tipp-Anzeigen. Teile Dateien, Fotos, Videos, Audioclips und deinen aktuellen Standort direkt im Chatverlauf.</p>
+    <p xml:lang="de">Schütze Unterhaltungen mit integrierter Ende-zu-Ende-Verschlüsselung, gegenseitiger Signierung, Kontowiederherstellungsschlüsseln und Geräteprüfung per QR-Code. Melde dich gleichzeitig bei mehreren Matrix-Konten per Passwort oder OAuth 2.0 Single Sign-On an und steuere Medienvorschauen pro Raum für einen ruhigen, privaten Feed.</p>
+    <p xml:lang="es">Fractal es una aplicación de mensajería Matrix para GNOME escrita en Rust con GTK4 y Libadwaita. Pensada tanto para charlas privadas cotidianas como para grandes comunidades, su interfaz adaptable se mantiene ágil y cómoda en pantallas panorámicas y compactas por igual.</p>
+    <p xml:lang="es">Explora salas públicas, solicita acceso a espacios privados y comunícate con formato enriquecido en Markdown y HTML, bloques de código con resaltado de sintaxis, respuestas, reacciones con emojis, confirmaciones de lectura e indicadores de escritura. Comparte archivos, fotos, vídeos, clips de audio y tu ubicación actual directamente en la conversación.</p>
+    <p xml:lang="es">Protege tus mensajes con cifrado de extremo a extremo integrado, firma cruzada, claves de recuperación de cuenta y verificación de dispositivos mediante códigos QR. Inicia sesión en varias cuentas de Matrix a la vez con contraseña o inicio de sesión único OAuth 2.0 y controla las vistas previas multimedia por sala para mantener tu espacio tranquilo y privado.</p>
+    <p xml:lang="fr">Fractal est une application de messagerie Matrix pour GNOME écrite en Rust avec GTK4 et Libadwaita. Pensée aussi bien pour les échanges privés du quotidien que pour les grands salons communautaires, son interface adaptative reste rapide et agréable sur grand écran comme sur petit format.</p>
+    <p xml:lang="fr">Découvrez des salons publics, demandez à rejoindre des espaces restreints et communiquez grâce à la mise en forme Markdown et HTML, aux blocs de code colorés, aux réponses, aux réactions emoji, aux accusés de lecture et aux indicateurs de saisie. Partagez fichiers, photos, vidéos, extraits audio et votre position actuelle directement dans le fil de discussion.</p>
+    <p xml:lang="fr">Protégez vos conversations grâce au chiffrement de bout en bout intégré, à la signature croisée, aux clés de récupération de compte et à la vérification d'appareils par code QR. Connectez plusieurs comptes Matrix en même temps par mot de passe ou authentification unique OAuth 2.0, et contrôlez l'aperçu des médias salon par salon.</p>
+    <p xml:lang="ja">Fractal は Rust、GTK4、Libadwaita で構築された GNOME 向けの Matrix メッセージングアプリです。日常のプライベートな会話から大規模なコミュニティルームまで快適に扱えるよう設計されており、ワイド画面でもコンパクトな画面でも軽快に動作します。</p>
+    <p xml:lang="ja">公開ルームの検索や招待制ルームへの参加リクエストに対応し、Markdown や HTML によるリッチな装飾、シンタックスハイライト付きコードブロック、返信、絵文字リアクション、既読表示、入力中インジケーターを備えています。ファイル、写真、動画、音声クリップ、現在地の共有もタイムライン上でそのまま行えます。</p>
+    <p xml:lang="ja">標準搭載のエンドツーエンド暗号化、クロスサイニング、アカウント復旧キー、QR コードによるデバイス認証で会話を安全に守ります。パスワードや OAuth 2.0 シングルサインオンで複数の Matrix アカウントへ同時にログインでき、ルームごとにメディアプレビューの表示を制御できます。</p>
+    <p xml:lang="ko">Fractal은 Rust, GTK4, Libadwaita로 제작된 GNOME용 Matrix 메시징 앱입니다. 일상적인 개인 대화부터 대규모 커뮤니티 대화방까지 모두 쾌적하게 다루도록 설계되었으며, 넓은 데스크톱 화면과 작은 화면 모두에서 빠르고 자연스럽게 적응합니다.</p>
+    <p xml:lang="ko">공개 대화방을 탐색하거나 비공개 공간에 초대를 요청하고, 풍부한 Markdown 및 HTML 서식, 문법 강조 코드 블록, 답장, 이모지 반응, 읽음 표시, 입력 중 표시로 소통하세요. 파일, 사진, 동영상, 오디오 클립, 현재 위치도 타임라인에서 바로 공유할 수 있습니다.</p>
+    <p xml:lang="ko">내장된 종단간 암호화, 교차 서명, 계정 복구 키, QR 코드 기기 인증으로 대화를 안전하게 보호합니다. 비밀번호나 OAuth 2.0 통합 로그인으로 여러 Matrix 계정에 동시에 로그인할 수 있으며, 대화방별 미디어 미리보기 설정으로 깔끔하고 안전한 피드를 유지할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Fractal 是采用 Rust、GTK4 与 Libadwaita 打造的 GNOME Matrix 即时通讯应用。无论是日常私聊还是大型开源社区群组，其自适应界面都能在宽屏桌面与紧凑屏幕上保持流畅舒适的体验。</p>
+    <p xml:lang="zh-Hans">支持探索公开聊天室、申请加入受限空间，并使用丰富的 Markdown 与 HTML 排版、语法高亮代码块、消息回复、表情回应、已读回执和输入状态提示顺畅沟通。你可以直接在时间线中分享文件、图片、视频、音频片段以及当前位置。</p>
+    <p xml:lang="zh-Hans">内置端到端加密、交叉签名、账号恢复密钥和二维码设备验证，全面守护对话安全。支持通过密码或 OAuth 2.0 单点登录同时使用多个 Matrix 账号，并可按聊天室控制媒体预览，让聊天界面保持清爽私密。</p>
+  </description>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+    <category>Chat</category>
+  </categories>
+  <keywords>
+    <keyword>Matrix</keyword>
+    <keyword>chat</keyword>
+    <keyword>messaging</keyword>
+    <keyword>encryption</keyword>
+    <keyword>E2EE</keyword>
+    <keyword>decentralized</keyword>
+    <keyword>rooms</keyword>
+    <keyword>GNOME</keyword>
+  </keywords>
+  <provides>
+    <binary>fractal</binary>
+    <mediatype>x-scheme-handler/matrix</mediatype>
+  </provides>
+  <languages>
+    <lang>en</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>fur</lang>
+    <lang>fy</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>kw</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>oc</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sr@latin</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>uz</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <branding>
+    <color type="primary" scheme_preference="light">#bdfbff</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Fractal/screenshots/01-room-chat.png</image>
+      <caption>Matrix room conversation with inline photos, emoji reactions, and adaptive GNOME accent colors</caption>
+      <caption xml:lang="de">Matrix-Raum mit eingebetteten Fotos, Emoji-Reaktionen und anpassungsfähigen GNOME-Akzentfarben</caption>
+      <caption xml:lang="es">Conversación en una sala de Matrix con fotos integradas, reacciones con emojis y colores de acento de GNOME</caption>
+      <caption xml:lang="fr">Conversation dans un salon Matrix avec photos intégrées, réactions emoji et couleurs d'accentuation GNOME</caption>
+      <caption xml:lang="ja">インライン写真、絵文字リアクション、GNOME アクセントカラーを備えた Matrix ルームの会話画面</caption>
+      <caption xml:lang="ko">인라인 사진, 이모지 반응, GNOME 강조 색상이 적용된 Matrix 대화방 화면</caption>
+      <caption xml:lang="zh-Hans">带有内联图片、表情回应与 GNOME 强调色的 Matrix 聊天室界面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Fractal/screenshots/02-rich-formatting.png</image>
+      <caption>Rich HTML and Markdown rendering with nested lists, mention pills, spoilers, and code blocks</caption>
+      <caption xml:lang="de">Darstellung von HTML und Markdown mit verschachtelten Listen, Erwähnungen, Spoilern und Codeblöcken</caption>
+      <caption xml:lang="es">Renderizado enriquecido de HTML y Markdown con listas anidadas, menciones, spoilers y bloques de código</caption>
+      <caption xml:lang="fr">Rendu HTML et Markdown riche avec listes imbriquées, mentions, spoilers et blocs de code</caption>
+      <caption xml:lang="ja">入れ子リスト、メンションピル、ネタバレ折りたたみ、コードブロックを表示するリッチフォーマット画面</caption>
+      <caption xml:lang="ko">중첩 목록, 멘션 배지, 스포일러, 코드 블록을 깔끔하게 표시하는 서식 메시지 화면</caption>
+      <caption xml:lang="zh-Hans">支持嵌套列表、提及标签、折叠剧透与代码块的富文本 HTML 和 Markdown 渲染</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Fractal/screenshots/03-media-previews.png</image>
+      <caption>Privacy-preserving blurhash media previews and grouped room activity summaries</caption>
+      <caption xml:lang="de">Datenschutzfreundliche Blurhash-Medienvorschauen und gruppierte Raumaktivitäten</caption>
+      <caption xml:lang="es">Vistas previas multimedia difuminadas para mayor privacidad y resumen agrupado de cambios en la sala</caption>
+      <caption xml:lang="fr">Aperçus multimédias floutés respectueux de la vie privée et résumé groupé de l'activité du salon</caption>
+      <caption xml:lang="ja">プライバシーを守るぼかしメディアプレビューとまとめられたルーム変更履歴</caption>
+      <caption xml:lang="ko">프라이버시를 보호하는 블러해시 미디어 미리보기와 묶음 처리된 대화방 활동 요약</caption>
+      <caption xml:lang="zh-Hans">保护隐私的模糊占位媒体预览与合并显示的聊天室变更摘要</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.gnome.Fractal/screenshots/04-encryption-security.png</image>
+      <caption>Account security settings with verified cryptographic identity and synchronized key recovery</caption>
+      <caption xml:lang="de">Kontosicherheit mit verifizierter kryptografischer Identität und synchronisierter Schlüsselwiederherstellung</caption>
+      <caption xml:lang="es">Ajustes de seguridad de la cuenta con identidad criptográfica verificada y recuperación de claves sincronizada</caption>
+      <caption xml:lang="fr">Paramètres de sécurité du compte avec identité cryptographique vérifiée et récupération des clés synchronisée</caption>
+      <caption xml:lang="ja">認証済みの暗号化 ID と同期済み鍵リカバリーを管理するアカウントセキュリティ設定</caption>
+      <caption xml:lang="ko">검증된 암호화 신원과 동기화된 계정 복구 키를 확인하는 계정 보안 설정</caption>
+      <caption xml:lang="zh-Hans">展示已验证加密身份与同步密钥恢复状态的账号安全设置</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-audio">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <display_length compare="ge">360</display_length>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="14.4" date="2026-12-21">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/14.4</url>
+      <description>
+        <ul>
+          <li>Bundled upstream dependency security updates to keep Matrix messaging and encryption safe and reliable.</li>
+          <li xml:lang="de">Sicherheitsupdates für zugrunde liegende Abhängigkeiten gebündelt, um Matrix-Nachrichten und Verschlüsselung sicher und zuverlässig zu halten.</li>
+          <li xml:lang="es">Se integraron actualizaciones de seguridad en las dependencias para mantener la mensajería y el cifrado seguros y estables.</li>
+          <li xml:lang="fr">Intégration de correctifs de sécurité dans les dépendances afin de garantir la fiabilité de la messagerie et du chiffrement.</li>
+          <li xml:lang="ja">メッセージングと暗号化を安全かつ安定して維持するため、依存ライブラリのセキュリティ修正を取り込みました。</li>
+          <li xml:lang="ko">Matrix 메시징과 암호화를 안전하고 안정적으로 유지하기 위해 상위 의존성 보안 업데이트를 반영했습니다.</li>
+          <li xml:lang="zh-Hans">集成上游依赖项的最新安全更新，持续保障 Matrix 消息与加密功能的稳定可靠。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14.3" date="2026-10-26">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/14.3</url>
+      <description>
+        <ul>
+          <li>Updated upstream Rust and Matrix dependencies with the latest security fixes.</li>
+          <li xml:lang="de">Rust- und Matrix-Abhängigkeiten auf die neuesten Sicherheitskorrekturen aktualisiert.</li>
+          <li xml:lang="es">Se actualizaron las dependencias de Rust y Matrix con los últimos parches de seguridad.</li>
+          <li xml:lang="fr">Mise à jour des dépendances Rust et Matrix avec les derniers correctifs de sécurité.</li>
+          <li xml:lang="ja">Rust および Matrix 関連の依存パッケージを最新のセキュリティ修正版へ更新しました。</li>
+          <li xml:lang="ko">최신 보안 패치가 포함된 Rust 및 Matrix 의존성으로 업데이트했습니다.</li>
+          <li xml:lang="zh-Hans">更新上游 Rust 与 Matrix 依赖项，纳入最新安全修复。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14.2" date="2026-10-21">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/14.2</url>
+      <description>
+        <ul>
+          <li>Incorporated upstream security fixes across bundled dependencies.</li>
+          <li xml:lang="de">Aktuelle Sicherheitskorrekturen in den enthaltenen Abhängigkeiten integriert.</li>
+          <li xml:lang="es">Se incorporaron correcciones de seguridad recientes en las dependencias incluidas.</li>
+          <li xml:lang="fr">Ajout de plusieurs correctifs de sécurité publiés dans les dépendances embarquées.</li>
+          <li xml:lang="ja">同梱されている依存ライブラリ向けの最新セキュリティ修正を組み込みました。</li>
+          <li xml:lang="ko">번들된 의존성 전반의 최신 보안 수정 사항을 적용했습니다.</li>
+          <li xml:lang="zh-Hans">合并多项上游依赖包发布的安全补丁。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14.1" date="2026-07-19">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/14.1</url>
+      <description>
+        <ul>
+          <li>Fixed a regression preventing display name changes in account settings on some Matrix homeservers.</li>
+          <li xml:lang="de">Fehler behoben, der das Ändern des Anzeigenamens in den Kontoeinstellungen auf einigen Matrix-Servern verhinderte.</li>
+          <li xml:lang="es">Se corrigió un problema que impedía cambiar el nombre visible en los ajustes de cuenta en algunos servidores Matrix.</li>
+          <li xml:lang="fr">Correction d'une régression empêchant de modifier le nom d'affichage dans les paramètres de compte sur certains serveurs Matrix.</li>
+          <li xml:lang="ja">一部の Matrix ホームサーバーでアカウント設定から表示名を変更できなくなっていた不具合を修正しました。</li>
+          <li xml:lang="ko">일부 Matrix 홈서버의 계정 설정에서 표시 이름을 변경할 수 없던 회귀 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了在部分 Matrix 主服务器上无法于账号设置中修改显示名称的回归问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="14" date="2026-06-12">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/14</url>
+      <description>
+        <ul>
+          <li>Added call room indicators in the sidebar, timeline call rendering, and notifications for incoming calls.</li>
+          <li xml:lang="de">Anrufraum-Symbole in der Seitenleiste, Darstellung von Anrufen im Verlauf und Benachrichtigungen bei eingehenden Anrufen hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron indicadores de salas de llamada en la barra lateral, visualización de llamadas en el historial y avisos de llamadas entrantes.</li>
+          <li xml:lang="fr">Ajout d'indicateurs de salons d'appel dans la barre latérale, affichage des appels dans l'historique et notifications d'appels entrants.</li>
+          <li xml:lang="ja">サイドバーに通話ルームのアイコン表示、タイムライン上の通話表示、着信通知を追加しました。</li>
+          <li xml:lang="ko">사이드바 통화방 표시, 타임라인 통화 항목 렌더링, 수신 통화 알림을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在侧边栏新增通话房间图标提示、时间线通话记录显示以及来电通知。</li>
+          <li>Improved sidebar room filtering with Enter-to-open and a clear empty state, alongside faster room list performance for large accounts.</li>
+          <li xml:lang="de">Raumfilter in der Seitenleiste mit direktem Öffnen per Eingabetaste, klarem Leerzustand und schnellerer Raumliste für große Konten verbessert.</li>
+          <li xml:lang="es">Se mejoró el filtro de salas abriendo el primer resultado con Intro, un estado vacío claro y mayor rapidez en cuentas con muchas salas.</li>
+          <li xml:lang="fr">Filtre de salons amélioré avec ouverture par la touche Entrée, état vide clair et liste plus rapide pour les comptes comptant de nombreux salons.</li>
+          <li xml:lang="ja">Enter キーで最初の候補を開けるサイドバー検索、該当なし表示、参加ルームが多いアカウントでのリスト描画性能を改善しました。</li>
+          <li xml:lang="ko">Enter 키로 첫 검색 결과 열기와 빈 상태 안내를 더해 사이드바 방 필터를 개선하고, 대화방이 많은 계정의 목록 성능을 높였습니다.</li>
+          <li xml:lang="zh-Hans">改进侧边栏房间筛选体验，支持回车直达首个匹配房间、展示清晰的空状态，并提升多房间账号的列表性能。</li>
+          <li>Styled system notices and undecryptable events distinctly from regular chat messages.</li>
+          <li xml:lang="de">Systemhinweise und nicht entschlüsselbare Ereignisse optisch klar von regulären Chatnachrichten abgehoben.</li>
+          <li xml:lang="es">Los avisos del servidor y eventos sin descifrar ahora tienen un estilo diferenciado respecto a los mensajes normales.</li>
+          <li xml:lang="fr">Style distinct appliqué aux avis serveur et aux événements impossibles à déchiffrer pour les séparer des messages courants.</li>
+          <li xml:lang="ja">サーバー通知や復号できないイベントを通常のチャットメッセージと見分けやすいスタイルに刷新しました。</li>
+          <li xml:lang="ko">서버 공지와 복호화 불가 이벤트를 일반 채팅 메시지와 시각적으로 구분되도록 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">为无法解密的消息和服务器通知采用独立样式，与普通聊天内容清晰区分。</li>
+          <li>Streamlined single sign-on around OAuth 2.0 and prevented file or location attachments while editing or replying.</li>
+          <li xml:lang="de">Single Sign-On rund um OAuth 2.0 vereinfacht und das Anhängen von Dateien oder Standorten beim Bearbeiten oder Antworten deaktiviert.</li>
+          <li xml:lang="es">Se simplificó el inicio de sesión único con OAuth 2.0 y se deshabilitó el envío de archivos o ubicación al editar o responder.</li>
+          <li xml:lang="fr">Simplification de la connexion unique autour d'OAuth 2.0 et désactivation de l'envoi de fichiers ou de position lors d'une modification ou réponse.</li>
+          <li xml:lang="ja">OAuth 2.0 を中心にシングルサインオンを整理し、編集や返信中のファイルおよび位置情報添付を無効化しました。</li>
+          <li xml:lang="ko">OAuth 2.0 중심으로 통합 로그인을 간소화하고, 메시지 편집이나 답장 중 파일 및 위치 첨부를 비활성화했습니다.</li>
+          <li xml:lang="zh-Hans">围绕 OAuth 2.0 精简单点登录流程，并在编辑或回复消息时禁用文件与位置发送。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="13" date="2025-10-31">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/13</url>
+      <description>
+        <ul>
+          <li>Introduced a new lazy-loading audio player with an interactive seekable waveform and single-stream playback focus.</li>
+          <li xml:lang="de">Neuer Audioplayer mit verzögertem Laden, interaktiver Wellenform und Fokus auf jeweils eine aktive Wiedergabe eingeführt.</li>
+          <li xml:lang="es">Nuevo reproductor de audio con carga diferida, forma de onda interactiva y reproducción exclusiva de una sola pista a la vez.</li>
+          <li xml:lang="fr">Nouveau lecteur audio à chargement différé doté d'une forme d'onde interactive et d'une lecture unique à la fois.</li>
+          <li xml:lang="ja">遅延読み込みと操作可能な波形表示に対応し、同時に 1 つの音声のみを再生する新しいオーディオプレーヤーを導入しました。</li>
+          <li xml:lang="ko">지연 로딩과 탐색 가능한 파형 표시, 단일 오디오 재생 집중 기능을 갖춘 새 오디오 플레이어를 도입했습니다.</li>
+          <li xml:lang="zh-Hans">推出支持按需加载、可拖动波形图以及单音频焦点播放的全新音频播放器。</li>
+          <li>Opened user profiles directly when clicking message sender avatars for a simpler workflow.</li>
+          <li xml:lang="de">Klicks auf Avatare von Absendern öffnen nun direkt das Benutzerprofil für eine einfachere Bedienung.</li>
+          <li xml:lang="es">Al hacer clic en el avatar de quien envía un mensaje ahora se abre directamente su perfil para un uso más ágil.</li>
+          <li xml:lang="fr">Un clic sur l'avatar de l'expéditeur ouvre désormais directement son profil pour une navigation plus directe.</li>
+          <li xml:lang="ja">メッセージ送信者のアバターをクリックした際に直接プロフィールを開くようになり、操作がより簡潔になりました。</li>
+          <li xml:lang="ko">메시지 발신자 아바타를 클릭하면 사용자 프로필이 바로 열리도록 흐름을 단순화했습니다.</li>
+          <li xml:lang="zh-Hans">点击消息发送者头像现在可直接打开用户资料，操作更加简洁直观。</li>
+          <li>Adopted GNOME document and monospace fonts for messages and migrated most UI templates to Blueprint.</li>
+          <li xml:lang="de">GNOME-Dokument- und Monospace-Schriftarten für Nachrichten übernommen und die meisten Oberflächenvorlagen auf Blueprint umgestellt.</li>
+          <li xml:lang="es">Adopción de las tipografías de documento y monoespaciada de GNOME en los mensajes y migración de la mayoría de las vistas a Blueprint.</li>
+          <li xml:lang="fr">Adoption des polices document et à chasse fixe de GNOME dans les messages et migration de la plupart des interfaces vers Blueprint.</li>
+          <li xml:lang="ja">メッセージ表示に GNOME のドキュメントフォントと等幅フォントを採用し、UI テンプレートの多くを Blueprint へ移行しました。</li>
+          <li xml:lang="ko">메시지에 GNOME 문서 및 고정폭 글꼴을 적용하고 대부분의 UI 템플릿을 Blueprint로 전환했습니다.</li>
+          <li xml:lang="zh-Hans">消息界面采用 GNOME 文档字体与等宽字体，并将大部分界面模板迁移至 Blueprint。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="12" date="2025-08-11">
+      <url type="details">https://gitlab.gnome.org/World/fractal/-/releases/12</url>
+      <description>
+        <ul>
+          <li>Added support for requesting room invites (knocking) and Matrix room version 12 creator power levels.</li>
+          <li xml:lang="de">Unterstützung zum Anfordern von Raumeinladungen (Anklopfen) und für Ersteller-Berechtigungen der Matrix-Raumversion 12 hinzugefügt.</li>
+          <li xml:lang="es">Soporte para solicitar invitaciones a salas y compatibilidad con los niveles de creador de la versión de sala 12 de Matrix.</li>
+          <li xml:lang="fr">Prise en charge des demandes d'invitation aux salons et des niveaux de privilèges de créateur de la version de salon 12.</li>
+          <li xml:lang="ja">ルームへの参加招待リクエスト機能と Matrix ルームバージョン 12 の作成者権限レベルに対応しました。</li>
+          <li xml:lang="ko">대화방 초대 요청 기능과 Matrix 방 버전 12 생성자 권한 레벨 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增申请加入房间（敲门）功能，并支持 Matrix 房间版本 12 的创建者权限等级。</li>
+          <li>Added a Mark as Unread room context action, collapsed sidebar activity indicators, and click-to-mention sender names.</li>
+          <li xml:lang="de">Aktion Als ungelesen markieren im Kontextmenü, Aktivitätsanzeigen für eingeklappte Bereiche und Erwähnungen per Klick auf Absendernamen ergänzt.</li>
+          <li xml:lang="es">Nueva opción para marcar salas como no leídas, indicadores de actividad en secciones contraídas y mención rápida al pulsar un nombre.</li>
+          <li xml:lang="fr">Option Marquer comme non lu dans le menu contextuel, indicateurs d'activité sur les sections repliées et mention au clic sur le nom d'un expéditeur.</li>
+          <li xml:lang="ja">コンテキストメニューからの未読マーク、折りたたみ済みセクションの活動表示、送信者名クリックによるメンション挿入を追加しました。</li>
+          <li xml:lang="ko">사이드바 메뉴의 읽지 않음 표시, 접힌 섹션 활동 표시기, 발신자 이름 클릭 멘션 입력을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增侧边栏标记未读操作、折叠分组的未读活动提示，以及点击发送者名称快速提及。</li>
+          <li>Synchronized safety settings for hiding room media previews and invite avatars across Matrix clients.</li>
+          <li xml:lang="de">Sicherheitseinstellungen zum Ausblenden von Medienvorschauen und Einladungs-Avataren werden nun zwischen Matrix-Clients synchronisiert.</li>
+          <li xml:lang="es">Las preferencias de seguridad para ocultar vistas previas multimedia y avatares en invitaciones ahora se sincronizan entre clientes Matrix.</li>
+          <li xml:lang="fr">Synchronisation entre clients Matrix des réglages de sécurité masquant les aperçus médias et les avatars d'invitations.</li>
+          <li xml:lang="ja">ルームのメディアプレビューや招待アバターを非表示にする安全設定を複数の Matrix クライアント間で同期できるようになりました。</li>
+          <li xml:lang="ko">대화방 미디어 미리보기 및 초대 아바타 숨김 안전 설정이 여러 Matrix 클라이언트 간에 동기화되도록 했습니다.</li>
+          <li xml:lang="zh-Hans">隐藏房间媒体预览和隐藏邀请头像的安全偏好设置现可在多个 Matrix 客户端间同步。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

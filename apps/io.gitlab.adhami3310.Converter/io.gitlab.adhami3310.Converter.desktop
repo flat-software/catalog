@@ -1,0 +1,23 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Switcheroo
+GenericName=Image Converter
+Comment=Convert and manipulate images
+Keywords=converter;image;convert;converting;processing;resize;webp;avif;heic;jxl;pdf;
+TryExec=switcheroo
+Exec=switcheroo %U
+Icon=io.gitlab.adhami3310.Converter
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.gitlab.adhami3310.Converter
+DBusActivatable=true
+Categories=GTK;GNOME;Graphics;ImageProcessing;Utility;
+MimeType=image/png;image/jpeg;image/webp;image/svg+xml;image/heic;image/heif;image/bmp;image/avif;image/jxl;image/tiff;application/pdf;image/gif;image/x-icon;image/vnd-ms.dds;
+Actions=new-window;
+X-Purism-FormFactor=Workstation;Mobile;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=switcheroo --new-window
+Icon=window-new

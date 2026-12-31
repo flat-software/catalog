@@ -1,0 +1,35 @@
+{
+  "summary": "Convierte, redimensiona y procesa imágenes por lotes sin conexión",
+  "description": [
+    "Switcheroo hace que convertir y preparar imágenes sea rápido y sencillo. Arrastra archivos a la ventana o pega directamente desde el portapapeles para cambiar entre PNG, JPEG, WebP, AVIF, HEIC, HEIF, JPEG XL, TIFF, BMP, GIF, ICO, DDS, SVG y PDF.",
+    "Ajusta cada exportación con controles de calidad visual, color de fondo personalizado para zonas transparentes, redimensionado por porcentaje o píxeles exactos con bloqueo de proporción y un modo dedicado para pixel art. También puedes eliminar metadatos EXIF antes de compartir y definir los PPP al rasterizar vectores o documentos PDF.",
+    "Convierte una sola foto o procesa carpetas enteras a la vez mediante trabajos paralelos por lotes. Guarda varias imágenes en un archivo ZIP, combínalas en un único PDF multipágina o separa animaciones GIF y WebP en fotogramas individuales, todo por completo sin conexión."
+  ],
+  "captions": [
+    "Convierte una imagen en alta resolución con ajustes de calidad, tamaño y eliminación de metadatos",
+    "Convierte varias imágenes en lote a AVIF y guárdalas en un archivo ZIP en modo oscuro",
+    "Escala pixel art con nitidez y combina varias imágenes en un solo PDF multipágina",
+    "Elige entre 13 formatos de exportación incluidos AVIF, HEIC, JPEG XL, PNG, PDF y WebP"
+  ],
+  "releases": {
+    "2.6.0": [
+      "• Se añadió una opción para eliminar los metadatos EXIF y otros datos incrustados al convertir.",
+      "• Se corrigió un error que hacía que las conversiones por lotes se ejecutaran una por una en lugar de en paralelo.",
+      "• Se actualizaron las dependencias de plataforma y los códecs de imagen."
+    ],
+    "2.5.2": [
+      "• Se corrigió un cierre inesperado al comprobar el aislamiento en sistemas sin entorno de contenedor."
+    ],
+    "2.5.1": [
+      "• Se corrigió una comprobación incorrecta de Ghostscript al convertir archivos PDF."
+    ],
+    "2.5.0": [
+      "• Se actualizaron las bibliotecas del sistema y se simplificaron las dependencias incluidas."
+    ],
+    "2.4.0": [
+      "• Se añadió soporte para imágenes HEIC y HEIF animadas y se evitó crear canales alfa innecesarios.",
+      "• Se mejoraron los nombres de salida por lotes, el control de duplicados y el manejo de archivos no compatibles al soltarlos.",
+      "• Se eliminaron las restricciones de formatos ocultos para facilitar el acceso a todos los tipos admitidos."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "summary": "Moderner Aufgabenmanager mit lokalen Listen sowie Sync für Todoist, Nextcloud und CalDAV",
+  "description": [
+    "Planify ist ein nativer Aufgabenmanager für persönliche Projekte, den Alltag und gemeinsame Aufgaben. Verwalte alles lokal auf deinem Computer oder synchronisiere geräteübergreifend mit Todoist, Nextcloud, Nextcloud Deck und standardkonformen CalDAV-Servern wie Radicale und Baïkal.",
+    "Plane deinen Tag in den klaren Ansichten Heute und Geplant, die deine Desktop-Kalendertermine direkt neben deinen Aufgaben anzeigen. Strukturiere Einträge mit Abschnitten, Unteraufgaben, frei einfärbbaren Labels, Prioritäten und Markdown-Beschreibungen oder wechsle für jedes Projekt zwischen Listen- und Kanban-Ansicht.",
+    "Erfasse Aufgaben schnell mit natürlichsprachlicher Datumserkennung, wiederkehrenden Terminen, Fristen, Dateianhängen und mehreren Erinnerungen pro Aufgabe. Öffne Projekte oder Filter in eigenen Fenstern, verfolge den detaillierten Änderungsverlauf und arbeite offline mit automatischer Synchronisierung nach dem Wiederverbinden weiter."
+  ],
+  "captions": [
+    "Projektlistenansicht mit klappbaren Abschnitten, Fälligkeitsdaten und Seitenleisten-Filtern im hellen Modus",
+    "Kanban-Board und Aufgaben-Inspektor mit Eigenschaften, Labels, Erinnerungen, Unteraufgaben und Anhängen im dunklen Modus",
+    "Heute-Ansicht mit Desktop-Kalenderterminen sowie überfälligen und heutigen Aufgaben",
+    "Geplant-Zeitachse mit kommenden Terminen und Aufgaben sortiert nach Tag und Monat"
+  ],
+  "releases": {
+    "4.22.1": [
+      "• Sortieren von Aufgaben nach Namen bei großen Listen deutlich beschleunigt.",
+      "• Mindestfensterbreite bei großer Schrift beibehalten sowie Menüs, Tooltips und Tastenkürzel verfeinert.",
+      "• Todoist-Synchronisierungsfehler bei Offline-Abschnitten, einklappenden Abschnitten und gelöschten Projekten behoben.",
+      "• Doppelte Erinnerungsregistrierungen in der Datenbank und reine Datumsimporte bei CalDAV-Fristen korrigiert."
+    ],
+    "4.22.0": [
+      "• Mehrfenster-Unterstützung hinzugefügt, damit Heute, Geplant, Filter, Labels und Projekte in eigenen Fenstern geöffnet werden können.",
+      "• Umfangreiche Tastenkürzel für Mehrfachauswahl, Rückgängigmachen beim Löschen und Verschieben von Aufgaben sowie eigene Farben für Projekte, Labels und Abschnitte ergänzt.",
+      "• Synchronisierung von Fristen mit CalDAV und Nextcloud sowie sofortige Live-Aktualisierung für per CLI erstellte Aufgaben eingeführt.",
+      "• Seitenleisten-Filter, Änderungsverlauf-Zeitachse und Erscheinungsbild-Einstellungen neu gestaltet sowie schmale Layouts und Speicherverbrauch verbessert."
+    ],
+    "4.21.3": [
+      "• Ausschließen von Labels im Label-Filter ergänzt sowie Platzierung duplizierter Aufgaben und Datumserkennung verbessert.",
+      "• Datenvermischung beim Wiederherstellen von Sicherungen sowie Abstürze nach dem Zurücksetzen aller Daten behoben.",
+      "• Behoben, dass im Ruhezustand fällig gewordene Erinnerungen nach dem Aufwachen nicht sofort erschienen."
+    ],
+    "4.21.0": [
+      "• Vollständigen Offline-Modus für CalDAV, Nextcloud und Nextcloud Deck sowie Client-Zertifikate (mTLS) hinzugefügt.",
+      "• Dateianhänge werden nun im lokalen App-Speicher gesichert, damit verknüpfte Dateien auch nach dem Verschieben des Originals geöffnet werden können.",
+      "• Sortierung nach Frist, Sammelbearbeitung von Fristen, automatisches Weiterrücken wiederkehrender Fristen und Todoist-Rate-Limit-Pausen eingeführt.",
+      "• Speicherverbrauch in Ansichten, Kalendern und Sicherungen gesenkt und zahlreiche Synchronisierungs- und Oberflächenfehler behoben."
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Fractal
+GenericName=Matrix Messaging Client
+Comment=Chat on Matrix with end-to-end encryption and native GNOME integration
+Keywords=Matrix;matrix.org;chat;messaging;communications;talk;rooms;encrypted;gnome;
+TryExec=fractal
+Exec=fractal %U
+Icon=org.gnome.Fractal
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gnome.Fractal
+X-GNOME-UsesNotifications=true
+DBusActivatable=true
+Categories=GNOME;GTK;Network;InstantMessaging;Chat;
+MimeType=x-scheme-handler/matrix;
+X-Purism-FormFactor=Workstation;Mobile;

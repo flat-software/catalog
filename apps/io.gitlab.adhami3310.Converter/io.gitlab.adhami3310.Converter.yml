@@ -1,0 +1,138 @@
+app-id: io.gitlab.adhami3310.Converter
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: switcheroo
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_NET_OFFLINE: "true"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: mozjpeg
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DENABLE_STATIC=FALSE
+      - -DPNG_SUPPORTED=TRUE
+      - -DWITH_JPEG8=TRUE
+      - -DCMAKE_INSTALL_LIBDIR=/app/lib
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    sources:
+      - type: archive
+        url: https://github.com/mozilla/mozjpeg/archive/refs/tags/v4.1.5.tar.gz
+        sha256: 9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1
+        x-checker-data:
+          type: anitya
+          project-id: 368518
+          stable-only: true
+          url-template: https://github.com/mozilla/mozjpeg/archive/refs/tags/v$version.tar.gz
+
+  - name: ghostscript
+    config-opts:
+      - --disable-cups
+      - --disable-gtk
+      - --without-tesseract
+      - --without-libpaper
+      - --without-pdftoraster
+    make-args:
+      - so
+    make-install-args:
+      - soinstall
+    cleanup:
+      - /bin
+      - /share
+    sources:
+      - type: archive
+        url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz
+        sha256: a5e504299d3a605b86d7306d73f8be37a4531a492de2bccc22f4c3ff3b1c6594
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ArtifexSoftware/ghostpdl-downloads/releases/latest
+          version-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .name | capture("ghostscript-(?<v>[0-9.]+)\\.tar\\.gz").v'
+          url-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .browser_download_url'
+      - type: shell
+        commands:
+          - cp -p /usr/share/automake-*/config.{sub,guess} freetype/builds/unix/
+          - cp -p /usr/share/automake-*/config.{sub,guess} ijs/
+          - cp -p /usr/share/automake-*/config.{sub,guess} jpeg/
+          - cp -p /usr/share/automake-*/config.{sub,guess} libpng/
+          - cp -p /usr/share/automake-*/config.{sub,guess} lcms2mt/
+          - cp -p /usr/share/automake-*/config.{sub,guess} tiff/config/
+          - rm -rf libpng/pngread.c
+
+  - name: magick
+    buildsystem: simple
+    build-commands:
+      - ./configure --prefix=/app --with-heic=yes --with-jxl=yes --with-rsvg=yes --with-gslib=yes
+      - make -j${FLATPAK_BUILDER_N_JOBS}
+      - make install
+    sources:
+      - type: archive
+        url: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-39.tar.gz
+        sha256: 963130f248a8282fc5caa3cb65b1dada8cd6092229b08976839a24c9ee5a5f74
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/ImageMagick/ImageMagick/archive/refs/tags/" + .tag_name + ".tar.gz"'
+
+  - name: switcheroo
+    buildsystem: meson
+    config-opts:
+      - --buildtype=release
+    sources:
+      - type: archive
+        url: https://gitlab.com/-/project/41292464/uploads/a31f472445361fd40b42bf6ec7309ff1/switcheroo-2.6.0.tar.xz
+        sha256: cb1e2c27ebc421bb2823ebed3e135dc84a741921a3b5b6153c4ef7337d353eb6
+        x-checker-data:
+          type: json
+          url: https://gitlab.com/api/v4/projects/adhami3310%2FSwitcheroo/releases
+          version-query: '.[0].tag_name | ltrimstr("v")'
+          url-query: '"https://gitlab.com/-/project/41292464" + (.[0].description | capture("\\((?<p>/uploads/[^)]+\\.tar\\.xz)\\)") | .p)'
+          is-main-source: true
+
+  - name: switcheroo-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/libexec
+      - mv /app/bin/switcheroo /app/libexec/switcheroo
+      - install -Dm755 switcheroo.sh /app/bin/switcheroo
+      - install -Dm644 io.gitlab.adhami3310.Converter.desktop /app/share/applications/io.gitlab.adhami3310.Converter.desktop
+      - install -Dm644 io.gitlab.adhami3310.Converter.metainfo.xml /app/share/metainfo/io.gitlab.adhami3310.Converter.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.gitlab.adhami3310.Converter.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.gitlab.adhami3310.Converter.png
+    sources:
+      - type: file
+        path: switcheroo.sh
+      - type: file
+        path: io.gitlab.adhami3310.Converter.desktop
+      - type: file
+        path: io.gitlab.adhami3310.Converter.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
