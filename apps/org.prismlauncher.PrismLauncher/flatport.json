@@ -1,0 +1,39 @@
+{
+  "id": "org.prismlauncher.PrismLauncher",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.prismlauncher.PrismLauncher.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with sharp display scaling, built-in Java runtime downloads for every Minecraft version, and automatic updates. Keeps your game instances neatly contained while keeping personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit scharfer Darstellung, integrierten Java-Laufzeitdownloads für jede Minecraft-Version und automatischen Updates. Hält deine Spielinstanzen sauber getrennt und persönliche Ordner privat.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido, descargas integradas de Java para cada versión de Minecraft y actualizaciones automáticas. Mantiene tus instancias ordenadas y tus carpetas personales privadas.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage net, le téléchargement intégré de Java pour chaque version de Minecraft et des mises à jour automatiques. Garde vos instances bien isolées et vos dossiers personnels privés.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、鮮明な表示スケーリング、各 Minecraft バージョン向け Java ランタイムの内蔵ダウンロード、自動アップデートに対応します。個人フォルダを守りつつインスタンスを整理できます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 선명한 화면 배율, 모든 Minecraft 버전용 내장 Java 런타임 다운로드, 자동 업데이트를 제공합니다. 개인 폴더를 보호하면서 게임 인스턴스를 깔끔하게 분리해 관리합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持清晰缩放、内置各版本 Minecraft 所需 Java 运行时下载及自动更新。在妥善隔离游戏实例的同时，保护个人文件夹的隐私安全。"
+    },
+    "screenshots": [
+      "screenshots/01-instances-dark.png",
+      "screenshots/02-instances-light.png",
+      "screenshots/03-modpack-browser-dark.png",
+      "screenshots/04-instance-properties-dark.png",
+      "screenshots/05-custom-theme-dark.png"
+    ],
+    "screenshot_upgrade_pending": true
+  }
+}

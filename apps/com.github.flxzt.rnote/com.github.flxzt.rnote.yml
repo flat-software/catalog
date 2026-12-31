@@ -1,0 +1,71 @@
+app-id: com.github.flxzt.rnote
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: rnote
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_NET_OFFLINE: "true"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: rnote
+    buildsystem: meson
+    config-opts:
+      - -Dprofile=default
+      - -Dcli=true
+    sources:
+      - type: archive
+        url: https://github.com/flxzt/rnote/releases/download/v0.14.2/rnote-0.14.2.tar.xz
+        sha256: 2be53f2007944281ea3372248559e9338a0e5af1d64d173819dd4339d58ee210
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/flxzt/rnote/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^rnote-[0-9.]+\\.tar\\.xz$")) | .browser_download_url
+
+  - name: rnote-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/libexec
+      - mv /app/bin/rnote /app/libexec/rnote
+      - install -Dm755 rnote.sh /app/bin/rnote
+      - install -Dm644 com.github.flxzt.rnote.desktop /app/share/applications/com.github.flxzt.rnote.desktop
+      - install -Dm644 com.github.flxzt.rnote.metainfo.xml /app/share/metainfo/com.github.flxzt.rnote.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.github.flxzt.rnote.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.github.flxzt.rnote.png
+    sources:
+      - type: file
+        path: rnote.sh
+      - type: file
+        path: com.github.flxzt.rnote.desktop
+      - type: file
+        path: com.github.flxzt.rnote.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

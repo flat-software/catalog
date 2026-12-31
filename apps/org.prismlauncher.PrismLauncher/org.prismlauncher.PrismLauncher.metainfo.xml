@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismlauncher.PrismLauncher</id>
+  <launchable type="desktop-id">org.prismlauncher.PrismLauncher.desktop</launchable>
+  <name>Prism Launcher</name>
+  <summary>Open-source Minecraft launcher with multi-instance and mod management</summary>
+  <summary xml:lang="de">Open-Source-Minecraft-Launcher mit Instanz- und Mod-Verwaltung</summary>
+  <summary xml:lang="es">Lanzador de Minecraft de código abierto con gestión de instancias y mods</summary>
+  <summary xml:lang="fr">Lanceur Minecraft open source avec gestion d'instances et de mods</summary>
+  <summary xml:lang="ja">複数インスタンスと Mod を管理できるオープンソース Minecraft ランチャー</summary>
+  <summary xml:lang="ko">다중 인스턴스와 모드 관리를 지원하는 오픈소스 Minecraft 런처</summary>
+  <summary xml:lang="zh-Hans">支持多实例与模组管理的开源 Minecraft 启动器</summary>
+  <developer id="org.prismlauncher">
+    <name>Prism Launcher Contributors</name>
+  </developer>
+  <url type="homepage">https://prismlauncher.org/</url>
+  <url type="bugtracker">https://github.com/PrismLauncher/PrismLauncher/issues</url>
+  <url type="vcs-browser">https://github.com/PrismLauncher/PrismLauncher</url>
+  <url type="faq">https://prismlauncher.org/wiki/overview/faq/</url>
+  <url type="help">https://prismlauncher.org/wiki/</url>
+  <url type="donation">https://opencollective.com/prismlauncher</url>
+  <url type="translate">https://github.com/PrismLauncher/Translations</url>
+  <url type="contribute">https://github.com/PrismLauncher/PrismLauncher/blob/develop/CONTRIBUTING.md</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Prism Launcher is a free, open-source launcher for Minecraft built for speed, predictability, and clean organization. Keep separate installations for every Minecraft version, server, or modpack so saves, settings, and mods never conflict with each other.</p>
+    <p>Browse, install, and update modpacks, mods, resource packs, shader packs, and data packs directly from Modrinth, CurseForge, FTB, Technic, and ATLauncher. Easily configure Fabric, NeoForge, Forge, and Quilt loaders, inspect live game logs, manage worlds and screenshots, and tune Java runtimes or GameMode settings per instance.</p>
+    <p xml:lang="de">Prism Launcher ist ein freier Open-Source-Launcher für Minecraft, der auf Geschwindigkeit, Zuverlässigkeit und klare Struktur ausgelegt ist. Verwalte getrennte Installationen für jede Minecraft-Version, jeden Server oder jedes Modpack, damit Spielstände, Einstellungen und Mods sich nie in die Quere kommen.</p>
+    <p xml:lang="de">Durchsuche, installiere und aktualisiere Modpacks, Mods, Ressourcenpakete, Shader und Datenpakete direkt von Modrinth, CurseForge, FTB, Technic und ATLauncher. Richte Fabric, NeoForge, Forge und Quilt mühelos ein, sieh dir Live-Spielprotokolle an, verwalte Welten sowie Screenshots und passe Java-Laufzeiten oder GameMode-Optionen pro Instanz an.</p>
+    <p xml:lang="es">Prism Launcher es un lanzador gratuito y de código abierto para Minecraft diseñado para ofrecer velocidad, fiabilidad y orden. Mantén instalaciones separadas para cada versión de Minecraft, servidor o modpack para que tus mundos, ajustes y mods nunca entren en conflicto.</p>
+    <p xml:lang="es">Explora, instala y actualiza modpacks, mods, paquetes de recursos, shaders y paquetes de datos directamente desde Modrinth, CurseForge, FTB, Technic y ATLauncher. Configura fácilmente Fabric, NeoForge, Forge y Quilt, revisa registros en vivo, gestiona mundos y capturas, y ajusta Java o GameMode por instancia.</p>
+    <p xml:lang="fr">Prism Launcher est un lanceur libre et open source pour Minecraft pensé pour la rapidité, la stabilité et la clarté. Gardez des installations distinctes pour chaque version de Minecraft, serveur ou modpack afin que vos sauvegardes, réglages et mods ne se mélangent jamais.</p>
+    <p xml:lang="fr">Parcourez, installez et mettez à jour modpacks, mods, packs de ressources, shaders et datapacks directement depuis Modrinth, CurseForge, FTB, Technic et ATLauncher. Configurez facilement Fabric, NeoForge, Forge et Quilt, consultez les journaux en direct, gérez vos mondes et captures d'écran, et réglez Java ou GameMode pour chaque instance.</p>
+    <p xml:lang="ja">Prism Launcher は、高速さと安定性、分かりやすい整理を重視した無料のオープンソース Minecraft ランチャーです。Minecraft のバージョン、サーバー、Mod パックごとに独立した環境を分けられるため、ワールドや設定、Mod 同士が競合しません。</p>
+    <p xml:lang="ja">Modrinth、CurseForge、FTB、Technic、ATLauncher から Mod パック、Mod、リソースパック、シェーダーパック、データパックを直接検索して導入・更新できます。Fabric、NeoForge、Forge、Quilt の導入やリアルタイムログ確認、ワールドやスクリーンショット管理、インスタンスごとの Java ランタイムや GameMode 設定にも対応しています。</p>
+    <p xml:lang="ko">Prism Launcher는 속도, 안정성, 깔끔한 구성을 중심으로 만든 무료 오픈소스 Minecraft 런처입니다. Minecraft 버전, 서버, 모드팩마다 독립된 인스턴스를 유지해 월드, 설정, 모드가 서로 충돌하지 않도록 관리할 수 있습니다.</p>
+    <p xml:lang="ko">Modrinth, CurseForge, FTB, Technic, ATLauncher에서 모드팩, 모드, 리소스 팩, 셰이더 팩, 데이터 팩을 바로 탐색해 설치하고 업데이트할 수 있습니다. Fabric, NeoForge, Forge, Quilt 로더 구성, 실시간 게임 로그 확인, 월드 및 스크린샷 관리, 인스턴스별 Java 런타임과 GameMode 설정을 간편하게 제어합니다.</p>
+    <p xml:lang="zh-Hans">Prism Launcher 是一款免费开源的 Minecraft 启动器，专注速度、稳定性与整洁有序的管理体验。你可以为每个 Minecraft 版本、服务器或整合包创建彼此独立的实例，让存档、设置和模组互不干扰。</p>
+    <p xml:lang="zh-Hans">支持直接从 Modrinth、CurseForge、FTB、Technic 和 ATLauncher 浏览、安装与更新整合包、模组、资源包、光影包与数据包。轻松配置 Fabric、NeoForge、Forge 和 Quilt 加载器，查看实时游戏日志，管理世界与截图，并为每个实例微调 Java 运行时或 GameMode 设置。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.prismlauncher.PrismLauncher/screenshots/01-instances-dark.png</image>
+      <caption>Main window in dark mode with grouped vanilla, mod loader, and modpack instances</caption>
+      <caption xml:lang="de">Hauptfenster im dunklen Modus mit gruppierten Vanilla-, Mod-Loader- und Modpack-Instanzen</caption>
+      <caption xml:lang="es">Ventana principal en modo oscuro con instancias agrupadas de Minecraft base, cargadores de mods y modpacks</caption>
+      <caption xml:lang="fr">Fenêtre principale en mode sombre avec des instances groupées vanilla, chargeurs de mods et modpacks</caption>
+      <caption xml:lang="ja">バニラ・Mod ローダー・Mod パックのインスタンスをグループ化したダークモードのメイン画面</caption>
+      <caption xml:lang="ko">바닐라, 모드 로더, 모드팩 인스턴스를 그룹으로 정리한 다크 모드 기본 화면</caption>
+      <caption xml:lang="zh-Hans">深色模式主窗口，分组展示原版、模组加载器与整合包实例</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.prismlauncher.PrismLauncher/screenshots/02-instances-light.png</image>
+      <caption>Main window in light mode with instance groups and quick launch actions</caption>
+      <caption xml:lang="de">Hauptfenster im hellen Modus mit Instanzgruppen und Schnellstart-Aktionen</caption>
+      <caption xml:lang="es">Ventana principal en modo claro con grupos de instancias y acciones de inicio rápido</caption>
+      <caption xml:lang="fr">Fenêtre principale en mode clair avec groupes d'instances et actions de lancement rapide</caption>
+      <caption xml:lang="ja">インスタンスグループとクイック起動操作を備えたライトモードのメイン画面</caption>
+      <caption xml:lang="ko">인스턴스 그룹과 빠른 실행 도구를 표시하는 라이트 모드 기본 화면</caption>
+      <caption xml:lang="zh-Hans">浅色模式主窗口，包含实例分组与快捷启动操作</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.prismlauncher.PrismLauncher/screenshots/03-modpack-browser-dark.png</image>
+      <caption>Built-in modpack browser supporting Modrinth, CurseForge, FTB, Technic, and ATLauncher</caption>
+      <caption xml:lang="de">Integrierter Modpack-Browser mit Unterstützung für Modrinth, CurseForge, FTB, Technic und ATLauncher</caption>
+      <caption xml:lang="es">Navegador integrado de modpacks compatible con Modrinth, CurseForge, FTB, Technic y ATLauncher</caption>
+      <caption xml:lang="fr">Navigateur intégré de modpacks compatible avec Modrinth, CurseForge, FTB, Technic et ATLauncher</caption>
+      <caption xml:lang="ja">Modrinth、CurseForge、FTB、Technic、ATLauncher に対応した内蔵 Mod パックブラウザ</caption>
+      <caption xml:lang="ko">Modrinth, CurseForge, FTB, Technic, ATLauncher를 지원하는 내장 모드팩 브라우저</caption>
+      <caption xml:lang="zh-Hans">内置整合包浏览器，支持 Modrinth、CurseForge、FTB、Technic 和 ATLauncher</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.prismlauncher.PrismLauncher/screenshots/04-instance-properties-dark.png</image>
+      <caption>Instance editor for managing Minecraft versions, mod loaders, mods, resource packs, shaders, and worlds</caption>
+      <caption xml:lang="de">Instanz-Editor zum Verwalten von Minecraft-Versionen, Mod-Loadern, Mods, Ressourcenpaketen, Shadern und Welten</caption>
+      <caption xml:lang="es">Editor de instancias para gestionar versiones de Minecraft, cargadores, mods, paquetes de recursos, shaders y mundos</caption>
+      <caption xml:lang="fr">Éditeur d'instance pour gérer versions de Minecraft, chargeurs, mods, packs de ressources, shaders et mondes</caption>
+      <caption xml:lang="ja">Minecraft バージョン、Mod ローダー、Mod、リソースパック、シェーダー、ワールドを管理するインスタンス設定画面</caption>
+      <caption xml:lang="ko">Minecraft 버전, 모드 로더, 모드, 리소스 팩, 셰이더, 월드를 관리하는 인스턴스 편집 화면</caption>
+      <caption xml:lang="zh-Hans">实例编辑界面，用于管理 Minecraft 版本、加载器、模组、资源包、光影与世界存档</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.prismlauncher.PrismLauncher/screenshots/05-custom-theme-dark.png</image>
+      <caption>Customizable launcher layout with rearrangeable toolbars and dark icon themes</caption>
+      <caption xml:lang="de">Anpassbares Launcher-Layout mit verschiebbaren Werkzeugleisten und dunklen Symbolthemen</caption>
+      <caption xml:lang="es">Diseño personalizable del lanzador con barras de herramientas reordenables y temas de iconos oscuros</caption>
+      <caption xml:lang="fr">Interface personnalisable avec barres d'outils réorganisables et thèmes d'icônes sombres</caption>
+      <caption xml:lang="ja">ツールバーの配置やダークアイコンテーマを自由に調整できるカスタマイズ画面</caption>
+      <caption xml:lang="ko">도구 모음 배치와 다크 아이콘 테마를 원하는 대로 조정할 수 있는 사용자 지정 화면</caption>
+      <caption xml:lang="zh-Hans">可自定义布局与深色图标主题的启动器界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Game</category>
+    <category>ActionGame</category>
+    <category>AdventureGame</category>
+    <category>Simulation</category>
+    <category>PackageManager</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-fantasy">moderate</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <control>gamepad</control>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="12.0.0" date="2026-12-01">
+      <url>https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0</url>
+      <description>
+        <ul>
+          <li>Added instance template folder support and multiple instance directory selection when creating new instances</li>
+          <li xml:lang="de">Unterstützung für einen Instanz-Vorlagenordner sowie Auswahl mehrerer Instanzverzeichnisse beim Erstellen neuer Instanzen hinzugefügt</li>
+          <li xml:lang="es">Se añadió compatibilidad con carpetas de plantilla de instancia y selección de múltiples directorios al crear instancias</li>
+          <li xml:lang="fr">Ajout de la prise en charge d'un dossier modèle d'instance et du choix parmi plusieurs répertoires d'instances à la création</li>
+          <li xml:lang="ja">インスタンステンプレートフォルダ機能と、新規作成時の複数インスタンス保存先ディレクトリ選択を追加</li>
+          <li xml:lang="ko">새 인스턴스 생성 시 인스턴스 템플릿 폴더와 여러 인스턴스 디렉터리 선택 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增实例模板文件夹支持，并允许在创建新实例时选择多个实例目录</li>
+          <li>Added mod update locking, mod dependency tooltips, and confirmation dialogs for modpack updates</li>
+          <li xml:lang="de">Sperren von Mod-Updates, Tooltips für Mod-Abhängigkeiten und Bestätigungsdialoge für Modpack-Updates ergänzt</li>
+          <li xml:lang="es">Se incorporó bloqueo de actualizaciones por mod, descripciones de dependencias y confirmación al actualizar modpacks</li>
+          <li xml:lang="fr">Ajout du verrouillage des mises à jour de mods, des infobulles de dépendances et d'une confirmation lors des mises à jour de modpacks</li>
+          <li xml:lang="ja">個別 Mod の更新ロック、依存関係ツールチップ、Mod パック更新時の確認ダイアログを追加</li>
+          <li xml:lang="ko">개별 모드 업데이트 잠금, 모드 종속성 툴팁, 모드팩 업데이트 확인 대화상자를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增单个模组更新锁定、模组依赖提示以及整合包更新确认对话框</li>
+          <li>Added configurable world tools on the instance toolbar, a restart button, and sorting by total playtime</li>
+          <li xml:lang="de">Konfigurierbare Welt-Werkzeuge in der Instanzleiste, eine Neustart-Schaltfläche und Sortierung nach Gesamtspielzeit hinzugefügt</li>
+          <li xml:lang="es">Se añadieron herramientas de mundo configurables en la barra de instancia, botón de reinicio y ordenación por tiempo jugado</li>
+          <li xml:lang="fr">Ajout d'outils de monde configurables dans la barre d'instance, d'un bouton de redémarrage et du tri par temps de jeu total</li>
+          <li xml:lang="ja">インスタンスツールバーのワールド管理ツール設定、再起動ボタン、合計プレイ時間での並べ替えを追加</li>
+          <li xml:lang="ko">인스턴스 도구 모음의 사용자 지정 월드 도구, 재시작 버튼, 총 플레이 시간 기준 정렬을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在实例工具栏新增可配置的世界工具、重启按钮以及按总游玩时长排序选项</li>
+          <li>Added support for modrinth://modpack links, native SDL toggling, and improved resource pack version display</li>
+          <li xml:lang="de">Unterstützung für modrinth://modpack-Links, natives SDL-Umschalten und verbesserte Versionsanzeige bei Ressourcenpaketen ergänzt</li>
+          <li xml:lang="es">Se añadió soporte para enlaces modrinth://modpack, opción de SDL nativo y mejor visualización de versiones en paquetes de recursos</li>
+          <li xml:lang="fr">Prise en charge des liens modrinth://modpack, option SDL natif et affichage amélioré des versions de packs de ressources</li>
+          <li xml:lang="ja">modrinth://modpack リンク対応、ネイティブ SDL 切り替え、リソースパックのバージョン表示改善を実施</li>
+          <li xml:lang="ko">modrinth://modpack 링크 지원, 네이티브 SDL 전환 옵션, 리소스 팩 버전 표시 개선을 적용했습니다.</li>
+          <li xml:lang="zh-Hans">新增 modrinth://modpack 链接支持、原生 SDL 开关并改进资源包版本显示</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.1.1" date="2026-09-28">
+      <url>https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.1</url>
+      <description>
+        <ul>
+          <li>Fixed a path traversal vulnerability when extracting CurseForge modpack overrides</li>
+          <li xml:lang="de">Path-Traversal-Sicherheitslücke beim Entpacken von CurseForge-Modpack-Overrides behoben</li>
+          <li xml:lang="es">Se corrigió una vulnerabilidad de recorrido de rutas al extraer archivos de reemplazo de modpacks de CurseForge</li>
+          <li xml:lang="fr">Correction d'une faille de traversée de chemin lors de l'extraction des remplacements de modpacks CurseForge</li>
+          <li xml:lang="ja">CurseForge Mod パックの上書きファイル展開時に発生するパストラバーサル脆弱性を修正</li>
+          <li xml:lang="ko">CurseForge 모드팩 덮어쓰기 파일을 압축 해제할 때 발생하던 경로 탐색 보안 취약점을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复解压 CurseForge 整合包覆盖文件时存在的路径遍历安全漏洞</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.1.0" date="2026-09-03">
+      <url>https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.1.0</url>
+      <description>
+        <ul>
+          <li>Added security warnings for untrusted embedded mods when importing Modrinth or CurseForge modpacks</li>
+          <li xml:lang="de">Sicherheitswarnungen für nicht vertrauenswürdige eingebettete Mods beim Importieren von Modrinth- oder CurseForge-Modpacks hinzugefügt</li>
+          <li xml:lang="es">Se añadieron avisos de seguridad para mods incrustados no verificados al importar modpacks de Modrinth o CurseForge</li>
+          <li xml:lang="fr">Ajout d'avertissements de sécurité pour les mods intégrés non fiables lors de l'importation de modpacks Modrinth ou CurseForge</li>
+          <li xml:lang="ja">Modrinth や CurseForge の Mod パック取り込み時に、未検証の同梱 Mod を警告する機能を追加</li>
+          <li xml:lang="ko">Modrinth 또는 CurseForge 모드팩 가져오기 시 신뢰할 수 없는 내장 모드 경고 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在导入 Modrinth 或 CurseForge 整合包时，为未受信任的内嵌模组新增安全警告</li>
+          <li>Reduced excessive configuration writes to eliminate UI freezes when closing settings or launching instances</li>
+          <li xml:lang="de">Übermäßige Konfigurationsschreibvorgänge reduziert, um Hänger beim Schließen der Einstellungen oder Starten von Instanzen zu vermeiden</li>
+          <li xml:lang="es">Se redujeron las escrituras excesivas de configuración para evitar bloqueos al cerrar ajustes o iniciar instancias</li>
+          <li xml:lang="fr">Réduction des écritures excessives de configuration pour supprimer les blocages à la fermeture des paramètres ou au lancement</li>
+          <li xml:lang="ja">設定の過剰な書き込みを抑え、設定画面を閉じる際やインスタンス起動時のフリーズを解消</li>
+          <li xml:lang="ko">과도한 설정 저장 작업을 줄여 설정 창을 닫거나 인스턴스를 실행할 때 발생하던 멈춤 현상을 해결했습니다.</li>
+          <li xml:lang="zh-Hans">减少多余的配置写入操作，消除关闭设置或启动实例时的界面卡顿</li>
+          <li>Improved keyboard tab navigation order, resource hard-link caching, and existing instance shortcut detection</li>
+          <li xml:lang="de">Tab-Reihenfolge der Tastaturnavigation, Hardlink-Caching für Ressourcen und Erkennung bestehender Instanzverknüpfungen verbessert</li>
+          <li xml:lang="es">Se mejoró el orden de navegación con tabulador, la caché de enlaces duros de recursos y la detección de accesos directos</li>
+          <li xml:lang="fr">Amélioration de la navigation au clavier par tabulation, du cache de liens matériels et de la détection des raccourcis existants</li>
+          <li xml:lang="ja">キーボードのタブ移動順、リソースのハードリンクキャッシュ、既存インスタンスショートカット検出を改善</li>
+          <li xml:lang="ko">키보드 탭 이동 순서, 리소스 하드 링크 캐싱, 기존 인스턴스 바로가기 감지 동작을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进键盘 Tab 焦点顺序、资源硬链接缓存及已有实例快捷方式检测</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.0.3" date="2026-07-11">
+      <url>https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.0.3</url>
+      <description>
+        <ul>
+          <li>Updated CurseForge download requests with required API key authentication for CDN downloads</li>
+          <li xml:lang="de">CurseForge-Downloadanfragen um die erforderliche API-Schlüssel-Authentifizierung für CDN-Downloads erweitert</li>
+          <li xml:lang="es">Se actualizaron las descargas de CurseForge con la autenticación de clave API requerida para descargas desde CDN</li>
+          <li xml:lang="fr">Mise à jour des requêtes CurseForge avec l'authentification par clé API requise pour les téléchargements CDN</li>
+          <li xml:lang="ja">CurseForge の CDN ダウンロードに必要な API キー認証をリクエストに追加</li>
+          <li xml:lang="ko">CurseForge CDN 다운로드에 필요한 API 키 인증을 다운로드 요청에 반영했습니다.</li>
+          <li xml:lang="zh-Hans">为 CurseForge CDN 下载请求补充所需的 API 密钥认证</li>
+          <li>Added automatic fallback to offline mode when authentication servers are unavailable</li>
+          <li xml:lang="de">Automatischen Wechsel in den Offline-Modus hinzugefügt, wenn Authentifizierungsserver nicht erreichbar sind</li>
+          <li xml:lang="es">Se añadió el inicio automático en modo sin conexión cuando los servidores de autenticación no están disponibles</li>
+          <li xml:lang="fr">Bascule automatique vers le mode hors ligne lorsque les serveurs d'authentification sont indisponibles</li>
+          <li xml:lang="ja">認証サーバーが利用できない場合にオフラインモードへ自動移行する機能を追加</li>
+          <li xml:lang="ko">인증 서버에 연결할 수 없을 때 오프라인 모드로 자동 전환되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">当认证服务器不可用时自动切换为离线模式启动</li>
+          <li>Improved Modrinth download metadata headers, instance component logging, and account refresh handling</li>
+          <li xml:lang="de">Modrinth-Download-Metadatenheader, Komponentenprotokollierung für Instanzen und Kontenaktualisierung verbessert</li>
+          <li xml:lang="es">Se mejoraron los encabezados de metadatos de Modrinth, el registro de componentes de instancia y la actualización de cuentas</li>
+          <li xml:lang="fr">Amélioration des en-têtes de métadonnées Modrinth, de la journalisation des composants d'instance et du rafraîchissement des comptes</li>
+          <li xml:lang="ja">Modrinth ダウンロードのメタデータヘッダー、インスタンス構成ログ、アカウント更新処理を改善</li>
+          <li xml:lang="ko">Modrinth 다운로드 메타데이터 헤더, 인스턴스 구성 요소 로그 기록, 계정 새로고침 처리를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进 Modrinth 下载元数据请求头、实例组件日志记录与账号刷新逻辑</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>cy</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_AU</lang>
+    <lang>en_CA</lang>
+    <lang>en_GB</lang>
+    <lang>en_NZ</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>ga</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>km</lang>
+    <lang>ko</lang>
+    <lang>lb</lang>
+    <lang>lo</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mk</lang>
+    <lang>mn</lang>
+    <lang>ms</lang>
+    <lang>mt</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

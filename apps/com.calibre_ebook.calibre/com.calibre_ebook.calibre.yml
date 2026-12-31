@@ -1,0 +1,81 @@
+app-id: com.calibre_ebook.calibre
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: calibre
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - '--persist=Calibre Library'
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=QT_QPA_PLATFORM=wayland
+  - --env=QT_QPA_PLATFORMTHEME=xdgdesktopportal
+  - --env=SSL_CERT_DIR=/etc/ssl/certs
+  - --env=OPENSSL_CONF=/dev/null
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: calibre
+    buildsystem: simple
+    build-options:
+      no-debuginfo: true
+      strip: false
+    build-commands:
+      - mkdir -p /app/lib/calibre /app/bin /app/share/applications /app/share/metainfo /app/share/mime/packages
+      - tar --no-same-owner -xJf calibre.txz -C /app/lib/calibre
+      - test -x /app/lib/calibre/calibre
+      - install -Dm755 calibre.sh /app/bin/calibre
+      - |
+        for cmd in ebook-viewer ebook-edit lrfviewer; do
+          test -x "/app/lib/calibre/$cmd"
+          ln -s calibre "/app/bin/$cmd"
+        done
+      - |
+        for cmd in calibre-complete calibre-customize calibre-debug calibre-parallel calibre-server calibre-smtp calibredb ebook-convert ebook-device ebook-meta ebook-polish fetch-ebook-metadata lrf2lrs lrs2lrf markdown-calibre web2disk; do
+          test -x "/app/lib/calibre/$cmd"
+          ln -s "/app/lib/calibre/$cmd" "/app/bin/$cmd"
+        done
+      - install -Dm644 /app/lib/calibre/resources/calibre-mimetypes.xml /app/share/mime/packages/com.calibre_ebook.calibre.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm644 com.calibre_ebook.calibre.desktop /app/share/applications/com.calibre_ebook.calibre.desktop
+      - install -Dm644 com.calibre_ebook.calibre.metainfo.xml /app/share/metainfo/com.calibre_ebook.calibre.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.calibre_ebook.calibre.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.calibre_ebook.calibre.png
+      - /app/bin/calibredb --version
+      - /app/bin/ebook-convert --version
+    sources:
+      - type: file
+        dest-filename: calibre.txz
+        only-arches:
+          - x86_64
+        url: https://github.com/kovidgoyal/calibre/releases/download/v9.21.0/calibre-9.21.0-x86_64.txz
+        sha256: 170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de
+        x-checker-data:
+          type: anitya
+          project-id: 6141
+          url-template: https://github.com/kovidgoyal/calibre/releases/download/v$version/calibre-$version-x86_64.txz
+          is-main-source: true
+      - type: file
+        dest-filename: calibre.txz
+        only-arches:
+          - aarch64
+        url: https://github.com/kovidgoyal/calibre/releases/download/v9.21.0/calibre-9.21.0-arm64.txz
+        sha256: 903d7b97ae6eadb3a052139f12aac5747a2f20a28a0cf5a4c1eb106a1a46c4ba
+        x-checker-data:
+          type: anitya
+          project-id: 6141
+          url-template: https://github.com/kovidgoyal/calibre/releases/download/v$version/calibre-$version-arm64.txz
+      - type: file
+        path: calibre.sh
+      - type: file
+        path: com.calibre_ebook.calibre.desktop
+      - type: file
+        path: com.calibre_ebook.calibre.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

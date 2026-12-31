@@ -1,0 +1,60 @@
+{
+  "id": "org.openttd.OpenTTD",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.openttd.OpenTTD.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with bundled open-source graphics, sound effects, and music so you can play immediately. Keeps your personal folders private and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, inklusive freier Grafik-, Sound- und Musikpakete für den sofortigen Spielstart. Hält deine persönlichen Ordner privat und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con paquetes abiertos de gráficos, sonido y música listos para jugar al instante. Mantiene privadas tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM avec les packs libres de graphismes, sons et musiques pour jouer immédiatement. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Intel、AMD、ARM の各コンピュータ向けにソースからビルドされ、オープンソースの画像・効果音・音楽パック同梱ですぐに遊べます。個人フォルダを守りながら自動で最新状態を保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 오픈소스 그래픽, 효과음, 음악 팩이 포함되어 바로 플레이할 수 있습니다. 개인 폴더를 안전하게 보호하고 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，内置开源画面、音效与音乐资源包，安装后即可畅玩。保护个人文件夹隐私并自动保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png",
+      "screenshots/screenshot5.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit Intel, AMD, or ARM CPU",
+        "cpu_cores": 2,
+        "ram": "512 MB",
+        "ram_gb": 0.5,
+        "gpu": "OpenGL 2.1 GPU or software rendering",
+        "opengl": "2.1",
+        "storage": "300 MB",
+        "storage_gb": 0.3
+      },
+      "recommended": {
+        "cpu": "Quad-core Intel, AMD, or ARM CPU",
+        "cpu_cores": 4,
+        "ram": "2 GB",
+        "ram_gb": 2,
+        "gpu": "OpenGL 3.3 GPU for smooth hardware zoom",
+        "opengl": "3.3",
+        "storage": "1 GB (grows with saves and add-ons)",
+        "storage_gb": 1
+      }
+    }
+  }
+}

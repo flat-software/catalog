@@ -1,0 +1,21 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Rnote
+GenericName=Handwriting and Sketching Notes
+Comment=Sketch, take handwritten notes, and annotate PDFs on an infinite vector canvas
+Keywords=notes;handwriting;sketch;drawing;stylus;tablet;pdf;annotate;whiteboard;vector;rnote;
+TryExec=rnote
+Exec=rnote %U
+Icon=com.github.flxzt.rnote
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.github.flxzt.rnote
+Categories=GNOME;GTK;Graphics;VectorGraphics;Office;Education;
+MimeType=application/rnote;image/svg+xml;image/png;image/jpeg;application/pdf;application/x-xopp;
+Actions=new-window;
+X-Purism-FormFactor=Workstation;Mobile;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=rnote %U

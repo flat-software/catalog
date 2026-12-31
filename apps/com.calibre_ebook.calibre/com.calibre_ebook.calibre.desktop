@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Calibre
+GenericName=E-book Library Manager
+Comment=Manage, read, convert, and edit your e-book library
+Exec=calibre %U
+Icon=com.calibre_ebook.calibre
+Terminal=false
+Categories=Office;Education;
+Keywords=epub;ebook;library;reader;converter;kindle;kobo;pdf;books;
+MimeType=application/epub+zip;application/pdf;application/vnd.amazon.mobi8-ebook;application/vnd.comicbook+zip;application/vnd.comicbook-rar;application/x-cb7;application/x-cbr;application/x-cbz;application/x-chm;application/x-fictionbook+xml;application/x-mobi8-ebook;application/x-mobipocket-ebook;application/x-sony-bbeb;application/x-topaz-ebook;image/vnd.djvu;text/lrs;x-scheme-handler/calibre;
+StartupNotify=true
+StartupWMClass=calibre-gui
+X-GNOME-UsesNotifications=true
+Actions=EbookViewer;EbookEdit;
+
+[Desktop Action EbookViewer]
+Name=E-book Viewer
+Exec=ebook-viewer %U
+
+[Desktop Action EbookEdit]
+Name=E-book Editor
+Exec=ebook-edit %U

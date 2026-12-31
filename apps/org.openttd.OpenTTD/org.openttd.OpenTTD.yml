@@ -1,0 +1,167 @@
+app-id: org.openttd.OpenTTD
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: openttd
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: fluidsynth
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -Denable-alsa=OFF
+      - -Denable-aufile=OFF
+      - -Denable-dbus=OFF
+      - -Denable-jack=OFF
+      - -Denable-ladspa=OFF
+      - -Denable-libinstpatch=OFF
+      - -Denable-network=OFF
+      - -Denable-oss=OFF
+      - -Denable-pipewire=OFF
+      - -Denable-portaudio=OFF
+      - -Denable-pulseaudio=OFF
+      - -Denable-readline=OFF
+      - -Denable-sdl3=OFF
+      - -Denable-systemd=OFF
+    cleanup:
+      - /bin
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /share/man
+      - '*.so'
+    sources:
+      - type: archive
+        url: https://github.com/FluidSynth/fluidsynth/archive/v2.5.7.tar.gz
+        sha256: ce27840221ab00dd59bf27e85ecbba480c6c2a7c9fbec4243658f68f59c07f4a
+        x-checker-data:
+          type: anitya
+          project-id: 822
+          stable-only: true
+          versions:
+            '<': '2.6.0'
+          url-template: https://github.com/FluidSynth/fluidsynth/archive/v$version.tar.gz
+      - type: archive
+        url: https://github.com/kthohr/gcem/archive/012ae73c6d0a2cb09ffe86475f5c6fba3926e200.zip
+        sha256: 28159274c54e9640354852e172d10d88eb159f4e7f2fea42edbcd20105ed3526
+        dest: gcem
+
+  - name: opl3-soundfont
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 OPL-3_FM_128M.sf2 /app/share/soundfonts/OPL-3_FM_128M.sf2
+      - install -Dm644 LICENSE /app/share/licenses/org.openttd.OpenTTD/opl3-soundfont/LICENSE
+      - ln -s /app/share/soundfonts/OPL-3_FM_128M.sf2 /app/share/soundfonts/default.sf2
+    sources:
+      - type: archive
+        url: https://gitlab.com/psi29a/opl3-soundfont/-/archive/1.1/opl3-soundfont-1.1.tar.gz
+        sha256: 990f2a1bc96c77892511e973beb97dc61e6aea9b5ff76af73999816bac7b45a1
+        x-checker-data:
+          type: git
+          tag-pattern: '^([0-9.]+)$'
+          url-template: https://gitlab.com/psi29a/opl3-soundfont/-/archive/$version/opl3-soundfont-$version.tar.gz
+
+  - name: openttd
+    buildsystem: cmake-ninja
+    builddir: true
+    license-files:
+      - COPYING.md
+    config-opts:
+      - -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo
+      - -DCMAKE_INSTALL_BINDIR:STRING=bin
+    post-install:
+      - mv /app/bin/openttd /app/bin/openttd.bin
+      - install -Dm755 ../openttd.sh /app/bin/openttd
+      - rm -f /app/share/applications/openttd.desktop
+      - rm -rf /app/share/icons/hicolor/scalable /app/share/pixmaps
+      - rm -f /app/share/icons/hicolor/*/apps/openttd.*
+      - install -Dm644 ../org.openttd.OpenTTD.desktop /app/share/applications/org.openttd.OpenTTD.desktop
+      - install -Dm644 ../org.openttd.OpenTTD.metainfo.xml /app/share/metainfo/org.openttd.OpenTTD.metainfo.xml
+      - install -Dm644 ../icon256.png /app/share/icons/hicolor/256x256/apps/org.openttd.OpenTTD.png
+      - install -Dm644 ../icon512.png /app/share/icons/hicolor/512x512/apps/org.openttd.OpenTTD.png
+      - install -Dm644 ../app-data.json /app/share/app-data/app-data.json
+    sources:
+      - type: archive
+        url: https://cdn.openttd.org/openttd-releases/16.0/openttd-16.0-source.tar.xz
+        sha256: d4eb1bd9cc1ad433b08c3098e6b45c99651f8c2547fc8c2264648379170df783
+        x-checker-data:
+          type: anitya
+          project-id: 8640
+          stable-only: true
+          url-template: https://cdn.openttd.org/openttd-releases/$version/openttd-$version-source.tar.xz
+          is-main-source: true
+      - type: file
+        path: openttd.sh
+      - type: file
+        path: org.openttd.OpenTTD.desktop
+      - type: file
+        path: org.openttd.OpenTTD.metainfo.xml
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: app-data.json
+
+  - name: openttd-opengfx
+    buildsystem: simple
+    build-commands:
+      - tar -xf opengfx-*.tar && rm opengfx-*.tar
+      - mkdir -p /app/share/games/openttd/baseset
+      - mv opengfx-* /app/share/games/openttd/baseset/opengfx
+    sources:
+      - type: archive
+        url: https://cdn.openttd.org/opengfx-releases/8.0/opengfx-8.0-all.zip
+        sha256: 43a0c1dabf39cb865394f3a6cc36d4da5c10ecfaaf55652043104806810903be
+        x-checker-data:
+          type: anitya
+          project-id: 9200
+          stable-only: true
+          url-template: https://cdn.openttd.org/opengfx-releases/$version/opengfx-$version-all.zip
+
+  - name: openttd-openmsx
+    buildsystem: simple
+    build-commands:
+      - tar -xf openmsx-*.tar && rm openmsx-*.tar
+      - mkdir -p /app/share/games/openttd/baseset
+      - mv openmsx-* /app/share/games/openttd/baseset/openmsx
+    sources:
+      - type: archive
+        url: https://cdn.openttd.org/openmsx-releases/0.4.2/openmsx-0.4.2-all.zip
+        sha256: 5a4277a2e62d87f2952ea5020dc20fb2f6ffafdccf9913fbf35ad45ee30ec762
+        x-checker-data:
+          type: anitya
+          project-id: 88822
+          stable-only: true
+          url-template: https://cdn.openttd.org/openmsx-releases/$version/openmsx-$version-all.zip
+
+  - name: openttd-opensfx
+    buildsystem: simple
+    build-commands:
+      - tar -xf opensfx-*.tar && rm opensfx-*.tar
+      - mkdir -p /app/share/games/openttd/baseset
+      - mv opensfx-* /app/share/games/openttd/baseset/opensfx
+    sources:
+      - type: archive
+        url: https://cdn.openttd.org/opensfx-releases/1.0.3/opensfx-1.0.3-all.zip
+        sha256: e0a218b7dd9438e701503b0f84c25a97c1c11b7c2f025323fb19d6db16ef3759
+        x-checker-data:
+          type: anitya
+          project-id: 88821
+          stable-only: true
+          url-template: https://cdn.openttd.org/opensfx-releases/$version/opensfx-$version-all.zip

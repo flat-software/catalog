@@ -1,0 +1,41 @@
+{
+  "summary": "Aplicación vectorial para notas a mano, bocetos y anotación de PDF",
+  "description": [
+    "Rnote es una aplicación de dibujo vectorial de código abierto diseñada para tomar notas a mano, hacer bocetos y anotar documentos PDF e imágenes. Pensada para tabletas gráficas sensibles a la presión y pantallas táctiles, modela trazos de tinta naturales con una respuesta fluida del lápiz.",
+    "Alterna sin esfuerzo entre páginas fijas, hojas verticales continuas o un lienzo infinito en todas las direcciones. Personaliza colores de papel, renglones, cuadrículas y tramas de puntos, organiza varios cuadernos en pestañas y oculta las barras de herramientas en el modo enfoque para escribir sin distracciones.",
+    "Dibuja formas geométricas precisas o de estilo boceto, inserta texto con formato mediante la herramienta de máquina de escribir, reorganiza trazos con herramientas de selección versátiles e importa o exporta archivos PDF, SVG, PNG, JPEG y Xournal++ completamente sin conexión."
+  ],
+  "captions": [
+    "Lienzo vectorial con notas a mano, bocetos, imágenes y páginas PDF importadas",
+    "Lienzo de cuadrícula oscura con apuntes matemáticos a mano, diagramas y herramientas de selección",
+    "Anotación de un documento PDF con tinta a mano alzada y texto formateado con máquina de escribir",
+    "Modo enfoque sin distracciones mostrando apuntes manuscritos a página completa",
+    "Personalización de formato de página, color de fondo y patrón de cuadrícula en modo oscuro"
+  ],
+  "releases": {
+    "0.14.2": [
+      "• Se corrigió el renderizado de trazos transparentes en el lienzo vectorial.",
+      "• Se solucionó el descentrado del documento y los saltos de la vista al acercar el zoom.",
+      "• Se corrigieron el zoom táctil con pellizco y el gesto Alt+Mayús+arrastrar."
+    ],
+    "0.14.1": [
+      "• Se actualizó el icono de la aplicación a un estilo de cuaderno más limpio y coherente.",
+      "• Se corrigió la detección errónea de archivos como eliminados justo después de guardar.",
+      "• Se solucionaron el desplazamiento involuntario al pellizcar para hacer zoom, Ctrl+rueda con Bloq Mayús activo y el ajuste a la cuadrícula en todos los patrones."
+    ],
+    "0.14.0": [
+      "• Se migró el renderizado de PDF al motor hayro en Rust puro para resolver errores de visualización de PDF.",
+      "• Se añadieron guardado atómico de archivos, importación de texto de Xournal++, atajos de formato de texto y creación de documentos desde CLI.",
+      "• Se integró rnote-cli junto a la aplicación de escritorio y se mejoraron el enfoque de diálogos, el selector de archivos y la generación de miniaturas."
+    ],
+    "0.13.1": [
+      "• Se corrigieron fallos ocasionales al importar documentos PDF.",
+      "• Se restauraron los atajos de teclado faltantes para el estilo de lápiz."
+    ],
+    "0.13.0": [
+      "• Se añadió guardado y restauración de ajustes preestablecidos del motor junto con nuevas opciones de estilo y resaltado de formas.",
+      "• Se mejoraron el ajuste de posición de formas, el enfoque de ventana al abrir archivos y el orden y renombrado en el explorador de archivos.",
+      "• Se corrigieron casos límite al guardar archivos, indicadores de progreso al cancelar importaciones y fallos en importaciones Xournal++."
+    ]
+  }
+}

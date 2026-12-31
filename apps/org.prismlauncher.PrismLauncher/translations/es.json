@@ -1,0 +1,35 @@
+{
+  "summary": "Lanzador de Minecraft de código abierto con gestión de instancias y mods",
+  "description": [
+    "Prism Launcher es un lanzador gratuito y de código abierto para Minecraft diseñado para ofrecer velocidad, fiabilidad y orden. Mantén instalaciones separadas para cada versión de Minecraft, servidor o modpack para que tus mundos, ajustes y mods nunca entren en conflicto.",
+    "Explora, instala y actualiza modpacks, mods, paquetes de recursos, shaders y paquetes de datos directamente desde Modrinth, CurseForge, FTB, Technic y ATLauncher. Configura fácilmente Fabric, NeoForge, Forge y Quilt, revisa registros en vivo, gestiona mundos y capturas, y ajusta Java o GameMode por instancia."
+  ],
+  "captions": [
+    "Ventana principal en modo oscuro con instancias agrupadas de Minecraft base, cargadores de mods y modpacks",
+    "Ventana principal en modo claro con grupos de instancias y acciones de inicio rápido",
+    "Navegador integrado de modpacks compatible con Modrinth, CurseForge, FTB, Technic y ATLauncher",
+    "Editor de instancias para gestionar versiones de Minecraft, cargadores, mods, paquetes de recursos, shaders y mundos",
+    "Diseño personalizable del lanzador con barras de herramientas reordenables y temas de iconos oscuros"
+  ],
+  "releases": {
+    "12.0.0": [
+      "• Se añadió compatibilidad con carpetas de plantilla de instancia y selección de múltiples directorios al crear instancias",
+      "• Se incorporó bloqueo de actualizaciones por mod, descripciones de dependencias y confirmación al actualizar modpacks",
+      "• Se añadieron herramientas de mundo configurables en la barra de instancia, botón de reinicio y ordenación por tiempo jugado",
+      "• Se añadió soporte para enlaces modrinth://modpack, opción de SDL nativo y mejor visualización de versiones en paquetes de recursos"
+    ],
+    "11.1.1": [
+      "• Se corrigió una vulnerabilidad de recorrido de rutas al extraer archivos de reemplazo de modpacks de CurseForge"
+    ],
+    "11.1.0": [
+      "• Se añadieron avisos de seguridad para mods incrustados no verificados al importar modpacks de Modrinth o CurseForge",
+      "• Se redujeron las escrituras excesivas de configuración para evitar bloqueos al cerrar ajustes o iniciar instancias",
+      "• Se mejoró el orden de navegación con tabulador, la caché de enlaces duros de recursos y la detección de accesos directos"
+    ],
+    "11.0.3": [
+      "• Se actualizaron las descargas de CurseForge con la autenticación de clave API requerida para descargas desde CDN",
+      "• Se añadió el inicio automático en modo sin conexión cuando los servidores de autenticación no están disponibles",
+      "• Se mejoraron los encabezados de metadatos de Modrinth, el registro de componentes de instancia y la actualización de cuentas"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "summary": "Open-Source-Minecraft-Launcher mit Instanz- und Mod-Verwaltung",
+  "description": [
+    "Prism Launcher ist ein freier Open-Source-Launcher für Minecraft, der auf Geschwindigkeit, Zuverlässigkeit und klare Struktur ausgelegt ist. Verwalte getrennte Installationen für jede Minecraft-Version, jeden Server oder jedes Modpack, damit Spielstände, Einstellungen und Mods sich nie in die Quere kommen.",
+    "Durchsuche, installiere und aktualisiere Modpacks, Mods, Ressourcenpakete, Shader und Datenpakete direkt von Modrinth, CurseForge, FTB, Technic und ATLauncher. Richte Fabric, NeoForge, Forge und Quilt mühelos ein, sieh dir Live-Spielprotokolle an, verwalte Welten sowie Screenshots und passe Java-Laufzeiten oder GameMode-Optionen pro Instanz an."
+  ],
+  "captions": [
+    "Hauptfenster im dunklen Modus mit gruppierten Vanilla-, Mod-Loader- und Modpack-Instanzen",
+    "Hauptfenster im hellen Modus mit Instanzgruppen und Schnellstart-Aktionen",
+    "Integrierter Modpack-Browser mit Unterstützung für Modrinth, CurseForge, FTB, Technic und ATLauncher",
+    "Instanz-Editor zum Verwalten von Minecraft-Versionen, Mod-Loadern, Mods, Ressourcenpaketen, Shadern und Welten",
+    "Anpassbares Launcher-Layout mit verschiebbaren Werkzeugleisten und dunklen Symbolthemen"
+  ],
+  "releases": {
+    "12.0.0": [
+      "• Unterstützung für einen Instanz-Vorlagenordner sowie Auswahl mehrerer Instanzverzeichnisse beim Erstellen neuer Instanzen hinzugefügt",
+      "• Sperren von Mod-Updates, Tooltips für Mod-Abhängigkeiten und Bestätigungsdialoge für Modpack-Updates ergänzt",
+      "• Konfigurierbare Welt-Werkzeuge in der Instanzleiste, eine Neustart-Schaltfläche und Sortierung nach Gesamtspielzeit hinzugefügt",
+      "• Unterstützung für modrinth://modpack-Links, natives SDL-Umschalten und verbesserte Versionsanzeige bei Ressourcenpaketen ergänzt"
+    ],
+    "11.1.1": [
+      "• Path-Traversal-Sicherheitslücke beim Entpacken von CurseForge-Modpack-Overrides behoben"
+    ],
+    "11.1.0": [
+      "• Sicherheitswarnungen für nicht vertrauenswürdige eingebettete Mods beim Importieren von Modrinth- oder CurseForge-Modpacks hinzugefügt",
+      "• Übermäßige Konfigurationsschreibvorgänge reduziert, um Hänger beim Schließen der Einstellungen oder Starten von Instanzen zu vermeiden",
+      "• Tab-Reihenfolge der Tastaturnavigation, Hardlink-Caching für Ressourcen und Erkennung bestehender Instanzverknüpfungen verbessert"
+    ],
+    "11.0.3": [
+      "• CurseForge-Downloadanfragen um die erforderliche API-Schlüssel-Authentifizierung für CDN-Downloads erweitert",
+      "• Automatischen Wechsel in den Offline-Modus hinzugefügt, wenn Authentifizierungsserver nicht erreichbar sind",
+      "• Modrinth-Download-Metadatenheader, Komponentenprotokollierung für Instanzen und Kontenaktualisierung verbessert"
+    ]
+  }
+}
