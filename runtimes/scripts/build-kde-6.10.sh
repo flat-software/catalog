@@ -226,6 +226,7 @@ flatpak-builder \
   --install-deps-from="${DEPS_REMOTE}" \
   --arch="${ARCH}" \
   --disable-rofiles-fuse \
+  --disable-cache \
   --force-clean \
   --ccache \
   --delete-build-dirs \
