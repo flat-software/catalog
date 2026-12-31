@@ -33,6 +33,29 @@ FORBIDDEN_CAPTION_RE = re.compile(
 VALID_APPSTREAM_VIDEO_CONTAINERS = {"webm", "matroska"}
 VALID_APPSTREAM_VIDEO_CODECS = {"vp9", "av1"}
 
+SANDBOX_PERMISSION_PREFIX = "--metadata=X-Sandbox-Permissions="
+ALLOWED_SANDBOX_PERMISSION_KEYS = frozenset({"microphone", "camera", "files", "notifications", "location"})
+VALID_SANDBOX_PERMISSION_LOCALES = frozenset({"de", "es", "fr", "it", "ja", "ko", "pt_BR", "zh_CN", "zh_TW"})
+REQUIRED_CATALOG_SANDBOX_LOCALES = ("de", "es", "fr", "ja", "ko", "zh_CN")
+MAX_SANDBOX_PERMISSION_REASON_LEN = 120
+SANDBOX_PERMISSION_KEY_RE = re.compile(r"^([a-z][a-z0-9_-]*)(?:\[([^\]]*)\])?$")
+SANDBOX_PERMISSION_FORBIDDEN_CHARS = frozenset({";", "\uff1b", "\u2014"})
+SANDBOX_PERMISSION_BIDI_CHARS = frozenset({
+    "\u061c",
+    "\u200e",
+    "\u200f",
+    "\u202a",
+    "\u202b",
+    "\u202c",
+    "\u202d",
+    "\u202e",
+    "\u2066",
+    "\u2067",
+    "\u2068",
+    "\u2069",
+})
+SANDBOX_PERMISSION_BAD_PHRASING_RE = re.compile(r"^\s*this\s+app\s+(?:needs|requires)\b", re.IGNORECASE)
+
 
 def is_valid_https_url(value: object) -> bool:
     return (
@@ -145,6 +168,204 @@ FORBIDDEN_FINISH_ARGS = [
     (re.compile(r"--own-name=org\.mpris\.MediaPlayer2\.\*$"), "wildcard MPRIS ownership is not allowed; declare a single bus name"),
     (re.compile(r"--own-name=org\.kde\.\*$"), "wildcard org.kde.* ownership is not allowed"),
 ]
+
+
+def _parse_yaml_scalar(raw: str) -> str:
+    """Parse a single-line YAML scalar (plain, single-quoted, or double-quoted)."""
+    s = raw.strip()
+    if not s:
+        return ""
+    if s[0] == "'":
+        i = 1
+        chars: list[str] = []
+        while i < len(s):
+            if s[i] == "'":
+                if i + 1 < len(s) and s[i + 1] == "'":
+                    chars.append("'")
+                    i += 2
+                    continue
+                return "".join(chars)
+            chars.append(s[i])
+            i += 1
+        return "".join(chars)
+    if s[0] == '"':
+        i = 1
+        escaped = False
+        while i < len(s):
+            ch = s[i]
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                try:
+                    return json.loads(s[: i + 1])
+                except json.JSONDecodeError:
+                    return s[1:i]
+            i += 1
+        return s[1:]
+    comment_match = re.search(r"\s+#", s)
+    if comment_match:
+        s = s[: comment_match.start()]
+    return s.strip()
+
+
+def extract_manifest_finish_args(manifest_text: str) -> list[str]:
+    """Extract finish-args entries from a Flatpak YAML or JSON manifest."""
+    stripped = manifest_text.lstrip()
+    if stripped.startswith("{"):
+        try:
+            data = json.loads(manifest_text)
+            return [x for x in (data.get("finish-args") or []) if isinstance(x, str)]
+        except json.JSONDecodeError:
+            return []
+
+    args: list[str] = []
+    in_finish = False
+    finish_indent = -1
+    for raw_line in manifest_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        line = raw_line.strip()
+        if re.match(r"^finish-args\s*:", line):
+            in_finish = True
+            finish_indent = indent
+            continue
+        if in_finish:
+            if indent <= finish_indent and not line.startswith("-"):
+                in_finish = False
+                continue
+            if line.startswith("- "):
+                val = _parse_yaml_scalar(line[2:])
+                if val:
+                    args.append(val)
+            elif line != "-" and args and indent > finish_indent:
+                args[-1] = f"{args[-1]}\n{line}"
+    return args
+
+
+def validate_sandbox_permissions(
+    app_id: str,
+    finish_args: list[str],
+    disclosures: set[str],
+) -> list[str]:
+    """Validate --metadata=X-Sandbox-Permissions=... finish-args entries."""
+    errors: list[str] = []
+    seen_raw_keys: set[str] = set()
+    base_present: set[str] = set()
+    locales_by_base: dict[str, set[str]] = {}
+    declared_bases: set[str] = set()
+
+    for arg in finish_args:
+        if not arg.lower().startswith("--metadata=x-sandbox-permissions"):
+            continue
+        if not arg.startswith(SANDBOX_PERMISSION_PREFIX):
+            errors.append(
+                f"{app_id}: malformed X-Sandbox-Permissions metadata finish-arg {arg!r} "
+                f"(expected {SANDBOX_PERMISSION_PREFIX}<key>=<reason>)"
+            )
+            continue
+
+        payload = arg[len(SANDBOX_PERMISSION_PREFIX) :]
+        raw_key, sep, reason = payload.partition("=")
+        if not sep or not raw_key:
+            errors.append(
+                f"{app_id}: malformed X-Sandbox-Permissions entry {arg!r} "
+                f"(expected <key>=<reason>)"
+            )
+            continue
+
+        if raw_key in seen_raw_keys:
+            errors.append(f"{app_id}: duplicate X-Sandbox-Permissions key {raw_key!r}")
+            continue
+        seen_raw_keys.add(raw_key)
+
+        key_match = SANDBOX_PERMISSION_KEY_RE.match(raw_key)
+        if not key_match:
+            errors.append(
+                f"{app_id}: invalid X-Sandbox-Permissions key {raw_key!r} "
+                f"(expected <permission> or <permission>[<locale>])"
+            )
+            continue
+
+        base_key, locale = key_match.group(1), key_match.group(2)
+        if base_key not in ALLOWED_SANDBOX_PERMISSION_KEYS:
+            errors.append(
+                f"{app_id}: unsupported X-Sandbox-Permissions key {base_key!r} "
+                f"(allowed: {', '.join(sorted(ALLOWED_SANDBOX_PERMISSION_KEYS))})"
+            )
+            continue
+
+        declared_bases.add(base_key)
+        if locale is None:
+            base_present.add(base_key)
+        else:
+            if locale not in VALID_SANDBOX_PERMISSION_LOCALES:
+                errors.append(
+                    f"{app_id}: invalid X-Sandbox-Permissions locale {locale!r} in {raw_key!r} "
+                    f"(allowed key-file locale tags: {', '.join(sorted(VALID_SANDBOX_PERMISSION_LOCALES))})"
+                )
+            else:
+                locales_by_base.setdefault(base_key, set()).add(locale)
+
+        if not reason or not reason.strip():
+            errors.append(f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must be non-empty")
+            continue
+        if reason != reason.strip():
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must not have leading or trailing whitespace"
+            )
+        if len(reason) > MAX_SANDBOX_PERMISSION_REASON_LEN:
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason exceeds "
+                f"{MAX_SANDBOX_PERMISSION_REASON_LEN} characters ({len(reason)})"
+            )
+        if any(ord(ch) <= 0x1F or ord(ch) == 0x7F for ch in reason):
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must be single-line with no control characters"
+            )
+        if any(ch in SANDBOX_PERMISSION_BIDI_CHARS for ch in reason):
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must not contain Unicode bidi control characters"
+            )
+        if any(ch in SANDBOX_PERMISSION_FORBIDDEN_CHARS for ch in reason):
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must not contain semicolons or em-dashes"
+            )
+        if SANDBOX_PERMISSION_BAD_PHRASING_RE.match(reason):
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions[{raw_key}] reason must describe what it is for, "
+                f"not start with 'This app needs'"
+            )
+
+    for base_key in sorted(declared_bases):
+        if base_key not in base_present:
+            errors.append(
+                f"{app_id}: X-Sandbox-Permissions has localized entries for {base_key!r} "
+                f"but is missing the base English key {base_key!r}"
+            )
+        if base_key in ("microphone", "camera"):
+            present_locales = locales_by_base.get(base_key, set())
+            missing_locales = [loc for loc in REQUIRED_CATALOG_SANDBOX_LOCALES if loc not in present_locales]
+            if missing_locales:
+                errors.append(
+                    f"{app_id}: X-Sandbox-Permissions {base_key!r} is missing required catalog locale(s): "
+                    f"{', '.join(missing_locales)}"
+                )
+
+    if "microphone" in declared_bases and "--socket=pulseaudio" not in finish_args:
+        errors.append(
+            f"{app_id}: X-Sandbox-Permissions declares 'microphone' but finish-args is missing --socket=pulseaudio"
+        )
+
+    if "direct-camera-v4l2" in disclosures and "camera" not in declared_bases:
+        errors.append(
+            f"{app_id}: validation.disclosures includes 'direct-camera-v4l2' so finish-args must declare "
+            f"X-Sandbox-Permissions camera reason"
+        )
+
+    return errors
 
 
 def validate_screenshot_environment(raw_env: str) -> str | None:
@@ -379,6 +600,9 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                             f"{app_id}: --talk-name=org.freedesktop.Flatpak must be flagged with "
                             f"validation.sandbox='disclosed' and 'host-command-access' in disclosures"
                         )
+        finish_args = extract_manifest_finish_args(manifest_text)
+        discs = set(val.get("disclosures") or []) if isinstance(val, dict) else set()
+        errors.extend(validate_sandbox_permissions(app_id, finish_args, discs))
         # Electron apps shipping app.asar must strip app-update.yml to disable electron-updater
         combined_build_text = manifest_text
         apply_extra_path = app_dir / "apply_extra.sh"

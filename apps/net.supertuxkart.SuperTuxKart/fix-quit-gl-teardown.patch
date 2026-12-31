@@ -1,0 +1,30 @@
+diff --git a/lib/irrlicht/source/Irrlicht/CIrrDeviceSDL.cpp b/lib/irrlicht/source/Irrlicht/CIrrDeviceSDL.cpp
+--- a/lib/irrlicht/source/Irrlicht/CIrrDeviceSDL.cpp
++++ b/lib/irrlicht/source/Irrlicht/CIrrDeviceSDL.cpp
+@@ -19,6 +19,8 @@
+ #include "SIrrCreationParameters.h"
+ #include "COpenGLExtensionHandler.h"
+ #include "COGLES2Driver.h"
++#include "IGUIEnvironment.h"
++#include "ISceneManager.h"
+ 
+ #include "guiengine/engine.hpp"
+ #include "ge_main.hpp"
+@@ -210,6 +212,17 @@ CIrrDeviceSDL::CIrrDeviceSDL(const SIrrlichtCreationParameters& param)
+ //! destructor
+ CIrrDeviceSDL::~CIrrDeviceSDL()
+ {
++	// Must free OpenGL textures and meshes before destroying context, so can't wait for stub destructor
++	if (GUIEnvironment)
++	{
++		GUIEnvironment->drop();
++		GUIEnvironment = NULL;
++	}
++	if (SceneManager)
++	{
++		SceneManager->drop();
++		SceneManager = NULL;
++	}
+ 	if (VideoDriver)
+ 	{
+ 		// Irrlicht calls gl function when quiting, but SDL has dropped its context, manually clear the loaded GL functions

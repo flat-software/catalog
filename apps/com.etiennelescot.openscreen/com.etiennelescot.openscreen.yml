@@ -20,6 +20,20 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=To record microphone narration during screen captures
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare bei Bildschirmaufnahmen aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar narración por micrófono al capturar la pantalla
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer une narration au micro pendant la capture
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=画面録画中にマイクのナレーションを録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=화면 녹화 중 마이크 내레이션을 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在录屏时录制麦克风旁白
+  - --metadata=X-Sandbox-Permissions=camera=To add a live webcam overlay to screen recordings
+  - --metadata=X-Sandbox-Permissions=camera[de]=Um ein Live-Webcam-Overlay zu Bildschirmaufnahmen hinzuzufügen
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para añadir una cámara web en directo a tus grabaciones
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour incruster votre webcam en direct sur les captures d'écran
+  - --metadata=X-Sandbox-Permissions=camera[ja]=画面録画にライブWebカメラ映像を重ねるため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=화면 녹화에 실시간 웹캠 오버레이를 추가하기 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于在录屏中添加实时摄像头画中画
 
 modules:
   - name: patchelf

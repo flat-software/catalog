@@ -17,6 +17,13 @@ finish-args:
   - --env=FREI0R_PATH=/app/lib/frei0r-1
   - --env=LADSPA_PATH=/app/extensions/Plugins/ladspa:/app/lib/ladspa
   - --env=PACKAGE_TYPE=flatpak
+  - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers for video timelines
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare für Videoprojekte aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off en tus proyectos de vídeo
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off dans vos montages vidéo
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=動画タイムラインのナレーションを録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=동영상 타임라인에 내레이션을 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于为视频时间轴录制旁白
 
 add-extensions:
   org.freedesktop.LinuxAudio.Plugins:

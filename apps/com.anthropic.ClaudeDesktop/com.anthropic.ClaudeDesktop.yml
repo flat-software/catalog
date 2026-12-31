@@ -20,6 +20,13 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For voice mode and spoken dictation
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für den Sprachmodus und Sprachdiktate
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para el modo de voz y el dictado hablado
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour le mode vocal et la dictée vocale
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=音声モードや音声入力によるディクテーションのため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 모드와 음성 받아쓰기를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音模式和语音听写输入
 
 modules:
   - name: claude-desktop

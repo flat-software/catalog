@@ -1,6 +1,12 @@
 name: Build & Publish (OSTree)
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "apps/**"
+      - "shared/**"
   push:
     branches:
       - main
@@ -61,6 +67,8 @@ jobs:
             else
               PLAN=$(python3 tools/changed-apps.py --all)
             fi
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            PLAN=$(python3 tools/changed-apps.py --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}")
           else
             PLAN=$(python3 tools/changed-apps.py --base "${{ github.event.before }}" --head "${{ github.sha }}")
           fi
@@ -138,6 +146,7 @@ jobs:
         run: tar -cf "${{ matrix.app.artifact_name }}.tar" repo
 
       - name: Attest SLSA build provenance
+        if: github.event_name != 'pull_request'
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: "${{ matrix.app.artifact_name }}.tar"
@@ -264,6 +273,7 @@ jobs:
         run: tar -C /hostfs/mnt -cf "${{ matrix.app.artifact_name }}.tar" repo
 
       - name: Attest SLSA build provenance
+        if: github.event_name != 'pull_request'
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: "${{ matrix.app.artifact_name }}.tar"
@@ -284,7 +294,7 @@ jobs:
 
   publish-ostree:
     needs: [detect, build-standard, build-custom]
-    if: always() && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
+    if: always() && github.event_name != 'pull_request' && needs.detect.outputs.has_any == 'true' && (needs.build-standard.result == 'success' || needs.build-standard.result == 'skipped') && (needs.build-custom.result == 'success' || needs.build-custom.result == 'skipped')
     permissions:
       contents: read
       actions: read
@@ -487,7 +497,7 @@ jobs:
 
   trigger-website-deploy:
     needs: [detect, publish-ostree]
-    if: always() && needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
+    if: always() && github.event_name != 'pull_request' && needs.detect.outputs.has_any == 'true' && needs.publish-ostree.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       actions: write

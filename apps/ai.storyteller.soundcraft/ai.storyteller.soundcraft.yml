@@ -14,6 +14,13 @@ finish-args:
   - --filesystem=~/.clap:ro
   - --env=VST3_PATH=/app/extensions/Plugins/vst3
   - --env=CLAP_PATH=/app/extensions/Plugins/clap
+  - --metadata=X-Sandbox-Permissions=microphone=To record audio tracks in your projects
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Audiospuren in deinen Projekten aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar pistas de audio en tus proyectos
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des pistes audio dans vos projets
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=プロジェクトのオーディオトラックを録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=프로젝트의 오디오 트랙을 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在项目中录制音频轨道
 
 add-extensions:
   org.freedesktop.LinuxAudio.Plugins:

@@ -16,6 +16,20 @@ finish-args:
   - --own-name=org.mpris.MediaPlayer2.telegramdesktop.*
   - --env=QT_QPA_PLATFORM=wayland
   - --unset-env=QT_PLUGIN_PATH
+  - --metadata=X-Sandbox-Permissions=microphone=To record voice messages and join voice and video calls
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachnachrichten aufzunehmen und an Anrufen teilzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar mensajes de voz y unirte a llamadas y videollamadas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des messages vocaux et passer des appels
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ボイスメッセージの録音や音声・ビデオ通話のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 메시지 녹음과 음성 및 영상 통화를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于录制语音消息以及参与语音和视频通话
+  - --metadata=X-Sandbox-Permissions=camera=To record video messages and join video calls
+  - --metadata=X-Sandbox-Permissions=camera[de]=Um Videonachrichten aufzunehmen und an Videoanrufen teilzunehmen
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para grabar videomensajes y unirte a videollamadas
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour enregistrer des messages vidéo et passer des appels vidéo
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオメッセージの録画やビデオ通話のため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=동영상 메시지 녹화와 영상 통화를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于录制视频消息和参与视频通话
 
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable

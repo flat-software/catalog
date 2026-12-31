@@ -24,6 +24,20 @@ finish-args:
   - --unset-env=ELECTRON_RUN_AS_NODE
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For huddles, voice clips, and calls
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Huddles, Audioclips und Anrufe
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para juntas, clips de audio y llamadas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les appels d'équipe, les clips audio et les appels
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ハドルミーティング、音声クリップ、通話のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=허들, 음성 클립 및 통화를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于抱团讨论、语音片段和通话
+  - --metadata=X-Sandbox-Permissions=camera=For video huddles, video clips, and meetings
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Video-Huddles, Videoclips und Meetings
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para juntas con vídeo, clips de vídeo y reuniones
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo, les clips vidéo et les réunions
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオハドル、ビデオクリップ、会議のため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=영상 허들, 비디오 클립 및 회의를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频抱团、视频片段和会议
 
 modules:
   - name: slack

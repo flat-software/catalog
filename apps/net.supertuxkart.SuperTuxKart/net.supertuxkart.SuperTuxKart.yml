@@ -35,6 +35,7 @@ modules:
     buildsystem: cmake-ninja
     config-opts:
       - -DUSE_WIIUSE=0
+      - -DUSE_GLES2=OFF
     post-install:
       - mv /app/bin/supertuxkart /app/bin/supertuxkart.bin
       - install -Dm755 supertuxkart.sh /app/bin/supertuxkart
@@ -57,6 +58,8 @@ modules:
           url-query: .assets[] | select(.name | test("^SuperTuxKart-[0-9].*-src\\.tar\\.(gz|xz)$")) | .browser_download_url
       - type: patch
         path: disable-largest-icon.patch
+      - type: patch
+        path: fix-quit-gl-teardown.patch
       - type: file
         path: supertuxkart.sh
       - type: file
