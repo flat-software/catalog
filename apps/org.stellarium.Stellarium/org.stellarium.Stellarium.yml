@@ -1,0 +1,191 @@
+app-id: org.stellarium.Stellarium
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: stellarium
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --socket=pulseaudio
+
+cleanup:
+  - /include
+  - /lib/*.a
+  - /lib/*.la
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/cmake
+  - /share/man
+  - /share/doc
+
+modules:
+  - name: glm
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DGLM_BUILD_TESTS=OFF
+    sources:
+      - type: archive
+        url: https://github.com/g-truc/glm/archive/refs/tags/1.0.3.tar.gz
+        sha256: 6775e47231a446fd086d660ecc18bcd076531cfedd912fbd66e576b118607001
+        x-checker-data:
+          type: anitya
+          project-id: 1181
+          url-template: https://github.com/g-truc/glm/archive/refs/tags/$version.tar.gz
+
+  - name: eigen
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_TESTING=OFF
+      - -DEIGEN_BUILD_DOC=OFF
+    sources:
+      - type: archive
+        url: https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz
+        sha256: e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec
+        x-checker-data:
+          type: anitya
+          project-id: 13751
+          url-template: https://gitlab.com/libeigen/eigen/-/archive/$version/eigen-$version.tar.gz
+
+  - name: CalcMySky
+    buildsystem: cmake-ninja
+    builddir: true
+    build-options:
+      cxxflags: '-fPIC'
+    config-opts:
+      - -DQT_VERSION=6
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_STANDARD=17
+      - -DCPM_USE_LOCAL_PACKAGES=ON
+      - -DCPM_LOCAL_PACKAGES_ONLY=ON
+      - -Wno-dev
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/10110111/CalcMySky/archive/refs/tags/v0.4.0.tar.gz
+        sha256: 1096f3c6067e05dd8c4df601b745cca5e88b843ad1328938e5dba69c1fcfb84f
+        x-checker-data:
+          type: anitya
+          project-id: 301817
+          url-template: https://github.com/10110111/CalcMySky/archive/refs/tags/v$version.tar.gz
+
+  - name: exiv2
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DEXIV2_ENABLE_XMP=ON
+      - -DEXIV2_ENABLE_INIH=OFF
+      - -DEXIV2_ENABLE_BMFF=OFF
+      - -DEXIV2_ENABLE_BROTLI=OFF
+      - -DEXIV2_ENABLE_VIDEO=OFF
+      - -DEXIV2_ENABLE_LENSDATA=OFF
+      - -DEXIV2_BUILD_SAMPLES=OFF
+      - -DEXIV2_BUILD_UNIT_TESTS=OFF
+      - -DEXIV2_BUILD_EXIV2_COMMAND=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.9.tar.gz
+        sha256: 700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef
+        x-checker-data:
+          type: anitya
+          project-id: 769
+          stable-only: true
+          url-template: https://github.com/Exiv2/exiv2/archive/refs/tags/v$version.tar.gz
+
+  - name: md4c
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DBUILD_MD2HTML_EXECUTABLE=OFF
+    sources:
+      - type: archive
+        url: https://github.com/mity/md4c/archive/refs/tags/v0.6.0.tar.gz
+        sha256: 4d151298125a81da3b2efa2e0eed8bdb7a9318569804e4fa4d7a2375ab83ef70
+        x-checker-data:
+          type: anitya
+          project-id: 371144
+          url-template: https://github.com/mity/md4c/archive/refs/tags/v$version.tar.gz
+
+  - name: nlopt
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DNLOPT_PYTHON=OFF
+      - -DNLOPT_OCTAVE=OFF
+      - -DNLOPT_MATLAB=OFF
+      - -DNLOPT_GUILE=OFF
+      - -DNLOPT_SWIG=OFF
+      - -DNLOPT_TESTS=OFF
+    sources:
+      - type: archive
+        url: https://github.com/stevengj/nlopt/archive/refs/tags/v2.11.0.tar.gz
+        sha256: 53e552d83e9294d67db37f0f4a23f15933a9ef698485301a18b98b40004cf0de
+        x-checker-data:
+          type: anitya
+          project-id: 2095
+          url-template: https://github.com/stevengj/nlopt/archive/refs/tags/v$version.tar.gz
+
+  - name: stellarium
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCPM_USE_LOCAL_PACKAGES=ON
+      - -DCPM_LOCAL_PACKAGES_ONLY=ON
+      - -DCMAKE_C_STANDARD=11
+      - -DCMAKE_C_EXTENSIONS=OFF
+      - -DCMAKE_CXX_STANDARD=17
+      - -DCMAKE_CXX_EXTENSIONS=OFF
+      - -DENABLE_QT6=ON
+      - -DENABLE_SHOWMYSKY=ON
+      - -DENABLE_EXIV2=ON
+      - -DENABLE_MEDIA=ON
+      - -DENABLE_TESTING=OFF
+      - -DENABLE_XLSX=OFF
+      - -DENABLE_GPS=OFF
+      - -DENABLE_QTWEBENGINE=OFF
+      - -DUSE_PLUGIN_TELESCOPECONTROL=OFF
+    sources:
+      - type: archive
+        url: https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4.tar.xz
+        sha256: 19305d5235bbdaed8781d6b57401429f8d7c22f928b55df15d4ddc622029cd84
+        x-checker-data:
+          type: anitya
+          project-id: 4891
+          url-template: https://github.com/Stellarium/stellarium/releases/download/v$version/stellarium-$version.tar.xz
+          is-important: true
+
+  - name: stellarium-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/stellarium /app/bin/stellarium.bin
+      - install -Dm755 stellarium.sh /app/bin/stellarium
+      - rm -f /app/share/applications/org.stellarium.Stellarium.desktop
+      - rm -f /app/share/metainfo/org.stellarium.Stellarium.appdata.xml /app/share/metainfo/org.stellarium.Stellarium.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/stellarium.*
+      - sed -i -e '/icon name/s/stellarium/org.stellarium.Stellarium/' /app/share/mime/packages/stellarium.xml
+      - mv /app/share/mime/packages/stellarium.xml /app/share/mime/packages/org.stellarium.Stellarium.xml
+      - install -Dm644 org.stellarium.Stellarium.desktop /app/share/applications/org.stellarium.Stellarium.desktop
+      - install -Dm644 org.stellarium.Stellarium.metainfo.xml /app/share/metainfo/org.stellarium.Stellarium.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.stellarium.Stellarium.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.stellarium.Stellarium.png
+      - TMPDIR=/tmp QT_QPA_PLATFORM=offscreen /app/bin/stellarium --version
+    sources:
+      - type: file
+        path: stellarium.sh
+      - type: file
+        path: org.stellarium.Stellarium.desktop
+      - type: file
+        path: org.stellarium.Stellarium.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

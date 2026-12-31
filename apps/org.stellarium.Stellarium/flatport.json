@@ -1,0 +1,39 @@
+{
+  "id": "org.stellarium.Stellarium",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.stellarium.Stellarium.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware-accelerated 3D skies, ShowMySky atmosphere rendering, and smooth display scaling. Downloads extra star catalogs and satellite data on demand while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit hardwarebeschleunigtem 3D-Himmel, ShowMySky-Atmosphäre und scharfer Darstellung. Lädt zusätzliche Sternkataloge und Satellitendaten bei Bedarf und hält deine persönlichen Ordner privat.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con cielos 3D acelerados por hardware, atmósfera ShowMySky y escalado fluido. Descarga catálogos estelares y datos de satélites bajo demanda mientras mantiene privadas tus carpetas personales.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM avec un ciel 3D accéléré par matériel, le rendu atmosphérique ShowMySky et un affichage net. Télécharge des catalogues d'étoiles et données satellites à la demande tout en préservant vos dossiers personnels.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ハードウェア加速による 3D 星空描画と ShowMySky 大気表現、滑らかな表示スケーリングを備えています。追加の星表や衛星データを必要に応じて取得しつつ、個人フォルダを保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 하드웨어 가속 3D 밤하늘, ShowMySky 대기 렌더링, 선명한 화면 배율을 제공합니다. 추가 성표와 위성 데이터를 필요할 때 내려받으면서도 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持硬件加速三维星空、ShowMySky 大气渲染与流畅的屏幕缩放。可按需下载扩展星表和卫星数据，同时保持你的个人文件夹私密安全。"
+    },
+    "screenshots": [
+      "screenshots/01-constellation-art.png",
+      "screenshots/02-planetarium-sky.png",
+      "screenshots/03-solar-analemma.png",
+      "screenshots/04-milky-way.png"
+    ]
+  }
+}

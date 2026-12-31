@@ -1,0 +1,41 @@
+{
+  "summary": "Application vectorielle de prise de notes manuscrites, croquis et annotation de PDF",
+  "description": [
+    "Rnote est une application de dessin vectoriel open source conçue pour la prise de notes manuscrites, le croquis à main levée et l'annotation de documents PDF et d'images. Pensée pour les tablettes graphiques sensibles à la pression et les écrans tactiles, elle modélise des traits d'encre naturels avec une dynamique de stylet fluide.",
+    "Passez librement d'une mise en page fixe à un défilement vertical continu ou à une toile infinie s'étendant dans toutes les directions. Personnalisez les couleurs de papier, les lignes, les grilles et les trames de points, organisez plusieurs carnets par onglets et masquez les barres d'outils en mode concentration pour écrire sans distraction.",
+    "Tracez des formes géométriques nettes ou au rendu esquissé, ajoutez du texte mis en forme avec l'outil machine à écrire, réorganisez vos tracés grâce aux outils de sélection flexibles et importez ou exportez des fichiers PDF, SVG, PNG, JPEG et Xournal++ entièrement hors ligne."
+  ],
+  "captions": [
+    "Toile vectorielle réunissant notes manuscrites, croquis, images et pages PDF importées",
+    "Toile quadrillée sombre avec notes de mathématiques manuscrites, schémas et outils de sélection",
+    "Annotation d'un document PDF à l'encre libre et avec du texte mis en forme à la machine à écrire",
+    "Mode concentration sans distraction affichant une page complète de notes de cours manuscrites",
+    "Personnalisation du format de page, de la couleur d'arrière-plan et du quadrillage en mode sombre"
+  ],
+  "releases": {
+    "0.14.2": [
+      "• Correction du rendu des traits transparents sur la toile vectorielle.",
+      "• Correction du décentrage des documents et des sauts de vue lors du zoom avant.",
+      "• Correction du zoom par pincement sur écran tactile et du geste Alt+Maj+glisser."
+    ],
+    "0.14.1": [
+      "• Mise à jour de l'icône de l'application vers un style de carnet plus net et cohérent.",
+      "• Correction de la détection erronée de fichiers comme supprimés juste après l'enregistrement.",
+      "• Correction du défilement involontaire lors du zoom par pincement, du zoom Ctrl+molette avec Verr Maj activé et de l'aimantation à la grille pour tous les motifs."
+    ],
+    "0.14.0": [
+      "• Passage du rendu PDF au moteur hayro en Rust pur afin de résoudre les défauts d'affichage PDF.",
+      "• Ajout de l'enregistrement atomique, de l'importation de texte Xournal++, des raccourcis de mise en forme de texte et de la création de documents en CLI.",
+      "• Intégration de rnote-cli avec l'application de bureau et amélioration du focus des boîtes de dialogue, du sélecteur de fichiers et de la génération de vignettes."
+    ],
+    "0.13.1": [
+      "• Correction d'échecs occasionnels lors de l'importation de documents PDF.",
+      "• Restauration des raccourcis clavier manquants pour les styles de stylo."
+    ],
+    "0.13.0": [
+      "• Ajout de la sauvegarde et de la restauration des préréglages du moteur ainsi que de nouvelles options de style et de surlignage des formes.",
+      "• Amélioration de l'alignement des formes, du focus de la fenêtre à l'ouverture d'un fichier ainsi que du tri et du renommage dans l'explorateur intégré.",
+      "• Correction de cas limites à l'enregistrement, de la barre de progression lors de l'annulation d'importations et des importations Xournal++."
+    ]
+  }
+}
