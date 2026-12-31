@@ -10,6 +10,11 @@
     "Espace de modélisation de pièces 3D en thème clair avec navigateur de fonctions et historique"
   ],
   "releases": {
+    "0.78.0": [
+      "• Ajout de la lueur émissive LED pour les corps, faces et composants avec export GLB, des modes de début et de fin indépendants pour Nervure et Toile, et d'un motif Isophotes dans l'analyse Zèbre.",
+      "• Ajout du remplissage Patch 3D non planaire, de la prise en charge des faces scindées dans Motif et Miroir, des cotes de conicité en esquisse, des axes centraux pour Rainure totale, du gras dans toutes les polices et de la projection sur plusieurs faces.",
+      "• Remarque : Les copies issues de Motif et Miroir héritent désormais du matériau et de la couleur des fonctions d'origine y compris dans les anciens modèles, ce qui peut mettre à jour le poids calculé tout en conservant la géométrie identique."
+    ],
     "0.77.0": [
       "• Ajout du déplacement de faces Appuyer/Tirer, des congés de pied et de la croissance directionnelle pour nervures et toiles, de l'épaississement à épaisseur variable, de la révolution de forme, des mesures dans l'analyse en coupe et des jeux de perçage pour l'impression 3D.",
       "• Ajout de l'import STEP compressé (.stpZ, .step.gz) et STEP XML (.stpx), de l'export STEP/IGES des courbes d'esquisse, des axes centraux en mise en plan, des dossiers d'historique ainsi que d'une ouverture plus rapide des grands modèles et imports STEP.",

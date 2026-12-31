@@ -583,10 +583,10 @@ modules:
         url: https://download.gimp.org/babl/0.1/babl-0.1.128.tar.xz
         sha256: e676507b421d414d49db8627415dc1eadbd787536baa7d6fe94a1f1971cbe73e
         x-checker-data:
-          type: anitya
-          project-id: 162
-          stable-only: true
-          url-template: https://download.gimp.org/babl/$major.$minor/babl-$version.tar.xz
+          type: html
+          url: https://download.gimp.org/babl/0.1/
+          version-pattern: babl-(0\.1\.\d+)\.tar\.xz
+          url-template: https://download.gimp.org/babl/0.1/babl-$version.tar.xz
 
   - name: gegl
     buildsystem: meson
@@ -601,10 +601,10 @@ modules:
         url: https://download.gimp.org/gegl/0.4/gegl-0.4.72.tar.xz
         sha256: ccbb8cdd1db56ecd4ece5dbabae0118ab2c46b5b3439c94f3cec467798ce956d
         x-checker-data:
-          type: anitya
-          project-id: 891
-          stable-only: true
-          url-template: https://download.gimp.org/gegl/$major.$minor/gegl-$version.tar.xz
+          type: html
+          url: https://download.gimp.org/gegl/0.4/
+          version-pattern: gegl-(0\.4\.\d+)\.tar\.xz
+          url-template: https://download.gimp.org/gegl/0.4/gegl-$version.tar.xz
 
   - name: gimp
     buildsystem: meson
@@ -624,10 +624,10 @@ modules:
         sha256: 16a2696cadc9e03a2ef97ccb895e062f654cb2b8211fb57074db85f26646c847
         x-checker-data:
           is-important: true
-          type: anitya
-          project-id: 1138
-          stable-only: true
-          url-template: https://download.gimp.org/gimp/v$major.$minor/gimp-$version.tar.xz
+          type: html
+          url: https://download.gimp.org/gimp/v3.2/
+          version-pattern: gimp-(3\.2\.\d+)\.tar\.xz
+          url-template: https://download.gimp.org/gimp/v3.2/gimp-$version.tar.xz
       - type: patch
         path: patches/gimp-extension-path.patch
 

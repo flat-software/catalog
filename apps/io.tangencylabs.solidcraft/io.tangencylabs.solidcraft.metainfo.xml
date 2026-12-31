@@ -79,6 +79,34 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.78.0" date="2026-12-30">
+      <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.78.0</url>
+      <description>
+        <ul>
+          <li>Added emissive LED glow for bodies, faces, and components with GLB export, independent start and end modes for Rib and Web, and an Isophotes pattern in Zebra Analysis.</li>
+          <li xml:lang="de">Neu hinzugefügt: Leuchtende LED-Emission für Körper, Flächen und Komponenten mit GLB-Export, unabhängige Start- und Endmodi für Rippen und Stege sowie ein Isophoten-Muster in der Zebra-Analyse.</li>
+          <li xml:lang="es">Se añadieron brillo emisivo tipo LED para cuerpos, caras y componentes con exportación GLB, modos independientes de inicio y fin para Nervio y Red, y un patrón de isofotas en el Análisis de cebra.</li>
+          <li xml:lang="fr">Ajout de la lueur émissive LED pour les corps, faces et composants avec export GLB, des modes de début et de fin indépendants pour Nervure et Toile, et d'un motif Isophotes dans l'analyse Zèbre.</li>
+          <li xml:lang="ja">ボディ・面・コンポーネントへの LED 発光表現と GLB 書き出し、リブとウェブの独立した始点・終点設定、ゼブラ解析のアイソフォトパターンを追加。</li>
+          <li xml:lang="ko">바디, 면, 컴포넌트용 LED 발광 효과 및 GLB 내보내기, 리브 및 웹의 독립적인 시작/끝 모드, 제브라 분석의 등조도선(Isophotes) 패턴을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增支持 GLB 导出的实体、面与组件 LED 自发光效果、加强筋与腹板独立起止模式，以及斑马纹分析中的等照度线（Isophotes）模式。</li>
+          <li>Added non-planar 3D Patch fills, Split Face support in Pattern and Mirror, sketch taper dimensions, Overall Slot center lines, universal bold fonts, and multi-face Project to Surface.</li>
+          <li xml:lang="de">Neu hinzugefügt: Nicht-planare 3D-Patch-Füllungen, Unterstützung geteilter Flächen bei Muster und Spiegelung, Verjüngungsmaße in Skizzen, Mittellinien für Gesamtschlitze, Fettschrift für alle Schriftarten und flächenübergreifende Projektion auf Oberflächen.</li>
+          <li xml:lang="es">Se añadieron rellenos 3D Patch no planares, soporte de Cara dividida en Patrón y Simetría, cotas de conicidad en bocetos, líneas centrales en Ranura general, negrita en todas las fuentes y Proyectar en superficie sobre múltiples caras.</li>
+          <li xml:lang="fr">Ajout du remplissage Patch 3D non planaire, de la prise en charge des faces scindées dans Motif et Miroir, des cotes de conicité en esquisse, des axes centraux pour Rainure totale, du gras dans toutes les polices et de la projection sur plusieurs faces.</li>
+          <li xml:lang="ja">非平面 3D パッチ埋め、パターン・ミラーでの分割面対応、スケッチのテーパー寸法、全体スロットの中心線、全フォントでの太字対応、複数面へのサーフェス投影を追加。</li>
+          <li xml:lang="ko">비평면 3D 패치 채우기, 패턴 및 미러의 분할 면 지원, 스케치 테이퍼 치수, 전체 슬롯 중심선, 모든 글꼴의 굵게 표시, 다중 면 곡면 투영을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增非平面 3D 补面（Patch）、阵列与镜像支持分割面、草图锥度标注、总长槽口中心线、全字体粗体支持以及跨多面的曲面投影。</li>
+          <li>Note: Pattern and Mirror copies now inherit material and color from their source features even in older designs, which may update calculated weights while keeping geometry unchanged.</li>
+          <li xml:lang="de">Hinweis: Muster- und Spiegelkopien übernehmen nun Material und Farbe ihrer Ausgangsfeatures auch in älteren Konstruktionen, was das berechnete Gewicht aktualisieren kann, während die Geometrie unverändert bleibt.</li>
+          <li xml:lang="es">Nota: Las copias de Patrón y Simetría ahora heredan el material y el color de sus operaciones de origen incluso en diseños anteriores, lo que puede actualizar el peso calculado manteniendo intacta la geometría.</li>
+          <li xml:lang="fr">Remarque : Les copies issues de Motif et Miroir héritent désormais du matériau et de la couleur des fonctions d'origine y compris dans les anciens modèles, ce qui peut mettre à jour le poids calculé tout en conservant la géométrie identique.</li>
+          <li xml:lang="ja">注意：パターンおよびミラーによるコピーは古い設計ファイルでも元のフィーチャーの材質と色を継承するようになり、形状は変えずに計算重量が更新される場合があります。</li>
+          <li xml:lang="ko">참고: 이제 패턴 및 미러 복사본이 이전 설계 파일에서도 원본 피처의 재질과 색상을 상속하므로 형상은 유지되면서 계산된 무게가 업데이트될 수 있습니다.</li>
+          <li xml:lang="zh-Hans">注意：阵列与镜像副本现会继承源特征的材质与颜色（包括旧版设计文件），可能会更新计算重量，但几何形状保持不变。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.77.0" date="2026-12-29">
       <url type="details">https://github.com/tangency-labs/solidcraft/releases/tag/v0.77.0</url>
       <description>
