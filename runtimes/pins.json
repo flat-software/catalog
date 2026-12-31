@@ -254,7 +254,7 @@
   "extra_data_extensions": {
     "gl_nvidia": {
       "status": "active",
-      "mechanism": "extra-data",
+      "mechanism": "direct-hosted",
       "flatpak_branch": "1.4",
       "gc_prune": false,
       "container_image": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
@@ -304,7 +304,7 @@
           "575.64.05"
         ]
       },
-      "notes": "Build via Flatpak extra-data manifests with apply_extra extraction so end-user machines fetch the verified NVIDIA .run installer directly from download.nvidia.com (zero proprietary binary redistribution on dl.flatport.org). NVIDIA extension refs are NEVER GC-pruned so older host driver versions remain available for rollback."
+      "notes": "Direct-hosted unmodified NVIDIA Linux userspace GL/Vulkan libraries extracted from pinned upstream download.nvidia.com .run installers under Section 2.1.2 (Linux/FreeBSD Exception) of the NVIDIA Software License Agreement, with zero client-side extra-data dependency. NVIDIA extension refs are NEVER GC-pruned so older host driver versions remain available for rollback."
     }
   }
 }
