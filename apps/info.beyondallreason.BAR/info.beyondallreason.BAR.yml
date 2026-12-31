@@ -49,54 +49,352 @@ modules:
         cp -a bar-appimage/bin /app/bar/bin
         rm -rf bar-appimage
         rm -f /app/bar/resources/app-update.yml
+        rm -rf /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/mac
+        rm -f /app/bar/resources/app.asar.unpacked/node_modules/register-scheme/build/Release/register-protocol-handler.node
+        case "${FLATPAK_ARCH}" in
+          x86_64)
+            NODE_ARCH=x64
+            ELF_MACHINE="X86-64"
+            rm -rf \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/arm \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/arm64 \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/ia32
+            ;;
+          aarch64)
+            NODE_ARCH=arm64
+            ELF_MACHINE="AArch64"
+            rm -rf \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/arm \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/ia32 \
+              /app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/x64
+            ;;
+          *)
+            echo "Unsupported architecture: ${FLATPAK_ARCH}" >&2
+            exit 1
+            ;;
+        esac
+        SEVENZA="/app/bar/resources/app.asar.unpacked/node_modules/7zip-bin/linux/${NODE_ARCH}/7za"
         chmod -R u+w,a+rX /app/bar
+        chmod 755 "$SEVENZA"
+        if [ "${FLATPAK_ARCH}" = "aarch64" ]; then
+          # Replace the x86_64 AppImage pr-downloader with the official ARM64 Recoil Engine binary.
+          rm -f /app/bar/bin/pr-downloader
+          "$SEVENZA" e -y -o/app/bar/bin recoil-arm64.7z pr-downloader
+          chmod 755 /app/bar/bin/pr-downloader
+        fi
         test -x /app/bar/beyond-all-reason
+        test -x /app/bar/bin/pr-downloader
+        test -x "$SEVENZA"
         echo beyond-all-reason > /app/bar/.launcher-name
         if [ -f /app/bar/resources/app.asar ] && command -v patch-electron-desktop-filename >/dev/null 2>&1; then
           patch-electron-desktop-filename /app/bar/resources/app.asar || true
         fi
-        # Electron 45 (Node.js 24): reassigning `process.env = { ...originalEnv }` detaches
-        # Node's C++ environ proxy so child_process.spawn(pr-downloader) drops PRD_* env vars.
-        # Mutate process.env in-place with an exact equal-length replacement in app.asar.
+        # Patch app.asar in-place with exact equal-length replacements and updated ASAR SHA-256 digests:
+        # 1. Both arches (Electron 45 / Node.js 24): reassigning `process.env = { ...originalEnv }`
+        #    detaches Node's C++ environ proxy so child_process.spawn(pr-downloader) drops PRD_* env vars.
+        # 2. aarch64: rewrite upstream `_amd64-linux.7z` Recoil Engine URLs to `_arm64-linux.7z` in
+        #    bundled config.json, applyDefaults(), and handleConfigUpdate() (idempotent if upstream
+        #    already provides arm64 URLs).
         python3 - << 'PY'
+        import hashlib
+        import json
+        import os
+        import struct
         from pathlib import Path
+
         p = Path("/app/bar/resources/app.asar")
-        data = p.read_bytes()
-        old = (
-            b"function setCurrentConfig(setup) {\n"
-            b"\tprocess.env = { ...originalEnv };\n"
-            b"\tif (setup) {\n"
-            b"\t\tfor (const key in setup.env_variables) {\n"
-            b"\t\t\tif (!(key in process.env)) {\n"
-            b"\t\t\t\tprocess.env[key] = setup.env_variables[key];\n"
-            b"\t\t\t}\n"
-            b"\t\t}\n"
-            b"\t}\n"
-            b"\tcurrentConfig = setup;\n"
-            b"}"
+        data = bytearray(p.read_bytes())
+
+        def patch_equal(buf: bytearray, old: bytes, new_body: bytes, suffix: bytes, label: str):
+            assert old in buf, f"{label} not found in BAR app.asar"
+            assert buf.count(old) == 1, f"{label} matched multiple times in BAR app.asar"
+            pad = len(old) - len(new_body) - len(suffix)
+            assert pad >= 0, f"{label} replacement too long ({len(new_body) + len(suffix)} > {len(old)})"
+            new = new_body + (b" " * pad) + suffix
+            assert len(new) == len(old)
+            idx = buf.index(old)
+            buf[idx:idx + len(old)] = new
+            print(f"Patched {label} in-place ({len(old)} bytes)")
+
+        patch_equal(
+            data,
+            old=(
+                b"function setCurrentConfig(setup) {\n"
+                b"\tprocess.env = { ...originalEnv };\n"
+                b"\tif (setup) {\n"
+                b"\t\tfor (const key in setup.env_variables) {\n"
+                b"\t\t\tif (!(key in process.env)) {\n"
+                b"\t\t\t\tprocess.env[key] = setup.env_variables[key];\n"
+                b"\t\t\t}\n"
+                b"\t\t}\n"
+                b"\t}\n"
+                b"\tcurrentConfig = setup;\n"
+                b"}"
+            ),
+            new_body=(
+                b"function setCurrentConfig(s){"
+                b"for(const k in process.env)k in originalEnv||delete process.env[k];"
+                b"if(s)for(const k in s.env_variables)k in process.env||(process.env[k]=s.env_variables[k]);"
+                b"currentConfig=s;"
+            ),
+            suffix=b"}",
+            label="setCurrentConfig",
         )
-        new_body = (
-            b"function setCurrentConfig(s){"
-            b"for(const k in process.env)k in originalEnv||delete process.env[k];"
-            b"if(s)for(const k in s.env_variables)k in process.env||(process.env[k]=s.env_variables[k]);"
-            b"currentConfig=s;"
-        )
-        assert old in data, "setCurrentConfig not found in BAR app.asar"
-        pad = len(old) - len(new_body) - 1
-        assert pad >= 0, f"replacement too long ({len(new_body) + 1} > {len(old)})"
-        new = new_body + (b" " * pad) + b"}"
-        assert len(new) == len(old)
-        p.write_bytes(data.replace(old, new, 1))
-        print(f"Patched setCurrentConfig in-place ({len(old)} bytes)")
+
+        hdr_pickle_size = struct.unpack_from("<I", data, 4)[0]
+        str_len = struct.unpack_from("<I", data, 12)[0]
+        header = json.loads(bytes(data[16:16 + str_len]).decode("utf-8"))
+        base_offset = 8 + hdr_pickle_size
+
+        modified_files = ["launcher_config.js"]
+
+        if os.environ.get("FLATPAK_ARCH") == "aarch64":
+            patch_equal(
+                data,
+                old=(
+                    b"function applyDefaults(conf) {\n"
+                    b"\tfor (let i = 0; i < conf.setups.length; i++) {\n"
+                    b"\t\tconst defaultSetupCopy = JSON.parse(JSON.stringify(defaultSetup));\n"
+                    b"\t\tconst setup = mergeDeep(defaultSetupCopy, conf.setups[i]);\n"
+                    b"\t\tsetup.title = conf.title;\n"
+                    b"\t\t// Properties that need to be accesible from rendering process.\n"
+                    b"\t\tif (!setup.error_suffix) setup.error_suffix = conf.error_suffix;\n"
+                    b"\t\tif (!setup.links) setup.links = conf.links;\n"
+                    b"\n"
+                    b"\t\t// We handle json_files in a special way, because we need to merge with\n"
+                    b"\t\t// global.\n"
+                    b"\t\tfor (const [file, val] of Object.entries(conf.json_files || {})) {\n"
+                    b"\t\t\tif (!(file in setup.json_files)) {\n"
+                    b"\t\t\t\tsetup.json_files[file] = val;\n"
+                    b"\t\t\t}\n"
+                    b"\t\t}\n"
+                    b"\n"
+                    b"\t\tconf.setups[i] = setup;\n"
+                    b"\t}\n"
+                    b"\treturn conf;\n"
+                    b"}"
+                ),
+                new_body=(
+                    b"function applyDefaults(c){"
+                    b"if(process.arch==='arm64')c=JSON.parse(JSON.stringify(c).replaceAll('_amd64-linux.7z','_arm64-linux.7z'));"
+                    b"for(let i=0;i<c.setups.length;i++){"
+                    b"const s=mergeDeep(JSON.parse(JSON.stringify(defaultSetup)),c.setups[i]);"
+                    b"s.title=c.title;"
+                    b"if(!s.error_suffix)s.error_suffix=c.error_suffix;"
+                    b"if(!s.links)s.links=c.links;"
+                    b"for(const[f,v]of Object.entries(c.json_files||{}))if(!(f in s.json_files))s.json_files[f]=v;"
+                    b"c.setups[i]=s;"
+                    b"}return c;"
+                ),
+                suffix=b"}",
+                label="applyDefaults",
+            )
+            patch_equal(
+                data,
+                old=(
+                    b"function handleConfigUpdate(newConfig) {\n"
+                    b"\tvalidateNewConfig(newConfig);\n"
+                    b"\n"
+                    b"\tconst newConfigStr = JSON.stringify(newConfig, null, 4);\n"
+                    b"\n"
+                    b"\tnewConfig = applyDefaults(newConfig);\n"
+                    b"\tconst reloadType = hotReloadSafe(newConfig);\n"
+                    b"\n"
+                    b"\tconst finalConfigPath = path.join(writePath, 'config.json');\n"
+                    b"\tif (reloadType != 'identical' || !fs.existsSync(finalConfigPath)) {\n"
+                    b"\t\tlog.info('Writing new version of config.json to disk');\n"
+                    b"\t\tconst tmpConfigFile = path.join(writePath, 'config.new.json');\n"
+                    b"\t\tfs.writeFileSync(tmpConfigFile, newConfigStr);\n"
+                    b"\t\trenameSyncWithRetry(tmpConfigFile, finalConfigPath);\n"
+                    b"\t}\n"
+                    b"\treturn [newConfig, reloadType];\n"
+                    b"}"
+                ),
+                new_body=(
+                    b"function handleConfigUpdate(c){"
+                    b"validateNewConfig(c);"
+                    b"let s=JSON.stringify(c,null,4);"
+                    b"if(process.arch==='arm64'){s=s.replaceAll('_amd64-linux.7z','_arm64-linux.7z');c=JSON.parse(s);}"
+                    b"c=applyDefaults(c);"
+                    b"const r=hotReloadSafe(c),p=path.join(writePath,'config.json');"
+                    b"if(r!='identical'||!fs.existsSync(p)){"
+                    b"log.info('Writing new version of config.json to disk');"
+                    b"const t=path.join(writePath,'config.new.json');"
+                    b"fs.writeFileSync(t,s);renameSyncWithRetry(t,p);"
+                    b"}return[c,r];"
+                ),
+                suffix=b"}",
+                label="handleConfigUpdate",
+            )
+            modified_files.append("launcher_config_update.js")
+
+            cfg_meta = header["files"]["src"]["files"]["config.json"]
+            cfg_off = base_offset + int(cfg_meta["offset"])
+            cfg_sz = int(cfg_meta["size"])
+            cfg_slice = bytes(data[cfg_off:cfg_off + cfg_sz])
+            if b"_amd64-linux.7z" in cfg_slice:
+                cfg_new = cfg_slice.replace(b"_amd64-linux.7z", b"_arm64-linux.7z")
+                assert len(cfg_new) == cfg_sz
+                data[cfg_off:cfg_off + cfg_sz] = cfg_new
+                modified_files.append("config.json")
+                print(f"Rewrote {cfg_slice.count(b'_amd64-linux.7z')} bundled config.json URL(s)")
+
+        for rel in modified_files:
+            meta = header["files"]["src"]["files"][rel]
+            off = base_offset + int(meta["offset"])
+            sz = int(meta["size"])
+            new_hash = hashlib.sha256(data[off:off + sz]).hexdigest().encode("ascii")
+            old_hash = meta.get("integrity", {}).get("hash", "").encode("ascii")
+            if old_hash and old_hash != new_hash:
+                assert len(old_hash) == 64 and len(new_hash) == 64
+                hdr_slice = bytes(data[16:16 + str_len]).replace(old_hash, new_hash)
+                assert len(hdr_slice) == str_len
+                data[16:16 + str_len] = hdr_slice
+                print(f"Updated ASAR integrity SHA-256 for src/{rel}")
+
+        p.write_bytes(data)
         PY
+        # Verify ELF architectures, runtime links, 7za execution, and patched app.asar behavior
+        for bin_path in /app/bar/beyond-all-reason /app/bar/bin/pr-downloader "$SEVENZA"; do
+          elf_hdr="$(readelf -h "$bin_path")"
+          case "$elf_hdr" in
+            *"Machine:"*"${ELF_MACHINE}"*) ;;
+            *)
+              echo "Architecture mismatch for $bin_path (expected ${ELF_MACHINE})" >&2
+              printf '%s\n' "$elf_hdr" >&2
+              exit 1
+              ;;
+          esac
+        done
+        for bin_path in /app/bar/bin/pr-downloader "$SEVENZA"; do
+          ldd_out="$(ldd "$bin_path")"
+          case "$ldd_out" in
+            *"not found"*)
+              echo "Missing shared libraries for $bin_path:" >&2
+              printf '%s\n' "$ldd_out" >&2
+              exit 1
+              ;;
+          esac
+        done
+        "$SEVENZA" i >/dev/null
+        LD_LIBRARY_PATH="/app/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+        ELECTRON_RUN_AS_NODE=1 \
+        EXPECTED_SEVENZA="$SEVENZA" \
+        /app/bar/beyond-all-reason - << 'JS'
+        const assert = require('assert');
+        const cp = require('child_process');
+        const fs = require('fs');
+        const Module = require('module');
+        const path = require('path');
+
+        const tmpDir = fs.mkdtempSync('/tmp/bar-verify-');
+        process.resourcesPath = '/app/bar/resources';
+        const origLoad = Module._load;
+        Module._load = function (req, parent, isMain) {
+          if (req === 'electron') {
+            return {
+              app: {
+                isPackaged: true,
+                name: 'Beyond All Reason',
+                getVersion: () => '1.2988.0',
+                getAppPath: () => '/app/bar/resources/app.asar',
+                getPath: () => tmpDir,
+                on: () => {},
+                prependListener: () => {},
+                exit: () => {},
+                quit: () => {},
+              },
+              BrowserWindow: { getAllWindows: () => [] },
+              Menu: { setApplicationMenu: () => {}, buildFromTemplate: () => ({}) },
+              Tray: function () {},
+              dialog: { showMessageBoxSync: () => 0 },
+              ipcMain: { on: () => {} },
+            };
+          }
+          if (req === 'electron-log') {
+            return {
+              info: () => {},
+              warn: () => {},
+              error: () => {},
+              debug: () => {},
+              verbose: () => {},
+              silly: () => {},
+              transports: { ipc: {}, console: {}, file: {} },
+            };
+          }
+          return origLoad.apply(this, arguments);
+        };
+
+        try {
+          const path7za = require('/app/bar/resources/app.asar/src/path_7za.js');
+          assert.strictEqual(path7za, process.env.EXPECTED_SEVENZA);
+          assert(fs.existsSync(path7za), `7za missing at ${path7za}`);
+
+          const sp = require('/app/bar/resources/app.asar/src/spring_platform.js');
+          assert.strictEqual(sp.prDownloaderPath, '/app/bar/bin/pr-downloader');
+          assert(fs.existsSync(sp.prDownloaderPath), 'pr-downloader missing');
+
+          const lc = require('/app/bar/resources/app.asar/src/launcher_config.js');
+          assert.strictEqual(lc.config.title, 'Beyond All Reason');
+          const envOut = cp.execFileSync('/usr/bin/env', [], { encoding: 'utf8' });
+          assert(
+            envOut.includes('PRD_HTTP_SEARCH_URL=https://files-cdn.beyondallreason.dev/find'),
+            'PRD_HTTP_SEARCH_URL must propagate to child processes'
+          );
+
+          if (process.arch === 'arm64') {
+            const sample = {
+              title: 'Beyond All Reason',
+              setups: [
+                {
+                  package: { id: 'manual-linux', display: 'Alpha', platform: 'linux' },
+                  downloads: {
+                    resources: [
+                      {
+                        url: 'https://github.com/beyond-all-reason/RecoilEngine/releases/download/2026.09.03/recoil_2026.09.03_amd64-linux.7z',
+                        destination: 'engine/recoil_2026.09.03',
+                        extract: true,
+                      },
+                    ],
+                  },
+                },
+              ],
+            };
+            const applied = lc.applyDefaults(JSON.parse(JSON.stringify(sample)));
+            assert.strictEqual(
+              applied.setups[0].downloads.resources[0].url,
+              'https://github.com/beyond-all-reason/RecoilEngine/releases/download/2026.09.03/recoil_2026.09.03_arm64-linux.7z'
+            );
+
+            const lcu = require('/app/bar/resources/app.asar/src/launcher_config_update.js');
+            const [updated, reloadType] = lcu.handleConfigUpdate(JSON.parse(JSON.stringify(sample)));
+            assert.strictEqual(reloadType, 'reload');
+            assert.strictEqual(
+              updated.setups[0].downloads.resources[0].url,
+              'https://github.com/beyond-all-reason/RecoilEngine/releases/download/2026.09.03/recoil_2026.09.03_arm64-linux.7z'
+            );
+            const saved = fs.readFileSync(path.join(sp.writePath, 'config.json'), 'utf8');
+            assert(!saved.includes('_amd64-linux.7z'), 'saved config.json still has _amd64-linux.7z');
+            assert(saved.includes('recoil_2026.09.03_arm64-linux.7z'), 'saved config.json missing arm64 URL');
+
+            lc.reloadConfig(updated);
+            const [, reloadType2] = lcu.handleConfigUpdate(JSON.parse(JSON.stringify(sample)));
+            assert.strictEqual(reloadType2, 'identical');
+          }
+          console.log(`BAR build-time verification passed (${process.arch})`);
+        } finally {
+          fs.rmSync(tmpDir, { recursive: true, force: true });
+        }
+        JS
       # Copy addr2line so the Recoil engine can symbolize crash stacktraces
       - |
         set -euo pipefail
         mkdir -p /app/bin /app/lib
         if [ -x /usr/bin/addr2line ]; then
+          ARCH_LIBDIR="/usr/lib/$(uname -m)-linux-gnu"
           cp /usr/bin/addr2line /app/bin/
-          cp -a /usr/lib/x86_64-linux-gnu/libbfd*.so* /app/lib/ 2>/dev/null || true
-          cp -a /usr/lib/x86_64-linux-gnu/libsframe*.so* /app/lib/ 2>/dev/null || true
+          cp -a "${ARCH_LIBDIR}"/libbfd*.so* /app/lib/ 2>/dev/null || true
+          cp -a "${ARCH_LIBDIR}"/libsframe*.so* /app/lib/ 2>/dev/null || true
         fi
       - install -Dm755 beyond-all-reason.sh /app/bin/beyond-all-reason
       - install -Dm644 app-data.json /app/share/app-data/app-data.json
@@ -107,8 +405,6 @@ modules:
     sources:
       - type: file
         dest-filename: bar.AppImage
-        only-arches:
-          - x86_64
         url: https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v1.2988.0/Beyond-All-Reason-1.2988.0.AppImage
         sha256: 6495b905dc71ab2accd932533b4481a78057b7720bca2efb119c7bdd7f21a891
         x-checker-data:
@@ -129,6 +425,29 @@ modules:
           url: https://api.github.com/repos/electron/electron/releases/latest
           version-query: .tag_name | ltrimstr("v")
           url-query: .assets[] | select(.name == "electron-v" + $version + "-linux-x64.zip") | .browser_download_url
+      - type: archive
+        dest: electron-dist
+        strip-components: 0
+        only-arches:
+          - aarch64
+        url: https://github.com/electron/electron/releases/download/v45.8.3/electron-v45.8.3-linux-arm64.zip
+        sha256: 25f49e194042f771abd72b5524ed4750112d4da7101a3ee35f788c8ddbe1f447
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/electron/electron/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "electron-v" + $version + "-linux-arm64.zip") | .browser_download_url
+      - type: file
+        dest-filename: recoil-arm64.7z
+        only-arches:
+          - aarch64
+        url: https://github.com/beyond-all-reason/RecoilEngine/releases/download/2026.09.03/recoil_2026.09.03_arm64-linux.7z
+        sha256: c1572f7cb74df368d5c9eb76e45ed173ae4143af9e42c19d27713dab7931dfa3
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/beyond-all-reason/RecoilEngine/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "recoil_" + $version + "_arm64-linux.7z") | .browser_download_url
       - type: file
         path: beyond-all-reason.sh
       - type: file
