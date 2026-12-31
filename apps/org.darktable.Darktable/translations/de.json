@@ -1,0 +1,47 @@
+{
+  "summary": "Open-Source-Fotografie-Workflow und nicht-destruktiver RAW-Entwickler",
+  "description": [
+    "darktable ist eine freie Open-Source-Anwendung für den Fotografie-Workflow und ein nicht-destruktiver RAW-Entwickler. Verwalte deine digitalen Negative auf einem schnellen, durchsuchbaren virtuellen Leuchttisch mit Bewertungen, Farbmarkierungen, Schlagwörtern und Metadaten und entwickle Aufnahmen in einer hochpräzisen 32-Bit-Gleitkomma-Dunkelkammer.",
+    "Gestalte Tonwerte und Farben mit szenenbezogenen Modulen wie AgX, Sigmoid, Filmic RGB, Farbbalance RGB, Farbegalisierer, Sättigungskurve, Kontrast und Textur sowie der analogen Filmsimulation Spektrafilm. Kombiniere gezeichnete, parametrische und KI-gestützte Objektmasken mit Live-RGB-Paraden, Vektorskopen, Objektivkorrektur über Lensfun und GPU-beschleunigter OpenCL-Verarbeitung.",
+    "Wechsle nahtlos zwischen eigenen Ansichten für Leuchttisch, Dunkelkammer, Geotagging auf einer interaktiven Karte, Tethered-Shooting, Diashow und farbverwaltetem Drucken. Importiere RAW-Dateien Hunderter Digitalkameras sowie TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR und XCF und erweitere deinen Workflow mit Lua-Skripten."
+  ],
+  "captions": [
+    "Dunkelkammer mit geteiltem Schnappschussvergleich, Wellenform und Vektorskop",
+    "Virtueller Leuchttisch zum Verwalten von RAW-Sammlungen mit Bewertungen, Farbmarkierungen und Filtern",
+    "Analoge Filmsimulation mit dem Tone-Mapper Spektrafilm und Live-RGB-Parade",
+    "Modul Kontrast und Textur mit parametrischer Maskenverfeinerung und feinen Tonwertreglern",
+    "Farbverwaltete Druckansicht mit Schnittmarken, Rändern und eigenen Seitenlayouts"
+  ],
+  "releases": {
+    "5.8.0": [
+      "• Neuer Tone-Mapper Spektrafilm zur physikalischen Simulation von Analogfilm, Entwicklung, optischem Abzug, Körnung, Halation und Diffusion.",
+      "• Unterstützung für großen Farbraum und HDR-Ausgabe auf farbverwalteten Wayland-Kompositoren in der Dunkelkammer und Diashow hinzugefügt.",
+      "• Neue szenenbezogene Bearbeitungsmodule Sättigungskurve sowie Kontrast und Textur ergänzt.",
+      "• Neuen Headless-Server darktable-mcp und automatische Ausrichtung von Belichtungsreihen beim HDR-Zusammenführen eingeführt."
+    ],
+    "5.6.2": [
+      "• Spitzlicht-Rekonstruktionsmodi für 4-Farb-Bayer-RAW-Sensordateien korrigiert.",
+      "• Fokusverhalten und Stabilitätsprobleme bei Leuchttisch-Vorschauen sowie beim Import und Export behoben.",
+      "• Kameraunterstützung, Übersetzungen und versionierte Benutzerhandbücher aktualisiert."
+    ],
+    "5.6.1": [
+      "• Automatisches Fortsetzen und Wiederholen für unterbrochene Downloads von KI-Modellen hinzugefügt.",
+      "• Bewertungen, Farbmarkierungen und manuelle Geotags werden nun bei KI-Entrauschen und Hochskalieren übernommen.",
+      "• Reaktionsgeschwindigkeit der Oberfläche verbessert sowie Fehler bei Demosaic-Grünabgleich und Tethering behoben."
+    ],
+    "5.6.0": [
+      "• Optionales KI-Subsystem mit Verwaltung in den Einstellungen und bedarfsgesteuerten Modell-Downloads eingeführt.",
+      "• Interaktives KI-Objektmasken-Werkzeug im Maskenmanager der Dunkelkammer für schnelle Vorder- und Hintergrundsegmentierung ergänzt.",
+      "• Kameraunterstützung, Farbprofile und Leistungsoptimierungen in der Verarbeitungspipeline erweitert."
+    ],
+    "5.4.1": [
+      "• Gezielte Stabilitäts- und Fehlerkorrekturen in Dunkelkammer-Modulen und der Bibliotheksverwaltung bereitgestellt.",
+      "• Unterstützung für Kamera-RAW-Formate, Weißabgleich-Voreinstellungen und Rauschprofile aktualisiert."
+    ],
+    "5.4.0": [
+      "• Neuen AgX-Tone-Mapper mit gezielter Weiß- und Schwarzpunktsteuerung sowie natürlichem Spitzlichtverlauf hinzugefügt.",
+      "• Aufnahmeschärfung im Demosaic-Modul eingeführt, um durch Optik und Beugung verlorene Details zurückzugewinnen.",
+      "• Unterstützung für mehrere Arbeitsbereiche zum sauberen Wechsel zwischen getrennten Fotobibliotheken ergänzt."
+    ]
+  }
+}

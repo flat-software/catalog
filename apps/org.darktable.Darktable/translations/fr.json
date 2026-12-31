@@ -1,0 +1,47 @@
+{
+  "summary": "Logiciel libre de flux photographique et de développement RAW non destructif",
+  "description": [
+    "darktable est une application libre et open source dédiée au flux de travail photographique et au développement RAW non destructif. Classez vos négatifs numériques sur une table lumineuse virtuelle rapide avec notes, étiquettes de couleur, mots-clés et métadonnées, puis développez vos clichés dans une chambre noire haute précision en virgule flottante 32 bits.",
+    "Façonnez la tonalité et les couleurs avec des modules relatifs à la scène tels que AgX, Sigmoid, Filmic RVB, Balance couleur RVB, Égaliseur de couleur, Courbe de saturation, Contraste et texture et la simulation argentique Spektrafilm. Combinez masques dessinés, paramétriques et masques d'objets assistés par IA avec parade RVB en direct, vecteurscope, correction d'objectif via Lensfun et accélération GPU OpenCL.",
+    "Passez avec fluidité entre les vues dédiées à la table lumineuse, à la chambre noire, à la géolocalisation sur carte interactive, à la prise de vue connectée, au diaporama et à l'impression gérée en couleur. Importez les fichiers RAW de centaines d'appareils photo ainsi que TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR et XCF, et automatisez vos tâches avec des scripts Lua."
+  ],
+  "captions": [
+    "Chambre noire avec comparaison avant-après instantanée, forme d'onde et vecteurscope",
+    "Table lumineuse virtuelle pour parcourir les collections RAW avec notes, étiquettes et filtres",
+    "Simulation de film argentique avec le module Spektrafilm et parade RVB en direct",
+    "Module Contraste et texture avec affinage de masque paramétrique et réglages fins",
+    "Vue d'impression avec gestion des couleurs, repères de coupe, marges et mise en page"
+  ],
+  "releases": {
+    "5.8.0": [
+      "• Ajout du module Spektrafilm modélisant l'exposition argentique, le développement, le tirage optique, le grain, la halation et la diffusion.",
+      "• Prise en charge du large gamut et de l'affichage HDR sur les compositeurs Wayland gérés en couleur dans la chambre noire et le diaporama.",
+      "• Ajout des nouveaux modules relatifs à la scène Courbe de saturation et Contraste et texture.",
+      "• Introduction du serveur sans interface darktable-mcp et de l'alignement automatique des expositions pour la fusion HDR."
+    ],
+    "5.6.2": [
+      "• Correction des modes de reconstruction des hautes lumières pour les fichiers RAW à capteur Bayer 4 couleurs.",
+      "• Résolution de problèmes de focus et de stabilité sur les vignettes de la table lumineuse, l'importation et l'exportation.",
+      "• Mise à jour de la prise en charge des boîtiers, des traductions et de la documentation versionnée du manuel."
+    ],
+    "5.6.1": [
+      "• Ajout de la reprise automatique et des nouvelles tentatives lors des téléchargements interrompus de modèles IA.",
+      "• Conservation des notes, étiquettes de couleur et coordonnées GPS manuelles lors du débruitage et de la mise à l'échelle par IA.",
+      "• Réactivité de l'interface améliorée et correctifs pour l'équilibrage du vert en dématriçage et la capture connectée."
+    ],
+    "5.6.0": [
+      "• Introduction d'un sous-système IA optionnel géré dans les préférences avec téléchargement des modèles à la demande.",
+      "• Ajout d'un outil interactif de masquage d'objets par IA dans le gestionnaire de masques de la chambre noire.",
+      "• Extension de la prise en charge des appareils photo, des profils colorimétriques et des gains de performance du pipeline."
+    ],
+    "5.4.1": [
+      "• Correctifs ciblés de stabilité dans les modules de la chambre noire et la gestion de la bibliothèque.",
+      "• Mise à jour des formats RAW pris en charge, des préréglages de balance des blancs et des profils de bruit."
+    ],
+    "5.4.0": [
+      "• Ajout du mappage tonal AgX offrant un contrôle précis des points blanc et noir et une transition douce dans les hautes lumières.",
+      "• Introduction de la netteté de capture dans le module de dématriçage pour restaurer les détails atténués par la diffraction.",
+      "• Prise en charge de plusieurs espaces de travail pour basculer proprement entre bibliothèques et réglages distincts."
+    ]
+  }
+}

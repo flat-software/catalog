@@ -1,0 +1,39 @@
+{
+  "summary": "Transcodificador de vídeo de código abierto para convertir medios a formatos modernos",
+  "description": [
+    "HandBrake es un transcodificador de vídeo libre y de código abierto diseñado para convertir vídeos desde casi cualquier formato a códecs modernos y ampliamente compatibles. Creado con GTK 4 y FFmpeg, gestiona clips individuales, fuentes con varios títulos y colas de codificación por lotes con calidad constante.",
+    "Codifica en contenedores MP4, MKV, MOV y WebM con H.264, H.265/HEVC, AV1 (SVT-AV1), VP9, ProRes, DNxHR y FFV1, con aceleración por hardware mediante NVIDIA NVENC, Intel Quick Sync y AMD VCN cuando estén disponibles. Conserva metadatos dinámicos Dolby Vision y HDR10+, audio envolvente multipista, subtítulos y marcadores de capítulos.",
+    "Ajusta el resultado con preajustes integrados para dispositivos y producción, control de calidad constante o tasa de bits multipasada, herramientas de recorte y escalado, y filtros avanzados de vídeo y audio como reducción de ruido BM3D, desentrelazado, eliminación de bandas y normalización de sonoridad. También incluye la herramienta HandBrakeCLI para automatización mediante scripts."
+  ],
+  "captions": [
+    "Vista principal de resumen con vista previa en vivo, opciones de contenedor y selector de preajustes",
+    "Panel del codificador de vídeo con control deslizante de calidad constante, fotogramas por segundo y ajustes del codificador",
+    "Pestaña de dimensiones para recorte, orientación, límites de resolución, escalado anamórfico y bordes",
+    "Configuración de pistas de audio para elegir códec, tasa de bits, mezcla de canales, ganancia y nombre de pista"
+  ],
+  "releases": {
+    "1.12.0": [
+      "• Se añadieron los filtros de vídeo BM3D y Deband junto con nuevos filtros de audio como normalización de sonoridad, compresor, limitador, puerta de ruido, mejora de diálogos y reducción de ruido FFT.",
+      "• Se incorporó codificación NVIDIA NVENC H.264 de 10 bits High10, codificación Intel QSV VP9, decodificación experimental por hardware AMD VCN y nuevos preajustes AV1 NVENC 2160p 4K y VP9 QSV 1080p30.",
+      "• Se habilitó la interfaz de opciones avanzadas para todos los codificadores, se añadió transferencia de metadatos 3D estéreo y esféricos, y se actualizaron FFmpeg 9.1, SVT-AV1 4.3.1, x265 4.4 y libdovi 3.4.0."
+    ],
+    "1.11.2": [
+      "• Se corrigió un cierre inesperado en codificaciones x265 sin pérdida en dos pasadas y una fuga de memoria en codificaciones de dos pasadas con MPEG-4, MPEG-2, VP9 y FFV1.",
+      "• Se añadió compatibilidad con el tipo MIME WebM en Linux y se corrigió la creación de paletas VobSub en contenedores MP4.",
+      "• Se actualizaron FFmpeg a 8.0.2 y SVT-AV1 a 4.1.0 con mejor manejo de preajustes no compatibles."
+    ],
+    "1.11.1": [
+      "• Se corrigió un cierre inesperado al analizar una pista de audio PCM en fuentes de DVD-Video o Blu-ray.",
+      "• Se actualizaron las bibliotecas integradas Jansson a 2.15.0 y zlib a 1.3.2 para mejorar la fiabilidad."
+    ],
+    "1.11.0": [
+      "• Se añadió salida al contenedor MOV, codificadores de vídeo ProRes y DNxHR con preajustes de producción, codificación y transferencia de audio PCM, y codificación AMD VCN AV1 de 10 bits.",
+      "• Se actualizó la interfaz GTK 4 en Linux para usar GtkFileLauncher en aplicaciones aisladas, se añadieron botones para alternar vistas previas en Resumen y un selector de idioma.",
+      "• Se mejoraron las comprobaciones de espacio en disco, se ampliaron los preajustes Preservation FFV1 y se actualizaron las bibliotecas principales de vídeo y subtítulos."
+    ],
+    "1.10.2": [
+      "• Se corrigió un cierre inesperado que podía ocurrir al codificar vídeo con alta profundidad de color.",
+      "• Se actualizaron SVT-AV1 a 3.1.2 y HarfBuzz a 11.4.5 para mejorar la codificación y el renderizado de subtítulos."
+    ]
+  }
+}

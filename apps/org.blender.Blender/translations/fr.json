@@ -1,0 +1,44 @@
+{
+  "summary": "Suite de création 3D libre et open source",
+  "description": [
+    "Blender est une suite de création 3D libre et open source qui couvre l'ensemble de la chaîne de production 3D, incluant la modélisation, la sculpture, le rigging, l'animation, la simulation, le rendu, le compositing, le suivi de mouvement et le montage vidéo.",
+    "Produisez des rendus photoréalistes avec le moteur de path tracing Cycles ou des images temps réel avec EEVEE, propulsés par Vulkan et une gestion des couleurs HDR à large gamut. Créez des géométries procédurales avec Geometry Nodes, dessinez des storyboards 2D et 3D avec Grease Pencil et importez ou rééclairez des 3D Gaussian Splats directement dans la vue 3D.",
+    "Personnalisez chaque espace de travail, automatisez vos tâches répétitives grâce à l'API Python intégrée et enrichissez votre boîte à outils avec les extensions communautaires et bibliothèques d'actifs en ligne. Importez et exportez les formats standards de l'industrie tels que USD, glTF, Alembic, FBX, OpenVDB et OpenEXR."
+  ],
+  "captions": [
+    "Sculptez des personnages stylisés grâce au tiroir de brosses et à la vue temps réel",
+    "Modélisez des maillages organiques détaillés en mode Édition avec des gizmos interactifs",
+    "Mettez en pose et animez des personnages riggés avec l'éditeur d'actions et la timeline",
+    "Montez des séquences multipistes et étalonnez vos plans avec les scopes du Video Sequencer",
+    "Empilez des effets de compositing en temps réel dans la vue 3D, comme le vignettage, l'aberration chromatique et le grain argentique"
+  ],
+  "releases": {
+    "5.3.1": [
+      "Corrige 67 problèmes de stabilité et de fonctionnement dans Cycles, EEVEE, Vulkan, le Compositor et le Video Sequencer.",
+      "Corrige les plantages au démarrage sous Vulkan sur d'anciens GPU Intel et réduit la consommation mémoire lors de la compilation des shaders EEVEE.",
+      "Corrige des bugs de rendu GPU Cycles liés aux blocages du cache de textures, aux matériaux persistants et aux éclairages volumétriques.",
+      "Corrige des plantages dans l'Asset Browser, l'éditeur UV, les Shape Keys et les bandes de scène du Video Sequencer."
+    ],
+    "5.3.0": [
+      "Ajoute la prise en charge native de l'import et du rendu de 3D Gaussian Splats dans Workbench, EEVEE et Cycles.",
+      "Active Vulkan comme moteur graphique par défaut sous Linux, accompagné de Project Setup et de bibliothèques d'actifs partageables en extensions.",
+      "Ajoute les nœuds d'éclairage de matériau dans EEVEE, la dispersion sur Principled BSDF et l'affichage des textures Multires en mode Sculpture.",
+      "Ajoute le montage en ripple dans le Video Sequencer et une pile d'effets de scène dans le Compositor."
+    ],
+    "5.2.0": [
+      "Ajoute les bibliothèques d'actifs en ligne et un cache de textures Cycles réduisant l'empreinte mémoire au rendu.",
+      "Refond le Screen Space Raytracing d'EEVEE et introduit une physique expérimentale dans Geometry Nodes pour les cheveux et tissus.",
+      "Ajoute la bande d'effet Compositor et la prise en charge HDR des scopes dans le Video Sequencer."
+    ],
+    "5.1.0": [
+      "Ajoute le nœud Shader Raycast et améliore les performances de rendu Cycles.",
+      "Ajoute les nœuds Volume Grid dans Geometry Nodes, un nouveau flux de remplissage Grease Pencil et le nœud Compositor Mask to SDF.",
+      "Ajoute la prise en charge des images AVIF, la recherche dans les Préférences et des améliorations de la vue Quad."
+    ],
+    "5.0.0": [
+      "Refond la chaîne de gestion des couleurs avec une prise en charge native du large gamut et du HDR.",
+      "Ajoute le rendu volumétrique non biaisé et la diffusion sous-surfacique multi-rebonds dans Cycles.",
+      "Ajoute les Bundles et Closures dans Geometry Nodes, le flou de mouvement pour Grease Pencil et un modificateur de compositing dans le Video Sequencer."
+    ]
+  }
+}

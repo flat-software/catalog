@@ -1,0 +1,47 @@
+{
+  "summary": "Aplicación libre de flujo de trabajo fotográfico y revelado RAW no destructivo",
+  "description": [
+    "darktable es una aplicación libre y de código abierto para flujo de trabajo fotográfico y revelado RAW no destructivo. Organiza tus negativos digitales en una mesa de luz virtual rápida y filtrable con valoraciones, etiquetas de color, palabras clave y metadatos, y revela tus fotografías en un cuarto oscuro de alta precisión de 32 bits en punto flotante.",
+    "Moldea el tono y el color con módulos referidos a escena como AgX, Sigmoid, Filmic RGB, Balance de color RGB, Ecualizador de color, Curva de saturación, Contraste y textura y la simulación de película analógica Spektrafilm. Combina máscaras dibujadas, paramétricas y de objetos asistidas por IA con desfiles RGB en vivo, vectorscopios, corrección de lentes con Lensfun y aceleración GPU mediante OpenCL.",
+    "Trabaja con fluidez entre vistas dedicadas para mesa de luz, cuarto oscuro, geoetiquetado en un mapa interactivo, captura conectada desde cámara, presentación de diapositivas e impresión con gestión de color. Importa archivos RAW de cientos de cámaras digitales junto con TIFF, PNG, JPEG, JPEG XL, AVIF, HEIF, WebP, OpenEXR y XCF, y amplía tu flujo con scripts en Lua."
+  ],
+  "captions": [
+    "Edición en cuarto oscuro con comparación dividida en vivo, forma de onda y vectorscopio",
+    "Mesa de luz virtual para explorar colecciones RAW con valoraciones, etiquetas de color y filtros",
+    "Simulación de película analógica con el mapeador tonal Spektrafilm y desfile RGB en vivo",
+    "Módulo Contraste y textura con refinamiento paramétrico de máscaras y controles tonales",
+    "Vista de impresión con gestión de color, marcas de corte, márgenes y diseño de página"
+  ],
+  "releases": {
+    "5.8.0": [
+      "• Se incorporó el mapeador tonal Spektrafilm que modela la exposición en película analógica, el revelado, la copia óptica, el grano, la halación y la difusión.",
+      "• Se añadió soporte para amplia gama cromática y pantalla HDR en compositores Wayland con gestión de color en el cuarto oscuro y presentaciones.",
+      "• Se agregaron los nuevos módulos referidos a escena Curva de saturación y Contraste y textura.",
+      "• Se estrenó el servidor sin interfaz darktable-mcp y la alineación automática de horquillados para fusión HDR."
+    ],
+    "5.6.2": [
+      "• Se corrigieron los modos de reconstrucción de altas luces para archivos RAW con sensor Bayer de 4 colores.",
+      "• Se resolvieron fallos de foco y estabilidad en miniaturas de la mesa de luz y en flujos de importación y exportación.",
+      "• Se actualizaron la compatibilidad de cámaras, las traducciones y la documentación versionada del manual."
+    ],
+    "5.6.1": [
+      "• Se añadió reanudación y reintento automático para descargas interrumpidas de modelos de IA.",
+      "• Ahora se conservan valoraciones, etiquetas de color y geoetiquetas manuales al crear imágenes con reducción de ruido y reescalado por IA.",
+      "• Se mejoró la agilidad de la interfaz y se corrigieron errores en la equilibración verde del demosaico y en la captura conectada."
+    ],
+    "5.6.0": [
+      "• Se incorporó un subsistema opcional de IA gestionado desde preferencias con descargas de modelos bajo demanda.",
+      "• Se añadió una herramienta interactiva de máscaras de objetos por IA en el gestor de máscaras del cuarto oscuro.",
+      "• Se amplió la compatibilidad de cámaras, perfiles de color y optimizaciones de rendimiento en toda la canalización."
+    ],
+    "5.4.1": [
+      "• Se publicaron correcciones específicas de estabilidad en los módulos del cuarto oscuro y la gestión de biblioteca.",
+      "• Se actualizaron el soporte de formatos RAW de cámaras, preajustes de balance de blancos y perfiles de ruido."
+    ],
+    "5.4.0": [
+      "• Se añadió el mapeador tonal AgX con control preciso de punto blanco y punto negro y transición suave en altas luces.",
+      "• Se introdujo el enfoque de captura en el módulo de demosaico para recuperar detalles perdidos por difracción u óptica.",
+      "• Se añadió compatibilidad con múltiples espacios de trabajo para alternar entre bibliotecas y configuraciones independientes."
+    ]
+  }
+}

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.blender.Blender</id>
+  <launchable type="desktop-id">org.blender.Blender.desktop</launchable>
+  <name>Blender</name>
+  <summary>Free and open-source 3D creation suite</summary>
+  <summary xml:lang="de">Freie und quelloffene 3D-Produktionssuite</summary>
+  <summary xml:lang="es">Suite de creación 3D libre y de código abierto</summary>
+  <summary xml:lang="fr">Suite de création 3D libre et open source</summary>
+  <summary xml:lang="ja">無料のオープンソース 3D 制作スイート</summary>
+  <summary xml:lang="ko">무료 오픈소스 3D 제작 스위트</summary>
+  <summary xml:lang="zh-Hans">免费开源的 3D 创作套件</summary>
+  <developer id="org.blender">
+    <name>Blender Foundation</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#f7d9b8</color>
+    <color type="primary" scheme_preference="dark">#265787</color>
+  </branding>
+  <url type="homepage">https://www.blender.org/</url>
+  <url type="bugtracker">https://projects.blender.org/blender/blender/issues</url>
+  <url type="faq">https://www.blender.org/support/faq/</url>
+  <url type="help">https://www.blender.org/support/</url>
+  <url type="donation">https://fund.blender.org/</url>
+  <url type="translate">https://developer.blender.org/docs/handbook/translating/translator_guide/</url>
+  <url type="vcs-browser">https://projects.blender.org/blender/blender</url>
+  <url type="contribute">https://www.blender.org/get-involved/</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Blender is a free and open-source 3D creation suite that supports the complete 3D production pipeline, including modeling, sculpting, rigging, animation, simulation, rendering, compositing, motion tracking, and video editing.</p>
+    <p>Render photorealistic scenes with the Cycles path-tracing engine or real-time visuals with EEVEE, powered by Vulkan graphics and a wide-gamut HDR color pipeline. Build procedural geometry with Geometry Nodes, draw 2D and 3D storyboards with Grease Pencil, and import or relight 3D Gaussian Splats right in the viewport.</p>
+    <p>Customize every workspace, automate repetitive tasks with the integrated Python API, and expand your toolkit with community add-ons and online asset libraries. Import and export industry-standard formats including USD, glTF, Alembic, FBX, OpenVDB, and OpenEXR.</p>
+    <p xml:lang="de">Blender ist eine freie und quelloffene 3D-Produktionssuite, die den gesamten 3D-Workflow abdeckt, darunter Modellierung, Sculpting, Rigging, Animation, Simulation, Rendering, Compositing, Motion Tracking und Videoschnitt.</p>
+    <p xml:lang="de">Rendere fotorealistische Szenen mit der Cycles-Pathtracing-Engine oder Echtzeitgrafik mit EEVEE auf Basis von Vulkan und einer Wide-Gamut-HDR-Farbpipeline. Erstelle prozedurale Geometrie mit Geometry Nodes, zeichne 2D- und 3D-Storyboards mit Grease Pencil und importiere oder beleuchte 3D-Gaussian-Splats direkt im Viewport.</p>
+    <p xml:lang="de">Passe jeden Arbeitsbereich frei an, automatisiere wiederkehrende Aufgaben über die integrierte Python-API und erweitere deinen Werkzeugkasten mit Community-Add-ons und Online-Asset-Bibliotheken. Importiere und exportiere gängige Branchenformate wie USD, glTF, Alembic, FBX, OpenVDB und OpenEXR.</p>
+    <p xml:lang="es">Blender es una suite de creación 3D libre y de código abierto que cubre todo el flujo de producción 3D, incluyendo modelado, esculpido, rigging, animación, simulación, renderizado, composición, seguimiento de movimiento y edición de vídeo.</p>
+    <p xml:lang="es">Renderiza escenas fotorrealistas con el motor de trazado de rayos Cycles o gráficos en tiempo real con EEVEE, impulsados por Vulkan y un flujo de color HDR de gama amplia. Crea geometría procedimental con Geometry Nodes, dibuja storyboards en 2D y 3D con Grease Pencil e importa o reilumina 3D Gaussian Splats directamente en el visor.</p>
+    <p xml:lang="es">Personaliza cada espacio de trabajo, automatiza tareas repetitivas con la API integrada de Python y amplía tus herramientas con complementos de la comunidad y bibliotecas de activos en línea. Importa y exporta formatos estándar de la industria como USD, glTF, Alembic, FBX, OpenVDB y OpenEXR.</p>
+    <p xml:lang="fr">Blender est une suite de création 3D libre et open source qui couvre l'ensemble de la chaîne de production 3D, incluant la modélisation, la sculpture, le rigging, l'animation, la simulation, le rendu, le compositing, le suivi de mouvement et le montage vidéo.</p>
+    <p xml:lang="fr">Produisez des rendus photoréalistes avec le moteur de path tracing Cycles ou des images temps réel avec EEVEE, propulsés par Vulkan et une gestion des couleurs HDR à large gamut. Créez des géométries procédurales avec Geometry Nodes, dessinez des storyboards 2D et 3D avec Grease Pencil et importez ou rééclairez des 3D Gaussian Splats directement dans la vue 3D.</p>
+    <p xml:lang="fr">Personnalisez chaque espace de travail, automatisez vos tâches répétitives grâce à l'API Python intégrée et enrichissez votre boîte à outils avec les extensions communautaires et bibliothèques d'actifs en ligne. Importez et exportez les formats standards de l'industrie tels que USD, glTF, Alembic, FBX, OpenVDB et OpenEXR.</p>
+    <p xml:lang="ja">Blender は、モデリング、スカルプト、リギング、アニメーション、シミュレーション、レンダリング、コンポジット、モーショントラッキング、動画編集まで 3D 制作パイプライン全体に対応する無料オープンソースの 3D 制作スイートです。</p>
+    <p xml:lang="ja">Vulkan グラフィックスと広色域 HDR カラーパイプラインにより、Cycles パストレーシングによるフォトリアルな描画や EEVEE によるリアルタイム描画を行えます。Geometry Nodes でのプロシージャル生成、Grease Pencil による 2D・3D ストーリーボード制作、ビューポート上での 3D Gaussian Splats の読み込みとリライティングにも対応します。</p>
+    <p xml:lang="ja">あらゆるワークスペースを自在にカスタマイズし、内蔵 Python API で反復作業を自動化できるほか、コミュニティ製アドオンやオンラインアセットライブラリで機能を拡張できます。USD、glTF、Alembic、FBX、OpenVDB、OpenEXR などの標準フォーマットの入出力に対応しています。</p>
+    <p xml:lang="ko">Blender는 모델링, 스컬프팅, 리깅, 애니메이션, 시뮬레이션, 렌더링, 합성, 모션 트래킹, 영상 편집까지 3D 제작 파이프라인 전체를 지원하는 무료 오픈소스 3D 제작 스위트입니다.</p>
+    <p xml:lang="ko">Vulkan 그래픽과 광색역 HDR 색상 파이프라인을 기반으로 Cycles 패스 트레이싱 엔진의 사실적인 렌더링과 EEVEE의 실시간 렌더링을 모두 제공합니다. Geometry Nodes로 절차적 지오메트리를 구축하고 Grease Pencil로 2D 및 3D 스토리보드를 그리며, 뷰포트에서 바로 3D Gaussian Splats를 불러와 재조명할 수 있습니다.</p>
+    <p xml:lang="ko">모든 작업 공간을 자유롭게 구성하고 내장 Python API로 반복 작업을 자동화하며 커뮤니티 애드온과 온라인 애셋 라이브러리로 도구를 확장할 수 있습니다. USD, glTF, Alembic, FBX, OpenVDB, OpenEXR 등 업계 표준 포맷의 가져오기와 내보내기를 지원합니다.</p>
+    <p xml:lang="zh-Hans">Blender 是一款免费开源的 3D 创作套件，覆盖完整的 3D 制作流程，包括建模、雕刻、绑定、动画、物理模拟、渲染、合成、运动追踪与视频剪辑。</p>
+    <p xml:lang="zh-Hans">依托 Vulkan 图形引擎与广色域 HDR 色彩管线，你可以用 Cycles 路径追踪引擎渲染照片级场景，或用 EEVEE 呈现实时画面。通过几何节点构建程序化模型，用蜡笔工具绘制 2D 与 3D 分镜，并直接在视口中导入和重新打光 3D Gaussian Splats。</p>
+    <p xml:lang="zh-Hans">你可以自由定制每个工作区，借助内置 Python API 自动化重复任务，并通过社区插件与在线资产库扩展工作流。完整支持 USD、glTF、Alembic、FBX、OpenVDB 与 OpenEXR 等行业标准格式的导入与导出。</p>
+  </description>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+  </categories>
+  <keywords>
+    <keyword>3D</keyword>
+    <keyword>modeling</keyword>
+    <keyword>sculpting</keyword>
+    <keyword>animation</keyword>
+    <keyword>rendering</keyword>
+    <keyword>Cycles</keyword>
+    <keyword>EEVEE</keyword>
+    <keyword>compositing</keyword>
+    <keyword>video editing</keyword>
+    <keyword>Grease Pencil</keyword>
+    <keyword>Geometry Nodes</keyword>
+    <keyword>VFX</keyword>
+  </keywords>
+  <provides>
+    <binary>blender</binary>
+    <mediatype>application/x-blender</mediatype>
+  </provides>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://flatport.org/media/org.blender.Blender/screenshots/01-sculpt.jpg</image>
+      <caption>Sculpt stylized characters with the brush asset shelf and real-time viewport</caption>
+      <caption xml:lang="de">Stilisierte Charaktere mit der Pinsel-Asset-Leiste und Echtzeit-Viewport modellieren</caption>
+      <caption xml:lang="es">Esculpe personajes estilizados con la barra de pinceles y el visor en tiempo real</caption>
+      <caption xml:lang="fr">Sculptez des personnages stylisés grâce au tiroir de brosses et à la vue temps réel</caption>
+      <caption xml:lang="ja">ブラシアセットシェルフとリアルタイムビューポートでキャラクターをスカルプト</caption>
+      <caption xml:lang="ko">브러시 애셋 선반과 실시간 뷰포트로 스타일화된 캐릭터를 스컬프팅</caption>
+      <caption xml:lang="zh-Hans">使用画笔资产架与实时视口雕刻风格化角色</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.blender.Blender/screenshots/02-modeling.jpg</image>
+      <caption>Model intricate organic meshes in Edit Mode with interactive transform gizmos</caption>
+      <caption xml:lang="de">Detailreiche organische Meshes im Edit Mode mit interaktiven Transform-Gizmos bearbeiten</caption>
+      <caption xml:lang="es">Modela mallas orgánicas detalladas en Edit Mode con gizmos interactivos de transformación</caption>
+      <caption xml:lang="fr">Modélisez des maillages organiques détaillés en mode Édition avec des gizmos interactifs</caption>
+      <caption xml:lang="ja">インタラクティブな変形ギズモを使い、編集モードで精密な有機メッシュをモデリング</caption>
+      <caption xml:lang="ko">대화형 변형 기즈모를 활용해 편집 모드에서 정교한 유기적 메시를 모델링</caption>
+      <caption xml:lang="zh-Hans">在编辑模式中配合交互式变换控件精细建模有机网格</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.blender.Blender/screenshots/03-animation.jpg</image>
+      <caption>Pose and animate rigged characters using the Action Editor and timeline</caption>
+      <caption xml:lang="de">Geriggte Charaktere mit Action Editor und Zeitleiste posieren und animieren</caption>
+      <caption xml:lang="es">Posa y anima personajes con esqueleto usando el Action Editor y la línea de tiempo</caption>
+      <caption xml:lang="fr">Mettez en pose et animez des personnages riggés avec l'éditeur d'actions et la timeline</caption>
+      <caption xml:lang="ja">アクションエディタとタイムラインを使ってリグ付きキャラクターにポーズと動きを設定</caption>
+      <caption xml:lang="ko">액션 에디터와 타임라인으로 리깅된 캐릭터의 포즈와 애니메이션을 제작</caption>
+      <caption xml:lang="zh-Hans">通过动作编辑器与时间轴为绑定角色摆姿并制作动画</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.blender.Blender/screenshots/04-video-editing.jpg</image>
+      <caption>Edit multi-track timelines and color grade footage with scopes in the Video Sequencer</caption>
+      <caption xml:lang="de">Mehrspur-Zeitleisten schneiden und Material mit Scopes im Video Sequencer farblich abstimmen</caption>
+      <caption xml:lang="es">Edita líneas de tiempo multipista y ajusta el color con visores en el Video Sequencer</caption>
+      <caption xml:lang="fr">Montez des séquences multipistes et étalonnez vos plans avec les scopes du Video Sequencer</caption>
+      <caption xml:lang="ja">Video Sequencer でマルチトラック編集とスコープを使ったカラーグレーディングを実行</caption>
+      <caption xml:lang="ko">Video Sequencer에서 멀티트랙 타임라인을 편집하고 스코프로 색보정을 수행</caption>
+      <caption xml:lang="zh-Hans">在视频序列编辑器中剪辑多轨时间轴并结合示波器调色</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/org.blender.Blender/screenshots/05-compositor.png</image>
+      <caption>Stack real-time viewport compositor effects including vignette, chromatic aberration, and film grain</caption>
+      <caption xml:lang="de">Echtzeit-Compositor-Effekte wie Vignette, chromatische Aberration und Filmkorn im Viewport stapeln</caption>
+      <caption xml:lang="es">Apila efectos del compositor en tiempo real en el visor, como viñeta, aberración cromática y grano de película</caption>
+      <caption xml:lang="fr">Empilez des effets de compositing en temps réel dans la vue 3D, comme le vignettage, l'aberration chromatique et le grain argentique</caption>
+      <caption xml:lang="ja">ビネット、色収差、フィルムグレインなどのビューポートコンポジット効果をリアルタイムに重ねて調整</caption>
+      <caption xml:lang="ko">비네트, 색수차, 필름 그레인 같은 실시간 뷰포트 컴포지터 효과를 레이어로 쌓아 적용</caption>
+      <caption xml:lang="zh-Hans">在视口中实时叠加暗角、色差与胶片颗粒等合成器效果</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="5.3.1" date="2026-12-08">
+      <url type="details">https://www.blender.org/download/releases/5-3/</url>
+      <description>
+        <ul>
+          <li>Resolved 67 stability and functional issues across Cycles, EEVEE, Vulkan, Compositor, and the Video Sequencer.</li>
+          <li xml:lang="de">Behebt 67 Stabilitäts- und Funktionsfehler in Cycles, EEVEE, Vulkan, Compositor und Video Sequencer.</li>
+          <li xml:lang="es">Resuelve 67 errores de estabilidad y funcionamiento en Cycles, EEVEE, Vulkan, el Compositor y el Video Sequencer.</li>
+          <li xml:lang="fr">Corrige 67 problèmes de stabilité et de fonctionnement dans Cycles, EEVEE, Vulkan, le Compositor et le Video Sequencer.</li>
+          <li xml:lang="ja">Cycles、EEVEE、Vulkan、Compositor、Video Sequencer にわたる 67 件の安定性と機能の不具合を修正しました。</li>
+          <li xml:lang="ko">Cycles, EEVEE, Vulkan, Compositor, Video Sequencer 전반에서 67건의 안정성 및 기능 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复了涵盖 Cycles、EEVEE、Vulkan、合成器与视频序列编辑器的 67 项稳定性与功能问题。</li>
+          <li>Fixed Vulkan startup crashes on older Intel GPUs and reduced memory usage during EEVEE shader compilation.</li>
+          <li xml:lang="de">Behebt Vulkan-Startabstürze auf älteren Intel-GPUs und senkt den Speicherbedarf bei der EEVEE-Shader-Kompilierung.</li>
+          <li xml:lang="es">Corrige cierres al iniciar con Vulkan en GPU Intel antiguas y reduce el uso de memoria al compilar shaders de EEVEE.</li>
+          <li xml:lang="fr">Corrige les plantages au démarrage sous Vulkan sur d'anciens GPU Intel et réduit la consommation mémoire lors de la compilation des shaders EEVEE.</li>
+          <li xml:lang="ja">旧世代 Intel GPU での Vulkan 起動時クラッシュを修正し、EEVEE シェーダーコンパイル時のメモリ使用量を削減しました。</li>
+          <li xml:lang="ko">구형 Intel GPU에서의 Vulkan 시작 충돌을 수정하고 EEVEE 셰이더 컴파일 시 메모리 사용량을 줄였습니다.</li>
+          <li xml:lang="zh-Hans">修复了旧款 Intel GPU 上启用 Vulkan 时的启动崩溃，并降低了 EEVEE 着色器编译的内存占用。</li>
+          <li>Fixed Cycles GPU rendering issues with texture cache stalls, persistent data materials, and volume lights.</li>
+          <li xml:lang="de">Behebt Cycles-GPU-Renderingfehler bei Textur-Cache-Stockungen, persistenten Materialien und Volumenlichtern.</li>
+          <li xml:lang="es">Corrige fallos de renderizado GPU en Cycles con bloqueos de caché de texturas, materiales con datos persistentes y luces en volúmenes.</li>
+          <li xml:lang="fr">Corrige des bugs de rendu GPU Cycles liés aux blocages du cache de textures, aux matériaux persistants et aux éclairages volumétriques.</li>
+          <li xml:lang="ja">テクスチャキャッシュの停止、永続データマテリアル、ボリュームライトに関する Cycles GPU レンダリングの不具合を修正しました。</li>
+          <li xml:lang="ko">텍스처 캐시 멈춤, 영구 데이터 머티리얼, 볼륨 라이트 관련 Cycles GPU 렌더링 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Cycles GPU 渲染中的纹理缓存卡顿、持久数据材质渲染异常与体积光照问题。</li>
+          <li>Fixed crashes in the Asset Browser, UV editor, Shape Keys, and Video Sequencer scene strips.</li>
+          <li xml:lang="de">Behebt Abstürze im Asset Browser, UV-Editor, bei Shape Keys und bei Szenen-Strips im Video Sequencer.</li>
+          <li xml:lang="es">Corrige cierres inesperados en el Asset Browser, el editor UV, Shape Keys y las tiras de escena del Video Sequencer.</li>
+          <li xml:lang="fr">Corrige des plantages dans l'Asset Browser, l'éditeur UV, les Shape Keys et les bandes de scène du Video Sequencer.</li>
+          <li xml:lang="ja">アセットブラウザー、UV エディタ、シェイプキー、Video Sequencer シーンストリップでのクラッシュを修正しました。</li>
+          <li xml:lang="ko">애셋 브라우저, UV 에디터, 셰이프 키, Video Sequencer 씬 스트립에서 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了资产浏览器、UV 编辑器、形态键及视频序列编辑器场景片段中的崩溃问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.3.0" date="2026-11-10">
+      <url type="details">https://www.blender.org/download/releases/5-3/</url>
+      <description>
+        <ul>
+          <li>Added native support for importing and rendering 3D Gaussian Splats across Workbench, EEVEE, and Cycles.</li>
+          <li xml:lang="de">Fügt native Unterstützung zum Importieren und Rendern von 3D-Gaussian-Splats in Workbench, EEVEE und Cycles hinzu.</li>
+          <li xml:lang="es">Añade soporte nativo para importar y renderizar 3D Gaussian Splats en Workbench, EEVEE y Cycles.</li>
+          <li xml:lang="fr">Ajoute la prise en charge native de l'import et du rendu de 3D Gaussian Splats dans Workbench, EEVEE et Cycles.</li>
+          <li xml:lang="ja">Workbench、EEVEE、Cycles 全体で 3D Gaussian Splats のネイティブ読み込みとレンダリングに対応しました。</li>
+          <li xml:lang="ko">Workbench, EEVEE, Cycles 전반에서 3D Gaussian Splats의 기본 가져오기와 렌더링을 지원합니다.</li>
+          <li xml:lang="zh-Hans">在 Workbench、EEVEE 与 Cycles 中原生支持导入和渲染 3D Gaussian Splats。</li>
+          <li>Made Vulkan the default graphics backend on Linux alongside Project Setup and shareable Asset Library extensions.</li>
+          <li xml:lang="de">Macht Vulkan unter Linux zum Standard-Grafik-Backend, zusammen mit Projekt-Setup und teilbaren Asset-Bibliotheks-Erweiterungen.</li>
+          <li xml:lang="es">Establece Vulkan como motor gráfico predeterminado en Linux junto con Project Setup y bibliotecas de activos compartibles como extensiones.</li>
+          <li xml:lang="fr">Active Vulkan comme moteur graphique par défaut sous Linux, accompagné de Project Setup et de bibliothèques d'actifs partageables en extensions.</li>
+          <li xml:lang="ja">Linux で Vulkan を既定のグラフィックスバックエンドとし、Project Setup と拡張機能として共有できるアセットライブラリを追加しました。</li>
+          <li xml:lang="ko">Linux에서 Vulkan을 기본 그래픽 백엔드로 설정하고 Project Setup과 확장 기능으로 공유 가능한 애셋 라이브러리를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在 Linux 上将 Vulkan 设为默认图形后端，同时带来项目配置与可作为扩展分享的资产库。</li>
+          <li>Added Material Lighting nodes in EEVEE, Principled BSDF dispersion, and Multires texture display in Sculpt Mode.</li>
+          <li xml:lang="de">Fügt Material-Beleuchtungsknoten in EEVEE, Principled-BSDF-Dispersion und Multires-Texturanzeige im Sculpt Mode hinzu.</li>
+          <li xml:lang="es">Añade nodos de iluminación de materiales en EEVEE, dispersión en Principled BSDF y visualización de texturas Multires en Sculpt Mode.</li>
+          <li xml:lang="fr">Ajoute les nœuds d'éclairage de matériau dans EEVEE, la dispersion sur Principled BSDF et l'affichage des textures Multires en mode Sculpture.</li>
+          <li xml:lang="ja">EEVEE のマテリアルライティングノード、Principled BSDF の分散表現、スカルプトモードでの Multires テクスチャ表示を追加しました。</li>
+          <li xml:lang="ko">EEVEE 머티리얼 라이팅 노드, Principled BSDF 분산 효과, 스컬프트 모드의 Multires 텍스처 표시를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 EEVEE 材质光照节点、Principled BSDF 色散效果以及雕刻模式下的 Multires 纹理显示。</li>
+          <li>Added ripple editing in the Video Sequencer and a stacked scene effects workflow in the Compositor.</li>
+          <li xml:lang="de">Fügt Ripple-Editing im Video Sequencer sowie einen gestapelten Szeneneffekt-Workflow im Compositor hinzu.</li>
+          <li xml:lang="es">Añade edición en cascada en el Video Sequencer y un flujo de efectos apilados por escena en el Compositor.</li>
+          <li xml:lang="fr">Ajoute le montage en ripple dans le Video Sequencer et une pile d'effets de scène dans le Compositor.</li>
+          <li xml:lang="ja">Video Sequencer のリップル編集と、Compositor のスタック型シーンエフェクトワークフローを追加しました。</li>
+          <li xml:lang="ko">Video Sequencer의 리플 편집과 Compositor의 스택형 씬 효과 워크플로를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增视频序列编辑器的波纹剪辑以及合成器中的堆叠式场景效果工作流。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.2.0" date="2026-07-14">
+      <url type="details">https://www.blender.org/download/releases/5-2/</url>
+      <description>
+        <ul>
+          <li>Added Online Asset Libraries and a Cycles Texture Cache to reduce rendering memory usage.</li>
+          <li xml:lang="de">Fügt Online-Asset-Bibliotheken und einen Cycles-Textur-Cache für geringeren Speicherverbrauch beim Rendern hinzu.</li>
+          <li xml:lang="es">Añade bibliotecas de activos en línea y caché de texturas en Cycles para reducir el consumo de memoria al renderizar.</li>
+          <li xml:lang="fr">Ajoute les bibliothèques d'actifs en ligne et un cache de textures Cycles réduisant l'empreinte mémoire au rendu.</li>
+          <li xml:lang="ja">オンラインアセットライブラリと、レンダリング時のメモリ使用量を抑える Cycles テクスチャキャッシュを追加しました。</li>
+          <li xml:lang="ko">온라인 애셋 라이브러리와 렌더링 메모리 사용량을 줄여 주는 Cycles 텍스처 캐시를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增在线资产库与 Cycles 纹理缓存，显著降低渲染时的内存占用。</li>
+          <li>Overhauled EEVEE Screen Space Raytracing and introduced experimental Geometry Nodes physics for hair and cloth.</li>
+          <li xml:lang="de">Überarbeitet das Screen-Space-Raytracing in EEVEE und führt experimentelle Geometry-Nodes-Physik für Haare und Stoffe ein.</li>
+          <li xml:lang="es">Renueva el trazado de rayos en espacio de pantalla de EEVEE e introduce física experimental en Geometry Nodes para cabello y telas.</li>
+          <li xml:lang="fr">Refond le Screen Space Raytracing d'EEVEE et introduit une physique expérimentale dans Geometry Nodes pour les cheveux et tissus.</li>
+          <li xml:lang="ja">EEVEE のスクリーンスペースレイトレーシングを刷新し、Geometry Nodes に髪と布向けの実験的な物理システムを導入しました。</li>
+          <li xml:lang="ko">EEVEE 스크린 스페이스 레이트레이싱을 전면 개편하고 머리카락과 천을 위한 실험적 Geometry Nodes 물리 시스템을 도입했습니다.</li>
+          <li xml:lang="zh-Hans">重构 EEVEE 屏幕空间光线追踪，并在几何节点中引入面向毛发与布料的实验性物理系统。</li>
+          <li>Added the Video Sequencer Compositor effect strip and HDR scope support.</li>
+          <li xml:lang="de">Fügt den Compositor-Effekt-Strip und HDR-Scopes im Video Sequencer hinzu.</li>
+          <li xml:lang="es">Añade la tira de efecto Compositor y soporte HDR para visores en el Video Sequencer.</li>
+          <li xml:lang="fr">Ajoute la bande d'effet Compositor et la prise en charge HDR des scopes dans le Video Sequencer.</li>
+          <li xml:lang="ja">Video Sequencer に Compositor エフェクトストリップと HDR スコープ対応を追加しました。</li>
+          <li xml:lang="ko">Video Sequencer에 Compositor 효과 스트립과 HDR 스코프 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在视频序列编辑器中新增合成器效果片段与 HDR 示波器支持。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.1.0" date="2026-03-17">
+      <url type="details">https://www.blender.org/download/releases/5-1/</url>
+      <description>
+        <ul>
+          <li>Added the Shader Raycast node and improved Cycles rendering performance.</li>
+          <li xml:lang="de">Fügt den Shader-Raycast-Knoten hinzu und verbessert die Cycles-Renderleistung.</li>
+          <li xml:lang="es">Añade el nodo Shader Raycast y mejora el rendimiento de renderizado en Cycles.</li>
+          <li xml:lang="fr">Ajoute le nœud Shader Raycast et améliore les performances de rendu Cycles.</li>
+          <li xml:lang="ja">Shader Raycast ノードを追加し、Cycles のレンダリング性能を向上させました。</li>
+          <li xml:lang="ko">Shader Raycast 노드를 추가하고 Cycles 렌더링 성능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">新增 Shader Raycast 节点，并进一步提升 Cycles 渲染性能。</li>
+          <li>Added Volume Grid nodes in Geometry Nodes, a new Grease Pencil fill workflow, and the Compositor Mask to SDF node.</li>
+          <li xml:lang="de">Fügt Volume-Grid-Knoten in Geometry Nodes, einen neuen Grease-Pencil-Füllworkflow und den Compositor-Knoten Mask to SDF hinzu.</li>
+          <li xml:lang="es">Añade nodos Volume Grid en Geometry Nodes, un nuevo flujo de relleno en Grease Pencil y el nodo Mask to SDF en el Compositor.</li>
+          <li xml:lang="fr">Ajoute les nœuds Volume Grid dans Geometry Nodes, un nouveau flux de remplissage Grease Pencil et le nœud Compositor Mask to SDF.</li>
+          <li xml:lang="ja">Geometry Nodes に Volume Grid ノード、Grease Pencil に新しい塗りつぶしワークフロー、Compositor に Mask to SDF ノードを追加しました。</li>
+          <li xml:lang="ko">Geometry Nodes의 Volume Grid 노드, 새로운 Grease Pencil 채우기 워크플로, Compositor Mask to SDF 노드를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增几何节点体积网格节点、全新的蜡笔填充工作流与合成器 Mask to SDF 节点。</li>
+          <li>Added AVIF image support, Preferences search, and Quad View enhancements.</li>
+          <li xml:lang="de">Fügt AVIF-Bildunterstützung, Suche in den Einstellungen und Verbesserungen der Vierfachansicht hinzu.</li>
+          <li xml:lang="es">Añade soporte de imágenes AVIF, búsqueda en Preferencias y mejoras en la vista cuádruple.</li>
+          <li xml:lang="fr">Ajoute la prise en charge des images AVIF, la recherche dans les Préférences et des améliorations de la vue Quad.</li>
+          <li xml:lang="ja">AVIF 画像対応、プリファレンス検索、クアッドビューの改善を追加しました。</li>
+          <li xml:lang="ko">AVIF 이미지 지원, 환경설정 검색, 쿼드 뷰 개선 사항을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 AVIF 图像格式支持、偏好设置搜索以及四视图体验改进。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="5.0.0" date="2025-11-18">
+      <url type="details">https://www.blender.org/download/releases/5-0/</url>
+      <description>
+        <ul>
+          <li>Overhauled the color management pipeline with native wide-gamut and HDR color space support.</li>
+          <li xml:lang="de">Überarbeitet die Farbmanagement-Pipeline mit nativer Unterstützung für Wide-Gamut- und HDR-Farbräume.</li>
+          <li xml:lang="es">Renueva la canalización de gestión de color con soporte nativo para espacios de color HDR y de gama amplia.</li>
+          <li xml:lang="fr">Refond la chaîne de gestion des couleurs avec une prise en charge native du large gamut et du HDR.</li>
+          <li xml:lang="ja">広色域と HDR 色空間にネイティブ対応する新しいカラーマネジメントパイプラインへ刷新しました。</li>
+          <li xml:lang="ko">광색역 및 HDR 색 공간을 기본 지원하는 새로운 색상 관리 파이프라인으로 전면 개편했습니다.</li>
+          <li xml:lang="zh-Hans">全面重构色彩管理管线，原生支持广色域与 HDR 色彩空间。</li>
+          <li>Added unbiased volume rendering and multi-bounce subsurface scattering in Cycles.</li>
+          <li xml:lang="de">Fügt unverzerrtes Volumen-Rendering und Multi-Bounce-Subsurface-Scattering in Cycles hinzu.</li>
+          <li xml:lang="es">Añade renderizado volumétrico sin sesgo y dispersión subsuperficial multibote en Cycles.</li>
+          <li xml:lang="fr">Ajoute le rendu volumétrique non biaisé et la diffusion sous-surfacique multi-rebonds dans Cycles.</li>
+          <li xml:lang="ja">Cycles に不偏ボリュームレンダリングとマルチバウンスのサブサーフェススキャタリングを追加しました。</li>
+          <li xml:lang="ko">Cycles에 비편향 볼륨 렌더링과 다중 바운스 서브서피스 스캐터링을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在 Cycles 中新增无偏体积渲染与多次反弹次表面散射。</li>
+          <li>Added Geometry Nodes Bundles and Closures, Grease Pencil motion blur, and a Video Sequencer compositor modifier.</li>
+          <li xml:lang="de">Fügt Bundles und Closures in Geometry Nodes, Bewegungsunschärfe für Grease Pencil und einen Compositor-Modifier im Video Sequencer hinzu.</li>
+          <li xml:lang="es">Añade Bundles y Closures en Geometry Nodes, desenfoque de movimiento en Grease Pencil y un modificador de compositor en el Video Sequencer.</li>
+          <li xml:lang="fr">Ajoute les Bundles et Closures dans Geometry Nodes, le flou de mouvement pour Grease Pencil et un modificateur de compositing dans le Video Sequencer.</li>
+          <li xml:lang="ja">Geometry Nodes の Bundles と Closures、Grease Pencil のモーションブラー、Video Sequencer のコンポジットモディファイアを追加しました。</li>
+          <li xml:lang="ko">Geometry Nodes의 Bundles와 Closures, Grease Pencil 모션 블러, Video Sequencer 컴포지터 모디파이어를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增几何节点 Bundles 与 Closures、蜡笔动态模糊以及视频序列编辑器合成器修改器。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>ab</lang>
+    <lang>ar</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>ca</lang>
+    <lang>cs</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>ko</lang>
+    <lang>ky</lang>
+    <lang>lt</lang>
+    <lang>ml</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>sw</lang>
+    <lang>ta</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

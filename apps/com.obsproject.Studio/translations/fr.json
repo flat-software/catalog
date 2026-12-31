@@ -1,0 +1,35 @@
+{
+  "summary": "Studio open source d'enregistrement vidéo et de diffusion en direct",
+  "description": [
+    "OBS Studio est un logiciel libre et open source dédié à l'enregistrement vidéo, au compositing et à la diffusion en direct hautes performances en temps réel. Assemblez un nombre illimité de scènes mêlant captures d'écran et de fenêtres Wayland via PipeWire, webcams, cartes d'acquisition, images, textes, médias et sources navigateur intégrées, puis passez de l'une à l'autre avec des transitions personnalisables.",
+    "Affinez le son grâce à une table de mixage multipiste offrant des filtres par source comme la suppression du bruit, le noise gate, le compresseur, le gain et les greffons VST. Agencez librement les panneaux modulaires, préparez vos scènes avant de les publier en mode Studio, surveillez jusqu'à huit scènes en vue multiple et profitez de l'encodage matériel."
+  ],
+  "captions": [
+    "Espace de diffusion en direct avec changement de scènes, incrustation webcam, chat intégré, table de mixage audio et commandes",
+    "Mode Studio avec moniteurs Aperçu et Programme côte à côte, transitions rapides et vumètres audio en temps réel",
+    "Affichage Multivue pour contrôler simultanément l'Aperçu, le Programme et plusieurs scènes en direct",
+    "Interface modulaire personnalisable pour la capture d'écran, les sessions de développement en direct et le chat ancré"
+  ],
+  "releases": {
+    "33.1.0": [
+      "• Ajout de la prise en charge des filtres VST3 sur les sources audio",
+      "• Ajout d'une vérification de version minimale pour certains greffons tiers afin d'améliorer la stabilité",
+      "• Restauration du comportement précédent de la sortie audio Decklink pour éviter les décalages sonores"
+    ],
+    "33.0.3": [
+      "• Correction d'un plantage sous Linux lié à l'allocation mémoire des sources navigateur",
+      "• Correction du découpage temporel défaillant pour les enregistrements Hybrid MP4",
+      "• Correction de plantages à la fermeture avec des boîtes de dialogue natives ouvertes ou lors de modifications de propriétés"
+    ],
+    "33.0.1": [
+      "• Correction du chargement des greffons dans les paquets Flatpak",
+      "• Correction de plantages au démarrage et de blocages lors de la connexion aux intégrations Twitch et YouTube",
+      "• Correction d'une fuite mémoire dans la source diaporama d'images et d'un problème de dimensionnement des panneaux navigateur"
+    ],
+    "33.0.0": [
+      "• Mise à jour du moteur Chromium embarqué CEF de la version 127 à la version 150 pour les sources et panneaux navigateur",
+      "• Refonte du chargement des greffons avec des répertoires distincts pour les modules intégrés et tiers",
+      "• Amélioration de l'aimantation des sources dans l'aperçu avec repères visuels et alignement sur tout l'axe"
+    ]
+  }
+}
