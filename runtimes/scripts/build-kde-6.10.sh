@@ -213,6 +213,19 @@ else
   sed "s,@@SDK_ARCH@@,${ARCH},g" "${SRC_DIR}/${MANIFEST_TEMPLATE}" > "${GENERATED_MANIFEST}"
 fi
 
+# We never export .Debug refs; disable per-module DWARF debuginfo extraction/compression
+# (while keeping binaries stripped) to cut build/link I/O overhead substantially.
+python3 - "${GENERATED_MANIFEST}" <<'PY'
+import json, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+data = json.loads(p.read_text(encoding="utf-8"))
+opts = data.setdefault("build-options", {})
+opts["no-debuginfo"] = True
+opts["strip"] = True
+p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+PY
+
 # 4. Build org.kde.Platform//6.10 and org.kde.Sdk//6.10 into a staging archive-z2 repo.
 rm -rf "${STAGE_REPO}" "${BUILDDIR}"
 mkdir -p "${STAGE_REPO}" "${CACHE_DIR}"
@@ -220,13 +233,29 @@ ostree --repo="${STAGE_REPO}" init --mode=archive-z2
 
 SUBJECT="Flatport KDE 6.10 runtime (${ACTUAL_COMMIT})"
 
+# Prefer rofiles-fuse whenever FUSE works in this container: without it, flatpak-builder
+# walks and re-hashes the entire growing /usr tree (~90k files) after every single module
+# (~2.7 min x ~110 modules = ~5 hours of pure overhead).
+ROFILES_FLAG=()
+FUSE_PROBE_SRC="${WORKDIR}/.fuse-probe-src"
+FUSE_PROBE_MNT="${WORKDIR}/.fuse-probe-mnt"
+rm -rf "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
+mkdir -p "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
+if command -v rofiles-fuse >/dev/null 2>&1 && rofiles-fuse "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}" 2>/dev/null; then
+  fusermount3 -u "${FUSE_PROBE_MNT}" 2>/dev/null || fusermount -u "${FUSE_PROBE_MNT}" 2>/dev/null || umount "${FUSE_PROBE_MNT}" 2>/dev/null || true
+  echo "==> rofiles-fuse enabled (fast O(changed files) stage commits)"
+else
+  echo "==> WARNING: rofiles-fuse unavailable; falling back to --disable-rofiles-fuse"
+  ROFILES_FLAG=(--disable-rofiles-fuse)
+fi
+rm -rf "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
+
 echo "==> Running flatpak-builder for org.kde.Sdk//6.10 (${ARCH})"
 flatpak-builder \
   --user \
   --install-deps-from="${DEPS_REMOTE}" \
   --arch="${ARCH}" \
-  --disable-rofiles-fuse \
-  --disable-cache \
+  "${ROFILES_FLAG[@]}" \
   --force-clean \
   --ccache \
   --delete-build-dirs \
