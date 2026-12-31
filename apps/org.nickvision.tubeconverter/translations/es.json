@@ -1,0 +1,33 @@
+{
+  "summary": "Descarga vídeo y audio de la web",
+  "description": [
+    "Parabolic es un gestor moderno y rápido para descargar vídeo y audio de la web impulsado por yt-dlp. Pega cualquier enlace o lista de reproducción para guardar archivos en MP4, MKV, WebM, MP3, Opus, FLAC, WAV y otros formatos populares con control total sobre la resolución, los fotogramas por segundo y el códec.",
+    "Pon en cola varias descargas a la vez, recorta intervalos de tiempo concretos, incrusta miniaturas, metadatos, capítulos y subtítulos, y organiza tus archivos con plantillas de nombre personalizables. Con aceleración aria2 integrada, listas por lotes e historial de descargas, archivar medios en línea resulta muy sencillo."
+  ],
+  "captions": [
+    "Cola de descargas activa con registro en vivo y controles de descarga en modo claro",
+    "Cola de descargas activa con filtros de estado y registro detallado en modo oscuro",
+    "Diálogo para añadir una descarga con selección de formato, nombre de archivo, subtítulos y opciones avanzadas",
+    "Pantalla principal limpia lista para añadir enlaces de vídeo, audio o listas de reproducción"
+  ],
+  "releases": {
+    "2026.5.0": [
+      "• Mejora en las descargas por intervalo de tiempo recortando clips directamente con FFmpeg para obtener resultados más fiables.",
+      "• Corrección de errores al seleccionar formatos en listas de reproducción y al guardar argumentos de posprocesamiento.",
+      "• Corrección de problemas de inicio en escritorios KDE y al recuperarse de una base de datos no válida.",
+      "• Actualización de Deno integrado y corrección de cadenas de formato mal traducidas."
+    ],
+    "2026.4.1": [
+      "• Corrección de límites de resolución en listas de reproducción que omitían el audio y vídeos verticales descargados con resolución incorrecta.",
+      "• Corrección de descargas en sitios con flujos únicamente combinados y descargas duplicadas en publicaciones citadas.",
+      "• Corrección de recortes incompletos por intervalo y bloqueos al recortar vídeos largos con aria2 activado.",
+      "• Corrección del guardado de ajustes y problemas de inicio en escritorios KDE."
+    ],
+    "2026.4.0": [
+      "• Nuevas vistas previas de miniaturas en el diálogo de descarga y en la lista principal, filtro de fallidas y duración total de listas de reproducción.",
+      "• Nuevos ajustes de frecuencia de fotogramas preferida, formatos de superresolución, descargas inmediatas separadas de audio y vídeo, y traducción automática de metadatos.",
+      "• Inicio más rápido con compilación nativa anticipada, mejor selección de formatos en listas y recorte automático de nombres de archivo demasiado largos.",
+      "• Corrección del progreso de descarga, selección del códec de vídeo preferido, entradas M3U duplicadas y archivos por lotes en Linux."
+    ]
+  }
+}

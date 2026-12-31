@@ -1,0 +1,37 @@
+{
+  "id": "io.gitlab.adhami3310.Converter",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.gitlab.adhami3310.Converter.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-convert-light.png",
+      "screenshots/02-batch-dark.png",
+      "screenshots/03-pdf-pixelart-light.png",
+      "screenshots/04-formats-dark.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth display scaling and automatic updates. Works completely offline with no internet access and only touches the images you choose to convert.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung und automatischen Updates. Funktioniert komplett offline ohne Internetzugriff und verarbeitet nur die Bilder, die du auswählst.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Funciona por completo sin conexión y solo accede a las imágenes que eliges convertir.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec un affichage net et des mises à jour automatiques. Fonctionne totalement hors ligne sans accès réseau et ne touche que les images que vous choisissez.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、鮮明な表示と自動アップデートに対応しています。インターネット接続なしで完全にオフライン動作し、変換に選んだ画像だけにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 선명한 화면 배율과 자동 업데이트를 제공합니다. 인터넷 연결 없이 완전히 오프라인으로 동작하며 사용자가 선택한 이미지 파일만 다룹니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，具备清晰的高分屏缩放与自动更新体验。全程完全离线运行，无需网络连接，仅访问你主动选择转换的图片文件。"
+    }
+  }
+}

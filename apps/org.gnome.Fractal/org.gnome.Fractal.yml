@@ -1,0 +1,137 @@
+app-id: org.gnome.Fractal
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: fractal
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_NET_OFFLINE: "true"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --metadata=X-Sandbox-Permissions=microphone=For voice messages and audio in Matrix rooms
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachnachrichten und Audio in Matrix-Räumen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para mensajes de voz y audio en salas de Matrix
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les messages vocaux et l'audio dans les salons Matrix
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=Matrix ルームでのボイスメッセージや音声のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=Matrix 대화방의 음성 메시지 및 오디오를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在 Matrix 聊天室中使用语音消息和音频
+  - --metadata=X-Sandbox-Permissions=camera=To scan QR codes for device and identity verification
+  - --metadata=X-Sandbox-Permissions=camera[de]=Um QR-Codes zur Geräte- und Identitätsprüfung zu scannen
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para escanear códigos QR al verificar dispositivos e identidades
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour scanner les codes QR lors de la vérification d'appareils et d'identités
+  - --metadata=X-Sandbox-Permissions=camera[ja]=デバイスや本人確認のための QR コードを読み取るため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=기기 및 신원 확인을 위한 QR 코드 스캔을 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于扫描二维码以验证设备和身份
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: grass
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/grass/cargo
+    build-commands:
+      - cargo build --release --locked
+      - install -Dm755 target/release/grass /app/bin/grass
+    cleanup:
+      - "*"
+    sources:
+      - type: archive
+        url: https://github.com/connorskees/grass/archive/refs/tags/0.13.4.tar.gz
+        sha256: 577858cce48440d161c6036d83dbfb3c173058f9df297977b13b8646f88a4906
+      - grass-cargo-sources.json
+
+  - name: protobuf-c
+    buildsystem: autotools
+    config-opts:
+      - --disable-protoc
+    sources:
+      - type: archive
+        url: https://github.com/protobuf-c/protobuf-c/releases/download/v1.5.2/protobuf-c-1.5.2.tar.gz
+        sha256: e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/protobuf-c/protobuf-c/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | endswith(".tar.gz")) | .browser_download_url
+
+  - name: libshumate
+    buildsystem: meson
+    config-opts:
+      - -Dgir=true
+      - -Dvapi=false
+      - -Dgtk_doc=false
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/libshumate/1.7/libshumate-1.7.1.tar.xz
+        sha256: 5316878f7d6a2124d8d53bdd3a34b3656f1c2337b2082aa59ed667969c0bd8f4
+        x-checker-data:
+          type: gnome
+          name: libshumate
+
+  - name: fractal
+    buildsystem: meson
+    config-opts:
+      - -Dprofile=default
+    sources:
+      - type: archive
+        url: https://gitlab.gnome.org/World/fractal/-/archive/14.4/fractal-14.4.tar.bz2
+        sha256: 15777532079f11619727cd3993e286050f2def440b95ba5b79fd3ec012ffb59d
+        x-checker-data:
+          is-main-source: true
+          type: json
+          url: https://gitlab.gnome.org/api/v4/projects/World%2Ffractal/releases
+          version-query: '[.[] | select(.tag_name | test("^[0-9]+(\\.[0-9]+)*$"))][0].tag_name'
+          url-query: '[.[] | select(.tag_name | test("^[0-9]+(\\.[0-9]+)*$"))][0] | "https://gitlab.gnome.org/World/fractal/-/archive/" + .tag_name + "/fractal-" + .tag_name + ".tar.bz2"'
+      - fractal-cargo-sources.json
+      - type: shell
+        commands:
+          - cat cargo/config >> .cargo/config.toml
+
+  - name: fractal-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/libexec
+      - mv /app/bin/fractal /app/libexec/fractal
+      - install -Dm755 fractal.sh /app/bin/fractal
+      - install -Dm644 org.gnome.Fractal.desktop /app/share/applications/org.gnome.Fractal.desktop
+      - install -Dm644 org.gnome.Fractal.metainfo.xml /app/share/metainfo/org.gnome.Fractal.metainfo.xml
+      - rm -f /app/share/icons/hicolor/scalable/apps/org.gnome.Fractal.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.gnome.Fractal.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.gnome.Fractal.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.gnome.Fractal-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.gnome.Fractal-dark.png
+    sources:
+      - type: file
+        path: fractal.sh
+      - type: file
+        path: org.gnome.Fractal.desktop
+      - type: file
+        path: org.gnome.Fractal.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,33 @@
+{
+  "summary": "Téléchargez des vidéos et de l'audio depuis le web",
+  "description": [
+    "Parabolic est un outil rapide et moderne pour télécharger des vidéos et de l'audio depuis le web avec yt-dlp. Collez n'importe quel lien ou liste de lecture pour enregistrer vos médias aux formats MP4, MKV, WebM, MP3, Opus, FLAC, WAV et bien d'autres, tout en choisissant la résolution, la cadence d'images et le codec.",
+    "Lancez plusieurs téléchargements en parallèle, découpez des extraits sur un intervalle précis, intégrez miniatures, métadonnées, chapitres et sous-titres, et organisez vos fichiers grâce à des modèles de nommage personnalisables. Avec l'accélération aria2, les listes par lots et l'historique intégré, archiver des médias en ligne devient simple."
+  ],
+  "captions": [
+    "File de téléchargement active avec journaux en direct et commandes en mode clair",
+    "File de téléchargement active avec filtres d'état et journaux détaillés en mode sombre",
+    "Fenêtre d'ajout de téléchargement avec choix du format, nom du fichier, sous-titres et options avancées",
+    "Écran d'accueil épuré prêt à recevoir des liens de vidéos, d'audio ou de listes de lecture"
+  ],
+  "releases": {
+    "2026.5.0": [
+      "• Amélioration des téléchargements par plage horaire grâce au découpage direct avec FFmpeg pour des résultats plus fiables.",
+      "• Correction des erreurs de sélection de format dans certaines listes de lecture et de l'enregistrement des options de post-traitement.",
+      "• Correction des problèmes de démarrage sur KDE et lors de la récupération d'une base de données invalide.",
+      "• Mise à jour de Deno intégré et correction des chaînes de format mal localisées."
+    ],
+    "2026.4.1": [
+      "• Correction des limites de résolution sur les listes de lecture qui supprimaient l'audio et des vidéos verticales téléchargées à la mauvaise résolution.",
+      "• Correction des téléchargements sur les sites à flux uniquement multiplexés et des doublons sur les publications citées.",
+      "• Correction des extraits incomplets et des blocages lors du découpage de longues vidéos avec aria2 activé.",
+      "• Correction de la sauvegarde des préférences et des problèmes de démarrage sur KDE."
+    ],
+    "2026.4.0": [
+      "• Ajout de l'aperçu des miniatures dans le dialogue d'ajout et la vue des téléchargements, du filtre Échoués et de la durée totale des listes de lecture.",
+      "• Ajout des réglages de cadence d'images préférée, des formats super-résolution, des téléchargements immédiats séparés audio et vidéo, et de la traduction automatique des métadonnées.",
+      "• Démarrage accéléré par compilation native anticipée, meilleure sélection de format pour les listes et raccourcissement automatique des noms de fichiers trop longs.",
+      "• Correction de la progression des téléchargements, du choix du codec vidéo préféré, des doublons M3U et des fichiers par lots sous Linux."
+    ]
+  }
+}

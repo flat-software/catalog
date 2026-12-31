@@ -1,0 +1,39 @@
+{
+  "summary": "Gestionnaire de tâches moderne avec listes locales et synchronisation Todoist, Nextcloud et CalDAV",
+  "description": [
+    "Planify est un gestionnaire de tâches natif conçu pour organiser vos projets personnels, vos routines quotidiennes et vos activités partagées en toute simplicité. Conservez vos listes en local sur votre ordinateur ou synchronisez-les sur tous vos appareils avec Todoist, Nextcloud, Nextcloud Deck et les serveurs CalDAV standards tels que Radicale et Baïkal.",
+    "Planifiez votre journée dans les vues Aujourd'hui et Planifié qui affichent vos événements d'agenda à côté de vos tâches. Structurez vos listes avec des sections, des sous-tâches, des étiquettes aux couleurs personnalisées, des priorités et des descriptions en Markdown, ou basculez entre l'affichage en liste et en tableau Kanban pour chaque projet.",
+    "Ajoutez des tâches rapidement grâce à la reconnaissance de dates en langage naturel, aux tâches récurrentes, aux échéances, aux pièces jointes et aux rappels multiples. Ouvrez vos projets ou filtres dans des fenêtres séparées, consultez l'historique détaillé des modifications et continuez à travailler hors ligne avec synchronisation automatique dès le retour de la connexion."
+  ],
+  "captions": [
+    "Vue en liste de projet avec sections repliables, dates d'échéance et filtres latéraux en mode clair",
+    "Tableau Kanban et panneau de détails avec propriétés, étiquettes, rappels, sous-tâches et pièces jointes en mode sombre",
+    "Vue Aujourd'hui réunissant les événements du calendrier du bureau, les tâches en retard et celles du jour",
+    "Chronologie Planifié présentant les événements et tâches à venir classés par jour et par mois"
+  ],
+  "releases": {
+    "4.22.1": [
+      "• Accélération importante du tri des tâches par nom sur les grandes listes.",
+      "• Préservation de la largeur minimale de la fenêtre avec les grandes polices et amélioration des menus, infobulles et raccourcis.",
+      "• Correction de problèmes de synchronisation Todoist concernant les sections hors ligne, le repliement des sections ouvertes et les projets supprimés.",
+      "• Correction des rappels enregistrés en double dans la base de données et de l'importation des échéances CalDAV sans heure."
+    ],
+    "4.22.0": [
+      "• Ajout du mode multifenêtre permettant d'ouvrir Aujourd'hui, Planifié, les filtres, les étiquettes et les projets dans leurs propres fenêtres.",
+      "• Nouveaux raccourcis clavier pour la sélection multiple, l'annulation de suppression et le déplacement des tâches, ainsi que des couleurs personnalisées pour les projets, étiquettes et sections.",
+      "• Synchronisation des échéances avec CalDAV et Nextcloud et synchronisation instantanée des tâches créées en ligne de commande.",
+      "• Refonte des filtres latéraux, de la chronologie d'historique et des préférences d'apparence, avec une meilleure mise en page étroite et une empreinte mémoire réduite."
+    ],
+    "4.21.3": [
+      "• Ajout de l'exclusion d'étiquettes dans le filtre par étiquettes, et amélioration du placement des tâches dupliquées ainsi que de la détection de dates.",
+      "• Correction de la fusion indésirable de données lors de la restauration d'une sauvegarde et des plantages après l'effacement complet des données.",
+      "• Correction des rappels arrivés à échéance pendant la mise en veille afin qu'ils s'affichent dès le réveil de l'ordinateur."
+    ],
+    "4.21.0": [
+      "• Prise en charge hors ligne complète pour CalDAV, Nextcloud et Nextcloud Deck avec authentification par certificat client (mTLS).",
+      "• Copie des pièces jointes dans le stockage local de l'application afin qu'elles restent accessibles même après déplacement du fichier d'origine.",
+      "• Ajout du tri par échéance, de la modification groupée des échéances, du report automatique des échéances récurrentes et de la temporisation en cas de limite Todoist.",
+      "• Réduction de la consommation mémoire dans les vues, calendriers et sauvegardes avec de nombreuses corrections de synchronisation et d'interface."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "summary": "Client de messagerie Matrix moderne pour GNOME avec chiffrement de bout en bout",
+  "description": [
+    "Fractal est une application de messagerie Matrix pour GNOME écrite en Rust avec GTK4 et Libadwaita. Pensée aussi bien pour les échanges privés du quotidien que pour les grands salons communautaires, son interface adaptative reste rapide et agréable sur grand écran comme sur petit format.",
+    "Découvrez des salons publics, demandez à rejoindre des espaces restreints et communiquez grâce à la mise en forme Markdown et HTML, aux blocs de code colorés, aux réponses, aux réactions emoji, aux accusés de lecture et aux indicateurs de saisie. Partagez fichiers, photos, vidéos, extraits audio et votre position actuelle directement dans le fil de discussion.",
+    "Protégez vos conversations grâce au chiffrement de bout en bout intégré, à la signature croisée, aux clés de récupération de compte et à la vérification d'appareils par code QR. Connectez plusieurs comptes Matrix en même temps par mot de passe ou authentification unique OAuth 2.0, et contrôlez l'aperçu des médias salon par salon."
+  ],
+  "captions": [
+    "Conversation dans un salon Matrix avec photos intégrées, réactions emoji et couleurs d'accentuation GNOME",
+    "Rendu HTML et Markdown riche avec listes imbriquées, mentions, spoilers et blocs de code",
+    "Aperçus multimédias floutés respectueux de la vie privée et résumé groupé de l'activité du salon",
+    "Paramètres de sécurité du compte avec identité cryptographique vérifiée et récupération des clés synchronisée"
+  ],
+  "releases": {
+    "14.4": [
+      "• Intégration de correctifs de sécurité dans les dépendances afin de garantir la fiabilité de la messagerie et du chiffrement."
+    ],
+    "14.3": [
+      "• Mise à jour des dépendances Rust et Matrix avec les derniers correctifs de sécurité."
+    ],
+    "14.2": [
+      "• Ajout de plusieurs correctifs de sécurité publiés dans les dépendances embarquées."
+    ],
+    "14.1": [
+      "• Correction d'une régression empêchant de modifier le nom d'affichage dans les paramètres de compte sur certains serveurs Matrix."
+    ],
+    "14": [
+      "• Ajout d'indicateurs de salons d'appel dans la barre latérale, affichage des appels dans l'historique et notifications d'appels entrants.",
+      "• Filtre de salons amélioré avec ouverture par la touche Entrée, état vide clair et liste plus rapide pour les comptes comptant de nombreux salons.",
+      "• Style distinct appliqué aux avis serveur et aux événements impossibles à déchiffrer pour les séparer des messages courants.",
+      "• Simplification de la connexion unique autour d'OAuth 2.0 et désactivation de l'envoi de fichiers ou de position lors d'une modification ou réponse."
+    ],
+    "13": [
+      "• Nouveau lecteur audio à chargement différé doté d'une forme d'onde interactive et d'une lecture unique à la fois.",
+      "• Un clic sur l'avatar de l'expéditeur ouvre désormais directement son profil pour une navigation plus directe.",
+      "• Adoption des polices document et à chasse fixe de GNOME dans les messages et migration de la plupart des interfaces vers Blueprint."
+    ],
+    "12": [
+      "• Prise en charge des demandes d'invitation aux salons et des niveaux de privilèges de créateur de la version de salon 12.",
+      "• Option Marquer comme non lu dans le menu contextuel, indicateurs d'activité sur les sections repliées et mention au clic sur le nom d'un expéditeur.",
+      "• Synchronisation entre clients Matrix des réglages de sécurité masquant les aperçus médias et les avatars d'invitations."
+    ]
+  }
+}

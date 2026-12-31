@@ -1,0 +1,33 @@
+{
+  "summary": "Webvideos und Audio herunterladen",
+  "description": [
+    "Parabolic ist ein schneller, moderner Downloader für Webvideos und Audio auf Basis von yt-dlp. Füge einfach einen Link oder eine Wiedergabeliste ein, um Medien als MP4, MKV, WebM, MP3, Opus, FLAC, WAV und in weiteren Formaten mit voller Kontrolle über Auflösung, Bildrate und Codec zu speichern.",
+    "Reihe mehrere Downloads gleichzeitig ein, schneide gezielte Zeitbereiche heraus, bette Vorschaubilder, Metadaten, Kapitel und Untertitel ein und sortiere Dateien mit eigenen Namensvorlagen. Mit integrierter aria2-Beschleunigung, Stapel-URL-Listen und Downloadverlauf gelingt das Archivieren von Online-Medien mühelos."
+  ],
+  "captions": [
+    "Aktive Download-Warteschlange mit Live-Protokoll und Steuerungen im hellen Design",
+    "Aktive Download-Warteschlange mit Statusfiltern und ausführlichem Protokoll im dunklen Design",
+    "Dialog zum Hinzufügen eines Downloads mit Formatauswahl, Dateinamen, Untertiteln und erweiterten Optionen",
+    "Übersichtliche Startansicht zum Hinzufügen von Video-, Audio- oder Wiedergabelisten-URLs"
+  ],
+  "releases": {
+    "2026.5.0": [
+      "• Zeitbereich-Downloads schneiden Clips jetzt direkt mit FFmpeg für zuverlässigere Ergebnisse.",
+      "• Fehler bei der Formatauswahl für Wiedergabelisten und beim Speichern von Post-Processor-Optionen behoben.",
+      "• Startprobleme auf KDE-Desktops sowie bei ungültigen Datenbankdateien behoben.",
+      "• Gebündeltes Deno aktualisiert und Lokalisierungsfehler bei Formatzeichenketten behoben."
+    ],
+    "2026.4.1": [
+      "• Behoben, dass Auflösungsbegrenzungen in Wiedergabelisten den Ton entfernten und Hochformatvideos falsch skaliert wurden.",
+      "• Downloads von Seiten mit reinen kombinierten Streams sowie doppelte Downloads bei zitierten Beiträgen behoben.",
+      "• Unvollständige Zeitbereich-Ausschnitte und Hänger beim Schneiden langer Videos mit aktiviertem aria2 behoben.",
+      "• Speichern von Einstellungen sowie Startprobleme auf KDE-Desktops behoben."
+    ],
+    "2026.4.0": [
+      "• Vorschaubilder im Download-Dialog und in der Download-Ansicht sowie einen Filter für fehlgeschlagene Downloads und Gesamtdauer für Wiedergabelisten ergänzt.",
+      "• Einstellungen für bevorzugte Bildrate, Super-Resolution-Formate, getrennte Sofortdownloads für Audio und Video sowie automatische Metadaten-Übersetzung hinzugefügt.",
+      "• Schnellerer Programmstart durch native Ahead-of-Time-Kompilierung, bessere Formatauswahl für Wiedergabelisten und automatisches Kürzen sehr langer Dateinamen.",
+      "• Fortschrittsanzeige, Erkennung bevorzugter Videocodecs, doppelte M3U-Einträge und Linux-Stapeldateien korrigiert."
+    ]
+  }
+}

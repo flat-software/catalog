@@ -1,0 +1,35 @@
+{
+  "summary": "Convertissez, redimensionnez et traitez vos images par lots hors ligne",
+  "description": [
+    "Switcheroo rend la conversion et la préparation d'images rapides et simples. Glissez vos fichiers dans la fenêtre ou collez directement depuis le presse-papiers pour passer entre PNG, JPEG, WebP, AVIF, HEIC, HEIF, JPEG XL, TIFF, BMP, GIF, ICO, DDS, SVG et PDF.",
+    "Affinez chaque exportation grâce au réglage de qualité, à la couleur d'arrière-plan pour les zones transparentes, au redimensionnement en pourcentage ou en pixels exacts avec conservation des proportions, ainsi qu'un mode dédié au pixel art. Vous pouvez également supprimer les métadonnées EXIF avant de partager et régler la résolution DPI des fichiers vectoriels ou PDF.",
+    "Convertissez une seule photo ou traitez toute une série simultanément grâce au traitement par lots parallèle. Exportez plusieurs images dans une archive ZIP, réunissez-les en un seul PDF multipage ou extrayez chaque image d'un GIF ou d'un WebP animé, le tout entièrement hors ligne."
+  ],
+  "captions": [
+    "Convertir une image haute résolution avec réglages de qualité, taille et suppression des métadonnées",
+    "Convertir plusieurs images par lots en AVIF et les enregistrer dans une archive ZIP en mode sombre",
+    "Redimensionner du pixel art proprement et réunir plusieurs images dans un PDF multipage",
+    "Choisir parmi 13 formats d'exportation dont AVIF, HEIC, JPEG XL, PNG, PDF et WebP"
+  ],
+  "releases": {
+    "2.6.0": [
+      "• Ajout d'une option permettant de supprimer les métadonnées EXIF et autres données intégrées lors de la conversion.",
+      "• Correction d'un bug qui exécutait les conversions par lots l'une après l'autre au lieu de les lancer en parallèle.",
+      "• Mise à jour des bibliothèques de la plateforme et des codecs d'image."
+    ],
+    "2.5.2": [
+      "• Correction d'un plantage lors de la détection du confinement sur les systèmes sans isolation par conteneur."
+    ],
+    "2.5.1": [
+      "• Correction d'une vérification erronée de Ghostscript lors de la conversion de fichiers PDF."
+    ],
+    "2.5.0": [
+      "• Mise à jour des bibliothèques système sous-jacentes et simplification des dépendances intégrées."
+    ],
+    "2.4.0": [
+      "• Prise en charge des images HEIC et HEIF animées et suppression des canaux alpha superflus.",
+      "• Amélioration du nommage par lots, de la gestion des doublons et du glisser-déposer de fichiers non pris en charge.",
+      "• Suppression des restrictions masquant certains formats afin de rendre tous les formats pris en charge visibles."
+    ]
+  }
+}

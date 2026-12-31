@@ -1,0 +1,187 @@
+app-id: org.nickvision.tubeconverter
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet10
+command: org.nickvision.tubeconverter
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/dotnet10/bin
+  append-ld-library-path: /usr/lib/sdk/dotnet10/lib
+  prepend-pkg-config-path: /usr/lib/sdk/dotnet10/lib/pkgconfig
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-download:create
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /man
+  - /share/man
+  - "*.a"
+
+modules:
+  - python3-modules.json
+
+  - name: aria2
+    buildsystem: simple
+    build-commands:
+      - autoreconf -i
+      - ./configure --prefix=/app --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt --without-gnutls --without-libnettle --with-openssl
+      - make -j $FLATPAK_BUILDER_N_JOBS
+      - make install
+    sources:
+      - type: git
+        url: https://github.com/aria2/aria2.git
+        commit: 412d435b8421915ee5442111c8a6417b2241348d
+
+  - name: curl-impersonate
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 curl* /app/bin/
+    sources:
+      - type: archive
+        url: https://github.com/lexiforest/curl-impersonate/releases/download/v2.5.0/curl-impersonate-v2.5.0.x86_64-linux-gnu.tar.gz
+        sha256: 8fa7e93ce7a32a4bd72b990a699dafe691224dc11f29ddc7bc3b4d4ffe05c02f
+        strip-components: 0
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/lexiforest/curl-impersonate/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "curl-impersonate-v" + $version + ".x86_64-linux-gnu.tar.gz") | .browser_download_url
+      - type: archive
+        url: https://github.com/lexiforest/curl-impersonate/releases/download/v2.5.0/curl-impersonate-v2.5.0.aarch64-linux-gnu.tar.gz
+        sha256: 2ffacc4661292bdb159df92a5d0f0ed8123d9e13e996f73172b4af1f8a86e0f3
+        strip-components: 0
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/lexiforest/curl-impersonate/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "curl-impersonate-v" + $version + ".aarch64-linux-gnu.tar.gz") | .browser_download_url
+
+  - name: deno
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 deno /app/bin/deno
+    sources:
+      - type: archive
+        url: https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip
+        sha256: 8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/denoland/deno/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "deno-x86_64-unknown-linux-gnu.zip") | .browser_download_url
+      - type: archive
+        url: https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip
+        sha256: 1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/denoland/deno/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "deno-aarch64-unknown-linux-gnu.zip") | .browser_download_url
+
+  - name: ffmpeg
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/* /app/bin/
+    sources:
+      - type: archive
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-30-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linux64-gpl-8.1.tar.xz
+        sha256: a37057ab6d55a4ca87edb8e70f3edb3a3c722aa1d42df18037aa7c901110ebbc
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases
+          version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
+          url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-n8\\.1.*-linux64-gpl-8\\.1\\.tar\\.xz$")) | .browser_download_url'
+      - type: archive
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-30-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linuxarm64-gpl-8.1.tar.xz
+        sha256: 80cf5a9ab8c51b7a6135a8fdf9ba231191c3746ef192fa25b668874149f431f0
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases
+          version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
+          url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-n8\\.1.*-linuxarm64-gpl-8\\.1\\.tar\\.xz$")) | .browser_download_url'
+
+  - name: webp-pixbuf-loader
+    buildsystem: meson
+    config-opts:
+      - -Dgdk_pixbuf_moduledir=/app/lib/org.nickvision.tubeconverter/gdk-pixbuf-2.0/2.10.0/loaders
+    sources:
+      - type: git
+        url: https://github.com/aruiz/webp-pixbuf-loader.git
+        tag: "0.2.7"
+        commit: 52232e4ba282b2fed68e8fcb4b5d45ed0eaa4ed3
+    post-install:
+      - gdk-pixbuf-query-loaders /app/lib/org.nickvision.tubeconverter/gdk-pixbuf-2.0/2.10.0/loaders/*.so > /app/lib/org.nickvision.tubeconverter/gdk-pixbuf-2.0/2.10.0/loaders/loaders.cache
+
+  - name: org.nickvision.tubeconverter
+    buildsystem: simple
+    build-options:
+      arch:
+        aarch64:
+          env:
+            RUNTIME: linux-arm64
+            container: flatpak
+        x86_64:
+          env:
+            RUNTIME: linux-x64
+            container: flatpak
+    build-commands:
+      - sed -i 's|-p:PublishReadyToRun=true|-p:PublishReadyToRun=true -p:RuntimeFrameworkVersion=10.0.16|' ./resources/linux/publish-and-install.sh
+      - sed -i 's|"2026\.03\.17"|"2026.12.12"|g' ./Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs
+      - sed -i 's|"2\.8\.0"|"2.9.10"|g' ./Nickvision.Parabolic.Shared/Services/DenoExecutableService.cs
+      - chmod +x ./resources/linux/publish-and-install.sh
+      - ./resources/linux/publish-and-install.sh /app $RUNTIME
+      - sed -i 's|^Exec=.*|Exec=/app/bin/org.nickvision.tubeconverter --gapplication-service|' /app/share/dbus-1/services/org.nickvision.tubeconverter.service
+    sources:
+      - type: git
+        url: https://github.com/NickvisionApps/Parabolic.git
+        tag: "2026.5.0"
+        commit: b039dffd22fd024d7192875a7fc94b5d69002fb7
+        x-checker-data:
+          type: git
+          is-important: true
+          tag-pattern: ^(\d{4}\.\d+\.\d+)$
+      - nuget-sources.json
+
+  - name: flatport-assets
+    buildsystem: simple
+    build-commands:
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm755 parabolic.sh /app/bin/org.nickvision.tubeconverter
+      - install -Dm644 org.nickvision.tubeconverter.desktop /app/share/applications/org.nickvision.tubeconverter.desktop
+      - install -Dm644 org.nickvision.tubeconverter.metainfo.xml /app/share/metainfo/org.nickvision.tubeconverter.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.nickvision.tubeconverter.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.nickvision.tubeconverter.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.nickvision.tubeconverter-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.nickvision.tubeconverter-dark.png
+    sources:
+      - type: file
+        path: parabolic.sh
+      - type: file
+        path: org.nickvision.tubeconverter.desktop
+      - type: file
+        path: org.nickvision.tubeconverter.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
