@@ -7,7 +7,7 @@ This directory defines the source-built runtime and extension pipeline for `dl.f
 Flatport's goal is full self-hosting of all runtimes and extensions required by catalog applications on `https://dl.flatport.org/repo/`:
 
 1. **Source-built runtimes & core extensions** — `org.freedesktop.Platform//26.08`, `org.gnome.Platform//51`, `org.kde.Platform//6.10`, and all open-source Freedesktop extensions (`Locale`, `GL.default`, `GL32.default`, `Compat.i386`, `VAAPI.Intel`, `VAAPI.nvidia`, `codecs-extra`, and their 32-bit `i386` equivalents, plus the `25.08` extension set for KDE `6.10`) are built from pinned upstream sources recorded in [`pins.json`](./pins.json).
-2. **`extra-data` extensions for proprietary NVIDIA drivers** — `org.freedesktop.Platform.GL.nvidia-*` and `org.freedesktop.Platform.GL32.nvidia-*` (branch `1.4`) are packaged as lightweight Flatpak `extra-data` extensions (baseline: `620-85-02`). End-user machines download the SHA-256-verified `.run` installer directly from `download.nvidia.com` and extract it locally via `apply_extra`, avoiding proprietary binary redistribution on `dl.flatport.org`.
+2. **Direct-hosted extensions for proprietary NVIDIA drivers** — `org.freedesktop.Platform.GL.nvidia-*` and `org.freedesktop.Platform.GL32.nvidia-*` (branch `1.4`) redistribute unmodified NVIDIA Linux userspace GL/Vulkan libraries extracted in CI from SHA-256-pinned `download.nvidia.com` `.run` installers under Section 2.1.2 (Linux/FreeBSD Exception) of the NVIDIA Software License Agreement (baseline: `620-85-02`). End-user machines install the ready-to-use OSTree extension directly from `dl.flatport.org/repo/` with zero client-side `extra-data` download dependency.
 3. **No `openh264` or `ffmpeg-full` required** — None of `freedesktop 26.08`, `GNOME 51`, or `KDE 6.10` declare `org.freedesktop.Platform.openh264` or `org.freedesktop.Platform.ffmpeg-full`. Freedesktop `25.08+` uses the source-built `org.freedesktop.Platform.codecs-extra` extension (`26.08-extra` and `25.08-extra`, plus `codecs_extra.i386//26.08-extra` on `x86_64`). Catalog apps that use OpenH264 (`com.etiennelescot.openscreen`, `org.telegram.desktop`) compile it directly inside their app manifests.
 
 > **Public publish is currently held.** `.github/workflows/build-runtimes.yml` defaults to `publish: false` (build + OSTree verification + artifact upload only). Do not publish runtime refs or change `RuntimeRepo=` until every item in the [Cutover Safety Checklist](#cutover-safety-checklist) is complete.
@@ -58,12 +58,12 @@ Audited directly from all 112 manifests under `apps/` (`112` on `x86_64`, `98` o
 | `org.freedesktop.Platform.VAAPI.nvidia.i386` | `26.08` | `x86_64` | `flatpak-release-repo.bst` (`i686` pass `copy-refs`) | 32-bit NVIDIA VA-API (`com.valvesoftware.Steam`) |
 | `org.freedesktop.Platform.codecs_extra.i386` | `26.08-extra` | `x86_64` | `flatpak-release-repo.bst` (`i686` pass `copy-refs`) | 32-bit extra codecs (`com.valvesoftware.Steam`) |
 
-#### 2. NVIDIA `extra-data` Extensions (branch `1.4`, never GC-pruned)
+#### 2. NVIDIA GL Extensions (direct-hosted, branch `1.4`, never GC-pruned)
 
 | Ref | Branch | Arches | Notes |
 | --- | --- | --- | --- |
-| `org.freedesktop.Platform.GL.nvidia-620-85-02` *(+ all active driver versions)* | `1.4` | `x86_64`, `aarch64` | `extra-data` installer from `download.nvidia.com`; never GC-pruned for rollback safety |
-| `org.freedesktop.Platform.GL32.nvidia-620-85-02` *(+ all active driver versions)* | `1.4` | `x86_64` | 32-bit NVIDIA GL for Steam/Proton/Wine; never GC-pruned |
+| `org.freedesktop.Platform.GL.nvidia-620-85-02` *(+ all active driver versions)* | `1.4` | `x86_64`, `aarch64` | Direct-hosted unmodified NVIDIA Linux userspace libs under NVIDIA License Section 2.1.2 (zero client-side `extra-data`); never GC-pruned for rollback safety |
+| `org.freedesktop.Platform.GL32.nvidia-620-85-02` *(+ all active driver versions)* | `1.4` | `x86_64` | 32-bit direct-hosted NVIDIA GL for Steam/Proton/Wine; never GC-pruned |
 
 #### 3. GNOME `51` & KDE `6.10` (+ Freedesktop `25.08` Extension Set)
 
@@ -95,7 +95,7 @@ All five runtime and extension targets are pinned in [`pins.json`](./pins.json) 
 | `freedesktop-26.08` | [`build-freedesktop-26.08.sh`](./scripts/build-freedesktop-26.08.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | `Platform`, `Locale`, `GL.default`, `codecs-extra`, `VAAPI.*`, `Sdk`, `Sdk.Locale` + `x86_64` `i686` compat pass (`Compat.i386`, `GL32.default`, `VAAPI.*.i386`, `codecs_extra.i386`) |
 | `freedesktop-25.08-extensions` | [`build-freedesktop-25.08-extensions.sh`](./scripts/build-freedesktop-25.08-extensions.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | Extension-only `25.08` / `25.08-extra` set (`GL.default`, `codecs-extra`, plus `VAAPI.Intel` & `VAAPI.nvidia` on `x86_64`) required by KDE `6.10` |
 | `gnome-51` | [`build-gnome-51.sh`](./scripts/build-gnome-51.sh) | BuildStream (`bst2:0fadcdca...`), `gbm.gnome.org:11003` + `cache.freedesktop-sdk.io:11001`, `-o arch <arch>` on `flatpak/runtimes-repo.bst` | `org.gnome.Platform//51`, `org.gnome.Platform.Locale//51`, plus optional `org.gnome.Sdk//51` & `org.gnome.Sdk.Locale//51` |
-| `gl-nvidia` | [`build-gl-nvidia.sh`](./scripts/build-gl-nvidia.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-26.08`), `extra-data` + static `NoRuntime` `apply_extra` | `org.freedesktop.Platform.GL.nvidia-*//1.4` (`x86_64` & `aarch64`) + `GL32.nvidia-*//1.4` (`x86_64`), zero proprietary binary redistribution |
+| `gl-nvidia` | [`build-gl-nvidia.sh`](./scripts/build-gl-nvidia.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-26.08`), direct-hosted under NVIDIA License Section 2.1.2 | `org.freedesktop.Platform.GL.nvidia-*//1.4` (`x86_64` & `aarch64`) + `GL32.nvidia-*//1.4` (`x86_64`), zero client-side `extra-data` dependency |
 | `kde-6.10` | [`build-kde-6.10.sh`](./scripts/build-kde-6.10.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-25.08`), pinned `flatpak-kde-runtime` `qt6.10` | `org.kde.Platform//6.10`, `org.kde.Platform.Locale//6.10`, plus optional `org.kde.Sdk//6.10` |
 
 ### BuildStream & OSTree Export Invariants
@@ -151,12 +151,38 @@ Trigger **Actions → Build Runtimes (OSTree)** (`workflow_dispatch`) with:
 # GNOME 51 (inside bst2:0fadcdca...)
 ./runtimes/scripts/build-gnome-51.sh --arch x86_64 --workdir /tmp/bst-gnome51 --out-repo /tmp/gnome-repo
 
-# NVIDIA extra-data extensions (inside flatpak-github-actions:freedesktop-26.08)
+# NVIDIA GL extensions (direct-hosted, inside flatpak-github-actions:freedesktop-26.08)
 ./runtimes/scripts/build-gl-nvidia.sh --arch x86_64 --versions baseline --workdir /tmp/gl-nvidia --out-repo /tmp/nvidia-repo
 
 # KDE 6.10 (inside flatpak-github-actions:freedesktop-25.08)
 ./runtimes/scripts/build-kde-6.10.sh --arch x86_64 --workdir /tmp/kde-6.10 --out-repo /tmp/kde-repo
 ```
+
+---
+
+## Automated Runtime Update Checks
+
+[`tools/check-runtime-updates.py`](../tools/check-runtime-updates.py) (Python 3 stdlib only) queries the authoritative upstream repositories for all five active targets in [`pins.json`](./pins.json):
+
+- `freedesktop-26.08` & `freedesktop-25.08-extensions` — GitLab `freedesktop-sdk` branches (`release/26.08`, `release/25.08`) plus the pinned `bst2` container image in `.gitlab-ci.yml`.
+- `gnome-51` — GNOME GitLab `gnome-build-meta` (`gnome-51`) plus the pinned `bst2` container image in `.gitlab-ci.yml` / `.gitlab-ci/arch.yml`.
+- `kde-6.10` — KDE Invent `flatpak-kde-runtime` (`qt6.10`) plus `runtime-version` checks against `org.kde.Sdk.json.in`.
+- `gl-nvidia` — GitHub `flathub/org.freedesktop.Platform.GL.nvidia` (`master`), `versions.sh`, and `data/` metadata verification for newly released production and new-feature NVIDIA Linux driver versions.
+
+Common CLI usage:
+
+```bash
+# Read-only status table across all 5 targets (add --exit-code to exit 2 on updates)
+python3 tools/check-runtime-updates.py --check
+
+# Check a subset of targets and emit JSON
+python3 tools/check-runtime-updates.py --only freedesktop-26.08,gl-nvidia --json
+
+# Apply verified updates to runtimes/pins.json and generate a PR summary
+python3 tools/check-runtime-updates.py --apply --markdown /tmp/runtime-updates.md
+```
+
+[`.github/workflows/check-runtime-updates.yml`](../.github/workflows/check-runtime-updates.yml) runs this checker daily at `07:15 UTC` (and on manual `workflow_dispatch` with an optional `targets` input). When `runtimes/pins.json` changes, it opens or updates a single pull request on branch `update/runtimes` titled `Update pinned runtime sources` with upstream commit links and copy-paste `gh workflow run build-runtimes.yml` dry-run commands. It never auto-merges and never publishes to `dl.flatport.org/repo/`.
 
 ---
 
@@ -179,7 +205,7 @@ Do **not** switch `RUNTIME_REPO_URL` (`RuntimeRepo=`) in `tools/sync-website.py`
   - `org.freedesktop.Platform.GL32.default//26.08` & `26.08-extra`
   - `org.freedesktop.Platform.VAAPI.Intel.i386//26.08`, `org.freedesktop.Platform.VAAPI.nvidia.i386//26.08`
   - `org.freedesktop.Platform.codecs_extra.i386//26.08-extra`
-- [ ] **NVIDIA `extra-data` extensions** published for baseline (`620-85-02`) and all active Linux driver branches (never GC-pruned):
+- [ ] **NVIDIA GL extensions (direct-hosted)** published for baseline (`620-85-02`) and all active Linux driver branches (never GC-pruned):
   - `org.freedesktop.Platform.GL.nvidia-620-85-02//1.4` (`x86_64` + `aarch64`) + active driver versions
   - `org.freedesktop.Platform.GL32.nvidia-620-85-02//1.4` (`x86_64`) + active driver versions
   - Automated driver-version sync job active so new NVIDIA releases land promptly

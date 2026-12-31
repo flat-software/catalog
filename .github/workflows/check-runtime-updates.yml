@@ -1,0 +1,61 @@
+name: Check for runtime updates
+
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "Comma-separated runtime targets to check (or 'all')"
+        required: false
+        default: "all"
+        type: string
+
+concurrency:
+  group: check-runtime-updates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check upstream runtime and extension pins
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TARGETS: ${{ inputs.targets }}
+        run: |
+          ARGS=(--apply --markdown /tmp/runtime-updates.md --json)
+          if [ -n "${INPUT_TARGETS}" ] && [ "${INPUT_TARGETS}" != "all" ]; then
+            ARGS+=(--only "${INPUT_TARGETS}")
+          fi
+
+          python3 tools/check-runtime-updates.py "${ARGS[@]}" > /tmp/runtime-updates.json
+
+          cat /tmp/runtime-updates.md >> "$GITHUB_STEP_SUMMARY"
+
+          CHANGED_TARGETS=$(jq -c '.changed_targets' /tmp/runtime-updates.json)
+          echo "changed_targets=${CHANGED_TARGETS}" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$(git status --porcelain -- runtimes/pins.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open update PR
+        if: steps.check.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update/runtimes
+          delete-branch: true
+          commit-message: "Update pinned runtime sources"
+          title: "Update pinned runtime sources"
+          body-path: /tmp/runtime-updates.md
