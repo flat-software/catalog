@@ -9,6 +9,7 @@ Checks enforced:
 3. Flatpak runtime EOL enforcement against supported platform branches.
 4. Bundled Electron / Chromium engine version extraction & EOL window auditing.
 5. Compiled `/files` check verifying upstream `app-update.yml` auto-updater configs are absent.
+6. GTK `icon-theme.cache` staleness checks (compiled OSTree binary cache verification and static manifest diff guard).
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -511,6 +513,259 @@ def find_exported_scalable_svgs_in_ostree(repo_dir: Path, commit_ref: str) -> li
     return find_exported_scalable_svgs_from_ls(res.stdout)
 
 
+ICON_CACHE_FLAG_XPM = 1 << 0
+ICON_CACHE_FLAG_SVG = 1 << 1
+ICON_CACHE_FLAG_PNG = 1 << 2
+ICON_CACHE_FLAG_ICON_FILE = 1 << 3
+ICON_CACHE_FLAG_SYMBOLIC_PNG = 1 << 4
+
+ICON_CACHE_IMAGE_FLAGS: tuple[tuple[int, tuple[str, ...]], ...] = (
+    (ICON_CACHE_FLAG_XPM, (".xpm",)),
+    (ICON_CACHE_FLAG_SVG, (".svg", ".svgz")),
+    (ICON_CACHE_FLAG_PNG, (".png",)),
+    (ICON_CACHE_FLAG_SYMBOLIC_PNG, (".symbolic.png",)),
+)
+
+RM_HICOLOR_RE = re.compile(r"\brm\b[^\n]*/app/share/icons/hicolor\b")
+ICON_CACHE_REFRESH_RE = re.compile(r"(?:icon-theme\.cache|gtk4?-update-icon-cache)")
+MANIFEST_GNOME_RUNTIME_RE = re.compile(
+    r"""^\s*["']?runtime["']?\s*:\s*["']?org\.gnome\.Platform\b""",
+    re.MULTILINE,
+)
+MANIFEST_KDE_RUNTIME_RE = re.compile(
+    r"""^\s*["']?runtime["']?\s*:\s*["']?org\.kde\.Platform\b""",
+    re.MULTILINE,
+)
+MANIFEST_MESON_BUILDSYSTEM_RE = re.compile(
+    r"""^\s*["']?buildsystem["']?\s*:\s*["']?meson["']?\b""",
+    re.MULTILINE,
+)
+
+
+def _read_cstr(data: bytes, offset: int) -> str:
+    if offset < 0 or offset >= len(data):
+        raise ValueError(f"string offset {offset} out of range (len={len(data)})")
+    end = data.find(b"\x00", offset)
+    if end == -1:
+        raise ValueError(f"unterminated string at offset {offset}")
+    return data[offset:end].decode("utf-8", errors="replace")
+
+
+def parse_gtk_icon_cache(data: bytes) -> dict:
+    """Parse a GTK binary icon-theme.cache (v1.0, big-endian) into directories and icon entries."""
+    if len(data) < 12:
+        raise ValueError(f"cache too small ({len(data)} bytes)")
+    major, minor, hash_offset, dir_list_offset = struct.unpack_from(">HHII", data, 0)
+    if (major, minor) != (1, 0):
+        raise ValueError(f"unsupported icon-theme.cache version {major}.{minor} (expected 1.0)")
+
+    if dir_list_offset + 4 > len(data):
+        raise ValueError(f"directory_list_offset {dir_list_offset} out of range")
+    (n_dirs,) = struct.unpack_from(">I", data, dir_list_offset)
+    if dir_list_offset + 4 + 4 * n_dirs > len(data):
+        raise ValueError(f"directory list truncated (n_dirs={n_dirs})")
+    directories: list[str] = []
+    for i in range(n_dirs):
+        (dir_off,) = struct.unpack_from(">I", data, dir_list_offset + 4 + 4 * i)
+        directories.append(_read_cstr(data, dir_off))
+
+    if hash_offset + 4 > len(data):
+        raise ValueError(f"hash_offset {hash_offset} out of range")
+    (n_buckets,) = struct.unpack_from(">I", data, hash_offset)
+    if hash_offset + 4 + 4 * n_buckets > len(data):
+        raise ValueError(f"hash table truncated (n_buckets={n_buckets})")
+
+    icons: dict[str, list[tuple[str, int]]] = {}
+    visited_buckets: set[int] = set()
+    for b in range(n_buckets):
+        (bucket_off,) = struct.unpack_from(">I", data, hash_offset + 4 + 4 * b)
+        while bucket_off != 0xFFFFFFFF:
+            if bucket_off in visited_buckets:
+                raise ValueError(f"cycle in hash chain at offset {bucket_off}")
+            visited_buckets.add(bucket_off)
+            if bucket_off + 12 > len(data):
+                raise ValueError(f"bucket at offset {bucket_off} out of range")
+            chain_off, name_off, img_list_off = struct.unpack_from(">III", data, bucket_off)
+            icon_name = _read_cstr(data, name_off)
+            if img_list_off + 4 > len(data):
+                raise ValueError(f"image list offset {img_list_off} out of range for {icon_name!r}")
+            (n_images,) = struct.unpack_from(">I", data, img_list_off)
+            if img_list_off + 4 + 8 * n_images > len(data):
+                raise ValueError(f"image list truncated for {icon_name!r} (n_images={n_images})")
+            entries = icons.setdefault(icon_name, [])
+            for j in range(n_images):
+                dir_idx, flags, _img_data_off = struct.unpack_from(">HHI", data, img_list_off + 4 + 8 * j)
+                if dir_idx >= len(directories):
+                    raise ValueError(f"invalid dir_index {dir_idx} for {icon_name!r} (n_dirs={len(directories)})")
+                entries.append((directories[dir_idx], flags))
+            bucket_off = chain_off
+
+    return {
+        "major": major,
+        "minor": minor,
+        "directories": directories,
+        "icons": icons,
+    }
+
+
+def parse_hicolor_files_from_ls(ls_output: str) -> set[str]:
+    """Extract file paths relative to /files/share/icons/hicolor/ from `ostree ls -R` output."""
+    prefix = "/files/share/icons/hicolor/"
+    rel_files: set[str] = set()
+    for line in ls_output.splitlines():
+        parts = line.split(None, 4)
+        if len(parts) < 5:
+            continue
+        if parts[0].startswith("d"):
+            continue
+        path = parts[4].split(" -> ", 1)[0]
+        if path.startswith(prefix):
+            rel = path[len(prefix):]
+            if rel:
+                rel_files.add(rel)
+    return rel_files
+
+
+def audit_gtk_icon_cache(app_id: str, cache_bytes: bytes, hicolor_rel_files: set[str]) -> list[str]:
+    """Verify GTK icon-theme.cache agrees with files installed under /files/share/icons/hicolor/."""
+    try:
+        parsed = parse_gtk_icon_cache(cache_bytes)
+    except ValueError as exc:
+        return [f"{app_id}: invalid /files/share/icons/hicolor/icon-theme.cache: {exc}"]
+
+    cached_icons: dict[str, list[tuple[str, int]]] = parsed["icons"]
+    errors: list[str] = []
+
+    # 1. Every installed icon under */apps/* must be indexed in icon-theme.cache with matching dir & format.
+    for rel_path in sorted(hicolor_rel_files):
+        parts = rel_path.split("/")
+        if len(parts) != 3 or parts[1] != "apps":
+            continue
+        rel_dir = f"{parts[0]}/apps"
+        filename = parts[2]
+        if filename.endswith(".symbolic.png"):
+            icon_name = filename[: -len(".symbolic.png")]
+            expected_flag = ICON_CACHE_FLAG_SYMBOLIC_PNG
+        elif filename.endswith(".png"):
+            icon_name = filename[:-4]
+            expected_flag = ICON_CACHE_FLAG_PNG
+        elif filename.endswith(".svg"):
+            icon_name = filename[:-4]
+            expected_flag = ICON_CACHE_FLAG_SVG
+        elif filename.endswith(".xpm"):
+            icon_name = filename[:-4]
+            expected_flag = ICON_CACHE_FLAG_XPM
+        else:
+            continue
+
+        cached_entries = cached_icons.get(icon_name) or []
+        if not any(c_dir == rel_dir and (c_flags & expected_flag) for c_dir, c_flags in cached_entries):
+            errors.append(
+                f"{app_id}: stale icon-theme.cache is missing installed icon {rel_dir}/{filename} "
+                f"(icon {icon_name!r} not indexed with matching directory/format)"
+            )
+
+    # 2. No cached entry for <app_id> (or any */apps icon) may point to a deleted directory/format.
+    for icon_name, entries in sorted(cached_icons.items()):
+        for c_dir, c_flags in entries:
+            if not (icon_name == app_id or icon_name.startswith(f"{app_id}-") or c_dir.endswith("/apps")):
+                continue
+            for flag_bit, exts in ICON_CACHE_IMAGE_FLAGS:
+                if not (c_flags & flag_bit):
+                    continue
+                if not any(f"{c_dir}/{icon_name}{ext}" in hicolor_rel_files for ext in exts):
+                    errors.append(
+                        f"{app_id}: stale icon-theme.cache references missing icon {c_dir}/{icon_name}{exts[0]} "
+                        f"(rebuild or remove /app/share/icons/hicolor/icon-theme.cache after overriding icons)"
+                    )
+
+    return errors
+
+
+def check_icon_theme_cache_in_ostree(repo_dir: Path, commit_ref: str, app_id: str) -> list[str]:
+    """Audit /files/share/icons/hicolor/icon-theme.cache inside a built OSTree commit if present."""
+    cat = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "cat", commit_ref, "/files/share/icons/hicolor/icon-theme.cache"],
+        capture_output=True,
+    )
+    if cat.returncode != 0:
+        return []
+
+    ls_res = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "ls", "-R", commit_ref, "/files/share/icons/hicolor"],
+        capture_output=True,
+        text=True,
+    )
+    hicolor_files = parse_hicolor_files_from_ls(ls_res.stdout if ls_res.returncode == 0 else "")
+    return audit_gtk_icon_cache(app_id, cat.stdout, hicolor_files)
+
+
+def check_manifest_icon_cache_refresh(
+    app_id: str,
+    manifest_text: str,
+    runtime: str = "",
+) -> list[str]:
+    """Require GTK/GNOME/Meson manifests that remove files in hicolor to refresh icon-theme.cache."""
+    if not RM_HICOLOR_RE.search(manifest_text):
+        return []
+    rt_name, _ = parse_runtime_ref(runtime)
+    is_gnome = rt_name == "org.gnome.Platform" or bool(MANIFEST_GNOME_RUNTIME_RE.search(manifest_text))
+    is_kde = rt_name == "org.kde.Platform" or bool(MANIFEST_KDE_RUNTIME_RE.search(manifest_text))
+    has_meson = bool(MANIFEST_MESON_BUILDSYSTEM_RE.search(manifest_text))
+    if not (is_gnome or (has_meson and not is_kde)):
+        return []
+    if ICON_CACHE_REFRESH_RE.search(manifest_text):
+        return []
+    return [
+        f"{app_id}: manifest removes files under /app/share/icons/hicolor in a GTK/GNOME/Meson build "
+        f"without refreshing or removing /app/share/icons/hicolor/icon-theme.cache "
+        f"(add rm -f /app/share/icons/hicolor/icon-theme.cache and gtk4-update-icon-cache / gtk-update-icon-cache)"
+    ]
+
+
+def check_diff_icon_cache(base: str, head: str) -> list[str]:
+    """Check manifests touched in the git diff for stale GTK icon-theme.cache pitfalls."""
+    errors: list[str] = []
+    if not base or set(base) == {"0"}:
+        return errors
+
+    res = subprocess.run(
+        ["git", "diff", "--name-only", base, head],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return errors
+
+    changed_files = set(res.stdout.splitlines())
+    touched_apps = sorted(
+        {
+            p.split("/")[1]
+            for p in changed_files
+            if p.startswith("apps/") and len(p.split("/")) >= 3
+        }
+    )
+
+    for app_id in touched_apps:
+        app_dir = APPS_DIR / app_id
+        meta_path = app_dir / "flatport.json"
+        if not meta_path.is_file():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        manifest_name = (meta.get("build") or {}).get("manifest") or f"{app_id}.yml"
+        rel_manifest = f"apps/{app_id}/{manifest_name}"
+        if rel_manifest not in changed_files:
+            continue
+        manifest_path = app_dir / manifest_name
+        if not manifest_path.is_file():
+            continue
+        manifest_text = manifest_path.read_text(encoding="utf-8", errors="ignore")
+        errors.extend(check_manifest_icon_cache_refresh(app_id, manifest_text, meta.get("runtime") or ""))
+
+    return errors
+
+
 def check_permission_creep(base: str, head: str) -> tuple[list[str], list[str]]:
     """Compare finish-args between base and head git commits for changed apps.
 
@@ -606,6 +861,7 @@ def run_manifest_check(base: str, head: str) -> int:
     for n in notices:
         print(n)
     errors.extend(creep_errors)
+    errors.extend(check_diff_icon_cache(base, head))
 
     if errors:
         print("\nSecurity audit failures:", file=sys.stderr)
@@ -681,6 +937,10 @@ def run_ostree_audit(
             f"(export PNG icons only): {', '.join(exported_scalable_svgs)}"
         )
 
+    icon_cache_errors = check_icon_theme_cache_in_ostree(repo_dir, ref, app_id)
+    for ice in icon_cache_errors:
+        errors.append(f"{app_id} ({arch}): {ice.removeprefix(f'{app_id}: ')}")
+
     # Defense in depth: reject EVERY flathub::* key in <custom> or <metadata> of compiled AppStream XML
     for mi_rel in (
         f"/export/share/metainfo/{app_id}.metainfo.xml",
@@ -730,6 +990,7 @@ def run_ostree_audit(
         "electron_eol": electron_eol,
         "unstripped_updaters": updaters,
         "exported_scalable_svgs": exported_scalable_svgs,
+        "icon_cache_errors": icon_cache_errors,
         "warnings": warnings,
         "errors": errors,
         "passed": len(errors) == 0,
@@ -877,6 +1138,142 @@ org.freedesktop.Flatpak=talk
 </component>
 """
     assert find_forbidden_flathub_keys_in_metainfo_xml(clean_xml) == []
+
+    # 8. GTK icon-theme.cache binary parsing & staleness verification
+    def _build_test_gtk_icon_cache(
+        directories: list[str],
+        icons: dict[str, list[tuple[str, int]]],
+        *,
+        major: int = 1,
+        minor: int = 0,
+        n_buckets: int = 2,
+    ) -> bytes:
+        dir_to_idx = {d: idx for idx, d in enumerate(directories)}
+        buf = bytearray(12)  # header placeholder
+
+        def add_cstr(s: str) -> int:
+            off = len(buf)
+            buf.extend(s.encode("utf-8") + b"\x00")
+            while len(buf) % 4:
+                buf.append(0)
+            return off
+
+        dir_str_offsets = [add_cstr(d) for d in directories]
+        dir_list_off = len(buf)
+        buf.extend(struct.pack(">I", len(directories)))
+        for off in dir_str_offsets:
+            buf.extend(struct.pack(">I", off))
+
+        buckets: list[list[tuple[str, list[tuple[str, int]]]]] = [[] for _ in range(n_buckets)]
+        for idx, (name, entries) in enumerate(icons.items()):
+            buckets[idx % n_buckets].append((name, entries))
+
+        bucket_heads: list[int] = []
+        for chain in buckets:
+            next_off = 0xFFFFFFFF
+            for name, entries in reversed(chain):
+                name_off = add_cstr(name)
+                img_list_off = len(buf)
+                buf.extend(struct.pack(">I", len(entries)))
+                for d_name, flags in entries:
+                    buf.extend(struct.pack(">HHI", dir_to_idx[d_name], flags, 0))
+                bucket_off = len(buf)
+                buf.extend(struct.pack(">III", next_off, name_off, img_list_off))
+                next_off = bucket_off
+            bucket_heads.append(next_off)
+
+        hash_off = len(buf)
+        buf.extend(struct.pack(">I", n_buckets))
+        for head in bucket_heads:
+            buf.extend(struct.pack(">I", head))
+
+        struct.pack_into(">HHII", buf, 0, major, minor, hash_off, dir_list_off)
+        return bytes(buf)
+
+    valid_hicolor_ls = "\n".join([
+        "d00755 0 0 0 /files/share/icons/hicolor/256x256/apps",
+        "-00644 0 0 4096 /files/share/icons/hicolor/256x256/apps/org.example.App.png",
+        "-00644 0 0 8192 /files/share/icons/hicolor/512x512/apps/org.example.App.png",
+        "-00644 0 0 1024 /files/share/icons/hicolor/symbolic/apps/org.example.App-symbolic.svg",
+        "-00644 0 0 512 /files/share/icons/hicolor/icon-theme.cache",
+    ])
+    valid_files = parse_hicolor_files_from_ls(valid_hicolor_ls)
+    valid_cache = _build_test_gtk_icon_cache(
+        ["256x256/apps", "512x512/apps", "symbolic/apps"],
+        {
+            "org.example.App": [
+                ("256x256/apps", ICON_CACHE_FLAG_PNG),
+                ("512x512/apps", ICON_CACHE_FLAG_PNG),
+            ],
+            "org.example.App-symbolic": [
+                ("symbolic/apps", ICON_CACHE_FLAG_SVG),
+            ],
+        },
+    )
+    assert audit_gtk_icon_cache("org.example.App", valid_cache, valid_files) == []
+
+    # Stale cache: indexes deleted scalable SVG and misses newly installed 256/512 PNGs
+    stale_cache = _build_test_gtk_icon_cache(
+        ["scalable/apps", "symbolic/apps"],
+        {
+            "org.example.App": [("scalable/apps", ICON_CACHE_FLAG_SVG)],
+            "org.example.App-symbolic": [("symbolic/apps", ICON_CACHE_FLAG_SVG)],
+        },
+    )
+    stale_errs = audit_gtk_icon_cache("org.example.App", stale_cache, valid_files)
+    assert any("256x256/apps/org.example.App.png" in e for e in stale_errs), stale_errs
+    assert any("512x512/apps/org.example.App.png" in e for e in stale_errs), stale_errs
+    assert any("scalable/apps/org.example.App.svg" in e for e in stale_errs), stale_errs
+
+    # Stale cache: missing one newly added size (512x512 PNG)
+    partial_cache = _build_test_gtk_icon_cache(
+        ["256x256/apps", "symbolic/apps"],
+        {
+            "org.example.App": [("256x256/apps", ICON_CACHE_FLAG_PNG)],
+            "org.example.App-symbolic": [("symbolic/apps", ICON_CACHE_FLAG_SVG)],
+        },
+    )
+    partial_errs = audit_gtk_icon_cache("org.example.App", partial_cache, valid_files)
+    assert len(partial_errs) == 1 and "512x512/apps/org.example.App.png" in partial_errs[0], partial_errs
+
+    # Unsupported cache version rejected cleanly
+    bad_ver_cache = _build_test_gtk_icon_cache([], {}, major=2, minor=0)
+    assert audit_gtk_icon_cache("org.example.App", bad_ver_cache, valid_files)
+
+    # 9. Static manifest check for GTK/GNOME/Meson icon-theme.cache refresh
+    stale_manifest = """app-id: org.example.App
+runtime: org.gnome.Platform
+runtime-version: "51"
+modules:
+  - name: app
+    buildsystem: meson
+  - name: overlay
+    buildsystem: simple
+    build-commands:
+      - rm -rf /app/share/icons/hicolor/scalable
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.example.App.png
+"""
+    assert check_manifest_icon_cache_refresh("org.example.App", stale_manifest, "org.gnome.Platform//51")
+
+    fixed_manifest_rm = stale_manifest + "      - rm -f /app/share/icons/hicolor/icon-theme.cache\n"
+    assert check_manifest_icon_cache_refresh("org.example.App", fixed_manifest_rm, "org.gnome.Platform//51") == []
+
+    fixed_manifest_update = stale_manifest + "      - gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor\n"
+    assert check_manifest_icon_cache_refresh("org.example.App", fixed_manifest_update, "org.gnome.Platform//51") == []
+
+    kde_manifest = stale_manifest.replace("org.gnome.Platform", "org.kde.Platform")
+    assert check_manifest_icon_cache_refresh("org.example.App", kde_manifest, "org.kde.Platform//6.10") == []
+
+    untouched_hicolor_manifest = """app-id: org.example.App
+runtime: org.gnome.Platform
+runtime-version: "51"
+modules:
+  - name: app
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.example.App.png
+"""
+    assert check_manifest_icon_cache_refresh("org.example.App", untouched_hicolor_manifest, "org.gnome.Platform//51") == []
 
     print("audit-flatpak.py self-test passed.")
     return 0

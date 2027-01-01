@@ -34,9 +34,17 @@ modules:
     buildsystem: simple
     build-commands:
       - install -Dm644 com.github.johnfactotum.Foliate.metainfo.xml /app/share/metainfo/com.github.johnfactotum.Foliate.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
       - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/com.github.johnfactotum.Foliate.png
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.github.johnfactotum.Foliate.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.github.johnfactotum.Foliate.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
     sources:
       - type: file
         path: com.github.johnfactotum.Foliate.metainfo.xml
