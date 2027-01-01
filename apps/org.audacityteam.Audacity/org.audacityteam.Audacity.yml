@@ -124,13 +124,13 @@ modules:
       - rm -f /app/share/metainfo/org.audacityteam.Audacity.appdata.xml /app/share/metainfo/org.audacityteam.Audacity.metainfo.xml
       - rm -f /app/share/icons/hicolor/*/apps/audacity.* /app/share/icons/hicolor/*/apps/org.audacityteam.Audacity.*
       - |
-        if [ -f /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg ]; then
-          cp /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg \
-             /app/share/icons/hicolor/scalable/mimetypes/${FLATPAK_ID}.application-x-audacity.svg
-        fi
+        rm -f /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg
         if [ -f /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png ]; then
-          cp /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png \
+          mv /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png \
              /app/share/icons/hicolor/512x512/mimetypes/${FLATPAK_ID}.application-x-audacity.png
+        fi
+        if [ -f /app/share/mime/packages/audacity.xml ]; then
+          mv /app/share/mime/packages/audacity.xml /app/share/mime/packages/${FLATPAK_ID}.xml
         fi
       - install -Dm644 org.audacityteam.Audacity.desktop /app/share/applications/org.audacityteam.Audacity.desktop
       - install -Dm644 org.audacityteam.Audacity.metainfo.xml /app/share/metainfo/org.audacityteam.Audacity.metainfo.xml

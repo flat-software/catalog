@@ -433,7 +433,10 @@ modules:
         ldd /app/lib/libopenshot.so | tee /tmp/libopenshot-ldd.txt
         ! grep -q "not found" /tmp/libopenshot-ldd.txt
         rm -f /tmp/libopenshot-ldd.txt
-      - python3 -c "import openshot, openshot_qt, openshot_qt.classes.info, PyQt6.QtCore, PyQt6.QtStateMachine, PyQt6.QtSvg, defusedxml, dbus_next, requests, distro; print('OpenShot', openshot_qt.classes.info.VERSION, 'libopenshot', openshot.OPENSHOT_VERSION_FULL, 'Qt', PyQt6.QtCore.QT_VERSION_STR)"
+      - |
+        PYVER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+        PYTHONPATH="/app/lib/python${PYVER}/site-packages/openshot_qt:${PYTHONPATH:-}" \
+          python3 -c "import openshot, openshot_qt, openshot_qt.classes.info, PyQt6.QtCore, PyQt6.QtStateMachine, PyQt6.QtSvg, defusedxml, dbus_next, requests, distro; print('OpenShot', openshot_qt.classes.info.VERSION, 'libopenshot', openshot.OPENSHOT_VERSION_FULL, 'Qt', PyQt6.QtCore.QT_VERSION_STR)"
     sources:
       - type: file
         path: openshot-qt.sh
