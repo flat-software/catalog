@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Petal</title>
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E231D"/>
+      <stop offset="100%" stop-color="#1E1713"/>
+    </linearGradient>
+    <linearGradient id="fp-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      </linearGradient>
+    <filter id="mark-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <g transform="translate(128.0 74.0) scale(6.0)" filter="url(#mark-shadow)">
+      
+      <g transform="rotate(-14 64 108)">
+        <rect x="30" y="36" width="68" height="56" rx="6" fill="#ffa348"/>
+        <rect x="30" y="32" width="68" height="56" rx="6" fill="#ffbe6f"/>
+      </g>
+      <g transform="rotate(10 64 108)">
+        <rect x="30" y="42" width="68" height="56" rx="6" fill="#e66100"/>
+        <rect x="30" y="38" width="68" height="56" rx="6" fill="#ffa348"/>
+      </g>
+      <rect x="18" y="64" width="92" height="52" rx="8" fill="#c64600"/>
+      <rect x="18" y="60" width="92" height="52" rx="8" fill="#ff7800"/>
+      <rect x="24" y="66" width="80" height="40" rx="3" fill="#ffffff"/>
+      <rect x="32" y="74" width="26" height="4" rx="2" fill="#e66100"/>
+      <rect x="32" y="84" width="22" height="4" rx="2" fill="#9a9996"/>
+      <rect x="32" y="94" width="16" height="4" rx="2" fill="#9a9996"/>
+      <g fill="#ffa348">
+        <ellipse cx="84" cy="78" rx="6" ry="8"/>
+        <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(72 84 86)"/>
+        <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(144 84 86)"/>
+        <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(216 84 86)"/>
+        <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(288 84 86)"/>
+      </g>
+      <circle cx="84" cy="86" r="5" fill="#e66100"/>
+    </g>
+    <rect x="74" y="74" width="876" height="876" rx="138" ry="138" fill="none" stroke="url(#fp-rim)" stroke-width="4"/>
+  </g>
+</svg>

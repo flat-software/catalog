@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Leaf</title>
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F2838"/>
+      <stop offset="100%" stop-color="#151B27"/>
+    </linearGradient>
+    <linearGradient id="fp-rim" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      </linearGradient>
+    <filter id="mark-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
+    <g transform="translate(134.4 122.6) scale(5.9)" filter="url(#mark-shadow)">
+      
+      <rect x="20" y="26" width="72" height="90" rx="8" fill="#62a0ea"/>
+      <rect x="20" y="22" width="72" height="90" rx="8" fill="#deddda"/>
+      <rect x="22" y="22" width="68" height="88" rx="6" fill="#ffffff"/>
+      <g fill="#77767b">
+        <rect x="34" y="40" width="38" height="4" rx="2"/>
+        <rect x="34" y="52" width="30" height="4" rx="2"/>
+        <rect x="34" y="64" width="20" height="4" rx="2"/>
+      </g>
+      <path fill="#1a5fb4" d="M58 86C50 58 72 20 108 20c0 36-22 62-50 66Z"/>
+      <path fill="#3584e4" d="M58 82C50 54 72 16 108 16c0 36-22 62-50 66Z"/>
+      <path fill="#62a0ea" d="M58 82C50 54 72 16 108 16l-4 4c-20.6 20.6-36.2 42.5-46.7 61.6Z"/>
+      <path d="M50 96C60 74 78 46 104 20" fill="none" stroke="#1a5fb4" stroke-width="6" stroke-linecap="round"/>
+      <path d="M68.5 63.5 66 52m9.5 1 10.5-1.5" fill="none" stroke="#1a5fb4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <rect x="74" y="74" width="876" height="876" rx="138" ry="138" fill="none" stroke="url(#fp-rim)" stroke-width="4"/>
+  </g>
+</svg>

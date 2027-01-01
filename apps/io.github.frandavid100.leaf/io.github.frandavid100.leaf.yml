@@ -56,6 +56,8 @@ modules:
       - install -Dm644 io.github.frandavid100.leaf.metainfo.xml /app/share/metainfo/io.github.frandavid100.leaf.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.frandavid100.leaf.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.frandavid100.leaf.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/io.github.frandavid100.leaf-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/io.github.frandavid100.leaf-dark.png
       - install -Dm644 icons/io.github.frandavid100.leaf-symbolic.svg /app/share/icons/hicolor/symbolic/apps/io.github.frandavid100.leaf-symbolic.svg
       - |
         for icon in data/icons/hicolor/scalable/actions/*-symbolic.svg; do

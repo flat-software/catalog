@@ -1,30 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Leaf</title>
-  <desc>A blue leaf-shaped quill resting on a written sheet of paper.</desc>
   <defs>
-    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
     <clipPath id="fp-tile-clip">
       <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
     </clipPath>
-    <linearGradient id="fp-bg" x1="0" y1="72" x2="0" y2="952" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#EEF5FE"/>
-      <stop offset="100%" stop-color="#D6E7FB"/>
+    <linearGradient id="fp-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F8FF"/>
+      <stop offset="100%" stop-color="#DCEBFE"/>
     </linearGradient>
-    <filter id="sheet-shadow" x="-15%" y="-10%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="3.5" stdDeviation="3.5" flood-color="#1A5FB4" flood-opacity="0.16"/>
+    
+    <filter id="mark-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1A5FB4" flood-opacity="0.15"/>
     </filter>
   </defs>
   <g clip-path="url(#fp-tile-clip)">
-    <!-- 1. Full-bleed opaque tile background across 72..952 -->
     <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#fp-bg)"/>
-
-    <!-- 2. Official Leaf blue-quill & paper sheet mark, optically centered inside 96..928 safe zone -->
-    <g transform="translate(124.5 99.7) scale(6.2)">
-      <g filter="url(#sheet-shadow)">
-        <rect x="20" y="26" width="72" height="90" rx="8" fill="#62a0ea"/>
-        <rect x="20" y="22" width="72" height="90" rx="8" fill="#deddda"/>
-        <rect x="22" y="22" width="68" height="88" rx="6" fill="#ffffff"/>
-      </g>
+    <g transform="translate(134.4 122.6) scale(5.9)" filter="url(#mark-shadow)">
+      
+      <rect x="20" y="26" width="72" height="90" rx="8" fill="#62a0ea"/>
+      <rect x="20" y="22" width="72" height="90" rx="8" fill="#deddda"/>
+      <rect x="22" y="22" width="68" height="88" rx="6" fill="#ffffff"/>
       <g fill="#77767b">
         <rect x="34" y="40" width="38" height="4" rx="2"/>
         <rect x="34" y="52" width="30" height="4" rx="2"/>
@@ -36,9 +31,6 @@
       <path d="M50 96C60 74 78 46 104 20" fill="none" stroke="#1a5fb4" stroke-width="6" stroke-linecap="round"/>
       <path d="M68.5 63.5 66 52m9.5 1 10.5-1.5" fill="none" stroke="#1a5fb4" stroke-width="4" stroke-linecap="round"/>
     </g>
-
-    <!-- 3. Subtle outer-boundary inner hairline for light tiles (7px clipped = 3.5px inner stroke) -->
-    <rect x="72" y="72" width="880" height="880" rx="140" ry="140"
-          fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="7"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="7"/>
   </g>
 </svg>
