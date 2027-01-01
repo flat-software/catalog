@@ -4,17 +4,6 @@ runtime-version: "51"
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-add-extensions:
-  org.freedesktop.Platform.codecs-extra:
-    version: "26.08-extra"
-    directory: lib/codecs-extra
-    add-ld-path: "."
-  org.freedesktop.Platform.VAAPI.Intel:
-    version: "26.08"
-    directory: lib/intel-vaapi-driver
-    add-ld-path: "."
-    download-if: have-intel-gpu
-    enable-if: have-intel-gpu
 separate-locales: false
 command: stremio
 
@@ -61,7 +50,6 @@ modules:
       - install -Dm644 target/locale/fr/LC_MESSAGES/stremio.mo /app/share/locale/fr/LC_MESSAGES/stremio.mo
       - install -Dm644 data/stremio.1 /app/share/man/man1/stremio.1
       - install -Dm644 LICENSE /app/share/licenses/stremio/LICENSE
-      - mkdir -p /app/lib/codecs-extra /app/lib/intel-vaapi-driver
     sources:
       - type: git
         url: https://github.com/Stremio/stremio-linux-shell.git
