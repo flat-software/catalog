@@ -2,6 +2,7 @@ import {Trans, useLingui} from "@lingui/react/macro";
 import {Check, Code2, Copy, X} from "lucide-react";
 import {type FC, useEffect, useState} from "react";
 import tiwi from "tiwi";
+import downloadBadgeUrl from "../assets/download-on-flatport.svg";
 import {SITE_ORIGIN} from "../data/types";
 import {Button, ButtonBase} from "./ui/Button";
 import {
@@ -178,7 +179,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
             <PreviewGrid>
               <PreviewSwatch $surface="light">
                 <img
-                  src="/badges/download-on-flatport.svg"
+                  src={downloadBadgeUrl}
                   alt="Download on Flatport"
                   width={154}
                   height={56}
@@ -190,7 +191,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
               </PreviewSwatch>
               <PreviewSwatch $surface="dark">
                 <img
-                  src="/badges/download-on-flatport.svg"
+                  src={downloadBadgeUrl}
                   alt="Download on Flatport"
                   width={154}
                   height={56}
