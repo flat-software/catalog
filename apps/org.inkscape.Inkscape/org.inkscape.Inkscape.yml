@@ -65,11 +65,11 @@ modules:
         sha256: a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843
         x-checker-data:
           type: anitya
-          project-id: 1711
+          project-id: 7961
           stable-only: true
           versions:
-            "<": "3.0.0"
-          url-template: https://download.gnome.org/sources/libsigc++/$major.$minor/libsigc++-$version.tar.xz
+            "<": "3.0"
+          url-template: https://github.com/libsigcplusplus/libsigcplusplus/releases/download/$version/libsigc++-$version.tar.xz
 
   - name: gsl
     config-opts:
@@ -93,7 +93,7 @@ modules:
         sha256: 42e5194ad06ab6ffb806c83eb99c03462b495d979cda782f3c72c08af833cd4e
         x-checker-data:
           type: anitya
-          project-id: 10912
+          project-id: 17108
           stable-only: true
           url-template: https://github.com/bdwgc/bdwgc/releases/download/v$version/gc-$version.tar.gz
     modules:
@@ -107,7 +107,7 @@ modules:
             sha256: f42f07e6ebe9ae10d36ba234bfa233c9f8d46f54b0298956ee373b42baaac6e8
             x-checker-data:
               type: anitya
-              project-id: 1554
+              project-id: 1561
               stable-only: true
               url-template: https://github.com/bdwgc/libatomic_ops/releases/download/v$version/libatomic_ops-$version.tar.gz
 
@@ -125,10 +125,10 @@ modules:
         sha256: 7e0d5c7f29175d573a03ab5c45aef63f48dd91a5caf335a404cd763e4b7cea4a
         x-checker-data:
           type: anitya
-          project-id: 249
+          project-id: 7959
           stable-only: true
           versions:
-            "<": "1.15.0"
+            "<": "1.15"
           url-template: https://www.cairographics.org/releases/cairomm-$version.tar.xz
 
   - name: glibmm
@@ -143,12 +143,11 @@ modules:
         url: https://download.gnome.org/sources/glibmm/2.66/glibmm-2.66.10.tar.xz
         sha256: 2b61780203aed98e701d3ea57c8f353e7c8ada9706a79be782f6c5153dd035c0
         x-checker-data:
-          type: anitya
-          project-id: 1181
+          type: gnome
+          name: glibmm
           stable-only: true
           versions:
-            "<": "2.67.0"
-          url-template: https://download.gnome.org/sources/glibmm/$major.$minor/glibmm-$version.tar.xz
+            "<": "2.67"
 
   - name: pangomm
     buildsystem: meson
@@ -159,12 +158,11 @@ modules:
         url: https://download.gnome.org/sources/pangomm/2.46/pangomm-2.46.5.tar.xz
         sha256: 38ca0b050b065de4e3da0c182df657437757063bbf0c4b6c9567ddba019b1d68
         x-checker-data:
-          type: anitya
-          project-id: 2588
+          type: gnome
+          name: pangomm
           stable-only: true
           versions:
-            "<": "2.47.0"
-          url-template: https://download.gnome.org/sources/pangomm/$major.$minor/pangomm-$version.tar.xz
+            "<": "2.47"
 
   - name: atkmm
     buildsystem: meson
@@ -177,12 +175,11 @@ modules:
         url: https://download.gnome.org/sources/atkmm/2.28/atkmm-2.28.5.tar.xz
         sha256: ae449192a582a2582a95e0602b15d792bbd639e836339b81ef916aa87540ac5c
         x-checker-data:
-          type: anitya
-          project-id: 133
+          type: gnome
+          name: atkmm
           stable-only: true
           versions:
-            "<": "2.29.0"
-          url-template: https://download.gnome.org/sources/atkmm/$major.$minor/atkmm-$version.tar.xz
+            "<": "2.29"
 
   - name: gtkmm
     buildsystem: meson
@@ -197,12 +194,11 @@ modules:
         url: https://download.gnome.org/sources/gtkmm/3.24/gtkmm-3.24.11.tar.xz
         sha256: 19e383c82d5dd89db275e00b82864e90414d4c3fb3d100b2f996bcc2338a4cc7
         x-checker-data:
-          type: anitya
-          project-id: 1277
+          type: gnome
+          name: gtkmm
           stable-only: true
           versions:
-            "<": "4.0.0"
-          url-template: https://download.gnome.org/sources/gtkmm/$major.$minor/gtkmm-$version.tar.xz
+            "<": "3.25"
 
   - name: potrace
     config-opts:
@@ -216,7 +212,7 @@ modules:
         sha256: be8248a17dedd6ccbaab2fcc45835bb0502d062e40fbded3bc56028ce5eb7acc
         x-checker-data:
           type: anitya
-          project-id: 3705
+          project-id: 3691
           stable-only: true
           url-template: https://downloads.sourceforge.net/project/potrace/$version/potrace-$version.tar.gz
 
@@ -312,7 +308,7 @@ modules:
         dest-filename: double-conversion-3.4.0.tar.gz
         x-checker-data:
           type: anitya
-          project-id: 12194
+          project-id: 7454
           stable-only: true
           url-template: https://github.com/google/double-conversion/archive/refs/tags/v$version.tar.gz
 
@@ -330,7 +326,7 @@ modules:
         sha256: 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
         x-checker-data:
           type: anitya
-          project-id: 5832
+          project-id: 16780
           stable-only: true
           url-template: https://downloads.sourceforge.net/project/libwpd/librevenge/librevenge-$version/librevenge-$version.tar.xz
 
@@ -347,7 +343,7 @@ modules:
         sha256: 2465b0b662fdc5d4e3bebcdc9a79027713fb629ca2bff04a3c9251fdec42dd09
         x-checker-data:
           type: anitya
-          project-id: 1775
+          project-id: 1693
           stable-only: true
           url-template: https://downloads.sourceforge.net/project/libwpd/libwpd/libwpd-$version/libwpd-$version.tar.xz
       - type: patch
@@ -369,7 +365,7 @@ modules:
         sha256: c877a89043fd8b7683e16debc78f53bf6bb0a8995575ac0d9e59cd134de44ddb
         x-checker-data:
           type: anitya
-          project-id: 1776
+          project-id: 1762
           stable-only: true
           url-template: https://downloads.sourceforge.net/project/libwpg/libwpg/libwpg-$version/libwpg-$version.tar.xz
 
@@ -389,7 +385,7 @@ modules:
         sha256: f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01
         x-checker-data:
           type: anitya
-          project-id: 1766
+          project-id: 1757
           stable-only: true
           url-template: https://dev-www.libreoffice.org/src/libvisio/libvisio-$version.tar.xz
 
@@ -409,7 +405,7 @@ modules:
         sha256: 63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d
         x-checker-data:
           type: anitya
-          project-id: 1581
+          project-id: 1574
           stable-only: true
           url-template: https://dev-www.libreoffice.org/src/libcdr/libcdr-$version.tar.xz
 
@@ -431,10 +427,9 @@ modules:
         url: https://download.gnome.org/sources/gspell/1.14/gspell-1.14.6.tar.xz
         sha256: d02a6f1ff3cf324798f184062a6777302ef4b325deab277d8469d3816c69282d
         x-checker-data:
-          type: anitya
-          project-id: 11268
+          type: gnome
+          name: gspell
           stable-only: true
-          url-template: https://download.gnome.org/sources/gspell/$major.$minor/gspell-$version.tar.xz
 
   - name: graphicsmagick
     config-opts:
@@ -626,12 +621,10 @@ modules:
         sha256: bbce5753a1e08b871a5cf16c665eb060700aaab9a6a379dc63f4c4d9b3b8856e
         x-checker-data:
           is-important: true
-          type: anitya
-          project-id: 1383
-          stable-only: true
-          versions:
-            "<": "1.5.0"
-          url-template: https://media.inkscape.org/dl/resources/file/inkscape-$version.tar.xz
+          type: json
+          url: https://gitlab.com/api/v4/projects/inkscape%2Finkscape/repository/tags?per_page=50
+          version-query: '[.[] | .name | capture("^INKSCAPE_(?<maj>1)_(?<min>4)(?:_(?<pat>[0-9]+))?$")] | first | if .pat then "\(.maj).\(.min).\(.pat)" else "\(.maj).\(.min)" end'
+          url-query: '"https://media.inkscape.org/dl/resources/file/inkscape-" + $version + ".tar.xz"'
       - type: patch
         path: patches/inkscape-1.4.4-poppler-26.08.0.patch
 
