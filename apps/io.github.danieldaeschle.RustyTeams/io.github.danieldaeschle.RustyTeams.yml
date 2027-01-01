@@ -1,7 +1,9 @@
 app-id: io.github.danieldaeschle.RustyTeams
-runtime: org.gnome.Platform
-runtime-version: '51'
-sdk: org.gnome.Sdk
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
 command: teams
 separate-locales: false
 
@@ -12,12 +14,11 @@ finish-args:
   - --socket=pulseaudio
   - --filesystem=xdg-run/pipewire-0:ro
   - --filesystem=xdg-download
-  - --filesystem=~/snap
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.kde.StatusNotifierWatcher
-  - --talk-name=org.freedesktop.Flatpak
   - --talk-name=com.microsoft.identity.broker1
   - --talk-name=org.gnome.Mutter.IdleMonitor
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
   - --metadata=X-Sandbox-Permissions=microphone=For voice calls, meetings, and voice messages
   - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachanrufe, Besprechungen und Sprachnachrichten
   - --metadata=X-Sandbox-Permissions=microphone[es]=Para llamadas de voz, reuniones y mensajes de voz
@@ -44,12 +45,50 @@ cleanup:
 modules:
   - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
 
+  - name: helium
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/helium /app/bin
+      - cp -a . /app/helium/
+      - rm -f /app/helium/chromium.sh /app/helium/chromedriver /app/helium/helium.desktop /app/helium/apparmor.cfg /app/helium/product_logo_256.png /app/helium/helium-wrapper
+      - install -Dm755 chromium.sh /app/bin/chromium
+      - |
+        if ldd /app/helium/helium | grep -q 'not found'; then
+          echo "Missing shared libraries for /app/helium/helium:" >&2
+          ldd /app/helium/helium | grep 'not found' >&2
+          exit 1
+        fi
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64_linux.tar.xz
+        sha256: 05ecfa04c5a3297046156afccb72c3962d2108fa46d9566399e03a763d3fd3fa
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/imputnet/helium-linux/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^helium-[0-9].*-x86_64_linux\\.tar\\.xz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64_linux.tar.xz
+        sha256: 3a7c85705098e1cf9ec539686e954a7eab4ab1a639402d1f1bd9e52410bb410f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/imputnet/helium-linux/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^helium-[0-9].*-arm64_linux\\.tar\\.xz$")) | .browser_download_url
+      - type: file
+        path: chromium.sh
+
   - name: rusty-teams
     buildsystem: simple
     build-commands:
       - install -d /app/lib/rusty-teams /app/bin /app/share/licenses/io.github.danieldaeschle.RustyTeams
       - install -Dm755 teams /app/lib/rusty-teams/teams
       - install -Dm755 rusty-teams.sh /app/bin/teams
+      - install -Dm755 in-sandbox-spawn.sh /app/bin/flatpak-spawn
       - install -Dm644 LICENSE /app/share/licenses/io.github.danieldaeschle.RustyTeams/LICENSE
       - install -Dm644 THIRD_PARTY_LICENSES /app/share/licenses/io.github.danieldaeschle.RustyTeams/THIRD_PARTY_LICENSES
       - install -Dm644 io.github.danieldaeschle.RustyTeams.desktop /app/share/applications/io.github.danieldaeschle.RustyTeams.desktop
@@ -97,6 +136,8 @@ modules:
           timestamp-query: .published_at
       - type: file
         path: rusty-teams.sh
+      - type: file
+        path: in-sandbox-spawn.sh
       - type: file
         path: io.github.danieldaeschle.RustyTeams.desktop
       - type: file

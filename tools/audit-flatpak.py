@@ -79,8 +79,6 @@ HOST_COMMAND_ACCESS_ALLOWLIST: dict[str, str] = {
     "dev.zed.Zed": "IDE: runs user dev toolchains, language servers, and terminals",
     "io.github.DetachHead.Rebased": "VCS client: invokes user git/jj binaries, hooks, and credential helpers",
     "io.github.rokartur.rscode": "IDE: runs user dev toolchains and integrated terminals",
-    # Temporary exception pending migration to an isolated in-sandbox browser (or removal):
-    "io.github.danieldaeschle.RustyTeams": "TEMPORARY: pending migration off host browser spawn",
 }
 
 # Mapping from sensitive finish-arg patterns to expected disclosure codes in flatport.json.
