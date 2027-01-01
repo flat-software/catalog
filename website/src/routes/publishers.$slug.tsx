@@ -319,6 +319,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
         onOpenChange={setBadgeModalOpen}
         targetUrl={`${SITE_ORIGIN}/publishers/${pub.slug}`}
         targetName={pub.name}
+        badgePath={`/badges/publishers/${pub.slug}.svg`}
       />
 
       {hasMultipleApps ? (

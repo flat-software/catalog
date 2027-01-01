@@ -1757,6 +1757,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
         onOpenChange={setBadgeModalOpen}
         targetUrl={`${SITE_ORIGIN}/apps/${app.slug.toLowerCase()}`}
         targetName={app.name}
+        badgePath={`/badges/apps/${app.slug.toLowerCase()}.svg`}
       />
 
       {languagesCount > 0 ? (

@@ -50,7 +50,7 @@ await writeWorkerConfig({
     assets: {
       htmlHandling: "auto-trailing-slash",
       notFoundHandling: "404-page",
-      runWorkerFirst: ["/assets/*", "/media/*", "/__tsr/*"],
+      runWorkerFirst: ["/assets/*", "/media/*", "/__tsr/*", "/badges/*"],
     },
   },
   manifest: {

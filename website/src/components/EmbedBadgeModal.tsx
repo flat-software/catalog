@@ -19,6 +19,7 @@ interface EmbedBadgeModalProps {
   readonly onOpenChange: (open: boolean) => void;
   readonly targetUrl: string;
   readonly targetName: string;
+  readonly badgePath?: string;
 }
 
 const PreviewGrid = tiwi.div`
@@ -111,13 +112,14 @@ const CopySnippetBtn = tiwi(ButtonBase)`
   }}
 `;
 
-const BADGE_URL = `${SITE_ORIGIN}/badges/download-on-flatport.svg`;
+const DEFAULT_BADGE_PATH = "/badges/download-on-flatport.svg";
 
 export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
   open,
   onOpenChange,
   targetUrl,
   targetName,
+  badgePath = DEFAULT_BADGE_PATH,
 }) => {
   const {t} = useLingui();
   const [copiedKey, setCopiedKey] = useState<"markdown" | "html" | null>(null);
@@ -128,8 +130,9 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
     }
   }, [open]);
 
-  const markdownSnippet = `[![Download on Flatport](${BADGE_URL})](${targetUrl})`;
-  const htmlSnippet = `<a href="${targetUrl}"><img src="${BADGE_URL}" alt="Download on Flatport" height="56" /></a>`;
+  const badgeUrl = `${SITE_ORIGIN}${badgePath}`;
+  const markdownSnippet = `[![Download on Flatport](${badgeUrl})](${targetUrl})`;
+  const htmlSnippet = `<a href="${targetUrl}"><img src="${badgeUrl}" alt="Download on Flatport" height="56" /></a>`;
 
   const handleCopy = async (key: "markdown" | "html", value: string) => {
     try {
