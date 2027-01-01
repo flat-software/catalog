@@ -242,36 +242,37 @@ else
   sed "s,@@SDK_ARCH@@,${ARCH},g" "${SRC_DIR}/${MANIFEST_TEMPLATE}" > "${GENERATED_MANIFEST}"
 fi
 
-# We never export .Debug refs; disable per-module DWARF debuginfo extraction/compression
-# (while keeping binaries stripped) to cut build/link I/O overhead substantially.
-python3 - "${GENERATED_MANIFEST}" "${STOP_AT}" <<'PY'
+# Keep upstream org.kde.Sdk.json.in build-options untouched (no-debuginfo: false, strip: false):
+# flatpak-builder's builder_post_process_debuginfo() calls flatpak_break_hardlink() before eu-strip,
+# which works cleanly under rofiles-fuse (unlike strip: true, whose builder_post_process_strip()
+# runs GNU strip in-place and fails with EROFS on hardlinked binaries such as usr/bin/qtpaths).
+# Unused .Debug refs remain unexported by the allowlist exporter and are pruned afterwards.
+if [[ -n "${STOP_AT}" ]]; then
+  python3 - "${GENERATED_MANIFEST}" "${STOP_AT}" <<'PY'
 import json, sys
 from pathlib import Path
 
 p = Path(sys.argv[1])
 stop_at = sys.argv[2]
 data = json.loads(p.read_text(encoding="utf-8"))
-opts = data.setdefault("build-options", {})
-opts["no-debuginfo"] = True
-opts["strip"] = True
-p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
-if stop_at:
-    def collect_names(mods):
-        names = set()
-        for m in mods:
-            if isinstance(m, dict):
-                if "name" in m:
-                    names.add(m["name"])
-                if "modules" in m:
-                    names.update(collect_names(m["modules"]))
-        return names
-    all_names = collect_names(data.get("modules", []))
-    if stop_at not in all_names:
-        raise SystemExit(
-            f"ERROR: --stop-at module '{stop_at}' was not found in {p} ({len(all_names)} modules)."
-        )
+def collect_names(mods):
+    names = set()
+    for m in mods:
+        if isinstance(m, dict):
+            if "name" in m:
+                names.add(m["name"])
+            if "modules" in m:
+                names.update(collect_names(m["modules"]))
+    return names
+
+all_names = collect_names(data.get("modules", []))
+if stop_at not in all_names:
+    raise SystemExit(
+        f"ERROR: --stop-at module '{stop_at}' was not found in {p} ({len(all_names)} modules)."
+    )
 PY
+fi
 
 # 4. Prepare cache dir (optionally importing a stage-1 cache archive) and verify rofiles-fuse.
 rm -rf "${STAGE_REPO}" "${BUILDDIR}"
