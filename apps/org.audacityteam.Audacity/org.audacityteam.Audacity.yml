@@ -124,11 +124,7 @@ modules:
       - rm -f /app/share/metainfo/org.audacityteam.Audacity.appdata.xml /app/share/metainfo/org.audacityteam.Audacity.metainfo.xml
       - rm -f /app/share/icons/hicolor/*/apps/audacity.* /app/share/icons/hicolor/*/apps/org.audacityteam.Audacity.*
       - |
-        rm -f /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg
-        if [ -f /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png ]; then
-          mv /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png \
-             /app/share/icons/hicolor/512x512/mimetypes/${FLATPAK_ID}.application-x-audacity.png
-        fi
+        rm -f /app/share/icons/hicolor/*/mimetypes/application-x-audacity.*
         if [ -f /app/share/mime/packages/audacity.xml ]; then
           mv /app/share/mime/packages/audacity.xml /app/share/mime/packages/${FLATPAK_ID}.xml
         fi
