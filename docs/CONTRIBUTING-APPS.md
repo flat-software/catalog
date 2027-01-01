@@ -38,8 +38,11 @@ apps/<app-id>/
     - `--own-name=org.kde.*` (wildcard KDE bus ownership)
     - `--socket=session-bus` and `--socket=system-bus` (unrestricted D-Bus access)
     - `--talk-name=org.freedesktop.secrets` (shared desktop keychain access — always use isolated per-app storage via `org.freedesktop.portal.Secret` instead; see the **Mandatory Flatport Optimizations Checklist** below)
-  - **Disclosed elevated permissions (capped at Silver / Compatible, never Gold):**
-    - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` for developer tools/IDEs) — **must** set `validation.sandbox: "disclosed"` and include `"host-command-access"` in `validation.disclosures` so it is prominently flagged on the app's page.
+  - **Restricted elevated permissions (mandatory security review, capped at Silver / Compatible, never Gold):**
+    - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host`) grants **arbitrary unsandboxed host command execution** as the user — effectively a full sandbox escape that could manipulate other host apps or read host browser profiles/cookies, SSH/GPG keys, and arbitrary files.
+      - **Eligible categories only:** Restricted strictly to **IDEs, terminals, developer tools, and AI coding/agent assistants (e.g., Claude, ChatGPT)** where invoking local shells, compilers, or MCP servers is an essential user-facing capability.
+      - **Never permitted for consumer apps:** Never grant `org.freedesktop.Flatpak` to chat, messaging, media, or general-purpose apps (for example, to drive a user's host browser or capture session cookies; bundle an isolated in-sandbox browser/runtime instead).
+      - **Enforcement:** Requires an explicit security-reviewed entry in `HOST_COMMAND_ACCESS_ALLOWLIST` in `tools/audit-flatpak.py` **plus** `validation.sandbox: "disclosed"` and `"host-command-access"` in `validation.disclosures`. CI rejects un-allowlisted apps automatically.
   - **Wayland-only for Wayland-native apps:** Grant only `--socket=wayland` (never `--socket=fallback-x11`, `--socket=x11`, or `--share=ipc`) on apps marked `validation.wayland: "native"`. Reserve `--socket=x11` + `--share=ipc` strictly for `validation.wayland: "xwayland-required"` apps.
 - **Supported (non-EOL) runtimes only:**
   - Use an actively supported runtime branch enforced by `tools/audit-flatpak.py` (prefer the latest branch):

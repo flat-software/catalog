@@ -58,6 +58,31 @@ FORBIDDEN_PERMISSIONS = [
     ),
 ]
 
+# Explicit security review allowlist for --talk-name=org.freedesktop.Flatpak (flatpak-spawn --host).
+#
+# org.freedesktop.Flatpak grants arbitrary unsandboxed host command execution as the user
+# (effectively a full sandbox escape capable of reading host browser profiles/cookies,
+# SSH/GPG keys, and arbitrary home files, or manipulating host apps).
+#
+# Policy (docs/CONTRIBUTING-APPS.md):
+# - Permitted ONLY for IDEs, terminals, developer tools, and AI coding/agent assistants
+#   (e.g. Claude, ChatGPT) where executing local toolchains/shells/MCPs is a core feature.
+# - NEVER permitted for consumer chat, media, or general apps (e.g. to control a host browser
+#   or capture cookies/sessions).
+# - Every entry below requires explicit security review plus "host-command-access" in flatport.json.
+HOST_COMMAND_ACCESS_ALLOWLIST: dict[str, str] = {
+    "co.posit.positron": "IDE: runs user R/Python/shell toolchains and terminals",
+    "com.cursor.Cursor": "AI IDE: runs user dev toolchains, terminals, and local MCP servers",
+    "com.mitchellh.ghostty": "Terminal emulator: launches the user's host login shell",
+    "com.t3tools.t3code": "Coding-agent workspace: runs local CLI agents and dev toolchains",
+    "com.visualstudio.code": "IDE: runs user dev toolchains and integrated terminals",
+    "dev.zed.Zed": "IDE: runs user dev toolchains, language servers, and terminals",
+    "io.github.DetachHead.Rebased": "VCS client: invokes user git/jj binaries, hooks, and credential helpers",
+    "io.github.rokartur.rscode": "IDE: runs user dev toolchains and integrated terminals",
+    # Temporary exception pending migration to an isolated in-sandbox browser (or removal):
+    "io.github.danieldaeschle.RustyTeams": "TEMPORARY: pending migration off host browser spawn",
+}
+
 # Mapping from sensitive finish-arg patterns to expected disclosure codes in flatport.json.
 SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = [
     (
@@ -215,6 +240,14 @@ def check_permissions_against_policy(
         for pat, reason in FORBIDDEN_PERMISSIONS:
             if pat.search(perm):
                 errors.append(f"{app_id}: forbidden permission {perm!r} ({reason})")
+
+        if perm == "--talk-name=org.freedesktop.Flatpak" and app_id not in HOST_COMMAND_ACCESS_ALLOWLIST:
+            errors.append(
+                f"{app_id}: '--talk-name=org.freedesktop.Flatpak' (flatpak-spawn --host) requires explicit security "
+                f"review and an entry in HOST_COMMAND_ACCESS_ALLOWLIST in tools/audit-flatpak.py. This permission grants "
+                f"arbitrary unsandboxed host execution (access to host browser cookies/profiles, SSH keys, and other host "
+                f"apps) and is restricted to IDEs, terminals, developer tools, and AI coding/agent assistants."
+            )
 
         if wayland == "native" and perm in ("--socket=fallback-x11", "--share=ipc"):
             errors.append(
@@ -1060,8 +1093,12 @@ org.freedesktop.Flatpak=talk
     host_cmd_only = ["--talk-name=org.freedesktop.Flatpak"]
     assert check_permissions_against_policy("org.example.Test", host_cmd_only, fake_app_meta)
     disclosed_host_cmd = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["host-command-access"]}}
-    assert not check_permissions_against_policy("org.example.Test", host_cmd_only, disclosed_host_cmd)
-    assert not check_permissions_against_policy("org.example.Test", host_cmd_only + ["--device=all"], disclosed_host_cmd)
+    # Un-allowlisted app must still be rejected even when host-command-access is disclosed
+    unlisted_errs = check_permissions_against_policy("org.example.Test", host_cmd_only, disclosed_host_cmd)
+    assert any("HOST_COMMAND_ACCESS_ALLOWLIST" in e for e in unlisted_errs), unlisted_errs
+    # Explicitly allowlisted dev tool with disclosure passes
+    assert not check_permissions_against_policy("com.visualstudio.code", host_cmd_only, disclosed_host_cmd)
+    assert not check_permissions_against_policy("com.mitchellh.ghostty", host_cmd_only + ["--device=all"], disclosed_host_cmd)
 
     # 4. OSTree listing parsing & Electron candidate selection (e.g., org.flatport.Select layout)
     sample_ls_lines = [
