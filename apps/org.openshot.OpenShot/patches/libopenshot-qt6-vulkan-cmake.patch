@@ -1,0 +1,13 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -421,6 +421,10 @@ if(_qt_selection STREQUAL "Qt6")
+ else()
+   set(QT_VERSION_MAJOR 5)
+ endif()
++
++if(ENABLE_GPU_FRAME AND QT_VERSION_MAJOR EQUAL 6)
++  list(APPEND _qt_components OpenGL OpenGLWidgets)
++endif()
+ 
+ find_package(Qt${QT_VERSION_MAJOR} COMPONENTS ${_qt_components} REQUIRED)
+ 

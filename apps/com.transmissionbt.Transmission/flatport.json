@@ -1,0 +1,35 @@
+{
+  "id": "com.transmissionbt.Transmission",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.transmissionbt.Transmission.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Saves transfers straight to your Downloads folder while keeping the rest of your personal files private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit scharfer Darstellung auf modernen Bildschirmen und automatischen Updates. Speichert Downloads direkt im Downloads-Ordner und hält deine übrigen persönlichen Dateien privat.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas y actualizaciones automáticas. Guarda tus descargas directamente en la carpeta Descargas mientras mantiene privados el resto de tus archivos personales.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques. Enregistre vos transferts directement dans votre dossier Téléchargements tout en gardant vos autres fichiers personnels privés.",
+      "ja": "Intel、AMD、ARM の各コンピュータ向けにソースからビルドされ、モダンなディスプレイでの鮮明な表示と自動アップデートに対応します。ダウンロードしたファイルはダウンロードフォルダに直接保存し、その他の個人ファイルはプライベートに保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 최신 디스플레이에서 선명하게 표시되고 자동으로 업데이트됩니다. 전송된 파일은 다운로드 폴더에 바로 저장하며 나머지 개인 파일은 안전하게 보호합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代显示器的清晰缩放与自动更新。下载内容直接保存到下载文件夹，同时保护其余个人文件隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-transfers-light.png",
+      "screenshots/02-transfers-dark.png"
+    ]
+  }
+}

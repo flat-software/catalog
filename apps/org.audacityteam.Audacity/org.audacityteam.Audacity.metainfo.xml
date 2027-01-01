@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.audacityteam.Audacity</id>
+  <launchable type="desktop-id">org.audacityteam.Audacity.desktop</launchable>
+  <name>Audacity</name>
+  <summary>Open-source multi-track audio editor and recorder</summary>
+  <summary xml:lang="de">Open-Source-Mehrspur-Audio-Editor und -Rekorder</summary>
+  <summary xml:lang="es">Editor y grabador de audio multipista de código abierto</summary>
+  <summary xml:lang="fr">Éditeur et enregistreur audio multipiste open source</summary>
+  <summary xml:lang="ja">オープンソースのマルチトラック音声編集・録音ソフト</summary>
+  <summary xml:lang="ko">오픈소스 멀티트랙 오디오 편집 및 녹음 프로그램</summary>
+  <summary xml:lang="zh-Hans">开源多轨音频编辑与录音工具</summary>
+  <developer id="org.audacityteam">
+    <name>Audacity Team</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#E5E0FF</color>
+    <color type="primary" scheme_preference="dark">#1C0966</color>
+  </branding>
+  <url type="homepage">https://www.audacityteam.org/</url>
+  <url type="bugtracker">https://github.com/audacity/audacity/issues</url>
+  <url type="help">https://support.audacityteam.org/</url>
+  <url type="translate">https://support.audacityteam.org/community/contributing/translating</url>
+  <url type="vcs-browser">https://github.com/audacity/audacity</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Audacity is a free, open-source audio editor and recorder built for podcasters, musicians, and creators. Record live audio from microphones or audio interfaces, arrange multi-track sessions with direct clip selection and grouping, and switch between customizable Modern, Classic, and Music workspaces.</p>
+    <p>Shape your sound with non-destructive realtime effects stacks, master track processing, built-in dynamics and reverb tools, noise reduction, spectrogram analysis, and support for LADSPA, LV2, VST, and Nyquist plugins. Import and export WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus, and AAC audio cleanly in one workspace.</p>
+    <p xml:lang="de">Audacity ist ein freier Open-Source-Audio-Editor und -Rekorder für Podcaster, Musiker und Kreative. Nimm Live-Audio über Mikrofone oder Audio-Interfaces auf, arrangiere Mehrspurprojekte mit direkter Clip-Auswahl und Gruppierung und wechsle zwischen anpassbaren Arbeitsbereichen für Modern, Klassisch und Musik.</p>
+    <p xml:lang="de">Forme deinen Klang mit nicht-destruktiven Echtzeit-Effektketten, Masterspur-Bearbeitung, integrierten Dynamik- und Hallwerkzeugen, Rauschminderung, Spektrogramm-Analyse sowie Unterstützung für LADSPA-, LV2-, VST- und Nyquist-Plugins. Importiere und exportiere WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus und AAC direkt in einem Arbeitsbereich.</p>
+    <p xml:lang="es">Audacity es un editor y grabador de audio libre y de código abierto pensado para podcasters, músicos y creadores. Graba audio en directo desde micrófonos o interfaces de audio, organiza sesiones multipista con selección y agrupación directa de clips y cambia entre espacios de trabajo personalizables Moderno, Clásico y Música.</p>
+    <p xml:lang="es">Da forma a tu sonido con cadenas de efectos en tiempo real no destructivas, procesamiento en la pista maestra, herramientas integradas de dinámica y reverberación, reducción de ruido, análisis espectral y soporte para complementos LADSPA, LV2, VST y Nyquist. Importa y exporta WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus y AAC en un solo entorno.</p>
+    <p xml:lang="fr">Audacity est un éditeur et enregistreur audio libre et open source conçu pour les podcasteurs, musiciens et créateurs. Enregistrez de l'audio en direct depuis un microphone ou une interface audio, organisez vos sessions multipistes avec sélection et groupement direct des clips, et passez d'un espace de travail personnalisable Moderne, Classique ou Musique à l'autre.</p>
+    <p xml:lang="fr">Façonnez votre son grâce aux chaînes d'effets en temps réel non destructives, au traitement sur la piste principale, aux outils intégrés de dynamique et de réverbération, à la réduction du bruit, à l'analyse spectrale et à la prise en charge des greffons LADSPA, LV2, VST et Nyquist. Importez et exportez vos fichiers WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus et AAC depuis un seul espace.</p>
+    <p xml:lang="ja">Audacity はポッドキャスト制作者、ミュージシャン、クリエイター向けの無料オープンソース音声編集・録音アプリです。マイクやオーディオインターフェースからのライブ録音、直接クリップ選択やグループ化によるマルチトラック編集に加え、カスタマイズ可能な Modern、Classic、Music の各ワークスペースを切り替えられます。</p>
+    <p xml:lang="ja">非破壊のリアルタイムエフェクトスタック、マスタートラック処理、内蔵のダイナミクスやリバーブ、ノイズリダクション、スペクトログラム解析に加え、LADSPA、LV2、VST、Nyquist プラグインに対応します。WAV、AIFF、FLAC、MP3、Ogg Vorbis、Opus、AAC の読み込みと書き出しをひとつの環境で行えます。</p>
+    <p xml:lang="ko">Audacity는 팟캐스터, 뮤지션, 크리에이터를 위한 무료 오픈소스 오디오 편집 및 녹음 앱입니다. 마이크나 오디오 인터페이스에서 실시간으로 녹음하고, 직접 클립 선택과 그룹화로 멀티트랙 세션을 구성하며, 사용자 정의 가능한 Modern, Classic, Music 작업 공간을 자유롭게 전환할 수 있습니다.</p>
+    <p xml:lang="ko">비파괴 실시간 효과 스택, 마스터 트랙 처리, 내장 다이내믹스와 리버브 도구, 노이즈 제거, 스펙트로그램 분석과 함께 LADSPA, LV2, VST, Nyquist 플러그인을 지원합니다. WAV, AIFF, FLAC, MP3, Ogg Vorbis, Opus, AAC 오디오 파일을 한 작업 공간에서 깔끔하게 가져오고 내보낼 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Audacity 是一款专为播客创作者、音乐人与内容创作者打造的免费开源音频编辑与录音应用。支持通过麦克风或音频接口录制实时音频，通过直接片段选择与编组来编排多轨项目，并在可自定义的现代、经典与音乐工作区之间自由切换。</p>
+    <p xml:lang="zh-Hans">内置非破坏性实时效果器堆栈、主轨道处理、动态压缩与混响工具、降噪与频谱图分析，并支持 LADSPA、LV2、VST 与 Nyquist 插件。在一个工作区内即可轻松导入和导出 WAV、AIFF、FLAC、MP3、Ogg Vorbis、Opus 与 AAC 音频文件。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.audacityteam.Audacity/screenshots/01-modern-workspace-dark.png</image>
+      <caption>Modern editing workspace in dark mode with waveform clip controls and level meters</caption>
+      <caption xml:lang="de">Moderner Arbeitsbereich im dunklen Design mit Wellenform-Clip-Steuerung und Pegelanzeigen</caption>
+      <caption xml:lang="es">Espacio de trabajo Moderno en modo oscuro con controles de clip de forma de onda y medidores de nivel</caption>
+      <caption xml:lang="fr">Espace de travail Moderne en mode sombre avec contrôles de clip sur la forme d'onde et vumètres</caption>
+      <caption xml:lang="ja">波形クリップ操作とレベルメーターを備えたダークモードの Modern 編集ワークスペース</caption>
+      <caption xml:lang="ko">파형 클립 제어와 레벨 미터를 갖춘 다크 모드의 Modern 편집 작업 공간</caption>
+      <caption xml:lang="zh-Hans">深色模式下的现代编辑工作区，配备波形片段控制与电平表</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.audacityteam.Audacity/screenshots/02-modern-workspace-light.png</image>
+      <caption>Modern editing workspace in light mode with streamlined recording and playback controls</caption>
+      <caption xml:lang="de">Moderner Arbeitsbereich im hellen Design mit aufgeräumter Aufnahme- und Wiedergabesteuerung</caption>
+      <caption xml:lang="es">Espacio de trabajo Moderno en modo claro con controles optimizados de grabación y reproducción</caption>
+      <caption xml:lang="fr">Espace de travail Moderne en mode clair avec commandes épurées d'enregistrement et de lecture</caption>
+      <caption xml:lang="ja">録音と再生の操作をすっきりまとめたライトモードの Modern 編集ワークスペース</caption>
+      <caption xml:lang="ko">간결한 녹음 및 재생 컨트롤을 제공하는 라이트 모드의 Modern 편집 작업 공간</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的现代编辑工作区，提供简洁直观的录音与播放控制</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.audacityteam.Audacity/screenshots/03-music-workspace-dark.png</image>
+      <caption>Music workspace featuring bars and beats timeline, tempo, and time signature tools</caption>
+      <caption xml:lang="de">Musik-Arbeitsbereich mit Takt- und Beat-Zeitleiste sowie Tempo- und Taktart-Werkzeugen</caption>
+      <caption xml:lang="es">Espacio de trabajo Música con línea de tiempo de compases y tiempos, tempo y compás</caption>
+      <caption xml:lang="fr">Espace de travail Musique avec règle en mesures et temps, tempo et signature rythmique</caption>
+      <caption xml:lang="ja">小節と拍のタイムライン、テンポ、拍子ツールを備えた Music ワークスペース</caption>
+      <caption xml:lang="ko">마디와 박자 타임라인, 템포, 박자표 도구가 배치된 Music 작업 공간</caption>
+      <caption xml:lang="zh-Hans">音乐工作区，包含小节与节拍时间轴、速度以及拍号控制工具</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/org.audacityteam.Audacity/screenshots/04-realtime-effects-dark.png</image>
+      <caption>Realtime effects stack with the built-in Compressor curve and dynamics controls</caption>
+      <caption xml:lang="de">Echtzeit-Effektkette mit integriertem Kompressor-Diagramm und Dynamikreglern</caption>
+      <caption xml:lang="es">Panel de efectos en tiempo real con curva del compresor integrado y controles de dinámica</caption>
+      <caption xml:lang="fr">Chaîne d'effets en temps réel affichant la courbe du compresseur intégré et ses réglages de dynamique</caption>
+      <caption xml:lang="ja">内蔵コンプレッサーのカーブとダイナミクス調整を表示するリアルタイムエフェクトパネル</caption>
+      <caption xml:lang="ko">내장 컴프레서 곡선과 다이내믹스 제어창이 열린 실시간 효과 스택</caption>
+      <caption xml:lang="zh-Hans">实时效果器面板与内置压缩器曲线及动态参数控制界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>AudioVideoEditing</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <provides>
+    <binary>audacity</binary>
+  </provides>
+  <releases>
+    <release version="4.0.2" date="2026-11-02">
+      <url>https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2</url>
+      <description>
+        <ul>
+          <li>Fixed project corruption when loading projects with empty clips, copying between projects, or replacing files during Save As</li>
+          <li xml:lang="de">Projektbeschädigungen beim Laden von Projekten mit leeren Clips, beim Kopieren zwischen Projekten und beim Überschreiben über Speichern unter behoben</li>
+          <li xml:lang="es">Se corrigió la corrupción de proyectos al cargar clips vacíos, copiar entre proyectos o reemplazar archivos con Guardar como</li>
+          <li xml:lang="fr">Correction de la corruption de projets lors du chargement de clips vides, de la copie entre projets ou du remplacement de fichiers avec Enregistrer sous</li>
+          <li xml:lang="ja">空のクリップを含むプロジェクトの読み込み、プロジェクト間のコピー、名前を付けて保存での上書き時に起きるプロジェクト破損を修正</li>
+          <li xml:lang="ko">빈 클립이 포함된 프로젝트를 열거나 프로젝트 간 복사, 다른 이름으로 저장 시 파일 덮어쓰기 중 발생하던 프로젝트 손상을 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复了加载含空片段的项目、跨项目复制以及另存为替换文件时导致的项目损坏问题</li>
+          <li>Restored automatic saving during recording along with trim, clear selection, zoom, and Page Up/Page Down timeline scrolling shortcuts</li>
+          <li xml:lang="de">Automatisches Speichern während der Aufnahme sowie Tastenkürzel für Zuschneiden, Auswahl löschen, Zoom und zeilenweises Scrollen mit Bild auf/ab wiederhergestellt</li>
+          <li xml:lang="es">Se restauró el guardado automático durante la grabación junto con los atajos para recortar, limpiar selección, zoom y desplazamiento con Re Pág y Av Pág</li>
+          <li xml:lang="fr">Restauration de l'enregistrement automatique pendant la prise de son ainsi que des raccourcis de découpe, d'effacement de sélection, de zoom et de défilement Page précédente/suivante</li>
+          <li xml:lang="ja">録音中の自動保存と、トリム、選択解除、ズーム、Page Up・Page Down によるタイムラインスクロールのショートカットを復元</li>
+          <li xml:lang="ko">녹음 중 자동 저장 기능과 함께 자르기, 선택 해제, 확대 및 축소, Page Up/Page Down 타임라인 스크롤 단축키를 복원했습니다</li>
+          <li xml:lang="zh-Hans">恢复了录音期间的自动保存功能，以及裁剪、清除选区、缩放和 Page Up/Page Down 时间轴滚动快捷键</li>
+          <li>Fixed crashes when opening projects with sample snapping enabled, repeating the last effect, or using an unassigned Split shortcut</li>
+          <li xml:lang="de">Abstürze beim Öffnen von Projekten mit Sample-Einrasten, beim Wiederholen des letzten Effekts und bei unbelegtem Teilen-Kürzel behoben</li>
+          <li xml:lang="es">Se corrigieron cierres inesperados al abrir proyectos con ajuste por muestra activado, repetir el último efecto o usar un atajo de división sin asignar</li>
+          <li xml:lang="fr">Correction de plantages à l'ouverture de projets avec aimantation par échantillon, lors de la répétition du dernier effet ou avec un raccourci de scission non défini</li>
+          <li xml:lang="ja">サンプルスナップ有効時のプロジェクト読み込み、直前のエフェクトの再適用、未割り当ての分割ショートカットで発生するクラッシュを修正</li>
+          <li xml:lang="ko">샘플 스냅이 켜진 프로젝트를 열거나 마지막 효과를 반복할 때, 분할 단축키가 지정되지 않은 상태에서 발생하던 충돌을 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复了启用采样对齐后打开项目、重复上一效果以及未设置分割快捷键时导致的程序崩溃</li>
+          <li>Fixed missing audio file import results on Linux, incorrect metadata fields, and input meter playback latency</li>
+          <li xml:lang="de">Fehlende Ergebnisse beim Audioimport unter Linux, falsche Metadatenfelder und Wiedergabelatenz durch die Eingangspegelanzeige behoben</li>
+          <li xml:lang="es">Se corrigieron resultados vacíos al importar audio en Linux, campos de metadatos incorrectos y latencia de reproducción en el medidor de entrada</li>
+          <li xml:lang="fr">Correction des résultats vides lors de l'importation audio sous Linux, des champs de métadonnées erronés et de la latence liée au vumètre d'entrée</li>
+          <li xml:lang="ja">Linux で音声ファイルのインポート結果が表示されない不具合、メタデータ項目の誤り、入力メーター表示による再生遅延を改善</li>
+          <li xml:lang="ko">Linux에서 오디오 가져오기 결과가 비어 있던 문제, 잘못된 메타데이터 필드, 입력 미터 표시로 인한 재생 지연을 개선했습니다</li>
+          <li xml:lang="zh-Hans">修复了 Linux 平台导入音频文件无结果、元数据字段错误以及输入电平表导致的播放延迟问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.0.1" date="2026-09-30">
+      <url>https://github.com/audacity/audacity/releases/tag/Audacity-4.0.1</url>
+      <description>
+        <ul>
+          <li>Added Export Multiple to save each track or labelled region as its own audio file</li>
+          <li xml:lang="de">Mehrfachexport hinzugefügt, um jede Spur oder jeden beschrifteten Bereich als eigene Audiodatei zu speichern</li>
+          <li xml:lang="es">Se añadió Exportación múltiple para guardar cada pista o región etiquetada como su propio archivo de audio</li>
+          <li xml:lang="fr">Ajout de l'exportation multiple pour enregistrer chaque piste ou région marquée dans un fichier audio distinct</li>
+          <li xml:lang="ja">各トラックやラベル区間を個別の音声ファイルとして書き出せる複数ファイル書き出しを追加</li>
+          <li xml:lang="ko">각 트랙이나 레이블 구간을 개별 오디오 파일로 저장하는 다중 내보내기 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增批量导出功能，可将每条音轨或每个标记区间分别导出为独立音频文件</li>
+          <li>Restored missing Audacity 3 keyboard shortcuts and added Open in File Manager on the Cloud Projects tab</li>
+          <li xml:lang="de">Fehlende Tastenkürzel aus Audacity 3 wiederhergestellt und Option Im Dateimanager öffnen im Tab Cloud-Projekte ergänzt</li>
+          <li xml:lang="es">Se restauraron atajos de teclado de Audacity 3 y se añadió Abrir en el gestor de archivos en la pestaña de proyectos en la nube</li>
+          <li xml:lang="fr">Restauration de raccourcis clavier d'Audacity 3 et ajout de l'action Ouvrir dans le gestionnaire de fichiers pour les projets dans le cloud</li>
+          <li xml:lang="ja">Audacity 3 のキーボードショートカットを復元し、クラウドプロジェクトタブにファイルマネージャーで開く機能を追加</li>
+          <li xml:lang="ko">누락되었던 Audacity 3 키보드 단축키를 복원하고 클라우드 프로젝트 탭에 파일 관리자에서 열기 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">恢复了缺失的 Audacity 3 键盘快捷键，并在云项目标签页新增在文件管理器中打开操作</li>
+          <li>Improved keyboard navigation and screen reader announcements across the timeline, vertical rulers, effects panel, and notifications</li>
+          <li xml:lang="de">Tastaturnavigation und Screenreader-Ansagen für Zeitleiste, vertikale Lineale, Effektbereich und Benachrichtigungen verbessert</li>
+          <li xml:lang="es">Se mejoraron la navegación por teclado y los avisos de lector de pantalla en la línea de tiempo, reglas verticales, panel de efectos y notificaciones</li>
+          <li xml:lang="fr">Amélioration de la navigation au clavier et des annonces de lecteur d'écran sur la chronologie, les règles verticales, le panneau d'effets et les notifications</li>
+          <li xml:lang="ja">タイムライン、縦ルーラー、エフェクトパネル、通知でのキーボード操作とスクリーンリーダー読み上げを改善</li>
+          <li xml:lang="ko">타임라인, 세로 눈금자, 효과 패널, 알림 전반의 키보드 탐색과 스크린 리더 안내를 개선했습니다</li>
+          <li xml:lang="zh-Hans">改进了时间轴、垂直标尺、效果面板与通知提示的键盘导航和屏幕阅读器播报体验</li>
+          <li>Fixed project corruption after failed saves, Audacity 3 project conversion issues, and opening files with non-ASCII names</li>
+          <li xml:lang="de">Projektbeschädigungen nach fehlgeschlagenem Speichern, Fehler beim Umwandeln von Audacity-3-Projekten und Probleme mit Sonderzeichen in Dateinamen behoben</li>
+          <li xml:lang="es">Se corrigieron daños en proyectos tras guardados fallidos, problemas al convertir proyectos de Audacity 3 y errores al abrir archivos con caracteres no ASCII</li>
+          <li xml:lang="fr">Correction de la corruption de projets après un échec d'enregistrement, des soucis de conversion de projets Audacity 3 et de l'ouverture de fichiers aux noms non ASCII</li>
+          <li xml:lang="ja">保存失敗後のプロジェクト破損、Audacity 3 プロジェクト変換時の乱れ、非 ASCII 名ファイルが開けない不具合を修正</li>
+          <li xml:lang="ko">저장 실패 후 프로젝트 손상, Audacity 3 프로젝트 변환 오류, 비ASCII 문자 파일 이름 열기 문제를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复了保存失败后的项目损坏、Audacity 3 项目转换异常以及打开包含非 ASCII 字符文件名失败的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.0.0" date="2026-09-03">
+      <url>https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0</url>
+      <description>
+        <ul>
+          <li>Rebuilt the entire interface with dark and light themes, customizable Modern, Classic, and Music workspaces, and a refreshed toolbar</li>
+          <li xml:lang="de">Vollständig neu gestaltete Oberfläche mit hellem und dunklem Design, anpassbaren Modern-, Klassisch- und Musik-Arbeitsbereichen und moderner Werkzeugleiste</li>
+          <li xml:lang="es">Interfaz completamente renovada con temas oscuro y claro, espacios de trabajo personalizables Moderno, Clásico y Música y barra de herramientas actualizada</li>
+          <li xml:lang="fr">Interface entièrement repensée avec thèmes sombre et clair, espaces de travail personnalisables Moderne, Classique et Musique et barre d'outils modernisée</li>
+          <li xml:lang="ja">ダーク・ライトテーマ、カスタマイズ可能な Modern・Classic・Music ワークスペース、刷新されたツールバーを備えた新インターフェースへ全面刷新</li>
+          <li xml:lang="ko">다크 및 라이트 테마, 사용자 정의 Modern, Classic, Music 작업 공간, 새롭게 정리된 도구 모음으로 인터페이스 전체를 재구축했습니다</li>
+          <li xml:lang="zh-Hans">全新重构应用界面，带来深浅双色主题、可自定义的现代、经典与音乐工作区以及焕然一新的工具栏</li>
+          <li>Introduced direct multi-clip editing with clip grouping, alignment guides, sample-boundary snapping, and a dedicated Split tool</li>
+          <li xml:lang="de">Direkte Mehrfach-Clip-Bearbeitung mit Clip-Gruppierung, Ausrichtungshilfslinien, Sample-Einrasten und eigenem Teilen-Werkzeug eingeführt</li>
+          <li xml:lang="es">Edición directa de varios clips con agrupación, guías de alineación, ajuste a límites de muestra y una herramienta dedicada para dividir</li>
+          <li xml:lang="fr">Édition directe de plusieurs clips avec groupement, repères d'alignement, aimantation à l'échantillon près et outil dédié pour scinder</li>
+          <li xml:lang="ja">クリップのグループ化、整列ガイド、サンプル境界スナップ、専用の分割ツールによる直接マルチクリップ編集を導入</li>
+          <li xml:lang="ko">클립 그룹화, 정렬 안내선, 샘플 경계 스냅, 전용 분할 도구를 갖춘 직접 다중 클립 편집을 도입했습니다</li>
+          <li xml:lang="zh-Hans">引入直接多片段编辑体验，支持片段编组、对齐参考线、采样边界吸附以及专用分割工具</li>
+          <li>Added a redesigned realtime effects stack with live Compressor, Limiter, and Reverb processing alongside master track effects</li>
+          <li xml:lang="de">Überarbeitete Echtzeit-Effektkette mit Live-Kompressor, Limiter und Hall sowie Masterspur-Effekten hinzugefügt</li>
+          <li xml:lang="es">Nuevo panel de efectos en tiempo real con Compresor, Limitador y Reverberación en vivo junto con efectos en la pista maestra</li>
+          <li xml:lang="fr">Nouvelle chaîne d'effets en temps réel intégrant Compresseur, Limiteur et Réverbération en direct ainsi que des effets sur la piste principale</li>
+          <li xml:lang="ja">ライブ動作するコンプレッサー、リミッター、リバーブとマスタートラックエフェクトを備えたリアルタイムエフェクトスタックを新設計</li>
+          <li xml:lang="ko">실시간 컴프레서, 리미터, 리버브 처리와 마스터 트랙 효과를 지원하는 새로운 실시간 효과 스택을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增重新设计的实时效果器堆栈，支持实时压缩器、限制器、混响处理以及主轨道效果</li>
+          <li>Expanded timeline and clipboard workflows with flexible clip placement across mono and stereo tracks and direct audio paste</li>
+          <li xml:lang="de">Erweiterte Zeitleisten- und Zwischenablage-Funktionen mit flexibler Clip-Platzierung zwischen Mono- und Stereospuren sowie direktem Einfügen von Audiodateien</li>
+          <li xml:lang="es">Flujos ampliados de línea de tiempo y portapapeles con movimiento libre de clips entre pistas mono y estéreo y pegado directo de audio</li>
+          <li xml:lang="fr">Flux de chronologie et de presse-papiers enrichis permettant de déplacer librement les clips entre pistes mono et stéréo et de coller directement des fichiers audio</li>
+          <li xml:lang="ja">モノラルとステレオトラック間での柔軟なクリップ配置やクリップボードからの直接音声貼り付けに対応</li>
+          <li xml:lang="ko">모노와 스테레오 트랙 간 유연한 클립 배치와 클립보드 오디오 직접 붙여넣기로 타임라인 작업 흐름을 확장했습니다</li>
+          <li xml:lang="zh-Hans">扩展时间轴与剪贴板工作流，支持片段在单声道与立体声音轨间自由移动并直接粘贴音频</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>am</lang>
+    <lang>ar</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>co</lang>
+    <lang>cs</lang>
+    <lang>cy</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_GB</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fr</lang>
+    <lang>ga</lang>
+    <lang>gl</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ka</lang>
+    <lang>km</lang>
+    <lang>ko</lang>
+    <lang>lt</lang>
+    <lang>mk</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>my</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>oc</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>tg</lang>
+    <lang>th</lang>
+    <lang>tl</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>yi</lang>
+    <lang>yo</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">documents-folder-access,music-folder-access</value>
+  </custom>
+</component>

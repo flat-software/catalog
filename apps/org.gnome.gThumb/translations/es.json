@@ -1,0 +1,39 @@
+{
+  "summary": "Visualiza, edita y organiza tus imágenes",
+  "description": [
+    "gThumb es un explorador, visor, editor y organizador de fotos rápido y moderno para el escritorio Linux. Recorre carpetas de fotos y vídeos en un espacio de trabajo oscuro y limpio, consulta los datos de la cámara y los perfiles de color, y agrupa tus mejores capturas en catálogos y bibliotecas con etiquetas y valoraciones.",
+    "Abre y convierte una gran variedad de formatos de imagen como PNG, JPEG, WebP, AVIF, HEIF, JPEG XL, TIFF, GIF, SVG y archivos RAW de cámara, además de reproducir vídeos locales e imágenes animadas. Sus herramientas integradas permiten recortar, redimensionar, rotar, ajustar brillo, contraste y saturación, aplicar filtros, editar metadatos EXIF, IPTC y XMP, crear presentaciones y convertir archivos por lotes."
+  ],
+  "captions": [
+    "Explorador de miniaturas con árbol de carpetas, controles de ordenación y barra de estado de selección",
+    "Visor de imágenes completo con detalles del archivo, dimensiones en píxeles y panel de perfil de color",
+    "Editor de fotos integrado con ajustes de color, filtros y herramientas de recorte, cambio de tamaño y rotación"
+  ],
+  "releases": {
+    "4.0.4": [
+      "Añadido soporte para cargar todos los subtipos RAW de cámara mediante LibRaw.",
+      "Incorporados arrastrar y soltar en carpetas, selector de archivos en Guardar como y nuevos atajos de teclado para zoom, vista general y desplazamiento.",
+      "La herramienta de recorte recuerda ahora la cuadrícula y la última relación de aspecto, y el menú del visor añade Ordenar archivos y Archivos ocultos.",
+      "Corregida la detección de atajos con Bloq Num activado y mejorada la estabilidad del árbol de carpetas al cambiar el orden."
+    ],
+    "4.0.3": [
+      "El explorador y el visor muestran ahora a qué selecciones pertenece cada archivo.",
+      "El nivel de zoom personalizado se mantiene al pasar a la imagen siguiente o anterior.",
+      "Corregido el renombrado de archivos en carpetas con permiso de escritura y mejorado el desempate al ordenar."
+    ],
+    "4.0.2": [
+      "Corregido un bloqueo que impedía finalizar la importación de fotos y restauradas las miniaturas faltantes al importar.",
+      "Las selecciones y catálogos avanzan ahora automáticamente a la siguiente imagen tras quitar el archivo actual."
+    ],
+    "4.0.1": [
+      "Añadido el filtro general de archivos también en las preferencias del explorador.",
+      "Corregidos cierres inesperados al leer etiquetas de orientación TIFF o en monitores sin descripción de perfil de color.",
+      "Corregida la apertura de ubicaciones remotas desde el gestor de archivos."
+    ],
+    "4.0": [
+      "Rediseño completo en GTK4 con navegación por gestos en el panel táctil, zoom con pellizco, reproducción de PNG y WebP animados y guardado en JPEG XL.",
+      "Añadidos intensidad ajustable de filtros, una nueva herramienta Censurar para pixelar o desenfocar y transiciones suaves en presentaciones.",
+      "Corregida la acción Imprimir en el modo visor y restaurado el diálogo de progreso durante las búsquedas."
+    ]
+  }
+}

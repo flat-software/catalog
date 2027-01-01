@@ -1,0 +1,37 @@
+{
+  "id": "com.transfuseapp.Transfuse",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.transfuseapp.Transfuse.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM Linux computers with crisp Wayland scaling and automatic updates alongside your other apps. Keeps saved requests isolated in a dedicated folder and only accesses other files you pick through the system file chooser.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Linux-Computer gebaut, mit scharfer Wayland-Skalierung und automatischen Updates zusammen mit Ihren anderen Apps. Speichert Anfragen isoliert in einem eigenen Ordner und öffnet weitere Dateien nur über die System-Dateiauswahl.",
+      "es": "Compilado desde el código fuente para equipos Linux Intel, AMD y ARM, con escalado Wayland nítido y actualizaciones automáticas junto al resto de tus aplicaciones. Aísla tus peticiones guardadas en una carpeta dedicada y solo accede a los archivos que eliges en el selector del sistema.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Linux Intel, AMD et ARM, avec une mise à l'échelle Wayland nette et des mises à jour automatiques avec vos autres applications. Vos requêtes restent isolées dans un dossier dédié et seuls les fichiers choisis dans le sélecteur système sont accessibles.",
+      "ja": "Intel・AMD・ARM 向け Linux 用にソースコードからビルドされ、鮮明な Wayland スケーリングと他のアプリと一体化した自動更新に対応します。保存したリクエストは専用フォルダに分離され、システムファイル選択で選んだファイルだけにアクセスします。",
+      "ko": "Intel, AMD, ARM 리눅스 컴퓨터용으로 소스 코드에서 직접 빌드되었으며 선명한 Wayland 배율과 다른 앱과 함께 관리되는 자동 업데이트를 지원합니다. 저장된 요청은 전용 폴더에 격리되며 시스템 파일 선택기로 고른 파일에만 접근합니다.",
+      "zh-Hans": "直接基于源码为 Intel、AMD 与 ARM Linux 电脑构建，支持清晰的 Wayland 缩放，并与系统中的其他应用一起自动更新。已保存的请求独立存放在专用目录中，仅在你通过系统文件选择器主动选取时才访问其他文件。"
+    },
+    "screenshots": [
+      "screenshots/01-workspace-dark.png",
+      "screenshots/02-workspace-light.png",
+      "screenshots/03-checks-dark.png",
+      "screenshots/04-grpc-dark.png"
+    ]
+  }
+}

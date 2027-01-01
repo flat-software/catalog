@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>design.paper.Paper</id>
+  <launchable type="desktop-id">design.paper.Paper.desktop</launchable>
+  <name>Paper</name>
+  <summary>Connected design canvas for teams and AI agents</summary>
+  <summary xml:lang="de">Vernetzte Design-Arbeitsfläche für Teams und KI-Agenten</summary>
+  <summary xml:lang="es">Lienzo de diseño conectado para equipos y agentes de IA</summary>
+  <summary xml:lang="fr">Canevas de design connecté pour les équipes et les agents IA</summary>
+  <summary xml:lang="ja">チームとAIエージェントをつなぐコラボレーティブデザインキャンバス</summary>
+  <summary xml:lang="ko">팀과 AI 에이전트를 연결하는 협업 디자인 캔버스</summary>
+  <summary xml:lang="zh-Hans">面向团队与 AI 智能体的互联界面设计画布</summary>
+  <developer id="design.paper">
+    <name>Paper</name>
+  </developer>
+  <url type="homepage">https://paper.design</url>
+  <url type="help">https://paper.design/docs</url>
+  <url type="contact">https://paper.design/support</url>
+  <project_license>LicenseRef-proprietary=https://paper.design/legal/tos</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Paper is a collaborative interface design canvas built on web standards, bringing designers, engineers, codebases, and AI agents together in a single workspace so layouts translate directly to production.</p>
+    <p>Design responsive desktop and mobile screens with flex layout, reusable components, slots, and design tokens. Connect coding agents through built-in MCP support to inspect frames, populate real data, and iterate on live designs alongside your team.</p>
+    <p xml:lang="de">Paper ist eine kollaborative Design-Arbeitsfläche auf Basis offener Webstandards, die Design-Teams, Entwickler, Codebasen und KI-Agenten an einem Ort zusammenbringt, damit Layouts direkt in die Umsetzung übergehen.</p>
+    <p xml:lang="de">Gestalte responsive Desktop- und Mobilansichten mit Flex-Layout, wiederverwendbaren Komponenten, Slots und Design-Tokens. Verbinde Coding-Agenten über die integrierte MCP-Unterstützung, um Frames zu prüfen, echte Daten einzusetzen und gemeinsam mit deinem Team direkt an aktiven Entwürfen weiterzuarbeiten.</p>
+    <p xml:lang="es">Paper es un lienzo colaborativo de diseño de interfaces basado en estándares web que reúne a diseñadores, desarrolladores, código y agentes de IA en un solo espacio para llevar los diseños directamente a producción.</p>
+    <p xml:lang="es">Crea pantallas adaptables para escritorio y móvil con diseño flexible, componentes reutilizables, ranuras y tokens de diseño. Conecta agentes de programación mediante el soporte MCP integrado para inspeccionar marcos, cargar datos reales e iterar sobre diseños en vivo con todo tu equipo.</p>
+    <p xml:lang="fr">Paper est un canevas collaboratif de design d'interface fondé sur les standards du web, réunissant designers, développeurs, code et agents IA dans un même espace afin que vos maquettes passent directement en production.</p>
+    <p xml:lang="fr">Concevez des écrans adaptatifs pour ordinateur et mobile avec la mise en page flexible, les composants réutilisables, les emplacements et les jetons de design. Connectez vos agents de code grâce au support MCP intégré pour inspecter les cadres, injecter de vraies données et itérer en direct avec votre équipe.</p>
+    <p xml:lang="ja">PaperはWeb標準をベースにした共同インターフェースデザインキャンバスです。デザイナー、エンジニア、コードベース、AIエージェントをひとつの作業空間にまとめ、レイアウトをそのまま実装へとつなげます。</p>
+    <p xml:lang="ja">フレックスレイアウト、再利用可能なコンポーネント、スロット、デザイントークンを使ってデスクトップとモバイルのレスポンシブ画面を作成できます。内蔵のMCPサポートでコーディングエージェントを接続し、フレームの確認や実データの反映、ライブデザインでの反復をチームと一緒に進められます。</p>
+    <p xml:lang="ko">Paper는 웹 표준을 기반으로 구축된 협업 인터페이스 디자인 캔버스로, 디자이너, 개발자, 코드베이스, AI 에이전트를 하나의 작업 공간에 연결해 레이아웃이 실제 제품으로 매끄럽게 이어지게 합니다.</p>
+    <p xml:lang="ko">플렉스 레이아웃, 재사용 가능한 컴포넌트, 슬롯, 디자인 토큰으로 반응형 데스크톱 및 모바일 화면을 설계하세요. 내장된 MCP 서버 지원으로 코딩 에이전트를 연결해 프레임을 검사하고 실제 데이터를 채우며 팀과 함께 라이브 디자인을 빠르게 발전시킬 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Paper 是一款基于开放 Web 标准构建的协作式界面设计画布，将设计师、工程师、代码库与 AI 智能体汇聚在同一工作空间中，让页面布局能够直接衔接生产开发。</p>
+    <p xml:lang="zh-Hans">使用弹性布局、可复用组件、插槽与设计令牌构建响应式桌面和移动端界面。通过内置 MCP 服务连接编程智能体，实时检查画板结构、填充真实数据，并与团队同步迭代设计方案。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/design.paper.Paper/screenshots/01-workspace-dark.png</image>
+      <caption>Desktop interface canvas with layers, flex layout controls, and fill inspector in dark mode</caption>
+      <caption xml:lang="de">Desktop-Oberflächenentwurf mit Ebenen, Flex-Layout-Steuerung und Füllungsinspektor im dunklen Modus</caption>
+      <caption xml:lang="es">Lienzo de interfaz de escritorio con capas, controles de diseño flexible e inspector de rellenos en modo oscuro</caption>
+      <caption xml:lang="fr">Canevas d'interface de bureau avec calques, mise en page flexible et inspecteur de remplissage en mode sombre</caption>
+      <caption xml:lang="ja">レイヤー、フレックスレイアウト設定、塗りインスペクターを備えたダークモードのデスクトップ画面キャンバス</caption>
+      <caption xml:lang="ko">다크 모드의 레이어, 플렉스 레이아웃 제어, 채우기 인스펙터를 갖춘 데스크톱 인터페이스 캔버스</caption>
+      <caption xml:lang="zh-Hans">深色模式下带有图层、弹性布局控制与填充检查器的桌面界面画布</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/design.paper.Paper/screenshots/02-workspace-light.png</image>
+      <caption>Desktop interface canvas with layers, flex layout controls, and fill inspector in light mode</caption>
+      <caption xml:lang="de">Desktop-Oberflächenentwurf mit Ebenen, Flex-Layout-Steuerung und Füllungsinspektor im hellen Modus</caption>
+      <caption xml:lang="es">Lienzo de interfaz de escritorio con capas, controles de diseño flexible e inspector de rellenos en modo claro</caption>
+      <caption xml:lang="fr">Canevas d'interface de bureau avec calques, mise en page flexible et inspecteur de remplissage en mode clair</caption>
+      <caption xml:lang="ja">レイヤー、フレックスレイアウト設定、塗りインスペクターを備えたライトモードのデスクトップ画面キャンバス</caption>
+      <caption xml:lang="ko">라이트 모드의 레이어, 플렉스 레이아웃 제어, 채우기 인스펙터를 갖춘 데스크톱 인터페이스 캔버스</caption>
+      <caption xml:lang="zh-Hans">浅色模式下带有图层、弹性布局控制与填充检查器的桌面界面画布</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/design.paper.Paper/screenshots/03-mobile-light.png</image>
+      <caption>Responsive mobile app screens arranged side by side on the Paper canvas in light mode</caption>
+      <caption xml:lang="de">Responsive mobile App-Bildschirme nebeneinander auf der Paper-Arbeitsfläche im hellen Modus</caption>
+      <caption xml:lang="es">Pantallas móviles adaptables organizadas en paralelo sobre el lienzo de Paper en modo claro</caption>
+      <caption xml:lang="fr">Écrans d'application mobile adaptatifs disposés côte à côte sur le canevas Paper en mode clair</caption>
+      <caption xml:lang="ja">Paperキャンバス上に並べて配置されたライトモードのレスポンシブモバイルアプリ画面</caption>
+      <caption xml:lang="ko">라이트 모드 Paper 캔버스에 나란히 배치된 반응형 모바일 앱 화면</caption>
+      <caption xml:lang="zh-Hans">浅色模式下在 Paper 画布上并排展示的响应式移动应用界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/design.paper.Paper/screenshots/04-mobile-dark.png</image>
+      <caption>Responsive mobile app screens arranged side by side on the Paper canvas in dark mode</caption>
+      <caption xml:lang="de">Responsive mobile App-Bildschirme nebeneinander auf der Paper-Arbeitsfläche im dunklen Modus</caption>
+      <caption xml:lang="es">Pantallas móviles adaptables organizadas en paralelo sobre el lienzo de Paper en modo oscuro</caption>
+      <caption xml:lang="fr">Écrans d'application mobile adaptatifs disposés côte à côte sur le canevas Paper en mode sombre</caption>
+      <caption xml:lang="ja">Paperキャンバス上に並べて配置されたダークモードのレスポンシブモバイルアプリ画面</caption>
+      <caption xml:lang="ko">다크 모드 Paper 캔버스에 나란히 배치된 반응형 모바일 앱 화면</caption>
+      <caption xml:lang="zh-Hans">深色模式下在 Paper 画布上并排展示的响应式移动应用界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Graphics</category>
+    <category>VectorGraphics</category>
+    <category>Development</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="0.5.21" date="2026-12-29">
+      <url type="details">https://paper.design/build-log</url>
+      <description>
+        <ul>
+          <li>Reusable components with configurable properties, slots, and shared design tokens on the canvas.</li>
+          <li xml:lang="de">Wiederverwendbare Komponenten mit konfigurierbaren Eigenschaften, Slots und gemeinsamen Design-Tokens direkt auf der Arbeitsfläche.</li>
+          <li xml:lang="es">Componentes reutilizables con propiedades configurables, ranuras y tokens de diseño compartidos en el lienzo.</li>
+          <li xml:lang="fr">Composants réutilisables avec propriétés configurables, emplacements et jetons de design partagés sur le canevas.</li>
+          <li xml:lang="ja">プロパティ設定やスロット、共有デザイントークンに対応した再利用可能コンポーネントをキャンバス上で利用可能。</li>
+          <li xml:lang="ko">캔버스에서 구성 가능한 속성, 슬롯, 공유 디자인 토큰을 지원하는 재사용 컴포넌트 기능.</li>
+          <li xml:lang="zh-Hans">在画布上支持带有可配置属性、插槽和共享设计令牌的可复用组件。</li>
+          <li>Built-in local and remote MCP server support for connecting coding agents directly to live design files.</li>
+          <li xml:lang="de">Integrierte lokale und entfernte MCP-Server-Unterstützung zum direkten Verbinden von Coding-Agenten mit aktiven Designdateien.</li>
+          <li xml:lang="es">Soporte integrado de servidor MCP local y remoto para conectar agentes de programación directamente con archivos de diseño activos.</li>
+          <li xml:lang="fr">Prise en charge intégrée du serveur MCP local et distant pour relier directement les agents de code aux fichiers de design actifs.</li>
+          <li xml:lang="ja">ローカルおよびリモートMCPサーバーを内蔵し、コーディングエージェントをライブデザインファイルへ直接接続可能。</li>
+          <li xml:lang="ko">코딩 에이전트를 라이브 디자인 파일에 직접 연결하는 내장 로컬 및 원격 MCP 서버 지원.</li>
+          <li xml:lang="zh-Hans">内置本地与远程 MCP 服务支持，可将编程智能体直接连接到实时设计文件。</li>
+          <li>Rich text styling, pre-installed Paper Mono typeface, and custom file thumbnails and page icons.</li>
+          <li xml:lang="de">Formatierte Textbearbeitung, vorinstallierte Schriftart Paper Mono sowie eigene Datei-Vorschaubilder und Seitensymbole.</li>
+          <li xml:lang="es">Edición de texto enriquecido, tipografía Paper Mono preinstalada y miniaturas de archivo e iconos de página personalizados.</li>
+          <li xml:lang="fr">Mise en forme de texte enrichi, police Paper Mono préinstallée et vignettes de fichier ainsi qu'icônes de page personnalisées.</li>
+          <li xml:lang="ja">リッチテキスト編集、Paper Monoフォントの標準収録、カスタムファイルサムネイルとページアイコンに対応。</li>
+          <li xml:lang="ko">리치 텍스트 스타일링, 기본 탑재된 Paper Mono 서체, 사용자 지정 파일 썸네일과 페이지 아이콘 지원.</li>
+          <li xml:lang="zh-Hans">支持富文本样式编辑、预装 Paper Mono 字体以及自定义文件缩略图和页面图标。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+    <value key="FlatPort::disclosures">proprietary-extra-data</value>
+  </custom>
+</component>

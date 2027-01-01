@@ -1,0 +1,156 @@
+app-id: org.audacityteam.Audacity
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: audacity
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --filesystem=xdg-documents:create
+  - --filesystem=xdg-music:create
+  - --talk-name=org.freedesktop.Notifications
+  - --env=QT_ENABLE_HIGHDPI_SCALING=1
+  - --metadata=X-Sandbox-Permissions=microphone=To record live audio, vocals, and instruments directly into tracks
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Live-Audio, Stimmen und Instrumente direkt in Spuren aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar audio en directo, voces e instrumentos directamente en las pistas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer de l'audio en direct, des voix et des instruments sur vos pistes
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ライブ音声やボーカル、楽器をトラックへ直接録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=실시간 오디오, 보컬, 악기를 트랙에 직접 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于将现场音频、人声和乐器直接录制到音轨中
+
+add-extensions:
+  org.freedesktop.LinuxAudio.Plugins:
+    directory: extensions/Plugins
+    version: '25.08'
+    add-ld-path: lib
+    merge-dirs: ladspa;lv2;vst;vst3
+    subdirectories: true
+    no-autodownload: true
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  # Required by Audacity's bundled dependency build (muse_deps) to relocate ELF files
+  - name: patchelf
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3.tar.bz2
+        sha256: 20dbe23e9dbc4ad769078a867ad002c04297a069ff93c95fb72242dd55d4dd6f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/NixOS/patchelf/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "patchelf-" + $version + ".tar.bz2") | .browser_download_url'
+
+  # The runtime's FFmpeg (libav*.so.61) clashes with Qt Multimedia when codecs-extra is loaded.
+  # Bundling FFmpeg 9 avoids symbol conflicts and enables full FFmpeg import and export support.
+  - name: ffmpeg
+    config-opts:
+      - --enable-shared
+      - --disable-static
+      - --disable-programs
+      - --disable-doc
+      - --disable-avdevice
+      - --disable-ffnvcodec
+      - --enable-libopus
+      - --enable-libmp3lame
+    cleanup:
+      - /share/ffmpeg/examples
+    sources:
+      - type: archive
+        url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+        sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+        x-checker-data:
+          type: anitya
+          project-id: 5405
+          stable-only: true
+          url-template: https://ffmpeg.org/releases/ffmpeg-$version.tar.xz
+
+  - name: audacity
+    buildsystem: cmake-ninja
+    builddir: true
+    build-options:
+      # Bundled wxWidgets zlib uses C89-style declarations rejected as errors by GCC >= 14
+      cflags: -Wno-error=implicit-function-declaration
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DAU4_BUILD_CONFIGURATION=app
+      - -DAU4_BUILD_MODE=release
+      - -DMUSE_ENABLE_UNIT_TESTS=OFF
+      - -DMUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT=OFF
+      - -DMUSE_MODULE_UPDATE=OFF
+      - -DEXTDEPS_CACHE=/run/build/audacity/offline-deps
+    post-install:
+      - install -d /app/extensions/Plugins
+      - |
+        src=.
+        [ -f "$src/LICENSE.txt" ] || src=..
+        if [ -f "$src/LICENSE.txt" ]; then
+          install -Dm644 "$src/LICENSE.txt" /app/share/licenses/org.audacityteam.Audacity/LICENSE.txt
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-sources-4.0.2.tar.xz
+        sha256: 4799c2ce2deabacf2be8d6d6b3c5a5621bcd3aacf7c1c38bd0a3f2598f1034c0
+        x-checker-data:
+          is-important: true
+          type: json
+          url: https://api.github.com/repos/audacity/audacity/releases/latest
+          version-query: '.tag_name | sub("^Audacity-"; "")'
+          url-query: '.assets[] | select(.name == "audacity-sources-" + $version + ".tar.xz") | .browser_download_url'
+      - type: patch
+        path: patches/0001-extdeps-install-libs-to-lib.patch
+
+  - name: audacity-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/audacity /app/bin/audacity.bin
+      - install -Dm755 audacity.sh /app/bin/audacity
+      - rm -f /app/share/applications/org.audacityteam.Audacity.desktop /app/share/applications/audacity.desktop
+      - rm -f /app/share/metainfo/org.audacityteam.Audacity.appdata.xml /app/share/metainfo/org.audacityteam.Audacity.metainfo.xml
+      - rm -f /app/share/icons/hicolor/*/apps/audacity.* /app/share/icons/hicolor/*/apps/org.audacityteam.Audacity.*
+      - |
+        if [ -f /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg ]; then
+          cp /app/share/icons/hicolor/scalable/mimetypes/application-x-audacity.svg \
+             /app/share/icons/hicolor/scalable/mimetypes/${FLATPAK_ID}.application-x-audacity.svg
+        fi
+        if [ -f /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png ]; then
+          cp /app/share/icons/hicolor/512x512/mimetypes/application-x-audacity.png \
+             /app/share/icons/hicolor/512x512/mimetypes/${FLATPAK_ID}.application-x-audacity.png
+        fi
+      - install -Dm644 org.audacityteam.Audacity.desktop /app/share/applications/org.audacityteam.Audacity.desktop
+      - install -Dm644 org.audacityteam.Audacity.metainfo.xml /app/share/metainfo/org.audacityteam.Audacity.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.audacityteam.Audacity.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.audacityteam.Audacity.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - AU_QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORM=offscreen /app/bin/audacity --version
+    sources:
+      - type: file
+        path: audacity.sh
+      - type: file
+        path: org.audacityteam.Audacity.desktop
+      - type: file
+        path: org.audacityteam.Audacity.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

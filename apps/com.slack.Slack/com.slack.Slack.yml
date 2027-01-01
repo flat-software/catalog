@@ -40,6 +40,58 @@ finish-args:
   - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频抱团、视频片段和会议
 
 modules:
+  - name: electron-arm64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/electron
+      - cp -a . /app/electron/
+      - chmod +x /app/electron/electron
+      - rm -rf /app/electron/resources
+      - ln -s /app/extra/slack/resources /app/electron/resources
+      - |
+        python3 - <<'EOF'
+        from pathlib import Path
+
+        path = Path("/app/electron/electron")
+        data = bytearray(path.read_bytes())
+        sentinel = b"dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX"
+        idx = data.find(sentinel)
+        assert idx != -1, "Electron fuse sentinel not found"
+        pos = idx + len(sentinel)
+        ver, cnt = data[pos], data[pos + 1]
+        assert ver == 1 and cnt == 9, f"Unexpected Electron fuse layout: v{ver} count={cnt}"
+        # Match Slack 4.53.304 x86_64 fuses exactly:
+        #   RunAsNode=0, EnableCookieEncryption=1, EnableNodeOptions=0,
+        #   EnableNodeCliInspect=0, EnableEmbeddedAsarIntegrityValidation=0,
+        #   OnlyLoadAppFromAsar=1, LoadBrowserProcessSpecificV8Snapshot=0,
+        #   GrantFileProtocolExtraPrivileges=0, Fuse8=1
+        target = b"010001001"
+        data[pos + 2 : pos + 2 + cnt] = target
+        path.write_bytes(data)
+        EOF
+    sources:
+      - type: archive
+        strip-components: 0
+        url: https://github.com/electron/electron/releases/download/v45.6.0/electron-v45.6.0-linux-arm64.zip
+        sha256: cfd7a0d5a21fd69a52f58447d016006486012634f10d5954772f286a3a68d395
+
+  - name: slack-native-stubs
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/slack-stubs
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -DSTUB_TARGET=1 slack-native-stubs.c -o /app/lib/slack-stubs/slackdesktoputils.node
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -DSTUB_TARGET=2 slack-native-stubs.c -o /app/lib/slack-stubs/file_handler_info.node
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -DSTUB_TARGET=3 slack-native-stubs.c -o /app/lib/slack-stubs/electron_native_auth.node
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -DSTUB_TARGET=4 slack-native-stubs.c -o /app/lib/slack-stubs/keymapping.node
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -DSTUB_TARGET=5 slack-native-stubs.c -o /app/lib/slack-stubs/empty.node
+    sources:
+      - type: file
+        path: slack-native-stubs.c
+
   - name: slack
     buildsystem: simple
     build-commands:
@@ -55,8 +107,6 @@ modules:
     sources:
       - type: extra-data
         filename: slack.deb
-        only-arches:
-          - x86_64
         url: https://downloads.slack-edge.com/desktop-releases/linux/x64/4.53.304/slack-desktop-4.53.304-amd64.deb
         sha256: 5a454a99a48f062bc54926a1e0316b5984846db43a0bb3c418d4427c5bf6d309
         size: 97199410

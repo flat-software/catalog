@@ -1,0 +1,36 @@
+{
+  "id": "ly.anoma.Darkline",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "ly.anoma.Darkline.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-reader-light.png",
+      "screenshots/02-reader-dark.png",
+      "screenshots/03-tools-light.png"
+    ],
+    "why_flatport": "Ready for Intel, AMD, and ARM computers with hardware-accelerated rendering, crisp scaling on modern displays, automatic updates, and access limited strictly to the documents you choose to open.",
+    "why_flatport_i18n": {
+      "de": "Bereit für Intel-, AMD- und ARM-Computer mit hardwarebeschleunigter Darstellung, scharfer Skalierung auf modernen Bildschirmen, automatischen Updates und Zugriff nur auf Dokumente, die du gezielt öffnest.",
+      "es": "Listo para equipos Intel, AMD y ARM con aceleración por hardware, nitidez en pantallas modernas, actualizaciones automáticas y acceso limitado únicamente a los documentos que eliges abrir.",
+      "fr": "Prêt pour les ordinateurs Intel, AMD et ARM avec accélération matérielle, affichage net sur les écrans modernes, mises à jour automatiques et accès limité aux seuls documents que vous choisissez d'ouvrir.",
+      "ja": "Intel・AMD・ARM の各パソコンに対応し、ハードウェアアクセラレーションによる描画、高解像度ディスプレイでの鮮明な表示、自動アップデート、そして開いた文書だけに限定された安全なアクセスを提供します。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 모두 지원하며 하드웨어 가속 렌더링, 고해상도 디스플레이에서의 선명한 표시, 자동 업데이트, 사용자가 직접 연 문서에만 접근하는 안전한 환경을 제공합니다.",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，提供硬件加速渲染、现代高分屏清晰显示、自动更新，并且仅访问你主动选择打开的文档。"
+    }
+  }
+}

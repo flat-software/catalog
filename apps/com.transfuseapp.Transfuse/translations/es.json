@@ -1,0 +1,20 @@
+{
+  "summary": "Cliente de API ligero para HTTP, GraphQL, gRPC y WebSockets",
+  "description": [
+    "Transfuse es un cliente de API de escritorio rápido y ligero sin navegador integrado ni cuenta obligatoria. Envía peticiones HTTP, consultas GraphQL, llamadas gRPC, mensajes WebSocket y flujos de eventos en directo con vistas de respuesta en JSON, XML, HTML, texto sin formato, hexadecimal y Base64.",
+    "Importa colecciones de Postman, Bruno, OpenAPI y curl como archivos de texto plano listos para Git. Valida respuestas con comprobaciones sin código o scripts, organiza entornos y credenciales, ejecuta carpetas o servidores mock locales y conecta herramientas de programación con IA mediante MCP."
+  ],
+  "captions": [
+    "Envía peticiones e inspecciona respuestas JSON formateadas en modo oscuro",
+    "Espacio de trabajo limpio de tres paneles en modo claro",
+    "Valida códigos de estado, campos JSON y tiempos de respuesta sin escribir código",
+    "Llama a métodos gRPC y revisa respuestas estructuradas en la misma ventana"
+  ],
+  "releases": {
+    "0.34.0": [
+      "Se reforzó la importación de certificados de cliente compartidos para aplicarlos solo a los hosts presentes en el archivo, con soporte para hosts IPv6",
+      "Los certificados de cliente sin puerto ahora se aplican a todos los puertos de su host y rechazan puertos mal formados",
+      "Se corrigió el guardado al desactivar o borrar cookies justo cuando termina una petición"
+    ]
+  }
+}

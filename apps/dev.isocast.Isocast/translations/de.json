@@ -1,0 +1,34 @@
+{
+  "summary": "Bildschirm- und Kamerarekorder mit integrierter ISO-Einzelaufnahme pro Quelle",
+  "description": [
+    "Isocast ist ein kostenloses Open-Source-Studio für Videoaufnahmen und Livestreams, entwickelt in Rust. Stelle Szenen aus Bildschirmen, Anwendungsfenstern, Webcams, Mediendateien, Text, Browserquellen und Formmasken zusammen und nimm sowohl dein geschnittenes Programmsignal als auch jede einzelne Quelle synchronisiert als eigene ISO-Datei in voller Qualität auf.",
+    "Exportiere Aufnahmen ohne Neukodierung direkt für Final Cut Pro, Premiere Pro oder DaVinci Resolve, sodass jede Kameraperspektive und jede Tonspur auf einer gemeinsamen Zeitachse anliegt. Isocast bietet außerdem einen Studio-Modus, Multiview mit Tally-Rahmen, gleichzeitige Hochformat- und Quadrat-Leinwände, einen mehrspurigen Audiomixer mit VST3-Effekten, Import von OBS-Szenensammlungen, Versionsverlauf mit Rückgängig-Funktion sowie vollständige Steuerung per Befehlszeile oder KI-Agenten über MCP."
+  ],
+  "captions": [
+    "Hauptarbeitsbereich für Aufnahmen mit Szenen, ISO-Kennzeichnungen pro Quelle, Live-Audiomixer und Sendesteuerung",
+    "Studio-Modus mit nebeneinanderliegender Vorschau- und Programmansicht sowie schnellen Szenenübergängen",
+    "Multiview-Ansicht mit Vorschau, Programm und Live-Szenenkacheln samt Tally-Markierungen",
+    "Gleichzeitige Breitbild- und Hochformat-Leinwände für Aufnahmen oder Streams auf mehreren Plattformen"
+  ],
+  "releases": {
+    "0.0.19": [
+      "• Ausgelagerte Unterstützung für VST3-Audioeffekte auf Audioquellen samt Sidechain-Routing, Parameterbearbeitung und Plugin-Fenstern hinzugefügt",
+      "• Möglichkeit ergänzt, eine Kamera auszuschalten, ohne ihre Quelle aus einer Szene zu entfernen, sowie konfigurierbare Bildraten für Projektoren",
+      "• Maximale Vorschaubreite unter Linux hinzugefügt und PipeWire-Bildschirmaufnahme-Fallback samt NVIDIA-DMA-BUF-Unterstützung verbessert",
+      "• Wiederverbindung von ISO-Audio, Medien-Loop-Vorabladen, Wiederherstellung globaler Tastenkürzel und Lesbarkeit der Statusleiste verbessert"
+    ],
+    "0.0.18": [
+      "• Benachrichtigungen beim Starten oder Teilen von Aufnahmen sowie bei einzelnen übersprungenen Bildern reduziert",
+      "• Hinweise für stummgeschaltete Mikrofone unterdrückt, wenn ein anderes aktives Mikrofon bereits deine Stimme aufnimmt",
+      "• Verhindert, dass fehlgeschlagene oder nicht ausgewählte Quellen beim Öffnen der Eigenschaften Vorschaustreams abonnieren"
+    ],
+    "0.0.17": [
+      "• Hauptaufnahme, einzelne ISO-Quelldateien und Fenstervorschauen voneinander entkoppelt, damit sie sich unter hoher Systemlast nicht mehr gegenseitig blockieren",
+      "• Bildtaktung und Reaktionsfähigkeit bei mehrspurigen Aufnahmesitzungen verbessert"
+    ],
+    "0.0.16": [
+      "• Direkte Bearbeitung von Formmasken auf der Leinwand per Doppelklick zum Ziehen, Verschieben und Drehen hinzugefügt",
+      "• Leerlaufverbrauch des Fensters im Ruhezustand oder im ausgeblendeten Zustand verringert"
+    ]
+  }
+}

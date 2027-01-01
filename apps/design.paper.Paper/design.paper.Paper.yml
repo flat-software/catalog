@@ -1,0 +1,68 @@
+app-id: design.paper.Paper
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: paper
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+
+modules:
+  - name: paper
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 paper.sh /app/bin/paper
+      - install -Dm644 design.paper.Paper.desktop /app/share/applications/design.paper.Paper.desktop
+      - install -Dm644 design.paper.Paper.metainfo.xml /app/share/metainfo/design.paper.Paper.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/design.paper.Paper.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/design.paper.Paper.png
+    sources:
+      - type: extra-data
+        filename: paper-desktop.deb
+        only-arches:
+          - x86_64
+        url: https://download.todesktop.com/2601167vjw8xe/paper-desktop-0.5.21-build-261221jw92c2zhw-amd64.deb
+        sha256: 84c10e5aaee156a0220d8e151d6fbd2c85c8baf4fc18e8263bf19861cbf7923b
+        size: 117185548
+        x-checker-data:
+          type: html
+          url: https://download.todesktop.com/2601167vjw8xe/latest-linux.yml
+          pattern: (paper-desktop-([\d.]+)-build-[a-z0-9]+-amd64\.deb)
+          is-main-source: true
+      - type: extra-data
+        filename: paper-desktop.deb
+        only-arches:
+          - aarch64
+        url: https://download.todesktop.com/2601167vjw8xe/paper-desktop-0.5.21-build-261221jw92c2zhw-arm64.deb
+        sha256: 813353cc3c392765152a9bedc684b33af958c181ecd453fcec737aecda2f5351
+        size: 111931892
+        x-checker-data:
+          type: html
+          url: https://download.todesktop.com/2601167vjw8xe/latest-linux-arm64.yml
+          pattern: (paper-desktop-([\d.]+)-build-[a-z0-9]+-arm64\.deb)
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: paper.sh
+      - type: file
+        path: design.paper.Paper.desktop
+      - type: file
+        path: design.paper.Paper.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

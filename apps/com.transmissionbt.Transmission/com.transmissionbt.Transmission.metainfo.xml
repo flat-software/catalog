@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.transmissionbt.Transmission</id>
+  <launchable type="desktop-id">com.transmissionbt.Transmission.desktop</launchable>
+  <name>Transmission</name>
+  <summary>Fast, easy, and free BitTorrent client</summary>
+  <summary xml:lang="de">Schneller, einfacher und kostenloser BitTorrent-Client</summary>
+  <summary xml:lang="es">Cliente BitTorrent rápido, sencillo y gratuito</summary>
+  <summary xml:lang="fr">Client BitTorrent rapide, simple et gratuit</summary>
+  <summary xml:lang="ja">高速で使いやすい無料の BitTorrent クライアント</summary>
+  <summary xml:lang="ko">빠르고 간편한 무료 BitTorrent 클라이언트</summary>
+  <summary xml:lang="zh-Hans">快速、易用且免费的 BitTorrent 客户端</summary>
+  <developer id="com.transmissionbt">
+    <name>The Transmission Project</name>
+  </developer>
+  <url type="homepage">https://transmissionbt.com/</url>
+  <url type="bugtracker">https://github.com/transmission/transmission/issues</url>
+  <url type="vcs-browser">https://github.com/transmission/transmission</url>
+  <url type="help">https://transmissionbt.com/help/gtk/latest/index.html</url>
+  <url type="faq">https://transmissionbt.com/help/gtk/latest/html/FAQ.html</url>
+  <url type="donation">https://transmissionbt.com/donate</url>
+  <url type="translate">https://explore.transifex.com/transmissionbt/transmissionbt/</url>
+  <url type="contact">https://github.com/transmission/transmission/discussions</url>
+  <url type="contribute">https://github.com/transmission/transmission/blob/main/CONTRIBUTING.md</url>
+  <project_license>GPL-2.0-only OR GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Transmission is a fast, lightweight, open-source BitTorrent client designed to stay simple and out of your way. Start downloads from torrent files or magnet links, monitor active transfers at a glance, and organize files with selective downloading and priority controls.</p>
+    <p>Built with a native GTK4 interface, Transmission supports encrypted peer connections, DHT, peer exchange, local peer discovery, µTP, automatic UPnP and NAT-PMP port mapping, speed limit schedules, blocklists, torrent creation, and a built-in web interface for remote access.</p>
+    <p xml:lang="de">Transmission ist ein schneller, schlanker Open-Source-BitTorrent-Client, der einfach bleibt und sich im Hintergrund hält. Starte Downloads per Torrent-Datei oder Magnet-Link, behalte aktive Übertragungen im Blick und steuere Dateien gezielt über Auswahl und Prioritäten.</p>
+    <p xml:lang="de">Mit seiner nativen GTK4-Oberfläche unterstützt Transmission verschlüsselte Peer-Verbindungen, DHT, Peer Exchange, lokale Peer-Erkennung, µTP, automatische UPnP- und NAT-PMP-Portweiterleitung, Zeitpläne für Geschwindigkeitslimits, Sperrlisten, Torrent-Erstellung sowie eine integrierte Web-Oberfläche für den Fernzugriff.</p>
+    <p xml:lang="es">Transmission es un cliente BitTorrent rápido, ligero y de código abierto diseñado para resultar sencillo y discreto. Inicia descargas desde archivos torrent o enlaces magnet, supervisa tus transferencias activas de un vistazo y organiza los archivos con descarga selectiva y controles de prioridad.</p>
+    <p xml:lang="es">Con una interfaz GTK4 nativa, Transmission ofrece conexiones cifradas con pares, DHT, intercambio de pares, descubrimiento local de pares, µTP, mapeo automático de puertos UPnP y NAT-PMP, horarios de límite de velocidad, listas de bloqueo, creación de torrents y una interfaz web integrada para acceso remoto.</p>
+    <p xml:lang="fr">Transmission est un client BitTorrent rapide, léger et open source pensé pour rester simple et discret. Lancez vos téléchargements depuis des fichiers torrent ou des liens magnet, suivez vos transferts actifs en un coup d'œil et organisez vos fichiers grâce au téléchargement sélectif et aux priorités.</p>
+    <p xml:lang="fr">Doté d'une interface GTK4 native, Transmission prend en charge le chiffrement des connexions entre pairs, le DHT, l'échange de pairs, la découverte locale, µTP, la redirection automatique des ports UPnP et NAT-PMP, les plages de limitation de débit, les listes de blocage, la création de torrents et une interface web intégrée pour le contrôle à distance.</p>
+    <p xml:lang="ja">Transmission はシンプルで軽快に使えるオープンソースの BitTorrent クライアントです。トレントファイルやマグネットリンクからすぐにダウンロードを開始でき、進行中の転送を一目で確認しながら、選択ダウンロードや優先度設定でファイルを整理できます。</p>
+    <p xml:lang="ja">ネイティブな GTK4 インターフェースを備え、暗号化ピア接続、DHT、ピア交換、ローカルピア検出、µTP、UPnP および NAT-PMP による自動ポートマッピング、帯域制限スケジュール、ブロックリスト、トレント作成、リモート操作用の内蔵 Web UI に対応しています。</p>
+    <p xml:lang="ko">Transmission은 간결하고 가볍게 사용할 수 있도록 설계된 오픈소스 BitTorrent 클라이언트입니다. 토렌트 파일이나 마그넷 링크로 바로 다운로드를 시작하고, 진행 중인 전송을 한눈에 확인하며, 선택적 다운로드와 우선순위 설정으로 파일을 깔끔하게 관리할 수 있습니다.</p>
+    <p xml:lang="ko">네이티브 GTK4 인터페이스로 제작되었으며 암호화된 피어 연결, DHT, 피어 교환, 로컬 피어 검색, µTP, 자동 UPnP 및 NAT-PMP 포트 매핑, 속도 제한 일정, 차단 목록, 토렌트 생성, 원격 제어용 내장 웹 인터페이스를 지원합니다.</p>
+    <p xml:lang="zh-Hans">Transmission 是一款轻快、简洁的开源 BitTorrent 客户端，专注于直观高效的下载体验。你可以通过种子文件或磁力链接快速开始下载，一目了然地查看活动传输状态，并通过选择性下载和优先级控制轻松整理文件。</p>
+    <p xml:lang="zh-Hans">基于原生 GTK4 界面构建，Transmission 支持加密节点连接、DHT、节点交换、本地节点发现、µTP、UPnP 与 NAT-PMP 自动端口映射、限速计划、屏蔽列表、种子制作，以及用于远程访问的内置网页界面。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transmissionbt.Transmission/screenshots/01-transfers-light.png</image>
+      <caption>Main window in light mode with active transfer list, status filters, and quick speed limit controls</caption>
+      <caption xml:lang="de">Hauptfenster im hellen Modus mit aktiver Übertragungsliste, Statusfiltern und schnellen Geschwindigkeitslimits</caption>
+      <caption xml:lang="es">Ventana principal en modo claro con lista de transferencias activas, filtros de estado y controles rápidos de límite de velocidad</caption>
+      <caption xml:lang="fr">Fenêtre principale en mode clair avec liste des transferts actifs, filtres d'état et réglages rapides de limitation de débit</caption>
+      <caption xml:lang="ja">アクティブな転送一覧、状態フィルター、速度制限のクイック操作を備えたライトモードのメイン画面</caption>
+      <caption xml:lang="ko">활성 전송 목록, 상태 필터, 빠른 속도 제한 제어 기능을 갖춘 라이트 모드 기본 창</caption>
+      <caption xml:lang="zh-Hans">浅色模式主窗口，展示活动传输列表、状态筛选器与快捷限速控制</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transmissionbt.Transmission/screenshots/02-transfers-dark.png</image>
+      <caption>Main window in dark mode displaying torrent progress, peer counts, and transfer details</caption>
+      <caption xml:lang="de">Hauptfenster im dunklen Modus mit Fortschrittsanzeige, Peer-Zahlen und Übertragungsdetails</caption>
+      <caption xml:lang="es">Ventana principal en modo oscuro mostrando progreso de torrents, conteo de pares y detalles de transferencia</caption>
+      <caption xml:lang="fr">Fenêtre principale en mode sombre affichant la progression des torrents, le nombre de pairs et les détails de transfert</caption>
+      <caption xml:lang="ja">トレントの進捗、ピア数、転送の詳細を表示するダークモードのメイン画面</caption>
+      <caption xml:lang="ko">토렌트 진행률, 피어 수, 전송 세부 정보를 표시하는 다크 모드 기본 창</caption>
+      <caption xml:lang="zh-Hans">深色模式主窗口，显示种子下载进度、节点数量与传输详情</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+    <category>P2P</category>
+  </categories>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-info">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="4.1.5" date="2026-12-08">
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.5</url>
+      <description>
+        <ul>
+          <li>Fixed security issues where crafted peer traffic or malformed requests could cause crashes or excessive memory use</li>
+          <li xml:lang="de">Sicherheitsprobleme behoben, bei denen manipulierte Peer-Daten oder fehlerhafte Anfragen zu Abstürzen oder hohem Speicherverbrauch führen konnten</li>
+          <li xml:lang="es">Se corrigieron problemas de seguridad donde tráfico de pares manipulado o solicitudes erróneas podían provocar cierres inesperados o uso excesivo de memoria</li>
+          <li xml:lang="fr">Correction de failles de sécurité où du trafic pair malveillant ou des requêtes malformées pouvaient provoquer des plantages ou une consommation excessive de mémoire</li>
+          <li xml:lang="ja">細工されたピア通信や不正なリクエストによってクラッシュや過度なメモリ消費が発生するセキュリティ問題を修正</li>
+          <li xml:lang="ko">악의적인 피어 트래픽이나 잘못된 요청으로 인해 충돌하거나 메모리를 과도하게 사용하던 보안 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了恶意节点流量或格式错误的请求可能导致程序崩溃或内存占用过高的安全问题</li>
+          <li>Fixed a startup delay of up to 75 seconds after a system reboot in the GTK client</li>
+          <li xml:lang="de">Startverzögerung von bis zu 75 Sekunden nach einem Systemneustart im GTK-Client behoben</li>
+          <li xml:lang="es">Se corrigió un retraso de hasta 75 segundos al iniciar el cliente GTK tras reiniciar el sistema</li>
+          <li xml:lang="fr">Correction d'un délai de démarrage pouvant atteindre 75 secondes après un redémarrage du système dans le client GTK</li>
+          <li xml:lang="ja">システム再起動後に GTK クライアントの起動が最大 75 秒遅延する不具合を修正</li>
+          <li xml:lang="ko">시스템 재부팅 후 GTK 클라이언트 실행이 최대 75초까지 지연되던 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复了系统重启后 GTK 客户端启动延迟最长可达 75 秒的问题</li>
+          <li>Fixed disk write errors causing unrelated torrents to repeatedly re-download data</li>
+          <li xml:lang="de">Schreibfehler auf der Festplatte lösen kein endloses erneutes Herunterladen unbeteiligter Torrents mehr aus</li>
+          <li xml:lang="es">Se corrigió un error por el que fallos de escritura en disco hacían que otros torrents volvieran a descargar datos sin cesar</li>
+          <li xml:lang="fr">Correction d'un bogue où une erreur d'écriture disque entraînait le retéléchargement sans fin d'autres torrents</li>
+          <li xml:lang="ja">ディスク書き込みエラー時に無関係なトレントが繰り返し再ダウンロードされる不具合を修正</li>
+          <li xml:lang="ko">디스크 쓰기 오류가 발생했을 때 다른 토렌트가 데이터를 반복해서 다시 다운로드하던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了磁盘写入错误导致其他正常种子不断重复下载数据的问题</li>
+          <li>Reduced memory usage when receiving data from peers and fixed crashes when viewing peers or removing torrents</li>
+          <li xml:lang="de">Speicherverbrauch beim Empfangen von Peer-Daten gesenkt und Abstürze beim Anzeigen von Peers oder Entfernen von Torrents behoben</li>
+          <li xml:lang="es">Se redujo el consumo de memoria al recibir datos de pares y se corrigieron cierres al ver pares o eliminar torrents</li>
+          <li xml:lang="fr">Réduction de la consommation mémoire lors de la réception de données des pairs et correction de plantages lors de l'affichage des pairs ou de la suppression d'un torrent</li>
+          <li xml:lang="ja">ピアからデータを受信する際のメモリ使用量を削減し、ピア一覧表示時やトレント削除時のクラッシュを修正</li>
+          <li xml:lang="ko">피어로부터 데이터를 수신할 때 메모리 사용량을 줄이고 피어 목록 조회 및 토렌트 삭제 시 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">降低了接收节点数据时的内存占用，并修复了查看节点或移除种子时的崩溃问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.1.4" date="2026-10-24">
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.4</url>
+      <description>
+        <ul>
+          <li>Fixed handling of torrents containing zero-byte files so saved progress is preserved</li>
+          <li xml:lang="de">Behandlung von Torrents mit Null-Byte-Dateien korrigiert, sodass gespeicherter Fortschritt erhalten bleibt</li>
+          <li xml:lang="es">Se corrigió el manejo de torrents con archivos de cero bytes para conservar el progreso guardado</li>
+          <li xml:lang="fr">Correction de la gestion des torrents contenant des fichiers vides afin de préserver la progression enregistrée</li>
+          <li xml:lang="ja">0 バイトのファイルを含むトレントの処理を修正し、保存された進捗が正しく維持されるように改善</li>
+          <li xml:lang="ko">0바이트 파일이 포함된 토렌트 처리를 수정하여 저장된 진행률이 유지되도록 했습니다.</li>
+          <li xml:lang="zh-Hans">修复了包含零字节文件的种子处理异常，确保已保存的进度不会丢失</li>
+          <li>Re-sorted and re-filtered the torrent list automatically after renaming folders or receiving magnet metadata</li>
+          <li xml:lang="de">Torrent-Liste wird nach dem Umbenennen von Ordnern oder dem Empfang von Magnet-Metadaten automatisch neu sortiert und gefiltert</li>
+          <li xml:lang="es">La lista de torrents vuelve a ordenarse y filtrarse automáticamente al renombrar carpetas o recibir metadatos de enlaces magnet</li>
+          <li xml:lang="fr">La liste des torrents se trie et se filtre de nouveau automatiquement après le renommage d'un dossier ou la réception des métadonnées d'un lien magnet</li>
+          <li xml:lang="ja">フォルダ名の変更後やマグネットリンクのメタデータ取得後にトレント一覧を自動で再並び替えおよび再絞り込みするよう改善</li>
+          <li xml:lang="ko">폴더 이름을 변경하거나 마그넷 메타데이터를 수신한 뒤 토렌트 목록이 자동으로 다시 정렬되고 필터링되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">重命名文件夹或获取磁力链接元数据后，种子列表会自动重新排序和筛选</li>
+          <li>Fixed opening the target folder for single-file torrents stored inside a directory</li>
+          <li xml:lang="de">Öffnen des Zielordners für Einzeldatei-Torrents in einer Ordnerstruktur korrigiert</li>
+          <li xml:lang="es">Se corrigió la apertura de la carpeta de destino en torrents de un solo archivo guardados dentro de un directorio</li>
+          <li xml:lang="fr">Correction de l'ouverture du dossier de destination pour les torrents à fichier unique placés dans un répertoire</li>
+          <li xml:lang="ja">ディレクトリ構造を持つ単一ファイルトレントで保存先フォルダを正しく開けるように修正</li>
+          <li xml:lang="ko">디렉터리 구조 안에 있는 단일 파일 토렌트의 대상 폴더를 올바르게 열도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了位于目录结构中的单文件种子打开目标文件夹路径不正确的问题</li>
+          <li>Fixed per-torrent speed limit overrides so they apply to both downloads and uploads</li>
+          <li xml:lang="de">Individuelle Geschwindigkeitslimits pro Torrent gelten nun korrekt für Downloads und Uploads</li>
+          <li xml:lang="es">Se corrigieron los límites de velocidad por torrent para que se apliquen tanto a descargas como a subidas</li>
+          <li xml:lang="fr">Correction des limites de débit par torrent afin qu'elles s'appliquent à la fois aux téléchargements et aux envois</li>
+          <li xml:lang="ja">トレントごとの速度制限設定がダウンロードとアップロードの両方に適用されるように修正</li>
+          <li xml:lang="ko">토렌트별 속도 제한 설정이 다운로드와 업로드 모두에 적용되도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了单种子限速覆盖设置，使其同时对下载和上传生效</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.1.3" date="2026-06-30">
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.3</url>
+      <description>
+        <ul>
+          <li>Fixed a security issue in remote web access that could leak the session token across origins</li>
+          <li xml:lang="de">Sicherheitsproblem beim Web-Fernzugriff behoben, durch das das Sitzungs-Token über Ursprünge hinweg abfließen konnte</li>
+          <li xml:lang="es">Se corrigió un fallo de seguridad en el acceso web remoto que podía filtrar el token de sesión entre orígenes</li>
+          <li xml:lang="fr">Correction d'une faille de sécurité dans l'accès web à distance pouvant exposer le jeton de session entre origines</li>
+          <li xml:lang="ja">リモート Web アクセスでオリジンを越えてセッショントークンが漏えいする恐れがあったセキュリティ問題を修正</li>
+          <li xml:lang="ko">원격 웹 접근에서 세션 토큰이 다른 출처로 유출될 수 있던 보안 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了远程网页访问中可能跨源泄露会话令牌的安全问题</li>
+          <li>Fixed a memory safety bug in peer connection handling</li>
+          <li xml:lang="de">Speichersicherheitsfehler bei der Verarbeitung von Peer-Verbindungen behoben</li>
+          <li xml:lang="es">Se corrigió un error de seguridad de memoria al gestionar conexiones con pares</li>
+          <li xml:lang="fr">Correction d'un bogue de sécurité mémoire dans la gestion des connexions entre pairs</li>
+          <li xml:lang="ja">ピア接続処理におけるメモリ安全性の不具合を修正</li>
+          <li xml:lang="ko">피어 연결 처리 과정의 메모리 안전성 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了节点连接处理中的内存安全缺陷</li>
+        </ul>
+      </description>
+    </release>
+    <release version="4.1.2" date="2026-06-02">
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.2</url>
+      <description>
+        <ul>
+          <li>Fixed a crash in the GTK client when toggling alternative speed limits</li>
+          <li xml:lang="de">Absturz im GTK-Client beim Umschalten alternativer Geschwindigkeitslimits behoben</li>
+          <li xml:lang="es">Se corrigió un cierre inesperado en el cliente GTK al activar o desactivar los límites alternativos de velocidad</li>
+          <li xml:lang="fr">Correction d'un plantage du client GTK lors du basculement des limites de débit alternatives</li>
+          <li xml:lang="ja">GTK クライアントで代替速度制限を切り替えた際にクラッシュする不具合を修正</li>
+          <li xml:lang="ko">GTK 클라이언트에서 대체 속도 제한을 전환할 때 발생하던 충돌을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 GTK 客户端切换备用限速模式时发生的崩溃问题</li>
+          <li>Fixed downloads stalling near completion and duplicate HTTP tracker announces</li>
+          <li xml:lang="de">Hängenbleiben von Downloads kurz vor Abschluss sowie doppelte HTTP-Tracker-Anfragen behoben</li>
+          <li xml:lang="es">Se corrigieron descargas atascadas cerca del final y anuncios HTTP duplicados hacia rastreadores</li>
+          <li xml:lang="fr">Correction de téléchargements bloqués près de la fin et d'annonces HTTP dupliquées vers les trackers</li>
+          <li xml:lang="ja">完了間近でダウンロードが停止する不具合と、HTTP トラッカーへの重複アナウンスを修正</li>
+          <li xml:lang="ko">다운로드가 완료 직전에 멈추던 문제와 중복된 HTTP 트래커 요청을 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复了下载在临近完成时停滞以及向 HTTP Tracker 重复汇报的问题</li>
+          <li>Stopped rewriting statistics files while idle so disks can enter sleep mode</li>
+          <li xml:lang="de">Statistikdateien werden im Leerlauf nicht mehr neu geschrieben, damit Festplatten in den Ruhezustand wechseln können</li>
+          <li xml:lang="es">Se dejó de reescribir archivos de estadísticas en reposo para permitir que los discos entren en suspensión</li>
+          <li xml:lang="fr">Arrêt de la réécriture des fichiers de statistiques au repos afin de laisser les disques se mettre en veille</li>
+          <li xml:lang="ja">アイドル中に統計ファイルを書き換えないようにしてディスクの省電力移行を妨げないよう改善</li>
+          <li xml:lang="ko">유휴 상태에서 통계 파일을 다시 쓰지 않도록 변경하여 디스크가 절전 모드로 전환될 수 있게 했습니다.</li>
+          <li xml:lang="zh-Hans">空闲时不再重复写入统计文件，让硬盘能够正常进入休眠状态</li>
+          <li>Fixed startup error handling so one unreadable torrent no longer blocks others from loading</li>
+          <li xml:lang="de">Fehlerbehandlung beim Start verbessert, sodass ein unlesbarer Torrent das Laden anderer nicht mehr blockiert</li>
+          <li xml:lang="es">Se mejoró el manejo de errores al iniciar para que un torrent ilegible no impida cargar el resto</li>
+          <li xml:lang="fr">Correction de la gestion des erreurs au démarrage afin qu'un torrent illisible n'empêche plus le chargement des autres</li>
+          <li xml:lang="ja">起動時のエラー処理を改善し、読み込めないトレントがあっても他のトレントが正常に読み込まれるよう修正</li>
+          <li xml:lang="ko">시작 시 오류 처리를 개선하여 손상된 토렌트 하나 때문에 다른 토렌트 불러오기가 중단되지 않도록 했습니다.</li>
+          <li xml:lang="zh-Hans">改进了启动时的错误处理，单个无法读取的种子不再阻止其余种子加载</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>af</lang>
+    <lang>an</lang>
+    <lang>ar</lang>
+    <lang>ast</lang>
+    <lang>az</lang>
+    <lang>be</lang>
+    <lang>bg</lang>
+    <lang>bn</lang>
+    <lang>br</lang>
+    <lang>bs</lang>
+    <lang>ca</lang>
+    <lang>ca@valencia</lang>
+    <lang>ceb</lang>
+    <lang>ckb</lang>
+    <lang>cs</lang>
+    <lang>cy</lang>
+    <lang>da</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en_AU</lang>
+    <lang>en_CA</lang>
+    <lang>en_GB</lang>
+    <lang>eo</lang>
+    <lang>es</lang>
+    <lang>et</lang>
+    <lang>eu</lang>
+    <lang>fa</lang>
+    <lang>fi</lang>
+    <lang>fil</lang>
+    <lang>fo</lang>
+    <lang>fr</lang>
+    <lang>fr_CA</lang>
+    <lang>ga</lang>
+    <lang>gl</lang>
+    <lang>gv</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>hy</lang>
+    <lang>ia</lang>
+    <lang>id</lang>
+    <lang>is</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>jbo</lang>
+    <lang>ka</lang>
+    <lang>kk</lang>
+    <lang>ko</lang>
+    <lang>ku</lang>
+    <lang>ky</lang>
+    <lang>li</lang>
+    <lang>lt</lang>
+    <lang>lv</lang>
+    <lang>mk</lang>
+    <lang>ml</lang>
+    <lang>mr</lang>
+    <lang>ms</lang>
+    <lang>mt</lang>
+    <lang>nb</lang>
+    <lang>nl</lang>
+    <lang>nn</lang>
+    <lang>oc</lang>
+    <lang>pl</lang>
+    <lang>pt</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>se</lang>
+    <lang>shn</lang>
+    <lang>si</lang>
+    <lang>sk</lang>
+    <lang>sl</lang>
+    <lang>sq</lang>
+    <lang>sr</lang>
+    <lang>sv</lang>
+    <lang>ta</lang>
+    <lang>te</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>ug</lang>
+    <lang>uk</lang>
+    <lang>ur</lang>
+    <lang>uz</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_HK</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

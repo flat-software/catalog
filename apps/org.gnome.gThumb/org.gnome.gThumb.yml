@@ -1,0 +1,197 @@
+app-id: org.gnome.gThumb
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: gthumb
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=cups
+  - --device=dri
+  - --filesystem=xdg-pictures
+  - --system-talk-name=org.freedesktop.ColorManager
+
+cleanup:
+  - /bin/cd-*
+  - /bin/colormgr
+  - /bin/gusbcmd
+  - /include
+  - /lib/cmake
+  - /lib/girepository-*
+  - /lib/pkgconfig
+  - /share/aclocal
+  - /share/doc
+  - /share/gir-1.0
+  - /share/gtk-doc
+  - /share/man
+  - /share/vala
+  - "*.a"
+  - "*.la"
+
+modules:
+  - name: libraw
+    buildsystem: autotools
+    config-opts:
+      - --disable-examples
+      - --disable-static
+    sources:
+      - type: archive
+        url: https://www.libraw.org/data/LibRaw-0.22.3.tar.gz
+        sha256: 789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4
+        x-checker-data:
+          type: anitya
+          project-id: 1709
+          stable-only: true
+          url-template: https://www.libraw.org/data/LibRaw-$version.tar.gz
+
+  - name: libgusb
+    buildsystem: meson
+    config-opts:
+      - -Ddocs=false
+      - -Dvapi=false
+      - -Dtests=false
+    cleanup:
+      - /bin/gusbcmd
+    sources:
+      - type: archive
+        url: https://github.com/hughsie/libgusb/releases/download/0.4.9/libgusb-0.4.9.tar.xz
+        sha256: 9df5ef301d6a4b361002aa52cce1165a87a89744055879bdbab31e7e86f1e846
+        x-checker-data:
+          type: anitya
+          project-id: 5505
+          stable-only: true
+          url-template: https://github.com/hughsie/libgusb/releases/download/$version/libgusb-$version.tar.xz
+
+  - name: colord
+    buildsystem: meson
+    config-opts:
+      - -Dargyllcms_sensor=false
+      - -Dbash_completion=false
+      - -Ddaemon=false
+      - -Ddocs=false
+      - -Dinstalled_tests=false
+      - -Dman=false
+      - -Dsane=false
+      - -Dsession_example=false
+      - -Dsystemd=false
+      - -Dtests=false
+      - -Dudev_rules=false
+    sources:
+      - type: archive
+        url: https://www.freedesktop.org/software/colord/releases/colord-1.4.8.tar.xz
+        sha256: 21500bd68975312a7f0f3ce6019d9f75f42aacaa75ca7115ec720b5445406896
+        x-checker-data:
+          type: anitya
+          project-id: 10190
+          stable-only: true
+          url-template: https://www.freedesktop.org/software/colord/releases/colord-$version.tar.xz
+
+  - name: inih
+    buildsystem: meson
+    config-opts:
+      - -Ddefault_library=shared
+      - -Ddistro_install=true
+      - -Dwith_INIReader=true
+    sources:
+      - type: archive
+        url: https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz
+        sha256: 5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963
+        x-checker-data:
+          type: anitya
+          project-id: 11600
+          stable-only: true
+          url-template: https://github.com/benhoyt/inih/archive/refs/tags/r$version.tar.gz
+
+  - name: exiv2
+    buildsystem: cmake-ninja
+    cleanup:
+      - /lib/exiv2
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_SKIP_RPATH=ON
+      - -DEXIV2_BUILD_DOC=OFF
+      - -DEXIV2_BUILD_EXIV2_COMMAND=OFF
+      - -DEXIV2_BUILD_SAMPLES=OFF
+      - -DEXIV2_BUILD_UNIT_TESTS=OFF
+      - -DEXIV2_ENABLE_BMFF=ON
+      - -DEXIV2_ENABLE_NLS=ON
+      - -DEXIV2_ENABLE_VIDEO=ON
+      - -DEXIV2_ENABLE_XMP=ON
+    sources:
+      - type: archive
+        url: https://github.com/Exiv2/exiv2/archive/refs/tags/v0.28.9.tar.gz
+        sha256: 700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef
+        x-checker-data:
+          type: anitya
+          project-id: 769
+          stable-only: true
+          url-template: https://github.com/Exiv2/exiv2/archive/refs/tags/v$version.tar.gz
+
+  - name: gthumb
+    buildsystem: meson
+    config-opts:
+      - -Dbuildtype=release
+      - -Dflatpak-build=true
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gthumb/4.0/gthumb-4.0.4.tar.xz
+        sha256: 815fe33297fe43b16506d5715270d057cde1ac720d153229a2140cdfd6774e39
+        x-checker-data:
+          is-important: true
+          type: gnome
+          name: gthumb
+          stable-only: true
+      - type: shell
+        commands:
+          - |
+            python3 - <<'PY'
+            from pathlib import Path
+            p = Path("src/meson.build")
+            src = p.read_text(encoding="utf-8")
+            old = "config.set_quoted('APP_ID', 'org.gnome.gthumb')"
+            new = "config.set_quoted('APP_ID', 'org.gnome.gThumb')"
+            assert old in src, "Expected APP_ID line not found in src/meson.build"
+            p.write_text(src.replace(old, new, 1), encoding="utf-8")
+            PY
+
+  - name: gthumb-flatport-overlay
+    buildsystem: simple
+    build-commands:
+      - install -d /app/libexec/gthumb
+      - mv /app/bin/gthumb /app/libexec/gthumb/gthumb
+      - install -Dm755 gthumb.sh /app/bin/gthumb
+      - rm -f /app/share/applications/org.gnome.gthumb.desktop
+      - rm -f /app/share/metainfo/org.gnome.gthumb.metainfo.xml
+      - rm -f /app/share/icons/hicolor/scalable/apps/org.gnome.gthumb.svg
+      - rm -f /app/share/icons/hicolor/16x16/apps/org.gnome.gthumb.png
+      - rm -f /app/share/icons/hicolor/16x16/apps/org.gnome.gthumb-symbolic.svg
+      - rm -f /app/share/icons/hicolor/256x256/apps/org.gnome.gthumb.png
+      - install -Dm644 org.gnome.gThumb.desktop /app/share/applications/org.gnome.gThumb.desktop
+      - install -Dm644 org.gnome.gThumb.metainfo.xml /app/share/metainfo/org.gnome.gThumb.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.gnome.gThumb.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.gnome.gThumb.png
+      - install -Dm644 icons/org.gnome.gThumb-symbolic.svg /app/share/icons/hicolor/symbolic/apps/org.gnome.gThumb-symbolic.svg
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - out="$(/app/bin/gthumb --version 2>&1 || true)"; printf "%s\n" "$out"; printf "%s\n" "$out" | grep -q "4.0.4"
+    sources:
+      - type: file
+        path: gthumb.sh
+      - type: file
+        path: org.gnome.gThumb.desktop
+      - type: file
+        path: org.gnome.gThumb.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

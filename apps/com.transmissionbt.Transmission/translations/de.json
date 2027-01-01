@@ -1,0 +1,35 @@
+{
+  "summary": "Schneller, einfacher und kostenloser BitTorrent-Client",
+  "description": [
+    "Transmission ist ein schneller, schlanker Open-Source-BitTorrent-Client, der einfach bleibt und sich im Hintergrund hält. Starte Downloads per Torrent-Datei oder Magnet-Link, behalte aktive Übertragungen im Blick und steuere Dateien gezielt über Auswahl und Prioritäten.",
+    "Mit seiner nativen GTK4-Oberfläche unterstützt Transmission verschlüsselte Peer-Verbindungen, DHT, Peer Exchange, lokale Peer-Erkennung, µTP, automatische UPnP- und NAT-PMP-Portweiterleitung, Zeitpläne für Geschwindigkeitslimits, Sperrlisten, Torrent-Erstellung sowie eine integrierte Web-Oberfläche für den Fernzugriff."
+  ],
+  "captions": [
+    "Hauptfenster im hellen Modus mit aktiver Übertragungsliste, Statusfiltern und schnellen Geschwindigkeitslimits",
+    "Hauptfenster im dunklen Modus mit Fortschrittsanzeige, Peer-Zahlen und Übertragungsdetails"
+  ],
+  "releases": {
+    "4.1.5": [
+      "• Sicherheitsprobleme behoben, bei denen manipulierte Peer-Daten oder fehlerhafte Anfragen zu Abstürzen oder hohem Speicherverbrauch führen konnten",
+      "• Startverzögerung von bis zu 75 Sekunden nach einem Systemneustart im GTK-Client behoben",
+      "• Schreibfehler auf der Festplatte lösen kein endloses erneutes Herunterladen unbeteiligter Torrents mehr aus",
+      "• Speicherverbrauch beim Empfangen von Peer-Daten gesenkt und Abstürze beim Anzeigen von Peers oder Entfernen von Torrents behoben"
+    ],
+    "4.1.4": [
+      "• Behandlung von Torrents mit Null-Byte-Dateien korrigiert, sodass gespeicherter Fortschritt erhalten bleibt",
+      "• Torrent-Liste wird nach dem Umbenennen von Ordnern oder dem Empfang von Magnet-Metadaten automatisch neu sortiert und gefiltert",
+      "• Öffnen des Zielordners für Einzeldatei-Torrents in einer Ordnerstruktur korrigiert",
+      "• Individuelle Geschwindigkeitslimits pro Torrent gelten nun korrekt für Downloads und Uploads"
+    ],
+    "4.1.3": [
+      "• Sicherheitsproblem beim Web-Fernzugriff behoben, durch das das Sitzungs-Token über Ursprünge hinweg abfließen konnte",
+      "• Speichersicherheitsfehler bei der Verarbeitung von Peer-Verbindungen behoben"
+    ],
+    "4.1.2": [
+      "• Absturz im GTK-Client beim Umschalten alternativer Geschwindigkeitslimits behoben",
+      "• Hängenbleiben von Downloads kurz vor Abschluss sowie doppelte HTTP-Tracker-Anfragen behoben",
+      "• Statistikdateien werden im Leerlauf nicht mehr neu geschrieben, damit Festplatten in den Ruhezustand wechseln können",
+      "• Fehlerbehandlung beim Start verbessert, sodass ein unlesbarer Torrent das Laden anderer nicht mehr blockiert"
+    ]
+  }
+}

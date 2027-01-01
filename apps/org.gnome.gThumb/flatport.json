@@ -1,0 +1,38 @@
+{
+  "id": "org.gnome.gThumb",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.gnome.gThumb.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "pictures-folder-access"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-browser.png",
+      "screenshots/02-viewer.png",
+      "screenshots/03-editor.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and full camera RAW, AVIF, and JPEG XL support. Runs completely offline with access limited to your Pictures folder and any files you open.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit scharfer Darstellung auf modernen Bildschirmen sowie voller Unterstützung für Kamera-RAW, AVIF und JPEG XL. Läuft komplett offline und greift nur auf deinen Bilder-Ordner und gezielt geöffnete Dateien zu.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas y soporte completo para RAW de cámara, AVIF y JPEG XL. Funciona totalmente sin conexión con acceso limitado a tu carpeta Imágenes y a los archivos que abras.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et la prise en charge complète des formats RAW, AVIF et JPEG XL. Fonctionne entièrement hors ligne, avec un accès limité à votre dossier Images et aux fichiers que vous ouvrez.",
+      "ja": "Intel、AMD、ARM コンピュータ向けにソースからビルドされ、最新ディスプレイでの鮮明な表示とカメラ RAW、AVIF、JPEG XL への完全な対応を備えています。完全にオフラインで動作し、アクセスはピクチャフォルダとあなたが選んだファイルのみに限られます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 최신 디스플레이에서 선명하게 표시되며 카메라 RAW, AVIF, JPEG XL을 모두 지원합니다. 완전히 오프라인으로 동작하며 사진 폴더와 사용자가 직접 연 파일에만 접근합니다.",
+      "zh-Hans": "面向 Intel、AMD 和 ARM 电脑从源码构建，在现代屏幕上呈现清晰显示效果，并完整支持相机 RAW、AVIF 与 JPEG XL 格式。完全离线运行，仅访问你的图片文件夹以及你主动打开的文件。"
+    }
+  }
+}

@@ -1,0 +1,439 @@
+app-id: org.openshot.OpenShot
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: openshot-qt
+separate-locales: false
+rename-mime-icons:
+  - openshot-qt-doc
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-videos:create
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Notifications
+  - --env=QT_ENABLE_HIGHDPI_SCALING=1
+  - --env=OPENSHOT_QT_API=pyqt6
+  - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers and audio narration for video projects
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare und Audioaufnahmen für Videoprojekte aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off y narración de audio en tus proyectos de video
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off et de l'audio pour vos projets vidéo
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=動画プロジェクトのナレーションや音声を録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=동영상 프로젝트의 내레이션과 오디오를 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于为视频项目录制旁白与音频
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/mime
+  - /lib/pkgconfig
+  - /share/aclocal
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - /share/pixmaps
+  - /share/pkgconfig
+  - /share/sip
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: python-build-tools
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} --no-build-isolation
+        packaging setuptools_scm ply
+    cleanup:
+      - '*'
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl
+        sha256: 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+        x-checker-data:
+          type: pypi
+          name: packaging
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl
+        sha256: 82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e
+        x-checker-data:
+          type: pypi
+          name: setuptools-scm
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/e5/69/882ee5c9d017149285cab114ebeab373308ef0f874fcdac9beb90e0ac4da/ply-3.11.tar.gz
+        sha256: 00c7c1aaa88358b9c765b6d3000c6eec0ba42abca5351b095321aef446081da3
+        x-checker-data:
+          type: pypi
+          name: ply
+
+  - name: sip
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} --no-build-isolation --no-deps .
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/02/b1/79bff1c49a9e19ffe0211cb8905cc514c3f6b8f3f7ae55a40403d346c076/sip-6.15.3.tar.gz
+        sha256: bb2516983f9f716d321e5157c00d0de0c12422eba73b8f43a44610a0f6622438
+        x-checker-data:
+          type: pypi
+          name: sip
+          versions:
+            <: '7'
+
+  - name: pyqt-builder
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} --no-build-isolation --no-deps .
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/61/f6/f3b504b4d55a7c4d3393cb90378501f1f5fc7f233bd85c0375674f84d2af/pyqt_builder-1.19.1.tar.gz
+        sha256: 6af6646ba29668751b039bfdced51642cb510e300796b58a4d68b7f956a024d8
+        x-checker-data:
+          type: pypi
+          name: PyQt-builder
+          versions:
+            <: '2'
+
+  - name: pyqt6-sip
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} --no-build-isolation --no-deps .
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/90/24/a753e1af94b9ae5b2da63d4598457308da3cdbf0838c959381db086ccc86/pyqt6_sip-13.11.1.tar.gz
+        sha256: 869c5b48afe38e55b1ee0dd72182b0886e968cc509b98023ff50010b013ce1be
+        x-checker-data:
+          type: pypi
+          name: PyQt6-sip
+
+  - name: pyqt6
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        PYVER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+        sip-build \
+          --confirm-license \
+          --no-make \
+          --verbose \
+          --concatenate=1 \
+          --qmake=/usr/bin/qmake6 \
+          --qmake-setting="QMAKE_CFLAGS_RELEASE=-I/usr/include/python${PYVER}/" \
+          --qmake-setting="QMAKE_CXXFLAGS_RELEASE=-I/usr/include/python${PYVER}/" \
+          --scripts-dir=/app/bin \
+          --target-dir="/app/lib/python${PYVER}/site-packages" \
+          --qt-shared \
+          --no-designer-plugin \
+          --no-qml-plugin \
+          --no-dbus-python \
+          --disabled-feature=PyQt_OpenGL_ES2 \
+          --disabled-feature=PyQt_Permissions \
+          --enable=QtCore \
+          --enable=QtGui \
+          --enable=QtWidgets \
+          --enable=QtSvg \
+          --enable=QtSvgWidgets \
+          --enable=QtStateMachine \
+          --enable=QtOpenGL \
+          --enable=QtOpenGLWidgets \
+          --enable=QtNetwork \
+          --enable=QtDBus \
+          --enable=QtXml
+        make -C build -j "${FLATPAK_BUILDER_N_JOBS}"
+        make -C build install
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/96/03/e756f52e8b0d7bb5527baf8c46d59af0746391943bdb8655acba22ee4168/pyqt6-6.10.2.tar.gz
+        sha256: 6c0db5d8cbb9a3e7e2b5b51d0ff3f283121fa27b864db6d2f35b663c9be5cc83
+        x-checker-data:
+          type: pypi
+          name: PyQt6
+          versions:
+            <: '6.11'
+
+  - name: python-runtime-deps
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} --no-build-isolation --no-deps
+        defusedxml dbus-next distro certifi charset-normalizer idna urllib3 requests
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl
+        sha256: a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61
+        x-checker-data:
+          type: pypi
+          name: defusedxml
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/d2/fc/c0a3f4c4eaa5a22fbef91713474666e13d0ea2a69c84532579490a9f2cc8/dbus_next-0.2.3-py3-none-any.whl
+        sha256: 58948f9aff9db08316734c0be2a120f6dc502124d9642f55e90ac82ffb16a18b
+        x-checker-data:
+          type: pypi
+          name: dbus-next
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/12/b3/231ffd4ab1fc9d679809f356cebee130ac7daa00d6d6f3206dd4fd137e9e/distro-1.9.0-py3-none-any.whl
+        sha256: 7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2
+        x-checker-data:
+          type: pypi
+          name: distro
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+        sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+        x-checker-data:
+          type: pypi
+          name: certifi
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl
+        sha256: 96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132
+        x-checker-data:
+          type: pypi
+          name: charset-normalizer
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl
+        sha256: 31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+        x-checker-data:
+          type: pypi
+          name: idna
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
+        sha256: 12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
+        x-checker-data:
+          type: pypi
+          name: urllib3
+          packagetype: bdist_wheel
+      - type: file
+        url: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+        sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+        x-checker-data:
+          type: pypi
+          name: requests
+          packagetype: bdist_wheel
+
+  - name: swig
+    config-opts:
+      - --without-alllang
+      - --with-python=/usr/bin/python3
+      - --without-boost
+      - --without-pcre
+    cleanup:
+      - '*'
+    sources:
+      - type: archive
+        url: https://github.com/swig/swig/archive/refs/tags/v4.2.1.tar.gz
+        sha256: 8895878b9215612e73611203dc8f5232c626e4d07ffc4532922f375518f067ca
+        x-checker-data:
+          type: anitya
+          project-id: 4923
+          stable-only: true
+          versions:
+            <: '5.0'
+          url-template: https://github.com/swig/swig/archive/refs/tags/v$version.tar.gz
+
+  - name: babl
+    buildsystem: meson
+    config-opts:
+      - -Dgi-docgen=disabled
+      - -Dwith-docs=false
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://download.gimp.org/babl/0.1/babl-0.1.128.tar.xz
+        sha256: e676507b421d414d49db8627415dc1eadbd787536baa7d6fe94a1f1971cbe73e
+        x-checker-data:
+          type: html
+          url: https://download.gimp.org/babl/0.1/
+          version-pattern: babl-(0\.1\.\d+)\.tar\.xz
+          url-template: https://download.gimp.org/babl/0.1/babl-$version.tar.xz
+
+  - name: ImageMagick
+    config-opts:
+      - --disable-static
+      - --without-x
+    cleanup:
+      - /bin
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-39.tar.gz
+        sha256: 963130f248a8282fc5caa3cb65b1dada8cd6092229b08976839a24c9ee5a5f74
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/ImageMagick/ImageMagick/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: protobuf
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - -DBUILD_SHARED_LIBS=ON
+      - -Dprotobuf_BUILD_TESTS=OFF
+      - -Dprotobuf_INSTALL_EXAMPLES=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/protocolbuffers/protobuf/releases/download/v21.12/protobuf-cpp-3.21.12.tar.gz
+        sha256: 4eab9b524aa5913c6fffb20b2a8abf5ef7f95a80bc0701f3a6dbb4c607f73460
+
+  - name: opencv
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DOPENCV_GENERATE_PKGCONFIG=ON
+      - -DOPENCV_EXTRA_MODULES_PATH=../contrib/modules
+      - -DBUILD_LIST=core,imgproc,imgcodecs,video,videoio,highgui,dnn,tracking,calib3d,features2d,flann,objdetect,plot
+      - -DBUILD_TESTS=OFF
+      - -DBUILD_PERF_TESTS=OFF
+      - -DBUILD_EXAMPLES=OFF
+      - -DBUILD_opencv_apps=OFF
+      - -DBUILD_opencv_python2=OFF
+      - -DBUILD_opencv_python3=OFF
+      - -DWITH_QT=OFF
+      - -DWITH_GTK=OFF
+      - -DWITH_FFMPEG=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/opencv/opencv/archive/refs/tags/4.13.0.tar.gz
+        sha256: 1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d
+        x-checker-data:
+          type: anitya
+          project-id: 6615
+          stable-only: true
+          versions:
+            <: '5.0'
+          url-template: https://github.com/opencv/opencv/archive/refs/tags/$version.tar.gz
+      - type: archive
+        url: https://github.com/opencv/opencv_contrib/archive/refs/tags/4.13.0.tar.gz
+        sha256: 1e0077a4fd2960a7d2f4c9e49d6ba7bb891cac2d1be36d7e8e47aa97a9d1039b
+        dest: contrib
+        x-checker-data:
+          type: anitya
+          project-id: 6615
+          stable-only: true
+          versions:
+            <: '5.0'
+          url-template: https://github.com/opencv/opencv_contrib/archive/refs/tags/$version.tar.gz
+
+  - name: libopenshot-audio
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_AUDIO_DOCS=OFF
+    cleanup:
+      - /bin
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/OpenShot/libopenshot-audio/archive/v1.2.0.tar.gz
+        sha256: 5dfc0200cfb4d66d9b1bb76211e9be30df5dbe991b8837e5e9a5320dffb4affd
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/libopenshot-audio/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/libopenshot-audio/archive/v" + $version + ".tar.gz"'
+
+  - name: libopenshot
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DUSE_QT6=ON
+      - -DUSE_SYSTEM_JSONCPP=OFF
+      - -DENABLE_RUBY=OFF
+      - -DENABLE_LIB_DOCS=OFF
+      - -DBUILD_TESTING=OFF
+      - -DENABLE_MAGICK=ON
+      - -DENABLE_OPENCV=ON
+      - -DENABLE_WAYLAND_CAPTURE=ON
+      - -DENABLE_GPU_FRAME=ON
+    cleanup:
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/OpenShot/libopenshot/archive/v1.3.0.tar.gz
+        sha256: eb9c31aace4158c4d6bf413e11d247494e483954113d263a6fba64bc4183ae62
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/libopenshot/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/libopenshot/archive/v" + $version + ".tar.gz"'
+      - type: patch
+        path: patches/libopenshot-qt6-vulkan-cmake.patch
+
+  - name: openshot-qt
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --no-index --no-build-isolation --no-deps --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/OpenShot/openshot-qt/archive/v4.3.0.tar.gz
+        sha256: 34287db057341f8ff00a655b2c8c85a753eb290f35fb43a59f969661e06385be
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenShot/openshot-qt/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/OpenShot/openshot-qt/archive/v" + $version + ".tar.gz"'
+          is-important: true
+      - type: patch
+        path: patches/openshot-disable-update-check.patch
+
+  - name: openshot-integration
+    buildsystem: simple
+    build-commands:
+      - mv /app/bin/openshot-qt /app/bin/openshot-qt.bin
+      - install -Dm755 openshot-qt.sh /app/bin/openshot-qt
+      - rm -f /app/share/applications/org.openshot.OpenShot.desktop
+      - rm -f /app/share/metainfo/org.openshot.OpenShot.appdata.xml /app/share/metainfo/org.openshot.OpenShot.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable/apps /app/share/icons/hicolor/64x64 /app/share/icons/hicolor/128x128 /app/share/icons/hicolor/256x256 /app/share/icons/hicolor/512x512
+      - install -Dm644 org.openshot.OpenShot.desktop /app/share/applications/org.openshot.OpenShot.desktop
+      - install -Dm644 org.openshot.OpenShot.metainfo.xml /app/share/metainfo/org.openshot.OpenShot.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.openshot.OpenShot.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.openshot.OpenShot.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - |
+        ldd /app/lib/libopenshot.so | tee /tmp/libopenshot-ldd.txt
+        ! grep -q "not found" /tmp/libopenshot-ldd.txt
+        rm -f /tmp/libopenshot-ldd.txt
+      - python3 -c "import openshot, openshot_qt, openshot_qt.classes.info, PyQt6.QtCore, PyQt6.QtStateMachine, PyQt6.QtSvg, defusedxml, dbus_next, requests, distro; print('OpenShot', openshot_qt.classes.info.VERSION, 'libopenshot', openshot.OPENSHOT_VERSION_FULL, 'Qt', PyQt6.QtCore.QT_VERSION_STR)"
+    sources:
+      - type: file
+        path: openshot-qt.sh
+      - type: file
+        path: org.openshot.OpenShot.desktop
+      - type: file
+        path: org.openshot.OpenShot.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

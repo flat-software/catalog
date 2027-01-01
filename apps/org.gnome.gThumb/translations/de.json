@@ -1,0 +1,39 @@
+{
+  "summary": "Bilder ansehen, bearbeiten und organisieren",
+  "description": [
+    "gThumb ist ein schneller, moderner Bildbetrachter, Editor und Foto-Organizer für den Linux-Desktop. Durchsuche Ordner mit Fotos und Videos in einer übersichtlichen dunklen Oberfläche, prüfe Kameradaten und Farbprofile und sortiere deine Favoriten mit Schlagwörtern und Bewertungen in Kataloge und Bibliotheken.",
+    "Öffne und konvertiere zahlreiche Bildformate wie PNG, JPEG, WebP, AVIF, HEIF, JPEG XL, TIFF, GIF, SVG und Kamera-RAW-Dateien und spiele lokale Videos sowie animierte Bilder ab. Integrierte Werkzeuge ermöglichen Zuschneiden, Skalieren, Drehen, Farbkorrekturen, Filter, EXIF-, IPTC- und XMP-Metadatenbearbeitung, Diashows und Stapelkonvertierungen."
+  ],
+  "captions": [
+    "Vorschaubrowser mit Ordnerbaum, Sortieroptionen und Statusleiste für die Auswahl",
+    "Vollbild-Bildbetrachter mit Dateidetails, Pixelmaßen und Farbprofil-Seitenleiste",
+    "Integrierter Fotoeditor mit Farbanpassungen, Filtern sowie Werkzeugen zum Zuschneiden, Skalieren und Drehen"
+  ],
+  "releases": {
+    "4.0.4": [
+      "Unterstützung zum Laden aller Kamera-RAW-Unterformate über LibRaw hinzugefügt.",
+      "Drag-and-Drop in Ordner, Dateiauswahl unter Speichern unter sowie neue Tastenkürzel für Zoom, Übersicht und Scrollen ergänzt.",
+      "Das Zuschneidewerkzeug merkt sich nun Rastereinstellungen und das zuletzt genutzte Seitenverhältnis, und das Betrachtermenü bietet Optionen zum Sortieren und für versteckte Dateien.",
+      "Erkennung von Tastenkürzeln bei aktiviertem NumLock korrigiert und die Stabilität des Ordnerbaums beim Ändern der Sortierung verbessert."
+    ],
+    "4.0.3": [
+      "Browser und Betrachter zeigen nun an, zu welchen Auswahlen eine Datei gehört.",
+      "Benutzerdefinierte Zoomstufen bleiben beim Wechsel zum nächsten oder vorherigen Bild erhalten.",
+      "Umbenennen von Dateien in beschreibbaren Ordnern korrigiert und die Sortierung bei identischen Werten verbessert."
+    ],
+    "4.0.2": [
+      "Fehler behoben, bei dem der Fotoimport hängen blieb, und fehlende Import-Vorschaubilder wiederhergestellt.",
+      "Auswahlen und Kataloge springen nach dem Entfernen einer Datei nun automatisch zum nächsten Bild."
+    ],
+    "4.0.1": [
+      "Den allgemeinen Dateifilter zusätzlich in den Browser-Einstellungen ergänzt.",
+      "Abstürze beim Lesen von TIFF-Ausrichtungsdaten und bei Monitoren ohne Farbprofilbeschreibung behoben.",
+      "Das Öffnen entfernter Orte aus dem Dateimanager korrigiert."
+    ],
+    "4.0": [
+      "Komplette Neugestaltung auf Basis von GTK4 mit Touchpad-Wischgesten, Pinch-to-Zoom, Wiedergabe animierter PNG- und WebP-Dateien sowie Speichern als JPEG XL.",
+      "Anpassbare Filterstärke, ein neues Zensur-Werkzeug zum Verpixeln oder Weichzeichnen sowie sanfte Einblendeffekte für Diashows hinzugefügt.",
+      "Die Drucken-Aktion im Betrachtermodus und der Fortschrittsdialog während der Suche wurden wiederhergestellt."
+    ]
+  }
+}

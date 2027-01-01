@@ -1,0 +1,191 @@
+app-id: com.transmissionbt.Transmission
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: transmission-gtk
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=xdg-download:create
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.gnome.SessionManager
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/pkgconfig
+  - /share/aclocal
+  - /share/doc
+  - /share/man
+  - /share/gtk-doc
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: sigc++
+    buildsystem: meson
+    config-opts:
+      - -Dmaintainer-mode=false
+      - -Dbuild-documentation=false
+      - -Dbuild-examples=false
+      - -Dbuild-tests=false
+    cleanup:
+      - /lib/sigc++-3.*
+    sources:
+      - type: archive
+        url: https://github.com/libsigcplusplus/libsigcplusplus/releases/download/3.8.1/libsigc++-3.8.1.tar.xz
+        sha256: 4ff41d1474e501d3baeced4c989d154338206ac16471e614376496b63fe252d1
+        x-checker-data:
+          type: anitya
+          project-id: 7961
+          stable-only: true
+          url-template: https://github.com/libsigcplusplus/libsigcplusplus/releases/download/$version/libsigc++-$version.tar.xz
+
+  - name: glibmm
+    buildsystem: meson
+    config-opts:
+      - -Dmaintainer-mode=false
+      - -Dbuild-documentation=false
+      - -Dbuild-examples=false
+    cleanup:
+      - /lib/glibmm-2.*
+      - /lib/giomm-2.*
+      - /lib/libglibmm_generate_extra_defs*
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/glibmm/2.90/glibmm-2.90.0.tar.xz
+        sha256: e2efa45643f16b9fea2d6299f2f403d672eaeacddf0ff7f8094e1af9b0f5980b
+        x-checker-data:
+          type: gnome
+          name: glibmm
+          stable-only: true
+          version-scheme: odd-minor-is-unstable
+
+  - name: cairomm
+    buildsystem: meson
+    config-opts:
+      - -Dmaintainer-mode=false
+      - -Dbuild-documentation=false
+      - -Dbuild-examples=false
+      - -Dbuild-tests=false
+    cleanup:
+      - /lib/cairomm-1.*
+    sources:
+      - type: archive
+        url: https://www.cairographics.org/releases/cairomm-1.18.1.tar.xz
+        sha256: e0e996a979ee52c840dca3ee74f5d005e3259b94ddce58f255d3b6f47c8cb41d
+        x-checker-data:
+          type: anitya
+          project-id: 7959
+          stable-only: true
+          url-template: https://www.cairographics.org/releases/cairomm-$version.tar.xz
+
+  - name: pangomm
+    buildsystem: meson
+    config-opts:
+      - -Dmaintainer-mode=false
+      - -Dbuild-documentation=false
+    cleanup:
+      - /lib/pangomm-2.*
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/pangomm/2.58/pangomm-2.58.0.tar.xz
+        sha256: 217514c1a65035c2fce6e69e33b0d92bafa2594cc474e995a4473441b10f3a33
+        x-checker-data:
+          type: gnome
+          name: pangomm
+          stable-only: true
+          version-scheme: odd-minor-is-unstable
+
+  - name: gtkmm
+    buildsystem: meson
+    config-opts:
+      - -Dmaintainer-mode=false
+      - -Dbuild-documentation=false
+      - -Dbuild-demos=false
+      - -Dbuild-tests=false
+    cleanup:
+      - /lib/gdkmm-4.*
+      - /lib/gtkmm-4.*
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gtkmm/4.24/gtkmm-4.24.0.tar.xz
+        sha256: 7fd9cea356e7d3b74bf7d2a51d7e0e6763f3f9f1cddc5e77c8b0b5b7fa9d5e5a
+        x-checker-data:
+          type: gnome
+          name: gtkmm
+          stable-only: true
+          version-scheme: odd-minor-is-unstable
+
+  - name: transmission
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DENABLE_GTK=ON
+      - -DUSE_GTK_VERSION=4
+      - -DENABLE_QT=OFF
+      - -DENABLE_MAC=OFF
+      - -DENABLE_DAEMON=ON
+      - -DENABLE_UTILS=ON
+      - -DENABLE_CLI=ON
+      - -DINSTALL_WEB=ON
+      - -DENABLE_TESTS=OFF
+      - -DINSTALL_DOC=OFF
+      - -DUSE_SYSTEM_EVENT2=ON
+      - -DUSE_SYSTEM_PSL=ON
+    sources:
+      - type: archive
+        url: https://github.com/transmission/transmission/releases/download/4.1.5/transmission-4.1.5.tar.xz
+        sha256: 187b86e72850fad36d0cc29ec8a7e7983668c497c674c09247be881efe386105
+        x-checker-data:
+          type: anitya
+          project-id: 5002
+          stable-only: true
+          url-template: https://github.com/transmission/transmission/releases/download/$version/transmission-$version.tar.xz
+          is-important: true
+      - type: shell
+        commands:
+          - sed -i 's/"com\.transmissionbt\.transmission"/"com.transmissionbt.Transmission"/' CMakeLists.txt
+
+  - name: transmission-integration
+    buildsystem: simple
+    build-commands:
+      - rm -f /app/share/applications/transmission-gtk.desktop
+      - rm -f /app/share/metainfo/transmission-gtk.metainfo.xml
+      - rm -f /app/share/icons/hicolor/scalable/apps/transmission-gtk.svg
+      - rm -f /app/share/icons/hicolor/scalable/apps/transmission-gtk-devel.svg
+      - |
+        if [ -f /app/share/icons/hicolor/symbolic/apps/transmission-gtk-symbolic.svg ]; then
+          install -Dm644 /app/share/icons/hicolor/symbolic/apps/transmission-gtk-symbolic.svg \
+            /app/share/icons/hicolor/symbolic/apps/com.transmissionbt.Transmission-symbolic.svg
+          rm -f /app/share/icons/hicolor/symbolic/apps/transmission-gtk-symbolic.svg
+        fi
+      - install -Dm644 com.transmissionbt.Transmission.desktop /app/share/applications/com.transmissionbt.Transmission.desktop
+      - install -Dm644 com.transmissionbt.Transmission.metainfo.xml /app/share/metainfo/com.transmissionbt.Transmission.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.transmissionbt.Transmission.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.transmissionbt.Transmission.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - /app/bin/transmission-gtk --version
+    sources:
+      - type: file
+        path: com.transmissionbt.Transmission.desktop
+      - type: file
+        path: com.transmissionbt.Transmission.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

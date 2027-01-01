@@ -1,0 +1,39 @@
+{
+  "summary": "Affichez, retouchez et organisez vos images",
+  "description": [
+    "gThumb est un explorateur, visionneur, éditeur et gestionnaire de photos rapide et moderne conçu pour le bureau Linux. Parcourez vos dossiers de photos et de vidéos dans une interface sombre épurée, consultez les données d'appareil photo et les profils colorimétriques, et classez vos meilleurs clichés en catalogues et bibliothèques avec mots-clés et notes.",
+    "Ouvrez et convertissez un large éventail de formats d'image dont PNG, JPEG, WebP, AVIF, HEIF, JPEG XL, TIFF, GIF, SVG et les fichiers RAW d'appareil photo, tout en lisant vos vidéos locales et images animées. Les outils intégrés permettent de recadrer, redimensionner, faire pivoter, ajuster la luminosité, le contraste et la saturation, appliquer des filtres, modifier les métadonnées EXIF, IPTC et XMP, lancer des diaporamas et convertir des lots de fichiers."
+  ],
+  "captions": [
+    "Explorateur de vignettes avec arborescence des dossiers, options de tri et barre d'état de sélection",
+    "Visionneur d'image complet avec propriétés du fichier, dimensions en pixels et profil colorimétrique",
+    "Éditeur photo intégré avec réglages de couleur, filtres et outils de recadrage, redimensionnement et rotation"
+  ],
+  "releases": {
+    "4.0.4": [
+      "Prise en charge complète du chargement de tous les sous-types RAW d'appareil photo avec LibRaw.",
+      "Ajout du glisser-déposer dans les dossiers, du sélecteur de fichiers dans Enregistrer sous et de nouveaux raccourcis pour le zoom, l'aperçu et le défilement.",
+      "L'outil de recadrage mémorise désormais la grille et le dernier ratio utilisé, et le menu du visionneur ajoute le tri et l'affichage des fichiers cachés.",
+      "Correction des raccourcis clavier lorsque Verr Num est activé et meilleure stabilité de l'arborescence lors d'un changement de tri."
+    ],
+    "4.0.3": [
+      "L'explorateur et le visionneur indiquent désormais à quelles sélections appartient un fichier.",
+      "Le niveau de zoom personnalisé est conservé lors du passage à l'image suivante ou précédente.",
+      "Correction du renommage de fichiers dans les dossiers accessibles en écriture et meilleur départage lors du tri."
+    ],
+    "4.0.2": [
+      "Correction d'un blocage empêchant la fin de l'importation et restauration des vignettes manquantes lors de l'import.",
+      "Les sélections et catalogues passent désormais automatiquement à l'image suivante après la suppression du fichier courant."
+    ],
+    "4.0.1": [
+      "Ajout du filtre général de fichiers dans les préférences de l'explorateur.",
+      "Correction de plantages liés aux balises d'orientation TIFF ou aux écrans sans description de profil colorimétrique.",
+      "Correction de l'ouverture des emplacements distants depuis le gestionnaire de fichiers."
+    ],
+    "4.0": [
+      "Refonte complète avec GTK4, ajout du balayage sur pavé tactile, du pincement pour zoomer, de la lecture des PNG et WebP animés et de l'enregistrement en JPEG XL.",
+      "Ajout d'une intensité réglable pour les filtres, d'un nouvel outil Censurer pour flouter ou pixeliser et de fondus en diaporama.",
+      "Correction de l'action Imprimer dans le visionneur et rétablissement de la fenêtre de progression pendant les recherches."
+    ]
+  }
+}

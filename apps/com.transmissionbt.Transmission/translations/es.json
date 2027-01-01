@@ -1,0 +1,35 @@
+{
+  "summary": "Cliente BitTorrent rápido, sencillo y gratuito",
+  "description": [
+    "Transmission es un cliente BitTorrent rápido, ligero y de código abierto diseñado para resultar sencillo y discreto. Inicia descargas desde archivos torrent o enlaces magnet, supervisa tus transferencias activas de un vistazo y organiza los archivos con descarga selectiva y controles de prioridad.",
+    "Con una interfaz GTK4 nativa, Transmission ofrece conexiones cifradas con pares, DHT, intercambio de pares, descubrimiento local de pares, µTP, mapeo automático de puertos UPnP y NAT-PMP, horarios de límite de velocidad, listas de bloqueo, creación de torrents y una interfaz web integrada para acceso remoto."
+  ],
+  "captions": [
+    "Ventana principal en modo claro con lista de transferencias activas, filtros de estado y controles rápidos de límite de velocidad",
+    "Ventana principal en modo oscuro mostrando progreso de torrents, conteo de pares y detalles de transferencia"
+  ],
+  "releases": {
+    "4.1.5": [
+      "• Se corrigieron problemas de seguridad donde tráfico de pares manipulado o solicitudes erróneas podían provocar cierres inesperados o uso excesivo de memoria",
+      "• Se corrigió un retraso de hasta 75 segundos al iniciar el cliente GTK tras reiniciar el sistema",
+      "• Se corrigió un error por el que fallos de escritura en disco hacían que otros torrents volvieran a descargar datos sin cesar",
+      "• Se redujo el consumo de memoria al recibir datos de pares y se corrigieron cierres al ver pares o eliminar torrents"
+    ],
+    "4.1.4": [
+      "• Se corrigió el manejo de torrents con archivos de cero bytes para conservar el progreso guardado",
+      "• La lista de torrents vuelve a ordenarse y filtrarse automáticamente al renombrar carpetas o recibir metadatos de enlaces magnet",
+      "• Se corrigió la apertura de la carpeta de destino en torrents de un solo archivo guardados dentro de un directorio",
+      "• Se corrigieron los límites de velocidad por torrent para que se apliquen tanto a descargas como a subidas"
+    ],
+    "4.1.3": [
+      "• Se corrigió un fallo de seguridad en el acceso web remoto que podía filtrar el token de sesión entre orígenes",
+      "• Se corrigió un error de seguridad de memoria al gestionar conexiones con pares"
+    ],
+    "4.1.2": [
+      "• Se corrigió un cierre inesperado en el cliente GTK al activar o desactivar los límites alternativos de velocidad",
+      "• Se corrigieron descargas atascadas cerca del final y anuncios HTTP duplicados hacia rastreadores",
+      "• Se dejó de reescribir archivos de estadísticas en reposo para permitir que los discos entren en suspensión",
+      "• Se mejoró el manejo de errores al iniciar para que un torrent ilegible no impida cargar el resto"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.transfuseapp.Transfuse</id>
+  <launchable type="desktop-id">com.transfuseapp.Transfuse.desktop</launchable>
+  <name>Transfuse</name>
+  <summary>Lightweight API client for HTTP, GraphQL, gRPC, and WebSockets</summary>
+  <summary xml:lang="de">Leichtgewichtiger API-Client für HTTP, GraphQL, gRPC und WebSockets</summary>
+  <summary xml:lang="es">Cliente de API ligero para HTTP, GraphQL, gRPC y WebSockets</summary>
+  <summary xml:lang="fr">Client API léger pour HTTP, GraphQL, gRPC et WebSockets</summary>
+  <summary xml:lang="ja">HTTP・GraphQL・gRPC・WebSocket 対応の軽量 API クライアント</summary>
+  <summary xml:lang="ko">HTTP, GraphQL, gRPC, WebSocket용 경량 API 클라이언트</summary>
+  <summary xml:lang="zh-Hans">支持 HTTP、GraphQL、gRPC 与 WebSocket 的轻量 API 客户端</summary>
+  <developer id="com.transfuseapp">
+    <name>Transfuse</name>
+  </developer>
+  <url type="homepage">https://transfuseapp.com/</url>
+  <url type="help">https://transfuseapp.com/docs/</url>
+  <url type="bugtracker">https://github.com/s-kris/transfuse/issues</url>
+  <url type="vcs-browser">https://github.com/s-kris/transfuse</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Transfuse is a fast, lightweight desktop API client with no bundled web browser and no account required. Send HTTP requests, GraphQL queries, gRPC calls, WebSocket messages, and live event streams with formatted JSON, XML, HTML, raw, hex, and Base64 response views.</p>
+    <p>Import Postman, Bruno, OpenAPI, and curl collections into plain text files that work naturally with Git. Validate responses with no-code checks or scripts, organize environments and authentication, run folders or mock servers locally, and connect AI coding tools over MCP.</p>
+    <p xml:lang="de">Transfuse ist ein schneller, schlanker Desktop-API-Client ganz ohne integrierten Browser und ohne Kontozwang. Senden Sie HTTP-Anfragen, GraphQL-Abfragen, gRPC-Aufrufe, WebSocket-Nachrichten und Live-Event-Streams mit formatierter JSON-, XML-, HTML-, Rohdaten-, Hex- und Base64-Ansicht.</p>
+    <p xml:lang="de">Importieren Sie Sammlungen aus Postman, Bruno, OpenAPI und curl in einfache Textdateien, die sich nahtlos mit Git verwalten lassen. Prüfen Sie Antworten ohne Code oder mit Skripten, verwalten Sie Umgebungen und Anmeldungen, starten Sie Ordnerläufe oder lokale Mock-Server und binden Sie KI-Programmierwerkzeuge per MCP an.</p>
+    <p xml:lang="es">Transfuse es un cliente de API de escritorio rápido y ligero sin navegador integrado ni cuenta obligatoria. Envía peticiones HTTP, consultas GraphQL, llamadas gRPC, mensajes WebSocket y flujos de eventos en directo con vistas de respuesta en JSON, XML, HTML, texto sin formato, hexadecimal y Base64.</p>
+    <p xml:lang="es">Importa colecciones de Postman, Bruno, OpenAPI y curl como archivos de texto plano listos para Git. Valida respuestas con comprobaciones sin código o scripts, organiza entornos y credenciales, ejecuta carpetas o servidores mock locales y conecta herramientas de programación con IA mediante MCP.</p>
+    <p xml:lang="fr">Transfuse est un client API de bureau rapide et léger, sans navigateur intégré et sans compte requis. Envoyez des requêtes HTTP, des requêtes GraphQL, des appels gRPC, des messages WebSocket et des flux d'événements en direct avec affichage formaté en JSON, XML, HTML, texte brut, hexadécimal et Base64.</p>
+    <p xml:lang="fr">Importez vos collections Postman, Bruno, OpenAPI et curl dans de simples fichiers texte prêts pour Git. Vérifiez vos réponses sans code ou avec des scripts, gérez vos environnements et méthodes d'authentification, lancez des dossiers ou des serveurs simulés en local et connectez vos outils de développement IA via MCP.</p>
+    <p xml:lang="ja">Transfuse は、ブラウザエンジンを同梱せずアカウント不要で使える高速・軽量なデスクトップ API クライアントです。HTTP リクエスト、GraphQL クエリ、gRPC 呼び出し、WebSocket メッセージ、イベントストリームの送受信に対応し、JSON・XML・HTML・Raw・Hex・Base64 形式でレスポンスを確認できます。</p>
+    <p xml:lang="ja">Postman・Bruno・OpenAPI・curl のコレクションを Git で管理しやすいプレーンテキストとしてインポートできます。ノーコードチェックやスクリプトによる応答検証、環境変数や認証設定、フォルダ一括実行やローカルモックサーバー、MCP 経由の AI コーディングツール連携にも対応します。</p>
+    <p xml:lang="ko">Transfuse는 내장 브라우저와 계정 없이 바로 사용할 수 있는 빠르고 가벼운 데스크톱 API 클라이언트입니다. HTTP 요청, GraphQL 쿼리, gRPC 호출, WebSocket 메시지, 실시간 이벤트 스트림을 보내고 JSON, XML, HTML, 원문, 16진수, Base64 형식으로 응답을 확인할 수 있습니다.</p>
+    <p xml:lang="ko">Postman, Bruno, OpenAPI, curl 컬렉션을 Git과 자연스럽게 어울리는 일반 텍스트 파일로 가져올 수 있습니다. 노코드 검사나 스크립트로 응답을 검증하고, 환경과 인증을 관리하며, 폴더 일괄 실행과 로컬 목 서버, MCP를 통한 AI 코딩 도구 연동을 지원합니다.</p>
+    <p xml:lang="zh-Hans">Transfuse 是一款无需内置浏览器、无需登录账号的轻量级桌面 API 客户端。支持发送 HTTP 请求、GraphQL 查询、gRPC 调用、WebSocket 消息与实时事件流，并提供格式化 JSON、XML、HTML、原始文本、十六进制与 Base64 响应视图。</p>
+    <p xml:lang="zh-Hans">可将 Postman、Bruno、OpenAPI 与 curl 集合导入为便于 Git 管理的纯文本文件。支持无代码断言或脚本验证响应、管理环境与鉴权、批量运行目录与本地模拟服务器，并可通过 MCP 与 AI 编程工具协作。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>Network</category>
+  </categories>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transfuseapp.Transfuse/screenshots/01-workspace-dark.png</image>
+      <caption>Send requests and inspect formatted JSON responses in dark mode</caption>
+      <caption xml:lang="de">Anfragen senden und formatierte JSON-Antworten im dunklen Design prüfen</caption>
+      <caption xml:lang="es">Envía peticiones e inspecciona respuestas JSON formateadas en modo oscuro</caption>
+      <caption xml:lang="fr">Envoyez des requêtes et inspectez les réponses JSON formatées en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでリクエストを送信し、整形された JSON レスポンスを確認</caption>
+      <caption xml:lang="ko">다크 모드에서 요청을 보내고 정리된 JSON 응답을 확인하는 화면</caption>
+      <caption xml:lang="zh-Hans">在深色模式下发送请求并查看格式化 JSON 响应</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transfuseapp.Transfuse/screenshots/02-workspace-light.png</image>
+      <caption>Clean three-pane API workspace in light mode</caption>
+      <caption xml:lang="de">Übersichtlicher dreispaltiger API-Arbeitsbereich im hellen Design</caption>
+      <caption xml:lang="es">Espacio de trabajo limpio de tres paneles en modo claro</caption>
+      <caption xml:lang="fr">Espace de travail API épuré à trois panneaux en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのすっきりとした 3 ペイン API ワークスペース</caption>
+      <caption xml:lang="ko">라이트 모드의 깔끔한 3단 API 작업 공간</caption>
+      <caption xml:lang="zh-Hans">浅色模式下清晰简洁的三栏 API 工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transfuseapp.Transfuse/screenshots/03-checks-dark.png</image>
+      <caption>Validate response status, JSON fields, and timing with no-code checks</caption>
+      <caption xml:lang="de">Antwortstatus, JSON-Felder und Laufzeiten ohne Code überprüfen</caption>
+      <caption xml:lang="es">Valida códigos de estado, campos JSON y tiempos de respuesta sin escribir código</caption>
+      <caption xml:lang="fr">Validez les codes de statut, les champs JSON et les temps de réponse sans écrire de code</caption>
+      <caption xml:lang="ja">ステータス・JSON フィールド・応答時間をノーコードチェックで検証</caption>
+      <caption xml:lang="ko">코드 없이 응답 상태, JSON 필드, 응답 시간을 검증하는 검사 탭</caption>
+      <caption xml:lang="zh-Hans">使用无代码检查验证响应状态、JSON 字段与耗时</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.transfuseapp.Transfuse/screenshots/04-grpc-dark.png</image>
+      <caption>Call gRPC methods and inspect structured replies in the same window</caption>
+      <caption xml:lang="de">gRPC-Methoden direkt im selben Fenster aufrufen und strukturierte Antworten lesen</caption>
+      <caption xml:lang="es">Llama a métodos gRPC y revisa respuestas estructuradas en la misma ventana</caption>
+      <caption xml:lang="fr">Appelez des méthodes gRPC et consultez les réponses structurées dans la même fenêtre</caption>
+      <caption xml:lang="ja">同じウィンドウ内で gRPC メソッドを呼び出し、構造化された応答を確認</caption>
+      <caption xml:lang="ko">같은 창에서 gRPC 메서드를 호출하고 구조화된 응답을 확인하는 화면</caption>
+      <caption xml:lang="zh-Hans">在同一窗口中调用 gRPC 方法并查看结构化返回结果</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.34.0" date="2027-01-01">
+      <url>https://github.com/s-kris/transfuse/releases/tag/v0.34.0</url>
+      <description>
+        <ul>
+          <li>Hardened shared client certificate imports so certificates only apply to hosts referenced in the shared file, with IPv6 host support</li>
+          <li xml:lang="de">Geteilte Client-Zertifikate werden beim Import jetzt nur noch für Hosts übernommen, die in der geteilten Datei vorkommen, inklusive Unterstützung für IPv6-Hosts</li>
+          <li xml:lang="es">Se reforzó la importación de certificados de cliente compartidos para aplicarlos solo a los hosts presentes en el archivo, con soporte para hosts IPv6</li>
+          <li xml:lang="fr">Import des certificats clients partagés renforcé pour ne s'appliquer qu'aux hôtes présents dans le fichier partagé, avec prise en charge des hôtes IPv6</li>
+          <li xml:lang="ja">共有ファイル内のクライアント証明書について、ファイル内で参照されているホストにのみインポートするよう強化し、IPv6 ホストにも対応</li>
+          <li xml:lang="ko">공유 파일의 클라이언트 인증서가 파일에 포함된 호스트에만 적용되도록 가져오기를 강화하고 IPv6 호스트를 지원했습니다</li>
+          <li xml:lang="zh-Hans">加强了共享文件中客户端证书的导入校验，仅对文件中引用的主机生效，并支持共享 IPv6 主机证书</li>
+          <li>Client certificates without a port now match every port on their host while rejecting malformed port values</li>
+          <li xml:lang="de">Client-Zertifikate ohne Port gelten nun für alle Ports des jeweiligen Hosts, während ungültige Portangaben abgewiesen werden</li>
+          <li xml:lang="es">Los certificados de cliente sin puerto ahora se aplican a todos los puertos de su host y rechazan puertos mal formados</li>
+          <li xml:lang="fr">Les certificats clients sans numéro de port s'appliquent désormais à tous les ports de leur hôte tout en refusant les ports mal formés</li>
+          <li xml:lang="ja">ポート指定のないクライアント証明書が対象ホストのすべてのポートに適用されるようになり、不正なポート指定を拒否するよう改善</li>
+          <li xml:lang="ko">포트가 없는 클라이언트 인증서가 해당 호스트의 모든 포트에 적용되도록 개선하고 잘못된 포트 형식은 거부합니다</li>
+          <li xml:lang="zh-Hans">未指定端口的客户端证书现可匹配该主机的所有端口，同时拒绝格式错误的端口配置</li>
+          <li>Fixed saving cookie preference changes when turning off or clearing cookies as a request finishes</li>
+          <li xml:lang="de">Problem behoben, bei dem das Deaktivieren oder Löschen von Cookies direkt beim Abschluss einer Anfrage nicht zuverlässig gespeichert wurde</li>
+          <li xml:lang="es">Se corrigió el guardado al desactivar o borrar cookies justo cuando termina una petición</li>
+          <li xml:lang="fr">Correction de l'enregistrement lorsque les cookies sont désactivés ou effacés au moment où une requête se termine</li>
+          <li xml:lang="ja">リクエスト完了と同時に Cookie を無効化または消去した際、設定が保存されない不具合を修正</li>
+          <li xml:lang="ko">요청이 끝나는 시점에 쿠키를 끄거나 지울 때 변경 사항이 저장되지 않던 문제를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复了在请求结束瞬间关闭或清除 Cookie 时设置无法可靠保存的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.33.0" date="2027-01-01">
+      <url>https://github.com/s-kris/transfuse/releases/tag/v0.33.0</url>
+      <description>
+        <ul>
+          <li>Passwords containing a question mark in request URLs are now kept private during import and hidden from shared files and AI tools</li>
+          <li>Fixed crashes when importing Bruno collections or OpenAPI files with malformed YAML escape sequences</li>
+          <li>Improved OAuth 2.0 sign-in for URLs containing fragments and unusual token expiration values</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.32.0" date="2027-01-01">
+      <url>https://github.com/s-kris/transfuse/releases/tag/v0.32.0</url>
+      <description>
+        <ul>
+          <li>Added side-by-side reply comparison by pinning a response and highlighting changed JSON lines after resending</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.31.0" date="2027-01-01">
+      <url>https://github.com/s-kris/transfuse/releases/tag/v0.31.0</url>
+      <description>
+        <ul>
+          <li>Added the request Runner to reorder requests, repeat runs, and export results as JUnit or JSON</li>
+          <li>Added script controls to skip requests or choose the next request in a run</li>
+          <li>Expanded no-code response checks with list matching, numeric checks, empty checks, and item counts</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.30.1" date="2027-01-01">
+      <url>https://github.com/s-kris/transfuse/releases/tag/v0.30.1</url>
+      <description>
+        <ul>
+          <li>Automatically reloads requests and variables changed outside the app and prompts on conflicts instead of overwriting edits</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

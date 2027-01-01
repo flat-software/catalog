@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.isocast.Isocast</id>
+  <launchable type="desktop-id">dev.isocast.Isocast.desktop</launchable>
+  <name>Isocast</name>
+  <summary>Screen and camera recorder with built-in per-source ISO recording</summary>
+  <summary xml:lang="de">Bildschirm- und Kamerarekorder mit integrierter ISO-Einzelaufnahme pro Quelle</summary>
+  <summary xml:lang="es">Grabador de pantalla y cámara con grabación ISO integrada para cada fuente</summary>
+  <summary xml:lang="fr">Enregistreur d'écran et de caméra avec enregistrement ISO par source intégré</summary>
+  <summary xml:lang="ja">ソースごとの個別 ISO 録画を備えた画面・カメラ録画スタジオ</summary>
+  <summary xml:lang="ko">소스별 개별 ISO 녹화가 내장된 화면 및 카메라 녹화 스튜디오</summary>
+  <summary xml:lang="zh-Hans">内置单源独立 ISO 录制的屏幕与摄像头录制工作室</summary>
+  <developer id="dev.isocast">
+    <name>Anomaly</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#F4E6DD</color>
+    <color type="primary" scheme_preference="dark">#B4683F</color>
+  </branding>
+  <url type="homepage">https://isocast.com</url>
+  <url type="bugtracker">https://github.com/anomalyco/isocast/issues</url>
+  <url type="help">https://github.com/anomalyco/isocast/blob/main/docs/getting-started.md</url>
+  <url type="vcs-browser">https://github.com/anomalyco/isocast</url>
+  <project_license>Apache-2.0 OR MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Isocast is a free, open-source video recording and live streaming studio built in Rust. Compose scenes from displays, application windows, webcams, media files, text, browser sources, and shape masks, and record both your switched program output and every individual source as its own synchronized full-quality ISO file.</p>
+    <p>Export takes straight to Final Cut Pro, Premiere Pro, or DaVinci Resolve with every camera angle and audio track lined up on one clock without re-encoding. Isocast also includes Studio Mode, Multiview with tally borders, simultaneous vertical and square canvases, a multi-track audio mixer with VST3 effects, OBS scene collection import, setup version history with undo, and full control from the command line or AI agents over MCP.</p>
+    <p xml:lang="de">Isocast ist ein kostenloses Open-Source-Studio für Videoaufnahmen und Livestreams, entwickelt in Rust. Stelle Szenen aus Bildschirmen, Anwendungsfenstern, Webcams, Mediendateien, Text, Browserquellen und Formmasken zusammen und nimm sowohl dein geschnittenes Programmsignal als auch jede einzelne Quelle synchronisiert als eigene ISO-Datei in voller Qualität auf.</p>
+    <p xml:lang="de">Exportiere Aufnahmen ohne Neukodierung direkt für Final Cut Pro, Premiere Pro oder DaVinci Resolve, sodass jede Kameraperspektive und jede Tonspur auf einer gemeinsamen Zeitachse anliegt. Isocast bietet außerdem einen Studio-Modus, Multiview mit Tally-Rahmen, gleichzeitige Hochformat- und Quadrat-Leinwände, einen mehrspurigen Audiomixer mit VST3-Effekten, Import von OBS-Szenensammlungen, Versionsverlauf mit Rückgängig-Funktion sowie vollständige Steuerung per Befehlszeile oder KI-Agenten über MCP.</p>
+    <p xml:lang="es">Isocast es un estudio gratuito y de código abierto para grabación de video y transmisión en vivo, desarrollado en Rust. Crea escenas con pantallas, ventanas de aplicaciones, cámaras web, archivos multimedia, texto, fuentes de navegador y máscaras de forma, y graba tanto la salida de programa como cada fuente por separado en su propio archivo ISO sincronizado a máxima calidad.</p>
+    <p xml:lang="es">Exporta tus tomas directamente a Final Cut Pro, Premiere Pro o DaVinci Resolve con cada ángulo de cámara y cada pista de audio alineados sobre un mismo reloj, sin recodificar nada. Isocast incluye además Modo Estudio, Multivista con bordes tally, lienzos simultáneos en vertical y cuadrado, mezclador multipista con efectos VST3, importación de colecciones de escenas de OBS, historial de versiones con deshacer y control completo desde la línea de comandos o agentes de IA mediante MCP.</p>
+    <p xml:lang="fr">Isocast est un studio gratuit et open source d'enregistrement vidéo et de diffusion en direct écrit en Rust. Assemblez des scènes avec des écrans, des fenêtres d'applications, des webcams, des fichiers multimédias, du texte, des sources navigateur et des masques de forme, tout en enregistrant votre programme commuté ainsi que chaque source individuellement dans son propre fichier ISO synchronisé en pleine qualité.</p>
+    <p xml:lang="fr">Exportez vos prises directement vers Final Cut Pro, Premiere Pro ou DaVinci Resolve avec chaque angle de caméra et chaque piste audio parfaitement calés sur la même horloge, sans aucun réencodage. Isocast propose aussi un mode Studio, une vue multiple avec bordures tally, des canevas verticaux et carrés simultanés, une table de mixage multipiste avec effets VST3, l'import de collections de scènes OBS, un historique de versions avec annulation et un contrôle complet en ligne de commande ou via des agents IA en MCP.</p>
+    <p xml:lang="ja">Isocast は Rust で構築された無料オープンソースの動画録画・ライブ配信スタジオです。画面、アプリケーションウィンドウ、ウェブカメラ、メディアファイル、テキスト、ブラウザソース、シェイプマスクを組み合わせてシーンを作成し、切り替えたプログラム映像と同時に各ソースをフル画質の独立した ISO ファイルとして同期録画できます。</p>
+    <p xml:lang="ja">録画したテイクは再エンコードなしで Final Cut Pro、Premiere Pro、DaVinci Resolve へ直接書き出せ、すべてのカメラアングルと音声トラックが同じタイムライン上に揃います。スタジオモード、タリー表示付きマルチビュー、縦型や正方形キャンバスの同時運用、VST3 エフェクト対応のマルチトラック音声ミキサー、OBS シーンコレクションのインポート、取り消し可能な設定履歴、コマンドラインや MCP 経由の AI エージェント操作も備えています。</p>
+    <p xml:lang="ko">Isocast는 Rust로 제작된 무료 오픈소스 동영상 녹화 및 라이브 스트리밍 스튜디오입니다. 디스플레이, 앱 창, 웹캠, 미디어 파일, 텍스트, 브라우저 소스, 도형 마스크로 장면을 구성하고, 전환된 프로그램 출력과 함께 각 소스를 원본 화질의 동기화된 개별 ISO 파일로 동시에 녹화할 수 있습니다.</p>
+    <p xml:lang="ko">녹화한 테이크를 재인코딩 없이 Final Cut Pro, Premiere Pro, DaVinci Resolve로 바로 내보내 모든 카메라 앵글과 오디오 트랙을 하나의 타임라인에 정확히 맞출 수 있습니다. 스튜디오 모드, 탈리 표시가 포함된 멀티뷰, 동시 세로 및 정사각형 캔버스, VST3 이펙트를 지원하는 멀티트랙 오디오 믹서, OBS 장면 모음 가져오기, 되돌리기 가능한 설정 기록, 명령줄 및 MCP 기반 AI 에이전트 제어도 제공합니다.</p>
+    <p xml:lang="zh-Hans">Isocast 是一款使用 Rust 构建的免费开源视频录制与直播推流工作室。你可以自由组合显示器、应用窗口、摄像头、媒体文件、文字、浏览器源和形状遮罩来编排场景，并在录制主节目画面的同时，将每一个独立源按统一时钟同步保存为无损质量的单源 ISO 文件。</p>
+    <p xml:lang="zh-Hans">无需重新编码即可将录制片段直接导出到 Final Cut Pro、Premiere Pro 或 DaVinci Resolve，所有机位和音轨都会自动对齐到同一时间轴。Isocast 还内置工作室模式、带信号灯边框的多视图、同时运行的竖屏与方形画布、支持 VST3 效果器的多轨音频混音器、OBS 场景集合导入、可撤销的配置版本历史，以及命令行和基于 MCP 的 AI 代理控制。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.isocast.Isocast/screenshots/01-workspace.png</image>
+      <caption>Main recording workspace with scenes, per-source ISO badges, live audio mixer, and broadcast controls</caption>
+      <caption xml:lang="de">Hauptarbeitsbereich für Aufnahmen mit Szenen, ISO-Kennzeichnungen pro Quelle, Live-Audiomixer und Sendesteuerung</caption>
+      <caption xml:lang="es">Espacio principal de grabación con escenas, insignias ISO por fuente, mezclador de audio en vivo y controles de emisión</caption>
+      <caption xml:lang="fr">Espace principal d'enregistrement avec scènes, badges ISO par source, table de mixage audio en direct et commandes de diffusion</caption>
+      <caption xml:lang="ja">シーン、各ソースの ISO バッジ、ライブ音声ミキサー、配信コントロールを備えたメイン録画画面</caption>
+      <caption xml:lang="ko">장면, 소스별 ISO 배지, 실시간 오디오 믹서, 방송 제어 패널이 배치된 기본 녹화 작업 공간</caption>
+      <caption xml:lang="zh-Hans">包含场景列表、单源 ISO 标识、实时音频混音器与推流控制的主录制工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.isocast.Isocast/screenshots/02-studio-mode.png</image>
+      <caption>Studio Mode with side-by-side Preview and Program monitors and quick scene transitions</caption>
+      <caption xml:lang="de">Studio-Modus mit nebeneinanderliegender Vorschau- und Programmansicht sowie schnellen Szenenübergängen</caption>
+      <caption xml:lang="es">Modo Estudio con monitores de Vista previa y Programa lado a lado y transiciones rápidas de escena</caption>
+      <caption xml:lang="fr">Mode Studio avec moniteurs Aperçu et Programme côte à côte et transitions rapides entre scènes</caption>
+      <caption xml:lang="ja">プレビューとプログラムを並べて確認し素早く切り替えられるスタジオモード</caption>
+      <caption xml:lang="ko">미리보기와 프로그램 모니터를 나란히 보며 빠르게 전환할 수 있는 스튜디오 모드</caption>
+      <caption xml:lang="zh-Hans">并排展示预览与节目监视器并支持快速场景切换的工作室模式</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.isocast.Isocast/screenshots/03-multiview.png</image>
+      <caption>Multiview display showing Preview, Program, and live scene tiles with tally indicators</caption>
+      <caption xml:lang="de">Multiview-Ansicht mit Vorschau, Programm und Live-Szenenkacheln samt Tally-Markierungen</caption>
+      <caption xml:lang="es">Vista múltiple con Vista previa, Programa y mosaicos de escenas activas con indicadores tally</caption>
+      <caption xml:lang="fr">Affichage Multivue regroupant l'Aperçu, le Programme et les vignettes de scènes en direct avec repères tally</caption>
+      <caption xml:lang="ja">プレビュー、プログラム、各ライブシーンをタリー枠付きで一覧監視できるマルチビュー画面</caption>
+      <caption xml:lang="ko">미리보기, 프로그램, 라이브 장면 타일을 탈리 테두리와 함께 확인하는 멀티뷰 화면</caption>
+      <caption xml:lang="zh-Hans">同时呈现预览、节目与多个实时场景缩略图并带信号灯提示的多视图界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.isocast.Isocast/screenshots/04-vertical-canvas.png</image>
+      <caption>Simultaneous widescreen and vertical canvases for recording or streaming to multiple platforms at once</caption>
+      <caption xml:lang="de">Gleichzeitige Breitbild- und Hochformat-Leinwände für Aufnahmen oder Streams auf mehreren Plattformen</caption>
+      <caption xml:lang="es">Lienzos panorámico y vertical simultáneos para grabar o transmitir en varias plataformas a la vez</caption>
+      <caption xml:lang="fr">Canevas grand écran et vertical simultanés pour enregistrer ou diffuser sur plusieurs plateformes en même temps</caption>
+      <caption xml:lang="ja">複数プラットフォーム向けに横長と縦型キャンバスを同時に運用できる録画・配信レイアウト</caption>
+      <caption xml:lang="ko">여러 플랫폼에 동시에 녹화하거나 송출할 수 있는 와이드스크린 및 세로형 동시 캔버스</caption>
+      <caption xml:lang="zh-Hans">支持横屏与竖屏画布同步运行的多平台录制与直播布局</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Recorder</category>
+  </categories>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <supports>
+    <internet>offline-only</internet>
+  </supports>
+  <provides>
+    <binary>isocast-ui</binary>
+    <binary>isocast</binary>
+  </provides>
+  <releases>
+    <release version="0.0.19" date="2026-12-31">
+      <url>https://github.com/anomalyco/isocast/releases/tag/v0.0.19</url>
+      <description>
+        <ul>
+          <li>Added out-of-process VST3 audio effect plugin support on audio sources, including sidechain routing, parameter editing, and plugin editor windows</li>
+          <li xml:lang="de">Ausgelagerte Unterstützung für VST3-Audioeffekte auf Audioquellen samt Sidechain-Routing, Parameterbearbeitung und Plugin-Fenstern hinzugefügt</li>
+          <li xml:lang="es">Se añadió soporte fuera de proceso para efectos de audio VST3 en fuentes de audio, con enrutamiento sidechain, edición de parámetros y ventanas de complementos</li>
+          <li xml:lang="fr">Ajout de la prise en charge hors processus des effets audio VST3 sur les sources audio, incluant le routage sidechain, l'édition des paramètres et les fenêtres de greffons</li>
+          <li xml:lang="ja">サイドチェーンルーティング、パラメータ編集、プラグインエディタ画面を含む、音声ソースでのプロセス分離型 VST3 エフェクトに対応</li>
+          <li xml:lang="ko">사이드체인 라우팅, 파라미터 편집, 플러그인 편집기 창을 포함해 오디오 소스에서 프로세스 분리형 VST3 오디오 이펙트 플러그인 지원을 추가했습니다</li>
+          <li xml:lang="zh-Hans">为音频源新增进程隔离的原生 VST3 音频效果插件支持，涵盖侧链路由、参数调节与插件界面窗口</li>
+          <li>Added the ability to turn a camera off without removing its source from a scene, plus configurable frame rates for projectors</li>
+          <li xml:lang="de">Möglichkeit ergänzt, eine Kamera auszuschalten, ohne ihre Quelle aus einer Szene zu entfernen, sowie konfigurierbare Bildraten für Projektoren</li>
+          <li xml:lang="es">Se añadió la opción de apagar una cámara sin quitar su fuente de la escena y una frecuencia de fotogramas configurable para proyectores</li>
+          <li xml:lang="fr">Possibilité d'éteindre une caméra sans supprimer sa source d'une scène et réglage de la cadence d'images des projecteurs</li>
+          <li xml:lang="ja">シーンからソースを削除せずにカメラをオフにできる機能と、プロジェクタのフレームレート設定を追加</li>
+          <li xml:lang="ko">장면에서 소스를 제거하지 않고 카메라만 끌 수 있는 기능과 프로젝터 프레임 속도 설정을 추가했습니다</li>
+          <li xml:lang="zh-Hans">支持在不从场景中移除源的情况下关闭摄像头，并为投影器新增可配置帧率选项</li>
+          <li>Added a preview maximum width setting on Linux and improved PipeWire screen capture fallback with NVIDIA DMA-BUF support</li>
+          <li xml:lang="de">Maximale Vorschaubreite unter Linux hinzugefügt und PipeWire-Bildschirmaufnahme-Fallback samt NVIDIA-DMA-BUF-Unterstützung verbessert</li>
+          <li xml:lang="es">Se incorporó un ajuste de ancho máximo de vista previa en Linux y se mejoró el respaldo de captura de pantalla con PipeWire junto con soporte DMA-BUF en NVIDIA</li>
+          <li xml:lang="fr">Ajout d'un réglage de largeur maximale d'aperçu sur Linux et amélioration du basculement PipeWire de capture d'écran avec prise en charge DMA-BUF NVIDIA</li>
+          <li xml:lang="ja">Linux 向けにプレビュー最大幅設定を追加し、NVIDIA DMA-BUF 対応を含む PipeWire 画面キャプチャのフォールバックを改善</li>
+          <li xml:lang="ko">Linux용 미리보기 최대 너비 설정을 추가하고 NVIDIA DMA-BUF 지원과 함께 PipeWire 화면 캡처 폴백을 개선했습니다</li>
+          <li xml:lang="zh-Hans">为 Linux 新增预览最大宽度设置，并改进了 PipeWire 屏幕采集回退与 NVIDIA DMA-BUF 支持</li>
+          <li>Improved ISO audio reconnection, media loop prefetching, global hotkey recovery, and status bar readability</li>
+          <li xml:lang="de">Wiederverbindung von ISO-Audio, Medien-Loop-Vorabladen, Wiederherstellung globaler Tastenkürzel und Lesbarkeit der Statusleiste verbessert</li>
+          <li xml:lang="es">Se mejoraron la reconexión de audio ISO, la precarga de bucles multimedia, la recuperación de atajos globales y la legibilidad de la barra de estado</li>
+          <li xml:lang="fr">Amélioration de la reconnexion audio ISO, du préchargement des boucles multimédias, de la reprise des raccourcis globaux et de la lisibilité de la barre d'état</li>
+          <li xml:lang="ja">ISO 音声の再接続、メディアループの先読み、グローバルホットキーの復帰、ステータスバーの視認性を改善</li>
+          <li xml:lang="ko">ISO 오디오 재연결, 미디어 반복 미리 불러오기, 전역 단축키 복구 및 상태 표시줄 가독성을 개선했습니다</li>
+          <li xml:lang="zh-Hans">优化了 ISO 音频重连、媒体循环预加载、全局快捷键恢复以及状态栏文字显示</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.0.18" date="2026-12-28">
+      <url>https://github.com/anomalyco/isocast/releases/tag/v0.0.18</url>
+      <description>
+        <ul>
+          <li>Reduced notification noise when starting or splitting recordings and during isolated dropped frames</li>
+          <li xml:lang="de">Benachrichtigungen beim Starten oder Teilen von Aufnahmen sowie bei einzelnen übersprungenen Bildern reduziert</li>
+          <li xml:lang="es">Se redujeron las notificaciones al iniciar o dividir grabaciones y ante fotogramas perdidos aislados</li>
+          <li xml:lang="fr">Réduction des notifications lors du démarrage ou du découpage d'un enregistrement et en cas d'images perdues isolées</li>
+          <li xml:lang="ja">録画の開始や分割時、および単発のフレームドロップ時に表示される通知ノイズを削減</li>
+          <li xml:lang="ko">녹화 시작이나 분할 시 및 간헐적인 단일 프레임 드롭 상황에서 표시되는 불필요한 알림을 줄였습니다</li>
+          <li xml:lang="zh-Hans">减少开始或分段录制以及偶发单帧丢帧时的干扰弹窗提示</li>
+          <li>Improved muted microphone alerts so they stay quiet when another active microphone is already capturing your voice</li>
+          <li xml:lang="de">Hinweise für stummgeschaltete Mikrofone unterdrückt, wenn ein anderes aktives Mikrofon bereits deine Stimme aufnimmt</li>
+          <li xml:lang="es">Se mejoraron las alertas de micrófono silenciado para que no aparezcan cuando otro micrófono activo ya está captando tu voz</li>
+          <li xml:lang="fr">Amélioration des alertes de micro coupé afin qu'elles restent discrètes lorsqu'un autre microphone actif capte déjà votre voix</li>
+          <li xml:lang="ja">別の有効なマイクがすでに音声を拾っている場合は、ミュート中マイクの警告を抑えるよう改善</li>
+          <li xml:lang="ko">다른 활성 마이크가 이미 음성을 녹음 중일 때는 음소거 마이크 경고가 울리지 않도록 개선했습니다</li>
+          <li xml:lang="zh-Hans">优化静音麦克风提醒，当其他处于活动状态的麦克风正在拾音时不再重复提示</li>
+          <li>Prevented failed or unpicked sources from subscribing to preview feeds when opening Properties</li>
+          <li xml:lang="de">Verhindert, dass fehlgeschlagene oder nicht ausgewählte Quellen beim Öffnen der Eigenschaften Vorschaustreams abonnieren</li>
+          <li xml:lang="es">Se evitó que fuentes con error o sin seleccionar se suscriban a vistas previas al abrir Propiedades</li>
+          <li xml:lang="fr">Suppression des abonnements d'aperçu inutiles lors de l'ouverture des propriétés d'une source en erreur ou non sélectionnée</li>
+          <li xml:lang="ja">エラー状態や未選択ソースのプロパティを開いた際に不要なプレビュー購読を行わないよう修正</li>
+          <li xml:lang="ko">오류가 발생한 소스나 아직 선택되지 않은 소스의 속성을 열 때 미리보기 피드를 구독하지 않도록 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复打开失败源或未选定源的属性窗口时多余订阅预览流的问题</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.0.17" date="2026-12-26">
+      <url>https://github.com/anomalyco/isocast/releases/tag/v0.0.17</url>
+      <description>
+        <ul>
+          <li>Decoupled main recordings, individual ISO source files, and window previews so they no longer block each other under heavy system load</li>
+          <li xml:lang="de">Hauptaufnahme, einzelne ISO-Quelldateien und Fenstervorschauen voneinander entkoppelt, damit sie sich unter hoher Systemlast nicht mehr gegenseitig blockieren</li>
+          <li xml:lang="es">Se desacoplaron la grabación principal, los archivos ISO individuales y las vistas previas de ventana para que no se bloqueen entre sí bajo carga intensa</li>
+          <li xml:lang="fr">Découplage de l'enregistrement principal, des fichiers ISO individuels et des aperçus de fenêtre afin qu'ils ne se bloquent plus sous forte charge</li>
+          <li xml:lang="ja">メイン録画、各 ISO ソースファイル、ウィンドウプレビューを分離し、高負荷時でも互いに処理を妨げないよう改善</li>
+          <li xml:lang="ko">기본 녹화, 개별 ISO 소스 파일, 창 미리보기를 분리해 시스템 부하가 높을 때도 서로를 지연시키지 않도록 개선했습니다</li>
+          <li xml:lang="zh-Hans">解耦主录制、独立 ISO 源文件与窗口预览流程，高负载下不再互相阻塞</li>
+          <li>Improved frame pacing and responsiveness during multi-track recording sessions</li>
+          <li xml:lang="de">Bildtaktung und Reaktionsfähigkeit bei mehrspurigen Aufnahmesitzungen verbessert</li>
+          <li xml:lang="es">Se mejoraron la estabilidad de fotogramas y la fluidez en sesiones de grabación multipista</li>
+          <li xml:lang="fr">Amélioration de la régularité des images et de la réactivité pendant les enregistrements multipistes</li>
+          <li xml:lang="ja">マルチトラック録画中のフレーム安定性と応答性を向上</li>
+          <li xml:lang="ko">멀티트랙 녹화 중 프레임 안정성과 응답성을 높였습니다</li>
+          <li xml:lang="zh-Hans">提升多轨同步录制时的帧率稳定性与界面响应速度</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.0.16" date="2026-12-23">
+      <url>https://github.com/anomalyco/isocast/releases/tag/v0.0.16</url>
+      <description>
+        <ul>
+          <li>Added direct on-canvas editing for shape masks by double-clicking a masked source to drag, move, or rotate its handles</li>
+          <li xml:lang="de">Direkte Bearbeitung von Formmasken auf der Leinwand per Doppelklick zum Ziehen, Verschieben und Drehen hinzugefügt</li>
+          <li xml:lang="es">Se añadió edición directa de máscaras de forma sobre el lienzo haciendo doble clic para arrastrar, mover o girar sus controles</li>
+          <li xml:lang="fr">Ajout de l'édition directe des masques de forme sur le canevas en double-cliquant pour déplacer, redimensionner ou faire pivoter les poignées</li>
+          <li xml:lang="ja">マスク付きソースをダブルクリックしてキャンバス上で直接移動や回転ができるシェイプマスク編集を追加</li>
+          <li xml:lang="ko">마스크가 적용된 소스를 더블 클릭해 캔버스에서 직접 크기 조절, 이동, 회전을 할 수 있는 도형 마스크 편집 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">支持双击带形状遮罩的源并在画布上直接拖拽、移动和旋转控制柄</li>
+          <li>Reduced idle window overhead when the app is stationary or hidden</li>
+          <li xml:lang="de">Leerlaufverbrauch des Fensters im Ruhezustand oder im ausgeblendeten Zustand verringert</li>
+          <li xml:lang="es">Se redujo el consumo de la ventana cuando permanece inactiva u oculta</li>
+          <li xml:lang="fr">Réduction de la charge au repos lorsque la fenêtre est immobile ou masquée</li>
+          <li xml:lang="ja">ウィンドウが静止または非表示のときの待機負荷を軽減</li>
+          <li xml:lang="ko">창이 멈춰 있거나 숨겨져 있을 때의 유휴 리소스 사용량을 줄였습니다</li>
+          <li xml:lang="zh-Hans">降低窗口静止或隐藏时的后台资源占用</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">direct-camera-v4l2,secret-service-keyring,videos-folder-access</value>
+  </custom>
+</component>

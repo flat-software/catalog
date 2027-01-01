@@ -22,4 +22,8 @@ if [ -f "${XDG_CONFIG_HOME}/slack-flags.conf" ]; then
   done < "${XDG_CONFIG_HOME}/slack-flags.conf"
 fi
 
+if [ -x /app/electron/electron ]; then
+  exec zypak-wrapper /app/electron/electron -s "${EXTRA_ARGS[@]}" "${USER_FLAGS[@]}" "$@"
+fi
+
 exec zypak-wrapper /app/extra/slack/slack -s "${EXTRA_ARGS[@]}" "${USER_FLAGS[@]}" "$@"

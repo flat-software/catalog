@@ -1,0 +1,35 @@
+{
+  "summary": "Client BitTorrent rapide, simple et gratuit",
+  "description": [
+    "Transmission est un client BitTorrent rapide, léger et open source pensé pour rester simple et discret. Lancez vos téléchargements depuis des fichiers torrent ou des liens magnet, suivez vos transferts actifs en un coup d'œil et organisez vos fichiers grâce au téléchargement sélectif et aux priorités.",
+    "Doté d'une interface GTK4 native, Transmission prend en charge le chiffrement des connexions entre pairs, le DHT, l'échange de pairs, la découverte locale, µTP, la redirection automatique des ports UPnP et NAT-PMP, les plages de limitation de débit, les listes de blocage, la création de torrents et une interface web intégrée pour le contrôle à distance."
+  ],
+  "captions": [
+    "Fenêtre principale en mode clair avec liste des transferts actifs, filtres d'état et réglages rapides de limitation de débit",
+    "Fenêtre principale en mode sombre affichant la progression des torrents, le nombre de pairs et les détails de transfert"
+  ],
+  "releases": {
+    "4.1.5": [
+      "• Correction de failles de sécurité où du trafic pair malveillant ou des requêtes malformées pouvaient provoquer des plantages ou une consommation excessive de mémoire",
+      "• Correction d'un délai de démarrage pouvant atteindre 75 secondes après un redémarrage du système dans le client GTK",
+      "• Correction d'un bogue où une erreur d'écriture disque entraînait le retéléchargement sans fin d'autres torrents",
+      "• Réduction de la consommation mémoire lors de la réception de données des pairs et correction de plantages lors de l'affichage des pairs ou de la suppression d'un torrent"
+    ],
+    "4.1.4": [
+      "• Correction de la gestion des torrents contenant des fichiers vides afin de préserver la progression enregistrée",
+      "• La liste des torrents se trie et se filtre de nouveau automatiquement après le renommage d'un dossier ou la réception des métadonnées d'un lien magnet",
+      "• Correction de l'ouverture du dossier de destination pour les torrents à fichier unique placés dans un répertoire",
+      "• Correction des limites de débit par torrent afin qu'elles s'appliquent à la fois aux téléchargements et aux envois"
+    ],
+    "4.1.3": [
+      "• Correction d'une faille de sécurité dans l'accès web à distance pouvant exposer le jeton de session entre origines",
+      "• Correction d'un bogue de sécurité mémoire dans la gestion des connexions entre pairs"
+    ],
+    "4.1.2": [
+      "• Correction d'un plantage du client GTK lors du basculement des limites de débit alternatives",
+      "• Correction de téléchargements bloqués près de la fin et d'annonces HTTP dupliquées vers les trackers",
+      "• Arrêt de la réécriture des fichiers de statistiques au repos afin de laisser les disques se mettre en veille",
+      "• Correction de la gestion des erreurs au démarrage afin qu'un torrent illisible n'empêche plus le chargement des autres"
+    ]
+  }
+}

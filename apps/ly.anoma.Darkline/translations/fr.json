@@ -1,0 +1,31 @@
+{
+  "summary": "Lecteur et éditeur PDF rapide et local",
+  "description": [
+    "Darkline est un lecteur et éditeur PDF et EPUB natif, conçu pour travailler rapidement et entièrement en local. Il ouvre les fichiers volumineux avec fluidité grâce à l'accélération matérielle, aux onglets, à la vue scindée, aux vignettes de pages, au plan, aux pages sombres et à la recherche plein texte, sans compte, sans envoi en ligne et sans fonctionnalités d'IA intégrées.",
+    "Modifiez le texte et les images directement dans la page PDF, annotez vos documents avec des surlignages, notes, formes, tampons et tracés à main levée, ou réorganisez vos fichiers en fusionnant, scindant, recadrant, pivotant, filigranant, compressant et chiffrant les pages.",
+    "Biffez définitivement le texte confidentiel, les tracés vectoriels et les zones numérisées, remplissez et signez des formulaires interactifs, vérifiez les signatures numériques cryptographiques, lancez une reconnaissance optique de caractères en local et exportez vos contenus structurés vers Markdown, texte brut, Word, Excel et JSON."
+  ],
+  "captions": [
+    "Vue de lecture en mode clair avec vignettes de pages et barre d'annotation",
+    "Vue de lecture en mode sombre avec navigation fluide entre les pages",
+    "Outils d'édition de pages, filigrane, réduction de taille et chiffrement"
+  ],
+  "releases": {
+    "1.10.7": [
+      "• Les identifiants de page, de ligne et de mot restent uniques lors des exports hOCR en ligne de commande sur plusieurs fichiers, tout en conservant les numéros de page d'origine."
+    ],
+    "1.10.6": [
+      "• Le panneau Tous les outils adapte désormais sa largeur aux sections visibles afin d'éviter les colonnes vides sur les documents EPUB en lecture seule."
+    ],
+    "1.10.5": [
+      "• Les boutons de navigation comme Précédent et Suivant restent à une position fixe dans la barre d'outils sur les documents en lecture seule."
+    ],
+    "1.10.4": [
+      "• Amélioration des marges inférieures et de l'espacement vertical dans les blocs encadrés des documents EPUB.",
+      "• Les totaux à quatre chiffres compris entre 1900 et 2199 sont conservés lors de l'export de tableaux au lieu d'être pris pour des années."
+    ],
+    "1.10.3": [
+      "• Prise en compte des unités d'échelle de page personnalisées pour mesurer la résolution des images, réduire la taille des fichiers et signaler les images en basse définition."
+    ]
+  }
+}

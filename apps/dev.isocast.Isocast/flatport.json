@@ -1,0 +1,41 @@
+{
+  "id": "dev.isocast.Isocast",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "dev.isocast.Isocast.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "direct-camera-v4l2",
+      "secret-service-keyring",
+      "videos-folder-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to record and stream right after install on Intel, AMD, and ARM computers with H.264 video support and browser sources built in. Saves takes to your Videos folder while keeping the rest of your personal files private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar für Aufnahmen und Streams auf Intel-, AMD- und ARM-Computern mit integrierter H.264-Unterstützung und Browserquellen. Speichert Aufnahmen im Ordner Videos und hält den Rest deiner persönlichen Dateien privat.",
+      "es": "Listo para grabar y transmitir nada más instalarlo en equipos Intel, AMD y ARM con soporte H.264 y fuentes de navegador integradas. Guarda tus grabaciones en tu carpeta Videos mientras mantiene privado el resto de tus archivos personales.",
+      "fr": "Prêt à enregistrer et diffuser dès l'installation sur les ordinateurs Intel, AMD et ARM avec la prise en charge H.264 et les sources navigateur intégrées. Enregistre vos prises dans votre dossier Vidéos tout en protégeant le reste de vos fichiers personnels.",
+      "ja": "Intel、AMD、ARM コンピュータでインストール直後から録画や配信を始められ、H.264 動画対応とブラウザソースも標準で備えています。録画はビデオフォルダに保存され、その他の個人ファイルは安全に保護されます。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 설치 직후 바로 녹화와 스트리밍을 시작할 수 있으며 H.264 비디오 지원과 브라우저 소스가 기본 포함되어 있습니다. 녹화 파일은 동영상 폴더에 저장하고 나머지 개인 파일은 안전하게 보호합니다.",
+      "zh-Hans": "安装后即可在 Intel、AMD 与 ARM 电脑上直接开录和推流，内置 H.264 视频支持与浏览器源。默认将录制文件保存至视频文件夹，同时保护其余个人文件的隐私。"
+    },
+    "screenshots": [
+      "screenshots/01-workspace.png",
+      "screenshots/02-studio-mode.png",
+      "screenshots/03-multiview.png",
+      "screenshots/04-vertical-canvas.png"
+    ]
+  }
+}

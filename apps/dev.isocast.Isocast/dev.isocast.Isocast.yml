@@ -1,0 +1,120 @@
+app-id: dev.isocast.Isocast
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: isocast-ui
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --device=all
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --filesystem=xdg-videos:create
+  - --talk-name=org.freedesktop.secrets
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.freedesktop.Notifications
+  - --metadata=X-Sandbox-Permissions=microphone=To record microphone audio for scenes, ISO tracks, and live streams
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Mikrofon-Audio für Szenen, ISO-Spuren und Livestreams aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar audio del micrófono en escenas, pistas ISO y transmisiones en vivo
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer le son du microphone dans vos scènes, pistes ISO et diffusions en direct
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=シーン、ISOトラック、ライブ配信でマイク音声を録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=장면, ISO 트랙 및 라이브 스트림에서 마이크 오디오를 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在场景、独立 ISO 轨道和直播中录制麦克风音频
+  - --metadata=X-Sandbox-Permissions=camera=To capture webcam and video devices for scenes, ISO tracks, and live streams
+  - --metadata=X-Sandbox-Permissions=camera[de]=Um Webcams und Videogeräte für Szenen, ISO-Spuren und Livestreams einzubinden
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para capturar cámaras web y dispositivos de video en escenas, pistas ISO y transmisiones
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour capturer vos webcams et appareils vidéo dans vos scènes, pistes ISO et diffusions
+  - --metadata=X-Sandbox-Permissions=camera[ja]=シーン、ISOトラック、ライブ配信でウェブカメラや映像機器を取り込むため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=장면, ISO 트랙 및 라이브 스트림에서 웹캠과 비디오 장치를 캡처하기 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于在场景、独立 ISO 轨道和直播中采集摄像头和视频设备画面
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: openh264
+    buildsystem: meson
+    config-opts:
+      - -Dtests=disabled
+    sources:
+      - type: archive
+        url: https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
+        sha256: 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+      - type: shell
+        commands:
+          - sed -i "s/^major_version = '7'$/major_version = '8'/" meson.build
+
+  - name: isocast
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/isocast /app/bin /app/share/licenses/dev.isocast.Isocast
+      - |
+        for bin in isocast isocastd isocast-ui isocast-media isocast-browser isocast-vst2 isocast-vst3; do
+          install -Dm755 "$bin" "/app/lib/isocast/$bin"
+        done
+      - install -Dm755 isocast-ui.sh /app/bin/isocast-ui
+      - ln -sf /app/lib/isocast/isocast /app/bin/isocast
+      - install -Dm644 LICENSE-APACHE /app/share/licenses/dev.isocast.Isocast/LICENSE-APACHE
+      - install -Dm644 LICENSE-MIT /app/share/licenses/dev.isocast.Isocast/LICENSE-MIT
+      - install -Dm644 THIRD_PARTY_NOTICES /app/share/licenses/dev.isocast.Isocast/THIRD_PARTY_NOTICES
+      - install -Dm644 dev.isocast.Isocast.desktop /app/share/applications/dev.isocast.Isocast.desktop
+      - install -Dm644 dev.isocast.Isocast.metainfo.xml /app/share/metainfo/dev.isocast.Isocast.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.isocast.Isocast.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.isocast.Isocast.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - |
+        readelf -d /app/lib/libopenh264.so.8 | grep -q 'SONAME.*libopenh264\.so\.8'
+        for bin in /app/lib/isocast/*; do
+          if ldd "$bin" | grep -q 'not found'; then
+            echo "Missing shared libraries for $bin:" >&2
+            ldd "$bin" | grep 'not found' >&2
+            exit 1
+          fi
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/anomalyco/isocast/releases/download/v0.0.19/isocast-linux-x86_64.tar.gz
+        sha256: 9996aaacb8aab56fb12b9628142d8fd365821f74644206b95ce9a701a087cfd7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/isocast/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "isocast-linux-x86_64.tar.gz") | .browser_download_url
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/anomalyco/isocast/releases/download/v0.0.19/isocast-linux-aarch64.tar.gz
+        sha256: e1e1cbe6787bd751717280c0fa41c2ab4db30886e6ba7dba7dc684f4b420e01b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/isocast/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "isocast-linux-aarch64.tar.gz") | .browser_download_url
+          timestamp-query: .published_at
+      - type: file
+        path: isocast-ui.sh
+      - type: file
+        path: dev.isocast.Isocast.desktop
+      - type: file
+        path: dev.isocast.Isocast.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

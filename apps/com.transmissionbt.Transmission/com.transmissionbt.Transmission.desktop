@@ -1,0 +1,46 @@
+[Desktop Entry]
+Type=Application
+Name=Transmission
+GenericName=BitTorrent Client
+GenericName[de]=BitTorrent-Client
+GenericName[es]=Cliente BitTorrent
+GenericName[fr]=Client BitTorrent
+GenericName[ja]=BitTorrent クライアント
+GenericName[ko]=BitTorrent 클라이언트
+GenericName[zh_CN]=BitTorrent 客户端
+Comment=Download and share files over BitTorrent
+Comment[de]=Dateien über BitTorrent herunterladen und teilen
+Comment[es]=Descarga y comparte archivos por BitTorrent
+Comment[fr]=Télécharger et partager des fichiers via BitTorrent
+Comment[ja]=BitTorrent でファイルをダウンロードして共有
+Comment[ko]=BitTorrent를 통해 파일 다운로드 및 공유
+Comment[zh_CN]=通过 BitTorrent 下载和分享文件
+Exec=transmission-gtk %U
+Icon=com.transmissionbt.Transmission
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.transmissionbt.Transmission
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+Categories=Network;FileTransfer;P2P;GTK;
+Keywords=torrents;bittorrent;magnet;downloading;uploading;p2p;
+Actions=Pause;Minimize;
+
+[Desktop Action Pause]
+Name=Start Transmission with All Torrents Paused
+Name[de]=Transmission mit allen Torrents pausiert starten
+Name[es]=Iniciar Transmission con todos los torrents en pausa
+Name[fr]=Démarrer Transmission avec tous les torrents en pause
+Name[ja]=すべてのトレントを一時停止して Transmission を起動
+Name[ko]=모든 토렌트를 일시 중지한 상태로 Transmission 시작
+Name[zh_CN]=启动 Transmission 并暂停所有种子
+Exec=transmission-gtk --paused
+
+[Desktop Action Minimize]
+Name=Start Transmission Minimized
+Name[de]=Transmission minimiert starten
+Name[es]=Iniciar Transmission minimizado
+Name[fr]=Démarrer Transmission réduit
+Name[ja]=最小化して Transmission を起動
+Name[ko]=최소화 상태로 Transmission 시작
+Name[zh_CN]=最小化启动 Transmission
+Exec=transmission-gtk --minimized

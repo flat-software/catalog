@@ -1,0 +1,92 @@
+{
+  "id": "design.paper.Paper",
+  "packaging": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "design.paper.Paper.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": [
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official Paper Desktop app during install for Intel, AMD, and ARM computers, with crisp scaling on modern displays, automatic updates, and private file access.",
+    "why_flatport_i18n": {
+      "de": "Lädt die offizielle Paper-Desktop-App bei der Installation für Intel-, AMD- und ARM-Computer herunter, mit scharfer Darstellung auf modernen Displays, automatischen Updates und privatem Dateizugriff.",
+      "es": "Descarga la aplicación oficial Paper Desktop durante la instalación para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas, actualizaciones automáticas y acceso privado a tus archivos.",
+      "fr": "Télécharge l'application officielle Paper Desktop lors de l'installation pour ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes, des mises à jour automatiques et un accès privé à vos fichiers.",
+      "ja": "Intel、AMD、ARM の各パソコン向けに公式の Paper Desktop アプリをインストール時に取得し、モダンなディスプレイでの高精細表示、自動アップデート、安全なファイルアクセスを提供します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용 공식 Paper Desktop 앱을 설치 시 내려받으며 최신 디스플레이의 선명한 배율, 자동 업데이트, 안전한 파일 접근을 제공합니다.",
+      "zh-Hans": "安装时面向 Intel、AMD 与 ARM 电脑下载官方 Paper Desktop 应用，提供现代显示器的清晰缩放、自动更新以及私密的文件访问控制。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$16",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Unlimited viewers and editors, 100 weekly MCP tool calls, and 25 MB image uploads.",
+          "summary_i18n": {
+            "de": "Unbegrenzte Betrachter und Bearbeiter, 100 wöchentliche MCP-Aufrufe und 25-MB-Bilduploads.",
+            "es": "Visualizadores y editores ilimitados, 100 llamadas MCP semanales e imágenes de hasta 25 MB.",
+            "fr": "Lecteurs et éditeurs illimités, 100 appels MCP par semaine et images jusqu'à 25 Mo.",
+            "ja": "閲覧者・編集者数無制限、週100回のMCPツール呼び出し、最大25 MBの画像アップロード。",
+            "ko": "무제한 뷰어 및 에디터, 주간 MCP 도구 호출 100회, 최대 25MB 이미지 업로드 지원.",
+            "zh-Hans": "不限查看者与编辑者人数，每周 100 次 MCP 工具调用，支持最大 25 MB 图片上传。"
+          }
+        },
+        {
+          "name": "Pro",
+          "amount": "$16",
+          "period": "month",
+          "summary": "Per editor billed yearly ($20 monthly), with 1M weekly MCP calls, expanded image generation, and video export.",
+          "summary_i18n": {
+            "de": "Pro Bearbeiter bei jährlicher Zahlung (20 $ monatlich), mit 1 Mio. wöchentlichen MCP-Aufrufen, erweiterter Bildgenerierung und Videoexport.",
+            "es": "Por editor con facturación anual (20 $ al mes), con 1 millón de llamadas MCP semanales, generación de imágenes ampliada y exportación de vídeo.",
+            "fr": "Par éditeur en facturation annuelle (20 $ par mois), avec 1 million d'appels MCP par semaine, génération d'images étendue et export vidéo.",
+            "ja": "年額払いの編集者1名あたり（月額20ドル）。週100万回のMCP呼び出し、拡張画像生成、動画書き出しに対応。",
+            "ko": "연간 결제 기준 에디터당 요금(월간 20달러). 주간 MCP 호출 100만 회, 확장 이미지 생성, 동영상 내보내기 지원.",
+            "zh-Hans": "按年计费的每席位价格（按月为 20 美元），含每周 100 万次 MCP 调用、高额度图像生成与视频导出。"
+          },
+          "prices": {
+            "USD": "$16"
+          }
+        },
+        {
+          "name": "Organizations",
+          "period": "varies",
+          "summary": "Everything in Pro plus SAML SSO, admin controls, custom contracts, and dedicated onboarding.",
+          "summary_i18n": {
+            "de": "Alles aus Pro plus SAML-SSO, Admin-Steuerung, individuelle Verträge und dediziertes Onboarding.",
+            "es": "Todo lo incluido en Pro más SAML SSO, controles de administración, contratos personalizados y acompañamiento dedicado.",
+            "fr": "Tout ce qui est inclus dans Pro, plus SAML SSO, contrôles d'administration, contrats sur mesure et accompagnement dédié.",
+            "ja": "Pro の全機能に加え、SAML SSO、管理者制御、カスタム契約、専任オンボーディングを提供。",
+            "ko": "Pro의 모든 기능에 더해 SAML SSO, 관리자 제어, 맞춤 계약, 전담 온보딩을 제공합니다.",
+            "zh-Hans": "包含 Pro 全部功能，并增加 SAML SSO、管理员控制、定制合同与专属上线支持。"
+          }
+        }
+      ],
+      "url": "https://paper.design/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-workspace-dark.png",
+      "screenshots/02-workspace-light.png",
+      "screenshots/03-mobile-light.png",
+      "screenshots/04-mobile-dark.png"
+    ]
+  }
+}

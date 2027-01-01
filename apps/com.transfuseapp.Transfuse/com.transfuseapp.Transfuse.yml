@@ -1,0 +1,137 @@
+app-id: com.transfuseapp.Transfuse
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.llvm22
+command: transfuse
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --persist=Transfuse
+
+modules:
+  - name: transfuse
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/llvm22/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
+    build-commands:
+      - |
+        set -eu
+        export PATH="$PWD/_toolchain/blood:/usr/lib/sdk/llvm22/bin:$PATH"
+        export BLOOD_PKG_CACHE="/tmp/blood-pkg-cache"
+        export BLOOD_PKG_ALLOW_LOCAL=1
+        export BLOOD_PKG_OFFICIAL_REPO="$PWD/_toolchain/blood-repo"
+        case "$(uname -m)" in
+          x86_64)  export BLOOD_CPU=x86-64 ;;
+          aarch64) export BLOOD_CPU=generic ;;
+        esac
+
+        mkdir -p "$BLOOD_PKG_CACHE" _toolchain/wgpu/bin build/out
+        blood pkg fetch
+
+        OVERLAY="$(python3 tools/patch-text.py build/text)"
+        export OVERLAY
+
+        cat > _toolchain/wgpu/bin/clang-small <<EOF
+        #!/bin/sh
+        link=1
+        n=\$#
+        while [ "\$n" -gt 0 ]; do
+          a=\$1
+          shift
+          n=\$((n - 1))
+          case "\$a" in
+            -O3) a=-Oz ;;
+            -c | -E | -S | -fsyntax-only | --version | -print*) link= ;;
+          esac
+          set -- "\$@" "\$a"
+        done
+        if [ -n "\$link" ]; then
+          set -- "\$@" -L"$PWD/_toolchain/wgpu/lib" -Wl,-rpath,/app/lib/transfuse -fuse-ld=lld -Wl,--icf=safe
+        else
+          set -- -I"$PWD/_toolchain/wgpu/include" "\$@"
+          [ -z "\${OVERLAY:-}" ] || set -- -ivfsoverlay "\$OVERLAY" "\$@"
+        fi
+        exec /usr/lib/sdk/llvm22/bin/clang "\$@"
+        EOF
+        chmod 755 _toolchain/wgpu/bin/clang-small
+
+        BLOOD_CC="$PWD/_toolchain/wgpu/bin/clang-small" \
+          blood build transfuse.app.main --opt z --lto full --strip-blame -o build/out/transfuse
+        strip build/out/transfuse
+
+        CC=/usr/lib/sdk/llvm22/bin/clang sh tools/engine.sh build/out/transfuse-scripts
+
+        cp _toolchain/wgpu/lib/libwgpu_native.so build/out/libwgpu_native.so
+        strip --strip-unneeded build/out/libwgpu_native.so
+
+        install -Dm755 build/out/transfuse /app/lib/transfuse/transfuse
+        install -Dm755 build/out/transfuse-scripts /app/lib/transfuse/transfuse-scripts
+        install -Dm755 build/out/libwgpu_native.so /app/lib/transfuse/libwgpu_native.so
+        install -Dm644 LICENSE.md /app/share/licenses/transfuse/LICENSE.md
+        install -Dm644 THIRD-PARTY-NOTICES.md /app/share/licenses/transfuse/THIRD-PARTY-NOTICES.md
+        install -Dm755 transfuse.sh /app/bin/transfuse
+        install -Dm644 com.transfuseapp.Transfuse.desktop /app/share/applications/com.transfuseapp.Transfuse.desktop
+        install -Dm644 com.transfuseapp.Transfuse.metainfo.xml /app/share/metainfo/com.transfuseapp.Transfuse.metainfo.xml
+        install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.transfuseapp.Transfuse.png
+        install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.transfuseapp.Transfuse.png
+    sources:
+      - type: archive
+        url: https://github.com/s-kris/transfuse/archive/refs/tags/v0.34.0.tar.gz
+        sha256: 88c9b2a3f1c1f58290d38ee660b8ff3854812d65f7b6202d9ffebb6b96e28235
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/s-kris/transfuse/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/s-kris/transfuse/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz
+        sha256: 0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84
+        strip-components: 0
+        dest: _toolchain/blood
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz
+        sha256: 68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249
+        strip-components: 0
+        dest: _toolchain/blood
+      - type: git
+        url: https://github.com/anomalyco/blood.git
+        tag: v0.0.25
+        commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
+        dest: _toolchain/blood-repo
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip
+        sha256: 95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a
+        strip-components: 0
+        dest: _toolchain/wgpu
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-aarch64-release.zip
+        sha256: 015fcdf1dbae82e614a783cc38017e5399ae0927a889fe9b69c9b664bc61b47a
+        strip-components: 0
+        dest: _toolchain/wgpu
+      - type: archive
+        url: https://github.com/bellard/quickjs/archive/f0fd61a8dcbd85ab6cacd6fb48bef919c0bb6930.tar.gz
+        sha256: d7a3db3e6713b6a379b1a4b982d849fef71138f808c184633a2ed5d8250c2890
+        dest: build/quickjs/f0fd61a8dcbd85ab6cacd6fb48bef919c0bb6930
+      - type: file
+        path: transfuse.sh
+      - type: file
+        path: com.transfuseapp.Transfuse.desktop
+      - type: file
+        path: com.transfuseapp.Transfuse.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

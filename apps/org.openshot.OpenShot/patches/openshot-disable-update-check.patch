@@ -1,0 +1,13 @@
+--- a/src/classes/version.py
++++ b/src/classes/version.py
+@@ -32,8 +32,8 @@ from classes.logger import log
+ 
+ def get_current_Version():
+     """Get the current version """
+-    t = threading.Thread(target=get_version_from_http, daemon=True)
+-    t.start()
++    log.info("Skipping upstream HTTP version check in Flatpak build")
++    return
+ 
+ def get_version_from_http():
+     """Get the current version # from openshot.org"""

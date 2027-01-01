@@ -1,0 +1,34 @@
+{
+  "summary": "Enregistreur d'écran et de caméra avec enregistrement ISO par source intégré",
+  "description": [
+    "Isocast est un studio gratuit et open source d'enregistrement vidéo et de diffusion en direct écrit en Rust. Assemblez des scènes avec des écrans, des fenêtres d'applications, des webcams, des fichiers multimédias, du texte, des sources navigateur et des masques de forme, tout en enregistrant votre programme commuté ainsi que chaque source individuellement dans son propre fichier ISO synchronisé en pleine qualité.",
+    "Exportez vos prises directement vers Final Cut Pro, Premiere Pro ou DaVinci Resolve avec chaque angle de caméra et chaque piste audio parfaitement calés sur la même horloge, sans aucun réencodage. Isocast propose aussi un mode Studio, une vue multiple avec bordures tally, des canevas verticaux et carrés simultanés, une table de mixage multipiste avec effets VST3, l'import de collections de scènes OBS, un historique de versions avec annulation et un contrôle complet en ligne de commande ou via des agents IA en MCP."
+  ],
+  "captions": [
+    "Espace principal d'enregistrement avec scènes, badges ISO par source, table de mixage audio en direct et commandes de diffusion",
+    "Mode Studio avec moniteurs Aperçu et Programme côte à côte et transitions rapides entre scènes",
+    "Affichage Multivue regroupant l'Aperçu, le Programme et les vignettes de scènes en direct avec repères tally",
+    "Canevas grand écran et vertical simultanés pour enregistrer ou diffuser sur plusieurs plateformes en même temps"
+  ],
+  "releases": {
+    "0.0.19": [
+      "• Ajout de la prise en charge hors processus des effets audio VST3 sur les sources audio, incluant le routage sidechain, l'édition des paramètres et les fenêtres de greffons",
+      "• Possibilité d'éteindre une caméra sans supprimer sa source d'une scène et réglage de la cadence d'images des projecteurs",
+      "• Ajout d'un réglage de largeur maximale d'aperçu sur Linux et amélioration du basculement PipeWire de capture d'écran avec prise en charge DMA-BUF NVIDIA",
+      "• Amélioration de la reconnexion audio ISO, du préchargement des boucles multimédias, de la reprise des raccourcis globaux et de la lisibilité de la barre d'état"
+    ],
+    "0.0.18": [
+      "• Réduction des notifications lors du démarrage ou du découpage d'un enregistrement et en cas d'images perdues isolées",
+      "• Amélioration des alertes de micro coupé afin qu'elles restent discrètes lorsqu'un autre microphone actif capte déjà votre voix",
+      "• Suppression des abonnements d'aperçu inutiles lors de l'ouverture des propriétés d'une source en erreur ou non sélectionnée"
+    ],
+    "0.0.17": [
+      "• Découplage de l'enregistrement principal, des fichiers ISO individuels et des aperçus de fenêtre afin qu'ils ne se bloquent plus sous forte charge",
+      "• Amélioration de la régularité des images et de la réactivité pendant les enregistrements multipistes"
+    ],
+    "0.0.16": [
+      "• Ajout de l'édition directe des masques de forme sur le canevas en double-cliquant pour déplacer, redimensionner ou faire pivoter les poignées",
+      "• Réduction de la charge au repos lorsque la fenêtre est immobile ou masquée"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "summary": "Lector y editor de PDF rápido y local",
+  "description": [
+    "Darkline es un lector y editor nativo y rápido de PDF y EPUB pensado para trabajar con documentos de forma local. Abre archivos grandes con fluidez gracias a la aceleración por hardware, pestañas, vista dividida, miniaturas de página, índices, modo de páginas oscuras y búsqueda de texto completo, sin cuenta, sin subidas a la nube y sin funciones de IA integradas.",
+    "Edita texto e imágenes directamente sobre la página PDF, añade anotaciones con resaltados, notas, formas, sellos y trazos a mano alzada, u organiza documentos combinando, dividiendo, recortando, rotando, añadiendo marcas de agua, reduciendo tamaño y cifrando páginas.",
+    "Censura de forma permanente texto sensible, gráficos vectoriales y áreas escaneadas, rellena y firma formularios interactivos, verifica firmas digitales criptográficas, reconoce texto escaneado con OCR local y exporta contenido estructurado a Markdown, texto plano, Word, Excel y JSON."
+  ],
+  "captions": [
+    "Vista de lectura en modo claro con miniaturas de páginas y barra de anotaciones",
+    "Vista de lectura en modo oscuro con navegación nítida entre páginas",
+    "Herramientas para editar páginas, añadir marcas de agua, reducir tamaño y cifrar documentos"
+  ],
+  "releases": {
+    "1.10.7": [
+      "• Los identificadores de página, línea y palabra en exportaciones hOCR desde la línea de comandos se mantienen únicos entre varios archivos conservando los números de página originales."
+    ],
+    "1.10.6": [
+      "• El panel de herramientas ajusta su tamaño a las secciones visibles para evitar columnas vacías en documentos EPUB de solo lectura."
+    ],
+    "1.10.5": [
+      "• Los botones de navegación como Atrás y Adelante mantienen una posición fija en la barra de herramientas al leer documentos de solo lectura."
+    ],
+    "1.10.4": [
+      "• Mejor espaciado vertical y márgenes inferiores dentro de recuadros con borde en documentos EPUB.",
+      "• Los totales de cuatro dígitos entre 1900 y 2199 se conservan al exportar tablas en lugar de interpretarse como años."
+    ],
+    "1.10.3": [
+      "• Se respetan las unidades personalizadas de escala de página al medir la resolución de imágenes, reducir el tamaño de archivos y comprobar avisos de baja resolución."
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "org.openshot.OpenShot",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.openshot.OpenShot.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "videos-folder-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware-accelerated video editing, crisp display scaling, and automatic updates. Works with your Videos folder while keeping the rest of your personal files private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit hardwarebeschleunigter Videobearbeitung, scharfer Bildschirmskalierung und automatischen Updates. Arbeitet mit deinem Ordner Videos und schützt deine übrigen persönlichen Dateien.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con edición de video acelerada por hardware, escalado nítido en pantalla y actualizaciones automáticas. Funciona con tu carpeta Videos manteniendo privados el resto de tus archivos personales.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec montage vidéo accéléré par le matériel, mise à l'échelle nette et mises à jour automatiques. Accède à votre dossier Vidéos tout en protégeant le reste de vos fichiers personnels.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ハードウェア加速の動画編集、鮮明な画面スケーリング、自動アップデートに対応します。ビデオフォルダを扱いつつ、他の個人ファイルをしっかり保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 위해 소스에서 직접 빌드되어 하드웨어 가속 동영상 편집, 선명한 화면 배율, 자동 업데이트를 제공합니다. 동영상 폴더를 사용하면서도 나머지 개인 파일은 안전하게 보호합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，带来硬件加速视频剪辑、清晰的高清显示缩放与自动更新。可顺畅使用你的视频文件夹，同时保护其余个人文件的隐私安全。"
+    },
+    "screenshots": [
+      "screenshots/01-timeline-workspace.webp",
+      "screenshots/02-color-grading.webp",
+      "screenshots/03-keyframe-animation.webp",
+      "screenshots/04-video-effects.webp"
+    ]
+  }
+}

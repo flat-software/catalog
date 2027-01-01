@@ -1,0 +1,58 @@
+app-id: ly.anoma.Darkline
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: darkline-desktop
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=cups
+  - --share=network
+  - --env=READER_DISABLE_UPDATES=1
+
+modules:
+  - name: darkline
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 darkline-desktop /app/libexec/darkline-desktop
+      - install -Dm755 darkline /app/bin/darkline
+      - install -Dm755 darkline.sh /app/bin/darkline-desktop
+      - install -Dm644 ly.anoma.Darkline.desktop /app/share/applications/ly.anoma.Darkline.desktop
+      - install -Dm644 ly.anoma.Darkline.metainfo.xml /app/share/metainfo/ly.anoma.Darkline.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/ly.anoma.Darkline.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/ly.anoma.Darkline.png
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/anomalyco/darkline/releases/download/v1.10.7/darkline-1.10.7-linux-x64.tar.gz
+        sha256: 001b76d6bd4061aa16e50acf8ce5f9e9a1d5b9aefd3e397218431db210e6118f
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/darkline/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^darkline-[0-9].*-linux-x64\\.tar\\.gz$")) | .browser_download_url
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/anomalyco/darkline/releases/download/v1.10.7/darkline-1.10.7-linux-arm64.tar.gz
+        sha256: e0a66ee2663690cd27590fe4cbb452c8014a46269ca03eb5df0194e0d5509d29
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/darkline/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^darkline-[0-9].*-linux-arm64\\.tar\\.gz$")) | .browser_download_url
+      - type: file
+        path: darkline.sh
+      - type: file
+        path: ly.anoma.Darkline.desktop
+      - type: file
+        path: ly.anoma.Darkline.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

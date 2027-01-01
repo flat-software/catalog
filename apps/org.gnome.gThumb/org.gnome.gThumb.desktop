@@ -1,0 +1,20 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=gThumb
+GenericName=Image Viewer and Organizer
+Comment=View, edit, and organize your images and photo collections
+Keywords=gThumb;Thumbnails;Image;Photo;Viewer;Editor;Browser;Organizer;RAW;EXIF;Metadata;
+TryExec=gthumb
+Exec=gthumb %U
+Icon=org.gnome.gThumb
+Terminal=false
+StartupNotify=true
+StartupWMClass=org.gnome.gThumb
+Categories=GNOME;GTK;Graphics;Viewer;RasterGraphics;2DGraphics;Photography;
+MimeType=image/jpeg;image/png;image/apng;image/webp;image/avif;image/heif;image/heic;image/jxl;image/tiff;image/gif;image/svg+xml;image/bmp;image/x-canon-cr2;image/x-canon-crw;image/x-fuji-raf;image/x-dcraw;image/x-nikon-nef;image/x-olympus-orf;image/x-panasonic-rw2;image/x-sony-arw;image/x-adobe-dng;
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=gthumb --new-window

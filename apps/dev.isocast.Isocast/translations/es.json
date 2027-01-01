@@ -1,0 +1,34 @@
+{
+  "summary": "Grabador de pantalla y cámara con grabación ISO integrada para cada fuente",
+  "description": [
+    "Isocast es un estudio gratuito y de código abierto para grabación de video y transmisión en vivo, desarrollado en Rust. Crea escenas con pantallas, ventanas de aplicaciones, cámaras web, archivos multimedia, texto, fuentes de navegador y máscaras de forma, y graba tanto la salida de programa como cada fuente por separado en su propio archivo ISO sincronizado a máxima calidad.",
+    "Exporta tus tomas directamente a Final Cut Pro, Premiere Pro o DaVinci Resolve con cada ángulo de cámara y cada pista de audio alineados sobre un mismo reloj, sin recodificar nada. Isocast incluye además Modo Estudio, Multivista con bordes tally, lienzos simultáneos en vertical y cuadrado, mezclador multipista con efectos VST3, importación de colecciones de escenas de OBS, historial de versiones con deshacer y control completo desde la línea de comandos o agentes de IA mediante MCP."
+  ],
+  "captions": [
+    "Espacio principal de grabación con escenas, insignias ISO por fuente, mezclador de audio en vivo y controles de emisión",
+    "Modo Estudio con monitores de Vista previa y Programa lado a lado y transiciones rápidas de escena",
+    "Vista múltiple con Vista previa, Programa y mosaicos de escenas activas con indicadores tally",
+    "Lienzos panorámico y vertical simultáneos para grabar o transmitir en varias plataformas a la vez"
+  ],
+  "releases": {
+    "0.0.19": [
+      "• Se añadió soporte fuera de proceso para efectos de audio VST3 en fuentes de audio, con enrutamiento sidechain, edición de parámetros y ventanas de complementos",
+      "• Se añadió la opción de apagar una cámara sin quitar su fuente de la escena y una frecuencia de fotogramas configurable para proyectores",
+      "• Se incorporó un ajuste de ancho máximo de vista previa en Linux y se mejoró el respaldo de captura de pantalla con PipeWire junto con soporte DMA-BUF en NVIDIA",
+      "• Se mejoraron la reconexión de audio ISO, la precarga de bucles multimedia, la recuperación de atajos globales y la legibilidad de la barra de estado"
+    ],
+    "0.0.18": [
+      "• Se redujeron las notificaciones al iniciar o dividir grabaciones y ante fotogramas perdidos aislados",
+      "• Se mejoraron las alertas de micrófono silenciado para que no aparezcan cuando otro micrófono activo ya está captando tu voz",
+      "• Se evitó que fuentes con error o sin seleccionar se suscriban a vistas previas al abrir Propiedades"
+    ],
+    "0.0.17": [
+      "• Se desacoplaron la grabación principal, los archivos ISO individuales y las vistas previas de ventana para que no se bloqueen entre sí bajo carga intensa",
+      "• Se mejoraron la estabilidad de fotogramas y la fluidez en sesiones de grabación multipista"
+    ],
+    "0.0.16": [
+      "• Se añadió edición directa de máscaras de forma sobre el lienzo haciendo doble clic para arrastrar, mover o girar sus controles",
+      "• Se redujo el consumo de la ventana cuando permanece inactiva u oculta"
+    ]
+  }
+}

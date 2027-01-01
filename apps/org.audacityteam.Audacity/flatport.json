@@ -1,0 +1,42 @@
+{
+  "id": "org.audacityteam.Audacity",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.kde.Platform//6.10",
+  "build": {
+    "manifest": "org.audacityteam.Audacity.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "documents-folder-access",
+      "music-folder-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and full audio format support. Keeps your personal files private while saving projects smoothly in your Documents and Music folders, and updates automatically alongside your other apps.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung auf modernen Bildschirmen und breiter Audioformat-Unterstützung. Schützt deine übrigen Dateien, speichert Projekte zuverlässig in Dokumente und Musik und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y amplia compatibilidad con formatos de audio. Protege tus archivos personales, guarda tus proyectos con fluidez en Documentos y Música y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et une prise en charge complète des formats audio. Protège vos autres fichiers personnels, enregistre vos projets dans Documents et Musique et reste automatiquement à jour.",
+      "ja": "Intel、AMD、ARM コンピュータ向けにソースからビルドされ、最新ディスプレイでの鮮明な表示と幅広い音声フォーマットに対応します。その他の個人ファイルを保護しながらドキュメントとミュージックフォルダへ円滑に保存でき、自動で最新状態に保たれます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 빌드되어 최신 디스플레이에서 선명한 화면과 폭넓은 오디오 형식을 지원합니다. 나머지 개인 파일을 보호하면서 문서 및 음악 폴더에 프로젝트를 안정적으로 저장하고 다른 앱과 함께 자동으로 업데이트됩니다.",
+      "zh-Hans": "为 Intel、AMD 和 ARM 电脑从源码构建，支持现代高清屏幕清晰缩放与完整音频格式读写。在保持其余个人文件私密的同时，可在文档与音乐文件夹顺畅保存项目，并与你的其他应用一同自动保持更新。"
+    },
+    "screenshots": [
+      "screenshots/01-modern-workspace-dark.png",
+      "screenshots/02-modern-workspace-light.png",
+      "screenshots/03-music-workspace-dark.png",
+      "screenshots/04-realtime-effects-dark.png"
+    ]
+  }
+}
