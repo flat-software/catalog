@@ -19,10 +19,7 @@ modules:
         if [ -f bin/effectcraft-cli ]; then
           install -Dm755 bin/effectcraft-cli /app/bin/effectcraft-cli
         fi
-      - |
-        if [ -f share/mime/packages/ai.storyteller.effectcraft.xml ]; then
-          install -Dm644 share/mime/packages/ai.storyteller.effectcraft.xml /app/share/mime/packages/ai.storyteller.effectcraft.xml
-        fi
+      - install -Dm644 ai.storyteller.effectcraft.xml /app/share/mime/packages/ai.storyteller.effectcraft.xml
       - |
         if [ -d share/doc/effectcraft ]; then
           mkdir -p /app/share/doc
@@ -60,6 +57,8 @@ modules:
         path: effectcraft.sh
       - type: file
         path: ai.storyteller.effectcraft.desktop
+      - type: file
+        path: ai.storyteller.effectcraft.xml
       - type: file
         path: ai.storyteller.effectcraft.metainfo.xml
       - type: dir
