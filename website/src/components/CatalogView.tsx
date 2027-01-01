@@ -599,15 +599,15 @@ export const CatalogView: FC<CatalogViewProps> = ({
         const locCategory = (
           CATEGORY_LABELS[app.category] ? i18n._(CATEGORY_LABELS[app.category]) : app.category
         ).toLowerCase();
-        return (
-          app.name.toLowerCase().includes(q) ||
-          app.id.toLowerCase().includes(q) ||
-          app.summary.toLowerCase().includes(q) ||
-          locSummary.includes(q) ||
-          app.developer.toLowerCase().includes(q) ||
-          app.category.toLowerCase().includes(q) ||
-          locCategory.includes(q)
-        );
+        const keywordsText = [
+          ...(app.keywords ?? []),
+          ...(app.keywords_i18n?.[locale] ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        const haystack = `${app.name.toLowerCase()} ${app.id.toLowerCase()} ${app.summary.toLowerCase()} ${locSummary} ${app.developer.toLowerCase()} ${app.category.toLowerCase()} ${locCategory} ${keywordsText}`;
+        const tokens = q.split(/\s+/).filter(Boolean);
+        return tokens.every((token) => haystack.includes(token));
       })
       .sort((a, b) => {
         if (effectiveSortBy === "added") {

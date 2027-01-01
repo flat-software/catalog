@@ -493,6 +493,101 @@ function pickSubAppIcon(
   return null;
 }
 
+function deduplicateKeywords(items: Iterable<string>): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of items) {
+    const cleaned = raw.trim().replace(/\s+/g, " ");
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+  }
+  return out;
+}
+
+const DESKTOP_KEYWORD_LOCALE_RE = /^(Keywords|GenericName)\[([^\]]+)\]$/;
+
+function parseDesktopKeywords(
+  appDir: string,
+  appId: string
+): {keywords: string[]; keywords_i18n: Record<string, string[]>} {
+  const desktopFiles = fs
+    .readdirSync(appDir, {withFileTypes: true})
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        (entry.name === `${appId}.desktop` ||
+          (entry.name.startsWith(`${appId}.`) && entry.name.endsWith(".desktop")))
+    )
+    .map((entry) => entry.name)
+    .sort((a, b) => (a === `${appId}.desktop` ? -1 : b === `${appId}.desktop` ? 1 : a.localeCompare(b)));
+
+  const baseTerms: string[] = [];
+  const localizedTerms = new Map<string, string[]>();
+
+  for (const fname of desktopFiles) {
+    const raw = fs.readFileSync(path.join(appDir, fname), "utf-8");
+    const isPrimary = fname === `${appId}.desktop`;
+    let inEntry = false;
+    for (const rawLine of raw.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      if (line.startsWith("[") && line.endsWith("]")) {
+        if (line === "[Desktop Entry]") {
+          inEntry = true;
+          continue;
+        }
+        if (inEntry) break;
+        continue;
+      }
+      if (!inEntry) continue;
+      const eqIdx = line.indexOf("=");
+      if (eqIdx < 0) continue;
+      const key = line.slice(0, eqIdx).trim();
+      const val = line.slice(eqIdx + 1).trim();
+      if (!val) continue;
+
+      if (key === "Keywords") {
+        for (const kw of val.split(";")) {
+          if (kw.trim()) baseTerms.push(kw.trim());
+        }
+      } else if (key === "GenericName" || (!isPrimary && key === "Name")) {
+        baseTerms.push(val);
+      } else {
+        const match = DESKTOP_KEYWORD_LOCALE_RE.exec(key);
+        if (match) {
+          const [, field, rawLoc] = match;
+          const norm = normalizeDesktopLocale(rawLoc);
+          if (!norm || norm[0] === "en") continue;
+          const loc = norm[0];
+          const bucket = localizedTerms.get(loc) ?? [];
+          if (field === "Keywords") {
+            for (const kw of val.split(";")) {
+              if (kw.trim()) bucket.push(kw.trim());
+            }
+          } else {
+            bucket.push(val);
+          }
+          localizedTerms.set(loc, bucket);
+        }
+      }
+    }
+  }
+
+  const keywords_i18n: Record<string, string[]> = {};
+  for (const [loc, list] of localizedTerms.entries()) {
+    const deduped = deduplicateKeywords(list);
+    if (deduped.length > 0) keywords_i18n[loc] = deduped;
+  }
+
+  return {
+    keywords: deduplicateKeywords(baseTerms),
+    keywords_i18n,
+  };
+}
+
 function parseIncludedApps(
   appDir: string,
   appId: string,
@@ -692,6 +787,8 @@ function parseMetainfo(filePath: string) {
   const descriptions: Record<string, string[]> = {};
   const urls: Record<string, string> = {};
   const categories: string[] = [];
+  const metainfoKeywords: string[] = [];
+  const metainfoKeywordsI18n: Record<string, string[]> = {};
   const languages: string[] = [];
   const seenLangs = new Set<string>();
   const releases: CatalogRelease[] = [];
@@ -736,6 +833,25 @@ function parseMetainfo(filePath: string) {
         if (nodeTag(ck) === "category") {
           const txt = nodeText(nodeChildren(ck, "category"));
           if (txt) categories.push(txt);
+        }
+      }
+    } else if (tag === "keywords") {
+      for (const kk of kids) {
+        if (nodeTag(kk) === "keyword") {
+          const klang = nodeAttrs(kk)["@_xml:lang"] ?? "en";
+          const txt = nodeText(nodeChildren(kk, "keyword"));
+          if (!txt) continue;
+          if (klang === "en") {
+            metainfoKeywords.push(txt);
+          } else {
+            const norm = normalizeDesktopLocale(klang);
+            const loc = norm ? norm[0] : klang;
+            if (loc === "en") {
+              metainfoKeywords.push(txt);
+            } else {
+              (metainfoKeywordsI18n[loc] ??= []).push(txt);
+            }
+          }
         }
       }
     } else if (tag === "languages") {
@@ -897,6 +1013,12 @@ function parseMetainfo(filePath: string) {
     developer,
     urls,
     categories,
+    keywords: deduplicateKeywords(metainfoKeywords),
+    keywords_i18n: Object.fromEntries(
+      Object.entries(metainfoKeywordsI18n)
+        .map(([loc, list]) => [loc, deduplicateKeywords(list)] as const)
+        .filter(([, list]) => list.length > 0)
+    ),
     languages,
     releases,
     captions: captionsByIndex,
@@ -1337,6 +1459,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       };
       store?: {
         screenshots?: string[];
+        keywords?: string[];
         videos?: Array<{
           hls_url?: string | null;
           webm_url?: string;
@@ -1418,6 +1541,26 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
     const provenance = resolveProvenance(meta.provenance, meta.packaging);
 
     const info = parseMetainfo(metainfoPath);
+    const desktopKw = parseDesktopKeywords(appDir, meta.id);
+    const storeKeywords = Array.isArray(meta.store?.keywords)
+      ? meta.store.keywords.filter((k): k is string => typeof k === "string" && Boolean(k.trim()))
+      : [];
+    const mergedKeywords = deduplicateKeywords([
+      ...storeKeywords,
+      ...info.keywords,
+      ...desktopKw.keywords,
+    ]);
+    const mergedKeywordsI18n: Record<string, string[]> = {};
+    for (const loc of new Set([
+      ...Object.keys(info.keywords_i18n),
+      ...Object.keys(desktopKw.keywords_i18n),
+    ])) {
+      const merged = deduplicateKeywords([
+        ...(info.keywords_i18n[loc] ?? []),
+        ...(desktopKw.keywords_i18n[loc] ?? []),
+      ]);
+      if (merged.length > 0) mergedKeywordsI18n[loc] = merged;
+    }
     const licenseInfo = parseLicenseInfo(info.license, meta.id, appDir);
     const appMediaDir = path.join(mediaDir, appId);
 
@@ -1785,6 +1928,8 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       license: info.license,
       license_info: licenseInfo,
       categories: info.categories,
+      ...(mergedKeywords.length > 0 ? {keywords: mergedKeywords} : {}),
+      ...(Object.keys(mergedKeywordsI18n).length > 0 ? {keywords_i18n: mergedKeywordsI18n} : {}),
       urls: info.urls,
       packaging: meta.packaging,
       provenance,
@@ -1921,6 +2066,10 @@ export function buildCatalogIndex(): CatalogIndexPayload {
       developer: devName,
       publisher_slug: slugifyPublisher(devName),
       category,
+      ...(app.keywords && app.keywords.length > 0 ? {keywords: app.keywords} : {}),
+      ...(app.keywords_i18n && Object.keys(app.keywords_i18n).length > 0
+        ? {keywords_i18n: app.keywords_i18n}
+        : {}),
       arches: app.arches,
       languages: app.languages,
       github_stars: app.github_stars,
@@ -1986,6 +2135,10 @@ function toAppSummary(app: CatalogApp): CatalogAppSummary {
     developer: devName,
     publisher_slug: slugifyPublisher(devName),
     category: getPrimaryCategory(app.categories),
+    ...(app.keywords && app.keywords.length > 0 ? {keywords: app.keywords} : {}),
+    ...(app.keywords_i18n && Object.keys(app.keywords_i18n).length > 0
+      ? {keywords_i18n: app.keywords_i18n}
+      : {}),
     arches: app.arches,
     languages: app.languages,
     github_stars: app.github_stars,

@@ -189,6 +189,8 @@ export interface CatalogApp {
   license: string;
   license_info: CatalogLicenseInfo;
   categories: string[];
+  keywords?: string[];
+  keywords_i18n?: Record<string, string[]>;
   urls: Record<string, string>;
   packaging: "hosted" | "hosted-oci" | "extra-data";
   provenance: AppProvenance;
@@ -234,6 +236,8 @@ export interface CatalogAppSummary {
   developer: string;
   publisher_slug: string;
   category: string;
+  keywords?: string[];
+  keywords_i18n?: Record<string, string[]>;
   arches: string[];
   languages: string[];
   github_stars: number | null;

@@ -320,6 +320,80 @@ def pick_sub_app_icon(app_dir: Path, app_id: str, suffix: str, icon_key: str) ->
     return None
 
 
+def deduplicate_keywords(items: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for raw in items:
+        cleaned = " ".join(raw.split())
+        if not cleaned:
+            continue
+        key = cleaned.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(cleaned)
+    return out
+
+
+DESKTOP_KEYWORD_LOCALE_RE = re.compile(r"^(Keywords|GenericName)\[([^\]]+)\]$")
+
+
+def parse_desktop_keywords(app_dir: Path, app_id: str) -> tuple[list[str], dict[str, list[str]]]:
+    primary = f"{app_id}.desktop"
+    desktops = sorted(
+        (
+            p
+            for p in app_dir.glob("*.desktop")
+            if p.name == primary or p.name.startswith(f"{app_id}.")
+        ),
+        key=lambda p: (0 if p.name == primary else 1, p.name),
+    )
+    base_terms: list[str] = []
+    localized_terms: dict[str, list[str]] = {}
+    for dp in desktops:
+        is_primary = dp.name == primary
+        in_entry = False
+        for raw_line in dp.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                if line == "[Desktop Entry]":
+                    in_entry = True
+                    continue
+                if in_entry:
+                    break
+                continue
+            if not in_entry or "=" not in line:
+                continue
+            key, val = (p.strip() for p in line.split("=", 1))
+            if not val:
+                continue
+            if key == "Keywords":
+                base_terms.extend(k.strip() for k in val.split(";") if k.strip())
+            elif key == "GenericName" or (not is_primary and key == "Name"):
+                base_terms.append(val)
+            else:
+                m = DESKTOP_KEYWORD_LOCALE_RE.match(key)
+                if m:
+                    field, raw_loc = m.group(1), m.group(2)
+                    norm = normalize_desktop_locale(raw_loc)
+                    if not norm or norm[0] == "en":
+                        continue
+                    loc = norm[0]
+                    bucket = localized_terms.setdefault(loc, [])
+                    if field == "Keywords":
+                        bucket.extend(k.strip() for k in val.split(";") if k.strip())
+                    else:
+                        bucket.append(val)
+    keywords_i18n = {
+        loc: deduped
+        for loc, vals in localized_terms.items()
+        if (deduped := deduplicate_keywords(vals))
+    }
+    return deduplicate_keywords(base_terms), keywords_i18n
+
+
 def parse_included_apps(
     app_dir: Path,
     app_id: str,
@@ -583,6 +657,22 @@ def parse_metainfo(metainfo_path: Path) -> dict:
 
     urls = {u.attrib.get("type", "homepage"): (u.text or "").strip() for u in root.findall("url") if u.text}
     categories = [c.text.strip() for c in root.findall("./categories/category") if c.text]
+    meta_keywords: list[str] = []
+    meta_keywords_i18n: dict[str, list[str]] = {}
+    for kw_el in root.findall("./keywords/keyword"):
+        txt = (kw_el.text or "").strip()
+        if not txt:
+            continue
+        klang = kw_el.attrib.get(XML_LANG, "en")
+        if klang == "en":
+            meta_keywords.append(txt)
+        else:
+            norm = normalize_desktop_locale(klang)
+            loc = norm[0] if norm else klang
+            if loc == "en":
+                meta_keywords.append(txt)
+            else:
+                meta_keywords_i18n.setdefault(loc, []).append(txt)
     languages: list[str] = []
     seen_langs: set[str] = set()
     for lang_el in root.findall("./languages/lang"):
@@ -674,6 +764,12 @@ def parse_metainfo(metainfo_path: Path) -> dict:
         "developer": (root.findtext("./developer/name") or root.findtext("developer_name") or "").strip(),
         "urls": urls,
         "categories": categories,
+        "keywords": deduplicate_keywords(meta_keywords),
+        "keywords_i18n": {
+            loc: deduped
+            for loc, vals in meta_keywords_i18n.items()
+            if (deduped := deduplicate_keywords(vals))
+        },
         "languages": languages,
         "releases": releases,
         "captions": captions_by_index,
@@ -913,6 +1009,15 @@ def main() -> int:
         app_media.mkdir(parents=True, exist_ok=True)
 
         info = parse_metainfo(metainfo_path)
+        desktop_kw, desktop_kw_i18n = parse_desktop_keywords(app_dir, app_id)
+        raw_store_kw = (meta.get("store") or {}).get("keywords")
+        store_kw = [k.strip() for k in raw_store_kw if isinstance(k, str) and k.strip()] if isinstance(raw_store_kw, list) else []
+        merged_keywords = deduplicate_keywords(store_kw + info["keywords"] + desktop_kw)
+        merged_keywords_i18n: dict[str, list[str]] = {}
+        for loc in sorted(set(info["keywords_i18n"]) | set(desktop_kw_i18n)):
+            merged = deduplicate_keywords(info["keywords_i18n"].get(loc, []) + desktop_kw_i18n.get(loc, []))
+            if merged:
+                merged_keywords_i18n[loc] = merged
         license_info = parse_license_info(info["license"], app_id, app_dir)
 
         icon_url = None
@@ -1064,6 +1169,8 @@ def main() -> int:
             "license": info["license"],
             "license_info": license_info,
             "categories": info["categories"],
+            **({"keywords": merged_keywords} if merged_keywords else {}),
+            **({"keywords_i18n": merged_keywords_i18n} if merged_keywords_i18n else {}),
             "urls": info["urls"],
             "packaging": meta["packaging"],
             "provenance": provenance,

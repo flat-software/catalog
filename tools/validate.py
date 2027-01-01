@@ -770,6 +770,18 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
 
     # Store screenshots check (Retina/HiDPI quality gate: >= 1600px wide unless explicitly exempted)
     store_cfg = meta.get("store") or {}
+    if "keywords" in store_cfg and store_cfg["keywords"] is not None:
+        store_keywords = store_cfg["keywords"]
+        if not isinstance(store_keywords, list):
+            errors.append(f"{app_id}: store.keywords must be an array of strings")
+        else:
+            if len(store_keywords) > 30:
+                errors.append(f"{app_id}: store.keywords has too many entries ({len(store_keywords)} > 30)")
+            for k_idx, kw in enumerate(store_keywords):
+                if not isinstance(kw, str) or not kw.strip():
+                    errors.append(f"{app_id}: store.keywords[{k_idx}] must be a non-empty string")
+                elif len(kw.strip()) > 60:
+                    errors.append(f"{app_id}: store.keywords[{k_idx}] exceeds 60 characters")
     if "why_flatport" in store_cfg and store_cfg["why_flatport"] is not None:
         why_flatport = store_cfg["why_flatport"]
         if not isinstance(why_flatport, str) or not why_flatport.strip():

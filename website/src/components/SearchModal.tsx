@@ -313,7 +313,8 @@ function scoreAppMatch(
   localizedSummary: string,
   localizedCategory: string,
   localizedTier: string,
-  offlineLabel: string
+  offlineLabel: string,
+  locale: string
 ): number {
   const nameLower = app.name.toLowerCase();
   const idLower = app.id.toLowerCase();
@@ -321,6 +322,11 @@ function scoreAppMatch(
   const devLower = app.developer.toLowerCase();
   const catLower = `${app.category.toLowerCase()} ${localizedCategory.toLowerCase()}`;
   const summaryLower = `${app.summary.toLowerCase()} ${localizedSummary.toLowerCase()}`;
+  const keywordList = [
+    ...(app.keywords ?? []),
+    ...(app.keywords_i18n?.[locale] ?? []),
+  ].map((k) => k.toLowerCase());
+  const keywordsLower = keywordList.join(" ");
   const tagsLower = [
     app.badge,
     localizedTier.toLowerCase(),
@@ -330,7 +336,7 @@ function scoreAppMatch(
     app.github_repo?.toLowerCase() ?? "",
   ].join(" ");
 
-  const haystack = `${nameLower} ${idLower} ${slugLower} ${devLower} ${catLower} ${summaryLower} ${tagsLower}`;
+  const haystack = `${nameLower} ${idLower} ${slugLower} ${devLower} ${catLower} ${keywordsLower} ${summaryLower} ${tagsLower}`;
   for (const token of tokens) {
     if (!haystack.includes(token)) {
       return -1;
@@ -345,12 +351,16 @@ function scoreAppMatch(
     score += 80;
   } else if (nameLower.includes(fullQuery)) {
     score += 55;
+  } else if (keywordList.includes(fullQuery)) {
+    score += 28;
   }
 
   for (const token of tokens) {
     if (nameLower.startsWith(token)) score += 30;
     else if (nameLower.includes(token)) score += 20;
+    else if (keywordList.some((k) => k === token)) score += 16;
     else if (devLower.includes(token) || idLower.includes(token)) score += 14;
+    else if (keywordList.some((k) => k.startsWith(token) || k.includes(token))) score += 11;
     else if (catLower.includes(token) || tagsLower.includes(token)) score += 10;
     else if (summaryLower.includes(token)) score += 6;
   }
@@ -452,7 +462,8 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
           localizedSummary,
           localizedCategory,
           localizedTier,
-          offlineLabel
+          offlineLabel,
+          locale
         );
         return {app, score};
       })
