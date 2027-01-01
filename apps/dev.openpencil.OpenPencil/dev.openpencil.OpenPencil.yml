@@ -132,7 +132,7 @@ modules:
         bun run generate:icons --target desktop
         bun run generate:tauri-menu
         bun run build:packages
-        bunx --bun vite build
+        node ./node_modules/vite/bin/vite.js build
         test -f dist/index.html
         rm -rf node_modules _bun _bin .cache dist-widget
       - |
