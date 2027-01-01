@@ -115,6 +115,8 @@ modules:
           tag-pattern: '^v([0-9]+\.[0-9]+\.[0-9]+)$'
           url-template: https://release.files.ghostty.org/$version/ghostty-$version.tar.gz
           is-main-source: true
+      - type: patch
+        path: fix-flatpak-hostcommand-fds.patch
       - zig-packages.json
 
   - name: ghostty-flatport-overlay
