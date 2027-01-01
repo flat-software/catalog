@@ -10,23 +10,23 @@ msgstr ""
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
 #: src/components/AppCard.tsx:274
-#: src/components/SearchModal.tsx:722
+#: src/components/SearchModal.tsx:740
 #: src/routes/publishers.$slug.tsx:239
 #: src/routes/publishers.index.tsx:126
 msgid "{0, plural, one {# app} other {# apps}}"
 msgstr "{0, plural, other {#本のアプリ}}"
 
 #. placeholder {0}: flatItems.length
-#: src/components/SearchModal.tsx:764
+#: src/components/SearchModal.tsx:779
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {#件の結果}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1283
+#: src/routes/apps.$appId.tsx:1284
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {過去のリリース # 件を表示}}"
 
-#: src/routes/apps.$appId.tsx:1823
+#: src/routes/apps.$appId.tsx:1824
 msgid "{appName} Age Rating"
 msgstr "{appName} の対象年齢"
 
@@ -38,15 +38,15 @@ msgstr "{appName} の対象年齢は {age} です"
 msgid "{appName} is suitable for all ages"
 msgstr "{appName} は全年齢対象です"
 
-#: src/routes/apps.$appId.tsx:1767
+#: src/routes/apps.$appId.tsx:1768
 msgid "{appName} Languages"
 msgstr "{appName} の対応言語"
 
-#: src/routes/apps.$appId.tsx:1898
+#: src/routes/apps.$appId.tsx:1899
 msgid "{appName} License"
 msgstr "{appName} のライセンス"
 
-#: src/components/ScreenshotGallery.tsx:929
+#: src/components/ScreenshotGallery.tsx:930
 msgid "{appName} trailer"
 msgstr "{appName} のトレーラー"
 
@@ -58,24 +58,24 @@ msgstr "直近30日間で{count}回リリース"
 msgid "{count} releases in 90 days"
 msgstr "直近90日間で{count}回リリース"
 
-#: src/routes/apps.$appId.tsx:754
+#: src/routes/apps.$appId.tsx:755
 msgid "{downloadSizeFormatted} download"
 msgstr "ダウンロード: {downloadSizeFormatted}"
 
-#: src/routes/apps.$appId.tsx:880
+#: src/routes/apps.$appId.tsx:881
 msgid "{includedCount, plural, one {Includes # app} other {Includes # apps}}"
 msgstr "{includedCount, plural, other {#本のアプリを収録}}"
 
-#: src/routes/apps.$appId.tsx:936
+#: src/routes/apps.$appId.tsx:937
 msgid "{installsCompact} installs / 30d"
 msgstr "{installsCompact} 導入 / 30日"
 
 #: src/components/AppCard.tsx:293
-#: src/routes/apps.$appId.tsx:933
+#: src/routes/apps.$appId.tsx:934
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "過去30日間に {installsFormatted} 件インストール"
 
-#: src/routes/apps.$appId.tsx:1589
+#: src/routes/apps.$appId.tsx:1590
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 言語}}"
 
@@ -91,12 +91,12 @@ msgstr "/月"
 msgid "/yr"
 msgstr "/年"
 
-#: src/components/CatalogView.tsx:496
-#: src/components/CatalogView.tsx:910
+#: src/components/CatalogView.tsx:563
+#: src/components/CatalogView.tsx:982
 msgid "A–Z"
 msgstr "名前順 (A–Z)"
 
-#: src/routes/apps.$appId.tsx:1123
+#: src/routes/apps.$appId.tsx:1124
 msgid "About {appName}"
 msgstr "{appName} について"
 
@@ -112,13 +112,13 @@ msgstr "{targetName} の README や公式サイトに公式 Flatport バッジ�
 msgid "Add Flatport once to install and automatically update all {totalCount} verified apps through your software center or terminal, right alongside Flathub."
 msgstr "Flatport を一度追加するだけで、{totalCount} 本の検証済みアプリをソフトウェアセンターや端末から Flathub と並べてインストール・自動更新できます。"
 
-#: src/components/CatalogView.tsx:794
+#: src/components/CatalogView.tsx:862
 msgid "Add Flatport Repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/components/Header.tsx:286
 #: src/components/Header.tsx:287
-#: src/components/Header.tsx:292
+#: src/components/Header.tsx:288
+#: src/components/Header.tsx:293
 msgid "Add Repo"
 msgstr "リポジトリ追加"
 
@@ -126,18 +126,22 @@ msgstr "リポジトリ追加"
 msgid "Add the Flatport repository"
 msgstr "Flatportリポジトリを追加"
 
-#: src/routes/apps.$appId.tsx:1465
-#: src/routes/apps.$appId.tsx:1559
+#: src/routes/apps.$appId.tsx:1466
+#: src/routes/apps.$appId.tsx:1560
 msgid "Age rating"
 msgstr "対象年齢"
 
-#: src/components/CatalogView.tsx:661
+#: src/components/CatalogView.tsx:729
 msgid "All"
 msgstr "すべて"
 
 #: src/lib/contentRating.ts:28
 msgid "All ages"
 msgstr "全年齢"
+
+#: src/components/CatalogView.tsx:924
+msgid "All apps"
+msgstr "すべてのアプリ"
 
 #: src/components/BuildReportModal.tsx:394
 msgid "All automated checks passed"
@@ -155,7 +159,7 @@ msgstr "アプリが標準のシステムカメラ確認に対応するまでの
 msgid "App ID copied"
 msgstr "App IDをコピーしました"
 
-#: src/routes/apps.$appId.tsx:1780
+#: src/routes/apps.$appId.tsx:1781
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "このインストールに含まれるアプリの表示言語（{languagesCount} 言語）。"
 
@@ -163,11 +167,11 @@ msgstr "このインストールに含まれるアプリの表示言語（{langu
 msgid "App not found in the harbor"
 msgstr "このアプリは港に見つかりません"
 
-#: src/routes/apps.$appId.tsx:1376
+#: src/routes/apps.$appId.tsx:1377
 msgid "Approved by the app's developer"
 msgstr "アプリ開発者による公式承認済み"
 
-#: src/components/SearchModal.tsx:597
+#: src/components/SearchModal.tsx:618
 msgid "Apps"
 msgstr "アプリ"
 
@@ -179,7 +183,7 @@ msgstr "{pubName} のアプリ"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "アプリはPC全体やホームフォルダへの無制限アクセスなしに安全に隔離されます。開発者コマンドの実行など追加の権限が必要な場合は、アプリページに明記されます。"
 
-#: src/routes/apps.$appId.tsx:1615
+#: src/routes/apps.$appId.tsx:1616
 msgid "Architectures"
 msgstr "対応アーキテクチャ"
 
@@ -199,7 +203,7 @@ msgstr "{appName} の自動ビルド検証・SBOM・プロビナンス情報。"
 msgid "Automatic, unified updates"
 msgstr "まとめて自動更新"
 
-#: src/routes/apps.$appId.tsx:789
+#: src/routes/apps.$appId.tsx:790
 msgid "Back to Catalog"
 msgstr "カタログへ戻る"
 
@@ -207,7 +211,7 @@ msgstr "カタログへ戻る"
 msgid "Back to home"
 msgstr "ホームに戻る"
 
-#: src/routes/apps.$appId.tsx:1880
+#: src/routes/apps.$appId.tsx:1881
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Linux のペアレンタルコントロールで使われる標準の OARS 1.1 メタデータに基づいています。"
 
@@ -223,12 +227,12 @@ msgstr "出血および戦闘による負傷描写"
 msgid "Brief artistic or non-sexual nudity"
 msgstr "短い芸術的または非性的なヌード表現"
 
-#: src/components/CatalogView.tsx:942
+#: src/components/CatalogView.tsx:1014
 #: src/routes/tiers.index.tsx:401
 msgid "Browse all {totalCount} apps"
 msgstr "全 {totalCount} 本のアプリを見る"
 
-#: src/routes/apps.$appId.tsx:1741
+#: src/routes/apps.$appId.tsx:1742
 msgid "Browse full catalog →"
 msgstr "カタログ全体を見る →"
 
@@ -237,7 +241,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Flatportでアプリを公開している独立開発者、オープンソースチーム、企業の一覧です。"
 
 #: src/components/BuildReportModal.tsx:238
-#: src/routes/apps.$appId.tsx:1695
+#: src/routes/apps.$appId.tsx:1696
 msgid "Build & security report"
 msgstr "ビルド・セキュリティレポート"
 
@@ -257,7 +261,7 @@ msgstr "公開オープンソースコードから透明にビルド"
 msgid "Built-in safety standards across all tiers"
 msgstr "すべてのレベルで守られる安全基準"
 
-#: src/routes/apps.$appId.tsx:844
+#: src/routes/apps.$appId.tsx:845
 msgid "by"
 msgstr "開発:"
 
@@ -269,9 +273,9 @@ msgstr "ローカルのコンパイラ、Git、ターミナルなど、隔離環
 msgid "Cartoon violence"
 msgstr "アニメ調の暴力表現"
 
-#: src/components/CatalogView.tsx:743
+#: src/components/CatalogView.tsx:811
 #: src/components/Footer.tsx:83
-#: src/components/Header.tsx:217
+#: src/components/Header.tsx:218
 msgid "Catalog"
 msgstr "カタログ"
 
@@ -283,8 +287,8 @@ msgstr "カタログJSON:"
 msgid "Category or tier not found"
 msgstr "カテゴリまたはランクが見つかりません"
 
-#: src/components/CatalogView.tsx:865
-#: src/components/SearchModal.tsx:573
+#: src/components/CatalogView.tsx:937
+#: src/components/SearchModal.tsx:594
 msgid "Clear search"
 msgstr "検索をクリア"
 
@@ -294,20 +298,20 @@ msgstr "検索をクリア"
 #: src/components/EmbedBadgeModal.tsx:251
 #: src/components/InstallSplitButton.tsx:350
 #: src/components/InstallSplitButton.tsx:416
-#: src/components/SearchModal.tsx:578
-#: src/components/SearchModal.tsx:758
-#: src/routes/apps.$appId.tsx:1771
-#: src/routes/apps.$appId.tsx:1811
-#: src/routes/apps.$appId.tsx:1827
-#: src/routes/apps.$appId.tsx:1886
-#: src/routes/apps.$appId.tsx:1902
-#: src/routes/apps.$appId.tsx:2009
+#: src/components/SearchModal.tsx:599
+#: src/components/SearchModal.tsx:773
+#: src/routes/apps.$appId.tsx:1772
+#: src/routes/apps.$appId.tsx:1812
+#: src/routes/apps.$appId.tsx:1828
+#: src/routes/apps.$appId.tsx:1887
+#: src/routes/apps.$appId.tsx:1903
+#: src/routes/apps.$appId.tsx:2010
 #: src/routes/publishers.$slug.tsx:336
 #: src/routes/publishers.$slug.tsx:405
 msgid "Close"
 msgstr "閉じる"
 
-#: src/components/ScreenshotGallery.tsx:1085
+#: src/components/ScreenshotGallery.tsx:1086
 msgid "Close fullscreen preview"
 msgstr "全画面プレビューを閉じる"
 
@@ -347,8 +351,8 @@ msgstr "性的な表現やヌードは含まれません"
 msgid "Contains no violence"
 msgstr "暴力表現は含まれません"
 
-#: src/routes/apps.$appId.tsx:914
-#: src/routes/apps.$appId.tsx:1524
+#: src/routes/apps.$appId.tsx:915
+#: src/routes/apps.$appId.tsx:1525
 msgid "Controller"
 msgstr "コントローラー"
 
@@ -438,7 +442,7 @@ msgstr "デザイン・写真"
 msgid "Desktop Apps"
 msgstr "デスクトップ"
 
-#: src/routes/apps.$appId.tsx:1469
+#: src/routes/apps.$appId.tsx:1470
 msgid "Details"
 msgstr "詳細"
 
@@ -448,9 +452,9 @@ msgstr "USB接続された物理ライセンスキーを認識してプロ機能
 
 #: src/components/AppCard.tsx:247
 #: src/components/AppCard.tsx:248
-#: src/routes/apps.$appId.tsx:831
 #: src/routes/apps.$appId.tsx:832
-#: src/routes/apps.$appId.tsx:837
+#: src/routes/apps.$appId.tsx:833
+#: src/routes/apps.$appId.tsx:838
 msgid "Developer Approved"
 msgstr "開発者公認"
 
@@ -490,7 +494,7 @@ msgstr "インストール時に開発元から公式アプリをダウンロー
 msgid "Drugs"
 msgstr "薬物・飲酒・喫煙"
 
-#: src/routes/apps.$appId.tsx:1701
+#: src/routes/apps.$appId.tsx:1702
 #: src/routes/publishers.$slug.tsx:301
 msgid "Embed badge"
 msgstr "バッジを埋め込む"
@@ -507,7 +511,7 @@ msgstr "違法薬物の使用を助長する表現"
 msgid "Encouragement of tobacco use"
 msgstr "喫煙を助長する表現"
 
-#: src/routes/apps.$appId.tsx:1587
+#: src/routes/apps.$appId.tsx:1588
 msgid "English only"
 msgstr "英語のみ"
 
@@ -568,12 +572,12 @@ msgstr "露骨に性的な服装や外見"
 msgid "Fantasy violence"
 msgstr "ファンタジー暴力表現"
 
-#: src/components/CatalogView.tsx:491
-#: src/components/CatalogView.tsx:893
+#: src/components/CatalogView.tsx:558
+#: src/components/CatalogView.tsx:965
 msgid "Featured"
 msgstr "おすすめ順"
 
-#: src/components/SearchModal.tsx:599
+#: src/components/SearchModal.tsx:620
 msgid "Featured Apps"
 msgstr "おすすめアプリ"
 
@@ -582,7 +586,7 @@ msgstr "おすすめアプリ"
 msgid "First time? Add Flatport remote"
 msgstr "はじめての方：Flatportリポジトリを追加"
 
-#: src/routes/apps.$appId.tsx:1087
+#: src/routes/apps.$appId.tsx:1088
 msgid "Free"
 msgstr "無料"
 
@@ -635,16 +639,16 @@ msgstr "過激な人間や動物の生贄描写"
 msgid "Graphic depictions of sexual violence"
 msgstr "過激な性的暴力の描写"
 
-#: src/routes/apps.$appId.tsx:1174
+#: src/routes/apps.$appId.tsx:1175
 msgid "Graphics"
 msgstr "グラフィック"
 
-#: src/routes/apps.$appId.tsx:922
-#: src/routes/apps.$appId.tsx:1532
+#: src/routes/apps.$appId.tsx:923
+#: src/routes/apps.$appId.tsx:1533
 msgid "Graphics tablet"
 msgstr "ペンタブレット"
 
-#: src/routes/apps.$appId.tsx:1324
+#: src/routes/apps.$appId.tsx:1325
 msgid "Hardware-tested by Flatport"
 msgstr "Flatportで実機検証済み"
 
@@ -668,7 +672,7 @@ msgstr "ファイルごとに確認する代わりに、ピクチャフォルダ
 msgid "Has ongoing read and write access to your Videos folder instead of asking file by file."
 msgstr "ファイルごとに確認する代わりに、ビデオフォルダへの継続的な読み書きアクセス権を持ちます。"
 
-#: src/routes/apps.$appId.tsx:1281
+#: src/routes/apps.$appId.tsx:1282
 msgid "Hide older releases"
 msgstr "過去のリリースを閉じる"
 
@@ -680,11 +684,11 @@ msgstr "歴史的紛争への言及"
 msgid "Historical references to slavery"
 msgstr "奴隷制に関する歴史的言及"
 
-#: src/routes/apps.$appId.tsx:1451
+#: src/routes/apps.$appId.tsx:1452
 msgid "How Flatport tiers work →"
 msgstr "Flatport の評価ランクについて →"
 
-#: src/components/CatalogView.tsx:804
+#: src/components/CatalogView.tsx:872
 msgid "How tiers work"
 msgstr "信頼レベルを見る"
 
@@ -710,7 +714,7 @@ msgstr "アプリ内課金またはデジタルストア"
 msgid "Inactive"
 msgstr "更新停止"
 
-#: src/routes/apps.$appId.tsx:1005
+#: src/routes/apps.$appId.tsx:1006
 msgid "Included in this package"
 msgstr "収録アプリ"
 
@@ -722,7 +726,7 @@ msgstr "全アプリ共通"
 msgid "Infrequent"
 msgstr "更新少なめ"
 
-#: src/routes/apps.$appId.tsx:1516
+#: src/routes/apps.$appId.tsx:1517
 msgid "Input"
 msgstr "入力デバイス"
 
@@ -767,20 +771,20 @@ msgstr "Flatportをセットアップ"
 msgid "Install for your account without administrator privileges."
 msgstr "管理者権限なしで自分のアカウントにのみ導入します。"
 
-#: src/routes/apps.$appId.tsx:1425
+#: src/routes/apps.$appId.tsx:1426
 msgid "Install Notes"
 msgstr "インストールに関する補足"
 
 #: src/components/BuildReportModal.tsx:370
-#: src/routes/apps.$appId.tsx:1624
+#: src/routes/apps.$appId.tsx:1625
 msgid "Install size"
 msgstr "インストールサイズ"
 
-#: src/routes/apps.$appId.tsx:1013
+#: src/routes/apps.$appId.tsx:1014
 msgid "Installing {appName} adds these {includedCount} apps to your launcher."
 msgstr "{appName} をインストールすると、以下の {includedCount} 本のアプリがランチャーに追加されます。"
 
-#: src/routes/apps.$appId.tsx:1011
+#: src/routes/apps.$appId.tsx:1012
 msgid "Installing {appName} adds this app to your launcher."
 msgstr "{appName} をインストールすると、このアプリがランチャーに追加されます。"
 
@@ -820,7 +824,7 @@ msgstr "激しい写実的暴力表現"
 msgid "Internet & Mail"
 msgstr "インターネット・メール"
 
-#: src/routes/apps.$appId.tsx:1352
+#: src/routes/apps.$appId.tsx:1353
 msgid "Isolated sandbox, plus direct access to the specific items listed below"
 msgstr "分離されたサンドボックスに加え、下記の項目への直接アクセスを許可"
 
@@ -828,20 +832,20 @@ msgstr "分離されたサンドボックスに加え、下記の項目への直
 msgid "Issues"
 msgstr "問題あり"
 
-#: src/routes/apps.$appId.tsx:1537
-#: src/routes/apps.$appId.tsx:1540
+#: src/routes/apps.$appId.tsx:1538
+#: src/routes/apps.$appId.tsx:1541
 msgid "Keyboard"
 msgstr "キーボード"
 
-#: src/components/Header.tsx:253
+#: src/components/Header.tsx:254
 msgid "Language"
 msgstr "言語"
 
-#: src/routes/apps.$appId.tsx:1576
+#: src/routes/apps.$appId.tsx:1577
 msgid "Languages"
 msgstr "対応言語"
 
-#: src/routes/apps.$appId.tsx:1599
+#: src/routes/apps.$appId.tsx:1600
 msgid "License"
 msgstr "ライセンス"
 
@@ -857,7 +861,7 @@ msgstr "制限付きオンラインチャット"
 msgid "Limited voice chat"
 msgstr "制限付きボイスチャット"
 
-#: src/components/CatalogView.tsx:952
+#: src/components/CatalogView.tsx:1024
 msgid "Load more"
 msgstr "もっと読み込む"
 
@@ -877,7 +881,7 @@ msgstr "メディア"
 msgid "Media Folders"
 msgstr "メディアフォルダ"
 
-#: src/routes/apps.$appId.tsx:1166
+#: src/routes/apps.$appId.tsx:1167
 msgid "Memory"
 msgstr "メモリ"
 
@@ -917,7 +921,7 @@ msgstr "やや露出度の高い服装や外見"
 msgid "Mild suggestive themes"
 msgstr "軽度な性的示唆を含むテーマ"
 
-#: src/routes/apps.$appId.tsx:1149
+#: src/routes/apps.$appId.tsx:1150
 msgid "Minimum"
 msgstr "最小"
 
@@ -937,7 +941,7 @@ msgstr "モデレーション付きオンラインチャット"
 msgid "Money"
 msgstr "課金・広告"
 
-#: src/routes/apps.$appId.tsx:1713
+#: src/routes/apps.$appId.tsx:1714
 msgid "More by {developerName}"
 msgstr "{developerName} のほかのアプリ"
 
@@ -946,18 +950,18 @@ msgstr "{developerName} のほかのアプリ"
 msgid "More install options"
 msgstr "その他のインストール方法"
 
-#: src/components/CatalogView.tsx:494
-#: src/components/CatalogView.tsx:903
+#: src/components/CatalogView.tsx:561
+#: src/components/CatalogView.tsx:975
 msgid "Most installed"
 msgstr "インストール数順"
 
-#: src/components/CatalogView.tsx:495
-#: src/components/CatalogView.tsx:907
+#: src/components/CatalogView.tsx:562
+#: src/components/CatalogView.tsx:979
 msgid "Most Starred"
 msgstr "スター数順"
 
-#: src/routes/apps.$appId.tsx:1545
-#: src/routes/apps.$appId.tsx:1548
+#: src/routes/apps.$appId.tsx:1546
+#: src/routes/apps.$appId.tsx:1549
 msgid "Mouse"
 msgstr "マウス"
 
@@ -965,7 +969,7 @@ msgstr "マウス"
 msgid "Music Folder"
 msgstr "ミュージックフォルダ"
 
-#: src/components/SearchModal.tsx:746
+#: src/components/SearchModal.tsx:761
 msgid "Navigate"
 msgstr "選択"
 
@@ -973,12 +977,12 @@ msgstr "選択"
 msgid "Newly packaged. Awaiting hands-on verification."
 msgstr "パッケージ化済み。実機での動作検証待ちです。"
 
-#: src/components/ScreenshotGallery.tsx:999
-#: src/components/ScreenshotGallery.tsx:1109
+#: src/components/ScreenshotGallery.tsx:1000
+#: src/components/ScreenshotGallery.tsx:1110
 msgid "Next item"
 msgstr "次の項目"
 
-#: src/components/CatalogView.tsx:925
+#: src/components/CatalogView.tsx:997
 msgid "No apps match those filters."
 msgstr "条件に合うアプリが見つかりません。"
 
@@ -986,7 +990,7 @@ msgstr "条件に合うアプリが見つかりません。"
 msgid "No Drugs"
 msgstr "薬物・飲酒・喫煙なし"
 
-#: src/components/SearchModal.tsx:585
+#: src/components/SearchModal.tsx:606
 msgid "No matching apps or publishers"
 msgstr "該当する結果がありません"
 
@@ -1014,7 +1018,7 @@ msgstr "不適切な言葉遣いなし"
 msgid "No Violence"
 msgstr "暴力表現なし"
 
-#: src/routes/apps.$appId.tsx:1502
+#: src/routes/apps.$appId.tsx:1503
 msgid "No violence, mature themes, or online chat declared."
 msgstr "暴力表現、成人向けテーマ、オンラインチャットは申告されていません。"
 
@@ -1034,19 +1038,19 @@ msgstr "時折のタイアップ表示"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "開発元の公式リリースを Flatport がパッケージ化・署名"
 
-#: src/routes/apps.$appId.tsx:1997
+#: src/routes/apps.$appId.tsx:1998
 msgid "Official license & terms"
 msgstr "公式ライセンスを開く"
 
-#: src/routes/apps.$appId.tsx:1114
+#: src/routes/apps.$appId.tsx:1115
 msgid "Official listed pricing. Final price may vary by region or tax."
 msgstr "公式の掲載価格です。地域や税金により実際の価格が異なる場合があります。"
 
-#: src/routes/apps.$appId.tsx:1062
+#: src/routes/apps.$appId.tsx:1063
 msgid "Official pricing"
 msgstr "公式料金ページ"
 
-#: src/components/CatalogView.tsx:765
+#: src/components/CatalogView.tsx:833
 msgid "on ARM"
 msgstr "ARM対応"
 
@@ -1054,7 +1058,7 @@ msgstr "ARM対応"
 msgid "one-time"
 msgstr "買い切り"
 
-#: src/components/SearchModal.tsx:752
+#: src/components/SearchModal.tsx:767
 msgid "Open"
 msgstr "開く"
 
@@ -1082,7 +1086,7 @@ msgstr "OSTree コミット"
 msgid "OSTree Remote:"
 msgstr "OSTreeリモート:"
 
-#: src/routes/apps.$appId.tsx:1510
+#: src/routes/apps.$appId.tsx:1511
 msgid "Package Details"
 msgstr "パッケージ詳細"
 
@@ -1118,7 +1122,7 @@ msgstr "検証待ち"
 msgid "Pictures Folder"
 msgstr "ピクチャフォルダ"
 
-#: src/components/ScreenshotGallery.tsx:561
+#: src/components/ScreenshotGallery.tsx:562
 msgid "Play trailer"
 msgstr "トレーラーを再生"
 
@@ -1126,12 +1130,12 @@ msgstr "トレーラーを再生"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/components/ScreenshotGallery.tsx:996
-#: src/components/ScreenshotGallery.tsx:1099
+#: src/components/ScreenshotGallery.tsx:997
+#: src/components/ScreenshotGallery.tsx:1100
 msgid "Previous item"
 msgstr "前の項目"
 
-#: src/routes/apps.$appId.tsx:1050
+#: src/routes/apps.$appId.tsx:1051
 msgid "Pricing"
 msgstr "料金"
 
@@ -1139,7 +1143,7 @@ msgstr "料金"
 msgid "Private by default"
 msgstr "標準でプライバシー保護"
 
-#: src/routes/apps.$appId.tsx:1158
+#: src/routes/apps.$appId.tsx:1159
 msgid "Processor"
 msgstr "プロセッサ"
 
@@ -1147,7 +1151,7 @@ msgstr "プロセッサ"
 msgid "Productivity"
 msgstr "仕事効率化"
 
-#: src/routes/apps.$appId.tsx:1640
+#: src/routes/apps.$appId.tsx:1641
 msgid "Project Website"
 msgstr "公式サイト"
 
@@ -1155,8 +1159,8 @@ msgstr "公式サイト"
 msgid "Promoted to Gold automatically once the app no longer needs extra permissions."
 msgstr "アプリが追加権限を必要としなくなると、自動的にゴールドへ昇格します。"
 
-#: src/routes/apps.$appId.tsx:701
-#: src/routes/apps.$appId.tsx:1979
+#: src/routes/apps.$appId.tsx:702
+#: src/routes/apps.$appId.tsx:1980
 msgid "Proprietary"
 msgstr "プロプライエタリ"
 
@@ -1173,8 +1177,8 @@ msgid "Publisher Website"
 msgstr "公式サイト"
 
 #: src/components/Footer.tsx:86
-#: src/components/Header.tsx:220
-#: src/components/SearchModal.tsx:655
+#: src/components/Header.tsx:221
+#: src/components/SearchModal.tsx:673
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
 msgstr "パブリッシャー"
@@ -1183,7 +1187,7 @@ msgstr "パブリッシャー"
 msgid "Randomized paid items or loot boxes"
 msgstr "有料のランダムアイテム・ルートボックス"
 
-#: src/routes/apps.$appId.tsx:2144
+#: src/routes/apps.$appId.tsx:2145
 msgid "Read more"
 msgstr "続きを読む"
 
@@ -1191,7 +1195,7 @@ msgstr "続きを読む"
 msgid "Reading & Notes"
 msgstr "読書・ノート"
 
-#: src/components/CatalogView.tsx:779
+#: src/components/CatalogView.tsx:847
 msgid "Ready to install, kept up to date automatically, and built with clear privacy safeguards, for Intel, AMD, and ARM computers."
 msgstr "すぐにインストールでき、自動で最新に保たれ、明確なプライバシー保護を備えたアプリを Intel・AMD・ARM のパソコンへ。"
 
@@ -1203,30 +1207,30 @@ msgstr "現金を賭けるギャンブル"
 msgid "Realistic combat and violence"
 msgstr "写実的な戦闘・暴力表現"
 
-#: src/components/CatalogView.tsx:492
-#: src/components/CatalogView.tsx:896
+#: src/components/CatalogView.tsx:559
+#: src/components/CatalogView.tsx:968
 msgid "Recently added"
 msgstr "新着順"
 
-#: src/components/CatalogView.tsx:493
-#: src/components/CatalogView.tsx:899
+#: src/components/CatalogView.tsx:560
+#: src/components/CatalogView.tsx:971
 msgid "Recently updated"
 msgstr "最近の更新順"
 
-#: src/components/CatalogView.tsx:822
-#: src/components/CatalogView.tsx:825
+#: src/components/CatalogView.tsx:890
+#: src/components/CatalogView.tsx:893
 msgid "Recently Updated"
 msgstr "最近のアップデート"
 
-#: src/routes/apps.$appId.tsx:1151
+#: src/routes/apps.$appId.tsx:1152
 msgid "Recommended"
 msgstr "推奨"
 
-#: src/routes/apps.$appId.tsx:775
+#: src/routes/apps.$appId.tsx:776
 msgid "Recommends a game controller"
 msgstr "ゲームコントローラーの使用を推奨"
 
-#: src/routes/apps.$appId.tsx:781
+#: src/routes/apps.$appId.tsx:782
 msgid "Recommends a graphics tablet"
 msgstr "ペンタブレットの使用を推奨"
 
@@ -1262,7 +1266,7 @@ msgstr "性的暴力への言及"
 msgid "References to tobacco"
 msgstr "タバコへの言及"
 
-#: src/routes/apps.$appId.tsx:1208
+#: src/routes/apps.$appId.tsx:1209
 msgid "Release Notes"
 msgstr "リリースノート"
 
@@ -1274,27 +1278,27 @@ msgstr "公式リリース"
 msgid "Repo Manifest:"
 msgstr "リポジトリ定義:"
 
-#: src/routes/apps.$appId.tsx:1652
+#: src/routes/apps.$appId.tsx:1653
 msgid "Report an Issue"
 msgstr "問題を報告"
 
-#: src/routes/apps.$appId.tsx:1681
+#: src/routes/apps.$appId.tsx:1682
 msgid "Report packaging issue"
 msgstr "パッケージの問題を報告"
 
-#: src/routes/apps.$appId.tsx:773
+#: src/routes/apps.$appId.tsx:774
 msgid "Requires a game controller"
 msgstr "ゲームコントローラーが必要"
 
-#: src/routes/apps.$appId.tsx:779
+#: src/routes/apps.$appId.tsx:780
 msgid "Requires a graphics tablet"
 msgstr "ペンタブレットが必要"
 
-#: src/components/CatalogView.tsx:877
+#: src/components/CatalogView.tsx:949
 msgid "Reset filters"
 msgstr "条件をリセット"
 
-#: src/routes/apps.$appId.tsx:1427
+#: src/routes/apps.$appId.tsx:1428
 msgid "Reviewed Permissions & Notes"
 msgstr "審査済みの権限"
 
@@ -1310,7 +1314,7 @@ msgstr "ターミナルで以下のコマンドを実行すると、Flatportか�
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "ターミナルで以下のコマンドを実行すると、{pubName} の全{appsCount}アプリをまとめて導入できます。"
 
-#: src/routes/apps.$appId.tsx:1337
+#: src/routes/apps.$appId.tsx:1338
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "表示互換モード（XWayland）で動作"
 
@@ -1319,7 +1323,7 @@ msgstr "表示互換モード（XWayland）で動作"
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "モダンなディスプレイでネイティブ動作し、審査済みの特定フォルダ・ハードウェア・開発ツールにアクセスします。"
 
-#: src/routes/apps.$appId.tsx:1335
+#: src/routes/apps.$appId.tsx:1336
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "モダンな Linux ディスプレイ（Wayland）で滑らかに動作"
 
@@ -1335,26 +1339,26 @@ msgstr "ランタイム"
 msgid "SBOM (CycloneDX)"
 msgstr "SBOM (CycloneDX)"
 
-#: src/components/ScreenshotGallery.tsx:1063
+#: src/components/ScreenshotGallery.tsx:1064
 msgid "Screenshot {shotNum}"
 msgstr "スクリーンショット {shotNum}"
 
-#: src/components/Header.tsx:234
-#: src/components/Header.tsx:236
-#: src/components/SearchModal.tsx:539
+#: src/components/Header.tsx:235
+#: src/components/Header.tsx:237
+#: src/components/SearchModal.tsx:560
 msgid "Search apps and publishers"
 msgstr "アプリとパブリッシャーを検索"
 
-#: src/components/SearchModal.tsx:540
+#: src/components/SearchModal.tsx:561
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "アプリ名・パブリッシャー・カテゴリ・App IDで検索…"
 
-#: src/components/Header.tsx:240
+#: src/components/Header.tsx:241
 msgid "Search…"
 msgstr "検索…"
 
 #: src/components/Footer.tsx:92
-#: src/components/Header.tsx:226
+#: src/components/Header.tsx:227
 msgid "Setup"
 msgstr "セットアップ"
 
@@ -1391,11 +1395,11 @@ msgstr "正確な位置情報を他のユーザーと共有"
 msgid "Shares user profile info with other users"
 msgstr "他のユーザーにプロフィール情報を共有"
 
-#: src/routes/apps.$appId.tsx:2144
+#: src/routes/apps.$appId.tsx:2145
 msgid "Show less"
 msgstr "折りたたむ"
 
-#: src/components/CatalogView.tsx:860
+#: src/components/CatalogView.tsx:932
 msgid "Showing {shownCount} of {totalCount} apps"
 msgstr "{totalCount}件中 {shownCount}件を表示"
 
@@ -1415,7 +1419,7 @@ msgstr "Silver"
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "シルバーアプリはゴールドと同様に快適に動作しますが、ドキュメント・ピクチャ・ミュージックフォルダ、ウェブカメラ、ローカルの開発ツールなど、サンドボックス外の特定リソースへ直接アクセスします。"
 
-#: src/routes/apps.$appId.tsx:1735
+#: src/routes/apps.$appId.tsx:1736
 msgid "Similar apps"
 msgstr "関連アプリ"
 
@@ -1431,11 +1435,11 @@ msgstr "高解像度ディスプレイでのスケーリングやクリップボ
 msgid "Social"
 msgstr "ソーシャル"
 
-#: src/components/CatalogView.tsx:885
+#: src/components/CatalogView.tsx:957
 msgid "Sort apps"
 msgstr "並び替え"
 
-#: src/components/CatalogView.tsx:838
+#: src/components/CatalogView.tsx:906
 msgid "Sort by recent"
 msgstr "更新順で見る"
 
@@ -1447,7 +1451,7 @@ msgstr "他のアプリと一緒に自動で最新に保たれ、余計な更新
 msgid "Steady"
 msgstr "安定的"
 
-#: src/routes/apps.$appId.tsx:1182
+#: src/routes/apps.$appId.tsx:1183
 msgid "Storage"
 msgstr "ストレージ"
 
@@ -1463,7 +1467,7 @@ msgstr "強い不適切表現・暴言"
 msgid "Strong Language"
 msgstr "言葉遣い"
 
-#: src/routes/apps.$appId.tsx:1348
+#: src/routes/apps.$appId.tsx:1349
 msgid "Strongest privacy protection: only accesses files you choose to open"
 msgstr "最高レベルのプライバシー保護: 開いたファイルのみにアクセス"
 
@@ -1500,20 +1504,20 @@ msgstr "すべての年齢層に適しています。"
 msgid "Supported"
 msgstr "サポート中"
 
-#: src/components/CatalogView.tsx:723
-#: src/routes/apps.$appId.tsx:898
+#: src/components/CatalogView.tsx:791
+#: src/routes/apps.$appId.tsx:899
 msgid "Supports {currentLangName}"
 msgstr "{currentLangName}対応"
 
-#: src/routes/apps.$appId.tsx:776
+#: src/routes/apps.$appId.tsx:777
 msgid "Supports game controllers"
 msgstr "ゲームコントローラーに対応"
 
-#: src/routes/apps.$appId.tsx:782
+#: src/routes/apps.$appId.tsx:783
 msgid "Supports graphics tablets"
 msgstr "ペンタブレットに対応"
 
-#: src/routes/apps.$appId.tsx:1142
+#: src/routes/apps.$appId.tsx:1143
 msgid "System Requirements"
 msgstr "システム要件"
 
@@ -1546,7 +1550,7 @@ msgstr "モダンな Linux ディスプレイ（Wayland）上で実機テスト�
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "インストールから起動まで確実に動作することをテスト済み。"
 
-#: src/routes/apps.$appId.tsx:1983
+#: src/routes/apps.$appId.tsx:1984
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "このアプリは開発元の公式ライセンスと利用規約のもと提供されるプロプライエタリソフトウェアです。ソースコードはオープンソースとして公開されていません。"
 
@@ -1559,28 +1563,28 @@ msgid "This link drifted out of harbor."
 msgstr "このリンクは港の外へ流れてしまったようです。"
 
 #: src/components/Footer.tsx:89
-#: src/components/Header.tsx:223
+#: src/components/Header.tsx:224
 msgid "Tiers"
 msgstr "信頼レベル"
 
-#: src/components/Header.tsx:276
 #: src/components/Header.tsx:277
+#: src/components/Header.tsx:278
 msgid "Toggle dark mode"
 msgstr "テーマ切替"
 
-#: src/components/ScreenshotGallery.tsx:549
+#: src/components/ScreenshotGallery.tsx:550
 msgid "Trailer"
 msgstr "トレーラー"
 
-#: src/components/ScreenshotGallery.tsx:1030
+#: src/components/ScreenshotGallery.tsx:1031
 msgid "Trailer {trailerNum}"
 msgstr "トレーラー {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1309
+#: src/routes/apps.$appId.tsx:1310
 msgid "Trust & Verification"
 msgstr "信頼性と安全性"
 
-#: src/components/CatalogView.tsx:770
+#: src/components/CatalogView.tsx:838
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 
@@ -1588,11 +1592,11 @@ msgstr "信頼できる Linux アプリを、<0>実機テスト済みで。</0>"
 msgid "Trusted Linux desktop apps, tested on real hardware"
 msgstr "実機テスト済みの信頼できる Linux デスクトップアプリ"
 
-#: src/components/SearchModal.tsx:588
+#: src/components/SearchModal.tsx:609
 msgid "Try another name, category, or App ID."
 msgstr "別のキーワードやカテゴリ、App IDでお試しください。"
 
-#: src/components/CatalogView.tsx:928
+#: src/components/CatalogView.tsx:1000
 msgid "Try clearing your search or switching tiers."
 msgstr "検索語をクリアするか、別の条件をお試しください。"
 
@@ -1676,7 +1680,7 @@ msgstr "{verifiedDate} に検証"
 msgid "Verified & signed"
 msgstr "検証・署名済み"
 
-#: src/components/CatalogView.tsx:758
+#: src/components/CatalogView.tsx:826
 msgid "verified apps"
 msgstr "検証済みアプリ"
 
@@ -1696,35 +1700,35 @@ msgstr "非常に活発"
 msgid "Videos Folder"
 msgstr "ビデオフォルダ"
 
-#: src/routes/apps.$appId.tsx:889
-#: src/routes/apps.$appId.tsx:1460
-#: src/routes/apps.$appId.tsx:1565
+#: src/routes/apps.$appId.tsx:890
+#: src/routes/apps.$appId.tsx:1461
+#: src/routes/apps.$appId.tsx:1566
 msgid "View age rating details"
 msgstr "対象年齢の詳細を見る"
 
-#: src/routes/apps.$appId.tsx:1959
+#: src/routes/apps.$appId.tsx:1960
 msgid "View full SPDX license text"
 msgstr "SPDXライセンス全文を見る"
 
-#: src/routes/apps.$appId.tsx:955
-#: src/routes/apps.$appId.tsx:1605
+#: src/routes/apps.$appId.tsx:956
+#: src/routes/apps.$appId.tsx:1606
 msgid "View license"
 msgstr "ライセンスを見る"
 
 #: src/components/BuildReportModal.tsx:493
-#: src/routes/apps.$appId.tsx:1667
+#: src/routes/apps.$appId.tsx:1668
 msgid "View Manifest on GitHub"
 msgstr "GitHubでマニフェストを見る"
 
-#: src/routes/apps.$appId.tsx:1720
+#: src/routes/apps.$appId.tsx:1721
 msgid "View publisher page →"
 msgstr "パブリッシャーを見る →"
 
-#: src/routes/apps.$appId.tsx:1582
+#: src/routes/apps.$appId.tsx:1583
 msgid "View supported languages"
 msgstr "対応言語を見る"
 
-#: src/routes/apps.$appId.tsx:1385
+#: src/routes/apps.$appId.tsx:1386
 msgid "View verification"
 msgstr "確認リンク"
 
@@ -1757,16 +1761,16 @@ msgstr "このリンクに一致するアプリが見つかりませんでした
 msgid "Webcam Access"
 msgstr "Webカメラアクセス"
 
-#: src/routes/apps.$appId.tsx:992
+#: src/routes/apps.$appId.tsx:993
 msgid "Why Flatport"
 msgstr "Flatport 版の特長"
 
-#: src/components/SearchModal.tsx:423
-#: src/routes/apps.$appId.tsx:906
+#: src/components/SearchModal.tsx:441
+#: src/routes/apps.$appId.tsx:907
 msgid "Works offline"
 msgstr "オフライン対応"
 
-#: src/routes/apps.$appId.tsx:1365
+#: src/routes/apps.$appId.tsx:1366
 msgid "Works offline: no internet access required or granted"
 msgstr "オフライン動作: インターネット接続は不要・未許可"
 
@@ -1775,7 +1779,7 @@ msgstr "オフライン動作: インターネット接続は不要・未許可"
 msgid "Works seamlessly out of the box with our strongest privacy protection."
 msgstr "最高レベルのプライバシー保護で、インストール直後から快適に動作します。"
 
-#: src/components/ScreenshotGallery.tsx:987
-#: src/components/ScreenshotGallery.tsx:991
+#: src/components/ScreenshotGallery.tsx:988
+#: src/components/ScreenshotGallery.tsx:992
 msgid "Zoom"
 msgstr "拡大"

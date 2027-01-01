@@ -919,11 +919,15 @@ export const CatalogView: FC<CatalogViewProps> = ({
 
         <ResultsHeader>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-            {!showHero ? (
+            {showHero ? (
+              <h2 className="section-title text-ink">
+                <Trans>All apps</Trans>
+              </h2>
+            ) : (
               <h1 className="section-title text-ink">
                 {browseHeading}
               </h1>
-            ) : null}
+            )}
             <span>
               <Trans>
                 Showing {shownCount} of {totalCount} apps
