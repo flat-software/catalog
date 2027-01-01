@@ -142,6 +142,16 @@ Follow the full specification in **[docs/icons.md](icons.md)**. Key requirements
   - Center asymmetric or 3-fold rotational marks optically (by visual mass or rotational center, not raw bounding box) and verify generous safe-zone breathing room.
   - Elevate dark tiles off pure black so they separate cleanly in dark mode, and keep foreground mark scale and pixel position identical between light and dark variants.
 - **Multi-app packages (`.desktop` suites):** Packages that export multiple launcher apps (such as LibreOffice) may include additional visible desktop files named `<app-id>.<suffix>.desktop` (with `Type=Application` and without `NoDisplay=true` or `Hidden=true`) alongside dedicated icons `icons/<suffix>512.png`, `icons/<suffix>256.png`, or `icons/<suffix>.svg`. Both `tools/sync-website.py` and `website/src/server/catalog.ts` automatically detect them, normalize localized `Name[...]` / `Comment[...]` entries, copy sub-app icons to `website/public/media/<app-id>/apps/`, and render an **Included in this package** section on the storefront.
+- **Refresh GTK `icon-theme.cache` after overriding icons in GTK/GNOME/Meson/CMake apps:** Upstream build systems (such as Meson `gnome.post_install(gtk_update_icon_cache: true)`) often generate `/app/share/icons/hicolor/icon-theme.cache` while the upstream `.svg` icon still exists. Because OSTree normalizes all file mtimes to epoch `0`, GTK trusts a stale cache (`0 >= 0`), tries to load the deleted `.svg`, and renders `image-missing` in-app (for example, on `AdwStatusPage` welcome screens). Always remove and rebuild `icon-theme.cache` at the end of your final icon-override module (enforced both statically and on compiled OSTree builds by `tools/audit-flatpak.py`):
+  ```yaml
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+  ```
 
 ---
 

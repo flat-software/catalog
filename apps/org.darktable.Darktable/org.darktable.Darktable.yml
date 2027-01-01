@@ -533,6 +533,13 @@ modules:
       - install -Dm644 org.darktable.Darktable.metainfo.xml /app/share/metainfo/org.darktable.Darktable.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.darktable.Darktable.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.darktable.Darktable.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
       - out="$(/app/bin/darktable --version 2>&1 || true)"; printf "%s\n" "$out"; printf "%s\n" "$out" | grep -q "darktable 5.8.0"
     sources:
       - type: file
