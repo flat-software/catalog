@@ -3,48 +3,21 @@
     <clipPath id="fp-tile-clip">
       <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
     </clipPath>
-    <linearGradient id="sn-header" x1="512" y1="72" x2="512" y2="352" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1C85F5"/>
-      <stop offset="1" stop-color="#0864CE"/>
+    <linearGradient id="sn-blue-dark" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A84FA"/>
+      <stop offset="1" stop-color="#1764D4"/>
     </linearGradient>
-    <linearGradient id="sn-paper-dark" x1="512" y1="352" x2="512" y2="952" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#262930"/>
-      <stop offset="1" stop-color="#1E2026"/>
-    </linearGradient>
-    <linearGradient id="sn-bar" x1="180" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#414654"/>
-      <stop offset="1" stop-color="#383D49"/>
-    </linearGradient>
-    <linearGradient id="fp-rim-dark" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.09"/>
+    <linearGradient id="sn-paper-dark" x1="512" y1="170" x2="512" y2="854" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#242832"/>
+      <stop offset="1" stop-color="#1B1E26"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#fp-tile-clip)">
-    <!-- Dark lined paper body -->
-    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#sn-paper-dark)"/>
-
-    <!-- Subtle Apple Notes-style dark horizontal rules -->
-    <line x1="72" y1="446" x2="952" y2="446" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
-    <line x1="72" y1="552" x2="952" y2="552" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
-    <line x1="72" y1="654" x2="952" y2="654" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
-    <line x1="72" y1="758" x2="952" y2="758" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
-    <line x1="72" y1="862" x2="952" y2="862" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="2"/>
-
-    <!-- Signature Standard Notes 4 horizontal text bars (exact geometry from light icon) -->
-    <rect x="180" y="446" width="660" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
-    <rect x="180" y="552" width="472" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
-    <rect x="180" y="654" width="586" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
-    <rect x="180" y="758" width="374" height="64" rx="10" ry="10" fill="url(#sn-bar)"/>
-
-    <!-- Rich Standard Notes blue top header bar -->
-    <rect x="72" y="72" width="880" height="278" fill="url(#sn-header)"/>
-    <!-- Subtle shadow lip under header bar -->
-    <rect x="72" y="350" width="880" height="8" fill="#000000" fill-opacity="0.28"/>
-    <line x1="72" y1="350" x2="952" y2="350" stroke="#4BA5FF" stroke-opacity="0.35" stroke-width="2"/>
-
-    <!-- Inner specular rim -->
-    <rect x="74" y="74" width="876" height="876" rx="138" ry="138" fill="none" stroke="url(#fp-rim-dark)" stroke-width="4"/>
+    <!-- Solid luminous Standard Notes blue bleed tile (72..952) -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#sn-blue-dark)"/>
+    <!-- Concentric inner dark slate squircle (exact 74px inward offset of 96..928 superellipse) -->
+    <path d="M 170.00 356.00 L 170.01 349.36 L 170.03 342.82 L 170.08 336.39 L 170.17 330.06 L 170.29 323.84 L 170.47 317.74 L 170.71 311.75 L 171.01 305.88 L 171.37 300.13 L 171.82 294.49 L 172.34 288.98 L 172.94 283.60 L 173.64 278.34 L 174.42 273.20 L 175.30 268.18 L 176.28 263.29 L 177.33 258.68 L 178.49 254.15 L 179.78 249.71 L 181.17 245.37 L 182.67 241.15 L 184.28 237.05 L 185.98 233.10 L 187.78 229.29 L 189.66 225.65 L 191.63 222.16 L 193.67 218.85 L 195.78 215.70 L 197.95 212.73 L 200.19 209.93 L 202.48 207.30 L 204.84 204.84 L 207.30 202.48 L 209.93 200.19 L 212.73 197.95 L 215.70 195.78 L 218.85 193.67 L 222.16 191.63 L 225.65 189.66 L 229.29 187.78 L 233.10 185.98 L 237.05 184.28 L 241.15 182.67 L 245.37 181.17 L 249.71 179.78 L 254.15 178.49 L 258.68 177.33 L 263.29 176.28 L 268.18 175.30 L 273.20 174.42 L 278.34 173.64 L 283.60 172.94 L 288.98 172.34 L 294.49 171.82 L 300.13 171.37 L 305.88 171.01 L 311.75 170.71 L 317.74 170.47 L 323.84 170.29 L 330.06 170.17 L 336.39 170.08 L 342.82 170.03 L 349.36 170.01 L 356.00 170.00 L 668.00 170.00 L 674.64 170.01 L 681.18 170.03 L 687.61 170.08 L 693.94 170.17 L 700.16 170.29 L 706.26 170.47 L 712.25 170.71 L 718.12 171.01 L 723.87 171.37 L 729.51 171.82 L 735.02 172.34 L 740.40 172.94 L 745.66 173.64 L 750.80 174.42 L 755.82 175.30 L 760.71 176.28 L 765.32 177.33 L 769.85 178.49 L 774.29 179.78 L 778.63 181.17 L 782.85 182.67 L 786.95 184.28 L 790.90 185.98 L 794.71 187.78 L 798.35 189.66 L 801.84 191.63 L 805.15 193.67 L 808.30 195.78 L 811.27 197.95 L 814.07 200.19 L 816.70 202.48 L 819.16 204.84 L 821.52 207.30 L 823.81 209.93 L 826.05 212.73 L 828.22 215.70 L 830.33 218.85 L 832.37 222.16 L 834.34 225.65 L 836.22 229.29 L 838.02 233.10 L 839.72 237.05 L 841.33 241.15 L 842.83 245.37 L 844.22 249.71 L 845.51 254.15 L 846.67 258.68 L 847.72 263.29 L 848.70 268.18 L 849.58 273.20 L 850.36 278.34 L 851.06 283.60 L 851.66 288.98 L 852.18 294.49 L 852.63 300.13 L 852.99 305.88 L 853.29 311.75 L 853.53 317.74 L 853.71 323.84 L 853.83 330.06 L 853.92 336.39 L 853.97 342.82 L 853.99 349.36 L 854.00 356.00 L 854.00 668.00 L 853.99 674.64 L 853.97 681.18 L 853.92 687.61 L 853.83 693.94 L 853.71 700.16 L 853.53 706.26 L 853.29 712.25 L 852.99 718.12 L 852.63 723.87 L 852.18 729.51 L 851.66 735.02 L 851.06 740.40 L 850.36 745.66 L 849.58 750.80 L 848.70 755.82 L 847.72 760.71 L 846.67 765.32 L 845.51 769.85 L 844.22 774.29 L 842.83 778.63 L 841.33 782.85 L 839.72 786.95 L 838.02 790.90 L 836.22 794.71 L 834.34 798.35 L 832.37 801.84 L 830.33 805.15 L 828.22 808.30 L 826.05 811.27 L 823.81 814.07 L 821.52 816.70 L 819.16 819.16 L 816.70 821.52 L 814.07 823.81 L 811.27 826.05 L 808.30 828.22 L 805.15 830.33 L 801.84 832.37 L 798.35 834.34 L 794.71 836.22 L 790.90 838.02 L 786.95 839.72 L 782.85 841.33 L 778.63 842.83 L 774.29 844.22 L 769.85 845.51 L 765.32 846.67 L 760.71 847.72 L 755.82 848.70 L 750.80 849.58 L 745.66 850.36 L 740.40 851.06 L 735.02 851.66 L 729.51 852.18 L 723.87 852.63 L 718.12 852.99 L 712.25 853.29 L 706.26 853.53 L 700.16 853.71 L 693.94 853.83 L 687.61 853.92 L 681.18 853.97 L 674.64 853.99 L 668.00 854.00 L 356.00 854.00 L 349.36 853.99 L 342.82 853.97 L 336.39 853.92 L 330.06 853.83 L 323.84 853.71 L 317.74 853.53 L 311.75 853.29 L 305.88 852.99 L 300.13 852.63 L 294.49 852.18 L 288.98 851.66 L 283.60 851.06 L 278.34 850.36 L 273.20 849.58 L 268.18 848.70 L 263.29 847.72 L 258.68 846.67 L 254.15 845.51 L 249.71 844.22 L 245.37 842.83 L 241.15 841.33 L 237.05 839.72 L 233.10 838.02 L 229.29 836.22 L 225.65 834.34 L 222.16 832.37 L 218.85 830.33 L 215.70 828.22 L 212.73 826.05 L 209.93 823.81 L 207.30 821.52 L 204.84 819.16 L 202.48 816.70 L 200.19 814.07 L 197.95 811.27 L 195.78 808.30 L 193.67 805.15 L 191.63 801.84 L 189.66 798.35 L 187.78 794.71 L 185.98 790.90 L 184.28 786.95 L 182.67 782.85 L 181.17 778.63 L 179.78 774.29 L 178.49 769.85 L 177.33 765.32 L 176.28 760.71 L 175.30 755.82 L 174.42 750.80 L 173.64 745.66 L 172.94 740.40 L 172.34 735.02 L 171.82 729.51 L 171.37 723.87 L 171.01 718.12 L 170.71 712.25 L 170.47 706.26 L 170.29 700.16 L 170.17 693.94 L 170.08 687.61 L 170.03 681.18 L 170.01 674.64 L 170.00 668.00 Z" fill="url(#sn-paper-dark)"/>
+    <!-- Signature Standard Notes geometric 'n' arch (exact locked alignment with light icon) -->
+    <path d="M 348 690 L 348 498 A 164 164 0 0 1 676 498 L 676 690 L 602 690 L 602 498 A 90 90 0 0 0 422 498 L 422 690 Z" fill="url(#sn-blue-dark)"/>
   </g>
 </svg>
