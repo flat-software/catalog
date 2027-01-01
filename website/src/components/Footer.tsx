@@ -71,7 +71,9 @@ export const Footer: FC = () => {
         <BrandCol>
           <BrandRow>
             <img src="/repo.svg" alt="" width={18} height={18} className="size-4.5" />
-            <span className="-translate-y-[0.75px]">Flatport</span>
+            <span className="leading-none [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]">
+              Flatport
+            </span>
           </BrandRow>
           <SubText>
             <Trans>Trusted Linux desktop apps, tested on real hardware</Trans>

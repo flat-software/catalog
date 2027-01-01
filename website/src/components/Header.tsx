@@ -53,10 +53,12 @@ const BrandLink = tiwi(Link)`
 `;
 
 const BrandWordmark = tiwi.span`
-  -translate-y-px
   text-[17px]
+  leading-none
   font-semibold
   tracking-[-0.03em]
+  [text-box-trim:trim-both]
+  [text-box-edge:cap_alphabetic]
 `;
 
 const Nav = tiwi.nav`
