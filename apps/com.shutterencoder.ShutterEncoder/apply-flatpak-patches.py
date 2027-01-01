@@ -60,7 +60,7 @@ replace_once(
     ytdlp_java,
     'public static boolean checkYOUTUBEDL() {',
     'public static boolean checkYOUTUBEDL() {\n'
-    '\t\tif (!shutterencoder.ui.others.Settings.btnCustomYtdlpPath.isSelected() && System.getProperty("os.name", "").contains("Linux")) {\n'
+    '\t\tif (System.getProperty("os.name", "").contains("Linux")) {\n'
     '\t\t\tFile bundled = new File(shutterencoder.utils.Utils.getLibraryPath() + "/yt-dlp");\n'
     '\t\t\tif (bundled.exists()) {\n'
     '\t\t\t\tytdlp = bundled;\n'
