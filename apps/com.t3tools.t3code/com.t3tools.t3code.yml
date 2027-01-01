@@ -1,0 +1,89 @@
+app-id: com.t3tools.t3code
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: t3code
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --device=dri
+  - --allow=devel
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+  - --env=T3CODE_DISABLE_AUTO_UPDATE=1
+  - --metadata=X-Sandbox-Permissions=microphone=For voice notes and spoken dictation in agent threads
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachnotizen und Sprachdiktate in Agenten-Threads
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para notas de voz y dictado hablado en hilos de agentes
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les notes vocales et la dictée vocale dans les fils d'agents
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=エージェントスレッドでのボイスメモや音声入力のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=에이전트 스레드에서 음성 메모와 받아쓰기를 사용하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在智能体对话中录制语音消息和语音听写
+
+modules:
+  - name: t3code
+    buildsystem: simple
+    build-commands:
+      - |
+        mkdir -p /app/t3code /tmp/t3code-extract
+        bsdtar -xOf t3code.deb 'data.tar*' | bsdtar --no-same-owner -xf - -C /tmp/t3code-extract './opt'
+        src_dir="$(find /tmp/t3code-extract/opt -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+        test -d "$src_dir"
+        cp -a "$src_dir"/. /app/t3code/
+        rm -rf /tmp/t3code-extract t3code.deb
+      - test -x /app/t3code/t3code
+      - test -f /app/t3code/resources/app.asar
+      - rm -f /app/t3code/resources/app-update.yml /app/t3code/resources/apparmor-profile /app/t3code/chrome-sandbox
+      - chmod -R u+w,a+rX,a-s /app/t3code
+      - |
+        if command -v patch-electron-desktop-filename >/dev/null 2>&1; then
+          patch-electron-desktop-filename --desktop-filename com.t3tools.t3code /app/t3code/resources/app.asar || true
+        fi
+      - install -Dm755 t3code.sh /app/bin/t3code
+      - install -Dm644 com.t3tools.t3code.desktop /app/share/applications/com.t3tools.t3code.desktop
+      - install -Dm644 com.t3tools.t3code.metainfo.xml /app/share/metainfo/com.t3tools.t3code.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.t3tools.t3code.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.t3tools.t3code.png
+    sources:
+      - type: file
+        dest-filename: t3code.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-amd64.deb
+        sha256: 177b6ca73a4383200121d9f120a6d1120274c203c673d6f61b0d7e38d6a2c0c5
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/pingdotgg/t3code/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^T3-Code-[0-9]+\\.[0-9]+\\.[0-9]+-amd64\\.deb$")) | .browser_download_url
+      - type: file
+        dest-filename: t3code.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.deb
+        sha256: 7aae330df9c76f5cd32a2cbc1acc56a996d16cf713ca82d5419f085116fc2b1a
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/pingdotgg/t3code/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^T3-Code-[0-9]+\\.[0-9]+\\.[0-9]+-arm64\\.deb$")) | .browser_download_url
+      - type: file
+        path: t3code.sh
+      - type: file
+        path: com.t3tools.t3code.desktop
+      - type: file
+        path: com.t3tools.t3code.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

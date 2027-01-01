@@ -1,0 +1,24 @@
+[Desktop Entry]
+Name=Positron
+Comment=Next-generation data science IDE for Python and R
+GenericName=Data Science IDE
+Exec=positron %F
+Icon=co.posit.positron
+Type=Application
+StartupNotify=true
+StartupWMClass=positron
+Categories=Development;IDE;Science;TextEditor;
+MimeType=text/plain;inode/directory;application/x-positron-workspace;x-scheme-handler/positron;
+Actions=new-empty-window;
+Keywords=positron;posit;rstudio;python;r;data-science;quarto;jupyter;sql;ide;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Name[de]=Neues leeres Fenster
+Name[es]=Nueva ventana vacía
+Name[fr]=Nouvelle fenêtre vide
+Name[ja]=新しい空のウィンドウ
+Name[ko]=새 빈 창
+Name[zh_CN]=新建空窗口
+Exec=positron --new-window %F
+Icon=co.posit.positron

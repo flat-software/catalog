@@ -986,6 +986,7 @@ SHARED_URI_SCHEMES: frozenset[str] = frozenset({
 # Any duplicate custom scheme outside this allowlist fails CI to prevent scheme hijacking.
 ALLOWED_SHARED_CUSTOM_SCHEMES: dict[str, frozenset[str]] = {
     "spotify": frozenset({"com.spotify.Client", "rocks.spotifast.Spotifast"}),
+    "whatsapp": frozenset({"rocks.zapfast.ZapFast", "org.luminusos.ZapTide"}),
 }
 
 SCHEME_HANDLER_RE = re.compile(r"x-scheme-handler/([A-Za-z0-9+.-]+)", re.IGNORECASE)

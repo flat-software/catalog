@@ -1,0 +1,25 @@
+[Desktop Entry]
+Name=RSCode
+Comment=Visual Studio Code, rebuilt in Rust
+GenericName=Code Editor
+Exec=rscode %U
+Icon=io.github.rokartur.rscode
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.rokartur.rscode
+Categories=TextEditor;Development;IDE;
+MimeType=text/plain;inode/directory;application/x-rscode-workspace;x-scheme-handler/rscode;
+Actions=new-empty-window;
+Keywords=vscode;rscode;code;editor;ide;rust;gpui;programming;development;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Name[de]=Neues leeres Fenster
+Name[es]=Nueva ventana vacía
+Name[fr]=Nouvelle fenêtre vide
+Name[ja]=新しい空のウィンドウ
+Name[ko]=새 빈 창
+Name[zh_CN]=新建空窗口
+Exec=rscode --new-window %F
+Icon=io.github.rokartur.rscode

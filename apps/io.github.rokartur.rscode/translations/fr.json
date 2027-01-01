@@ -1,0 +1,20 @@
+{
+  "summary": "Visual Studio Code, reconstruit nativement en Rust",
+  "description": [
+    "RSCode est une reconstruction native de Visual Studio Code en Rust et GPUI offrant un démarrage instantané, un défilement fluide à 120 Hz et une faible empreinte mémoire sans Electron.",
+    "Conservez vos réglages, raccourcis clavier, thèmes et extensions VS Code depuis Open VSX ou Zed Community, avec des outils Git intégrés, un terminal intégré, une prise en charge rapide de TypeScript et Rust, des notebooks et le débogage."
+  ],
+  "captions": [
+    "Édition de code Rust avec l'explorateur latéral et le fil d'Ariane en thème Dark Modern",
+    "Espace de travail TypeScript avec explorateur de fichiers, coloration syntaxique et minicarte en thème Light Modern",
+    "Éditeur de code TypeScript avec minicarte, barre d'état et vue de structure en thème Dark Modern"
+  ],
+  "releases": {
+    "1.151.0.6": [
+      "• L'enregistrement d'un fichier ouvert en premier depuis un diff n'écrase plus une version plus récente sur le disque.",
+      "• Enregistrer l'espace de travail sous conserve désormais correctement le fichier nouvellement enregistré.",
+      "• Un démarrage à froid n'ouvre plus une seconde fenêtre dupliquée avec le même brouillon non enregistré.",
+      "• L'état de confiance des dossiers est désormais transmis avec exactitude aux extensions lorsqu'un dossier est ajouté à une fenêtre approuvée."
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+app-id: io.github.danieldaeschle.RustyTeams
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: teams
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --filesystem=xdg-download
+  - --filesystem=~/snap
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=com.microsoft.identity.broker1
+  - --talk-name=org.gnome.Mutter.IdleMonitor
+  - --metadata=X-Sandbox-Permissions=microphone=For voice calls, meetings, and voice messages
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachanrufe, Besprechungen und Sprachnachrichten
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para llamadas de voz, reuniones y mensajes de voz
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les appels vocaux, les réunions et les messages vocaux
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=音声通話、会議、ボイスメッセージのため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 통화, 회의 및 음성 메시지를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音通话、会议和语音消息
+  - --metadata=X-Sandbox-Permissions=camera=For video calls, meetings, and camera previews
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Videoanrufe, Besprechungen und Kameravorschauen
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para videollamadas, reuniones y vistas previas de cámara
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo, les réunions et les aperçus caméra
+  - --metadata=X-Sandbox-Permissions=camera[ja]=ビデオ通話、会議、カメラプレビューのため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=영상 통화, 회의 및 카메라 미리보기를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于视频通话、会议和摄像头预览
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: rusty-teams
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/rusty-teams /app/bin /app/share/licenses/io.github.danieldaeschle.RustyTeams
+      - install -Dm755 teams /app/lib/rusty-teams/teams
+      - install -Dm755 rusty-teams.sh /app/bin/teams
+      - install -Dm644 LICENSE /app/share/licenses/io.github.danieldaeschle.RustyTeams/LICENSE
+      - install -Dm644 THIRD_PARTY_LICENSES /app/share/licenses/io.github.danieldaeschle.RustyTeams/THIRD_PARTY_LICENSES
+      - install -Dm644 io.github.danieldaeschle.RustyTeams.desktop /app/share/applications/io.github.danieldaeschle.RustyTeams.desktop
+      - install -Dm644 io.github.danieldaeschle.RustyTeams.metainfo.xml /app/share/metainfo/io.github.danieldaeschle.RustyTeams.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.danieldaeschle.RustyTeams.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.danieldaeschle.RustyTeams.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - |
+        if ldd /app/lib/rusty-teams/teams | grep -q 'not found'; then
+          echo "Missing shared libraries for /app/lib/rusty-teams/teams:" >&2
+          ldd /app/lib/rusty-teams/teams | grep 'not found' >&2
+          exit 1
+        fi
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        strip-components: 0
+        url: https://github.com/danieldaeschle/rusty-teams/releases/download/v0.13.0/rusty-teams-0.13.0-linux-amd64.tar.gz
+        sha256: 6e7e28aedab0998de771ef65c7650030d6b09c7f564c2b1235cab4ea9ede97bf
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/danieldaeschle/rusty-teams/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^rusty-teams-.*-linux-amd64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        strip-components: 0
+        url: https://github.com/danieldaeschle/rusty-teams/releases/download/v0.13.0/rusty-teams-0.13.0-linux-arm64.tar.gz
+        sha256: 0138bbbb6711ed7723978921cc302b4a067f156fc74c247bb6b419393459c56b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/danieldaeschle/rusty-teams/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^rusty-teams-.*-linux-arm64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+      - type: file
+        path: rusty-teams.sh
+      - type: file
+        path: io.github.danieldaeschle.RustyTeams.desktop
+      - type: file
+        path: io.github.danieldaeschle.RustyTeams.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

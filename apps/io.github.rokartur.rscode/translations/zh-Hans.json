@@ -1,0 +1,20 @@
+{
+  "summary": "使用 Rust 原生重构的 Visual Studio Code",
+  "description": [
+    "RSCode 是基于 Rust 与 GPUI 原生重构的 Visual Studio Code，无需 Electron 即可实现瞬间启动、流畅的 120 Hz 滚动体验和更低的内存占用。",
+    "沿用你熟悉的 VS Code 设置、快捷键、主题以及来自 Open VSX 或 Zed Community 的扩展，同时内置 Git 工具、集成终端、快速的 TypeScript 与 Rust 语言支持、笔记本和调试功能。"
+  ],
+  "captions": [
+    "在 Dark Modern 主题下配合资源管理器侧边栏与面包屑导航编辑 Rust 源码",
+    "在 Light Modern 主题下的 TypeScript 工作区，展示文件树、语法高亮与代码缩略图",
+    "在 Dark Modern 主题下带有代码缩略图、状态栏与大纲视图的 TypeScript 编辑器"
+  ],
+  "releases": {
+    "1.151.0.6": [
+      "• 修复了保存最初在差异视图中打开的文件时，可能覆盖磁盘上较新更改的问题。",
+      "• 修复了将工作区另存为后未能可靠保留新保存的工作区文件的问题。",
+      "• 修复了冷启动时偶尔为同一个未保存草稿打开重复窗口的问题。",
+      "• 修复了向受信任窗口添加文件夹时的信任状态上报，使扩展能够获取真实的文件夹信任状态。"
+    ]
+  }
+}

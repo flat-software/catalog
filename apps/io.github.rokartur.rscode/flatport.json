@@ -1,0 +1,38 @@
+{
+  "id": "io.github.rokartur.rscode",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.rokartur.rscode.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with smooth display scaling and automatic updates. Connects cleanly to your local developer tools without blanket home folder access, while keeping saved credentials isolated.",
+    "why_flatport_i18n": {
+      "de": "Für Intel-, AMD- und ARM-Computer mit flüssiger Darstellung auf modernen Displays und automatischen Updates. Verbindet sich sauber mit deinen lokalen Entwicklertools ohne pauschalen Zugriff auf deinen persönlichen Ordner und schützt gespeicherte Zugangsdaten isoliert.",
+      "es": "Disponible para equipos Intel, AMD y ARM con escalado fluido en pantallas modernas y actualizaciones automáticas. Se conecta con tus herramientas locales de desarrollo sin acceso general a tu carpeta personal y mantiene tus credenciales aisladas.",
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un affichage fluide sur les écrans modernes et des mises à jour automatiques. Se connecte à vos outils de développement locaux sans accès global à votre dossier personnel tout en gardant vos identifiants isolés.",
+      "ja": "Intel・AMD・ARM に対応し、モダンなディスプレイでの滑らかな表示と自動アップデートを備えています。ホームフォルダ全体へのアクセスを求めずにローカルの開発ツールと連携でき、保存した認証情報も分離して保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 부드러운 화면 표시와 자동 업데이트를 제공합니다. 홈 폴더 전체 접근 권한 없이도 로컬 개발 도구와 깔끔하게 연동되며, 저장된 자격 증명도 안전하게 격리합니다.",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，提供流畅的高分屏显示与自动更新。无需访问整个主目录即可连接本地开发工具，并将保存的凭据独立隔离保护。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}

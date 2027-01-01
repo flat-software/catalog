@@ -1,0 +1,127 @@
+app-id: io.github.rokartur.rscode
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: rscode
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --socket=gpg-agent
+  - --allow=devel
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.Notifications
+  - --env=GDK_BACKEND=wayland
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: host-spawn
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 host-spawn /app/bin/host-spawn
+    sources:
+      - type: file
+        url: https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64
+        sha256: 077bc09a087292447ba17cfe2156a93f71bf56c4c6be8e38d3abe65c1240f34c
+        dest-filename: host-spawn
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/1player/host-spawn/releases/latest
+          tag-query: .tag_name
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '[.assets[] | select(.name|test(".+x86_64$"))][0] | .browser_download_url'
+
+      - type: file
+        url: https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-aarch64
+        sha256: 8b30215b0b6b66c8c34a3e22d372dd39020295cd0904608bc2c5f5ecff829e5f
+        dest-filename: host-spawn
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/1player/host-spawn/releases/latest
+          tag-query: .tag_name
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '[.assets[] | select(.name|test(".+aarch64$"))][0] | .browser_download_url'
+
+  - name: rscode
+    buildsystem: simple
+    build-commands:
+      - test -x rscode
+      - test -x bun
+      - test -f resources/app/product.json
+      - install -d /app/lib/rscode
+      - cp -a rscode bun bin resources /app/lib/rscode/
+      - |
+        python3 - <<'PY'
+        import json
+        from pathlib import Path
+
+        path = Path("/app/lib/rscode/resources/app/product.json")
+        product = json.loads(path.read_text(encoding="utf-8"))
+        # Disable built-in self-updater so all updates flow through Flatpak/OSTree.
+        product.pop("updateUrl", None)
+        # Align Wayland xdg_toplevel app_id and icon name with Flatpak App ID.
+        product["linuxDesktopName"] = "io.github.rokartur.rscode"
+        product["linuxIconName"] = "io.github.rokartur.rscode"
+        path.write_text(json.dumps(product, indent="\t") + "\n", encoding="utf-8")
+        PY
+      - install -Dm755 rscode.sh /app/bin/rscode
+      - install -Dm644 resources/app/LICENSE.txt /app/share/licenses/io.github.rokartur.rscode/LICENSE.txt
+      - install -Dm644 resources/app/NOTICE.txt /app/share/licenses/io.github.rokartur.rscode/NOTICE.txt
+      - install -Dm644 io.github.rokartur.rscode.desktop /app/share/applications/io.github.rokartur.rscode.desktop
+      - install -Dm644 io.github.rokartur.rscode.metainfo.xml /app/share/metainfo/io.github.rokartur.rscode.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.rokartur.rscode.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.rokartur.rscode.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/rokartur/rscode/releases/download/v1.151.0.6/RSCode-1.151.0.6-linux-x64.tar.gz
+        sha256: e1436de5e958bd32ff80496aff826d7d4e5cdbf42897a25ee2b7ca8841252b5a
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/rokartur/rscode/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '.assets[] | select(.name | test("^RSCode-.*-linux-x64\\.tar\\.gz$")) | .browser_download_url'
+          is-main-source: true
+
+      - type: archive
+        url: https://github.com/rokartur/rscode/releases/download/v1.151.0.6/RSCode-1.151.0.6-linux-arm64.tar.gz
+        sha256: c9e79bc1fea6a7471c1d5ea17d3b865153721afa3587636dd7906505e4dd6516
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/rokartur/rscode/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '.assets[] | select(.name | test("^RSCode-.*-linux-arm64\\.tar\\.gz$")) | .browser_download_url'
+          is-main-source: true
+
+      - type: file
+        path: rscode.sh
+
+      - type: file
+        path: io.github.rokartur.rscode.desktop
+
+      - type: file
+        path: io.github.rokartur.rscode.metainfo.xml
+
+      - type: dir
+        path: icons
+        dest: icons

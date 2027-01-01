@@ -1,0 +1,31 @@
+{
+  "summary": "Buscador rápido de archivos duplicados, medios similares y archivos innecesarios",
+  "description": [
+    "Krokiet es un limpiador de archivos rápido y de código abierto escrito en Rust y Slint como sucesor moderno de Czkawka. Analiza carpetas enormes en segundos para detectar duplicados exactos, fotos visualmente similares, pistas de música repetidas, vídeos duplicados, archivos pesados, carpetas vacías, archivos dañados y restos temporales.",
+    "Revisa cada coincidencia antes de actuar con vistas previas integradas, comparación de imágenes lado a lado, miniaturas de vídeo e inspección de etiquetas de audio en formatos JPEG, PNG, WebP, HEIF, AVIF, RAW de cámara y JPEG XL. Las reglas de selección inteligente te permiten conservar la copia más reciente, antigua, grande o de mayor resolución con un solo clic.",
+    "Recupera espacio de forma segura enviando archivos a la papelera, eliminándolos definitivamente, moviéndolos a otra carpeta, sustituyendo duplicados por enlaces duros o simbólicos, limpiando metadatos EXIF sensibles o recodificando y recortando vídeos pesados directamente desde la tabla de resultados."
+  ],
+  "captions": [
+    "Vista de imágenes similares con vista previa en vivo, menú de ordenación y filtros de carpetas en modo oscuro",
+    "Vista de música duplicada comparando etiquetas de audio, tasas de bits y carátulas de álbum en modo oscuro",
+    "Resultados de archivos vacíos con controles de selección masiva y configuración de carpetas en modo claro"
+  ],
+  "releases": {
+    "12.0.2": [
+      "Se añadió la posibilidad de iniciar análisis directamente mediante argumentos de línea de comandos.",
+      "Se mejoró la fiabilidad al mover archivos a la papelera del sistema en Linux mediante una integración actualizada con el portal.",
+      "Se corrigió el recorte de texto en los botones Aceptar y Cerrar y se mejoró el centrado de las ventanas emergentes.",
+      "Los errores al revertir operaciones de enlaces duros y simbólicos ahora se muestran claramente en lugar de ignorarse en silencio."
+    ],
+    "12.0.1": [
+      "Se incorporó un nuevo panel de Acerca de y Diagnóstico para consultar los códecs activos y comprobar el reconocimiento de archivos de imagen.",
+      "Se corrigieron el fondo ausente en el menú de ordenación, los diálogos recortados del Optimizador de vídeo y los desbordamientos de texto en varias traducciones.",
+      "Se añadieron traducciones para las listas desplegables de configuración y se restauró el guardado fiable del tamaño de ventana en Wayland."
+    ],
+    "12.0.0": [
+      "Se renovó Vídeos similares con un nuevo motor de coincidencia visual, comparación por audio, detección de fragmentos y optimización más rápida con SVT-AV1, reducción de ruido y codificación por hardware.",
+      "Se añadió coincidencia con rotación y volteo en Imágenes similares para detectar copias editadas o reorientadas con precisión.",
+      "Se amplió la detección de archivos dañados a tipografías, archivos de marcado y formatos de archivo comprimido, junto con modos rápido y profundo para vídeos."
+    ]
+  }
+}

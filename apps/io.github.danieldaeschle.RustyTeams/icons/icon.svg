@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="rt-tile" x1="72" y1="72" x2="952" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3F2F28"/>
+      <stop offset="1" stop-color="#1D1410"/>
+    </linearGradient>
+    <linearGradient id="rt-sheen" x1="0" y1="72" x2="0" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rt-bar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB27A"/>
+      <stop offset="1" stop-color="#C4501F"/>
+    </linearGradient>
+    <linearGradient id="rt-stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B8501F"/>
+      <stop offset="1" stop-color="#7E3013"/>
+    </linearGradient>
+    <filter id="rt-lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.26"/>
+    </filter>
+    <filter id="rt-bar-shadow" x="-20%" y="-40%" width="140%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2A0C03" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed solid background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#rt-tile)"/>
+
+    <!-- 2. Official Rusty Teams mark optically centered inside the 96..928 safe zone -->
+    <g transform="translate(512 512) scale(1.90878) translate(-256 -256)">
+      <g filter="url(#rt-lift)">
+        <rect x="206" y="150" width="100" height="254" rx="50" fill="url(#rt-stem)"/>
+        <rect x="104" y="118" width="304" height="110" rx="55" fill="url(#rt-bar)" filter="url(#rt-bar-shadow)"/>
+      </g>
+    </g>
+
+    <!-- 3. Subtle top glass sheen across the bleed tile -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#rt-sheen)"/>
+  </g>
+</svg>

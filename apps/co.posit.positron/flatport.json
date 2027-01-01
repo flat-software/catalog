@@ -1,0 +1,41 @@
+{
+  "id": "co.posit.positron",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "co.posit.positron.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access",
+      "documents-folder-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Install Positron cleanly on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps, keeping your broader home directory private instead of requesting full filesystem access.",
+    "why_flatport_i18n": {
+      "de": "Installiere Positron sauber auf Intel-, AMD- und ARM-Computern mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates zusammen mit deinen anderen Apps. Dein übriges Benutzerverzeichnis bleibt dabei privat.",
+      "es": "Instala Positron de forma limpia en equipos Intel, AMD y ARM con imagen nítida en pantallas modernas y actualizaciones automáticas junto con tus demás apps, manteniendo privada tu carpeta personal sin pedir acceso total al disco.",
+      "fr": "Installez Positron proprement sur les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques avec vos autres apps, tout en préservant votre dossier personnel sans accès complet au disque.",
+      "ja": "Intel・AMD・ARM に対応し、モダンなディスプレイでのくっきりした表示と他のアプリと一緒の自動更新を実現しています。システム全体へのファイル権限を求めず、個人フォルダのプライバシーを守ります。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 최신 디스플레이의 선명한 배율 조정과 자동 업데이트로 Positron을 깔끔하게 사용할 수 있습니다. 전체 파일 시스템 접근을 요구하지 않아 홈 디렉터리를 안전하게 보호합니다.",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上轻松安装 Positron，享有现代显示器的清晰缩放与统一自动更新，同时保护个人目录隐私，无需请求整个文件系统的访问权限。"
+    },
+    "screenshots": [
+      "screenshots/01-python-workspace.png",
+      "screenshots/02-data-connections.png",
+      "screenshots/03-r-variables.png",
+      "screenshots/04-quarto-preview.png"
+    ]
+  }
+}

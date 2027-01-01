@@ -1,0 +1,21 @@
+{
+  "summary": "Espace de bureau pour Claude Code, Codex et vos agents de code",
+  "description": [
+    "T3 Code est un espace de travail de bureau open source pour exécuter et coordonner des agents de code sur votre ordinateur. Utilisez vos abonnements existants pour Claude Code, Codex, GitHub Copilot, OpenCode et d'autres agents compatibles dans une seule interface rapide et unifiée.",
+    "Lancez plusieurs agents en parallèle sur vos projets, isolez chaque tâche dans son worktree Git, relisez les diffs avec coloration syntaxique, utilisez le terminal intégré et publiez vos commits ou pull requests directement. Associez les applications web ou mobiles pour suivre l'avancement et approuver des actions à distance."
+  ],
+  "captions": [
+    "Espace multi-agents coordonnant des sous-agents Claude, Codex, Muse et Gemini en mode sombre",
+    "Panneau de revue Git intégré affichant les modifications de branche à côté d'un fil en mode clair",
+    "Paramètres des fournisseurs pour configurer les comptes d'agents locaux et leurs options de lancement en mode clair",
+    "Paramètres d'apparence avec les thèmes système, clair et sombre ainsi que des palettes personnalisées en mode sombre"
+  ],
+  "releases": {
+    "0.1.18": [
+      "Prise en charge intégrée de GitHub Copilot avec connexion native, duplication de fil, retour arrière et suivi de consommation.",
+      "Maintien dans la zone de notification à la fermeture de la fenêtre afin de laisser actifs vos agents locaux et sessions distantes.",
+      "Ouverture des liens de fichiers du chat dans une fenêtre dédiée avec édition directe, sans masquer votre diff ni votre terminal.",
+      "Envoi de secrets masqués avec /secret dans la zone de saisie et démarrage à la demande des serveurs MCP pour limiter la mémoire au repos."
+    ]
+  }
+}

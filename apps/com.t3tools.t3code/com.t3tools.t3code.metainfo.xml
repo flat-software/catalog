@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.t3tools.t3code</id>
+  <launchable type="desktop-id">com.t3tools.t3code.desktop</launchable>
+  <name>T3 Code</name>
+  <summary>Desktop workspace for Claude Code, Codex, and coding agents</summary>
+  <summary xml:lang="de">Desktop-Arbeitsbereich für Claude Code, Codex und Coding-Agenten</summary>
+  <summary xml:lang="es">Espacio de escritorio para Claude Code, Codex y agentes de programación</summary>
+  <summary xml:lang="fr">Espace de bureau pour Claude Code, Codex et vos agents de code</summary>
+  <summary xml:lang="ja">Claude CodeやCodexなど複数のコーディングエージェントを統合管理するデスクトップ環境</summary>
+  <summary xml:lang="ko">Claude Code, Codex 및 코딩 에이전트를 위한 데스크톱 워크스페이스</summary>
+  <summary xml:lang="zh-Hans">面向 Claude Code、Codex 与各类编程智能体的桌面工作空间</summary>
+  <developer id="com.t3tools">
+    <name>T3 Tools Inc.</name>
+  </developer>
+  <url type="homepage">https://t3.codes</url>
+  <url type="vcs-browser">https://github.com/pingdotgg/t3code</url>
+  <url type="bugtracker">https://github.com/pingdotgg/t3code/issues</url>
+  <url type="help">https://github.com/pingdotgg/t3code/blob/main/docs/README.md</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>T3 Code is an open-source desktop workspace for running and coordinating coding agents on your computer. Use your existing subscriptions with Claude Code, Codex, GitHub Copilot, OpenCode, and other compatible agents from one fast, unified interface.</p>
+    <p>Run multiple agents side by side across projects, isolate work in Git worktrees, inspect syntax-highlighted diffs, use the integrated terminal, and commit or open pull requests directly. Pair with the web or mobile apps to review progress and approve steps remotely.</p>
+    <p xml:lang="de">T3 Code ist ein Open-Source-Desktop-Arbeitsbereich zum Ausführen und Koordinieren von Coding-Agenten auf deinem Computer. Nutze deine bestehenden Abonnements für Claude Code, Codex, GitHub Copilot, OpenCode und weitere kompatible Agenten in einer schnellen, einheitlichen Oberfläche.</p>
+    <p xml:lang="de">Führe mehrere Agenten parallel über verschiedene Projekte hinweg aus, trenne Aufgaben in Git-Worktrees, prüfe farblich hervorgehobene Diffs, nutze das integrierte Terminal und erstelle Commits oder Pull Requests direkt in der App. Über die Web- und Mobil-Apps kannst du Fortschritte auch unterwegs prüfen und Schritte freigeben.</p>
+    <p xml:lang="es">T3 Code es un espacio de trabajo de escritorio de código abierto para ejecutar y coordinar agentes de programación en tu equipo. Usa tus suscripciones actuales de Claude Code, Codex, GitHub Copilot, OpenCode y otros agentes compatibles desde una sola interfaz rápida y unificada.</p>
+    <p xml:lang="es">Ejecuta varios agentes en paralelo en distintos proyectos, aísla cada tarea en worktrees de Git, revisa diferencias con resaltado de sintaxis, usa el terminal integrado y realiza commits o solicitudes de cambio directamente. Conéctate desde la web o el móvil para seguir el avance y aprobar pasos a distancia.</p>
+    <p xml:lang="fr">T3 Code est un espace de travail de bureau open source pour exécuter et coordonner des agents de code sur votre ordinateur. Utilisez vos abonnements existants pour Claude Code, Codex, GitHub Copilot, OpenCode et d'autres agents compatibles dans une seule interface rapide et unifiée.</p>
+    <p xml:lang="fr">Lancez plusieurs agents en parallèle sur vos projets, isolez chaque tâche dans son worktree Git, relisez les diffs avec coloration syntaxique, utilisez le terminal intégré et publiez vos commits ou pull requests directement. Associez les applications web ou mobiles pour suivre l'avancement et approuver des actions à distance.</p>
+    <p xml:lang="ja">T3 Codeは、パソコン上のコーディングエージェントを実行・連携させるオープンソースのデスクトップワークスペースです。お使いのClaude Code、Codex、GitHub Copilot、OpenCodeなどの既存サブスクリプションを、ひとつの高速で統一された画面から操作できます。</p>
+    <p xml:lang="ja">複数のプロジェクトでエージェントを並行実行し、Gitワークツリーで作業を分離しながら、シンタックスハイライト付き差分レビューや内蔵ターミナル、コミットやプルリクエスト作成まで完結できます。Web版やモバイルアプリと連携すれば、外出先からも進捗確認や操作承認が行えます。</p>
+    <p xml:lang="ko">T3 Code는 컴퓨터에서 코딩 에이전트를 실행하고 조율하는 오픈소스 데스크톱 워크스페이스입니다. 이미 구독 중인 Claude Code, Codex, GitHub Copilot, OpenCode 등 호환 에이전트를 빠르고 일관된 하나의 인터페이스에서 제어할 수 있습니다.</p>
+    <p xml:lang="ko">여러 프로젝트에서 에이전트를 동시에 실행하고 Git 워크트리로 작업을 분리하며, 구문 강조 디프 검토, 내장 터미널, 커밋 및 풀 리퀘스트 생성까지 한곳에서 처리하세요. 웹 및 모바일 앱과 연결해 원격으로 진행 상황을 확인하고 다음 단계를 승인할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">T3 Code 是一款开源桌面工作空间，用于在你的电脑上运行与协调多个编程智能体。直接接入你已有的 Claude Code、Codex、GitHub Copilot、OpenCode 等兼容智能体订阅，在统一流畅的界面中集中掌控开发流程。</p>
+    <p xml:lang="zh-Hans">跨项目并行运行多个智能体，通过 Git worktree 隔离分支任务，内置语法高亮差异审查与集成终端，并可直接提交代码或发起拉取请求。配对网页端或移动应用后，还能随时远程查看进度并审批操作。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.t3tools.t3code/screenshots/01-workspace-dark.png</image>
+      <caption>Multi-agent workspace coordinating Claude, Codex, Muse, and Gemini subagents in dark mode</caption>
+      <caption xml:lang="de">Multi-Agenten-Arbeitsbereich zur Koordination von Claude-, Codex-, Muse- und Gemini-Subagenten im dunklen Modus</caption>
+      <caption xml:lang="es">Espacio de trabajo multiagente que coordina subagentes de Claude, Codex, Muse y Gemini en modo oscuro</caption>
+      <caption xml:lang="fr">Espace multi-agents coordonnant des sous-agents Claude, Codex, Muse et Gemini en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでClaude、Codex、Muse、Geminiのサブエージェントを並行管理するマルチエージェント作業画面</caption>
+      <caption xml:lang="ko">다크 모드에서 Claude, Codex, Muse, Gemini 서브에이전트를 함께 조율하는 멀티 에이전트 작업 화면</caption>
+      <caption xml:lang="zh-Hans">深色模式下并行协调 Claude、Codex、Muse 与 Gemini 子智能体的多智能体工作空间</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.t3tools.t3code/screenshots/02-diff-light.png</image>
+      <caption>Built-in Git diff review panel inspecting branch changes alongside a thread in light mode</caption>
+      <caption xml:lang="de">Integrierte Git-Diff-Ansicht zum Prüfen von Branch-Änderungen neben einem Thread im hellen Modus</caption>
+      <caption xml:lang="es">Panel integrado de revisión de cambios Git mostrando diferencias de rama junto a un hilo en modo claro</caption>
+      <caption xml:lang="fr">Panneau de revue Git intégré affichant les modifications de branche à côté d'un fil en mode clair</caption>
+      <caption xml:lang="ja">ライトモードでスレッドの横にブランチ変更を表示する内蔵Git差分レビューパネル</caption>
+      <caption xml:lang="ko">라이트 모드에서 스레드 옆에 브랜치 변경 사항을 표시하는 내장 Git 디프 검토 패널</caption>
+      <caption xml:lang="zh-Hans">浅色模式下在对话旁查看分支变更的内置 Git 差异审查面板</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.t3tools.t3code/screenshots/03-providers-light.png</image>
+      <caption>Provider settings for configuring local coding agent accounts and launch options in light mode</caption>
+      <caption xml:lang="de">Anbieter-Einstellungen zum Konfigurieren lokaler Coding-Agenten-Konten und Startoptionen im hellen Modus</caption>
+      <caption xml:lang="es">Ajustes de proveedores para configurar cuentas locales de agentes de programación y opciones de inicio en modo claro</caption>
+      <caption xml:lang="fr">Paramètres des fournisseurs pour configurer les comptes d'agents locaux et leurs options de lancement en mode clair</caption>
+      <caption xml:lang="ja">ライトモードでローカルのコーディングエージェントのアカウントと起動オプションを設定するプロバイダー設定画面</caption>
+      <caption xml:lang="ko">라이트 모드에서 로컬 코딩 에이전트 계정과 실행 옵션을 구성하는 공급자 설정 화면</caption>
+      <caption xml:lang="zh-Hans">浅色模式下配置本地编程智能体账号与启动参数的供应商设置界面</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.t3tools.t3code/screenshots/04-appearance-dark.png</image>
+      <caption>Appearance settings with system, light, and dark color schemes and custom themes in dark mode</caption>
+      <caption xml:lang="de">Darstellungseinstellungen mit System-, hellem und dunklem Farbschema sowie eigenen Themes im dunklen Modus</caption>
+      <caption xml:lang="es">Ajustes de apariencia con esquemas del sistema, claro y oscuro junto con temas personalizados en modo oscuro</caption>
+      <caption xml:lang="fr">Paramètres d'apparence avec les thèmes système, clair et sombre ainsi que des palettes personnalisées en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでシステム・ライト・ダーク配色やカスタムテーマを切り替えられる外観設定画面</caption>
+      <caption xml:lang="ko">다크 모드에서 시스템, 라이트, 다크 색상 구성표와 사용자 지정 테마를 선택하는 모양 설정 화면</caption>
+      <caption xml:lang="zh-Hans">深色模式下支持跟随系统、浅色与深色配色及自定义主题的外观设置界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <releases>
+    <release version="0.1.18" date="2026-12-26">
+      <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.18</url>
+      <description>
+        <ul>
+          <li>Built-in GitHub Copilot support with native sign-in, thread forking, rewind, and usage tracking.</li>
+          <li xml:lang="de">Integrierte GitHub-Copilot-Unterstützung mit direkter Anmeldung, Thread-Forking, Rückspulfunktion und Nutzungsverlauf.</li>
+          <li xml:lang="es">Soporte integrado de GitHub Copilot con inicio de sesión nativo, bifurcación de hilos, retroceso y seguimiento de uso.</li>
+          <li xml:lang="fr">Prise en charge intégrée de GitHub Copilot avec connexion native, duplication de fil, retour arrière et suivi de consommation.</li>
+          <li xml:lang="ja">GitHub Copilotに標準対応し、アプリ内サインイン、スレッドの分岐、巻き戻し、使用量履歴の確認が可能になりました。</li>
+          <li xml:lang="ko">기본 GitHub Copilot 지원을 추가해 앱 내 로그인, 스레드 분기, 되감기, 사용량 기록 확인이 가능합니다.</li>
+          <li xml:lang="zh-Hans">内置 GitHub Copilot 支持，可在应用内直接登录，支持对话分支、回退与用量记录查看。</li>
+          <li>Keep running in the system tray when closing the desktop window so local agents and remote sessions stay active.</li>
+          <li xml:lang="de">Läuft beim Schließen des Desktop-Fensters im Systemtray weiter, sodass lokale Agenten und Remote-Sitzungen aktiv bleiben.</li>
+          <li xml:lang="es">Mantiene la aplicación en la bandeja del sistema al cerrar la ventana para que los agentes locales y las sesiones remotas sigan activos.</li>
+          <li xml:lang="fr">Maintien dans la zone de notification à la fermeture de la fenêtre afin de laisser actifs vos agents locaux et sessions distantes.</li>
+          <li xml:lang="ja">ウィンドウを閉じてもシステムトレイで常駐できるようになり、ローカルエージェントやリモートセッションを止めずに維持できます。</li>
+          <li xml:lang="ko">데스크톱 창을 닫아도 시스템 트레이에서 계속 실행되어 로컬 에이전트와 원격 세션이 중단되지 않습니다.</li>
+          <li xml:lang="zh-Hans">关闭桌面窗口时可保持在系统托盘运行，避免中断本地智能体或远程会话。</li>
+          <li>Open chat file links in a dedicated inline editing dialog without covering your diff or terminal panel.</li>
+          <li xml:lang="de">Dateilinks im Chat öffnen sich in einem eigenen Dialog mit Inline-Bearbeitung, ohne das Diff- oder Terminal-Panel zu verdecken.</li>
+          <li xml:lang="es">Abre los enlaces de archivos del chat en un diálogo dedicado con edición en línea sin cubrir el panel de diferencias ni el terminal.</li>
+          <li xml:lang="fr">Ouverture des liens de fichiers du chat dans une fenêtre dédiée avec édition directe, sans masquer votre diff ni votre terminal.</li>
+          <li xml:lang="ja">チャット内のファイルリンクをインライン編集対応の専用ダイアログで開き、差分パネルやターミナルを隠さずに確認できます。</li>
+          <li xml:lang="ko">채팅의 파일 링크를 디프나 터미널 패널을 가리지 않는 전용 인라인 편집 대화상자에서 열 수 있습니다.</li>
+          <li xml:lang="zh-Hans">点击聊天中的文件链接将在独立的行内编辑对话框中打开，不再遮挡差异面板或终端。</li>
+          <li>Attach masked secrets with /secret in the composer and start MCP servers on demand to reduce idle memory usage.</li>
+          <li xml:lang="de">Maskierte Zugangsdaten per /secret im Eingabefeld anhängen und MCP-Server erst bei Bedarf starten, um den Speicherverbrauch im Leerlauf zu senken.</li>
+          <li xml:lang="es">Adjunta secretos enmascarados con /secret en el editor de mensajes e inicia los servidores MCP bajo demanda para reducir la memoria en reposo.</li>
+          <li xml:lang="fr">Envoi de secrets masqués avec /secret dans la zone de saisie et démarrage à la demande des serveurs MCP pour limiter la mémoire au repos.</li>
+          <li xml:lang="ja">入力欄の /secret で機密値をマスクして添付できるようになり、MCPサーバーのオンデマンド起動で待機時メモリ消費を削減しました。</li>
+          <li xml:lang="ko">입력창에서 /secret으로 마스킹된 시크릿을 첨부하고 MCP 서버를 필요할 때만 시작해 유휴 메모리 사용량을 줄였습니다.</li>
+          <li xml:lang="zh-Hans">支持在输入框中使用 /secret 附加脱敏密钥，并按需启动 MCP 服务以降低空闲内存占用。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.17" date="2026-12-19">
+      <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.17</url>
+      <description>
+        <ul>
+          <li>Record voice notes directly in the composer for supported models to process.</li>
+          <li>Open pages launched by terminal commands inside the built-in thread browser.</li>
+          <li>Choose GitHub accounts by owner or repository and mask sensitive information with broadcast mode.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.16" date="2026-12-12">
+      <url type="details">https://github.com/pingdotgg/t3code/releases/tag/v0.1.16</url>
+      <description>
+        <ul>
+          <li>Organize related conversations across projects with thread groups and pop out threads into separate desktop windows.</li>
+          <li>Track subagent activity and relationships from the new Subagents panel.</li>
+          <li>Search directly inside the integrated terminal and quote selected lines from the files viewer.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>zh_CN</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access</value>
+  </custom>
+</component>

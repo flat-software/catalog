@@ -1,0 +1,31 @@
+{
+  "summary": "Outil rapide pour trouver doublons, médias similaires et fichiers inutiles",
+  "description": [
+    "Krokiet est un nettoyeur de fichiers rapide et open source développé en Rust et Slint pour succéder à Czkawka. Analysez de grands dossiers en quelques secondes afin de repérer les doublons exacts, les photos visuellement proches, les morceaux de musique en double, les vidéos similaires, les fichiers volumineux, les dossiers vides, les archives corrompues et les fichiers temporaires oubliés.",
+    "Vérifiez chaque résultat avant d'agir grâce à l'aperçu intégré des images, la comparaison côte à côte, les vignettes vidéo et les métadonnées audio pour les formats JPEG, PNG, WebP, HEIF, AVIF, RAW et JPEG XL. Les règles de sélection intelligente permettent de conserver en un clic la copie la plus récente, la plus ancienne, la plus grande ou la mieux définie.",
+    "Libérez de l'espace en toute sécurité en envoyant des fichiers à la corbeille, en les supprimant définitivement, en les déplaçant vers un autre dossier, en remplaçant les doublons par des liens physiques ou symboliques, en supprimant les données EXIF sensibles ou en réencodant et recadrant des vidéos trop lourdes directement depuis le tableau de résultats."
+  ],
+  "captions": [
+    "Vue Images similaires avec aperçu photo en direct, menu de tri et filtres de dossiers en mode sombre",
+    "Vue Doublons musicaux comparant les balises audio, débits et pochettes d'album en mode sombre",
+    "Résultats des fichiers vides avec outils de sélection groupée et gestion des dossiers en mode clair"
+  ],
+  "releases": {
+    "12.0.2": [
+      "Ajout du lancement direct d'une analyse via les arguments en ligne de commande.",
+      "Amélioration de la fiabilité de l'envoi vers la corbeille système sous Linux grâce à une meilleure intégration du portail.",
+      "Correction du texte tronqué sur les boutons OK et Fermer et meilleur centrage des fenêtres contextuelles.",
+      "Les erreurs de restauration lors de la création de liens physiques ou symboliques sont désormais signalées clairement."
+    ],
+    "12.0.1": [
+      "Ajout d'un panneau À propos et Diagnostics pour vérifier les codecs multimédias disponibles et tester la reconnaissance d'images.",
+      "Correction de l'arrière-plan manquant du menu de tri, des boîtes de confirmation tronquées dans l'optimiseur vidéo et des débordements de texte selon les langues.",
+      "Traduction des menus déroulants de réglages et rétablissement de la mémorisation de la taille de fenêtre sous Wayland."
+    ],
+    "12.0.0": [
+      "Refonte des vidéos similaires avec un nouveau moteur de correspondance visuelle, une comparaison par piste audio, la détection d'extraits et une optimisation vidéo SVT-AV1 plus rapide avec réduction de bruit et encodage matériel.",
+      "Prise en charge des images pivotées ou retournées dans Images similaires afin d'identifier avec précision les copies retouchées.",
+      "Extension de la détection de fichiers corrompus aux polices, formats de balisage et archives courantes, avec modes de vérification vidéo rapide et approfondi."
+    ]
+  }
+}

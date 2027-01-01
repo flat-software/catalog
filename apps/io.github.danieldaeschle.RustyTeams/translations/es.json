@@ -1,0 +1,36 @@
+{
+  "summary": "Cliente de escritorio rápido y nativo para Microsoft Teams",
+  "description": [
+    "Rusty Teams es un cliente de escritorio rápido y nativo para Microsoft Teams, escrito en Rust y renderizado por GPU. Inicia sesión a través de tu propio navegador basado en Chromium o Firefox sin ver nunca tu contraseña y mantiene una caché local para que los chats se abran al instante y sigan disponibles sin conexión.",
+    "Gestiona chats, canales, llamadas, reuniones y tus calendarios de Outlook, Google o CalDAV desde una sola ventana ligera. Incluye mensajes con Markdown, tarjetas adaptables, búsqueda local de texto completo con el selector rápido Ctrl+K, notificaciones de escritorio, icono de presencia en la bandeja del sistema y un servidor MCP local opcional para asistentes de IA."
+  ],
+  "captions": [
+    "Vista de chat con mensajes fijados, formato enriquecido, reacciones, vistas previas de enlaces y barra lateral de filtros rápidos",
+    "Canales de equipo con banners de anuncios, conversaciones en hilos y pestañas de canal",
+    "Selector rápido para buscar entre chats, canales e historial de mensajes",
+    "Tarjetas adaptables con tablas con formato y bloques de código con resaltado de sintaxis"
+  ],
+  "releases": {
+    "0.13.0": [
+      "• Se añadieron salas para grupos pequeños, combinación de llamadas, espera automática ante llamadas entrantes, temporizador compartido, modo de lengua de signos y avisos al hablar con el micrófono silenciado",
+      "• Se añadió reducción de ruido de fondo para voces entrantes, mejor calidad de voz saliente y mensajes de voz en los chats",
+      "• Se añadieron hilos en chats grupales, canales con diseño de hilos, citas múltiples, envío programado con adjuntos y filtros de búsqueda más completos",
+      "• Se añadió reprogramación de eventos arrastrando en el calendario, vista Agenda, soporte para una segunda zona horaria y gestión completa de bibliotecas de archivos en equipos y canales"
+    ],
+    "0.12.0": [
+      "• Unión más rápida a reuniones con transición continua de cámara desde la vista previa y cambio entre reuniones con retener y reanudar",
+      "• Se añadieron calendarios de compañeros lado a lado, selección de salas de reunión y mejor gestión de zonas horarias",
+      "• Se añadió un panel de descargas con progreso e historial, un interruptor global para silenciar notificaciones y apertura directa de enlaces a mensajes de Teams"
+    ],
+    "0.11.0": [
+      "• Se añadió decodificación de vídeo por GPU (VA-API) en llamadas entrantes en Linux y recuperación automática de llamadas ante cambios de red o VPN",
+      "• Se añadieron siete nuevos idiomas de interfaz: japonés, coreano, chino simplificado, chino tradicional, eslovaco, turco y ucraniano",
+      "• Se añadió corrector ortográfico al redactar, repertorio completo de emojis en reacciones y horarios semanales para pausar notificaciones"
+    ],
+    "0.10.0": [
+      "• Se añadió el cambio directo a organizaciones invitadas sin reiniciar la aplicación",
+      "• Se añadió barra lateral de chats redimensionable, navegación por teclado por todo el historial y buscador de atajos de teclado",
+      "• Se añadió soporte para calendarios adicionales de Outlook y de grupo, indicadores de fuera de la oficina y sincronización de contactos en Teams Free"
+    ]
+  }
+}

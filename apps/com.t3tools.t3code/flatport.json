@@ -1,0 +1,39 @@
+{
+  "id": "com.t3tools.t3code",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.t3tools.t3code.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Connects cleanly to your local coding agents and Git repositories without requesting blanket access to your home folder.",
+    "why_flatport_i18n": {
+      "de": "Für Intel-, AMD- und ARM-Computer mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates. Verbindet sich sauber mit deinen lokalen Coding-Agenten und Git-Repositories ohne pauschalen Zugriff auf dein Benutzerverzeichnis.",
+      "es": "Disponible para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Se conecta con tus agentes de programación locales y repositorios Git sin pedir acceso completo a tu carpeta personal.",
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques. Se connecte à vos agents de code locaux et dépôts Git sans demander un accès global à votre dossier personnel.",
+      "ja": "Intel、AMD、ARM の各パソコンに対応し、モダンなディスプレイでの高精細表示と自動アップデートを備えています。ホームフォルダ全体へのアクセスを求めずに、ローカルのコーディングエージェントや Git リポジトリと連携できます。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 최신 디스플레이의 선명한 배율 조정과 자동 업데이트를 제공합니다. 홈 폴더 전체 접근 권한을 요구하지 않고도 로컬 코딩 에이전트 및 Git 저장소와 깔끔하게 연동됩니다.",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，具备现代显示器的清晰缩放与自动更新。无需申请整个主目录访问权限，即可顺畅连接本地编程智能体与 Git 仓库。"
+    },
+    "screenshots": [
+      "screenshots/01-workspace-dark.png",
+      "screenshots/02-diff-light.png",
+      "screenshots/03-providers-light.png",
+      "screenshots/04-appearance-dark.png"
+    ]
+  }
+}

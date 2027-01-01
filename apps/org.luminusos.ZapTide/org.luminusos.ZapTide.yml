@@ -1,0 +1,108 @@
+app-id: org.luminusos.ZapTide
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: zaptide
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/zaptide/cargo
+    CARGO_NET_OFFLINE: "true"
+    CARGO_PROFILE_RELEASE_LTO: "thin"
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    CARGO_PROFILE_RELEASE_DEBUG: "0"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --persist=.local/state
+  - --metadata=X-Sandbox-Permissions=microphone=To record voice messages and join voice and video calls
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachnachrichten aufzunehmen und an Sprach- und Videoanrufen teilzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar mensajes de voz y unirte a llamadas y videollamadas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des messages vocaux et passer des appels audio et vidéo
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=ボイスメッセージの録音や音声・ビデオ通話のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 메시지 녹음과 음성 및 영상 통화를 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于录制语音消息以及参与语音和视频通话
+  - --metadata=X-Sandbox-Permissions=camera=For one-to-one video calls
+  - --metadata=X-Sandbox-Permissions=camera[de]=Für Videoanrufe zu zweit
+  - --metadata=X-Sandbox-Permissions=camera[es]=Para videollamadas uno a uno
+  - --metadata=X-Sandbox-Permissions=camera[fr]=Pour les appels vidéo individuels
+  - --metadata=X-Sandbox-Permissions=camera[ja]=1対1のビデオ通話のため
+  - --metadata=X-Sandbox-Permissions=camera[ko]=일대일 영상 통화를 위해
+  - --metadata=X-Sandbox-Permissions=camera[zh_CN]=用于一对一视频通话
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: zaptide
+    buildsystem: simple
+    build-commands:
+      - rm -f rust-toolchain.toml
+      - cargo build --release --locked --offline
+      - install -Dm755 target/release/zaptide /app/libexec/zaptide
+      - install -Dm755 zaptide.sh /app/bin/zaptide
+      - install -Dm644 org.luminusos.ZapTide.desktop /app/share/applications/org.luminusos.ZapTide.desktop
+      - install -Dm644 org.luminusos.ZapTide.metainfo.xml /app/share/metainfo/org.luminusos.ZapTide.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.luminusos.ZapTide.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.luminusos.ZapTide.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/org.luminusos.ZapTide-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/org.luminusos.ZapTide-dark.png
+      - install -Dm644 data/icons/zaptide-symbolic.svg /app/share/icons/hicolor/symbolic/apps/org.luminusos.ZapTide-symbolic.svg
+      - install -Dm644 data/icons/zaptide-unread-symbolic.svg /app/share/icons/hicolor/symbolic/apps/org.luminusos.ZapTide-unread-symbolic.svg
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - sh packaging/install-licenses.sh /app/share/licenses/org.luminusos.ZapTide
+      - |
+        for lang in $(cat data/po/LINGUAS); do
+          install -d "/app/share/locale/${lang}/LC_MESSAGES"
+          msgfmt -o "/app/share/locale/${lang}/LC_MESSAGES/zaptide.mo" "data/po/${lang}.po"
+        done
+      - test -x /app/bin/zaptide && test -x /app/libexec/zaptide
+    sources:
+      - type: archive
+        url: https://github.com/luminusOS/zaptide/archive/refs/tags/v1.1.0.tar.gz
+        sha256: dc07ebd7fd767bc87fce70d7c62270f4692b9b71b893ba91fcd21f52534dbc5a
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/luminusOS/zaptide/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/luminusOS/zaptide/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: zaptide.sh
+      - type: file
+        path: org.luminusos.ZapTide.desktop
+      - type: file
+        path: org.luminusos.ZapTide.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

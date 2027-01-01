@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>co.posit.positron</id>
+  <launchable type="desktop-id">co.posit.positron.desktop</launchable>
+  <name>Positron</name>
+  <summary>Next-generation data science IDE for Python, R, SQL, and Quarto</summary>
+  <summary xml:lang="de">Moderne Data-Science-IDE für Python, R, SQL und Quarto</summary>
+  <summary xml:lang="es">IDE de ciencia de datos de nueva generación para Python, R, SQL y Quarto</summary>
+  <summary xml:lang="fr">IDE de science des données nouvelle génération pour Python, R, SQL et Quarto</summary>
+  <summary xml:lang="ja">Python、R、SQL、Quarto に対応した次世代データサイエンス IDE</summary>
+  <summary xml:lang="ko">Python, R, SQL, Quarto를 위한 차세대 데이터 사이언스 IDE</summary>
+  <summary xml:lang="zh-Hans">面向 Python、R、SQL 与 Quarto 的新一代数据科学 IDE</summary>
+  <developer id="co.posit">
+    <name>Posit Software, PBC</name>
+  </developer>
+  <url type="homepage">https://positron.posit.co/</url>
+  <url type="bugtracker">https://github.com/posit-dev/positron/issues</url>
+  <url type="help">https://positron.posit.co/welcome.html</url>
+  <url type="vcs-browser">https://github.com/posit-dev/positron</url>
+  <project_license>LicenseRef-proprietary=https://github.com/posit-dev/positron/blob/main/LICENSE.txt</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Positron is a next-generation data science IDE from Posit, built for writing code and exploring data in Python, R, and SQL from a single unified workspace. Switch seamlessly between interpreters, run code interactively in the console, inspect live variables, and preview plots side by side.</p>
+    <p>Explore large tables and databases with the built-in Data Explorer and Data Connections pane, drill into nested objects with the Object Explorer, author notebooks and Quarto reports with live previews, and extend your workflow with compatible VS Code extensions.</p>
+    <p xml:lang="de">Positron ist eine moderne Data-Science-IDE von Posit zum Schreiben von Code und Erkunden von Daten in Python, R und SQL in einem einheitlichen Arbeitsbereich. Wechsle nahtlos zwischen Interpretern, führe Code interaktiv in der Konsole aus, prüfe Live-Variablen und sieh dir Diagramme direkt daneben an.</p>
+    <p xml:lang="de">Untersuche große Tabellen und Datenbanken mit dem integrierten Data Explorer und dem Bereich für Datenverbindungen, durchsuche verschachtelte Objekte im Object Explorer, erstelle Notebooks und Quarto-Berichte mit Live-Vorschau und erweitere deinen Workflow mit kompatiblen VS-Code-Erweiterungen.</p>
+    <p xml:lang="es">Positron es un IDE de ciencia de datos de nueva generación creado por Posit para escribir código y explorar datos en Python, R y SQL desde un único espacio de trabajo. Cambia de intérprete sin esfuerzo, ejecuta código de forma interactiva en la consola, inspecciona variables en vivo y visualiza gráficos en paralelo.</p>
+    <p xml:lang="es">Explora tablas y bases de datos grandes con el Explorador de datos y el panel de Conexiones de datos, navega por objetos anidados con el Explorador de objetos, redacta cuadernos e informes Quarto con vista previa en vivo y amplía tu flujo de trabajo con extensiones compatibles de VS Code.</p>
+    <p xml:lang="fr">Positron est un IDE de science des données nouvelle génération conçu par Posit pour écrire du code et explorer des données en Python, R et SQL dans un même espace de travail. Passez d'un interpréteur à l'autre en un clic, exécutez votre code de manière interactive dans la console, inspectez vos variables en direct et affichez vos graphiques côte à côte.</p>
+    <p xml:lang="fr">Explorez de grands tableaux et bases de données grâce à l'explorateur de données et au panneau Connexions de données, parcourez les structures imbriquées avec l'explorateur d'objets, rédigez des notebooks et rapports Quarto avec aperçu en direct et enrichissez votre environnement avec des extensions compatibles VS Code.</p>
+    <p xml:lang="ja">Positron は Posit が開発する次世代データサイエンス IDE です。Python、R、SQL によるコーディングとデータ探索をひとつの統合ワークスペースで行えます。インタープリターの切り替え、コンソールでの対話的な実行、リアルタイムの変数確認、グラフの並列プレビューをスムーズに進められます。</p>
+    <p xml:lang="ja">内蔵の Data Explorer と Data Connections パネルで大規模テーブルやデータベースを探索し、Object Explorer で入れ子構造のオブジェクトを確認できます。さらに、ライブプレビュー付きのノートブックや Quarto レポートの作成、互換性のある VS Code 拡張機能によるカスタマイズにも対応します。</p>
+    <p xml:lang="ko">Positron은 Posit이 만든 차세대 데이터 사이언스 IDE로, 하나의 통합 작업 공간에서 Python, R, SQL 코드를 작성하고 데이터를 탐색할 수 있습니다. 인터프리터를 손쉽게 전환하고, 콘솔에서 코드를 대화형으로 실행하며, 실시간 변수와 그래프를 나란히 확인할 수 있습니다.</p>
+    <p xml:lang="ko">내장된 Data Explorer와 Data Connections 패널로 대용량 표와 데이터베이스를 살펴보고, Object Explorer로 중첩된 객체를 탐색하며, 실시간 미리보기가 지원되는 노트북과 Quarto 문서를 작성하고, 호환되는 VS Code 확장 프로그램으로 작업 환경을 확장해 보세요.</p>
+    <p xml:lang="zh-Hans">Positron 是由 Posit 打造的新一代数据科学 IDE，让你在统一的工作区中编写 Python、R 和 SQL 代码并探索数据。你可以轻松切换解释器、在控制台中交互式运行代码、实时查看变量状态，并并排预览生成的图表。</p>
+    <p xml:lang="zh-Hans">借助内置的数据浏览器与数据连接面板轻松探索大型数据表和数据库，使用对象浏览器深入查看嵌套结构，编写支持实时预览的 Notebook 和 Quarto 文档，并通过兼容的 VS Code 扩展进一步定制工作流。</p>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#3a78b1</color>
+    <color type="primary" scheme_preference="dark">#5a9ad4</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default" environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/co.posit.positron/screenshots/01-python-workspace.png</image>
+      <caption>Python data science workspace with editor, interactive console, variables pane, and plots</caption>
+      <caption xml:lang="de">Python-Data-Science-Arbeitsbereich mit Editor, interaktiver Konsole, Variablenbereich und Diagrammen</caption>
+      <caption xml:lang="es">Espacio de trabajo de ciencia de datos en Python con editor, consola interactiva, panel de variables y gráficos</caption>
+      <caption xml:lang="fr">Espace de travail Python pour la science des données avec éditeur, console interactive, variables et graphiques</caption>
+      <caption xml:lang="ja">エディター、対話型コンソール、変数パネル、プロットを備えた Python データサイエンスワークスペース</caption>
+      <caption xml:lang="ko">에디터, 대화형 콘솔, 변수 패널, 그래프가 함께 표시된 Python 데이터 사이언스 작업 공간</caption>
+      <caption xml:lang="zh-Hans">集成编辑器、交互式控制台、变量面板与图表视图的 Python 数据科学工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/co.posit.positron/screenshots/02-data-connections.png</image>
+      <caption>DuckDB Data Connections browser alongside the Data Explorer with column histograms and summary statistics</caption>
+      <caption xml:lang="de">DuckDB-Datenverbindungen neben dem Data Explorer mit Spaltenhistogrammen und Statistiken</caption>
+      <caption xml:lang="es">Explorador de conexiones DuckDB junto al Explorador de datos con histogramas de columnas y estadísticas resumidas</caption>
+      <caption xml:lang="fr">Panneau Connexions de données DuckDB côte à côte avec l'explorateur de données, ses histogrammes et statistiques</caption>
+      <caption xml:lang="ja">DuckDB のデータ接続ブラウザーと、列ヒストグラム・要約統計を表示する Data Explorer</caption>
+      <caption xml:lang="ko">DuckDB Data Connections 탐색기와 열 히스토그램 및 요약 통계를 보여주는 Data Explorer</caption>
+      <caption xml:lang="zh-Hans">DuckDB 数据连接浏览面板与展示列直方图和汇总统计的数据浏览器</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/co.posit.positron/screenshots/03-r-variables.png</image>
+      <caption>Interactive R session with script editor, live console, and variables inspector</caption>
+      <caption xml:lang="de">Interaktive R-Sitzung mit Skript-Editor, Live-Konsole und Variableninspektor</caption>
+      <caption xml:lang="es">Sesión interactiva de R con editor de scripts, consola en vivo e inspector de variables</caption>
+      <caption xml:lang="fr">Session R interactive avec éditeur de scripts, console en direct et inspecteur de variables</caption>
+      <caption xml:lang="ja">スクリプトエディター、ライブコンソール、変数インスペクターを備えた対話型 R セッション</caption>
+      <caption xml:lang="ko">스크립트 에디터, 실시간 콘솔, 변수 탐색기가 포함된 대화형 R 세션</caption>
+      <caption xml:lang="zh-Hans">包含脚本编辑器、实时控制台与变量检查器的交互式 R 会话</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/co.posit.positron/screenshots/04-quarto-preview.png</image>
+      <caption>Quarto document authoring side by side with live rendered HTML preview and inline plots</caption>
+      <caption xml:lang="de">Quarto-Dokumentbearbeitung neben der gerenderten HTML-Live-Vorschau mit eingebetteten Diagrammen</caption>
+      <caption xml:lang="es">Edición de documentos Quarto junto a la vista previa HTML en vivo con gráficos integrados</caption>
+      <caption xml:lang="fr">Édition de documents Quarto avec aperçu HTML en direct et graphiques intégrés</caption>
+      <caption xml:lang="ja">HTML ライブプレビューと埋め込みグラフを並べて編集できる Quarto ドキュメント画面</caption>
+      <caption xml:lang="ko">실시간 HTML 미리보기와 인라인 그래프를 나란히 보여주는 Quarto 문서 편집 화면</caption>
+      <caption xml:lang="zh-Hans">支持实时 HTML 预览与内嵌图表的 Quarto 文档并排编辑界面</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+    <category>Science</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="2026.12.0-353" date="2026-12-10">
+      <url type="details">https://github.com/posit-dev/positron/releases/tag/2026.12.0-353</url>
+      <description>
+        <p>Positron 2026.12 brings general availability for SQL support and Data Connections, a new integrated browser for the Viewer pane, and expanded file format support in the Data Explorer.</p>
+        <p xml:lang="de">Positron 2026.12 macht SQL-Unterstützung und Datenverbindungen allgemein verfügbar, führt einen integrierten Browser für den Viewer ein und erweitert den Data Explorer um zusätzliche Dateiformate.</p>
+        <p xml:lang="es">Positron 2026.12 habilita de forma general el soporte de SQL y Conexiones de datos, incorpora un navegador integrado en el panel Viewer y amplía los formatos compatibles en el Explorador de datos.</p>
+        <p xml:lang="fr">Positron 2026.12 active en disponibilité générale la prise en charge SQL et Connexions de données, intègre un nouveau navigateur dans le panneau Viewer et élargit les formats lus par l'explorateur de données.</p>
+        <p xml:lang="ja">Positron 2026.12 では SQL サポートと Data Connections が正式提供され、Viewer パネルへの統合ブラウザー導入や Data Explorer の対応ファイル形式拡充が行われました。</p>
+        <p xml:lang="ko">Positron 2026.12에서는 SQL 지원과 Data Connections가 정식 출시되었으며, Viewer 패널의 통합 브라우저와 Data Explorer의 확장된 파일 형식 지원을 제공합니다.</p>
+        <p xml:lang="zh-Hans">Positron 2026.12 正式发布 SQL 支持与数据连接面板，为 Viewer 面板引入集成浏览器，并扩展了数据浏览器支持的文件格式。</p>
+        <ul>
+          <li>SQL support and the Data Connections pane are now enabled by default with schema completions, diagnostics, and automatic detection of database connections opened from R and Python</li>
+          <li xml:lang="de">SQL-Unterstützung und der Bereich Datenverbindungen sind jetzt standardmäßig aktiv, inklusive Schema-Vervollständigung, Diagnosen und automatischer Erkennung von Datenbankverbindungen aus R und Python</li>
+          <li xml:lang="es">El soporte de SQL y el panel Conexiones de datos ya vienen activados por defecto con autocompletado de esquemas, diagnósticos y detección automática de conexiones abiertas desde R y Python</li>
+          <li xml:lang="fr">La prise en charge SQL et le panneau Connexions de données sont désormais activés par défaut avec complétion de schéma, diagnostics et détection automatique des connexions ouvertes depuis R et Python</li>
+          <li xml:lang="ja">SQL サポートと Data Connections パネルが既定で有効になり、スキーマ補完・診断機能に加え、R や Python から開いたデータベース接続を自動検出</li>
+          <li xml:lang="ko">SQL 지원과 Data Connections 패널이 기본 활성화되어 스키마 자동 완성, 진단 기능, R 및 Python에서 연 데이터베이스 연결 자동 감지를 지원합니다.</li>
+          <li xml:lang="zh-Hans">默认启用 SQL 支持与数据连接面板，提供数据库模式补全、诊断提示，并自动识别 R 和 Python 代码中打开的数据库连接</li>
+          <li>The Viewer pane now uses an integrated browser with DevTools, zoom, find in page, auto-refresh, and URL tracking for Shiny, Dash, and Streamlit apps</li>
+          <li xml:lang="de">Der Viewer nutzt nun einen integrierten Browser mit DevTools, Zoom, Seitensuche, automatischem Aktualisieren und URL-Verfolgung für Shiny-, Dash- und Streamlit-Apps</li>
+          <li xml:lang="es">El panel Viewer ahora utiliza un navegador integrado con DevTools, zoom, búsqueda en la página, recarga automática y seguimiento de URL para apps de Shiny, Dash y Streamlit</li>
+          <li xml:lang="fr">Le panneau Viewer utilise un navigateur intégré offrant les outils de développement, le zoom, la recherche dans la page, le rechargement automatique et le suivi d'URL pour les applications Shiny, Dash et Streamlit</li>
+          <li xml:lang="ja">Viewer パネルが統合ブラウザーに対応し、DevTools、ズーム、ページ内検索、自動更新、Shiny・Dash・Streamlit アプリの URL 追跡を利用可能</li>
+          <li xml:lang="ko">Viewer 패널이 통합 브라우저를 사용해 DevTools, 확대/축소, 페이지 내 찾기, 자동 새로 고침, Shiny·Dash·Streamlit 앱의 URL 추적을 제공합니다.</li>
+          <li xml:lang="zh-Hans">Viewer 面板现采用集成浏览器，支持开发者工具、缩放、页内查找、自动刷新，以及 Shiny、Dash 和 Streamlit 应用的 URL 追踪</li>
+          <li>The Data Explorer now opens SAS, SPSS, Stata, ORC, OpenDocument spreadsheet, and geospatial files, and supports searching across all columns</li>
+          <li xml:lang="de">Der Data Explorer öffnet jetzt SAS-, SPSS-, Stata-, ORC-, OpenDocument-Tabellen- und Geodaten-Dateien und durchsucht alle Spalten gleichzeitig</li>
+          <li xml:lang="es">El Explorador de datos ya abre archivos SAS, SPSS, Stata, ORC, hojas de cálculo OpenDocument y archivos geoespaciales, y permite buscar en todas las columnas</li>
+          <li xml:lang="fr">L'explorateur de données ouvre désormais les fichiers SAS, SPSS, Stata, ORC, tableurs OpenDocument et données géospatiales, et prend en charge la recherche sur toutes les colonnes</li>
+          <li xml:lang="ja">Data Explorer が SAS、SPSS、Stata、ORC、OpenDocument スプレッドシート、地理空間ファイルを開けるようになり、全列横断検索にも対応</li>
+          <li xml:lang="ko">Data Explorer에서 SAS, SPSS, Stata, ORC, OpenDocument 스프레드시트, 공간 데이터 파일을 열 수 있으며 전체 열 검색을 지원합니다.</li>
+          <li xml:lang="zh-Hans">数据浏览器现可直接打开 SAS、SPSS、Stata、ORC、OpenDocument 电子表格与地理空间文件，并支持跨所有列搜索</li>
+          <li>Save Plot and clipboard export now offer custom dimensions, resolution controls, live previews, and page size presets for PDF output</li>
+          <li xml:lang="de">Diagramm-Export und Kopieren in die Zwischenablage bieten benutzerdefinierte Größen, Auflösungseinstellungen, Live-Vorschau und Seitenformate für PDF-Dateien</li>
+          <li xml:lang="es">Guardar gráficos y copiarlos al portapapeles ahora incluye dimensiones personalizadas, control de resolución, vista previa en vivo y tamaños de página predefinidos para PDF</li>
+          <li xml:lang="fr">L'enregistrement et la copie de graphiques proposent des dimensions personnalisées, le choix de la résolution, un aperçu en direct et des formats de page prédéfinis pour l'export PDF</li>
+          <li xml:lang="ja">プロットの保存およびクリップボードへのコピーで、カスタムサイズ、解像度指定、ライブプレビュー、PDF 用の用紙サイズプリセットに対応</li>
+          <li xml:lang="ko">그래프 저장 및 클립보드 복사 기능에 사용자 지정 크기, 해상도 조절, 실시간 미리보기, PDF 용지 크기 프리셋이 추가되었습니다.</li>
+          <li xml:lang="zh-Hans">保存图表与复制到剪贴板新增自定义尺寸、分辨率调节、实时预览，以及 PDF 导出的页面尺寸预设</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2026.11.1-4" date="2026-11-09">
+      <url type="details">https://github.com/posit-dev/positron/releases/tag/2026.11.1-4</url>
+      <description>
+        <p>Positron 2026.11.1 fixes color themes, file icons, and syntax highlighting loading issues introduced in 2026.11.0.</p>
+      </description>
+    </release>
+    <release version="2026.11.0-308" date="2026-11-05">
+      <url type="details">https://github.com/posit-dev/positron/releases/tag/2026.11.0-308</url>
+      <description>
+        <p>Positron 2026.11 introduces the Object Explorer for inspecting nested data structures, faster interpreter discovery, and a significantly smaller install footprint.</p>
+        <ul>
+          <li>Added the Object Explorer to browse nested R lists, model fits, Python dictionaries, and JSON files as a searchable tree</li>
+          <li>Improved Python and R interpreter selection with ranked project detection, faster session startup, and support for Python 3.15</li>
+          <li>Added MotherDuck support and workspace-scoped database configurations in Data Connections</li>
+          <li>Reduced installation size by sharing a single DuckDB library across bundled extensions</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access,documents-folder-access,proprietary-extra-data</value>
+  </custom>
+</component>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.qarmin.krokiet</id>
+  <launchable type="desktop-id">io.github.qarmin.krokiet.desktop</launchable>
+  <name>Krokiet</name>
+  <summary>Fast finder for duplicate files, similar media, and disk clutter</summary>
+  <summary xml:lang="de">Schneller Finder für doppelte Dateien, ähnliche Medien und Datenmüll</summary>
+  <summary xml:lang="es">Buscador rápido de archivos duplicados, medios similares y archivos innecesarios</summary>
+  <summary xml:lang="fr">Outil rapide pour trouver doublons, médias similaires et fichiers inutiles</summary>
+  <summary xml:lang="ja">重複ファイル、類似メディア、不要なデータを高速に検索するクリーナー</summary>
+  <summary xml:lang="ko">중복 파일, 유사 미디어, 불필요한 파일을 빠르게 찾는 정리 도구</summary>
+  <summary xml:lang="zh-Hans">快速查找重复文件、相似媒体与冗余数据的磁盘清理工具</summary>
+  <developer id="io.github.qarmin">
+    <name translate="no">Rafał Mikrut</name>
+  </developer>
+  <url type="homepage">https://github.com/qarmin/czkawka</url>
+  <url type="bugtracker">https://github.com/qarmin/czkawka/issues</url>
+  <url type="vcs-browser">https://github.com/qarmin/czkawka</url>
+  <url type="donation">https://github.com/sponsors/qarmin</url>
+  <url type="translate">https://crowdin.com/project/czkawka</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Krokiet is a fast, open-source file cleaner built in Rust and Slint as the modern successor to Czkawka. Scan large folders in seconds to uncover exact duplicate files, visually similar photos, matching music tracks, duplicate videos, oversized files, empty folders, broken archives, and leftover temporary files.</p>
+    <p>Inspect every match before taking action with built-in image previews, side-by-side image comparison, video thumbnails, and audio metadata inspection across JPEG, PNG, WebP, HEIF, AVIF, camera RAW, and JPEG XL files. Smart selection rules let you keep the newest, oldest, largest, or highest-resolution copy in a single click.</p>
+    <p>Reclaim storage safely with options to move files to the Trash, delete permanently, move to another folder, replace duplicates with hard links or symbolic links, strip sensitive EXIF camera metadata, or re-encode and crop bloated videos directly from the results table.</p>
+    <p xml:lang="de">Krokiet ist ein schneller, quelloffener Dateireiniger in Rust und Slint und der moderne Nachfolger von Czkawka. Durchsuche große Ordner in Sekunden nach exakten Duplikaten, optisch ähnlichen Fotos, passenden Musiktiteln, doppelten Videos, besonders großen Dateien, leeren Ordnern, beschädigten Archiven und liegen gebliebenen temporären Dateien.</p>
+    <p xml:lang="de">Prüfe jeden Treffer vor dem Aufräumen mit integrierter Bildvorschau, direktem Bildvergleich, Videovorschaubildern und Audio-Metadaten für JPEG, PNG, WebP, HEIF, AVIF, Kamera-RAW und JPEG XL. Intelligente Auswahlregeln behalten mit einem Klick die neueste, älteste, größte oder höchstauflösende Kopie.</p>
+    <p xml:lang="de">Schaffe sicher neuen Speicherplatz, indem du Dateien in den Papierkorb verschiebst, dauerhaft löschst, in einen anderen Ordner sortierst, Duplikate durch Hardlinks oder symbolische Links ersetzt, sensible EXIF-Kameradaten entfernst oder unnötig große Videos direkt aus der Ergebnisliste neu kodierst und zuschneidest.</p>
+    <p xml:lang="es">Krokiet es un limpiador de archivos rápido y de código abierto escrito en Rust y Slint como sucesor moderno de Czkawka. Analiza carpetas enormes en segundos para detectar duplicados exactos, fotos visualmente similares, pistas de música repetidas, vídeos duplicados, archivos pesados, carpetas vacías, archivos dañados y restos temporales.</p>
+    <p xml:lang="es">Revisa cada coincidencia antes de actuar con vistas previas integradas, comparación de imágenes lado a lado, miniaturas de vídeo e inspección de etiquetas de audio en formatos JPEG, PNG, WebP, HEIF, AVIF, RAW de cámara y JPEG XL. Las reglas de selección inteligente te permiten conservar la copia más reciente, antigua, grande o de mayor resolución con un solo clic.</p>
+    <p xml:lang="es">Recupera espacio de forma segura enviando archivos a la papelera, eliminándolos definitivamente, moviéndolos a otra carpeta, sustituyendo duplicados por enlaces duros o simbólicos, limpiando metadatos EXIF sensibles o recodificando y recortando vídeos pesados directamente desde la tabla de resultados.</p>
+    <p xml:lang="fr">Krokiet est un nettoyeur de fichiers rapide et open source développé en Rust et Slint pour succéder à Czkawka. Analysez de grands dossiers en quelques secondes afin de repérer les doublons exacts, les photos visuellement proches, les morceaux de musique en double, les vidéos similaires, les fichiers volumineux, les dossiers vides, les archives corrompues et les fichiers temporaires oubliés.</p>
+    <p xml:lang="fr">Vérifiez chaque résultat avant d'agir grâce à l'aperçu intégré des images, la comparaison côte à côte, les vignettes vidéo et les métadonnées audio pour les formats JPEG, PNG, WebP, HEIF, AVIF, RAW et JPEG XL. Les règles de sélection intelligente permettent de conserver en un clic la copie la plus récente, la plus ancienne, la plus grande ou la mieux définie.</p>
+    <p xml:lang="fr">Libérez de l'espace en toute sécurité en envoyant des fichiers à la corbeille, en les supprimant définitivement, en les déplaçant vers un autre dossier, en remplaçant les doublons par des liens physiques ou symboliques, en supprimant les données EXIF sensibles ou en réencodant et recadrant des vidéos trop lourdes directement depuis le tableau de résultats.</p>
+    <p xml:lang="ja">Krokiet は Czkawka の後継として Rust と Slint で開発された高速なオープンソースのファイル整理アプリです。大容量フォルダを数秒でスキャンし、完全一致の重複ファイル、見た目が似ている写真、重複した音楽や動画、サイズの大きいファイル、空フォルダ、破損したアーカイブ、不要な一時ファイルを見つけ出します。</p>
+    <p xml:lang="ja">実行前に内蔵の画像プレビュー、並べて比較するビュー、動画サムネイル、音声メタデータ表示で候補をしっかり確認でき、JPEG、PNG、WebP、HEIF、AVIF、カメラ RAW、JPEG XL に対応しています。スマート選択ルールを使えば、最新・最古・最大・最高解像度のファイルをワンクリックで残せます。</p>
+    <p xml:lang="ja">ゴミ箱への移動、完全削除、別フォルダへの移動、ハードリンクやシンボリックリンクへの置き換え、プライバシーに関わる EXIF 情報の削除、さらには結果一覧から直接動画を再エンコード・クロップして容量を安全に節約できます。</p>
+    <p xml:lang="ko">Krokiet은 Czkawka의 차세대 후속작으로 Rust와 Slint로 제작된 빠른 오픈소스 파일 정리 앱입니다. 대용량 폴더를 몇 초 만에 스캔해 정확히 일치하는 중복 파일, 비슷한 사진, 중복 음악과 동영상, 대용량 파일, 빈 폴더, 손상된 압축 파일, 남은 임시 파일을 찾아냅니다.</p>
+    <p xml:lang="ko">파일을 정리하기 전에 내장 이미지 미리보기, 나란히 이미지 비교, 동영상 썸네일, 오디오 메타데이터 확인으로 모든 항목을 검토할 수 있으며 JPEG, PNG, WebP, HEIF, AVIF, 카메라 RAW, JPEG XL을 지원합니다. 스마트 선택 규칙으로 가장 최신, 가장 오래된, 가장 크거나 해상도가 높은 사본만 한 번의 클릭으로 남길 수 있습니다.</p>
+    <p xml:lang="ko">휴지통 이동, 영구 삭제, 다른 폴더로 이동, 하드 링크나 심볼릭 링크로 교체, 민감한 EXIF 카메라 메타데이터 제거, 결과 목록에서 바로 대용량 동영상 재인코딩 및 자르기까지 안전하게 저장 공간을 확보하세요.</p>
+    <p xml:lang="zh-Hans">Krokiet 是 Czkawka 的现代继任者，基于 Rust 与 Slint 构建，是一款高速开源文件清理工具。只需数秒即可扫描大型文件夹，精准找出完全相同的重复文件、视觉相似照片、重复音乐与视频、大文件、空文件夹、损坏的压缩包以及残留的临时文件。</p>
+    <p xml:lang="zh-Hans">在执行清理前，可通过内置图片预览、并排对比视图、视频缩略图与音频标签检查逐项核对，全面支持 JPEG、PNG、WebP、HEIF、AVIF、相机 RAW 与 JPEG XL 格式。借助智能选择规则，一键即可保留最新、最旧、最大或分辨率最高的版本。</p>
+    <p xml:lang="zh-Hans">支持将文件安全移至回收站、永久删除、移动到指定文件夹、用硬链接或符号链接替换重复项、清除敏感的 EXIF 拍摄信息，或直接从结果列表中重新编码和裁剪冗余视频，轻松释放存储空间。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.qarmin.krokiet/screenshots/01-similar-images-dark.png</image>
+      <caption>Similar Images view with live photo preview, sorting menu, and folder filters in dark mode</caption>
+      <caption xml:lang="de">Ansicht für ähnliche Bilder mit Live-Fotovorschau, Sortiermenü und Ordnerfiltern im Dunkelmodus</caption>
+      <caption xml:lang="es">Vista de imágenes similares con vista previa en vivo, menú de ordenación y filtros de carpetas en modo oscuro</caption>
+      <caption xml:lang="fr">Vue Images similaires avec aperçu photo en direct, menu de tri et filtres de dossiers en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードの類似画像ビュー。ライブ写真プレビュー、並び替えメニュー、フォルダフィルターを表示</caption>
+      <caption xml:lang="ko">다크 모드의 유사 이미지 화면으로 실시간 사진 미리보기, 정렬 메뉴, 폴더 필터를 표시합니다</caption>
+      <caption xml:lang="zh-Hans">深色模式下的相似图片视图，展示实时照片预览、排序菜单与文件夹筛选</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.qarmin.krokiet/screenshots/02-music-duplicates-dark.png</image>
+      <caption>Music Duplicates view comparing audio tags, bitrates, and album artwork in dark mode</caption>
+      <caption xml:lang="de">Ansicht für doppelte Musikdateien mit Vergleich von Audio-Tags, Bitraten und Albumcovern im Dunkelmodus</caption>
+      <caption xml:lang="es">Vista de música duplicada comparando etiquetas de audio, tasas de bits y carátulas de álbum en modo oscuro</caption>
+      <caption xml:lang="fr">Vue Doublons musicaux comparant les balises audio, débits et pochettes d'album en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードの重複音楽ビュー。音声タグ、ビットレート、アルバムアートワークを比較</caption>
+      <caption xml:lang="ko">다크 모드의 중복 음악 화면으로 오디오 태그, 비트레이트, 앨범 아트를 비교합니다</caption>
+      <caption xml:lang="zh-Hans">深色模式下的重复音乐视图，对比音频标签、比特率与专辑封面</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.qarmin.krokiet/screenshots/03-empty-files-light.png</image>
+      <caption>Empty Files scan results with bulk selection controls and folder configuration in light mode</caption>
+      <caption xml:lang="de">Ergebnisse für leere Dateien mit Mehrfachauswahl und Ordnerkonfiguration im hellen Modus</caption>
+      <caption xml:lang="es">Resultados de archivos vacíos con controles de selección masiva y configuración de carpetas en modo claro</caption>
+      <caption xml:lang="fr">Résultats des fichiers vides avec outils de sélection groupée et gestion des dossiers en mode clair</caption>
+      <caption xml:lang="ja">ライトモードの空ファイル検索結果。一括選択コントロールとフォルダ設定を表示</caption>
+      <caption xml:lang="ko">라이트 모드의 빈 파일 검색 결과로 일괄 선택 도구와 폴더 설정을 표시합니다</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的空文件扫描结果，展示批量选择工具与文件夹设置</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#FFE06B</color>
+    <color type="primary" scheme_preference="dark">#D99B26</color>
+  </branding>
+  <categories>
+    <category>System</category>
+    <category>FileTools</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">800</display_length>
+  </requires>
+  <languages>
+    <lang>ar</lang>
+    <lang>bg</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fr</lang>
+    <lang>hi</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nl</lang>
+    <lang>no</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>pt_PT</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <releases>
+    <release version="12.0.2" date="2026-09-09">
+      <url type="details">https://github.com/qarmin/czkawka/releases/tag/12.0.2</url>
+      <description>
+        <ul>
+          <li>Added support for launching scans directly from command-line arguments.</li>
+          <li xml:lang="de">Unterstützung hinzugefügt, um Suchläufe direkt über Befehlszeilenargumente zu starten.</li>
+          <li xml:lang="es">Se añadió la posibilidad de iniciar análisis directamente mediante argumentos de línea de comandos.</li>
+          <li xml:lang="fr">Ajout du lancement direct d'une analyse via les arguments en ligne de commande.</li>
+          <li xml:lang="ja">コマンドライン引数から直接スキャンを開始できる機能を追加しました。</li>
+          <li xml:lang="ko">명령줄 인수로 스캔을 바로 시작할 수 있는 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增通过命令行参数直接启动扫描的功能。</li>
+          <li>Improved system Trash reliability on Linux desktops by updating the Trash portal integration.</li>
+          <li xml:lang="de">Die Zuverlässigkeit beim Verschieben in den System-Papierkorb unter Linux durch eine verbesserte Portal-Anbindung erhöht.</li>
+          <li xml:lang="es">Se mejoró la fiabilidad al mover archivos a la papelera del sistema en Linux mediante una integración actualizada con el portal.</li>
+          <li xml:lang="fr">Amélioration de la fiabilité de l'envoi vers la corbeille système sous Linux grâce à une meilleure intégration du portail.</li>
+          <li xml:lang="ja">ゴミ箱ポータル連携を更新し、Linux デスクトップでのゴミ箱移動の信頼性を向上させました。</li>
+          <li xml:lang="ko">휴지통 포털 연동을 개선해 Linux 데스크톱에서 시스템 휴지통 이동의 안정성을 높였습니다.</li>
+          <li xml:lang="zh-Hans">更新了回收站门户集成，提升在 Linux 桌面环境中移至系统回收站的可靠性。</li>
+          <li>Fixed truncated OK and Close button labels and improved popup centering across dialog windows.</li>
+          <li xml:lang="de">Abgeschnittene Beschriftungen auf OK- und Schließen-Schaltflächen behoben und die Zentrierung von Dialogfenstern verbessert.</li>
+          <li xml:lang="es">Se corrigió el recorte de texto en los botones Aceptar y Cerrar y se mejoró el centrado de las ventanas emergentes.</li>
+          <li xml:lang="fr">Correction du texte tronqué sur les boutons OK et Fermer et meilleur centrage des fenêtres contextuelles.</li>
+          <li xml:lang="ja">ダイアログの OK や閉じるボタンの文字切れを修正し、ポップアップの中央配置を改善しました。</li>
+          <li xml:lang="ko">대화 상자의 확인 및 닫기 버튼 텍스트 잘림을 수정하고 팝업 중앙 정렬을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复了对话框中确认与关闭按钮文字截断的问题，并优化了弹窗居中显示。</li>
+          <li>Surfaced file rollback errors during hard-link and symbolic-link operations instead of silently ignoring them.</li>
+          <li xml:lang="de">Fehler beim Zurückrollen von Hardlink- und Symlink-Aktionen werden nun klar gemeldet statt stillschweigend ignoriert.</li>
+          <li xml:lang="es">Los errores al revertir operaciones de enlaces duros y simbólicos ahora se muestran claramente en lugar de ignorarse en silencio.</li>
+          <li xml:lang="fr">Les erreurs de restauration lors de la création de liens physiques ou symboliques sont désormais signalées clairement.</li>
+          <li xml:lang="ja">ハードリンクやシンボリックリンク処理のロールバック失敗を無視せず明確に通知するようにしました。</li>
+          <li xml:lang="ko">하드 링크 및 심볼릭 링크 작업 중 롤백 오류를 조용히 무시하지 않고 명확히 표시하도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">硬链接与符号链接操作中的回滚错误现在会明确提示，不再静默忽略。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="12.0.1" date="2026-07-29">
+      <url type="details">https://github.com/qarmin/czkawka/releases/tag/12.0.1</url>
+      <description>
+        <ul>
+          <li>Added a new About and Diagnostics panel to inspect enabled media codecs and test image format recognition.</li>
+          <li xml:lang="de">Ein neues Info- und Diagnosepanel hinzugefügt, um aktivierte Mediencodecs zu prüfen und die Bilderkennung direkt zu testen.</li>
+          <li xml:lang="es">Se incorporó un nuevo panel de Acerca de y Diagnóstico para consultar los códecs activos y comprobar el reconocimiento de archivos de imagen.</li>
+          <li xml:lang="fr">Ajout d'un panneau À propos et Diagnostics pour vérifier les codecs multimédias disponibles et tester la reconnaissance d'images.</li>
+          <li xml:lang="ja">有効なメディアコーデックの確認や画像形式の認識テストができる情報・診断パネルを追加しました。</li>
+          <li xml:lang="ko">활성화된 미디어 코덱을 확인하고 이미지 형식 인식을 테스트할 수 있는 정보 및 진단 패널을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增“关于与诊断”面板，可查看已启用的媒体编解码器并测试特定图片格式的识别情况。</li>
+          <li>Fixed missing backgrounds in the sort menu, cropped confirmation dialogs in Video Optimizer, and text overflow across translations.</li>
+          <li xml:lang="de">Fehlende Hintergründe im Sortiermenü, abgeschnittene Bestätigungsdialoge im Video-Optimierer sowie Textüberläufe in Übersetzungen behoben.</li>
+          <li xml:lang="es">Se corrigieron el fondo ausente en el menú de ordenación, los diálogos recortados del Optimizador de vídeo y los desbordamientos de texto en varias traducciones.</li>
+          <li xml:lang="fr">Correction de l'arrière-plan manquant du menu de tri, des boîtes de confirmation tronquées dans l'optimiseur vidéo et des débordements de texte selon les langues.</li>
+          <li xml:lang="ja">並び替えメニューの背景欠落、動画最適化の確認ダイアログの見切れ、一部言語での文字はみ出しを修正しました。</li>
+          <li xml:lang="ko">정렬 메뉴 배경 누락, 동영상 최적화 확인 창 잘림, 일부 언어의 텍스트 넘침 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了排序菜单背景缺失、视频优化确认弹窗内容被裁剪以及部分语言下文字溢出的问题。</li>
+          <li>Added localized labels for settings dropdown menus and restored reliable window size persistence on Wayland.</li>
+          <li xml:lang="de">Übersetzungen für Auswahlmenüs in den Einstellungen ergänzt und das zuverlässige Speichern der Fenstergröße unter Wayland wiederhergestellt.</li>
+          <li xml:lang="es">Se añadieron traducciones para las listas desplegables de configuración y se restauró el guardado fiable del tamaño de ventana en Wayland.</li>
+          <li xml:lang="fr">Traduction des menus déroulants de réglages et rétablissement de la mémorisation de la taille de fenêtre sous Wayland.</li>
+          <li xml:lang="ja">設定のドロップダウン項目に翻訳を追加し、Wayland 環境でウィンドウサイズが正しく復元されるようにしました。</li>
+          <li xml:lang="ko">설정 드롭다운 항목에 번역을 추가하고 Wayland에서 창 크기 복원이 안정적으로 동작하도록 복구했습니다.</li>
+          <li xml:lang="zh-Hans">为设置下拉菜单补充了多语言翻译，并恢复了 Wayland 下可靠的窗口尺寸记忆功能。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="12.0.0" date="2026-06-28">
+      <url type="details">https://github.com/qarmin/czkawka/releases/tag/12.0.0</url>
+      <description>
+        <ul>
+          <li>Upgraded Similar Videos with a new visual matching engine, audio-based comparison, subclip matching, and faster SVT-AV1 video optimization with noise reduction and hardware encoding.</li>
+          <li xml:lang="de">Ähnliche Videos mit einer neuen visuellen Vergleichs-Engine, Audio-Abgleich, Ausschnitt-Erkennung sowie schnellerer SVT-AV1-Optimierung samt Rauschreduzierung und Hardware-Kodierung aufgerüstet.</li>
+          <li xml:lang="es">Se renovó Vídeos similares con un nuevo motor de coincidencia visual, comparación por audio, detección de fragmentos y optimización más rápida con SVT-AV1, reducción de ruido y codificación por hardware.</li>
+          <li xml:lang="fr">Refonte des vidéos similaires avec un nouveau moteur de correspondance visuelle, une comparaison par piste audio, la détection d'extraits et une optimisation vidéo SVT-AV1 plus rapide avec réduction de bruit et encodage matériel.</li>
+          <li xml:lang="ja">類似動画機能を新しい視覚一致エンジン、音声比較、部分クリップ検出、ノイズ低減やハードウェアエンコード対応の高速な SVT-AV1 最適化へ刷新しました。</li>
+          <li xml:lang="ko">유사 동영상 기능을 새로운 시각적 일치 엔진, 오디오 비교, 부분 클립 감지, 노이즈 감소와 하드웨어 인코딩을 지원하는 빠른 SVT-AV1 최적화로 업그레이드했습니다.</li>
+          <li xml:lang="zh-Hans">升级相似视频功能，引入全新的视觉匹配引擎、音频比对、片段匹配以及支持降噪与硬件编码的高速 SVT-AV1 视频优化。</li>
+          <li>Added rotation, mirror, and flip matching to Similar Images so edited or re-oriented copies are detected accurately.</li>
+          <li xml:lang="de">Erkennung gedrehter, gespiegelter und gewendeter Aufnahmen bei ähnlichen Bildern ergänzt, damit auch bearbeitete Kopien zuverlässig gefunden werden.</li>
+          <li xml:lang="es">Se añadió coincidencia con rotación y volteo en Imágenes similares para detectar copias editadas o reorientadas con precisión.</li>
+          <li xml:lang="fr">Prise en charge des images pivotées ou retournées dans Images similaires afin d'identifier avec précision les copies retouchées.</li>
+          <li xml:lang="ja">類似画像で回転や反転した写真も正確に検出できるようになりました。</li>
+          <li xml:lang="ko">유사 이미지에 회전 및 좌우·상하 반전 비교를 추가해 편집되거나 방향이 바뀐 사본도 정확히 찾아냅니다.</li>
+          <li xml:lang="zh-Hans">相似图片新增旋转、镜像与翻转匹配，能够准确识别经过调整或旋转的副本。</li>
+          <li>Expanded Broken Files checks to verify fonts, markup formats, and common archive formats alongside fast and deep video verification modes.</li>
+          <li xml:lang="de">Prüfung beschädigter Dateien auf Schriftarten, Auszeichnungsformate und gängige Archive sowie schnelle und gründliche Videoprüfmodi erweitert.</li>
+          <li xml:lang="es">Se amplió la detección de archivos dañados a tipografías, archivos de marcado y formatos de archivo comprimido, junto con modos rápido y profundo para vídeos.</li>
+          <li xml:lang="fr">Extension de la détection de fichiers corrompus aux polices, formats de balisage et archives courantes, avec modes de vérification vidéo rapide et approfondi.</li>
+          <li xml:lang="ja">破損ファイル検出をフォント、マークアップ形式、主要なアーカイブ形式へ拡張し、高速および詳細の動画検証モードを追加しました。</li>
+          <li xml:lang="ko">손상된 파일 검사를 글꼴, 마크업 형식, 주요 압축 파일까지 확대하고 빠른 동영상 검사와 정밀 검사 모드를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">损坏文件检测扩展至字体、标记语言与常见压缩包格式，并新增快速与深度两种视频校验模式。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

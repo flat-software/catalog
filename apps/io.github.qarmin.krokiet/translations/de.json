@@ -1,0 +1,31 @@
+{
+  "summary": "Schneller Finder für doppelte Dateien, ähnliche Medien und Datenmüll",
+  "description": [
+    "Krokiet ist ein schneller, quelloffener Dateireiniger in Rust und Slint und der moderne Nachfolger von Czkawka. Durchsuche große Ordner in Sekunden nach exakten Duplikaten, optisch ähnlichen Fotos, passenden Musiktiteln, doppelten Videos, besonders großen Dateien, leeren Ordnern, beschädigten Archiven und liegen gebliebenen temporären Dateien.",
+    "Prüfe jeden Treffer vor dem Aufräumen mit integrierter Bildvorschau, direktem Bildvergleich, Videovorschaubildern und Audio-Metadaten für JPEG, PNG, WebP, HEIF, AVIF, Kamera-RAW und JPEG XL. Intelligente Auswahlregeln behalten mit einem Klick die neueste, älteste, größte oder höchstauflösende Kopie.",
+    "Schaffe sicher neuen Speicherplatz, indem du Dateien in den Papierkorb verschiebst, dauerhaft löschst, in einen anderen Ordner sortierst, Duplikate durch Hardlinks oder symbolische Links ersetzt, sensible EXIF-Kameradaten entfernst oder unnötig große Videos direkt aus der Ergebnisliste neu kodierst und zuschneidest."
+  ],
+  "captions": [
+    "Ansicht für ähnliche Bilder mit Live-Fotovorschau, Sortiermenü und Ordnerfiltern im Dunkelmodus",
+    "Ansicht für doppelte Musikdateien mit Vergleich von Audio-Tags, Bitraten und Albumcovern im Dunkelmodus",
+    "Ergebnisse für leere Dateien mit Mehrfachauswahl und Ordnerkonfiguration im hellen Modus"
+  ],
+  "releases": {
+    "12.0.2": [
+      "Unterstützung hinzugefügt, um Suchläufe direkt über Befehlszeilenargumente zu starten.",
+      "Die Zuverlässigkeit beim Verschieben in den System-Papierkorb unter Linux durch eine verbesserte Portal-Anbindung erhöht.",
+      "Abgeschnittene Beschriftungen auf OK- und Schließen-Schaltflächen behoben und die Zentrierung von Dialogfenstern verbessert.",
+      "Fehler beim Zurückrollen von Hardlink- und Symlink-Aktionen werden nun klar gemeldet statt stillschweigend ignoriert."
+    ],
+    "12.0.1": [
+      "Ein neues Info- und Diagnosepanel hinzugefügt, um aktivierte Mediencodecs zu prüfen und die Bilderkennung direkt zu testen.",
+      "Fehlende Hintergründe im Sortiermenü, abgeschnittene Bestätigungsdialoge im Video-Optimierer sowie Textüberläufe in Übersetzungen behoben.",
+      "Übersetzungen für Auswahlmenüs in den Einstellungen ergänzt und das zuverlässige Speichern der Fenstergröße unter Wayland wiederhergestellt."
+    ],
+    "12.0.0": [
+      "Ähnliche Videos mit einer neuen visuellen Vergleichs-Engine, Audio-Abgleich, Ausschnitt-Erkennung sowie schnellerer SVT-AV1-Optimierung samt Rauschreduzierung und Hardware-Kodierung aufgerüstet.",
+      "Erkennung gedrehter, gespiegelter und gewendeter Aufnahmen bei ähnlichen Bildern ergänzt, damit auch bearbeitete Kopien zuverlässig gefunden werden.",
+      "Prüfung beschädigter Dateien auf Schriftarten, Auszeichnungsformate und gängige Archive sowie schnelle und gründliche Videoprüfmodi erweitert."
+    ]
+  }
+}

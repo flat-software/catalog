@@ -1,0 +1,36 @@
+{
+  "summary": "Schneller, nativer Desktop-Client für Microsoft Teams",
+  "description": [
+    "Rusty Teams ist ein schneller, nativer Desktop-Client für Microsoft Teams, der in Rust geschrieben ist und per GPU gerendert wird. Die Anmeldung erfolgt über deinen eigenen Chromium- oder Firefox-Browser, ohne dass die App jemals dein Passwort sieht, und dank lokalem Cache öffnen sich Chats sofort und bleiben auch offline lesbar.",
+    "Behalte Chats, Kanäle, Anrufe, Besprechungen sowie deine Outlook-, Google- oder CalDAV-Kalender in einem schlanken Fenster im Blick. Zu den Funktionen gehören Markdown-Nachrichten, Adaptive Cards, lokale Volltextsuche mit Strg+K-Schnellwechsel, Desktop-Benachrichtigungen, ein Status-Symbol im Infobereich und ein optionaler lokaler MCP-Server für KI-Assistenten."
+  ],
+  "captions": [
+    "Chat-Ansicht mit angehefteten Nachrichten, Formatierungen, Reaktionen, Linkvorschauen und Schnellfilter-Seitenleiste",
+    "Team-Kanäle mit Ankündigungsbannern, Unterhaltungen in Threads und Kanal-Tabs",
+    "Schnellwechsler zur Suche über Chats, Kanäle und den Nachrichtenverlauf hinweg",
+    "Adaptive Cards mit formatierten Tabellen und Codeblöcken mit Syntaxhervorhebung"
+  ],
+  "releases": {
+    "0.13.0": [
+      "• Gruppenräume, Zusammenführen von Anrufen, automatisches Halten bei eingehenden Anrufen, gemeinsamer Countdown-Timer, Gebärdensprachmodus und Hinweise beim Sprechen im Stummmodus hinzugefügt",
+      "• Hintergrundgeräusch-Unterdrückung für eingehende Stimmen, höhere eigene Sprachqualität und Sprachnachrichten in Chats ergänzt",
+      "• Threads in Gruppenchats, Kanäle im Threads-Layout, Mehrfachzitate, geplante Anhänge und erweiterte Suchfilter hinzugefügt",
+      "• Verschieben von Kalendereinträgen per Drag-and-Drop, Agenda-Ansicht, zweite Zeitzone sowie vollständige Dateiverwaltung für Teams und Kanäle ergänzt"
+    ],
+    "0.12.0": [
+      "• Schnelleres Beitreten zu Besprechungen mit nahtlosem Kameraübergang aus der Vorschau sowie Wechseln zwischen Besprechungen über Halten und Fortsetzen",
+      "• Kalender von Kolleginnen und Kollegen nebeneinander, Raumauswahl und verbesserte Zeitzonen-Unterstützung hinzugefügt",
+      "• Download-Übersicht mit Fortschritt und Verlauf, zentraler Schalter zum Stummschalten aller Benachrichtigungen und direktes Öffnen von Teams-Nachrichtenlinks ergänzt"
+    ],
+    "0.11.0": [
+      "• GPU-Videodekodierung (VA-API) für eingehende Anrufe unter Linux und automatische Wiederherstellung laufender Anrufe bei Netzwerk- oder VPN-Wechseln hinzugefügt",
+      "• Sieben neue Oberflächensprachen ergänzt: Japanisch, Koreanisch, Chinesisch (vereinfacht und traditionell), Slowakisch, Türkisch und Ukrainisch",
+      "• Rechtschreibprüfung im Eingabefeld, vollständige Emoji-Reaktionen und wöchentliche Ruhezeiten für Benachrichtigungen hinzugefügt"
+    ],
+    "0.10.0": [
+      "• Direkter Wechsel zu Gastorganisationen ohne Neustart der App hinzugefügt",
+      "• Größenverstellbare Chat-Seitenleiste, Tastaturnavigation durch den gesamten Chatverlauf und durchsuchbare Tastenkürzel ergänzt",
+      "• Unterstützung für weitere Outlook- und Gruppenkalender, Abwesenheitsanzeigen und Kontaktsynchronisierung für Teams Free hinzugefügt"
+    ]
+  }
+}

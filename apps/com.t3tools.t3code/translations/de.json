@@ -1,0 +1,21 @@
+{
+  "summary": "Desktop-Arbeitsbereich für Claude Code, Codex und Coding-Agenten",
+  "description": [
+    "T3 Code ist ein Open-Source-Desktop-Arbeitsbereich zum Ausführen und Koordinieren von Coding-Agenten auf deinem Computer. Nutze deine bestehenden Abonnements für Claude Code, Codex, GitHub Copilot, OpenCode und weitere kompatible Agenten in einer schnellen, einheitlichen Oberfläche.",
+    "Führe mehrere Agenten parallel über verschiedene Projekte hinweg aus, trenne Aufgaben in Git-Worktrees, prüfe farblich hervorgehobene Diffs, nutze das integrierte Terminal und erstelle Commits oder Pull Requests direkt in der App. Über die Web- und Mobil-Apps kannst du Fortschritte auch unterwegs prüfen und Schritte freigeben."
+  ],
+  "captions": [
+    "Multi-Agenten-Arbeitsbereich zur Koordination von Claude-, Codex-, Muse- und Gemini-Subagenten im dunklen Modus",
+    "Integrierte Git-Diff-Ansicht zum Prüfen von Branch-Änderungen neben einem Thread im hellen Modus",
+    "Anbieter-Einstellungen zum Konfigurieren lokaler Coding-Agenten-Konten und Startoptionen im hellen Modus",
+    "Darstellungseinstellungen mit System-, hellem und dunklem Farbschema sowie eigenen Themes im dunklen Modus"
+  ],
+  "releases": {
+    "0.1.18": [
+      "Integrierte GitHub-Copilot-Unterstützung mit direkter Anmeldung, Thread-Forking, Rückspulfunktion und Nutzungsverlauf.",
+      "Läuft beim Schließen des Desktop-Fensters im Systemtray weiter, sodass lokale Agenten und Remote-Sitzungen aktiv bleiben.",
+      "Dateilinks im Chat öffnen sich in einem eigenen Dialog mit Inline-Bearbeitung, ohne das Diff- oder Terminal-Panel zu verdecken.",
+      "Maskierte Zugangsdaten per /secret im Eingabefeld anhängen und MCP-Server erst bei Bedarf starten, um den Speicherverbrauch im Leerlauf zu senken."
+    ]
+  }
+}

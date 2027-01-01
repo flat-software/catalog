@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Positron official brand blue full-bleed across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="#3a78b1"/>
+
+    <!-- Official Positron mark (from upstream positron-icon.svg), optically centered inside 96..928 safe zone -->
+    <g transform="translate(120, 118) scale(1.7537)">
+      <path d="M83.6,373.6v-178.6c0-63,52.4-143.7,142.7-143.7s144.1,69.7,144.1,141.1c0,122.6-116.6,143.1-116.6,143.1,0,0,7.2-11.5,7.2-29.5s-8-28-8-28c0,0,60-16,60-87s-53-83-86-83c-57,0-88.3,48.5-88.3,84.3v181.9c0,25.9-17.5,23.9-17.5,23.9h-19.2s-18.4,0-18.4-24.4Z" fill="#ffffff"/>
+      <circle cx="204.9" cy="306.6" r="48" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

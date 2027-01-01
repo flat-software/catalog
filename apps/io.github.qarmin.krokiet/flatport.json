@@ -1,0 +1,36 @@
+{
+  "id": "io.github.qarmin.krokiet",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.qarmin.krokiet.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth display scaling, full HEIF, RAW, and AVIF media support, and system Trash integration. Runs completely offline, only touches the folders you choose, and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Direkt aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung, voller HEIF-, RAW- und AVIF-Unterstützung sowie Papierkorb-Integration. Läuft komplett offline, greift nur auf ausgewählte Ordner zu und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido, soporte completo para HEIF, RAW y AVIF e integración con la papelera del sistema. Funciona sin conexión, solo accede a las carpetas que eliges y se actualiza automáticamente.",
+      "fr": "Compilé depuis le code source pour ordinateurs Intel, AMD et ARM avec un affichage net, la prise en charge complète des formats HEIF, RAW et AVIF et l'envoi vers la corbeille système. Fonctionne hors ligne, n'accède qu'aux dossiers choisis et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、高精細表示、HEIF・RAW・AVIF の完全対応、システムのゴミ箱連携を備えています。完全オフラインで動作し、選んだフォルダのみにアクセスして自動で最新に保たれます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 선명한 화면 배율, 완전한 HEIF·RAW·AVIF 지원, 시스템 휴지통 연동을 제공합니다. 완전히 오프라인으로 동작하며 선택한 폴더에만 접근하고 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "为 Intel、AMD 和 ARM 电脑从源代码直接构建，提供清晰的高分屏缩放、完整的 HEIF、RAW 与 AVIF 媒体支持以及系统回收站集成。完全离线运行，仅访问你主动选择的文件夹，并自动保持版本更新。"
+    },
+    "screenshots": [
+      "screenshots/01-similar-images-dark.png",
+      "screenshots/02-music-duplicates-dark.png",
+      "screenshots/03-empty-files-light.png"
+    ]
+  }
+}

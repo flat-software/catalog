@@ -1,0 +1,67 @@
+app-id: io.github.qarmin.krokiet
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: krokiet
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: krokiet
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/krokiet/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "thin"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+    build-commands:
+      - cargo build --release --offline --manifest-path Cargo.toml --package krokiet --bin krokiet --no-default-features --features "winit_femtovg,winit_software,femtovg_wgpu,audio,heif,libraw,libavif,xdg_portal_trash"
+      - install -Dm755 target/release/krokiet /app/libexec/krokiet
+      - install -Dm755 krokiet.sh /app/bin/krokiet
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 krokiet/LICENSE_GPL_APP /app/share/licenses/${FLATPAK_ID}/LICENSE_GPL_APP
+      - install -Dm644 krokiet/LICENSE_MIT_CODE /app/share/licenses/${FLATPAK_ID}/LICENSE_MIT_CODE
+      - install -Dm644 krokiet/LICENSE_CC_BY_4_ICONS /app/share/licenses/${FLATPAK_ID}/LICENSE_CC_BY_4_ICONS
+      - install -Dm644 krokiet/LICENSE_CC_BY_4_AUDIO_FILES /app/share/licenses/${FLATPAK_ID}/LICENSE_CC_BY_4_AUDIO_FILES
+    sources:
+      - type: archive
+        url: https://github.com/qarmin/czkawka/archive/refs/tags/12.0.2.tar.gz
+        sha256: b9e1722ac2625aa0c5861eac6499cafe9e4e7cc0bc9a429c8c3ad6c1e8cd68f1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/qarmin/czkawka/releases/latest
+          is-main-source: true
+          version-query: .tag_name
+          url-query: '"https://github.com/qarmin/czkawka/archive/refs/tags/" + .tag_name + ".tar.gz"'
+
+      - cargo-sources.json
+
+      - type: file
+        path: krokiet.sh
+
+      - type: file
+        path: io.github.qarmin.krokiet.desktop
+
+      - type: file
+        path: io.github.qarmin.krokiet.metainfo.xml
+
+      - type: dir
+        path: icons
+        dest: icons

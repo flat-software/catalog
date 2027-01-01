@@ -1,0 +1,39 @@
+{
+  "id": "io.github.danieldaeschle.RustyTeams",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.danieldaeschle.RustyTeams.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with crisp scaling on modern displays, isolated secret storage for calendar and AI keys, and automatic updates without pop-up prompts. Uses your installed browser to sign in to Teams.",
+    "why_flatport_i18n": {
+      "de": "Für Intel-, AMD- und ARM-Computer mit scharfer Darstellung auf modernen Displays, isolierter Schlüsselspeicherung für Kalender- und KI-Zugänge sowie automatischen Updates ohne störende Hinweise. Nutzt deinen Browser für die Teams-Anmeldung.",
+      "es": "Disponible para equipos Intel, AMD y ARM con imagen nítida en pantallas modernas, almacenamiento aislado para claves de calendario e IA y actualizaciones automáticas sin avisos molestos. Usa tu navegador instalado para iniciar sesión en Teams.",
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes, un stockage isolé pour vos clés de calendrier et d'IA ainsi que des mises à jour automatiques sans fenêtres intempestives. Utilise votre navigateur pour la connexion à Teams.",
+      "ja": "Intel、AMD、ARM コンピュータに対応し、最新ディスプレイでのくっきりした表示、カレンダーや AI キーの安全な個別保管、通知に邪魔されない自動更新を提供します。Teams へのサインインにはインストール済みのブラウザを使用します。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 지원하며 최신 디스플레이의 선명한 배율 조정, 캘린더 및 AI 키를 위한 격리된 보안 저장소, 알림 창 없는 자동 업데이트를 제공합니다. Teams 로그인에는 설치된 브라우저를 사용합니다.",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，在现代显示器上呈现清晰缩放，为日历与 AI 密钥提供独立加密存储，并自动保持更新而无弹窗打扰。登录 Teams 时使用你已安装的浏览器。"
+    },
+    "screenshots": [
+      "screenshots/01-chat.webp",
+      "screenshots/02-channels.webp",
+      "screenshots/03-switcher.webp",
+      "screenshots/04-cards.webp"
+    ]
+  }
+}

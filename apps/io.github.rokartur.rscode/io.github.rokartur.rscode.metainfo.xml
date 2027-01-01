@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.rokartur.rscode</id>
+  <launchable type="desktop-id">io.github.rokartur.rscode.desktop</launchable>
+  <name>RSCode</name>
+  <summary>Visual Studio Code, rebuilt natively in Rust</summary>
+  <summary xml:lang="de">Visual Studio Code, nativ in Rust neu entwickelt</summary>
+  <summary xml:lang="es">Visual Studio Code, reconstruido de forma nativa en Rust</summary>
+  <summary xml:lang="fr">Visual Studio Code, reconstruit nativement en Rust</summary>
+  <summary xml:lang="ja">Rustでネイティブに再構築された Visual Studio Code</summary>
+  <summary xml:lang="ko">Rust로 네이티브하게 재구축한 Visual Studio Code</summary>
+  <summary xml:lang="zh-Hans">使用 Rust 原生重构的 Visual Studio Code</summary>
+  <developer id="io.github.rokartur">
+    <name>Artur Rok</name>
+  </developer>
+  <url type="homepage">https://rscode.app/</url>
+  <url type="bugtracker">https://github.com/rokartur/rscode/issues</url>
+  <url type="vcs-browser">https://github.com/rokartur/rscode</url>
+  <url type="donation">https://github.com/sponsors/rokartur</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>RSCode is a native Rust and GPUI rebuild of Visual Studio Code that delivers instant startup, smooth 120 Hz scrolling, and low memory usage without Electron.</p>
+    <p>Keep your existing VS Code settings, keyboard shortcuts, themes, and extensions from Open VSX or Zed Community, alongside built-in Git tools, an integrated terminal, fast TypeScript and Rust language support, notebooks, and debugging.</p>
+    <p xml:lang="de">RSCode ist eine native Neuimplementierung von Visual Studio Code in Rust und GPUI mit sofortigem Start, flüssigem 120-Hz-Scrolling und niedrigem Speicherverbrauch ganz ohne Electron.</p>
+    <p xml:lang="de">Nutze deine vorhandenen VS-Code-Einstellungen, Tastenkürzel, Themes und Erweiterungen aus Open VSX oder Zed Community zusammen mit integrierten Git-Werkzeugen, eingebautem Terminal, schneller TypeScript- und Rust-Unterstützung, Notebooks und Debugging.</p>
+    <p xml:lang="es">RSCode es una reconstrucción nativa de Visual Studio Code en Rust y GPUI que ofrece arranque instantáneo, desplazamiento fluido a 120 Hz y bajo consumo de memoria sin Electron.</p>
+    <p xml:lang="es">Conserva tu configuración, atajos de teclado, temas y extensiones de VS Code desde Open VSX o Zed Community, junto con herramientas Git integradas, terminal incorporado, soporte rápido para TypeScript y Rust, cuadernos y depuración.</p>
+    <p xml:lang="fr">RSCode est une reconstruction native de Visual Studio Code en Rust et GPUI offrant un démarrage instantané, un défilement fluide à 120 Hz et une faible empreinte mémoire sans Electron.</p>
+    <p xml:lang="fr">Conservez vos réglages, raccourcis clavier, thèmes et extensions VS Code depuis Open VSX ou Zed Community, avec des outils Git intégrés, un terminal intégré, une prise en charge rapide de TypeScript et Rust, des notebooks et le débogage.</p>
+    <p xml:lang="ja">RSCode は Visual Studio Code を Rust と GPUI でネイティブに再構築したコードエディターです。Electron を使わず、瞬時の起動、滑らかな 120 Hz スクロール、低いメモリ使用量を実現します。</p>
+    <p xml:lang="ja">既存の VS Code 設定、キーボードショートカット、テーマ、Open VSX や Zed Community の拡張機能をそのまま使え、内蔵 Git ツール、統合ターミナル、高速な TypeScript と Rust のサポート、ノートブック、デバッグ機能も備えています。</p>
+    <p xml:lang="ko">RSCode는 Visual Studio Code를 Rust와 GPUI로 네이티브하게 다시 구현한 코드 에디터로, Electron 없이도 즉각적인 실행, 부드러운 120 Hz 스크롤, 낮은 메모리 사용량을 제공합니다.</p>
+    <p xml:lang="ko">기존 VS Code 설정, 단축키, 테마는 물론 Open VSX와 Zed Community 확장 프로그램을 그대로 사용할 수 있으며 내장 Git 도구, 통합 터미널, 빠른 TypeScript 및 Rust 지원, 노트북, 디버깅 기능을 함께 갖추고 있습니다.</p>
+    <p xml:lang="zh-Hans">RSCode 是基于 Rust 与 GPUI 原生重构的 Visual Studio Code，无需 Electron 即可实现瞬间启动、流畅的 120 Hz 滚动体验和更低的内存占用。</p>
+    <p xml:lang="zh-Hans">沿用你熟悉的 VS Code 设置、快捷键、主题以及来自 Open VSX 或 Zed Community 的扩展，同时内置 Git 工具、集成终端、快速的 TypeScript 与 Rust 语言支持、笔记本和调试功能。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>IDE</category>
+    <category>TextEditor</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#FFF0E8</color>
+    <color type="primary" scheme_preference="dark">#2B1912</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <caption>Editing Rust source code with the Explorer sidebar and breadcrumbs in Dark Modern theme</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.rokartur.rscode/screenshots/screenshot1.png</image>
+      <caption xml:lang="de">Rust-Quellcode mit Explorer-Seitenleiste und Breadcrumbs im Dark-Modern-Theme</caption>
+      <caption xml:lang="es">Edición de código Rust con el panel del Explorador y la barra de rutas en el tema Dark Modern</caption>
+      <caption xml:lang="fr">Édition de code Rust avec l'explorateur latéral et le fil d'Ariane en thème Dark Modern</caption>
+      <caption xml:lang="ja">Dark Modern テーマでエクスプローラーとパンくずリストを表示して Rust コードを編集</caption>
+      <caption xml:lang="ko">Dark Modern 테마에서 탐색기 사이드바와 경로 표시줄과 함께 Rust 소스 코드 편집</caption>
+      <caption xml:lang="zh-Hans">在 Dark Modern 主题下配合资源管理器侧边栏与面包屑导航编辑 Rust 源码</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <caption>TypeScript workspace with file explorer, syntax highlighting, and code minimap in Light Modern theme</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.rokartur.rscode/screenshots/screenshot2.png</image>
+      <caption xml:lang="de">TypeScript-Arbeitsbereich mit Datei-Explorer, Syntaxhervorhebung und Code-Minimap im Light-Modern-Theme</caption>
+      <caption xml:lang="es">Espacio de trabajo TypeScript con explorador de archivos, resaltado de sintaxis y minimapa en el tema Light Modern</caption>
+      <caption xml:lang="fr">Espace de travail TypeScript avec explorateur de fichiers, coloration syntaxique et minicarte en thème Light Modern</caption>
+      <caption xml:lang="ja">Light Modern テーマの TypeScript ワークスペースとファイルエクスプローラー、ミニマップ表示</caption>
+      <caption xml:lang="ko">Light Modern 테마의 파일 탐색기, 구문 강조 및 코드 미니맵을 갖춘 TypeScript 작업 공간</caption>
+      <caption xml:lang="zh-Hans">在 Light Modern 主题下的 TypeScript 工作区，展示文件树、语法高亮与代码缩略图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>TypeScript code editor with minimap, status bar, and outline views in Dark Modern theme</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.rokartur.rscode/screenshots/screenshot3.png</image>
+      <caption xml:lang="de">TypeScript-Code-Editor mit Minimap, Statusleiste und Gliederungsansicht im Dark-Modern-Theme</caption>
+      <caption xml:lang="es">Editor de código TypeScript con minimapa, barra de estado y vista de esquema en el tema Dark Modern</caption>
+      <caption xml:lang="fr">Éditeur de code TypeScript avec minicarte, barre d'état et vue de structure en thème Dark Modern</caption>
+      <caption xml:lang="ja">Dark Modern テーマでミニマップ、ステータスバー、アウトラインを備えた TypeScript エディター</caption>
+      <caption xml:lang="ko">Dark Modern 테마에서 미니맵, 상태 표시줄, 개요 보기를 갖춘 TypeScript 코드 에디터</caption>
+      <caption xml:lang="zh-Hans">在 Dark Modern 主题下带有代码缩略图、状态栏与大纲视图的 TypeScript 编辑器</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.151.0.6" date="2026-12-26">
+      <url type="details">https://github.com/rokartur/rscode/releases/tag/v1.151.0.6</url>
+      <description>
+        <ul>
+          <li>Fixed saving a file first opened from a diff so it no longer overwrites newer changes on disk.</li>
+          <li xml:lang="de">Beim Speichern einer Datei, die zuerst in einer Diff-Ansicht geöffnet wurde, werden neuere Änderungen auf der Festplatte nicht mehr überschrieben.</li>
+          <li xml:lang="es">Se corrigió el guardado de archivos abiertos primero desde una vista de diferencias para evitar sobrescribir cambios más recientes en disco.</li>
+          <li xml:lang="fr">L'enregistrement d'un fichier ouvert en premier depuis un diff n'écrase plus une version plus récente sur le disque.</li>
+          <li xml:lang="ja">差分ビューから最初に開いたファイルを保存する際に、ディスク上の新しい変更を上書きしないよう修正しました。</li>
+          <li xml:lang="ko">차이 비교 보기에서 처음 연 파일을 저장할 때 디스크의 더 최신 변경 사항을 덮어쓰지 않도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了保存最初在差异视图中打开的文件时，可能覆盖磁盘上较新更改的问题。</li>
+          <li>Fixed Save Workspace As so the newly saved workspace file is preserved reliably.</li>
+          <li xml:lang="de">Bei „Arbeitsbereich speichern unter“ bleibt die neu gespeicherte Arbeitsbereichsdatei jetzt zuverlässig erhalten.</li>
+          <li xml:lang="es">Se corrigió Guardar espacio de trabajo como para conservar correctamente el archivo recién guardado.</li>
+          <li xml:lang="fr">Enregistrer l'espace de travail sous conserve désormais correctement le fichier nouvellement enregistré.</li>
+          <li xml:lang="ja">名前を付けてワークスペースを保存した際に、新しく保存したワークスペースファイルが確実に保持されるよう修正しました。</li>
+          <li xml:lang="ko">다른 이름으로 작업 영역 저장 시 새로 저장한 작업 영역 파일이 안정적으로 유지되도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了将工作区另存为后未能可靠保留新保存的工作区文件的问题。</li>
+          <li>Fixed cold startup occasionally opening a duplicate window for an unsaved draft.</li>
+          <li xml:lang="de">Ein Kaltstart öffnet kein doppeltes Fenster mehr für denselben ungespeicherten Entwurf.</li>
+          <li xml:lang="es">Se evitó que un inicio en frío abra una segunda ventana duplicada con el mismo borrador sin guardar.</li>
+          <li xml:lang="fr">Un démarrage à froid n'ouvre plus une seconde fenêtre dupliquée avec le même brouillon non enregistré.</li>
+          <li xml:lang="ja">コールドスタート時に未保存の下書きを含む重複ウィンドウが開く問題を修正しました。</li>
+          <li xml:lang="ko">앱을 처음 실행할 때 저장되지 않은 초안으로 중복 창이 열리는 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了冷启动时偶尔为同一个未保存草稿打开重复窗口的问题。</li>
+          <li>Fixed folder trust reporting so extensions receive the true trust state when a folder is added to a trusted window.</li>
+          <li xml:lang="de">Die Ordnervertrauensstellung wird jetzt korrekt an Erweiterungen gemeldet, wenn ein Ordner zu einem vertrauenswürdigen Fenster hinzugefügt wird.</li>
+          <li xml:lang="es">Se corrigió el estado de confianza de carpetas para que las extensiones reciban el estado real al añadir una carpeta a una ventana de confianza.</li>
+          <li xml:lang="fr">L'état de confiance des dossiers est désormais transmis avec exactitude aux extensions lorsqu'un dossier est ajouté à une fenêtre approuvée.</li>
+          <li xml:lang="ja">信頼済みウィンドウにフォルダーを追加した際、拡張機能に実際のフォルダー信頼状態が伝わるよう修正しました。</li>
+          <li xml:lang="ko">신뢰하는 창에 폴더를 추가할 때 확장 프로그램이 실제 폴더 신뢰 상태를 전달받도록 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了向受信任窗口添加文件夹时的信任状态上报，使扩展能够获取真实的文件夹信任状态。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.151.0.5" date="2026-12-21">
+      <url type="details">https://github.com/rokartur/rscode/releases/tag/v1.151.0.5</url>
+      <description>
+        <ul>
+          <li>Hardened local storage and backups to protect settings, untitled drafts, and workspace state during concurrent database writes or cancelled saves.</li>
+          <li>Added JSONC nesting depth limits to guard against crashes from deeply nested configuration files.</li>
+          <li>Restricted native webview host messages to the configured host origin for stronger security.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.151.0.4" date="2026-12-18">
+      <url type="details">https://github.com/rokartur/rscode/releases/tag/v1.151.0.4</url>
+      <description>
+        <ul>
+          <li>Enforced strict entry size limits when extracting VSIX extension archives.</li>
+          <li>Added client verification for connections to the Linux webview proxy.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.151.0.3" date="2026-12-17">
+      <url type="details">https://github.com/rokartur/rscode/releases/tag/v1.151.0.3</url>
+      <description>
+        <ul>
+          <li>Enabled the faster tsrs TypeScript engine by default in packaged builds with automatic fallback to tsserver when needed.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.151.0.1" date="2026-12-16">
+      <url type="details">https://github.com/rokartur/rscode/releases/tag/v1.151.0.1</url>
+      <description>
+        <ul>
+          <li>Updated the editor and workbench to match Visual Studio Code 1.151.0.</li>
+          <li>Improved Linux webviews to render cleanly under menus and dialogs using shared memory with reliable drag-selection and keyboard handling.</li>
+          <li>Accelerated scrolling at 120 Hz across large folders in Problems, Source Control, and sidebars.</li>
+          <li>Added bundled Vietnamese and Norwegian Bokmal display language packs.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+    <lang>id</lang>
+    <lang>nb</lang>
+    <lang>vi</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access</value>
+  </custom>
+</component>
