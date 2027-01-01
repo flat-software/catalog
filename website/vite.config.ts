@@ -59,7 +59,7 @@ export default defineConfig({
         autoSubfolderIndex: true,
         autoStaticPathsDiscovery: true,
         crawlLinks: true,
-        concurrency: 12,
+        concurrency: 4,
         failOnError: true,
         filter: ({path}) =>
           !path.includes("?") &&

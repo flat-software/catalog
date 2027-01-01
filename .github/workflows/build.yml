@@ -104,6 +104,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Merge store keywords into desktop entry and metainfo
+        run: python3 tools/sync-desktop-keywords.py --app "${{ matrix.app.id }}"
+
       - name: Build Flatpak into single-app OSTree repo
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
@@ -225,6 +228,9 @@ jobs:
           run: |
             npm ci
             npm run start
+
+      - name: Merge store keywords into desktop entry and metainfo
+        run: python3 tools/sync-desktop-keywords.py --app "${{ matrix.app.id }}"
 
       - name: Build Flatpak into single-app OSTree repo
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
