@@ -24,7 +24,7 @@ on:
           - x86_64
           - aarch64
       include_sdk:
-        description: "Also export Sdk (and Sdk.Locale) refs for freedesktop-26.08, gnome-51, and kde-6.10"
+        description: "Also export Sdk, Sdk.Locale, Sdk.Docs, and Sdk.Debug refs for freedesktop-26.08, gnome-51, and kde-6.10"
         required: false
         type: boolean
         default: true
@@ -244,6 +244,7 @@ jobs:
           path: .
 
       - name: Build and export runtime OSTree refs
+        id: build
         env:
           TARGET_RUNTIME: ${{ matrix.target.runtime }}
           TARGET_ARCH: ${{ matrix.target.arch }}
@@ -257,7 +258,7 @@ jobs:
           if [ ! -d /hostfs/mnt ] || [ ! -w /hostfs/mnt ]; then
             WORK_ROOT="/tmp/flatport-runtime"
           fi
-          rm -rf "${WORK_ROOT}/repo"
+          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/repo-debug"
           mkdir -p "${WORK_ROOT}"
 
           SDK_FLAG="--include-sdk"
@@ -273,6 +274,7 @@ jobs:
                 --workdir "${WORK_ROOT}" \
                 --cache-dir "${WORK_ROOT}/bst-cache" \
                 --out-repo "${WORK_ROOT}/repo" \
+                --debug-out-repo "${WORK_ROOT}/repo-debug" \
                 "${SDK_FLAG}"
               ;;
             freedesktop-25.08-extensions)
@@ -281,7 +283,8 @@ jobs:
                 --pins "${PWD}/runtimes/pins.json" \
                 --workdir "${WORK_ROOT}" \
                 --cache-dir "${WORK_ROOT}/bst-cache" \
-                --out-repo "${WORK_ROOT}/repo"
+                --out-repo "${WORK_ROOT}/repo" \
+                --debug-out-repo "${WORK_ROOT}/repo-debug"
               ;;
             gnome-51)
               bash runtimes/scripts/build-gnome-51.sh \
@@ -290,6 +293,7 @@ jobs:
                 --workdir "${WORK_ROOT}" \
                 --cache-dir "${WORK_ROOT}/bst-cache" \
                 --out-repo "${WORK_ROOT}/repo" \
+                --debug-out-repo "${WORK_ROOT}/repo-debug" \
                 "${SDK_FLAG}"
               ;;
             gl-nvidia)
@@ -312,6 +316,7 @@ jobs:
                 --workdir "${WORK_ROOT}" \
                 --cache-dir "${WORK_ROOT}/fb-cache" \
                 --out-repo "${WORK_ROOT}/repo" \
+                --debug-out-repo "${WORK_ROOT}/repo-debug" \
                 --import-cache-tar "${STAGE1_CACHE_TAR}" \
                 "${SDK_FLAG}"
               rm -f "${STAGE1_CACHE_TAR}"
@@ -321,6 +326,12 @@ jobs:
               exit 1
               ;;
           esac
+
+          HAS_DEBUG="false"
+          if [ -f "${WORK_ROOT}/repo-debug/config" ] && [ -n "$(ostree --repo="${WORK_ROOT}/repo-debug" refs)" ]; then
+            HAS_DEBUG="true"
+          fi
+          echo "has_debug=${HAS_DEBUG}" >> "$GITHUB_OUTPUT"
 
           {
             echo "### Exported Runtime Refs (${TARGET_RUNTIME} / ${TARGET_ARCH})"
@@ -333,11 +344,23 @@ jobs:
             echo ""
             echo '```text'
             ostree --repo="${WORK_ROOT}/repo" refs | sort
+            if [ "${HAS_DEBUG}" = "true" ]; then
+              ostree --repo="${WORK_ROOT}/repo-debug" refs | sort
+            fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
           tar -C "${WORK_ROOT}" -cf "${ARTIFACT_NAME}.tar" repo
-          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/bst-cache" "${WORK_ROOT}/fb-cache"
+          rm -rf "${WORK_ROOT}/repo"
+          if [ "${HAS_DEBUG}" = "true" ]; then
+            mv "${WORK_ROOT}/repo-debug" "${WORK_ROOT}/repo"
+            tar -C "${WORK_ROOT}" -cf "${ARTIFACT_NAME}-debug.tar" repo
+            rm -rf "${WORK_ROOT}/repo"
+          else
+            rm -rf "${WORK_ROOT}/repo-debug"
+          fi
+          rm -rf "${WORK_ROOT}/bst-cache" "${WORK_ROOT}/fb-cache"
+          ls -lh "${ARTIFACT_NAME}.tar" "${ARTIFACT_NAME}-debug.tar" 2>/dev/null || ls -lh "${ARTIFACT_NAME}.tar"
           df -h / /hostfs/mnt || df -h
 
       - name: Attest SLSA build provenance
@@ -345,11 +368,27 @@ jobs:
         with:
           subject-path: "${{ matrix.target.artifact_name }}.tar"
 
+      - name: Attest SLSA build provenance (debug refs)
+        if: steps.build.outputs.has_debug == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: "${{ matrix.target.artifact_name }}-debug.tar"
+
       - name: Upload runtime OSTree artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target.artifact_name }}
           path: ${{ matrix.target.artifact_name }}.tar
+          compression-level: 0
+          retention-days: 3
+
+      - name: Upload runtime debug OSTree artifact
+        if: steps.build.outputs.has_debug == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target.artifact_name }}-debug
+          path: ${{ matrix.target.artifact_name }}-debug.tar
+          compression-level: 0
           retention-days: 3
 
   publish-runtimes:
@@ -435,9 +474,9 @@ jobs:
             --sparse \
             --state-dir "$STATE_DIR" \
             --gpg-homedir "$GNUPGHOME" \
+            --collection-id org.flatport.Stable \
             --delete-imported \
             --prune-depth 2 \
-            --prune-debug \
             --source-generation "$SOURCE_GEN" \
             --source-sha "$SOURCE_SHA" \
             --stream-github-run-id "${{ inputs.publish_from_run_id || github.run_id }}" \

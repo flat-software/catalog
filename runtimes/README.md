@@ -92,11 +92,11 @@ All five runtime and extension targets are pinned in [`pins.json`](./pins.json) 
 
 | Target (`runtime` input) | Script | Build System & Container | Exported Refs |
 | --- | --- | --- | --- |
-| `freedesktop-26.08` | [`build-freedesktop-26.08.sh`](./scripts/build-freedesktop-26.08.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | `Platform`, `Locale`, `GL.default`, `codecs-extra`, `VAAPI.*`, `Sdk`, `Sdk.Locale` + `x86_64` `i686` compat pass (`Compat.i386`, `GL32.default`, `VAAPI.*.i386`, `codecs_extra.i386`) |
-| `freedesktop-25.08-extensions` | [`build-freedesktop-25.08-extensions.sh`](./scripts/build-freedesktop-25.08-extensions.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | Extension-only `25.08` / `25.08-extra` set (`GL.default`, `codecs-extra`, plus `VAAPI.Intel` & `VAAPI.nvidia` on `x86_64`) required by KDE `6.10` |
-| `gnome-51` | [`build-gnome-51.sh`](./scripts/build-gnome-51.sh) | BuildStream (`bst2:0fadcdca...`), `gbm.gnome.org:11003` + `cache.freedesktop-sdk.io:11001`, `-o arch <arch>` on `flatpak/runtimes-repo.bst` | `org.gnome.Platform//51`, `org.gnome.Platform.Locale//51`, plus optional `org.gnome.Sdk//51` & `org.gnome.Sdk.Locale//51` |
+| `freedesktop-26.08` | [`build-freedesktop-26.08.sh`](./scripts/build-freedesktop-26.08.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | `Platform`, `Locale`, `GL.default`, `GL.Debug.default`, `codecs-extra`, `VAAPI.*`, `Sdk`, `Sdk.Locale`, `Sdk.Debug`, `Sdk.Docs` + `x86_64` `i686` compat pass (`Compat.i386` + `.Debug`, `Sdk.Compat.i386` + `.Debug`, `GL32.default`, `GL32.Debug.default`, `VAAPI.*.i386`, `codecs_extra.i386`) |
+| `freedesktop-25.08-extensions` | [`build-freedesktop-25.08-extensions.sh`](./scripts/build-freedesktop-25.08-extensions.sh) | BuildStream (`bst2:fad9b501...`), public CAS `cache.freedesktop-sdk.io:11001` | Extension-only `25.08` / `25.08-extra` set (`GL.default`, `GL.Debug.default`, `codecs-extra`, plus `VAAPI.Intel` & `VAAPI.nvidia` on `x86_64`) required by KDE `6.10` |
+| `gnome-51` | [`build-gnome-51.sh`](./scripts/build-gnome-51.sh) | BuildStream (`bst2:0fadcdca...`), `gbm.gnome.org:11003` + `cache.freedesktop-sdk.io:11001`, `-o arch <arch>` on `flatpak/runtimes-repo.bst` | `org.gnome.Platform//51`, `org.gnome.Platform.Locale//51`, plus optional `org.gnome.Sdk//51`, `Sdk.Locale`, `Sdk.Debug`, & `Sdk.Docs` |
 | `gl-nvidia` | [`build-gl-nvidia.sh`](./scripts/build-gl-nvidia.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-26.08`), direct-hosted under NVIDIA License Section 2.1.2 | `org.freedesktop.Platform.GL.nvidia-*//1.4` (`x86_64` & `aarch64`) + `GL32.nvidia-*//1.4` (`x86_64`), zero client-side `extra-data` dependency |
-| `kde-6.10` | [`build-kde-6.10.sh`](./scripts/build-kde-6.10.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-25.08`), pinned `flatpak-kde-runtime` `qt6.10` | `org.kde.Platform//6.10`, `org.kde.Platform.Locale//6.10`, plus optional `org.kde.Sdk//6.10` |
+| `kde-6.10` | [`build-kde-6.10.sh`](./scripts/build-kde-6.10.sh) | `flatpak-builder` (`flatpak-github-actions:freedesktop-25.08`), pinned `flatpak-kde-runtime` `qt6.10` | `org.kde.Platform//6.10`, `org.kde.Platform.Locale//6.10`, plus optional `org.kde.Sdk//6.10`, `Sdk.Locale`, `Sdk.Debug`, & `Sdk.Docs` |
 
 ### BuildStream & OSTree Export Invariants
 
@@ -113,16 +113,16 @@ python3 tools/publish-ostree.py \
   --sparse \
   --state-dir "$STATE_DIR" \
   --gpg-homedir "$GNUPGHOME" \
+  --collection-id org.flatport.Stable \
   --delete-imported \
   --prune-depth 2 \
-  --prune-debug \
   --stream-github-run-id "$GITHUB_RUN_ID" \
   --github-repo "$GITHUB_REPOSITORY"
 ```
 
 How this stays completely safe for published apps:
 - **Shared concurrency lock (`publish-ostree`)**: Serializes with `.github/workflows/build.yml` so runtime and app publishes never race on R2.
-- **Sparse R2 sync (`--sparse`)**: Never downloads unchanged app `.filez` blobs; imports only the new `runtime/*` refs and skips `runtime/*.Debug/*`.
+- **Sparse R2 sync (`--sparse`)**: Never downloads unchanged app `.filez` blobs; imports `runtime/*` refs (including `.Debug` / `.Docs` / `Sdk.Locale`, skipping static deltas for `.Debug` refs).
 - **AppStream isolation**: `merge_appstream_branches_incremental()` only processes `app/*` refs, leaving all existing `appstream/*` and `appstream2/*` catalog entries untouched.
 - **Atomic cutover**: New objects and static deltas for the runtime refs are uploaded first, commit objects second, and dual-key GPG-signed `summary` / `summary.idx` last.
 

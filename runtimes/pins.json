@@ -3,7 +3,7 @@
   "repository": "https://dl.flatport.org/repo/",
   "repo_rules": {
     "ref_naming": "Exact upstream Flatpak ref names and extension points (runtime/<ID>/<ARCH>/<BRANCH>).",
-    "collection_id": null,
+    "collection_id": "org.flatport.Stable",
     "forbidden_collection_ids": [
       "org.flathub.Stable"
     ],
@@ -55,12 +55,19 @@
         "org.freedesktop.Platform.Locale//26.08": "flatpak-images/platform-locale.bst",
         "org.freedesktop.Platform.GL.default//26.08": "flatpak-images/mesa.bst",
         "org.freedesktop.Platform.GL.default//26.08-extra": "flatpak-images/mesa-extra.bst",
+        "org.freedesktop.Platform.GL.Debug.default//26.08": "flatpak-images/mesa-debug.bst",
+        "org.freedesktop.Platform.GL.Debug.default//26.08-extra": "flatpak-images/mesa-extra-debug.bst",
         "org.freedesktop.Platform.codecs-extra//26.08-extra": "flatpak-images/platform-codecs-extra.bst",
         "org.freedesktop.Platform.VAAPI.Intel//26.08": "flatpak-images/platform-vaapi-intel.bst",
         "org.freedesktop.Platform.VAAPI.nvidia//26.08": "flatpak-images/platform-vaapi-nvidia.bst",
         "org.freedesktop.Platform.Compat.i386//26.08": "flatpak-images/platform-arch-libs.bst",
+        "org.freedesktop.Platform.Compat.i386.Debug//26.08": "flatpak-images/platform-arch-libs-debug.bst",
         "org.freedesktop.Sdk//26.08": "flatpak-images/sdk.bst",
-        "org.freedesktop.Sdk.Locale//26.08": "flatpak-images/sdk-locale.bst"
+        "org.freedesktop.Sdk.Locale//26.08": "flatpak-images/sdk-locale.bst",
+        "org.freedesktop.Sdk.Debug//26.08": "flatpak-images/sdk-debug.bst",
+        "org.freedesktop.Sdk.Docs//26.08": "flatpak-images/sdk-docs.bst",
+        "org.freedesktop.Sdk.Compat.i386//26.08": "flatpak-images/sdk-arch-libs.bst",
+        "org.freedesktop.Sdk.Compat.i386.Debug//26.08": "flatpak-images/sdk-arch-libs-debug.bst"
       },
       "cas_cache": {
         "artifact_cache": "https://cache.freedesktop-sdk.io:11001",
@@ -75,7 +82,7 @@
         "bootstrap_build_arch": "x86_64",
         "target_arch": "i686",
         "bst_element": "flatpak-release-repo.bst",
-        "notes": "Upstream flatpak-release-repo.bst maps i686 refs to x86_64 via copy-refs for Compat.i386 (from platform-arch-libs.bst), GL32.default (26.08 and 26.08-extra), VAAPI.Intel.i386, VAAPI.nvidia.i386, and codecs_extra.i386."
+        "notes": "Upstream flatpak-release-repo.bst maps i686 refs to x86_64 via copy-refs for Compat.i386 (+ .Debug), Sdk.Compat.i386 (+ .Debug), GL32.default (+ GL32.Debug.default for 26.08 and 26.08-extra), VAAPI.Intel.i386, VAAPI.nvidia.i386, and codecs_extra.i386."
       },
       "target_refs": {
         "x86_64": {
@@ -84,21 +91,32 @@
             "runtime/org.freedesktop.Platform.Locale/x86_64/26.08",
             "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08",
             "runtime/org.freedesktop.Platform.GL.default/x86_64/26.08-extra",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/x86_64/26.08",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/x86_64/26.08-extra",
             "runtime/org.freedesktop.Platform.codecs-extra/x86_64/26.08-extra",
             "runtime/org.freedesktop.Platform.VAAPI.Intel/x86_64/26.08",
             "runtime/org.freedesktop.Platform.VAAPI.nvidia/x86_64/26.08"
           ],
           "compat_i386": [
             "runtime/org.freedesktop.Platform.Compat.i386/x86_64/26.08",
+            "runtime/org.freedesktop.Platform.Compat.i386.Debug/x86_64/26.08",
             "runtime/org.freedesktop.Platform.GL32.default/x86_64/26.08",
             "runtime/org.freedesktop.Platform.GL32.default/x86_64/26.08-extra",
+            "runtime/org.freedesktop.Platform.GL32.Debug.default/x86_64/26.08",
+            "runtime/org.freedesktop.Platform.GL32.Debug.default/x86_64/26.08-extra",
             "runtime/org.freedesktop.Platform.VAAPI.Intel.i386/x86_64/26.08",
             "runtime/org.freedesktop.Platform.VAAPI.nvidia.i386/x86_64/26.08",
             "runtime/org.freedesktop.Platform.codecs_extra.i386/x86_64/26.08-extra"
           ],
           "sdk": [
             "runtime/org.freedesktop.Sdk/x86_64/26.08",
-            "runtime/org.freedesktop.Sdk.Locale/x86_64/26.08"
+            "runtime/org.freedesktop.Sdk.Locale/x86_64/26.08",
+            "runtime/org.freedesktop.Sdk.Debug/x86_64/26.08",
+            "runtime/org.freedesktop.Sdk.Docs/x86_64/26.08"
+          ],
+          "sdk_compat_i386": [
+            "runtime/org.freedesktop.Sdk.Compat.i386/x86_64/26.08",
+            "runtime/org.freedesktop.Sdk.Compat.i386.Debug/x86_64/26.08"
           ]
         },
         "aarch64": {
@@ -107,11 +125,15 @@
             "runtime/org.freedesktop.Platform.Locale/aarch64/26.08",
             "runtime/org.freedesktop.Platform.GL.default/aarch64/26.08",
             "runtime/org.freedesktop.Platform.GL.default/aarch64/26.08-extra",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/aarch64/26.08",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/aarch64/26.08-extra",
             "runtime/org.freedesktop.Platform.codecs-extra/aarch64/26.08-extra"
           ],
           "sdk": [
             "runtime/org.freedesktop.Sdk/aarch64/26.08",
-            "runtime/org.freedesktop.Sdk.Locale/aarch64/26.08"
+            "runtime/org.freedesktop.Sdk.Locale/aarch64/26.08",
+            "runtime/org.freedesktop.Sdk.Debug/aarch64/26.08",
+            "runtime/org.freedesktop.Sdk.Docs/aarch64/26.08"
           ]
         }
       },
@@ -140,6 +162,8 @@
           "extensions": [
             "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
             "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08-extra",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/x86_64/25.08",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/x86_64/25.08-extra",
             "runtime/org.freedesktop.Platform.codecs-extra/x86_64/25.08-extra",
             "runtime/org.freedesktop.Platform.VAAPI.Intel/x86_64/25.08",
             "runtime/org.freedesktop.Platform.VAAPI.nvidia/x86_64/25.08"
@@ -149,6 +173,8 @@
           "extensions": [
             "runtime/org.freedesktop.Platform.GL.default/aarch64/25.08",
             "runtime/org.freedesktop.Platform.GL.default/aarch64/25.08-extra",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/aarch64/25.08",
+            "runtime/org.freedesktop.Platform.GL.Debug.default/aarch64/25.08-extra",
             "runtime/org.freedesktop.Platform.codecs-extra/aarch64/25.08-extra"
           ]
         }
@@ -169,7 +195,9 @@
         "org.gnome.Platform//51": "flatpak/platform/platform.bst",
         "org.gnome.Platform.Locale//51": "flatpak/platform/locale.bst",
         "org.gnome.Sdk//51": "flatpak/sdk/sdk.bst",
-        "org.gnome.Sdk.Locale//51": "flatpak/sdk/locale.bst"
+        "org.gnome.Sdk.Locale//51": "flatpak/sdk/locale.bst",
+        "org.gnome.Sdk.Debug//51": "flatpak/sdk/debug.bst",
+        "org.gnome.Sdk.Docs//51": "flatpak/sdk/docs.bst"
       },
       "cas_cache": {
         "artifact_cache": "https://gbm.gnome.org:11003",
@@ -188,7 +216,9 @@
           ],
           "sdk": [
             "runtime/org.gnome.Sdk/x86_64/51",
-            "runtime/org.gnome.Sdk.Locale/x86_64/51"
+            "runtime/org.gnome.Sdk.Locale/x86_64/51",
+            "runtime/org.gnome.Sdk.Debug/x86_64/51",
+            "runtime/org.gnome.Sdk.Docs/x86_64/51"
           ]
         },
         "aarch64": {
@@ -198,7 +228,9 @@
           ],
           "sdk": [
             "runtime/org.gnome.Sdk/aarch64/51",
-            "runtime/org.gnome.Sdk.Locale/aarch64/51"
+            "runtime/org.gnome.Sdk.Locale/aarch64/51",
+            "runtime/org.gnome.Sdk.Debug/aarch64/51",
+            "runtime/org.gnome.Sdk.Docs/aarch64/51"
           ]
         }
       },
@@ -235,7 +267,10 @@
             "runtime/org.kde.Platform.Locale/x86_64/6.10"
           ],
           "sdk": [
-            "runtime/org.kde.Sdk/x86_64/6.10"
+            "runtime/org.kde.Sdk/x86_64/6.10",
+            "runtime/org.kde.Sdk.Locale/x86_64/6.10",
+            "runtime/org.kde.Sdk.Debug/x86_64/6.10",
+            "runtime/org.kde.Sdk.Docs/x86_64/6.10"
           ]
         },
         "aarch64": {
@@ -244,7 +279,10 @@
             "runtime/org.kde.Platform.Locale/aarch64/6.10"
           ],
           "sdk": [
-            "runtime/org.kde.Sdk/aarch64/6.10"
+            "runtime/org.kde.Sdk/aarch64/6.10",
+            "runtime/org.kde.Sdk.Locale/aarch64/6.10",
+            "runtime/org.kde.Sdk.Debug/aarch64/6.10",
+            "runtime/org.kde.Sdk.Docs/aarch64/6.10"
           ]
         }
       },

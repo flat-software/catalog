@@ -153,6 +153,21 @@ def read_summary_delta_keys(summary_path: Path) -> list[str]:
     return sorted(str(k) for k in deltas.keys())
 
 
+def read_summary_collection_id(summary_path: Path) -> str | None:
+    """Read ostree.summary.collection-id from an OSTree summary file, if present."""
+    if not summary_path.is_file():
+        return None
+    glib = _require_glib()
+    v = glib.Variant.new_from_bytes(
+        glib.VariantType.new(SUMMARY_VARIANT_TYPE),
+        glib.Bytes.new(summary_path.read_bytes()),
+        False,
+    )
+    ext = v.get_child_value(1).unpack()
+    val = ext.get("ostree.summary.collection-id")
+    return str(val) if isinstance(val, str) and val else None
+
+
 def walk_local_commit_objects(repo_dir: Path, commit_hex: str) -> set[str]:
     """Walk a locally present commit and return all referenced relative object paths."""
     commit_rel = object_rel_path(commit_hex, "commit")

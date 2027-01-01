@@ -37,6 +37,11 @@ on:
         description: "Publish already-built ostree-* & provenance-* artifacts from an existing GitHub Actions run ID without rebuilding"
         required: false
         default: ""
+      force_recommit:
+        description: "Force recommitting built refs even when the file tree fingerprint is unchanged"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -388,7 +393,7 @@ jobs:
             git archive origin/main apps | tar -x -C "$LATEST_MAIN_DIR"
           fi
 
-          ARGS=(--sparse --state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --delete-imported --prune-depth 2 --prune-debug --source-generation "$SOURCE_GEN" --source-sha "$SOURCE_SHA")
+          ARGS=(--sparse --state-dir "$STATE_DIR" --gpg-homedir "$GNUPGHOME" --collection-id org.flatport.Stable --delete-imported --prune-depth 2 --source-generation "$SOURCE_GEN" --source-sha "$SOURCE_SHA")
           if [ -d "$LATEST_MAIN_DIR/apps" ]; then
             ARGS+=(--catalog-apps-dir "$LATEST_MAIN_DIR/apps")
           fi
@@ -397,6 +402,9 @@ jobs:
           fi
           if [ "${{ inputs.refresh_metadata }}" = "true" ]; then
             ARGS+=(--refresh-metadata)
+          fi
+          if [ "${{ inputs.force_recommit }}" = "true" ]; then
+            ARGS+=(--force-recommit)
           fi
           if [ -n "${{ inputs.delete_refs }}" ]; then
             IFS=',' read -ra DEL_REFS <<< "${{ inputs.delete_refs }}"
