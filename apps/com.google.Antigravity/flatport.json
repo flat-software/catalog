@@ -1,0 +1,98 @@
+{
+  "id": "com.google.Antigravity",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.google.Antigravity.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official Google Antigravity build during install for Intel, AMD, and ARM computers with crisp scaling on modern displays, isolated per-app credential storage, and automatic updates alongside your other apps.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation das offizielle Google-Antigravity-Paket für Intel-, AMD- und ARM-Computer herunter, mit gestochen scharfer Darstellung auf modernen Displays, isolierter Zugangsdatenspeicherung und automatischen Updates zusammen mit deinen anderen Apps.",
+      "es": "Descarga la compilación oficial de Google Antigravity al instalarlo en equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas, almacenamiento aislado de credenciales y actualizaciones automáticas junto con tus demás apps.",
+      "fr": "Télécharge la version officielle de Google Antigravity lors de l'installation sur les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes, un stockage isolé des identifiants et des mises à jour automatiques avec vos autres apps.",
+      "ja": "インストール時に Intel・AMD・ARM 向けの公式 Google Antigravity を取得します。モダンなディスプレイでの高精細表示、アプリごとに分離された認証情報の保存、他のアプリと一緒の自動更新に対応しています。",
+      "ko": "설치 시 Intel, AMD, ARM 컴퓨터용 공식 Google Antigravity 빌드를 다운로드합니다. 최신 디스플레이의 선명한 배율 조정, 앱별 격리된 자격 증명 저장, 다른 앱과 함께하는 자동 업데이트를 제공합니다.",
+      "zh-Hans": "安装时自动获取适用于 Intel、AMD 与 ARM 电脑的官方 Google Antigravity 版本，提供现代显示器的清晰缩放、独立隔离的凭据存储，以及与其他应用统一的自动更新。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$19.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Individual",
+          "is_free": true,
+          "summary": "Free plan with parallel agents, built-in browser, Remote Control, and weekly refreshed quota.",
+          "summary_i18n": {
+            "de": "Kostenloser Tarif mit parallelen Agenten, integriertem Browser, Remote Control und wöchentlich erneuertem Kontingent.",
+            "es": "Plan gratuito con agentes en paralelo, navegador integrado, Remote Control y cuota renovada cada semana.",
+            "fr": "Offre gratuite avec agents parallèles, navigateur intégré, Remote Control et quota renouvelé chaque semaine.",
+            "ja": "並列エージェント、内蔵ブラウザ、Remote Control、毎週更新される利用枠を備えた無料プラン。",
+            "ko": "병렬 에이전트, 내장 브라우저, 원격 제어 및 매주 갱신되는 사용량이 포함된 무료 플랜.",
+            "zh-Hans": "免费方案，包含并行智能体、内置浏览器、远程控制以及每周刷新的基础额度。"
+          }
+        },
+        {
+          "name": "Google AI Pro",
+          "amount": "$19.99",
+          "period": "month",
+          "summary": "Higher 5-hour refreshed quotas, deep reasoning, multi-agent teamwork, and cloud automations.",
+          "summary_i18n": {
+            "de": "Höhere 5-Stunden-Kontingente, tiefes Schlussfolgern, Multi-Agenten-Teamwork und Cloud-Automatisierungen.",
+            "es": "Cuotas más altas renovadas cada 5 horas, razonamiento profundo, trabajo multiagente y automatizaciones en la nube.",
+            "fr": "Quotas étendus renouvelés toutes les 5 heures, raisonnement approfondi, travail multi-agents et automatisations cloud.",
+            "ja": "5時間ごとに更新される拡大枠、深い推論、マルチエージェント連携、クラウド自動化に対応。",
+            "ko": "5시간마다 갱신되는 확대된 한도, 심층 추론, 멀티 에이전트 협업 및 클라우드 자동화 지원.",
+            "zh-Hans": "每 5 小时刷新的更高额度，支持深度推理、多智能体协作与云端定时自动化。"
+          },
+          "prices": {
+            "USD": "$19.99"
+          }
+        },
+        {
+          "name": "Google AI Ultra",
+          "amount": "$99.99",
+          "period": "month",
+          "summary": "Highest agent quotas and full access to flagship Gemini models and third-party partner models.",
+          "summary_i18n": {
+            "de": "Höchste Agenten-Kontingente sowie voller Zugang zu Top-Gemini- und Partnermodellen.",
+            "es": "Las cuotas de agente más altas y acceso completo a los modelos Gemini insignia y modelos asociados.",
+            "fr": "Quotas d'agents maximaux et accès complet aux modèles Gemini phares ainsi qu'aux modèles partenaires.",
+            "ja": "最大級のエージェント利用枠と最先端の Gemini およびパートナーモデルへのフルアクセス。",
+            "ko": "최고 수준의 에이전트 한도와 플래그십 Gemini 및 파트너 모델 전체 액세스 제공.",
+            "zh-Hans": "最高智能体额度，并完整支持旗舰 Gemini 模型及第三方合作模型。"
+          },
+          "prices": {
+            "USD": "$99.99"
+          }
+        }
+      ],
+      "url": "https://antigravity.google/pricing"
+    },
+    "screenshots": [
+      "screenshots/01-swarm-workspace.webp",
+      "screenshots/02-builtin-browser.webp",
+      "screenshots/03-notebook-viewer.webp",
+      "screenshots/04-conversation-fork.webp"
+    ]
+  }
+}

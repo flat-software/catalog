@@ -1,0 +1,87 @@
+app-id: com.google.Antigravity
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+command: antigravity
+tags:
+  - proprietary
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --device=dri
+  - --allow=devel
+  - --filesystem=xdg-run/pipewire-0:ro
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=ELECTRON_TRASH=gio
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --metadata=X-Sandbox-Permissions=microphone=For voice mode and spoken prompts in agent conversations
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für den Sprachmodus und gesprochene Eingaben in Agenten-Gesprächen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para el modo de voz y las indicaciones habladas en conversaciones con agentes
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour le mode vocal et les commandes parlées dans les conversations avec les agents
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=エージェントとの会話における音声モードや音声入力のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=에이전트 대화에서 음성 모드와 음성 입력을 사용하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在智能体对话中使用语音模式和语音输入
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: antigravity
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 antigravity.sh /app/bin/antigravity
+      - install -Dm644 com.google.Antigravity.desktop /app/share/applications/com.google.Antigravity.desktop
+      - install -Dm644 com.google.Antigravity.metainfo.xml /app/share/metainfo/com.google.Antigravity.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.google.Antigravity.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.google.Antigravity.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/com.google.Antigravity-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/com.google.Antigravity-dark.png
+    sources:
+      - type: extra-data
+        filename: antigravity-app.deb
+        only-arches:
+          - x86_64
+        url: https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/pool/antigravity-app-debian/antigravity-app_2.43.1_amd64_b25cd11b019d898716ccc9c4dcc00d4d.deb
+        sha256: 04eab7c12939556bfc1deb670deff1609ec2a71b9df21c02c292aa4a479495c7
+        size: 204266044
+        x-checker-data:
+          type: debian-repo
+          package-name: antigravity-app
+          root: https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev
+          dist: antigravity-app-debian
+          component: main
+          is-main-source: true
+      - type: extra-data
+        filename: antigravity-app.deb
+        only-arches:
+          - aarch64
+        url: https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/pool/antigravity-app-debian/antigravity-app_2.43.1_arm64_0d8e1188f67e7b2625536e0b266f58b5.deb
+        sha256: 9173c7b5842fccddc3fb59e6a848dae263ce1e698d067d31af5d613ac13707af
+        size: 188540568
+        x-checker-data:
+          type: debian-repo
+          package-name: antigravity-app
+          root: https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev
+          dist: antigravity-app-debian
+          component: main
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: antigravity.sh
+      - type: file
+        path: com.google.Antigravity.desktop
+      - type: file
+        path: com.google.Antigravity.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

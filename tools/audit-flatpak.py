@@ -73,6 +73,7 @@ FORBIDDEN_PERMISSIONS = [
 HOST_COMMAND_ACCESS_ALLOWLIST: dict[str, str] = {
     "co.posit.positron": "IDE: runs user R/Python/shell toolchains and terminals",
     "com.cursor.Cursor": "AI IDE: runs user dev toolchains, terminals, and local MCP servers",
+    "com.google.Antigravity": "AI coding/agent desktop app: runs local dev toolchains, shells, git, and MCP servers",
     "com.mitchellh.ghostty": "Terminal emulator: launches the user's host login shell",
     "com.t3tools.t3code": "Coding-agent workspace: runs local CLI agents and dev toolchains",
     "com.visualstudio.code": "IDE: runs user dev toolchains and integrated terminals",
