@@ -646,6 +646,13 @@ modules:
           install -Dm644 "icons/icon${s}.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.gimp.GIMP.png"
           install -Dm644 "icons/icon${s}-dark.png" "/app/share/icons/hicolor/${s}x${s}/apps/org.gimp.GIMP-dark.png"
         done
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
     sources:
       - type: file
         path: gimp.sh
