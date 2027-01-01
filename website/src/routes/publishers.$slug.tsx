@@ -288,7 +288,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
                 <span>
                   <Trans>Publisher Website</Trans>
                 </span>
-                <ExternalLink size={14} className="text-zinc-400" />
+                <ExternalLink size={14} className="text-muted" />
               </Button>
             ) : null}
             <Button
@@ -296,7 +296,7 @@ function PublisherDetailContent({pub}: {readonly pub: PublisherDetail}) {
               size="md"
               onClick={() => setBadgeModalOpen(true)}
             >
-              <Code2 size={14} className="text-zinc-400" />
+              <Code2 size={14} className="text-muted" />
               <span>
                 <Trans>Embed badge</Trans>
               </span>
