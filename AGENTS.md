@@ -1,5 +1,11 @@
 # Packaging & Validation Playbook
 
+## Non-Negotiable Host Security Rule
+
+- **NEVER execute third-party binaries, scripts, or `.app` bundles downloaded from the internet on the host machine.**
+- Read-only asset extraction (e.g., extracting `.icns` icons or inspecting archives with `tar`, `ar`, `unzip`, `bsdtar`, `hdiutil attach -readonly -nobrowse`, `readelf`, `strings`) is allowed only when needed to inspect files or pull artwork — immediately unmount/clean up afterwards and **never** run anything inside.
+- All binary execution, runtime testing, screenshot capture, and QA **must** run strictly inside isolated Linux containers (Docker), CI runners, or dedicated Linux test hardware.
+
 ## Adding or Updating an App
 
 Each app lives under `apps/<app-id>/` and must contain:
@@ -19,11 +25,12 @@ Each app lives under `apps/<app-id>/` and must contain:
 
 ## Hard Policy Rules (Enforced by `tools/validate.py`)
 
-1. **No host escapes:** `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host`) is forbidden.
+1. **No raw shared keychain access:** `--talk-name=org.freedesktop.secrets` is forbidden; use `shared/modules/secret-portal-bridge/secret-portal-bridge.json` (or Electron `--enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption`) for isolated per-app encrypted storage via `org.freedesktop.portal.Secret`.
 2. **No broad host filesystem grants:** `--filesystem=host` and `--filesystem=home` are forbidden; use portals or narrow `xdg-*` grants only when required.
-3. **No first-launch stub installers:** Apps must install cleanly at `flatpak install` time and update through `flatpak update`.
-4. **No wildcard bus ownership:** Never use `--own-name=org.mpris.MediaPlayer2.*` or `--own-name=org.kde.*`.
-5. **Runtime hygiene:** Set `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"` in wrapper scripts, strip upstream auto-updaters (`app-update.yml`), and prefer `hosted` OSTree binaries for redistributable FOSS apps (`extra-data` only when proprietary licensing disallows redistribution).
+3. **Host command access (`--talk-name=org.freedesktop.Flatpak`):** Only permitted for developer tools/IDEs that explicitly disclose `"host-command-access"` in `flatport.json` (`validation.sandbox: "disclosed"`, capped at Silver).
+4. **No first-launch stub installers:** Apps must install cleanly at `flatpak install` time and update through `flatpak update`.
+5. **No wildcard bus ownership:** Never use `--own-name=org.mpris.MediaPlayer2.*` or `--own-name=org.kde.*`.
+6. **Runtime hygiene:** Set `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"` in wrapper scripts, strip upstream auto-updaters (`app-update.yml`), run `patch-electron-desktop-filename` on Electron `app.asar`, refresh `icon-theme.cache` in GTK/GNOME builds, and prefer `hosted` OSTree binaries for redistributable FOSS apps (`extra-data` only when proprietary licensing disallows redistribution).
 
 ## Release Notes Workflow
 

@@ -51,6 +51,8 @@ apps/<app-id>/
   - All updates must flow through Flatpak/OSTree.
   - Any Electron app referencing `app.asar` **must** delete `resources/app-update.yml` during build or `apply_extra.sh` (enforced both statically by `tools/validate.py` and on built `/files` trees by `tools/audit-flatpak.py`).
   - For non-Electron apps, disable built-in self-updaters via build flags, config defaults, or launcher flags.
+- **Host workstation isolation (non-negotiable):**
+  - Never execute third-party binaries, scripts, or `.app` bundles downloaded from the internet on a developer's host machine. Read-only archive/DMG extraction solely to pull static assets (like `.icns` icons) is fine if cleaned up immediately, but all binary execution, runtime inspection, screenshot capture, and QA testing must run strictly inside isolated Linux containers, CI runners, or dedicated Linux test hardware.
 
 ### Mandatory Flatport Optimizations Checklist
 
