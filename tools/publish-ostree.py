@@ -211,32 +211,46 @@ def find_unbound_refs(state_repo: Path, expected_collection_id: str) -> list[str
     ]
 
 
-def _configure_summary_collection_id(state_repo: Path, collection_id: str) -> list[str]:
-    """Gate summary ostree.summary.collection-id advertisement on 100% ref binding.
+def _configure_summary_collection_id(state_repo: Path, collection_id: str) -> None:
+    """Enforce fail-closed collection-id binding across 100% of live refs before summary generation.
 
-    libostree clients automatically adopt ostree.summary.collection-id from a signed summary
-    and immediately reject any commit whose ostree.collection-binding does not match.
-    During a staged rollout where some existing refs have not yet been rebuilt, keeping
-    core.collection-id unset for summary generation prevents client breakage while newly
-    committed refs still carry ostree.collection-binding=collection_id. The instant every
-    live ref is bound, core.collection-id is kept so summary advertises it atomically.
+    Clients pinned to CollectionID=org.flatport.Stable refuse any commit missing
+    ostree.collection-binding == collection_id, so publishing must abort immediately
+    if any ref lacks the expected binding rather than publishing an uninstallable ref
+    or dropping ostree.summary.collection-id.
     """
     if not collection_id:
         set_repo_collection_id(state_repo, "")
-        return []
+        return
     unbound = find_unbound_refs(state_repo, collection_id)
     if unbound:
-        set_repo_collection_id(state_repo, "")
-        sample = ", ".join(unbound[:8])
-        more = f" (+{len(unbound) - 8} more)" if len(unbound) > 8 else ""
-        print(
-            f"Deferring summary ostree.summary.collection-id={collection_id} until "
-            f"{len(unbound)} remaining ref(s) carry ostree.collection-binding: {sample}{more}",
-            flush=True,
+        sample = ", ".join(unbound[:10])
+        more = f" (+{len(unbound) - 10} more)" if len(unbound) > 10 else ""
+        raise RuntimeError(
+            f"Refusing to publish: {len(unbound)} ref(s) lack "
+            f"ostree.collection-binding={collection_id}: {sample}{more}"
         )
-    else:
-        set_repo_collection_id(state_repo, collection_id)
-    return unbound
+    set_repo_collection_id(state_repo, collection_id)
+
+
+def _assert_summary_collection_id(state_repo: Path, collection_id: str) -> None:
+    """Verify generated summary and every live ref carry the expected collection-id."""
+    if not collection_id:
+        return
+    unbound = find_unbound_refs(state_repo, collection_id)
+    if unbound:
+        sample = ", ".join(unbound[:10])
+        more = f" (+{len(unbound) - 10} more)" if len(unbound) > 10 else ""
+        raise RuntimeError(
+            f"Refusing to publish: post-summary check found {len(unbound)} ref(s) lacking "
+            f"ostree.collection-binding={collection_id}: {sample}{more}"
+        )
+    actual = read_summary_collection_id(state_repo / "summary")
+    if actual != collection_id:
+        raise RuntimeError(
+            f"Refusing to publish: summary ostree.summary.collection-id is {actual!r}, "
+            f"expected {collection_id!r}"
+        )
 
 
 def pull_built_repos(
@@ -966,6 +980,7 @@ def sanitize_appstream_branches(
                 summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
             summary_cmd.append(str(state_repo))
             run(summary_cmd)
+            _assert_summary_collection_id(state_repo, collection_id)
 
     return all_stripped
 
@@ -1380,6 +1395,7 @@ def update_repo_metadata_sparse(
     summary_cmd.append(str(state_repo))
     run(summary_cmd)
 
+    _assert_summary_collection_id(state_repo, collection_id)
     verify_sparse_repo_integrity(state_repo, imported_refs, pub_keyring)
     write_commit_map(state_repo, ref_generations=ref_generations)
 
@@ -1531,8 +1547,8 @@ def update_repo_metadata(
         modified_refs=sanitized_as,
         collection_id=collection_id,
     )
-    unbound = _configure_summary_collection_id(state_repo, collection_id)
-    if sanitized_as or (collection_id and unbound):
+    _configure_summary_collection_id(state_repo, collection_id)
+    if sanitized_as:
         summary_cmd = [
             "flatpak",
             "build-update-repo",
@@ -1545,6 +1561,7 @@ def update_repo_metadata(
             summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
         summary_cmd.append(str(state_repo))
         run(summary_cmd)
+    _assert_summary_collection_id(state_repo, collection_id)
     verify_repo_integrity(state_repo, pub_keyring)
     write_commit_map(state_repo, ref_generations=ref_generations)
 
@@ -2174,15 +2191,19 @@ def run_self_test() -> int:
             mixed_repo, [new_src], [fpr], str(gnupg),
             imported_refs=mixed_imp, collection_id=cid,
         ) == 1
-        update_repo_metadata_sparse(
-            mixed_repo, [fpr], str(gnupg), title="mixed test",
-            imported_refs=mixed_imp, deleted_refs=set(), collection_id=cid,
-        )
+        # Publishing with collection_id while ref_old remains unbound MUST fail closed!
+        failed_closed = False
+        try:
+            update_repo_metadata_sparse(
+                mixed_repo, [fpr], str(gnupg), title="mixed test",
+                imported_refs=mixed_imp, deleted_refs=set(), collection_id=cid,
+            )
+        except RuntimeError as exc:
+            assert ref_old in str(exc) and cid in str(exc), f"unexpected error: {exc}"
+            failed_closed = True
+        assert failed_closed, "update_repo_metadata_sparse must fail closed when any ref lacks collection-binding"
         assert ref_has_collection_binding(mixed_repo, ref_new, cid), "new ref must be bound in mixed repo"
         assert not ref_has_collection_binding(mixed_repo, ref_old, cid), "untouched old ref is still unbound"
-        assert read_summary_collection_id(mixed_repo / "summary") is None, (
-            "summary must defer ostree.summary.collection-id while unbound refs remain"
-        )
 
         # Re-importing ref_old with IDENTICAL file tree must NOT be no-op skipped because it lacks collection-binding!
         mixed_imp2: set[str] = set()
