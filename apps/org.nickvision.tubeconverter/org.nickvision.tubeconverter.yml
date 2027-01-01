@@ -102,8 +102,8 @@ modules:
       - install -Dm755 bin/* /app/bin/
     sources:
       - type: archive
-        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-30-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linux64-gpl-8.1.tar.xz
-        sha256: a37057ab6d55a4ca87edb8e70f3edb3a3c722aa1d42df18037aa7c901110ebbc
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-31-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linux64-gpl-8.1.tar.xz
+        sha256: 6c59f665cfd0ecb0c02bb6946464ce1f8b197899480c6de2a39073e5346a1832
         only-arches:
           - x86_64
         x-checker-data:
@@ -112,8 +112,8 @@ modules:
           version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
           url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-n8\\.1.*-linux64-gpl-8\\.1\\.tar\\.xz$")) | .browser_download_url'
       - type: archive
-        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-30-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linuxarm64-gpl-8.1.tar.xz
-        sha256: 80cf5a9ab8c51b7a6135a8fdf9ba231191c3746ef192fa25b668874149f431f0
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-31-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linuxarm64-gpl-8.1.tar.xz
+        sha256: 90625b09cee8947ccaa2c636c58043b66bf3159743c33f56fe140a65ac1665a5
         only-arches:
           - aarch64
         x-checker-data:
