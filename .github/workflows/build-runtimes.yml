@@ -43,6 +43,11 @@ on:
         required: false
         type: string
         default: ""
+      stage1_from_run_id:
+        description: "Optional KDE 6.10 run ID to reuse kde-6.10-stage1-cache-* artifacts from (skips build-kde-stage1)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -118,7 +123,7 @@ jobs:
 
   build-kde-stage1:
     needs: plan
-    if: ${{ inputs.publish_from_run_id == '' && needs.plan.outputs.runtime == 'kde-6.10' }}
+    if: ${{ inputs.publish_from_run_id == '' && inputs.stage1_from_run_id == '' && needs.plan.outputs.runtime == 'kde-6.10' }}
     runs-on: ${{ matrix.target.runner }}
     timeout-minutes: 360
     permissions:
@@ -196,9 +201,148 @@ jobs:
           compression-level: 0
           retention-days: 1
 
-  build-runtime:
+  build-kde-stage2:
     needs: [plan, build-kde-stage1]
-    if: ${{ !cancelled() && inputs.publish_from_run_id == '' && needs.plan.result == 'success' && (needs.build-kde-stage1.result == 'success' || needs.build-kde-stage1.result == 'skipped') }}
+    if: ${{ !cancelled() && inputs.publish_from_run_id == '' && needs.plan.outputs.runtime == 'kde-6.10' && needs.plan.result == 'success' && (needs.build-kde-stage1.result == 'success' || (inputs.stage1_from_run_id != '' && needs.build-kde-stage1.result == 'skipped')) }}
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJson(needs.plan.outputs.matrix) }}
+    container:
+      image: ${{ matrix.target.container }}
+      options: --privileged
+      volumes:
+        - /:/hostfs
+
+    steps:
+      - name: Maximize build disk space
+        run: |
+          df -h / /hostfs/mnt || df -h
+          rm -rf /hostfs/usr/share/dotnet \
+            /hostfs/usr/local/lib/android \
+            /hostfs/opt/ghc /hostfs/opt/cabal /hostfs/opt/swift /hostfs/opt/pyenv \
+            /hostfs/usr/local/.ghcup \
+            /hostfs/opt/hostedtoolcache/CodeQL \
+            /hostfs/opt/hostedtoolcache/node \
+            /hostfs/opt/hostedtoolcache/go \
+            /hostfs/opt/hostedtoolcache/php \
+            /hostfs/opt/hostedtoolcache/Ruby \
+            /hostfs/opt/hostedtoolcache/Python \
+            /hostfs/usr/share/doc /hostfs/usr/share/man /hostfs/usr/share/info \
+            /hostfs/usr/share/lintian /hostfs/usr/share/locale/* /hostfs/usr/share/locale-langpack/*
+          df -h / /hostfs/mnt || df -h
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download KDE 6.10 Stage 1 build cache (current run)
+        if: ${{ inputs.stage1_from_run_id == '' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: kde-6.10-stage1-cache-${{ matrix.target.arch }}
+          path: .
+
+      - name: Download KDE 6.10 Stage 1 build cache (from prior run)
+        if: ${{ inputs.stage1_from_run_id != '' }}
+        uses: actions/download-artifact@v8
+        with:
+          name: kde-6.10-stage1-cache-${{ matrix.target.arch }}
+          run-id: ${{ inputs.stage1_from_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+
+      - name: Build KDE 6.10 Stage 2 (qt6-qt3d up to kio) and export chunked flatpak-builder cache
+        env:
+          TARGET_ARCH: ${{ matrix.target.arch }}
+          TARGET_COMMIT: ${{ matrix.target.commit }}
+          INPUT_INCLUDE_SDK: ${{ inputs.include_sdk }}
+          KDE_STAGE2_STOP_AT: kio
+        run: |
+          WORK_ROOT="/hostfs/mnt/flatport-runtime"
+          if [ ! -d /hostfs/mnt ] || [ ! -w /hostfs/mnt ]; then
+            WORK_ROOT="/tmp/flatport-runtime"
+          fi
+          rm -rf "${WORK_ROOT}/repo" "${WORK_ROOT}/fb-cache"
+          mkdir -p "${WORK_ROOT}"
+
+          SDK_FLAG="--include-sdk"
+          if [ "${INPUT_INCLUDE_SDK}" != "true" ]; then
+            SDK_FLAG="--no-sdk"
+          fi
+
+          STAGE1_CACHE_TAR="${PWD}/kde-6.10-stage1-cache-${TARGET_ARCH}.tar.zst"
+          STAGE2_CACHE_TAR="${PWD}/kde-6.10-stage2-cache-${TARGET_ARCH}.tar.zst"
+          if [ ! -f "${STAGE1_CACHE_TAR}" ]; then
+            echo "ERROR: Expected KDE 6.10 Stage 1 cache archive at ${STAGE1_CACHE_TAR}" >&2
+            exit 1
+          fi
+          rm -f "${STAGE2_CACHE_TAR}" "${STAGE2_CACHE_TAR}".part-*
+
+          bash runtimes/scripts/build-kde-6.10.sh \
+            --arch "${TARGET_ARCH}" \
+            --pins "${PWD}/runtimes/pins.json" \
+            --workdir "${WORK_ROOT}" \
+            --cache-dir "${WORK_ROOT}/fb-cache" \
+            --import-cache-tar "${STAGE1_CACHE_TAR}" \
+            --stop-at "${KDE_STAGE2_STOP_AT}" \
+            --export-cache-tar "${STAGE2_CACHE_TAR}" \
+            "${SDK_FLAG}"
+
+          rm -f "${STAGE1_CACHE_TAR}"
+          rm -rf "${WORK_ROOT}/fb-cache" "${WORK_ROOT}/sdk-build"
+
+          split -b 4000M -d -a 2 "${STAGE2_CACHE_TAR}" "${STAGE2_CACHE_TAR}.part-"
+          rm -f "${STAGE2_CACHE_TAR}"
+          ls -lh "${STAGE2_CACHE_TAR}".part-*
+          if [ -f "${STAGE2_CACHE_TAR}.part-04" ]; then
+            echo "ERROR: Stage 2 cache exceeded 4 parts (>16 GB); add additional upload steps." >&2
+            exit 1
+          fi
+          df -h / /hostfs/mnt || df -h
+
+      - name: Upload KDE 6.10 Stage 2 build cache (part 00)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kde-6.10-stage2-cache-${{ matrix.target.arch }}-p00
+          path: kde-6.10-stage2-cache-${{ matrix.target.arch }}.tar.zst.part-00
+          compression-level: 0
+          retention-days: 1
+
+      - name: Upload KDE 6.10 Stage 2 build cache (part 01)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kde-6.10-stage2-cache-${{ matrix.target.arch }}-p01
+          path: kde-6.10-stage2-cache-${{ matrix.target.arch }}.tar.zst.part-01
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload KDE 6.10 Stage 2 build cache (part 02)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kde-6.10-stage2-cache-${{ matrix.target.arch }}-p02
+          path: kde-6.10-stage2-cache-${{ matrix.target.arch }}.tar.zst.part-02
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Upload KDE 6.10 Stage 2 build cache (part 03)
+        uses: actions/upload-artifact@v7
+        with:
+          name: kde-6.10-stage2-cache-${{ matrix.target.arch }}-p03
+          path: kde-6.10-stage2-cache-${{ matrix.target.arch }}.tar.zst.part-03
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: ignore
+
+  build-runtime:
+    needs: [plan, build-kde-stage2]
+    if: ${{ !cancelled() && inputs.publish_from_run_id == '' && needs.plan.result == 'success' && (needs.build-kde-stage2.result == 'success' || needs.build-kde-stage2.result == 'skipped') }}
     runs-on: ${{ matrix.target.runner }}
     timeout-minutes: 360
     permissions:
@@ -236,11 +380,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Download KDE 6.10 Stage 1 build cache
+      - name: Download KDE 6.10 Stage 2 build cache
         if: ${{ matrix.target.runtime == 'kde-6.10' }}
         uses: actions/download-artifact@v8
         with:
-          name: kde-6.10-stage1-cache-${{ matrix.target.arch }}
+          pattern: kde-6.10-stage2-cache-${{ matrix.target.arch }}-p*
+          merge-multiple: true
           path: .
 
       - name: Build and export runtime OSTree refs
@@ -305,9 +450,9 @@ jobs:
                 --out-repo "${WORK_ROOT}/repo"
               ;;
             kde-6.10)
-              STAGE1_CACHE_TAR="${PWD}/kde-6.10-stage1-cache-${TARGET_ARCH}.tar.zst"
-              if [ ! -f "${STAGE1_CACHE_TAR}" ]; then
-                echo "ERROR: Expected KDE 6.10 Stage 1 cache archive at ${STAGE1_CACHE_TAR}" >&2
+              STAGE2_CACHE_TAR="${PWD}/kde-6.10-stage2-cache-${TARGET_ARCH}.tar.zst"
+              if [ ! -f "${STAGE2_CACHE_TAR}" ] && [ ! -f "${STAGE2_CACHE_TAR}.part-00" ]; then
+                echo "ERROR: Expected KDE 6.10 Stage 2 cache archive at ${STAGE2_CACHE_TAR}(.part-00)" >&2
                 exit 1
               fi
               bash runtimes/scripts/build-kde-6.10.sh \
@@ -317,9 +462,9 @@ jobs:
                 --cache-dir "${WORK_ROOT}/fb-cache" \
                 --out-repo "${WORK_ROOT}/repo" \
                 --debug-out-repo "${WORK_ROOT}/repo-debug" \
-                --import-cache-tar "${STAGE1_CACHE_TAR}" \
+                --import-cache-tar "${STAGE2_CACHE_TAR}" \
                 "${SDK_FLAG}"
-              rm -f "${STAGE1_CACHE_TAR}"
+              rm -f "${STAGE2_CACHE_TAR}" "${STAGE2_CACHE_TAR}".part-*
               ;;
             *)
               echo "ERROR: Unsupported runtime target: ${TARGET_RUNTIME}" >&2

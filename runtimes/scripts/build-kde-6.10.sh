@@ -38,8 +38,8 @@ Options:
   --include-sdk               Export org.kde.Sdk, Locale, Docs, and Debug refs in addition to Platform/Locale (default)
   --no-sdk                    Export org.kde.Platform//6.10 and Locale refs only
   --keep-builddir             Preserve temporary staging repo and builddir after export
-  --stop-at <module>          Stop flatpak-builder before building <module> (skips repo export; for 2-stage CI)
-  --import-cache-tar <path>   Pre-populate <cache-dir> (cache/ + checksums/) from a stage-1 tar/tar.zst archive
+  --stop-at <module>          Stop flatpak-builder before building <module> (skips repo export; for multi-stage CI)
+  --import-cache-tar <path>   Pre-populate <cache-dir> (cache/ + checksums/) from a prior-stage tar/tar.zst (or <path>.part-* chunks)
   --export-cache-tar <path>   Archive <cache-dir> (cache/ + checksums/) to <path> (.tar.zst or .tar) after build
   -h, --help                  Show this help message
 EOF
@@ -184,7 +184,7 @@ echo "    Include SDK:      ${INCLUDE_SDK}"
 echo "    Build deps remote:${DEPS_REMOTE}"
 echo "    Cache dir:        ${CACHE_DIR}"
 if [[ -n "${STOP_AT}" ]]; then
-  echo "    Stop at module:   ${STOP_AT} (stage-1 mode; skipping OSTree export)"
+  echo "    Stop at module:   ${STOP_AT} (staged build mode; skipping OSTree export)"
 else
   echo "    Output repo:      ${OUT_REPO}"
   if [[ -n "${DEBUG_OUT_REPO}" ]]; then
@@ -283,26 +283,34 @@ if stop_at not in all_names:
 PY
 fi
 
-# 4. Prepare cache dir (optionally importing a stage-1 cache archive) and verify rofiles-fuse.
+# 4. Prepare cache dir (optionally importing a prior-stage cache archive or split chunks).
 rm -rf "${STAGE_REPO}" "${BUILDDIR}"
 mkdir -p "${CACHE_DIR}"
 
 if [[ -n "${IMPORT_CACHE_TAR}" ]]; then
-  if [[ ! -f "${IMPORT_CACHE_TAR}" ]]; then
-    echo "ERROR: --import-cache-tar file not found: ${IMPORT_CACHE_TAR}" >&2
+  IMPORT_PARTS=()
+  if [[ -f "${IMPORT_CACHE_TAR}" ]]; then
+    IMPORT_PARTS=("${IMPORT_CACHE_TAR}")
+  else
+    shopt -s nullglob
+    IMPORT_PARTS=("${IMPORT_CACHE_TAR}".part-*)
+    shopt -u nullglob
+  fi
+  if [[ "${#IMPORT_PARTS[@]}" -eq 0 ]]; then
+    echo "ERROR: --import-cache-tar file (or .part-* chunks) not found: ${IMPORT_CACHE_TAR}" >&2
     exit 1
   fi
-  echo "==> Importing flatpak-builder cache from ${IMPORT_CACHE_TAR} into ${CACHE_DIR}"
+  echo "==> Importing flatpak-builder cache from ${#IMPORT_PARTS[@]} archive file(s) matching ${IMPORT_CACHE_TAR} into ${CACHE_DIR}"
   rm -rf "${CACHE_DIR}/cache" "${CACHE_DIR}/checksums"
   case "${IMPORT_CACHE_TAR}" in
     *.tar.zst|*.zst)
-      tar -I "zstd -d" -C "${CACHE_DIR}" -xf "${IMPORT_CACHE_TAR}"
+      cat "${IMPORT_PARTS[@]}" | tar -I "zstd -d" -C "${CACHE_DIR}" -xf -
       ;;
     *.tar.gz|*.tgz)
-      tar -C "${CACHE_DIR}" -xzf "${IMPORT_CACHE_TAR}"
+      cat "${IMPORT_PARTS[@]}" | tar -C "${CACHE_DIR}" -xzf -
       ;;
     *)
-      tar -C "${CACHE_DIR}" -xf "${IMPORT_CACHE_TAR}"
+      cat "${IMPORT_PARTS[@]}" | tar -C "${CACHE_DIR}" -xf -
       ;;
   esac
   if [[ ! -f "${CACHE_DIR}/cache/config" ]]; then
@@ -329,243 +337,20 @@ if [[ -n "${IMPORT_CACHE_TAR}" ]]; then
   fi
 fi
 
-# In ghcr.io/flathub-infra/flatpak-github-actions:* containers, /app/bin/fusermount is a
-# flatpak-spawn --host wrapper intended for Flatpak sandboxes (which fails in Docker with
-# "Cannot spawn a message bus without a machine-id"), while /app/lib/libfuse.so.2 hardcodes
-# /app/bin/fusermount. When running as root in a privileged container with /dev/fuse, replace
-# that wrapper with a direct mount(2)/umount2(2) + SCM_RIGHTS fusermount shim so rofiles-fuse
-# works natively instead of falling back to --disable-rofiles-fuse (~100s wasted per module).
-install_direct_fusermount_shim() {
-  local target="/app/bin/fusermount"
-  if [[ "$(id -u)" -ne 0 ]]; then
-    return 0
-  fi
-  if [[ ! -e /dev/fuse ]]; then
-    echo "==> /dev/fuse missing; attempting mknod -m 666 /dev/fuse c 10 229"
-    mknod -m 666 /dev/fuse c 10 229 || true
-  fi
-  if [[ -f "${target}" ]] && grep -q 'flatpak-spawn' "${target}" 2>/dev/null && [[ -w "${target}" ]]; then
-    echo "==> Replacing flatpak-spawn wrapper ${target} with direct mount(2) fusermount shim"
-    cat > "${target}" <<'PYEOF'
-#!/usr/bin/env python3
-"""Minimal root fusermount shim using mount(2)/umount2(2) and SCM_RIGHTS over _FUSE_COMMFD."""
-import array
-import ctypes
-import errno
-import os
-import socket
-import stat
-import sys
-import time
-
-libc = ctypes.CDLL("libc.so.6", use_errno=True)
-libc.mount.argtypes = [
-    ctypes.c_char_p,
-    ctypes.c_char_p,
-    ctypes.c_char_p,
-    ctypes.c_ulong,
-    ctypes.c_char_p,
-]
-libc.mount.restype = ctypes.c_int
-libc.umount2.argtypes = [ctypes.c_char_p, ctypes.c_int]
-libc.umount2.restype = ctypes.c_int
-
-unmount = False
-lazy = False
-quiet = False
-opts = []
-pos = []
-args = sys.argv[1:]
-i = 0
-while i < len(args):
-    a = args[i]
-    if a == "--":
-        pos.extend(args[i + 1 :])
-        break
-    elif a == "-o":
-        if i + 1 >= len(args):
-            print("fusermount: missing argument for -o", file=sys.stderr)
-            sys.exit(1)
-        i += 1
-        opts.append(args[i])
-    elif a.startswith("-o") and len(a) > 2:
-        opts.append(a[2:])
-    elif a.startswith("-") and not a.startswith("--"):
-        if "u" in a:
-            unmount = True
-        if "z" in a:
-            lazy = True
-        if "q" in a:
-            quiet = True
-    else:
-        pos.append(a)
-    i += 1
-
-if not pos:
-    print("fusermount: missing mountpoint argument", file=sys.stderr)
-    sys.exit(1)
-
-mnt = pos[-1]
-
-if unmount:
-    MNT_DETACH = 2
-    flags = MNT_DETACH if lazy else 0
-    for attempt in range(5):
-        rc = libc.umount2(mnt.encode(), flags)
-        if rc == 0:
-            sys.exit(0)
-        err = ctypes.get_errno()
-        if err == errno.EBUSY and attempt < 4:
-            time.sleep(0.1)
-            continue
-        if not quiet:
-            print(f"fusermount: umount2({mnt}) failed: {os.strerror(err)}", file=sys.stderr)
-        sys.exit(1)
-
-commfd_str = os.environ.get("_FUSE_COMMFD")
-if not commfd_str:
-    print("fusermount: _FUSE_COMMFD is not set", file=sys.stderr)
-    sys.exit(1)
-
-commfd = int(commfd_str)
-try:
-    fuse_fd = os.open("/dev/fuse", os.O_RDWR)
-except OSError as exc:
-    print(f"fusermount: failed to open /dev/fuse: {exc}", file=sys.stderr)
-    sys.exit(1)
-
-st = os.stat(mnt)
-rootmode = stat.S_IFMT(st.st_mode)
-
-MS_RDONLY = 1
-MS_NOSUID = 2
-MS_NODEV = 4
-MS_NOEXEC = 8
-MS_SYNCHRONOUS = 16
-MS_DIRSYNC = 128
-MS_NOATIME = 1024
-MS_RELATIME = 1 << 21
-
-mflags = MS_NOSUID | MS_NODEV
-fsname = "fuse"
-subtype = ""
-extra_opts = []
-
-for group in opts:
-    for item in group.split(","):
-        if not item:
-            continue
-        if item == "ro":
-            mflags |= MS_RDONLY
-        elif item == "rw":
-            mflags &= ~MS_RDONLY
-        elif item == "nosuid":
-            mflags |= MS_NOSUID
-        elif item == "suid":
-            mflags &= ~MS_NOSUID
-        elif item == "nodev":
-            mflags |= MS_NODEV
-        elif item == "dev":
-            mflags &= ~MS_NODEV
-        elif item == "noexec":
-            mflags |= MS_NOEXEC
-        elif item == "exec":
-            mflags &= ~MS_NOEXEC
-        elif item == "sync":
-            mflags |= MS_SYNCHRONOUS
-        elif item == "dirsync":
-            mflags |= MS_DIRSYNC
-        elif item == "noatime":
-            mflags |= MS_NOATIME
-        elif item == "relatime":
-            mflags |= MS_RELATIME
-        elif item.startswith("fsname="):
-            fsname = item.split("=", 1)[1]
-        elif item.startswith("subtype="):
-            subtype = item.split("=", 1)[1]
-        elif item in ("nonempty", "auto_unmount", "large_read"):
-            pass
-        else:
-            extra_opts.append(item)
-
-fstype = f"fuse.{subtype}" if subtype else "fuse"
-data_parts = [
-    f"fd={fuse_fd}",
-    f"rootmode={rootmode:o}",
-    f"user_id={os.getuid()}",
-    f"group_id={os.getgid()}",
-] + extra_opts
-data = ",".join(data_parts)
-
-rc = libc.mount(fsname.encode(), mnt.encode(), fstype.encode(), mflags, data.encode())
-if rc != 0:
-    err = ctypes.get_errno()
-    print(
-        f"fusermount: mount({fsname}, {mnt}, {fstype}, 0x{mflags:x}, {data}) failed: {os.strerror(err)}",
-        file=sys.stderr,
-    )
-    os.close(fuse_fd)
-    sys.exit(1)
-
-sock = socket.fromfd(commfd, socket.AF_UNIX, socket.SOCK_STREAM)
-try:
-    sock.sendmsg([b"\x00"], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", [fuse_fd]))])
-finally:
-    sock.close()
-    os.close(fuse_fd)
-PYEOF
-    chmod 0755 "${target}"
-    if ! command -v fusermount3 >/dev/null 2>&1 && [[ -w /app/bin ]]; then
-      ln -sf "${target}" /app/bin/fusermount3
-    fi
-  fi
-}
-
-install_direct_fusermount_shim
-
-# Prefer rofiles-fuse whenever FUSE works in this container: without it, flatpak-builder
-# scans and re-hashes the entire growing /usr tree (~90k files) twice per module
-# (~90-115s x ~119 modules = ~2-3.7 hours of pure wasted I/O overhead).
-ROFILES_FLAG=()
-FUSE_PROBE_SRC="${WORKDIR}/.fuse-probe-src"
-FUSE_PROBE_MNT="${WORKDIR}/.fuse-probe-mnt"
-rm -rf "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
-mkdir -p "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
-ROFILES_OK=0
-if ! command -v rofiles-fuse >/dev/null 2>&1; then
-  echo "==> WARNING: rofiles-fuse binary not found in PATH (${PATH}); falling back to --disable-rofiles-fuse" >&2
-else
-  ROFILES_PROBE_OUT=""
-  if ROFILES_PROBE_OUT="$(rofiles-fuse "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}" 2>&1)"; then
-    UNMOUNT_OUT=""
-    if UNMOUNT_OUT="$(fusermount -u "${FUSE_PROBE_MNT}" 2>&1)" \
-      || UNMOUNT_OUT="$(fusermount3 -u "${FUSE_PROBE_MNT}" 2>&1)" \
-      || UNMOUNT_OUT="$(umount "${FUSE_PROBE_MNT}" 2>&1)"; then
-      ROFILES_OK=1
-      echo "==> rofiles-fuse enabled (verified mount + unmount in ${WORKDIR}; fast O(changed files) stage commits)"
-    else
-      echo "==> WARNING: rofiles-fuse mounted but unmount failed (${UNMOUNT_OUT}); falling back to --disable-rofiles-fuse" >&2
-    fi
-  else
-    echo "==> WARNING: rofiles-fuse probe failed in ${WORKDIR}:" >&2
-    echo "    rofiles-fuse: $(command -v rofiles-fuse)" >&2
-    echo "    fusermount:   $(command -v fusermount || echo missing)" >&2
-    echo "    /dev/fuse:    $(ls -la /dev/fuse 2>&1 || true)" >&2
-    echo "    probe output: ${ROFILES_PROBE_OUT}" >&2
-    echo "==> Falling back to --disable-rofiles-fuse" >&2
-  fi
-fi
-if [[ "${ROFILES_OK}" -eq 0 ]]; then
-  ROFILES_FLAG=(--disable-rofiles-fuse)
-fi
-rm -rf "${FUSE_PROBE_SRC}" "${FUSE_PROBE_MNT}"
+# Always pass --disable-rofiles-fuse, matching upstream flatpak-kde-runtime/.gitlab-ci.yml:
+# org.kde.Sdk.json.in runs /usr/libexec/freedesktop-post.sh in cleanup-commands, which
+# chmods /etc/pki/ca-trust/extracted/*/README (hardlinked from org.freedesktop.Sdk//25.08)
+# and fails with EROFS under rofiles-fuse. Per-module stage-commit time (~98-114s) is also
+# identical with or without rofiles-fuse on this ~90k-file tree.
+ROFILES_FLAG=(--disable-rofiles-fuse)
+echo "==> Using --disable-rofiles-fuse (matches upstream KDE CI; required for cleanup-commands)"
 
 SUBJECT="Flatport KDE 6.10 runtime (${ACTUAL_COMMIT})"
 
 FB_EXTRA_ARGS=()
 if [[ -n "${STOP_AT}" ]]; then
   FB_EXTRA_ARGS+=(--stop-at="${STOP_AT}")
-  echo "==> Running flatpak-builder Stage 1 for org.kde.Sdk//6.10 (${ARCH}, --stop-at=${STOP_AT})"
+  echo "==> Running staged flatpak-builder for org.kde.Sdk//6.10 (${ARCH}, --stop-at=${STOP_AT})"
 else
   mkdir -p "${STAGE_REPO}"
   ostree --repo="${STAGE_REPO}" init --mode=archive-z2
@@ -619,7 +404,7 @@ if [[ -n "${EXPORT_CACHE_TAR}" ]]; then
 fi
 
 if [[ -n "${STOP_AT}" ]]; then
-  echo "==> Stage 1 complete (stopped before module '${STOP_AT}'); skipping final OSTree repo export."
+  echo "==> Staged build complete (stopped before module '${STOP_AT}'); skipping final OSTree repo export."
   exit 0
 fi
 
