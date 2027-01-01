@@ -1,0 +1,37 @@
+{
+  "id": "io.github.frandavid100.stem",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.frandavid100.stem.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with strict privacy: completely offline with no network access, only touching the spreadsheets you choose to open, and updating automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit starkem Datenschutz: komplett offline ohne Netzwerkzugriff, greift nur auf ausgewählte Tabellen zu und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con privacidad estricta: completamente sin conexión y sin acceso a la red, solo accede a las hojas que elijas abrir y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec une confidentialité stricte : entièrement hors ligne sans accès réseau, n'accède qu'aux classeurs ouverts et se met à jour automatiquement.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、厳格なプライバシー保護を備えています。ネットワーク権限なしの完全オフラインで、選んだスプレッドシートのみにアクセスし、自動で最新に保たれます。",
+      "ko": "Intel·AMD·ARM 컴퓨터용으로 소스에서 빌드되었으며 강력한 개인정보 보호를 제공합니다. 네트워크 접근 없이 완전히 오프라인으로 동작하며, 선택한 스프레드시트에만 접근하고 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，提供严格隐私保护：无网络权限、全程离线运行，仅访问你选择打开的表格文件，并随系统自动更新。"
+    }
+  }
+}

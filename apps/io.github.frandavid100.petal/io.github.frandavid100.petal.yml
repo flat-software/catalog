@@ -1,0 +1,87 @@
+app-id: io.github.frandavid100.petal
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: petal
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/petal/cargo
+    CARGO_NET_OFFLINE: "true"
+    CARGO_PROFILE_RELEASE_LTO: "thin"
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    CARGO_PROFILE_RELEASE_DEBUG: "0"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: petal
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked --offline --bin petal
+      - install -Dm755 target/release/petal /app/libexec/petal
+      - install -Dm755 petal.sh /app/bin/petal
+      - install -Dm644 io.github.frandavid100.petal.desktop /app/share/applications/io.github.frandavid100.petal.desktop
+      - install -Dm644 io.github.frandavid100.petal.metainfo.xml /app/share/metainfo/io.github.frandavid100.petal.metainfo.xml
+      - install -Dm644 -t /app/share/icons/hicolor/scalable/actions data/icons/hicolor/scalable/actions/*.svg
+      - install -Dm644 data/icons/hicolor/symbolic/apps/io.github.frandavid100.petal-symbolic.svg /app/share/icons/hicolor/symbolic/apps/io.github.frandavid100.petal-symbolic.svg
+      - rm -f /app/share/icons/hicolor/scalable/apps/io.github.frandavid100.petal.svg
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.frandavid100.petal.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.frandavid100.petal.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/io.github.frandavid100.petal-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/io.github.frandavid100.petal-dark.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - install -Dm644 -t /app/share/hunspell data/dictionaries/*.aff data/dictionaries/*.dic
+      - install -Dm644 LICENSE /app/share/licenses/io.github.frandavid100.petal/LICENSE
+      - install -Dm644 vendor/craft-pptx/LICENSE-MIT /app/share/licenses/io.github.frandavid100.petal/craft-pptx-MIT.txt
+      - install -Dm644 vendor/craft-pptx/LICENSE-APACHE /app/share/licenses/io.github.frandavid100.petal/craft-pptx-APACHE.txt
+      - install -Dm644 -t /app/share/licenses/io.github.frandavid100.petal/dictionaries data/dictionaries/*.md data/dictionaries/*.txt data/dictionaries/SHA256SUMS
+      - test -x /app/bin/petal && test -x /app/libexec/petal
+    sources:
+      - type: archive
+        url: https://github.com/frandavid100/petal/archive/refs/tags/v0.1.0-beta.5.tar.gz
+        sha256: 4ebc7d1ebfed9f2785bd8a6d72ad08f75980651df067380dded04e32de5597ae
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/frandavid100/petal/releases
+          is-main-source: true
+          version-query: '[.[] | select(.draft == false and (.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+(?:-(?:alpha|beta|rc)\\.[0-9]+)?$")))] | .[0].tag_name | ltrimstr("v")'
+          url-query: '"https://github.com/frandavid100/petal/archive/refs/tags/v" + $version + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: petal.sh
+      - type: file
+        path: io.github.frandavid100.petal.desktop
+      - type: file
+        path: io.github.frandavid100.petal.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

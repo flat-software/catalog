@@ -1,0 +1,63 @@
+app-id: io.github.frandavid100.stem
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: stem
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/stem/cargo
+    CARGO_NET_OFFLINE: "true"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: stem
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked --offline
+      - install -Dm755 target/release/stem /app/libexec/stem
+      - install -Dm755 stem.sh /app/bin/stem
+      - install -Dm644 io.github.frandavid100.stem.desktop /app/share/applications/io.github.frandavid100.stem.desktop
+      - install -Dm644 io.github.frandavid100.stem.metainfo.xml /app/share/metainfo/io.github.frandavid100.stem.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/io.github.frandavid100.stem/LICENSE
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.frandavid100.stem.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.frandavid100.stem.png
+      - install -Dm644 icons/io.github.frandavid100.stem-symbolic.svg /app/share/icons/hicolor/symbolic/apps/io.github.frandavid100.stem-symbolic.svg
+      - install -d /app/share/icons/hicolor/scalable/actions
+      - install -m644 data/icons/hicolor/scalable/actions/*.svg /app/share/icons/hicolor/scalable/actions/
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/frandavid100/stem/archive/refs/tags/v0.1.0-beta.1.tar.gz
+        sha256: 84d65b213a42ac4a283d8a089a24eb9e2adf6b2aac27809854a0892bd0147921
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/frandavid100/stem/releases
+          version-query: '[.[] | select(.tag_name | test("-(macos|windows)") | not)][0].tag_name | ltrimstr("v")'
+          url-query: '"https://github.com/frandavid100/stem/archive/refs/tags/" + ([.[] | select(.tag_name | test("-(macos|windows)") | not)][0].tag_name) + ".tar.gz"'
+          is-main-source: true
+      - cargo-sources.json
+      - type: file
+        path: stem.sh
+      - type: file
+        path: io.github.frandavid100.stem.desktop
+      - type: file
+        path: io.github.frandavid100.stem.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

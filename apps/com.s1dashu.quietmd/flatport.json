@@ -1,0 +1,36 @@
+{
+  "id": "com.s1dashu.quietmd",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.s1dashu.quietmd.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-home.png",
+      "screenshots/02-editor.png",
+      "screenshots/03-board.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays, automatic updates, isolated credential storage, and privacy that only opens the folders you choose.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit scharfer Skalierung auf modernen Bildschirmen, automatischen Updates, isolierter Zugangsdatenspeicherung und Datenschutz, der nur von dir gewählte Ordner öffnet.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas, actualizaciones automáticas, almacenamiento aislado de credenciales y privacidad que solo accede a las carpetas que eliges.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes, des mises à jour automatiques, un stockage isolé des identifiants et une confidentialité qui n'ouvre que les dossiers choisis.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、モダンなディスプレイでの鮮明な表示、自動アップデート、独立した認証情報の保護、選択したフォルダのみを開くプライバシー設計を備えています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 최신 디스플레이의 선명한 스케일링, 자동 업데이트, 격리된 자격 증명 저장, 사용자가 선택한 폴더만 여는 개인정보 보호를 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代显示器的清晰缩放、自动更新与隔离的凭据存储，且仅访问你主动选择的文件夹。"
+    }
+  }
+}

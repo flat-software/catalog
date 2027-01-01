@@ -1,0 +1,87 @@
+app-id: com.s1dashu.quietmd
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: quiet-md
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=GDK_BACKEND=wayland
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: quiet
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/quiet/cargo
+        CARGO_NET_OFFLINE: "true"
+    build-commands:
+      - cargo build --release --locked --offline --bin quiet_md
+      - cargo build --release --locked --offline --package quiet_cli --bin quiet
+      - install -Dm755 target/release/quiet_md /app/libexec/quiet_md
+      - install -Dm755 target/release/quiet /app/libexec/quiet
+      - install -Dm755 quiet-md.sh /app/bin/quiet-md
+      - install -Dm755 quiet-cli.sh /app/bin/quiet
+      - install -Dm644 com.s1dashu.quietmd.desktop /app/share/applications/com.s1dashu.quietmd.desktop
+      - install -Dm644 com.s1dashu.quietmd.metainfo.xml /app/share/metainfo/com.s1dashu.quietmd.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.s1dashu.quietmd.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.s1dashu.quietmd.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - install -Dm644 LICENSE /app/share/licenses/com.s1dashu.quietmd/LICENSE
+      - install -Dm644 THIRD_PARTY.md /app/share/licenses/com.s1dashu.quietmd/THIRD_PARTY.md
+    sources:
+      - type: archive
+        url: https://github.com/s1dashu/quiet-md/archive/refs/tags/v0.2.20.tar.gz
+        sha256: c6915e457bd8c413294a52a03d40354cf32204dd1366cb8538f57ed5f21521a8
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/s1dashu/quiet-md/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/s1dashu/quiet-md/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          is-main-source: true
+      - cargo-sources.json
+      - type: file
+        path: quiet-md.sh
+      - type: file
+        path: quiet-cli.sh
+      - type: file
+        path: com.s1dashu.quietmd.desktop
+      - type: file
+        path: com.s1dashu.quietmd.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

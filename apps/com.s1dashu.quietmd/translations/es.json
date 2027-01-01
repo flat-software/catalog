@@ -1,0 +1,36 @@
+{
+  "summary": "Notas Markdown y pizarras rápidas y locales guardadas como archivos simples",
+  "description": [
+    "Quiet es una app rápida de notas locales que guarda cada carpeta como un directorio real en tu disco y cada nota como un archivo Markdown o documento enriquecido que te pertenece. Abre carpetas existentes en su ubicación original, organiza proyectos con carpetas anidadas, notas fijadas y vistas de tarjetas, e importa bibliotecas de Obsidian, Logseq, Typora, iA Writer o SiYuan sin encerrar tus textos en una base de datos propietaria.",
+    "Escribe con fluidez incluso en documentos de un millón de caracteres gracias a atajos Markdown, enlaces wiki y retroenlaces, tablas con celdas combinadas, bloques de código con resaltado de sintaxis, fórmulas LaTeX, historial de versiones y modos Enfoque o Máquina de escribir. Dibuja diagramas y mapas mentales en pizarras integradas compatibles con Excalidraw dentro de cualquier nota o como archivos independientes, y lee, anota o firma archivos PDF junto a tus notas.",
+    "Trabaja completamente sin conexión ni cuenta, o activa la sincronización opcional mediante Quiet o tu propio servidor. Quiet también incluye una herramienta de línea de comandos para que scripts y asistentes de IA lean, busquen y editen tus carpetas de notas de forma segura junto a ti."
+  ],
+  "captions": [
+    "Explora carpetas reales en disco como pilas visuales de tarjetas de notas",
+    "Redacta notas extensas con formato Markdown, ilustraciones y fórmulas LaTeX",
+    "Dibuja diagramas, notas adhesivas y paneles visuales en pizarras integradas"
+  ],
+  "releases": {
+    "0.2.20": [
+      "• Escribe [[ para buscar páginas, enlazar directamente a encabezados o crear una nota al instante, con enlaces wiki ahora incluidos en los retroenlaces y actualizados al mover páginas.",
+      "• Escribir ya no se detiene esperando guardados en segundo plano en discos lentos, y editar una línea o celda de tabla en Markdown conserva intacto el formato del resto del archivo.",
+      "• Se añadió numeración automática opcional de encabezados en Apariencia, estilos de tabla personalizables en los temas de documento y apertura directa de páginas HTML y pizarras Excalidraw.",
+      "• Las imágenes siguen visibles al renombrar una carpeta superior, la limpieza de archivos sin usar comprueba antes el historial y las pizarras, y la exportación a PDF verifica que los archivos queden completos."
+    ],
+    "0.2.19": [
+      "• Los enlaces relativos a imágenes en Markdown ahora buscan en la carpeta de recursos de la biblioteca cuando mueves una nota a otra profundidad de carpeta.",
+      "• Las carpetas que solo contienen directorios ocultos de adjuntos siguen visibles tras mover su última nota, y las carpetas restauradas pueden volver a eliminarse sin problemas.",
+      "• Navegar hacia atrás y adelante ahora alterna entre pestañas fijadas sin reemplazar su contenido, y pegar en tablas avisa antes de sobrescribir celdas combinadas."
+    ],
+    "0.2.18": [
+      "• Se añadió lectura, búsqueda de texto, resaltado, comentarios, rellenado de formularios, firmas y reordenación de páginas PDF directamente dentro de tus carpetas.",
+      "• Edita archivos de código y texto plano en su sitio con resaltado de sintaxis, números de línea, plegado de código y conservación de la codificación original.",
+      "• Se añadieron carpetas de tarjetas para ver notas Markdown en cuadrícula o mosaico, galerías de fotos para carpetas solo de imágenes y portadas personalizadas de carpeta."
+    ],
+    "0.2.17": [
+      "• Se añadió un diseño opcional de tres columnas que muestra carpetas, extractos de notas y el documento activo lado a lado.",
+      "• Mejor pegado de múltiples imágenes web, reproducción de GIF en caché, manejo de celdas en tablas Markdown e importación de enlaces desde SiYuan.",
+      "• Las exportaciones a PDF en Linux conservan enlaces clicables para texto coincidente y manejan con mayor fiabilidad imágenes grandes o recortadas."
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "summary": "Notes Markdown et tableaux blancs rapides et locaux enregistrés en simples fichiers",
+  "description": [
+    "Quiet est une application de prise de notes rapide et locale qui conserve chaque dossier sous forme de répertoire réel sur votre disque et chaque note en simple fichier Markdown ou document enrichi qui vous appartient. Ouvrez vos dossiers existants sur place, organisez vos projets avec des sous-dossiers, des notes épinglées et des grilles de cartes, et importez vos bibliothèques Obsidian, Logseq, Typora, iA Writer ou SiYuan sans enfermer vos textes dans une base propriétaire.",
+    "Écrivez avec fluidité même dans des documents d'un million de caractères grâce aux raccourcis Markdown, liens wiki et rétroliens, tableaux à cellules fusionnées, blocs de code colorés, équations LaTeX, historique des versions et modes Concentration ou Machine à écrire. Esquissez schémas et cartes mentales sur des tableaux blancs intégrés compatibles Excalidraw dans vos notes ou en fichiers dédiés, et lisez, annotez ou signez des PDF aux côtés de vos notes.",
+    "Travaillez entièrement hors ligne sans compte, ou activez la synchronisation facultative via Quiet ou votre propre serveur. Quiet inclut également un outil en ligne de commande permettant aux scripts et assistants IA de lire, rechercher et modifier vos dossiers de notes en toute sécurité avec vous."
+  ],
+  "captions": [
+    "Parcourez de vrais dossiers sur le disque sous forme de piles visuelles de cartes",
+    "Rédigez de longues notes avec mise en forme Markdown, illustrations et formules LaTeX",
+    "Esquissez schémas, pense-bêtes et planches d'images sur des tableaux blancs intégrés"
+  ],
+  "releases": {
+    "0.2.20": [
+      "• Tapez [[ pour rechercher vos pages, lier directement un titre ou créer une note sur le champ. Les liens wiki apparaissent désormais dans les rétroliens et suivent les déplacements de pages.",
+      "• La saisie n'attend plus l'enregistrement en arrière-plan sur les disques lents, et la modification d'une ligne Markdown ou d'une cellule de tableau préserve intacte la mise en forme du reste du fichier.",
+      "• Ajout de la numérotation automatique facultative des titres dans Apparence, des styles de tableaux personnalisables dans les thèmes et de l'ouverture directe des pages HTML et tableaux Excalidraw.",
+      "• Les images restent visibles après le renommage d'un dossier parent, le nettoyage des fichiers inutilisés vérifie d'abord l'historique et les tableaux blancs, et l'export PDF vérifie l'intégrité des fichiers."
+    ],
+    "0.2.19": [
+      "• Les liens relatifs vers des images Markdown se replient désormais sur le dossier de ressources de la bibliothèque lorsqu'une note change de niveau de dossier.",
+      "• Les dossiers ne contenant plus que des répertoires de pièces jointes cachés restent visibles après le déplacement de la dernière note, et les dossiers restaurés peuvent être supprimés à nouveau.",
+      "• La navigation Précédent et Suivant bascule entre les onglets épinglés sans remplacer leur contenu, et le collage dans un tableau avertit avant d'écrire sur des cellules fusionnées."
+    ],
+    "0.2.18": [
+      "• Ajout de la lecture PDF intégrée avec recherche de texte, surlignage, commentaires, remplissage de formulaires, signatures et réorganisation des pages directement dans vos dossiers.",
+      "• Modifiez vos fichiers de code et de texte brut sur place avec coloration syntaxique, numéros de ligne, pliage du code et respect de l'encodage d'origine.",
+      "• Ajout des dossiers de cartes pour parcourir les notes Markdown en grille ou mosaïque, des galeries photo pour les dossiers d'images et des couvertures de dossiers personnalisées."
+    ],
+    "0.2.17": [
+      "• Ajout d'une disposition facultative à trois colonnes affichant côte à côte les dossiers, les extraits de notes et le document actif.",
+      "• Amélioration du collage simultané de plusieurs images web, de la lecture des GIF en cache, des tableaux Markdown et de l'importation des liens SiYuan.",
+      "• Les exports PDF sous Linux conservent les liens cliquables pour le texte correspondant et gèrent plus fidèlement les images grandes ou recadrées."
+    ]
+  }
+}

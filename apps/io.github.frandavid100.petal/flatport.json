@@ -1,0 +1,37 @@
+{
+  "id": "io.github.frandavid100.petal",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.frandavid100.petal.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-slides.png",
+      "screenshots/02-table-menu.png",
+      "screenshots/03-pictures-layout.png",
+      "screenshots/04-presentation-mode.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Works completely offline and only accesses the presentations and images you choose to open.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit scharfer Darstellung auf modernen Bildschirmen und automatischen Updates. Arbeitet vollständig offline und greift nur auf Präsentationen und Bilder zu, die du selbst öffnest.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas y actualizaciones automáticas. Funciona por completo sin conexión y solo accede a las presentaciones e imágenes que decides abrir.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques. Fonctionne entièrement hors ligne et accède uniquement aux présentations et images que vous choisissez d'ouvrir.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、モダンなディスプレイでの鮮明な表示と自動アップデートに対応しています。完全にオフラインで動作し、開くことを選んだプレゼンテーションや画像のみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 최신 디스플레이의 선명한 배율과 자동 업데이트를 지원합니다. 완전히 오프라인으로 동작하며 직접 열어 선택한 프레젠테이션과 이미지만 접근합니다.",
+      "zh-Hans": "面向 Intel、AMD 和 ARM 电脑从源码构建，支持现代显示器的清晰缩放与自动更新。完全离线运行，仅访问你主动选择打开的演示文稿和图片。"
+    }
+  }
+}

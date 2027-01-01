@@ -1,0 +1,36 @@
+{
+  "summary": "Schnelle, lokale Markdown-Notizen und Whiteboards als einfache Dateien",
+  "description": [
+    "Quiet ist eine schnelle, lokale Notiz-App, die jeden Ordner als echtes Verzeichnis auf deinem Computer und jede Notiz als einfache Markdown- oder formatierte Datei speichert. Öffne bestehende Ordner direkt vor Ort, strukturiere Projekte mit Unterordnern, angehefteten Notizen und Kartenansichten und importiere Bibliotheken aus Obsidian, Logseq, Typora, iA Writer oder SiYuan ohne proprietäre Datenbank.",
+    "Schreibe selbst in Dokumenten mit einer Million Zeichen flüssig mit Markdown-Kurzbefehlen, Wikilinks und Rückverweisen, Tabellen mit verbundenen Zellen, Codeblöcken mit Syntaxhervorhebung, LaTeX-Formeln, Versionsverlauf sowie Fokus- und Schreibmaschinenmodus. Skizziere Diagramme und Mindmaps auf integrierten Excalidraw-kompatiblen Whiteboards direkt in Notizen oder als eigene Dateien und lies, kommentiere oder unterschreibe PDFs neben deinen Notizen.",
+    "Arbeite vollständig offline ohne Konto oder aktiviere auf Wunsch die Synchronisierung über Quiet oder deinen eigenen Server. Ein integriertes Kommandozeilenwerkzeug ermöglicht es Skripten und KI-Assistenten, deine Notizordner sicher gemeinsam mit dir zu lesen, zu durchsuchen und zu bearbeiten."
+  ],
+  "captions": [
+    "Echte Ordner auf der Festplatte als übersichtliche Notizkarten-Stapel durchsuchen",
+    "Ausführliche Notizen mit Markdown-Formatierung, Abbildungen und LaTeX-Mathematik schreiben",
+    "Diagramme, Haftnotizen und Bildsammlungen auf integrierten Whiteboards skizzieren"
+  ],
+  "releases": {
+    "0.2.20": [
+      "• Tippe [[, um Seiten zu suchen, direkt auf Überschriften zu verlinken oder sofort eine neue Notiz anzulegen. Wikilinks erscheinen jetzt auch in den Rückverweisen und werden beim Verschieben von Seiten aktualisiert.",
+      "• Das Tippen wird auf langsameren Laufwerken nicht mehr durch Speichern im Hintergrund verzögert, und beim Bearbeiten einzelner Markdown-Zeilen oder Tabellenzellen bleibt die Formatierung im restlichen Dokument unverändert.",
+      "• Optionale automatische Überschriftennummerierung in den Darstellungseinstellungen, anpassbare Tabellenstile in Dokumentthemen sowie direktes Öffnen von HTML-Seiten und Excalidraw-Boards hinzugefügt.",
+      "• Bilder bleiben nach dem Umbenennen eines übergeordneten Ordners verknüpft, das Aufräumen ungenutzter Dateien prüft zuvor Verlauf und Boards, und der PDF-Export prüft fertiggestellte Dateien zuverlässig."
+    ],
+    "0.2.19": [
+      "• Relative Markdown-Bildlinks greifen jetzt auf den Asset-Ordner der Bibliothek zurück, wenn eine Notiz in eine andere Ordnerebene verschoben wurde.",
+      "• Ordner mit ausschließlich versteckten Anhangsverzeichnissen bleiben nach dem Verschieben der letzten Notiz sichtbar, und wiederhergestellte Ordner lassen sich wieder sauber löschen.",
+      "• Vor- und Zurück-Navigation wechselt jetzt zwischen angehefteten Tabs, ohne deren Inhalt zu ersetzen, und beim Einfügen in Tabellen erscheint vor dem Überschreiben verbundener Zellen eine Warnung."
+    ],
+    "0.2.18": [
+      "• Integriertes Lesen, Durchsuchen, Hervorheben, Kommentieren, Ausfüllen von Formularen, Unterschreiben und Neuordnen von PDF-Seiten direkt in deinen Ordnern hinzugefügt.",
+      "• Bearbeite Code- und reine Textdateien direkt vor Ort mit Syntaxhervorhebung, Zeilennummern, Codefaltung und beibehaltener Zeichenkodierung.",
+      "• Kartenordner für Markdown-Notizen in Raster- oder Masonry-Ansicht, Fotogalerien für reine Bildordner sowie individuelle Ordnercover hinzugefügt."
+    ],
+    "0.2.17": [
+      "• Optionale dreispaltige Ansicht hinzugefügt, die Ordner, Notizvorschauen und das aktive Dokument nebeneinander zeigt.",
+      "• Verbessertes Einfügen mehrerer Webbilder, flüssigere Wiedergabe zwischengespeicherter GIFs, präzisere Markdown-Tabellenzellen und zuverlässigerer SiYuan-Link-Import.",
+      "• PDF-Exporte unter Linux behalten klickbare Links für eindeutig zugeordneten Linktext und verarbeiten große oder zugeschnittene Bilder zuverlässiger."
+    ]
+  }
+}

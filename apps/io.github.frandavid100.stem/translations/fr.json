@@ -1,0 +1,22 @@
+{
+  "summary": "Tableur GNOME natif pour vos classeurs Excel",
+  "description": [
+    "Stem est un tableur GNOME natif et épuré conçu pour préserver fidèlement vos classeurs Excel. Ouvrez et enregistrez directement les fichiers XLSX, XLSM, CSV et TSV, ou ouvrez des classeurs XLS, ODS, OTS et XLSB pour en exporter une copie sans perdre la mise en forme, les graphiques ni la mise en page.",
+    "Rédigez des formules en anglais ou en espagnol avec surlignage en direct des plages de cellules, utilisez tableaux, filtres, mises en forme conditionnelles, graphiques, notes et liens, parcourez vos feuilles via des miniatures latérales, comparez deux versions côte à côte, protégez vos fichiers par mot de passe, récupérez le travail non enregistré et exportez proprement en PDF."
+  ],
+  "captions": [
+    "Modifiez des classeurs Excel avec miniatures de feuilles, tableaux stylés et graphiques",
+    "Écrivez des formules avec surlignage coloré en direct des plages de cellules",
+    "Créez des graphiques et changez leur type directement sur la feuille",
+    "Comparez un classeur à une version précédente dans le panneau de révision"
+  ],
+  "releases": {
+    "0.1.0-beta.1": [
+      "Première version bêta avec préservation complète des graphiques, barres d'erreur et forte réduction de la mémoire sur les grands classeurs.",
+      "• La modification d'un graphique existant conserve désormais les limites d'axes, étiquettes, polices, réglages 3D et barres d'erreur non modifiés à l'enregistrement.",
+      "• Ajout des barres d'erreur sur les graphiques (erreur type, écart type, pourcentage, valeur fixe ou plages de cellules) et placement des équations de tendance près de leur courbe.",
+      "• Correction de l'import CSV qui transformait des codes alphanumériques comme 00A en heures, et résolution d'un plantage lors de la comparaison de classeurs.",
+      "• Réduction importante de la mémoire lors de l'édition de très grandes feuilles et ouverture accélérée des classeurs contenant de nombreuses formules GETPIVOTDATA."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "summary": "Editor nativo de hojas de cálculo de Excel para GNOME",
+  "description": [
+    "Stem es una aplicación nativa y sencilla de hojas de cálculo para GNOME diseñada para conservar la fidelidad de tus libros de Excel. Abre y guarda archivos XLSX, XLSM, CSV y TSV directamente, o abre libros XLS, ODS, OTS y XLSB para exportar copias sin perder el formato, los gráficos ni el diseño.",
+    "Escribe fórmulas en español o en inglés con resaltado de celdas en tiempo real, trabaja con tablas, filtros, formatos condicionales, gráficos, notas y enlaces, navega entre hojas con miniaturas en el panel lateral, compara versiones de un libro lado a lado, protege archivos con contraseña, recupera cambios sin guardar y exporta limpiamente a PDF."
+  ],
+  "captions": [
+    "Edita libros de Excel con miniaturas de cada hoja, tablas con estilo y gráficos",
+    "Escribe fórmulas con resaltado por colores de los rangos de celdas usados",
+    "Crea gráficos y cambia su tipo directamente sobre la hoja",
+    "Compara un libro con una versión anterior en el panel de revisión"
+  ],
+  "releases": {
+    "0.1.0-beta.1": [
+      "Primera versión beta con conservación completa de gráficos al editarlos, barras de error y mejoras importantes de memoria en libros grandes.",
+      "• Al editar gráficos existentes ahora se conservan los límites de ejes, etiquetas, fuentes, ajustes 3D y barras de error que no hayas modificado.",
+      "• Se añadieron barras de error en gráficos (error estándar, desviación estándar, porcentaje, valor fijo o rangos de celdas) y las ecuaciones de líneas de tendencia se muestran junto a su línea.",
+      "• Se corrigió la importación CSV que convertía códigos alfanuméricos como 00A en horas y se solucionó un cierre inesperado al comparar libros.",
+      "• Se redujo considerablemente el uso de memoria al editar hojas muy grandes y se aceleró la apertura de libros con muchas fórmulas GETPIVOTDATA."
+    ]
+  }
+}
