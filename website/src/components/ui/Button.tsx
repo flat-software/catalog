@@ -58,18 +58,14 @@ const ButtonLayout = tiwi(ButtonBaseLayout)`
     variant: {
       primary: `action-primary font-semibold`,
       secondary: `
-        border
-        border-black/[0.11]
+        border-0
         bg-panel
         text-ink
-        shadow-[0_1px_2px_rgb(20_18_15/6%)]
-        hover:bg-[#f5f4ef]
-        hover:border-black/[0.16]
-        dark:border-white/[0.10]
-        dark:bg-white/[0.07]
-        dark:shadow-none
-        dark:hover:bg-white/[0.12]
-        dark:hover:border-white/[0.14]
+        shadow-[var(--surface-shadow)]
+        hover:bg-(--hover-panel)
+        hover:shadow-[var(--surface-shadow-hover)]
+        dark:bg-[#1d212a]
+        dark:hover:bg-[#252a36]
       `,
       solid: `
         bg-zinc-950
