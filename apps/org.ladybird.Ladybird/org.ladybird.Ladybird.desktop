@@ -1,0 +1,42 @@
+[Desktop Entry]
+Type=Application
+Name=Ladybird
+GenericName=Web Browser
+GenericName[de]=Webbrowser
+GenericName[es]=Navegador web
+GenericName[fr]=Navigateur web
+GenericName[ja]=ウェブブラウザー
+GenericName[ko]=웹 브라우저
+GenericName[zh_CN]=网页浏览器
+Comment=Independent open-source web browser built from scratch
+Exec=ladybird %U
+Icon=org.ladybird.Ladybird
+Terminal=false
+DBusActivatable=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;independent;standards;privacy;extensions;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=org.ladybird.Ladybird
+Actions=new-window;new-private-window;
+X-Purism-FormFactor=Workstation;
+
+[Desktop Action new-window]
+Name=New Window
+Name[de]=Neues Fenster
+Name[es]=Nueva ventana
+Name[fr]=Nouvelle fenêtre
+Name[ja]=新しいウィンドウ
+Name[ko]=새 창
+Name[zh_CN]=新建窗口
+Exec=ladybird --new-window
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Name[de]=Neues privates Fenster
+Name[es]=Nueva ventana privada
+Name[fr]=Nouvelle fenêtre privée
+Name[ja]=新しいプライベートウィンドウ
+Name[ko]=새 시크릿 창
+Name[zh_CN]=新建隐私窗口
+Exec=ladybird --new-window --private

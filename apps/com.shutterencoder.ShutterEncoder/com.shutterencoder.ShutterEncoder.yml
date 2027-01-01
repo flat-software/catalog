@@ -1,0 +1,400 @@
+app-id: com.shutterencoder.ShutterEncoder
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk25
+command: shutter-encoder
+separate-locales: false
+
+finish-args:
+  - --socket=x11
+  - --share=ipc
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-videos/ShutterEncoder:create
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --env=PATH=/app/bin:/app/jre/bin:/usr/bin
+  - --env=JAVA_HOME=/app/jre
+  - --metadata=X-Sandbox-Permissions=microphone=To capture audio when recording your screen or input devices
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Ton bei Bildschirm- oder Geräteaufnahmen mitzuschneiden
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para capturar audio al grabar la pantalla o dispositivos de entrada
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer le son lors de la capture d'écran ou d'un périphérique
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=画面や入力デバイスの録画時に音声を録音するため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=화면이나 입력 장치를 녹화할 때 오디오를 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在录屏或录制输入设备时采集音频
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /share/pkgconfig
+  - /share/aclocal
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - /man
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: ffmpeg
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/ffmpeg /app/bin/ffmpeg
+      - install -Dm755 bin/ffprobe /app/bin/ffprobe
+      - install -Dm755 bin/ffplay /app/bin/ffplay
+    sources:
+      - type: archive
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2027-01-01-12-40/ffmpeg-N-131247-g98908e3a4e-linux64-gpl.tar.xz
+        sha256: 18dcfa3d7f12667fbb2a1827c2861d7e71c091a3a8fc326e90e26da4528967a0
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases
+          version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
+          url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-N-[0-9]+-g[0-9a-f]+-linux64-gpl\\.tar\\.xz$")) | .browser_download_url'
+      - type: archive
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2027-01-01-12-40/ffmpeg-N-131247-g98908e3a4e-linuxarm64-gpl.tar.xz
+        sha256: cff3b1297cd96e4418cb3732830ebe3de7b99652d6e9ea268aae0ea9e93bead4
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FFmpeg-Builds/FFmpeg-Builds/releases
+          version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
+          url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-N-[0-9]+-g[0-9a-f]+-linuxarm64-gpl\\.tar\\.xz$")) | .browser_download_url'
+
+  - name: 7zip
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 7zz /app/bin/7zz
+    sources:
+      - type: archive
+        url: https://github.com/ip7z/7zip/releases/download/26.07/7z2607-linux-x64.tar.xz
+        sha256: 727abe35ce156da6eb45c369467e2d10ca22939b647fe5c011745d9556a55615
+        strip-components: 0
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ip7z/7zip/releases/latest
+          version-query: .tag_name
+          url-query: '[.assets[] | select(.name | test("-linux-x64\\.tar\\.xz$"))][0].browser_download_url'
+      - type: archive
+        url: https://github.com/ip7z/7zip/releases/download/26.07/7z2607-linux-arm64.tar.xz
+        sha256: 0258c6db458e72ea7bdcf7537f5ea7a0668b6427dd87858aebec715a31d6149b
+        strip-components: 0
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ip7z/7zip/releases/latest
+          version-query: .tag_name
+          url-query: '[.assets[] | select(.name | test("-linux-arm64\\.tar\\.xz$"))][0].browser_download_url'
+
+  - name: yt-dlp
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 yt-dlp /app/bin/yt-dlp
+    sources:
+      - type: file
+        url: https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp
+        sha256: 64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf
+        dest-filename: yt-dlp
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest
+          version-query: .tag_name
+          url-query: '[.assets[] | select(.name == "yt-dlp")][0].browser_download_url'
+
+  - name: mediainfo
+    buildsystem: simple
+    build-commands:
+      - ./CLI_Compile.sh --prefix=/app
+      - make -C MediaInfo/Project/GNU/CLI install
+    sources:
+      - type: archive
+        url: https://mediaarea.net/download/binary/mediainfo/26.12/MediaInfo_CLI_26.12_GNU_FromSource.tar.xz
+        sha256: 3bfb29ff2be1a3eda7613136e0b1224545b6086372c9b84ec9aa30d3e0a02416
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/MediaArea/MediaInfo/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://mediaarea.net/download/binary/mediainfo/" + $version + "/MediaInfo_CLI_" + $version + "_GNU_FromSource.tar.xz"'
+
+  - name: libraw
+    buildsystem: autotools
+    config-opts:
+      - --disable-static
+      - --disable-openmp
+    sources:
+      - type: archive
+        url: https://github.com/LibRaw/LibRaw/archive/refs/tags/0.22.3.tar.gz
+        sha256: 7edf96c5b00cff88980a02ab0fc8af125cb6a4a377985573c654439d9d02355c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/LibRaw/LibRaw/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/LibRaw/LibRaw/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: script
+        dest-filename: autogen.sh
+        commands:
+          - autoreconf -fiv
+
+  - name: libltc
+    buildsystem: autotools
+    config-opts:
+      - --disable-static
+    sources:
+      - type: archive
+        url: https://github.com/x42/libltc/releases/download/v1.3.2/libltc-1.3.2.tar.gz
+        sha256: 0a6d42cd6c21e925a27fa560dc45ac80057d275f23342102825909c02d3b1249
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/x42/libltc/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/x42/libltc/releases/download/" + .tag_name + "/libltc-" + $version + ".tar.gz"'
+
+  - name: ltc-tools
+    buildsystem: simple
+    build-commands:
+      - make -j $FLATPAK_BUILDER_N_JOBS ltcdump
+      - install -Dm755 ltcdump /app/bin/ltcdump
+    sources:
+      - type: archive
+        url: https://github.com/x42/ltc-tools/archive/refs/tags/v0.7.0.tar.gz
+        sha256: 5b7a2ab7f98bef6c99bafbbc5605a3364e01c9c19fe81411ddea0e1a01cd6287
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/x42/ltc-tools/tags?per_page=10
+          version-query: '[.[] | select(.name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))][0].name | ltrimstr("v")'
+          url-query: '"https://github.com/x42/ltc-tools/archive/refs/tags/v" + $version + ".tar.gz"'
+
+  - name: tsmuxer
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      - -DTSMUXER_GUI=OFF
+    sources:
+      - type: archive
+        url: https://github.com/justdan96/tsMuxer/archive/refs/tags/2.7.0.tar.gz
+        sha256: 9ec281325ed5e2083720f0aa8ab628b5da4f97e215466d77b42ac965bc8c3ea7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/justdan96/tsMuxer/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/justdan96/tsMuxer/archive/refs/tags/" + .tag_name + ".tar.gz"'
+
+  - name: popplerdata
+    no-autogen: true
+    make-install-args:
+      - prefix=/app
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
+        sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+        x-checker-data:
+          type: html
+          url: https://poppler.freedesktop.org/
+          pattern: (poppler-data-([\d.]+)\.tar\.gz)
+
+  - name: poppler
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_INSTALL_LIBDIR=/app/lib
+      - -DCMAKE_INSTALL_INCLUDEDIR=/app/include
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+      - -DENABLE_CPP=OFF
+      - -DENABLE_BOOST=OFF
+      - -DENABLE_GOBJECT_INTROSPECTION=OFF
+      - -DENABLE_LIBOPENJPEG=OFF
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=OFF
+      - -DENABLE_UTILS=ON
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
+        sha256: 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
+        x-checker-data:
+          type: html
+          url: https://poppler.freedesktop.org/
+          pattern: (poppler-([\d.]+)\.tar\.xz)
+
+  - name: perl
+    no-autogen: true
+    config-opts:
+      - -des
+      - -Duseshrplib
+    build-options:
+      cflags: -fPIC
+      ldflags: -fpic
+    cleanup:
+      - /bin/corelist
+      - /bin/cpan
+      - /bin/enc*
+      - /bin/h2*
+      - /bin/instmodsh
+      - /bin/json_pp
+      - /bin/libnetcfg
+      - /bin/perlbug
+      - /bin/perldoc
+      - /bin/perlivp
+      - /bin/perlthanks
+      - /bin/piconv
+      - /bin/pl2pm
+      - /bin/pod*
+      - /bin/prove
+      - /bin/ptar*
+      - /bin/shasum
+      - /bin/splain
+      - /bin/streamzip
+      - /bin/xsubpp
+      - /bin/zipdetails
+      - /man
+      - '*.h'
+    post-install:
+      - find ${FLATPAK_DEST}/lib/perl5/ -name '*.so' -exec chmod u+w {} \;
+    sources:
+      - type: archive
+        url: https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+        sha256: 3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
+        x-checker-data:
+          type: anitya
+          project-id: 13599
+          stable-only: true
+          url-template: https://www.cpan.org/src/5.0/perl-$version.tar.gz
+      - type: script
+        dest-filename: configure
+        commands:
+          - exec ./configure.gnu $@
+
+  - name: exiftool
+    buildsystem: simple
+    build-commands:
+      - perl Makefile.PL PREFIX=${FLATPAK_DEST}
+      - make install PREFIX=${FLATPAK_DEST}
+    post-install:
+      - chmod -Rf u+w ${FLATPAK_DEST}/lib/perl5/site_perl
+    cleanup:
+      - /man
+    sources:
+      - type: archive
+        url: https://github.com/exiftool/exiftool/archive/refs/tags/13.72.tar.gz
+        sha256: 03abb8ed6e6caea116839c98cdb1214c5659c958637a7edcd431f11084685a01
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/exiftool/exiftool/tags?per_page=10
+          version-query: '[.[] | select(.name | test("^[0-9]+\\.[0-9]+$"))][0].name'
+          url-query: '"https://github.com/exiftool/exiftool/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: shutter-encoder
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/openjdk25/bin
+      env:
+        JAVA_HOME: /usr/lib/sdk/openjdk25/jvm/openjdk-25
+    build-commands:
+      - |
+        set -euo pipefail
+        export JAVA_HOME=$(find /usr/lib/sdk/openjdk25/jvm -maxdepth 1 -mindepth 1 -type d | head -n 1)
+        export PATH="$JAVA_HOME/bin:$PATH"
+
+        # 1. Build lean custom Java 25 JRE via jlink
+        "$JAVA_HOME/bin/jlink" \
+          --strip-debug \
+          --no-header-files \
+          --no-man-pages \
+          --add-modules java.base,java.datatransfer,java.desktop,java.logging,java.naming,java.security.sasl,java.xml,jdk.crypto.ec,jdk.unsupported \
+          --output /app/jre
+
+        # 2. Apply Flatpak portal & sandbox hygiene patches to Java sources
+        install -Dm644 SystemFileChooser.java shutter-encoder-src/src/shutterencoder/utils/SystemFileChooser.java
+        python3 apply-flatpak-patches.py shutter-encoder-src/src
+
+        # 3. Compile Shutter Encoder cleanly from GPL-3.0 Java sources
+        mkdir -p build-classes
+        find shutter-encoder-src/src/shutterencoder -name '*.java' ! -name 'ImageAdjustement.java' > sources.list
+        "$JAVA_HOME/bin/javac" \
+          --release 21 \
+          -encoding UTF-8 \
+          -cp "shutter-encoder-src/src/libs/*" \
+          -d build-classes \
+          @sources.list
+        cp -a shutter-encoder-src/src/resources build-classes/
+
+        # 4. Install application files, runtime libraries, and JAR with Class-Path manifest
+        APP_ROOT="/app/share/shutter-encoder"
+        install -d "$APP_ROOT/libs" "$APP_ROOT/Library" "$APP_ROOT/Languages"
+        cp -a shutter-encoder-src/src/libs/*.jar "$APP_ROOT/libs/"
+        cp -a shutter-encoder-src/Languages/* "$APP_ROOT/Languages/"
+        cp -a shutter-encoder-src/Library/* "$APP_ROOT/Library/"
+
+        python3 - "$APP_ROOT/libs" > MANIFEST.MF <<'PY'
+        import sys
+        from pathlib import Path
+
+        jars = sorted(p.name for p in Path(sys.argv[1]).glob("*.jar"))
+        lines = ["Manifest-Version: 1.0", "Main-Class: shutterencoder.ui.main.Main"]
+        cur = "Class-Path: "
+        for name in jars:
+            tok = f"libs/{name}"
+            if len(cur) + len(tok) + 1 > 70:
+                lines.append(cur)
+                cur = " " + tok + " "
+            else:
+                cur += tok + " "
+        lines.append(cur.rstrip())
+        print("\n".join(lines) + "\n")
+        PY
+        "$JAVA_HOME/bin/jar" cfm "$APP_ROOT/Shutter Encoder.jar" MANIFEST.MF -C build-classes .
+
+        # 5. Symlink bundled CLI helpers into Library/ where Shutter Encoder expects them
+        for bin_name in ffmpeg ffprobe ffplay mediainfo exiftool 7zz dcraw_emu ltcdump pdftoppm pdfinfo yt-dlp; do
+          ln -sf "/app/bin/$bin_name" "$APP_ROOT/Library/$bin_name"
+        done
+        ln -sf /app/bin/tsmuxer "$APP_ROOT/Library/tsMuxeR"
+
+        # 6. Install bundled UI fonts into both JRE and system fontconfig search path
+        install -d /app/share/fonts/shutter-encoder /app/jre/lib/fonts
+        cp -a shutter-encoder-src/fonts/* /app/share/fonts/shutter-encoder/
+        cp -a shutter-encoder-src/fonts/* /app/jre/lib/fonts/
+        fc-cache -f /app/share/fonts/shutter-encoder || true
+
+        # 7. Install launcher, desktop entry, AppStream metadata, and PNG icons
+        install -Dm755 shutter-encoder.sh /app/bin/shutter-encoder
+        install -Dm644 com.shutterencoder.ShutterEncoder.desktop /app/share/applications/com.shutterencoder.ShutterEncoder.desktop
+        install -Dm644 com.shutterencoder.ShutterEncoder.metainfo.xml /app/share/metainfo/com.shutterencoder.ShutterEncoder.metainfo.xml
+        install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.shutterencoder.ShutterEncoder.png
+        install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.shutterencoder.ShutterEncoder.png
+        install -Dm644 shutter-encoder-src/LICENSE.txt /app/share/licenses/com.shutterencoder.ShutterEncoder/LICENSE.txt
+    sources:
+      - type: archive
+        dest: shutter-encoder-src
+        url: https://github.com/paulpacifico/shutter-encoder/archive/refs/tags/20.6.tar.gz
+        sha256: 6403711a511aec1394f78a2aa49e34818e791483dec0160563b31228568c2687
+        x-checker-data:
+          type: json
+          is-main-source: true
+          url: https://api.github.com/repos/paulpacifico/shutter-encoder/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/paulpacifico/shutter-encoder/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: file
+        path: SystemFileChooser.java
+      - type: file
+        path: apply-flatpak-patches.py
+      - type: file
+        path: shutter-encoder.sh
+      - type: file
+        path: com.shutterencoder.ShutterEncoder.desktop
+      - type: file
+        path: com.shutterencoder.ShutterEncoder.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

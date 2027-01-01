@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.shutterencoder.ShutterEncoder</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Shutter Encoder</name>
+  <summary>Video, audio, and image converter powered by FFmpeg</summary>
+  <summary xml:lang="de">Video-, Audio- und Bildkonverter auf Basis von FFmpeg</summary>
+  <summary xml:lang="es">Conversor de vídeo, audio e imagen impulsado por FFmpeg</summary>
+  <summary xml:lang="fr">Convertisseur vidéo, audio et image basé sur FFmpeg</summary>
+  <summary xml:lang="ja">FFmpeg ベースの動画・音声・画像コンバーター</summary>
+  <summary xml:lang="ko">FFmpeg 기반 동영상, 오디오 및 이미지 변환기</summary>
+  <summary xml:lang="zh-Hans">基于 FFmpeg 的视频、音频与图像转换工具</summary>
+  <developer id="com.shutterencoder">
+    <name>Paul Pacifico</name>
+  </developer>
+  <description>
+    <p>Shutter Encoder is a free and open-source video, audio, and image converter built on top of FFmpeg. Designed for video editors, post-production teams, and everyday creators, it combines broad format support with reliable batch processing in a clean visual workspace.</p>
+    <p>Encode and convert across editing and delivery codecs including H.264, H.265, AV1, VP9, Apple ProRes, and DNxHR, or rewrap and cut clips losslessly without re-encoding. Preview footage in the built-in video player with waveform display, frame-accurate trim points, multi-cut editing, cropping, color grading, LUTs, watermarks, and subtitle burn-in or embedding.</p>
+    <p>Inspect detailed file metadata, normalize audio loudness, extract streams, convert camera RAW images and PDFs, create image sequences, and download online media. Save custom presets, automate batch queues, and configure per-job naming and destination rules from one unified interface.</p>
+    <p xml:lang="de">Shutter Encoder ist ein freier Open-Source-Konverter für Video, Audio und Bilder auf Basis von FFmpeg. Entwickelt für Videoschnitt, Postproduktion und alltägliche Medienaufgaben verbindet er breite Formatunterstützung mit zuverlässiger Stapelverarbeitung in einer übersichtlichen Oberfläche.</p>
+    <p xml:lang="de">Kodiere und konvertiere in Schnitt- und Auslieferungsformate wie H.264, H.265, AV1, VP9, Apple ProRes und DNxHR oder schneide und verpacke Clips verlustfrei ohne Neukodierung. Prüfe Material im integrierten Videoplayer mit Wellenformanzeige, bildgenauen Schnittpunkten, Mehrfachschnitten, Zuschnitt, Farbkorrektur, LUTs, Wasserzeichen sowie eingebetteten oder eingebrannten Untertiteln.</p>
+    <p xml:lang="de">Untersuche detaillierte Dateiinformationen, normalisiere die Lautheit, extrahiere einzelne Spuren, konvertiere Kamera-RAW-Dateien und PDFs, erstelle Bildsequenzen und lade Online-Medien herunter. Speichere eigene Voreinstellungen, automatisiere Warteschlangen und verwalte Benennungs- und Zielregeln zentral an einem Ort.</p>
+    <p xml:lang="es">Shutter Encoder es un conversor gratuito y de código abierto para vídeo, audio e imágenes basado en FFmpeg. Pensado para editores de vídeo, equipos de posproducción y creadores de contenido, combina compatibilidad con decenas de formatos y procesamiento por lotes fiable en un espacio de trabajo claro.</p>
+    <p xml:lang="es">Codifica y convierte con códecs de edición y distribución como H.264, H.265, AV1, VP9, Apple ProRes y DNxHR, o recorta y reempaqueta clips sin pérdida ni recodificación. Previsualiza tu material en el reproductor integrado con forma de onda, puntos de entrada y salida precisos al fotograma, multicortes, recorte de encuadre, etalonaje, LUT, marcas de agua y subtítulos incrustados o integrados.</p>
+    <p xml:lang="es">Consulta metadatos detallados de cada archivo, normaliza la sonoridad del audio, extrae pistas, convierte fotos RAW de cámara y documentos PDF, genera secuencias de imágenes y descarga vídeos web. Guarda preajustes propios, automatiza colas de renderizado y configura reglas de nombres y carpetas de salida desde una sola interfaz.</p>
+    <p xml:lang="fr">Shutter Encoder est un convertisseur vidéo, audio et image libre et gratuit basé sur FFmpeg. Conçu pour les monteurs, les équipes de post-production et les créateurs au quotidien, il réunit une vaste prise en charge de formats et un traitement par lots fiable dans une interface claire.</p>
+    <p xml:lang="fr">Encodez et convertissez dans des codecs de montage et de diffusion tels que H.264, H.265, AV1, VP9, Apple ProRes et DNxHR, ou découpez et réencapsulez vos plans sans perte ni réencodage. Prévisualisez vos médias dans le lecteur vidéo intégré avec forme d'onde, points d'entrée et de sortie à l'image près, découpes multiples, recadrage, étalonnage, LUT, filigranes et incrustation ou intégration de sous-titres.</p>
+    <p xml:lang="fr">Analysez les métadonnées détaillées des fichiers, normalisez la sonie audio, extrayez des pistes, convertissez des photos RAW et des PDF, générez des séquences d'images et téléchargez des médias en ligne. Enregistrez vos préréglages, automatisez les files d'attente et configurez le nommage et les dossiers de sortie depuis un seul espace de travail.</p>
+    <p xml:lang="ja">Shutter Encoder は FFmpeg を基盤とした無料のオープンソース動画・音声・画像コンバーターです。映像編集者やポストプロダクション現場、日常のクリエイター向けに設計され、幅広いフォーマット対応と安定したバッチ処理を分かりやすい画面にまとめています。</p>
+    <p xml:lang="ja">H.264、H.265、AV1、VP9、Apple ProRes、DNxHR などの編集・配信用コーデックへの変換に加え、再エンコードなしのロスレスカットやリラップにも対応します。波形表示を備えた内蔵ビデオプレーヤーで映像を確認しながら、フレーム単位のトリム、マルチカット、クロップ、カラーグレーディング、LUT 適用、透かし追加、字幕の焼き込みや埋め込みを行えます。</p>
+    <p xml:lang="ja">詳細なメディア情報の解析、ラウドネス正規化、ストリーム抽出、カメラ RAW や PDF の変換、連番画像の生成、Web 動画のダウンロードにも対応しています。カスタムプリセットの保存、バッチキュー処理、出力先やファイル名ルールの設定までひとつの画面で完結します。</p>
+    <p xml:lang="ko">Shutter Encoder는 FFmpeg를 기반으로 제작된 무료 오픈소스 동영상, 오디오 및 이미지 변환기입니다. 영상 편집자, 후반 작업 팀, 일반 크리에이터 모두를 위해 폭넓은 포맷 지원과 안정적인 일괄 처리를 깔끔한 작업 화면에 담았습니다.</p>
+    <p xml:lang="ko">H.264, H.265, AV1, VP9, Apple ProRes, DNxHR 같은 편집 및 배포용 코덱으로 인코딩하고 변환할 수 있으며, 재인코딩 없이 무손실 컷 편집과 리래핑도 수행할 수 있습니다. 오디오 파형이 표시되는 내장 비디오 플레이어에서 영상을 미리 보며 프레임 단위 구간 설정, 다중 컷 편집, 자르기, 색 보정, LUT 적용, 워터마크, 자막 삽입 및 번인을 처리할 수 있습니다.</p>
+    <p xml:lang="ko">상세한 파일 메타데이터 확인, 오디오 라우드니스 정규화, 스트림 추출, 카메라 RAW 및 PDF 변환, 이미지 시퀀스 생성, 웹 동영상 다운로드 기능도 제공합니다. 사용자 프리셋 저장, 일괄 대기열 실행, 파일 이름 및 출력 폴더 규칙까지 하나의 통합 인터페이스에서 관리하세요.</p>
+    <p xml:lang="zh-Hans">Shutter Encoder 是一款基于 FFmpeg 的免费开源视频、音频和图像转换器。它专为视频剪辑师、后期制作团队与日常创作者打造，在清晰直观的界面中提供广泛的格式兼容与稳定的批量处理能力。</p>
+    <p xml:lang="zh-Hans">支持 H.264、H.265、AV1、VP9、Apple ProRes 与 DNxHR 等剪辑及发布编码格式，也可在不重新编码的情况下无损封装与剪辑片段。借助带音频波形显示的内置视频播放器，你可以实时预览画面，进行逐帧剪辑、多段裁切、画面裁剪、调色、应用 LUT、添加水印以及硬压或内封字幕。</p>
+    <p xml:lang="zh-Hans">还可查看详细的媒体元数据、进行音频响度标准化、提取音视频流、转换相机 RAW 与 PDF、生成图像序列以及下载网络视频。自定义预设、批量队列以及文件命名与输出目录规则均可在同一界面高效完成。</p>
+  </description>
+  <launchable type="desktop-id">com.shutterencoder.ShutterEncoder.desktop</launchable>
+  <url type="homepage">https://www.shutterencoder.com</url>
+  <url type="bugtracker">https://github.com/paulpacifico/shutter-encoder/issues</url>
+  <url type="help">https://www.shutterencoder.com/documentation/</url>
+  <url type="vcs-browser">https://github.com/paulpacifico/shutter-encoder</url>
+  <url type="donation">https://www.shutterencoder.com/#donate</url>
+  <categories>
+    <category>AudioVideo</category>
+    <category>AudioVideoEditing</category>
+    <category>Video</category>
+    <category>Audio</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#eef1f6</color>
+    <color type="primary" scheme_preference="dark">#212530</color>
+  </branding>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.shutterencoder.ShutterEncoder/screenshots/01-main-workspace.png</image>
+      <caption>Main workspace with batch queue, H.264 encoding controls, and integrated video preview</caption>
+      <caption xml:lang="de">Hauptarbeitsbereich mit Stapelwarteschlange, H.264-Kodieroptionen und integrierter Videovorschau</caption>
+      <caption xml:lang="es">Espacio de trabajo principal con cola por lotes, ajustes de codificación H.264 y reproductor integrado</caption>
+      <caption xml:lang="fr">Espace de travail principal avec file de traitement, réglages H.264 et aperçu vidéo intégré</caption>
+      <caption xml:lang="ja">バッチキュー、H.264 エンコード設定、内蔵ビデオプレビューを備えたメイン画面</caption>
+      <caption xml:lang="ko">일괄 작업 목록, H.264 인코딩 설정, 내장 비디오 미리보기를 갖춘 기본 작업 화면</caption>
+      <caption xml:lang="zh-Hans">包含批量队列、H.264 编码参数与内置视频预览的主工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.shutterencoder.ShutterEncoder/screenshots/02-color-grading.png</image>
+      <caption>Real-time color grading and image adjustment sliders alongside the live video player</caption>
+      <caption xml:lang="de">Echtzeit-Farbkorrektur und Bildanpassungsregler direkt neben dem Live-Videoplayer</caption>
+      <caption xml:lang="es">Controles de etalonaje y ajuste de imagen en tiempo real junto a la vista previa de vídeo</caption>
+      <caption xml:lang="fr">Étalonnage et réglages d'image en temps réel à côté du lecteur vidéo</caption>
+      <caption xml:lang="ja">ライブビデオプレーヤーの横で操作できるリアルタイムのカラーグレーディングと画像調整スライダー</caption>
+      <caption xml:lang="ko">실시간 비디오 플레이어 옆에서 조절하는 색 보정 및 이미지 조정 슬라이더</caption>
+      <caption xml:lang="zh-Hans">与实时视频播放器并排显示的调色与画面调整滑块</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.shutterencoder.ShutterEncoder/screenshots/03-prores-workflow.png</image>
+      <caption>Apple ProRes mastering controls with audio track mapping and advanced export options</caption>
+      <caption xml:lang="de">Apple-ProRes-Steuerung mit Audiospurzuordnung und erweiterten Exportoptionen</caption>
+      <caption xml:lang="es">Opciones de masterización Apple ProRes con mapeo de pistas de audio y exportación avanzada</caption>
+      <caption xml:lang="fr">Options d'export Apple ProRes avec routage des pistes audio et paramètres avancés</caption>
+      <caption xml:lang="ja">音声トラック割り当てと詳細エクスポート設定を備えた Apple ProRes 出力画面</caption>
+      <caption xml:lang="ko">오디오 트랙 매핑과 고급 내보내기 옵션을 포함한 Apple ProRes 마스터링 화면</caption>
+      <caption xml:lang="zh-Hans">带有音轨映射与高级导出选项的 Apple ProRes 母版输出界面</caption>
+    </screenshot>
+  </screenshots>
+  <languages>
+    <lang percentage="100">ar</lang>
+    <lang percentage="100">bg</lang>
+    <lang percentage="100">cs</lang>
+    <lang percentage="100">de</lang>
+    <lang percentage="100">en</lang>
+    <lang percentage="100">es</lang>
+    <lang percentage="100">fi</lang>
+    <lang percentage="100">fr</lang>
+    <lang percentage="100">gl</lang>
+    <lang percentage="100">hu</lang>
+    <lang percentage="100">id</lang>
+    <lang percentage="100">it</lang>
+    <lang percentage="100">ja</lang>
+    <lang percentage="100">ko</lang>
+    <lang percentage="100">nl</lang>
+    <lang percentage="100">pl</lang>
+    <lang percentage="100">pt_BR</lang>
+    <lang percentage="100">ro</lang>
+    <lang percentage="100">ru</lang>
+    <lang percentage="100">sl</lang>
+    <lang percentage="100">sv</lang>
+    <lang percentage="100">tr</lang>
+    <lang percentage="100">uk</lang>
+    <lang percentage="100">vi</lang>
+    <lang percentage="100">zh_CN</lang>
+    <lang percentage="100">zh_TW</lang>
+  </languages>
+  <releases>
+    <release version="20.6" date="2026-12-15">
+      <url type="details">https://github.com/paulpacifico/shutter-encoder/releases/tag/20.6</url>
+      <description>
+        <ul>
+          <li>Added support for animated JPEG XL images and rebuilt the Video inserts tool.</li>
+          <li xml:lang="de">Unterstützung für animierte JPEG-XL-Bilder hinzugefügt und die Funktion Video-Inserts neu aufgebaut.</li>
+          <li xml:lang="es">Añadida compatibilidad con imágenes JPEG XL animadas y reconstruida la herramienta de inserciones de vídeo.</li>
+          <li xml:lang="fr">Prise en charge des images JPEG XL animées et refonte complète de la fonction Insertions vidéo.</li>
+          <li xml:lang="ja">アニメーション JPEG XL 画像に対応し、動画インサート機能を全面的に刷新しました。</li>
+          <li xml:lang="ko">애니메이션 JPEG XL 이미지를 지원하고 비디오 삽입 기능을 새롭게 재구축했습니다.</li>
+          <li xml:lang="zh-Hans">新增动态 JPEG XL 图像支持，并重构了视频插入功能。</li>
+          <li>Added split mode for multi-cut editing, input and output points for direct FFmpeg commands, and additional audio codecs for Web video downloads.</li>
+          <li xml:lang="de">Aufteilmodus für Mehrfachschnitte, In- und Out-Punkte für direkte FFmpeg-Befehle sowie zusätzliche Audiocodecs für Webvideo-Downloads ergänzt.</li>
+          <li xml:lang="es">Incorporado el modo dividir para multicortes, puntos de entrada y salida en comandos directos de FFmpeg y más códecs de audio al descargar vídeos web.</li>
+          <li xml:lang="fr">Mode scinder pour les découpes multiples, points d'entrée et de sortie pour les commandes FFmpeg directes et nouveaux codecs audio pour la vidéo Web.</li>
+          <li xml:lang="ja">マルチカット編集の分割モード、FFmpeg 直接コマンドでのイン・アウト点指定、Web 動画ダウンロード用の追加音声コーデックを搭載しました。</li>
+          <li xml:lang="ko">다중 컷 분할 모드, FFmpeg 직접 명령의 시작 및 종료 지점 설정, 웹 동영상 다운로드용 추가 오디오 코덱을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为多段剪辑加入拆分模式，支持为直接 FFmpeg 命令设置出入点，并为网络视频下载提供更多音频编码器。</li>
+          <li>Improved startup speed, video player responsiveness, and subtitle font preservation.</li>
+          <li xml:lang="de">Startgeschwindigkeit, Reaktionszeit des Videoplayers und das Beibehalten eingebetteter Untertitelschriftarten verbessert.</li>
+          <li xml:lang="es">Mejorada la velocidad de arranque, la fluidez del reproductor de vídeo y la conservación de fuentes incrustadas en subtítulos.</li>
+          <li xml:lang="fr">Démarrage accéléré, lecteur vidéo plus fluide et meilleure conservation des polices intégrées aux sous-titres.</li>
+          <li xml:lang="ja">起動速度、ビデオプレーヤーの応答性、埋め込みフォントを含む字幕の保持精度を向上させました。</li>
+          <li xml:lang="ko">앱 시작 속도, 비디오 플레이어 반응성, 내장 글꼴이 포함된 자막 유지 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">提升了启动速度、视频播放器响应流畅度，并改进了内嵌字体字幕的保留效果。</li>
+          <li>Fixed HiDPI fullscreen layout on Linux, AV1 constant quality encoding with hardware acceleration, and memory leaks in preset loading and playback.</li>
+          <li xml:lang="de">HiDPI-Vollbilddarstellung unter Linux, AV1-Qualitätskodierung mit Hardwarebeschleunigung sowie Speicherlecks bei Voreinstellungen und Wiedergabe behoben.</li>
+          <li xml:lang="es">Corregido el modo a pantalla completa en pantallas HiDPI en Linux, la codificación AV1 de calidad constante con aceleración por hardware y fugas de memoria al cargar preajustes o reproducir.</li>
+          <li xml:lang="fr">Correction du plein écran HiDPI sous Linux, de l'encodage AV1 en qualité constante avec accélération matérielle et de fuites mémoire lors du chargement de préréglages et de la lecture.</li>
+          <li xml:lang="ja">Linux の HiDPI フルスクリーン表示、ハードウェア支援時の AV1 固定品質エンコード、プリセット読み込みや再生時のメモリリークを修正しました。</li>
+          <li xml:lang="ko">Linux의 HiDPI 전체 화면 표시, 하드웨어 가속 환경의 AV1 고정 화질 인코딩, 프리셋 불러오기 및 재생 중 메모리 누수를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Linux 下的 HiDPI 全屏显示问题、硬件加速时的 AV1 恒定质量编码异常，以及加载预设与播放时的内存泄漏。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="20.5" date="2026-11-04">
+      <url type="details">https://github.com/paulpacifico/shutter-encoder/releases/tag/20.5</url>
+      <description>
+        <ul>
+          <li>Added Reduce blocks and adjustable Reduce banding filters under Corrections, plus file list sorting by name.</li>
+          <li>Added command-line automation flags for loading presets, setting output folders, and auto-starting jobs.</li>
+          <li>Added Galician interface translation and subtitle preservation for Web video downloads.</li>
+          <li>Fixed Vulkan GPU selection, cropping with overlays, and playback issues on mobile footage.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="20.4" date="2026-09-28">
+      <url type="details">https://github.com/paulpacifico/shutter-encoder/releases/tag/20.4</url>
+      <description>
+        <ul>
+          <li>Redesigned into a single wide workspace with thumbnail previews in the video player and live color grading during playback.</li>
+          <li>Added Film grain filtering, peak audio normalization, and duplicate frame removal across video codecs.</li>
+          <li>Improved waveform rendering, color accuracy, multi-cut editing, and overall video player performance.</li>
+          <li>Fixed opening destination folders on Linux, GPU decoding stability, and subtitle hanging issues.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="20.3" date="2026-08-31">
+      <url type="details">https://github.com/paulpacifico/shutter-encoder/releases/tag/20.3</url>
+      <description>
+        <ul>
+          <li>Added multi-cut segment editing directly in the video player and 10-bit hardware video decoding on supported GPUs.</li>
+          <li>Improved GPU-accelerated HDR-to-SDR tone mapping, colorimetry filters, and AAC audio encoding quality on Linux.</li>
+          <li>Added Bulgarian interface translation and AC3 audio support for MPEG-1 and MPEG-2 workflows.</li>
+          <li>Fixed GOP and timecode detection, fade transitions, and full-range video preview display.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">xwayland-required</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">xwayland-required</value>
+  </custom>
+</component>

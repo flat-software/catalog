@@ -1,0 +1,40 @@
+{
+  "id": "com.shutterencoder.ShutterEncoder",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.shutterencoder.ShutterEncoder.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true,
+    "use_hostfs_mount": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-main-workspace.png",
+      "screenshots/02-color-grading.png",
+      "screenshots/03-prores-workflow.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with FFmpeg and media tools pre-configured out of the box. Opens files through your system file picker without home folder access, supports GPU acceleration, and updates automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit vorkonfiguriertem FFmpeg und allen Medienwerkzeugen direkt einsatzbereit. Öffnet Dateien über die System-Dateiauswahl ohne Zugriff auf den persönlichen Ordner, unterstützt GPU-Beschleunigung und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con FFmpeg y herramientas multimedia listas desde el primer inicio. Abre archivos mediante el selector del sistema sin acceso a tu carpeta personal, admite aceleración GPU y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM avec FFmpeg et les outils multimédias prêts dès l'installation. Ouvre vos fichiers via le sélecteur du système sans accès au dossier personnel, prend en charge l'accélération GPU et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM コンピュータ向けにソースからビルドされ、FFmpeg や各種メディアツールを標準構成済みですぐに使えます。ホームフォルダへの権限なしでシステムのファイル選択ダイアログからファイルを開き、GPU アクセラレーションに対応しつつ自動更新されます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 빌드되어 FFmpeg와 미디어 도구가 바로 사용할 수 있게 구성되어 있습니다. 홈 폴더 권한 없이 시스템 파일 선택기로 파일을 열고 GPU 가속을 지원하며 자동으로 업데이트됩니다.",
+      "zh-Hans": "为 Intel、AMD 与 ARM 电脑从源码构建，开箱即内置配置完善的 FFmpeg 与多媒体工具。无需主目录权限即可通过系统文件选择器打开素材，支持 GPU 加速并自动保持更新。"
+    }
+  }
+}

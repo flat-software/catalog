@@ -1,0 +1,21 @@
+{
+  "summary": "Conversor de vídeo, audio e imagen impulsado por FFmpeg",
+  "description": [
+    "Shutter Encoder es un conversor gratuito y de código abierto para vídeo, audio e imágenes basado en FFmpeg. Pensado para editores de vídeo, equipos de posproducción y creadores de contenido, combina compatibilidad con decenas de formatos y procesamiento por lotes fiable en un espacio de trabajo claro.",
+    "Codifica y convierte con códecs de edición y distribución como H.264, H.265, AV1, VP9, Apple ProRes y DNxHR, o recorta y reempaqueta clips sin pérdida ni recodificación. Previsualiza tu material en el reproductor integrado con forma de onda, puntos de entrada y salida precisos al fotograma, multicortes, recorte de encuadre, etalonaje, LUT, marcas de agua y subtítulos incrustados o integrados.",
+    "Consulta metadatos detallados de cada archivo, normaliza la sonoridad del audio, extrae pistas, convierte fotos RAW de cámara y documentos PDF, genera secuencias de imágenes y descarga vídeos web. Guarda preajustes propios, automatiza colas de renderizado y configura reglas de nombres y carpetas de salida desde una sola interfaz."
+  ],
+  "captions": [
+    "Espacio de trabajo principal con cola por lotes, ajustes de codificación H.264 y reproductor integrado",
+    "Controles de etalonaje y ajuste de imagen en tiempo real junto a la vista previa de vídeo",
+    "Opciones de masterización Apple ProRes con mapeo de pistas de audio y exportación avanzada"
+  ],
+  "releases": {
+    "20.6": [
+      "• Añadida compatibilidad con imágenes JPEG XL animadas y reconstruida la herramienta de inserciones de vídeo.",
+      "• Incorporado el modo dividir para multicortes, puntos de entrada y salida en comandos directos de FFmpeg y más códecs de audio al descargar vídeos web.",
+      "• Mejorada la velocidad de arranque, la fluidez del reproductor de vídeo y la conservación de fuentes incrustadas en subtítulos.",
+      "• Corregido el modo a pantalla completa en pantallas HiDPI en Linux, la codificación AV1 de calidad constante con aceleración por hardware y fugas de memoria al cargar preajustes o reproducir."
+    ]
+  }
+}
