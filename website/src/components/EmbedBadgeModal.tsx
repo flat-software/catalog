@@ -128,8 +128,8 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
     }
   }, [open]);
 
-  const markdownSnippet = `[![Get it on Flatport](${BADGE_URL})](${targetUrl})`;
-  const htmlSnippet = `<a href="${targetUrl}"><img src="${BADGE_URL}" alt="Get it on Flatport" height="56" /></a>`;
+  const markdownSnippet = `[![Download on Flatport](${BADGE_URL})](${targetUrl})`;
+  const htmlSnippet = `<a href="${targetUrl}"><img src="${BADGE_URL}" alt="Download on Flatport" height="56" /></a>`;
 
   const handleCopy = async (key: "markdown" | "html", value: string) => {
     try {
@@ -176,8 +176,8 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
               <PreviewSwatch $surface="light">
                 <img
                   src="/badges/get-it-on-flatport.svg"
-                  alt="Get it on Flatport"
-                  width={184}
+                  alt="Download on Flatport"
+                  width={154}
                   height={56}
                   className="h-14 w-auto"
                 />
@@ -188,8 +188,8 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
               <PreviewSwatch $surface="dark">
                 <img
                   src="/badges/get-it-on-flatport.svg"
-                  alt="Get it on Flatport"
-                  width={184}
+                  alt="Download on Flatport"
+                  width={154}
                   height={56}
                   className="h-14 w-auto"
                 />
