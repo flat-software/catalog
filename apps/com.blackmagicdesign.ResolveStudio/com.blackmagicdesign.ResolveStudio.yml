@@ -58,6 +58,12 @@ modules:
       - type: git
         url: https://github.com/besser82/libxcrypt.git
         commit: 174c24d6e87aeae631bc0a7bb1ba983cf8def4de
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/besser82/libxcrypt/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
 
   - name: onetbb
     buildsystem: cmake-ninja
@@ -74,6 +80,9 @@ modules:
       - type: git
         url: https://github.com/uxlfoundation/oneTBB.git
         tag: v2023.3.0
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   # Resolve.
   - name: resolve
@@ -152,6 +161,9 @@ modules:
       - type: git
         url: https://github.com/mstorsjo/fdk-aac.git
         tag: v3.0.0
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   - name: dvcp-aac
     buildsystem: simple
@@ -175,7 +187,19 @@ modules:
       - type: git
         url: https://github.com/AquaroTorres/dvcp-aac.git
         commit: 568a710b9efa60bb68caebf2d1964978bed8e4a7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/AquaroTorres/dvcp-aac/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
       - type: git
         url: https://github.com/hexitnz/Resolve-Linux-Studio-AAC-FDK-Encoder-plugin.git
         commit: 232a5e04cb605236541cf0cd08bde3eed9f1f20a
         dest: encoder
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/hexitnz/Resolve-Linux-Studio-AAC-FDK-Encoder-plugin/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date

@@ -286,6 +286,11 @@ modules:
       - type: archive
         url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz
         sha512: 1f5eca6953784490fe91fb4210a536c5e47b83cd03a3f779baaa2cc940ed96f3b57b34d03101a6c8a1fbb2bcee07247d2aadc889c23f41eaca560c2daa860689
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ArtifexSoftware/ghostpdl-downloads/releases/latest
+          version-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .name | capture("ghostscript-(?<v>[0-9.]+)\\.tar\\.gz").v'
+          url-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .browser_download_url'
       - type: shell
         commands:
           - cp -p /usr/share/automake-*/config.{sub,guess} freetype/builds/unix/
@@ -547,11 +552,19 @@ modules:
           - x86_64
         url: https://files.pythonhosted.org/packages/00/45/c3eb639d9725fac8b7c9a3b349e654f3f7929b36e0d224337a8bd3c75373/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
         sha256: 36bd76d5de4638a9e9557e867de74853b309235e7fb4861a41ad8cc88b8c800a
+        x-checker-data:
+          type: pypi
+          name: numpy
+          packagetype: bdist_wheel
       - type: file
         only-arches:
           - aarch64
         url: https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
         sha256: 06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c
+        x-checker-data:
+          type: pypi
+          name: numpy
+          packagetype: bdist_wheel
       - type: file
         url: https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz
         sha256: cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510

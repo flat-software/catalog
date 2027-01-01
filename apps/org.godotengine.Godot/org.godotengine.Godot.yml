@@ -32,6 +32,10 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/8e/43/d6285848e893c19682c06e92679dc1a07d37ff7ea148747b1df681ec496c/scons-4.11.1-py3-none-any.whl
         sha256: 454cef364348053422696e3d2ecb4fa593c96a624f955842eaaea64f95c8d11d
+        x-checker-data:
+          type: pypi
+          name: SCons
+          packagetype: bdist_wheel
 
   - name: accesskit-c
     buildsystem: simple
@@ -54,6 +58,11 @@ modules:
       - type: archive
         url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.23.1/accesskit-c-0.23.1.zip
         sha256: b9b42ccf2443c880afdb69057347c0d359e10865e29c35bff92ef7a4981ec3f7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/godotengine/godot-accesskit-c-static/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "accesskit-c-" + $version + ".zip") | .browser_download_url'
 
   - name: godot
     buildsystem: simple

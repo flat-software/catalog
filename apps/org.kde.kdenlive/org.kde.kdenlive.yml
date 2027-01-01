@@ -131,6 +131,9 @@ modules:
       - type: git
         url: https://github.com/bplaum/gavl.git
         commit: 59f4f9c52da1eb68de4b00f172c95fbd0105ff4c
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
       - type: shell
         commands:
           - cp -p /usr/share/automake-*/config.{sub,guess} .
@@ -216,6 +219,9 @@ modules:
       - type: git
         url: https://bitbucket.org/leo_sutic/bigsh0t
         commit: d973312f2c1f4bc6ed7d20e11c3f6cebb510a77b
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
 
   - name: ladspa-sdk
     no-autogen: true
@@ -295,6 +301,9 @@ modules:
         url: https://gitlab.com/AOMediaCodec/SVT-AV1.git
         tag: v3.1.2
         commit: b33dcc56cc64fcb3b3569094af8ab1d0d81ab4c1
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   - name: opencl-headers
     buildsystem: simple
@@ -358,6 +367,11 @@ modules:
       - type: archive
         url: https://github.com/intel/libvpl/archive/refs/tags/v2023.4.0.tar.gz
         sha256: 978398c7bb1665a6ad7a1a15cc57dc0204608e56c88436e376b717320a9e63fd
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/intel/libvpl/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/intel/libvpl/archive/refs/tags/" + .tag_name + ".tar.gz"'
 
   - name: ffmpeg
     config-opts:
@@ -481,6 +495,11 @@ modules:
       - type: archive
         url: https://github.com/KDAB/KDDockWidgets/releases/download/v2.4.0/kddockwidgets-2.4.0.tar.gz
         sha256: 51dbf24fe72e43dd7cb9a289d3cab47112010f1a2ed69b6fc8ac0dff31991ed2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/KDAB/KDDockWidgets/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name == "kddockwidgets-" + $version + ".tar.gz") | .browser_download_url'
 
   - name: libspatialaudio
     buildsystem: cmake-ninja
@@ -514,6 +533,12 @@ modules:
       - type: git
         url: https://github.com/mltframework/mlt.git
         commit: c2eb23979eacbfaf5b06ba997f6e71651ed2ea60
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/mltframework/mlt/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
       - type: patch
         path: mlt-cjson.diff
 
@@ -526,6 +551,11 @@ modules:
       - type: archive
         url: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.1.12.tar.gz
         sha256: 8a1bc258f3149b5729c2f4f8ffd337c0e57f09096e4ba9784329f40c4a9035da
+        x-checker-data:
+          type: anitya
+          project-id: 223366
+          stable-only: true
+          url-template: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v$version.tar.gz
 
   - name: opentimelineio
     buildsystem: cmake-ninja
@@ -539,6 +569,9 @@ modules:
         url: https://github.com/AcademySoftwareFoundation/OpenTimelineIO.git
         tag: v0.18.1
         commit: 44236713c1db295a6ffc66189ae98dbdfd0cb9c4
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   - name: kdenlive
     buildsystem: cmake-ninja

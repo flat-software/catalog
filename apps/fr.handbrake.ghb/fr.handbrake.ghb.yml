@@ -94,66 +94,132 @@ modules:
         url: https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-source.tar.bz2
         sha256: 333af0e30046b5e1e1d5cdd81973f1fdb2a76a2265a85590d5cc74126369bd21
         strip-components: 1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake/releases/latest
+          is-main-source: true
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "HandBrake-" + $version + "-source.tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libass-0.17.5.tar.gz
         sha256: caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a
         dest: download
         dest-filename: libass-0.17.5.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libass-(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libass-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/jansson-2.15.1.tar.bz2
         sha256: f9aa4b3ec8496fee69db94f06f3d76fd4a26b012ee9bf1e917078c2cd2841881
         dest: download
         dest-filename: jansson-2.15.1.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^jansson-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "jansson-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x264-snapshot-20250729-3222.tar.gz
         sha256: f5a6862482c5ad63ecc77fc8d1a8344fb62827137f8e0ccaeba80b4727fae3a2
         dest: download
         dest-filename: x264-snapshot-20250729-3222.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^x264-snapshot-(?<v>[0-9]+-[0-9]+)\\.tar\\.gz$").v] | sort | last'
+          url-query: '.assets[] | select(.name == "x264-snapshot-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x265_4.4.tar.gz
         sha256: b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee
         dest: download
         dest-filename: x265_4.4.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^x265_(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "x265_" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.5.5.tar.bz2
         sha256: afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
         dest: download
         dest-filename: dav1d-1.5.5.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^dav1d-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "dav1d-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libudfread-1.2.0.tar.xz
         sha256: bb477cbd4cfbfc7787d9d05b71ee5e70430f5cfebf1297497f7e83547958050f
         dest: download
         dest-filename: libudfread-1.2.0.tar.xz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libudfread-(?<v>[0-9.]+)\\.tar\\.xz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libudfread-" + $version + ".tar.xz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/SVT-AV1-4.3.1.tar.gz
         sha256: ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4
         dest: download
         dest-filename: SVT-AV1-4.3.1.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^SVT-AV1-v?(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '[.assets[] | select(.name == "SVT-AV1-" + $version + ".tar.gz" or .name == "SVT-AV1-v" + $version + ".tar.gz")][0].browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/zimg-snapshot-20250624.tar.gz
         sha256: 19a96cdc266466be58be86a9271bedb1f080bf4cc14f5ed58ac39dc5b970fd17
         dest: download
         dest-filename: zimg-snapshot-20250624.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^zimg-snapshot-(?<v>[0-9]+)\\.tar\\.gz$").v] | sort | last'
+          url-query: '.assets[] | select(.name == "zimg-snapshot-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/ffmpeg-9.1.tar.bz2
         sha256: 1ba978f21a9cdf3506a98afb6b410f62c42a7225b08952ff437204156dfe7bef
         dest: download
         dest-filename: ffmpeg-9.1.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^ffmpeg-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "ffmpeg-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdread-7.1.1.tar.bz2
         sha256: 6dec544f502d7af70c5a8f8f19a49ffe2daca60dbd8fc0b4ffe3597fa791c24c
         dest: download
         dest-filename: libdvdread-7.1.1.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libdvdread-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libdvdread-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdnav-7.0.0.tar.bz2
         sha256: 1363cdfaf6e92c0b574579299b5480f5867fb32989451468a28f3f402ec48787
         dest: download
         dest-filename: libdvdnav-7.0.0.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libdvdnav-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libdvdnav-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libbluray-1.5.2.tar.bz2
         sha256: c7e2d9946132335fd19390831df289a5a6bcc32c432d6661a01da24c0817c072
         dest: download
         dest-filename: libbluray-1.5.2.tar.bz2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libbluray-(?<v>[0-9.]+)\\.tar\\.bz2$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libbluray-" + $version + ".tar.bz2") | .browser_download_url'
       - type: file
         only-arches:
           - x86_64
@@ -161,6 +227,11 @@ modules:
         sha256: 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
         dest: download
         dest-filename: libvpl-2.17.0.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^libvpl-(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "libvpl-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         only-arches:
           - x86_64
@@ -168,16 +239,31 @@ modules:
         sha256: 0f521ad98041f8001147cded4a660127f18b1c27a801a5cd691bda1fa48381be
         dest: download
         dest-filename: AMF-headers-v1.5.3.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^AMF-headers-v(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "AMF-headers-v" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/nv-codec-headers-13.1.15.0.tar.gz
         sha256: 52532ceade3d5c1af62624986f13cf01b63c910576b08c0c278756c5e4b41ad0
         dest: download
         dest-filename: nv-codec-headers-13.1.15.0.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^nv-codec-headers-(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "nv-codec-headers-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
         url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.4.0_vendor.tar.gz
         sha256: d3fcafc092c65609bc358f0e763063f4861d2daa7576d3406747a31c46ce729c
         dest: download
         dest-filename: dovi_tool-libdovi-3.4.0_vendor.tar.gz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HandBrake/HandBrake-contribs/releases/tags/contribs2
+          version-query: '[.assets[] | .name | capture("^dovi_tool-libdovi-(?<v>[0-9.]+)_vendor\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.assets[] | select(.name == "dovi_tool-libdovi-" + $version + "_vendor.tar.gz") | .browser_download_url'
 
   - name: handbrake-flatport-overlay
     buildsystem: simple

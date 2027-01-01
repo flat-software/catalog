@@ -60,6 +60,12 @@ modules:
         url: https://github.com/kthohr/gcem/archive/012ae73c6d0a2cb09ffe86475f5c6fba3926e200.zip
         sha256: 28159274c54e9640354852e172d10d88eb159f4e7f2fea42edbcd20105ed3526
         dest: gcem
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/kthohr/gcem/commits/HEAD
+          version-query: .sha[0:7]
+          url-query: '"https://github.com/kthohr/gcem/archive/" + .sha + ".zip"'
+          timestamp-query: .commit.committer.date
 
   - name: opl3-soundfont
     buildsystem: simple
@@ -72,9 +78,10 @@ modules:
         url: https://gitlab.com/psi29a/opl3-soundfont/-/archive/1.1/opl3-soundfont-1.1.tar.gz
         sha256: 990f2a1bc96c77892511e973beb97dc61e6aea9b5ff76af73999816bac7b45a1
         x-checker-data:
-          type: git
-          tag-pattern: '^([0-9.]+)$'
-          url-template: https://gitlab.com/psi29a/opl3-soundfont/-/archive/$version/opl3-soundfont-$version.tar.gz
+          type: json
+          url: https://gitlab.com/api/v4/projects/psi29a%2Fopl3-soundfont/repository/tags?per_page=10
+          version-query: '[.[] | select(.name | test("^[0-9.]+$"))][0].name'
+          url-query: '"https://gitlab.com/psi29a/opl3-soundfont/-/archive/" + $version + "/opl3-soundfont-" + $version + ".tar.gz"'
 
   - name: openttd
     buildsystem: cmake-ninja

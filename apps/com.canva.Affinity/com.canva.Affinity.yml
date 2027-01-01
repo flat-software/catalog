@@ -31,6 +31,11 @@ modules:
       - type: archive
         url: https://www.cabextract.org.uk/cabextract-1.11.tar.gz
         sha256: b5546db1155e4c718ff3d4b278573604f30dd64c3c5bfd4657cd089b823a3ac6
+        x-checker-data:
+          type: anitya
+          project-id: 245
+          stable-only: true
+          url-template: https://www.cabextract.org.uk/cabextract-$version.tar.gz
     cleanup:
       - /share/man
 
@@ -45,6 +50,11 @@ modules:
         url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz
         sha256: 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
         strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ip7z/7zip/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name | test("^7z[0-9]+-linux-x64\\.tar\\.xz$")) | .browser_download_url'
 
   - name: wine-affinity
     buildsystem: simple
@@ -57,6 +67,11 @@ modules:
           - x86_64
         url: https://github.com/jfacemyer/Affinity-on-Linux-Wine-Builder/releases/download/12.0-rc3-r2/AoL-Manager-Wine-12.0-rc3-r2.tar.xz
         sha256: 418e1b01d92fddd3a6b8f004d4f547a668ad7dc70d95540fa7c0207d2e734b88
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/jfacemyer/Affinity-on-Linux-Wine-Builder/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name | test("^AoL-Manager-Wine-.*\\.tar\\.xz$")) | .browser_download_url'
 
   - name: vkd3d-proton
     buildsystem: simple
@@ -69,6 +84,11 @@ modules:
           - x86_64
         url: https://github.com/HansKristian-Work/vkd3d-proton/releases/download/v3.1/vkd3d-proton-3.1.tar.zst
         sha256: b85ea8219b71093a3924913dd7aae6172333dc0c069983ed510816d67f02120b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/HansKristian-Work/vkd3d-proton/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name == "vkd3d-proton-" + $version + ".tar.zst") | .browser_download_url'
 
   - name: aol-loader
     buildsystem: simple
@@ -81,6 +101,11 @@ modules:
           - x86_64
         url: https://github.com/jfacemyer/AffinityOnLinuxLoader/releases/download/v1.2.1/aol-loader-1.2.1.tar.xz
         sha256: aad11c21966ca0344c61fbd037b9b8681329b097e07c648e8fa02d3348d06695
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/jfacemyer/AffinityOnLinuxLoader/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name == "aol-loader-" + $version + ".tar.xz") | .browser_download_url'
 
   - name: affinity-prefix-template
     buildsystem: simple

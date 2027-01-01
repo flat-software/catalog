@@ -89,6 +89,11 @@ modules:
           - x86_64
         url: https://github.com/electron/electron/releases/download/v44.13.4/electron-v44.13.4-linux-x64.zip
         sha256: eb06337f8f385864c3a3e40b2c49bd6ff79103ccb38183d561ec6a8b7a5f6893
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^44\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-x64.zip"'
       - type: file
         dest: flatpak-node
         dest-filename: electron.zip
@@ -96,11 +101,21 @@ modules:
           - aarch64
         url: https://github.com/electron/electron/releases/download/v44.13.4/electron-v44.13.4-linux-arm64.zip
         sha256: 6f9db4954f787bc60043da3b57385bc3fad61deef49c27888e979faaefae2187
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^44\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-arm64.zip"'
       - type: archive
         url: https://www.electronjs.org/headers/v44.13.4/node-v44.13.4-headers.tar.gz
         strip-components: 1
         sha256: ef391c1a184caef75d41ded7f610cc2eecaa79fdda43c901268444b7291d5e2f
         dest: flatpak-node/cache/node-gyp/44.13.4
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^44\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://www.electronjs.org/headers/v" + $version + "/node-v" + $version + "-headers.tar.gz"'
       - type: inline
         contents: "11"
         dest-filename: installVersion

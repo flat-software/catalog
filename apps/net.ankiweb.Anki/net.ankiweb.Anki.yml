@@ -242,6 +242,11 @@ modules:
         url: https://raw.githubusercontent.com/yarnpkg/berry/refs/tags/%40yarnpkg/cli/4.11.0/packages/yarnpkg-cli/bin/yarn.js
         sha256: b0efc6597348fab50c777d2ff4b09e814974058cf012c3d687c9e80bca824358
         dest-filename: yarn.cjs
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/@yarnpkg%2Fcli/latest
+          version-query: .version
+          url-query: '"https://raw.githubusercontent.com/yarnpkg/berry/refs/tags/%40yarnpkg/cli/" + $version + "/packages/yarnpkg-cli/bin/yarn.js"'
       - type: git
         url: https://github.com/ankitects/anki.git
         tag: '26.11'

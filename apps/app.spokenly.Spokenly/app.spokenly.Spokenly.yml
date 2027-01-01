@@ -71,6 +71,11 @@ modules:
         url: https://cdn.spokenly.app/releases/linux/Spokenly_1.5.25_amd64.deb
         sha256: f89b679d43a3aec9c663b2a274a278539530e4e99ba7693ec8a579ad620ba38e
         size: 38373216
+        x-checker-data:
+          type: html
+          url: https://spokenly.app/linux/download-started
+          pattern: (https://cdn\.spokenly\.app/releases/linux/Spokenly_([\d.]+)_amd64\.deb)
+          is-main-source: true
       - type: extra-data
         filename: spokenly.deb
         only-arches:
@@ -78,6 +83,11 @@ modules:
         url: https://cdn.spokenly.app/releases/linux/Spokenly_1.5.25_arm64.deb
         sha256: 26e448a64f06b734d5965afab68a5354b3e0dca4ff89ba3998109b5a0965b673
         size: 32782696
+        x-checker-data:
+          type: html
+          url: https://spokenly.app/linux/download-started
+          pattern: (https://cdn\.spokenly\.app/releases/linux/Spokenly_([\d.]+)_arm64\.deb)
+          is-main-source: true
       - type: file
         path: check-layer-shell.c
       - type: file

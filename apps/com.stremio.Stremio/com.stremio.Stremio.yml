@@ -67,9 +67,18 @@ modules:
         url: https://github.com/Stremio/stremio-linux-shell.git
         tag: v1.3.1
         commit: 210b217641089ee248b68d52742b43c9bc59d8cd
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
+          is-main-source: true
       - type: file
         url: https://dl.strem.io/server/v4.23.0/desktop/server.js
         sha256: 0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8
+        x-checker-data:
+          type: html
+          url: https://raw.githubusercontent.com/Stremio/stremio-linux-shell/main/Cargo.toml
+          version-pattern: \[package\.metadata\.server\]\s+version\s*=\s*"v([\d.]+)"
+          url-template: https://dl.strem.io/server/v$version/desktop/server.js
       - type: file
         path: com.stremio.Stremio.desktop
       - type: file
@@ -95,6 +104,11 @@ modules:
           - type: archive
             url: https://github.com/mpv-player/mpv/archive/v0.41.0.tar.gz
             sha256: ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209
+            x-checker-data:
+              type: anitya
+              project-id: 5348
+              stable-only: true
+              url-template: https://github.com/mpv-player/mpv/archive/v$version.tar.gz
         modules:
           - name: libplacebo
             buildsystem: meson
@@ -108,6 +122,9 @@ modules:
                 url: https://github.com/haasn/libplacebo.git
                 tag: v7.360.1
                 commit: cee9b076f2c63104ccfd497fa79c39a867293ec4
+                x-checker-data:
+                  type: git
+                  tag-pattern: ^v([\d.]+)$
           - name: libass
             buildsystem: meson
             cleanup:
@@ -117,6 +134,11 @@ modules:
               - type: archive
                 url: https://github.com/libass/libass/archive/0.17.4.tar.gz
                 sha256: c287d180d93dc9c9021872574b618ac49027e84cc90e1289318b1ee68bb42251
+                x-checker-data:
+                  type: anitya
+                  project-id: 1560
+                  stable-only: true
+                  url-template: https://github.com/libass/libass/archive/$version.tar.gz
 
   - name: nodejs
     buildsystem: simple

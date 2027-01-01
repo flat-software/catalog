@@ -70,6 +70,11 @@ modules:
         dest: pnpm-exe
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
 
       - type: archive
         url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
@@ -77,6 +82,11 @@ modules:
         dest: pnpm-exe
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-" + $version + ".tgz"'
 
       - node-sources.json
 

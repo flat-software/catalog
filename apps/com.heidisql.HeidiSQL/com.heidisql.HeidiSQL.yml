@@ -32,6 +32,11 @@ modules:
       - type: archive
         url: https://archive.mariadb.org/connector-c-3.4.9/mariadb-connector-c-3.4.9-src.tar.gz
         sha256: a84bba97e59b6a322637a189964d4fd72bd8d92f2d22a9f8d6a5f0657c821e97
+        x-checker-data:
+          type: anitya
+          project-id: 16939
+          stable-only: true
+          url-template: https://archive.mariadb.org/connector-c-$version/mariadb-connector-c-$version-src.tar.gz
 
   - name: libpq
     buildsystem: simple
@@ -46,6 +51,11 @@ modules:
       - type: archive
         url: https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2
         sha256: 555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f
+        x-checker-data:
+          type: json
+          url: https://www.postgresql.org/versions.json
+          version-query: '[.[] | select(.current == true)][0] | "\(.major).\(.latestMinor)"'
+          url-query: '"https://ftp.postgresql.org/pub/source/v" + $version + "/postgresql-" + $version + ".tar.bz2"'
 
   - name: freetds
     buildsystem: autotools
@@ -63,6 +73,11 @@ modules:
       - type: archive
         url: https://www.freetds.org/files/stable/freetds-1.5.9.tar.gz
         sha256: 955738fde3c3aad226a40be94702fbb21f16ab79fccc8b7ebeb954c4b3d0f8d4
+        x-checker-data:
+          type: anitya
+          project-id: 8198
+          stable-only: true
+          url-template: https://www.freetds.org/files/stable/freetds-$version.tar.gz
 
   - name: sshpass
     buildsystem: autotools
@@ -72,6 +87,11 @@ modules:
       - type: archive
         url: https://downloads.sourceforge.net/project/sshpass/sshpass/1.10/sshpass-1.10.tar.gz
         sha256: ad1106c203cbb56185ca3bad8c6ccafca3b4064696194da879f81c8d7bdfeeda
+        x-checker-data:
+          type: anitya
+          project-id: 12961
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/sshpass/sshpass/$version/sshpass-$version.tar.gz
 
   - name: libqt6pas
     buildsystem: simple
@@ -89,12 +109,22 @@ modules:
           - x86_64
         url: https://github.com/davidbannon/libqt6pas/releases/download/v6.2.10/libqt6pas6_6.2.10-1_amd64.deb
         sha256: d56329b52898c2bfe4522d6a59ebf305e44ee8a2935bbe7bcd43d825e88293a3
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/davidbannon/libqt6pas/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name | test("^libqt6pas6_.*_amd64\\.deb$")) | .browser_download_url'
       - type: file
         dest-filename: libqt6pas.deb
         only-arches:
           - aarch64
         url: https://github.com/davidbannon/libqt6pas/releases/download/v6.2.10/libqt6pas6_6.2.10-1_arm64.deb
         sha256: 1a04d084152e2690bd3ff3bb6609245e9daa087ae712ff3edb2289074272e988
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/davidbannon/libqt6pas/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '.assets[] | select(.name | test("^libqt6pas6_.*_arm64\\.deb$")) | .browser_download_url'
 
   - name: heidisql
     buildsystem: simple

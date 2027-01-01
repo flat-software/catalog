@@ -54,6 +54,11 @@ modules:
       - type: archive
         url: https://www.x.org/archive/individual/app/xrandr-1.5.4.tar.gz
         sha256: b022276f1f2e6e206803027a5f569e6eb51e69d2d8886bfb5a7bc0612ddca4ee
+        x-checker-data:
+          type: anitya
+          project-id: 385141
+          stable-only: true
+          url-template: https://www.x.org/archive/individual/app/xrandr-$version.tar.gz
 
   - name: minecraft
     buildsystem: simple

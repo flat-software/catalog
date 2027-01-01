@@ -41,6 +41,12 @@ modules:
       - type: git
         url: https://github.com/aria2/aria2.git
         commit: 412d435b8421915ee5442111c8a6417b2241348d
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/aria2/aria2/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
 
   - name: curl-impersonate
     buildsystem: simple
@@ -131,6 +137,9 @@ modules:
         url: https://github.com/aruiz/webp-pixbuf-loader.git
         tag: "0.2.7"
         commit: 52232e4ba282b2fed68e8fcb4b5d45ed0eaa4ed3
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
     post-install:
       - gdk-pixbuf-query-loaders /app/lib/org.nickvision.tubeconverter/gdk-pixbuf-2.0/2.10.0/loaders/*.so > /app/lib/org.nickvision.tubeconverter/gdk-pixbuf-2.0/2.10.0/loaders/loaders.cache
 

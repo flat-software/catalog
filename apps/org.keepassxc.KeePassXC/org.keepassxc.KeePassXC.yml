@@ -82,6 +82,11 @@ modules:
       - type: archive
         url: https://github.com/LudovicRousseau/PCSC/archive/refs/tags/2.4.1.tar.gz
         sha256: e7b6737f68c3b9a763fb0b0370d899cea091cced9d762ca8a6032c959576d5be
+        x-checker-data:
+          type: anitya
+          project-id: 2611
+          stable-only: true
+          url-template: https://github.com/LudovicRousseau/PCSC/archive/refs/tags/$version.tar.gz
 
   - name: keyutils
     buildsystem: simple
@@ -96,6 +101,9 @@ modules:
         url: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
         tag: v1.6.3
         commit: cb3bb194cca88211cbfcdde2f10c0f43c3fb8ec3
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.]+)$
 
   - name: keepassxc
     buildsystem: cmake-ninja

@@ -99,12 +99,22 @@ modules:
         dest: pnpm-exe
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: archive
         url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.8.1.tgz
         sha512: ab8b3d6bd5f63b737d69e505a285b6e28acdaf1beedb4fa3c9550547945a9cf0aa38a28f06b82cda2cb0324041c75697924cdd593e78fe67f3f017bcb0995613
         dest: pnpm-exe
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-" + $version + ".tgz"'
       - generated-sources.json
       - cargo-sources.json
       - type: patch

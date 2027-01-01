@@ -123,6 +123,11 @@ modules:
         strip-components: 0
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/NixOS/patchelf/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "patchelf-" + $version + "-x86_64.tar.gz") | .browser_download_url'
 
       - type: archive
         url: https://github.com/NixOS/patchelf/releases/download/0.19.0/patchelf-0.19.0-aarch64.tar.gz
@@ -130,3 +135,8 @@ modules:
         strip-components: 0
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/NixOS/patchelf/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "patchelf-" + $version + "-aarch64.tar.gz") | .browser_download_url'

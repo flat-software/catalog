@@ -42,12 +42,24 @@ modules:
         url: https://s3.eu-west-1.amazonaws.com/repo-doc-onlyoffice-com/desktop/linux/generic/onlyoffice-desktopeditors-10.0.5-68-x86_64.tar.xz
         sha256: 8637c66af94b8f2d2071d8c58a1e7ef9748b3844c55542c056f4e2e514c6efad
         strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://raw.githubusercontent.com/flathub/org.onlyoffice.desktopeditors/master/org.onlyoffice.desktopeditors.json
+          is-main-source: true
+          version-query: '.modules[] | select(type == "object") | .sources[] | select(type == "object" and .type == "archive" and ((.["only-arches"] // []) | index("x86_64"))) | .url | capture("onlyoffice-desktopeditors-(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)").v'
+          url-query: '.modules[] | select(type == "object") | .sources[] | select(type == "object" and .type == "archive" and ((.["only-arches"] // []) | index("x86_64"))) | .url'
       - type: archive
         only-arches:
           - aarch64
         url: https://s3.eu-west-1.amazonaws.com/repo-doc-onlyoffice-com/desktop/linux/generic/onlyoffice-desktopeditors-10.0.5-68-aarch64.tar.xz
         sha256: 7115c87f8c5b8452becf0221c2c7cbfd019935a7e3ddfd1128d81a4d2b056db5
         strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://raw.githubusercontent.com/flathub/org.onlyoffice.desktopeditors/master/org.onlyoffice.desktopeditors.json
+          is-main-source: true
+          version-query: '.modules[] | select(type == "object") | .sources[] | select(type == "object" and .type == "archive" and ((.["only-arches"] // []) | index("aarch64"))) | .url | capture("onlyoffice-desktopeditors-(?<v>[0-9]+\\.[0-9]+\\.[0-9]+)").v'
+          url-query: '.modules[] | select(type == "object") | .sources[] | select(type == "object" and .type == "archive" and ((.["only-arches"] // []) | index("aarch64"))) | .url'
       - type: file
         path: desktopeditors.sh
       - type: file

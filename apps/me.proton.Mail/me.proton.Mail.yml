@@ -34,11 +34,21 @@ modules:
         sha512: 0dbd93e82b5234ef218c6e8521290e699d8f5bf3a9ca7a17713fa3584878e310e0481b7af2b81b8c621bce35d2289faf1f69a4a14c5a51909c2cbbac055a9e97
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: archive
         url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
         sha512: e79362ebecde6e72f6cddbcaab6ded6421166ed3d230a790d4cc09030a83a92fd58c3fd9ea14f40652524c5bc729482b58e0719c7e74d624c8c9080b543f827f
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-" + $version + ".tgz"'
 
   - name: proton-mail
     buildsystem: simple

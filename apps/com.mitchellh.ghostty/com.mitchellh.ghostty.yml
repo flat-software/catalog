@@ -47,11 +47,21 @@ modules:
         sha256: 1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://ziglang.org/download/index.json
+          version-query: 'keys | map(select(test("^0\\.17\\.[0-9]+$"))) | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.[$version]."x86_64-linux".tarball'
       - type: archive
         url: https://ziglang.org/download/0.17.0/zig-aarch64-linux-0.17.0.tar.xz
         sha256: 9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://ziglang.org/download/index.json
+          version-query: 'keys | map(select(test("^0\\.17\\.[0-9]+$"))) | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '.[$version]."aarch64-linux".tarball'
 
   - name: bzip2-redirect
     buildsystem: simple
@@ -68,6 +78,11 @@ modules:
       - type: archive
         url: https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/v1.1.0.tar.gz
         sha256: 98284281260a5eef5b4f63a55f16c4bf6a788a1020a6db037ecb0f71fa336988
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/wmww/gtk4-layer-shell/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/" + .tag_name + ".tar.gz"'
 
   - name: pandoc
     buildsystem: simple
@@ -81,11 +96,21 @@ modules:
         sha256: d04c95c138202f87d6b00ac19aa3dd874c681f60a9feb3b55c74f764d6d1a17d
         only-arches:
           - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/jgm/pandoc/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "pandoc-" + $version + "-linux-amd64.tar.gz") | .browser_download_url'
       - type: archive
         url: https://github.com/jgm/pandoc/releases/download/3.6.3/pandoc-3.6.3-linux-arm64.tar.gz
         sha256: 4e774cb1bdb6e56bc55b8eb79200bd9aa6a39905a04ecda7267f5149116f0881
         only-arches:
           - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/jgm/pandoc/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "pandoc-" + $version + "-linux-arm64.tar.gz") | .browser_download_url'
 
   - name: ghostty
     buildsystem: simple
@@ -110,10 +135,10 @@ modules:
         url: https://release.files.ghostty.org/1.4.0/ghostty-1.4.0.tar.gz
         sha256: cb188ac6c3a8278d5fd7bfef15d8c017104c87f638b5560eb38024a71ae0f005
         x-checker-data:
-          type: git
-          url: https://github.com/ghostty-org/ghostty.git
-          tag-pattern: '^v([0-9]+\.[0-9]+\.[0-9]+)$'
-          url-template: https://release.files.ghostty.org/$version/ghostty-$version.tar.gz
+          type: json
+          url: https://api.github.com/repos/ghostty-org/ghostty/tags?per_page=100
+          version-query: '[.[] | select(.name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | .name | ltrimstr("v")] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '"https://release.files.ghostty.org/" + $version + "/ghostty-" + $version + ".tar.gz"'
           is-main-source: true
       - type: patch
         path: fix-flatpak-hostcommand-fds.patch

@@ -59,12 +59,22 @@ modules:
         url: https://static.rust-lang.org/dist/rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz
         sha256: 1ca5a637c974ee38f38baf6d2bc697d87dc9c221579982d00b44a179f67a8858
         dest: _rust-toolchain
+        x-checker-data:
+          type: rust
+          channel: stable
+          package: rust
+          target: x86_64-unknown-linux-gnu
       - type: archive
         only-arches:
           - aarch64
         url: https://static.rust-lang.org/dist/rust-1.101.0-aarch64-unknown-linux-gnu.tar.xz
         sha256: e220bb96590b2916669dc431dda267366907fdedfc5a9e6877cf47cb70e93d17
         dest: _rust-toolchain
+        x-checker-data:
+          type: rust
+          channel: stable
+          package: rust
+          target: aarch64-unknown-linux-gnu
       - cargo-sources.json
       - type: file
         path: pcbcraft.sh

@@ -103,14 +103,29 @@ modules:
         dest: Arc
         url: https://github.com/Anuken/Arc/archive/refs/tags/v160.9.tar.gz
         sha256: 12181b330037c92f3495967ff9f564b84b26747e0b28271edc212d34a0ae6252
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Anuken/Arc/tags?per_page=20
+          version-query: '[.[] | select(.name | test("^v[0-9]+(\\.[0-9]+)*$"))][0].name | ltrimstr("v")'
+          url-query: '"https://github.com/Anuken/Arc/archive/refs/tags/v" + $version + ".tar.gz"'
       - type: archive
         dest: gradle-dist
         url: https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
         sha256: b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06
+        x-checker-data:
+          type: json
+          url: https://services.gradle.org/versions/current
+          version-query: .version
+          url-query: .downloadUrl
       - type: archive
         dest: glew
         url: https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0.tgz
         sha256: d4fc82893cfb00109578d0a1a2337fb8ca335b3ceccf97b97e5cc7f08e4353e1
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/nigels-com/glew/releases/latest
+          version-query: .tag_name | ltrimstr("glew-")
+          url-query: '.assets[] | select(.name == "glew-" + $version + ".tgz") | .browser_download_url'
       - gradle-sources.json
       - type: file
         path: offline-repos.gradle

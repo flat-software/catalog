@@ -63,6 +63,11 @@ modules:
       - type: archive
         url: https://github.com/connorskees/grass/archive/refs/tags/0.13.4.tar.gz
         sha256: 577858cce48440d161c6036d83dbfb3c173058f9df297977b13b8646f88a4906
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/connorskees/grass/tags?per_page=100
+          version-query: '[.[] | select(.name | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")) | .name] | sort_by(split(".") | map(tonumber)) | last'
+          url-query: '"https://github.com/connorskees/grass/archive/refs/tags/" + $version + ".tar.gz"'
       - grass-cargo-sources.json
 
   - name: protobuf-c

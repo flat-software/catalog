@@ -46,6 +46,11 @@ modules:
       - type: archive
         url: https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0.tar.gz
         sha256: 64de10e4c6b8b8379db7e87f58030f336ea747c0515f381132e810dbf84a86e7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/NixOS/patchelf/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name == "patchelf-" + $version + ".tar.gz") | .browser_download_url'
 
   - name: openh264
     buildsystem: meson
@@ -58,6 +63,11 @@ modules:
       - type: archive
         url: https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
         sha256: 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/cisco/openh264/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/cisco/openh264/archive/refs/tags/" + .tag_name + ".tar.gz"'
 
   - name: ffmpeg
     buildsystem: simple
@@ -86,6 +96,13 @@ modules:
       - type: archive
         url: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
         sha256: 464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+        x-checker-data:
+          type: anitya
+          project-id: 5405
+          stable-only: true
+          versions:
+            "<": "9.0"
+          url-template: https://ffmpeg.org/releases/ffmpeg-$version.tar.xz
 
   - name: spirv-headers
     buildsystem: cmake-ninja
@@ -97,6 +114,11 @@ modules:
       - type: archive
         url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz
         sha256: 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/KhronosGroup/SPIRV-Headers/tags?per_page=100
+          version-query: '[.[] | select(.name | test("^vulkan-sdk-[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"))][0].name | ltrimstr("vulkan-sdk-")'
+          url-query: '"https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-" + $version + ".tar.gz"'
 
   - name: openscreen
     buildsystem: simple
@@ -184,14 +206,29 @@ modules:
         dest: thirdparty-src/whisper
         url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.1.tar.gz
         sha256: 147267177eef7b22ec3d2476dd514d1b12e160e176230b740e3d1bd600118447
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/ggml-org/whisper.cpp/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: archive
         dest: thirdparty-src/httplib
         url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.18.1.tar.gz
         sha256: 405abd8170f2a446fc8612ac635d0db5947c0d2e156e32603403a4496255ff00
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/yhirose/cpp-httplib/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/yhirose/cpp-httplib/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: archive
         dest: thirdparty-src/json
         url: https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.tar.gz
         sha256: 0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/nlohmann/json/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/nlohmann/json/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - generated-sources.json
       - cargo-sources.json
       - type: file

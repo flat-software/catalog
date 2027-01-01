@@ -53,6 +53,12 @@ modules:
       - type: git
         url: https://github.com/ianlancetaylor/libbacktrace.git
         commit: 1db85642e3fca189cf4e076f840a45d6934b2456
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ianlancetaylor/libbacktrace/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
       - type: shell
         commands:
           - autoreconf -vfi
@@ -356,6 +362,11 @@ modules:
       - type: archive
         url: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.gz
         sha512: 1f5eca6953784490fe91fb4210a536c5e47b83cd03a3f779baaa2cc940ed96f3b57b34d03101a6c8a1fbb2bcee07247d2aadc889c23f41eaca560c2daa860689
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ArtifexSoftware/ghostpdl-downloads/releases/latest
+          version-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .name | capture("ghostscript-(?<v>[0-9.]+)\\.tar\\.gz").v'
+          url-query: '.assets[] | select(.name | test("^ghostscript-[0-9.]+\\.tar\\.gz$")) | .browser_download_url'
       - type: shell
         commands:
           - cp -p /usr/share/automake-*/config.{sub,guess} freetype/builds/unix/
@@ -376,6 +387,11 @@ modules:
           - https://mirror-hk.koddos.net/lfs/lfs-packages/12.0/intltool-0.51.0.tar.gz
           - https://gstreamer.freedesktop.org/src/mirror/intltool-0.51.0.tar.gz
         sha256: 67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd
+        x-checker-data:
+          type: anitya
+          project-id: 1385
+          stable-only: true
+          url-template: https://launchpad.net/intltool/trunk/$version/+download/intltool-$version.tar.gz
       - type: patch
         path: patches/intltool-perl5.26-regex-fixes.patch
 
@@ -410,6 +426,9 @@ modules:
             url: https://github.com/json-c/json-c.git
             tag: json-c-0.19-20260627
             commit: aa716cd8d663c976b99b0f30f102ee1d8ef63146
+            x-checker-data:
+              type: git
+              tag-pattern: ^json-c-([\d.]+)-\d+$
 
   - name: mypaint-brushes
     sources:
@@ -459,6 +478,12 @@ modules:
       - type: git
         url: https://github.com/phoboslab/qoi.git
         commit: 4ab68bbd20618a663255625160c40875713f5485
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/phoboslab/qoi/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
 
   - name: cfitsio
     buildsystem: cmake-ninja
@@ -537,6 +562,12 @@ modules:
       - type: git
         url: https://github.com/gerddie/maxflow.git
         commit: 6ac148f164b9567ac81fbb4ebb36112f850c902b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/gerddie/maxflow/commits/HEAD
+          commit-query: .sha
+          version-query: .sha[0:7]
+          timestamp-query: .commit.committer.date
 
   - name: graphviz
     buildsystem: cmake-ninja

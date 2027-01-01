@@ -134,12 +134,22 @@ modules:
           - x86_64
         url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.5.1.tgz
         sha512: dcf914058a39cf8760b659d3348163ed01a9703500baa5f3f561958a03c309e71c127846891916980e75d364e66091edc093f72df984f9917d3c6796867f29f5
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: file
         dest-filename: pnpm-exe.tgz
         only-arches:
           - aarch64
         url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.5.1.tgz
         sha512: ea16cc596dbf790a356f9c2f40f7bf9dd2c75531fcf116afe8df9f7c3e3f87a22e14c8d60a06ac15862c16fd06aefa6a444031dd2c26652be58bed0d157a9bc4
+        x-checker-data:
+          type: json
+          url: https://registry.npmjs.org/pnpm/latest-12
+          version-query: .version
+          url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-" + $version + ".tgz"'
       - type: file
         dest: electron-zips
         dest-filename: electron-v44.4.3-linux-x64.zip
@@ -147,6 +157,11 @@ modules:
           - x86_64
         url: https://github.com/electron/electron/releases/download/v44.4.3/electron-v44.4.3-linux-x64.zip
         sha256: fe880a7e37160cfd4e00193bc4c713ead7a778abfe74860a2d36d86fd0be48a8
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^44\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-x64.zip"'
       - type: file
         dest: electron-zips
         dest-filename: electron-v44.4.3-linux-arm64.zip
@@ -154,6 +169,11 @@ modules:
           - aarch64
         url: https://github.com/electron/electron/releases/download/v44.4.3/electron-v44.4.3-linux-arm64.zip
         sha256: 61f084a5ac0f1835efc12b9db17042d92c8c617b03578f96a888acd4a05a0b10
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^44\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-arm64.zip"'
       - pnpm-sources.json
       - type: file
         path: folo.sh
