@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+
+    <!-- Rich forest-green background gradient matching official Meld desktop icon -->
+    <linearGradient id="bg-base" x1="120" y1="80" x2="900" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#194B24"/>
+      <stop offset="0.52" stop-color="#143D1E"/>
+      <stop offset="1" stop-color="#1A4E26"/>
+    </linearGradient>
+
+    <linearGradient id="wave-tl-1" x1="72" y1="72" x2="480" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E7538"/>
+      <stop offset="1" stop-color="#225B2B"/>
+    </linearGradient>
+
+    <linearGradient id="wave-tl-2" x1="72" y1="72" x2="360" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A8944"/>
+      <stop offset="1" stop-color="#2B6E35"/>
+    </linearGradient>
+
+    <linearGradient id="wave-br-1" x1="480" y1="600" x2="952" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#235E2C"/>
+      <stop offset="1" stop-color="#2D7438"/>
+    </linearGradient>
+
+    <linearGradient id="wave-br-2" x1="600" y1="700" x2="952" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#317D3C"/>
+      <stop offset="1" stop-color="#3B8B46"/>
+    </linearGradient>
+
+    <!-- Official Meld M glyph clip and gradients (from upstream com.meld.desktop.svg) -->
+    <clipPath id="meld-m-clip">
+      <path d="M 20.87 51.48 L 34.04 34.69 A 9.6 9.6 0 0 1 48.6 33.9 L 52.3 38.7 L 55.2 34.5 Q 57.1 31.75 60.5 31.22 A 9.5 9.5 0 0 1 70.28 35.95 L 76.4 47.1 C 78.8 51.4 79.2 57 74 60.63 C 70 63.6 64 63.4 60 60.88 L 50.6 53.83 Q 47.85 51.77 45.3 54.16 L 39 60.1 Q 34.5 64.6 28.5 65.65 A 8.8 8.8 0 0 1 20.87 51.48 Z"/>
+    </clipPath>
+
+    <linearGradient id="meld-left" x1="0.7" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#9BD257"/>
+      <stop offset="1" stop-color="#3DA85A"/>
+    </linearGradient>
+
+    <linearGradient id="meld-right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDF2D5"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <!-- Subtle internal depth shadow beneath the M mark (strictly inside the tile) -->
+    <filter id="glyph-shadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.4" flood-color="#071B0B" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed layered forest-green topographic background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bg-base)"/>
+
+    <!-- Subtle mid-tone diagonal contour bands -->
+    <path d="M 72 680 C 260 640, 420 480, 560 280 C 660 140, 740 90, 820 72 L 72 72 Z" fill="#1C5227" opacity="0.58"/>
+    <path d="M 72 480 C 230 490, 410 380, 455 180 C 470 120, 470 90, 465 72 L 72 72 Z" fill="url(#wave-tl-1)" opacity="0.9"/>
+    <path d="M 72 260 C 170 250, 275 185, 310 72 L 72 72 Z" fill="url(#wave-tl-2)" opacity="0.82"/>
+
+    <!-- Bottom-right layered contour bands -->
+    <path d="M 290 952 C 390 790, 540 660, 740 595 C 830 565, 905 560, 952 565 L 952 952 Z" fill="#1B5026" opacity="0.65"/>
+    <path d="M 485 952 C 505 805, 625 690, 795 660 C 865 648, 918 655, 952 668 L 952 952 Z" fill="url(#wave-br-1)" opacity="0.92"/>
+    <path d="M 635 952 C 665 835, 765 755, 905 745 C 928 743, 942 745, 952 748 L 952 952 Z" fill="url(#wave-br-2)" opacity="0.82"/>
+
+    <!-- 2. Official Meld M mark optically centered inside the 96..928 safe zone (~60% width) -->
+    <g transform="translate(9.68 8.12) scale(10.4)" filter="url(#glyph-shadow)">
+      <g clip-path="url(#meld-m-clip)">
+        <rect width="96" height="96" fill="#C4E8B8"/>
+        <path d="M52.3 38.7 L34.3 62.3 Q32.6 64.6 29.5 65.6 L20 80 L0 96 L0 0 L52.3 0 Z" fill="url(#meld-left)"/>
+        <path d="M52.3 38.7 L62.6 55.8 Q66.3 62 70 62.0 L72 61.9 L76 66 L96 96 L96 0 L52.3 0 Z" fill="url(#meld-right)"/>
+      </g>
+    </g>
+  </g>
+</svg>

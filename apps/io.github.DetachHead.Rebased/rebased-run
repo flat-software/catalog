@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+while true; do
+  set +e
+  /app/lib/rebased/bin/rebased "$@"
+  exit_code=$?
+  set -e
+  if [ "$exit_code" -ne "${IDEA_RESTART_VIA_EXIT_CODE:-88}" ]; then
+    exit "$exit_code"
+  fi
+done

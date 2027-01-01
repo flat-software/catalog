@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.genoffice.app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>GenOffice</name>
+  <summary>Open-source AI office suite for documents, spreadsheets, and slides</summary>
+  <summary xml:lang="de">Open-Source-KI-Office-Suite für Dokumente, Tabellen und Präsentationen</summary>
+  <summary xml:lang="es">Suite ofimática de código abierto con IA para documentos, hojas de cálculo y presentaciones</summary>
+  <summary xml:lang="fr">Suite bureautique open source avec IA pour documents, tableurs et présentations</summary>
+  <summary xml:lang="ja">文書・表計算・スライド対応のオープンソース AI オフィススイート</summary>
+  <summary xml:lang="ko">문서, 스프레드시트, 슬라이드를 위한 오픈소스 AI 오피스 스위트</summary>
+  <summary xml:lang="zh-Hans">集文档、表格、演示与白板于一体的开源 AI 办公套件</summary>
+  <developer id="ai.genspark">
+    <name>Mainfunc, Inc.</name>
+  </developer>
+  <description>
+    <p>
+      GenOffice is a free, open-source office suite that brings Docs, Sheets, Slides, PDF, Markdown, HTML, and Whiteboard together in one local workspace. It opens and saves standard Word (.docx), Excel (.xlsx), and PowerPoint (.pptx) files while preserving untouched formatting byte-for-byte, and imports ODF, legacy Office, Visio, XMind, and Hancom documents.
+    </p>
+    <p>
+      Every editor includes a built-in AI assistant that reads and edits your open file directly instead of living in a separate chat window. Review edits as tracked changes with one-click rollback, build live spreadsheet formulas and charts, turn slide decks into narrated videos, diagram on an infinite whiteboard, or bring your own API key from Anthropic, OpenAI, Gemini, DeepSeek, or local models.
+    </p>
+    <p xml:lang="de">GenOffice ist eine kostenlose Open-Source-Office-Suite, die Docs, Sheets, Slides, PDF, Markdown, HTML und Whiteboard in einem lokalen Arbeitsbereich vereint. Sie öffnet und speichert gängige Word- (.docx), Excel- (.xlsx) und PowerPoint-Dateien (.pptx), bewahrt unveränderte Formatierungen bytegenau und importiert zudem ODF-, ältere Office-, Visio-, XMind- und Hancom-Dokumente.</p>
+    <p xml:lang="de">Jeder Editor enthält einen integrierten KI-Assistenten, der deine geöffnete Datei direkt liest und bearbeitet, statt nur in einem separaten Chatfenster zu arbeiten. Prüfe Änderungen mit Nachverfolgung und Ein-Klick-Widerruf, erstelle echte Tabellenformeln und Diagramme, exportiere Präsentationen als vertonte Videos, skizziere auf einem endlosen Whiteboard oder nutze deinen eigenen API-Schlüssel für Anthropic, OpenAI, Gemini, DeepSeek oder lokale Modelle.</p>
+    <p xml:lang="es">GenOffice es una suite ofimática gratuita y de código abierto que reúne Docs, Sheets, Slides, PDF, Markdown, HTML y Whiteboard en un solo espacio de trabajo local. Abre y guarda archivos estándar de Word (.docx), Excel (.xlsx) y PowerPoint (.pptx) conservando intacto el formato que no editas, e importa documentos ODF, formatos clásicos de Office, Visio, XMind y Hancom.</p>
+    <p xml:lang="es">Cada editor incluye un asistente de IA integrado que lee y modifica directamente el archivo abierto en lugar de quedarse en un chat aparte. Revisa cambios con control de revisiones y deshacer en un clic, crea fórmulas y gráficos dinámicos, convierte presentaciones en videos narrados, dibuja en una pizarra infinita o usa tu propia clave API de Anthropic, OpenAI, Gemini, DeepSeek o modelos locales.</p>
+    <p xml:lang="fr">GenOffice est une suite bureautique gratuite et open source qui réunit Docs, Sheets, Slides, PDF, Markdown, HTML et Whiteboard dans un seul espace de travail local. Elle ouvre et enregistre les fichiers Word (.docx), Excel (.xlsx) et PowerPoint (.pptx) en préservant la mise en forme intacte, et importe aussi les fichiers ODF, les anciens formats Office, Visio, XMind et Hancom.</p>
+    <p xml:lang="fr">Chaque éditeur intègre un assistant IA qui lit et modifie directement votre fichier ouvert plutôt que de rester dans une discussion séparée. Validez ses retouches avec le suivi des modifications et un retour arrière en un clic, créez des formules et graphiques dynamiques, transformez vos diapositives en vidéos narrées, dessinez sur un tableau blanc infini ou utilisez votre propre clé API Anthropic, OpenAI, Gemini, DeepSeek ou des modèles locaux.</p>
+    <p xml:lang="ja">GenOffice は、Docs、Sheets、Slides、PDF、Markdown、HTML、Whiteboard をひとつのローカルワークスペースに統合した無料のオープンソースオフィススイートです。Word (.docx)、Excel (.xlsx)、PowerPoint (.pptx) を未編集部分の書式までそのまま保って開閉でき、ODF、旧 Office 形式、Visio、XMind、Hancom ファイルの読み込みにも対応しています。</p>
+    <p xml:lang="ja">すべてのエディタに AI アシスタントが組み込まれており、別ウィンドウのチャットではなく開いているファイルを直接読み取って編集します。変更履歴のレビューやワンクリックでの復元、数式やグラフの自動構築、スライドのナレーション動画書き出し、無限ホワイトボードでの作図に加え、Anthropic、OpenAI、Gemini、DeepSeek やローカルモデルの API キーも自由に利用できます。</p>
+    <p xml:lang="ko">GenOffice는 Docs, Sheets, Slides, PDF, Markdown, HTML, Whiteboard를 하나의 로컬 작업 공간에 모은 무료 오픈소스 오피스 스위트입니다. Word(.docx), Excel(.xlsx), PowerPoint(.pptx) 파일을 수정하지 않은 서식까지 그대로 유지하며 열고 저장할 수 있으며 ODF, 구형 Office, Visio, XMind, 한컴(HWP) 문서 가져오기도 지원합니다.</p>
+    <p xml:lang="ko">모든 편집기에 내장된 AI 도우미가 별도 채팅창이 아닌 열린 파일을 직접 읽고 편집합니다. 변경 내용 추적과 원클릭 되돌리기로 수정 사항을 검토하고, 실시간 수식과 차트를 만들며, 슬라이드를 내레이션 영상으로 내보내거나 무한 화이트보드에 다이어그램을 그릴 수 있습니다. Anthropic, OpenAI, Gemini, DeepSeek 또는 로컬 모델의 API 키도 직접 연결해 사용할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">GenOffice 是一款免费开源的本地办公套件，将 Docs、Sheets、Slides、PDF、Markdown、HTML 与 Whiteboard 整合在同一工作区中。它原生读写标准 Word (.docx)、Excel (.xlsx) 与 PowerPoint (.pptx) 文件并完整保留未改动部分的原始格式，同时支持导入 ODF、旧版 Office、Visio、XMind 与 Hancom 文档。</p>
+    <p xml:lang="zh-Hans">每个编辑器都内置了可直接读写当前文档的 AI 助手，而非独立的侧边聊天框。你可以通过修订对比与一键回滚审阅每次修改，在表格中生成实时公式与图表，将幻灯片导出为带配音的视频，在无限白板上绘制架构图与思维导图，也可自由接入 Anthropic、OpenAI、Gemini、DeepSeek 或本地模型的自有 API 密钥。</p>
+  </description>
+  <launchable type="desktop-id">com.genoffice.app.desktop</launchable>
+  <url type="homepage">https://genoffice.ai/</url>
+  <url type="vcs-browser">https://github.com/genspark-ai/genoffice</url>
+  <url type="bugtracker">https://github.com/genspark-ai/genoffice/issues</url>
+  <url type="help">https://github.com/genspark-ai/genoffice#readme</url>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <languages>
+    <lang>ar</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fr</lang>
+    <lang>he</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>ms</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ru</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.genoffice.app/screenshots/01-docs-ai.png</image>
+      <caption>Docs editor editing a Word document with the built-in AI assistant and one-click rollback</caption>
+      <caption xml:lang="de">Docs-Editor beim Bearbeiten eines Word-Dokuments mit integriertem KI-Assistenten und Ein-Klick-Widerruf</caption>
+      <caption xml:lang="es">Editor Docs modificando un documento Word con el asistente de IA integrado y deshacer en un clic</caption>
+      <caption xml:lang="fr">Éditeur Docs modifiant un document Word avec l'assistant IA intégré et retour arrière en un clic</caption>
+      <caption xml:lang="ja">内蔵 AI アシスタントとワンクリック復元で Word 文書を編集する Docs エディタ</caption>
+      <caption xml:lang="ko">내장 AI 도우미와 원클릭 되돌리기로 Word 문서를 편집하는 Docs 편집기</caption>
+      <caption xml:lang="zh-Hans">使用内置 AI 助手与一键回滚编辑 Word 文档的 Docs 编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.genoffice.app/screenshots/02-sheets-ai.png</image>
+      <caption>Sheets editor with live SUMIF formulas, column charts, and AI workbook analysis</caption>
+      <caption xml:lang="de">Sheets-Tabellenkalkulation mit dynamischen SUMIF-Formeln, Säulendiagrammen und KI-Analyse</caption>
+      <caption xml:lang="es">Editor Sheets con fórmulas SUMIF activas, gráficos de columnas y análisis con IA</caption>
+      <caption xml:lang="fr">Tableur Sheets avec formules SUMIF dynamiques, graphiques en colonnes et analyse IA</caption>
+      <caption xml:lang="ja">動的な SUMIF 数式、棒グラフ、AI によるワークブック分析を備えた Sheets エディタ</caption>
+      <caption xml:lang="ko">실시간 SUMIF 수식, 막대 차트, AI 워크북 분석을 제공하는 Sheets 편집기</caption>
+      <caption xml:lang="zh-Hans">包含实时 SUMIF 公式、柱状图与 AI 数据分析的 Sheets 表格编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.genoffice.app/screenshots/03-slides-ai.png</image>
+      <caption>Slides editor generating and refining a multi-slide presentation deck with AI</caption>
+      <caption xml:lang="de">Slides-Präsentationseditor beim Erstellen und Überarbeiten mehrerer Folien mit KI</caption>
+      <caption xml:lang="es">Editor Slides creando y puliendo una presentación de varias diapositivas con IA</caption>
+      <caption xml:lang="fr">Éditeur Slides générant et affinant une présentation complète avec l'IA</caption>
+      <caption xml:lang="ja">AI を使って複数スライドのプレゼン資料を生成・調整する Slides エディタ</caption>
+      <caption xml:lang="ko">AI와 함께 여러 장의 프레젠테이션을 생성하고 다듬는 Slides 편집기</caption>
+      <caption xml:lang="zh-Hans">借助 AI 生成并润色多页演示文稿的 Slides 幻灯片编辑器</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.genoffice.app/screenshots/04-whiteboard-ai.png</image>
+      <caption>Whiteboard canvas with AI-assisted system architecture diagrams and sticky notes</caption>
+      <caption xml:lang="de">Whiteboard-Arbeitsfläche mit KI-gestützten Systemarchitektur-Diagrammen und Haftnotizen</caption>
+      <caption xml:lang="es">Lienzo de Whiteboard con diagramas de arquitectura asistidos por IA y notas adhesivas</caption>
+      <caption xml:lang="fr">Tableau blanc Whiteboard avec schémas d'architecture assistés par IA et pense-bêtes</caption>
+      <caption xml:lang="ja">AI アシストでシステム構成図や付箋を作成できる Whiteboard キャンバス</caption>
+      <caption xml:lang="ko">AI 지원 시스템 아키텍처 다이어그램과 스티커 메모를 작성하는 Whiteboard 캔버스</caption>
+      <caption xml:lang="zh-Hans">支持 AI 辅助绘制系统架构图与便利贴的 Whiteboard 白板画布</caption>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <mediatype>application/vnd.openxmlformats-officedocument.wordprocessingml.document</mediatype>
+    <mediatype>application/msword</mediatype>
+    <mediatype>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</mediatype>
+    <mediatype>application/vnd.ms-excel.sheet.macroEnabled.12</mediatype>
+    <mediatype>application/vnd.openxmlformats-officedocument.presentationml.presentation</mediatype>
+    <mediatype>application/vnd.ms-powerpoint</mediatype>
+    <mediatype>application/vnd.ms-excel</mediatype>
+    <mediatype>text/csv</mediatype>
+    <mediatype>text/tab-separated-values</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.spreadsheet</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.spreadsheet-template</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.text</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.text-template</mediatype>
+    <mediatype>application/hwp+zip</mediatype>
+    <mediatype>application/x-hwp</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.presentation</mediatype>
+    <mediatype>application/vnd.oasis.opendocument.presentation-template</mediatype>
+    <mediatype>application/pdf</mediatype>
+    <mediatype>text/markdown</mediatype>
+    <mediatype>text/plain</mediatype>
+    <mediatype>application/json</mediatype>
+    <mediatype>text/html</mediatype>
+    <mediatype>application/x-genoffice-whiteboard</mediatype>
+    <mediatype>application/vnd.ms-visio.drawing</mediatype>
+    <mediatype>application/vnd.ms-visio.drawing.macroEnabled.12</mediatype>
+    <mediatype>application/vnd.xmind.workbook</mediatype>
+    <mediatype>application/x-freemind</mediatype>
+    <mediatype>text/x-opml+xml</mediatype>
+  </provides>
+  <releases>
+    <release version="0.15.1296" date="2026-12-30">
+      <url type="details">https://github.com/genspark-ai/genoffice/releases/tag/v0.15.1296</url>
+      <description>
+        <ul>
+          <li>Export slide decks as narrated videos or short motion clips with editable per-slide scripts, captions, visual pointers, and optional background music.</li>
+          <li xml:lang="de">Präsentationen als vertonte Videos oder kurze Bewegungsvideos exportieren, mit bearbeitbarem Skript pro Folie, Untertiteln, Zeiger und optionaler Hintergrundmusik.</li>
+          <li xml:lang="es">Exporta presentaciones como videos narrados o clips breves con guion editable por diapositiva, subtítulos, puntero visual y música de fondo opcional.</li>
+          <li xml:lang="fr">Exportez vos présentations en vidéos narrées ou courts clips animés avec script modifiable par diapositive, sous-titres, pointeur visuel et musique de fond en option.</li>
+          <li xml:lang="ja">スライドごとの編集可能な台本、字幕、ポインター、BGM 付きでプレゼンテーションをナレーション動画やショート動画として書き出せるようになりました。</li>
+          <li xml:lang="ko">슬라이드별 편집 가능한 대본, 자막, 시각 포인터, 배경 음악을 포함한 내레이션 동영상과 짧은 모션 클립 내보내기 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">支持将幻灯片导出为配音演示视频或短视频，提供逐页可编辑旁白脚本、字幕、视觉指针与可选背景音乐。</li>
+          <li>Record your own voice once in Settings to use for spoken replies and slide narration.</li>
+          <li xml:lang="de">Die eigene Stimme einmalig in den Einstellungen aufnehmen und für gesprochene Antworten sowie Folienkommentare nutzen.</li>
+          <li xml:lang="es">Graba tu propia voz una sola vez en Ajustes para usarla en respuestas habladas y narraciones de diapositivas.</li>
+          <li xml:lang="fr">Enregistrez votre propre voix une seule fois dans les paramètres pour les réponses vocales et la narration de diapositives.</li>
+          <li xml:lang="ja">設定で自分の声を一度録音しておくと、音声応答やスライドのナレーションに利用できます。</li>
+          <li xml:lang="ko">설정에서 본인 목소리를 한 번 녹음해 두면 음성 응답과 슬라이드 내레이션에 사용할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">在设置中录制一次自己的声音，即可用于语音回复与幻灯片旁白配音。</li>
+          <li>Added full Whiteboard mind maps with outline view, multiple diagram layouts, color themes, custom fonts, and XMind, FreeMind, and OPML import and export.</li>
+          <li xml:lang="de">Vollständige Mindmaps im Whiteboard mit Gliederungsansicht, verschiedenen Diagramm-Layouts, Farbschemata, eigenen Schriftarten sowie XMind-, FreeMind- und OPML-Import und -Export.</li>
+          <li xml:lang="es">Nuevos mapas mentales completos en Whiteboard con vista de esquema, varios diseños de diagrama, temas de color, fuentes propias e importación y exportación XMind, FreeMind y OPML.</li>
+          <li xml:lang="fr">Ajout de cartes mentales complètes dans Whiteboard avec vue plan, plusieurs mises en page, thèmes de couleurs, polices personnalisées et import/export XMind, FreeMind et OPML.</li>
+          <li xml:lang="ja">Whiteboard にアウトライン表示、多彩なレイアウト、カラーテーマ、カスタムフォント、XMind・FreeMind・OPML 入出力を備えた本格的なマインドマップ機能を追加しました。</li>
+          <li xml:lang="ko">Whiteboard에 개요 보기, 다양한 다이어그램 레이아웃, 색상 테마, 사용자 글꼴, XMind·FreeMind·OPML 가져오기 및 내보내기를 지원하는 마인드맵 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">Whiteboard 新增完整思维导图功能，支持大纲视图、多种布局、配色主题、自定义字体以及 XMind、FreeMind 与 OPML 导入导出。</li>
+          <li>Improved Docs inline pictures and multi-column layouts, saved pasted images in Sheets, and allowed pasting images to the AI in Whiteboard, Markdown, and PDF.</li>
+          <li xml:lang="de">Verbesserte Inline-Bilder und Mehrspalten-Layouts in Docs, Speichern eingefügter Bilder in Sheets sowie Einfügen von Bildern für die KI in Whiteboard, Markdown und PDF.</li>
+          <li xml:lang="es">Mejoras en imágenes integradas y diseños multicolumna en Docs, guardado de imágenes pegadas en Sheets y posibilidad de pegar imágenes a la IA en Whiteboard, Markdown y PDF.</li>
+          <li xml:lang="fr">Amélioration des images alignées et des mises en page multicolonnes dans Docs, enregistrement des images collées dans Sheets et collage d'images vers l'IA dans Whiteboard, Markdown et PDF.</li>
+          <li xml:lang="ja">Docs のインライン画像と段組みレイアウトを改善し、Sheets で貼り付けた画像の保存に対応、Whiteboard・Markdown・PDF で AI へ画像を貼り付けられるようになりました。</li>
+          <li xml:lang="ko">Docs의 인라인 이미지와 다단 레이아웃을 개선하고 Sheets에 붙여넣은 이미지 저장을 지원하며 Whiteboard, Markdown, PDF에서 AI에 이미지를 바로 붙여넣을 수 있게 했습니다.</li>
+          <li xml:lang="zh-Hans">改进了 Docs 嵌入式图片与多栏排版，支持在 Sheets 中保存粘贴的图片，并可在 Whiteboard、Markdown 与 PDF 中直接向 AI 粘贴图片。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.893" date="2026-12-26">
+      <url type="details">https://github.com/genspark-ai/genoffice/releases/tag/v0.15.893</url>
+      <description>
+        <ul>
+          <li>Added multi-page whiteboards, collapsible mind-map topics, 21 new shapes, and Visio, draw.io, and Mermaid diagram import.</li>
+          <li>Added Format Picture, Text Effects, and Styles panes in Docs and fixed header and footer editing.</li>
+          <li>Faster loading for large formula-heavy spreadsheets, Center Across Selection, and embedded file opening in Sheets.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.549" date="2026-12-24">
+      <url type="details">https://github.com/genspark-ai/genoffice/releases/tag/v0.15.549</url>
+      <description>
+        <ul>
+          <li>Refreshed all editors with a unified ribbon layout, rulers, status bar, and shared AI panel.</li>
+          <li>Added Tight and Through image wrapping in Docs, custom print margins and protected .xls support in Sheets, and movable image stamps in PDF.</li>
+          <li>Added dark canvas mode and native .board saving in Whiteboard.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.15.259" date="2026-12-21">
+      <url type="details">https://github.com/genspark-ai/genoffice/releases/tag/v0.15.259</url>
+      <description>
+        <ul>
+          <li>Introduced opt-in voice control so you can speak commands to edit open documents, generate new files, and undo changes.</li>
+          <li>Added LaTeX math rendering and change summaries in the AI panel alongside custom CSS themes in Markdown.</li>
+          <li>Improved long-document zoom speed in Docs, single-step undo for AI edits in Sheets, and mixed portrait and landscape printing in PDF.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </recommends>
+  <branding>
+    <color type="primary" scheme_preference="light">#f4f4f6</color>
+    <color type="primary" scheme_preference="dark">#1c1e24</color>
+  </branding>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

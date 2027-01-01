@@ -1,0 +1,37 @@
+{
+  "id": "com.genoffice.app",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.genoffice.app.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Only accesses the documents you choose to open and keeps your API keys in isolated app storage.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates. Greift nur auf Dokumente zu, die du öffnest, und schützt deine API-Schlüssel in isoliertem App-Speicher.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas y actualizaciones automáticas. Solo accede a los documentos que eliges abrir y guarda tus claves API en almacenamiento aislado.",
+      "fr": "Compilé depuis le code source pour les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques. Accède uniquement aux documents que vous ouvrez et protège vos clés API dans un espace isolé.",
+      "ja": "Intel、AMD、ARM の各パソコン向けにソースからビルドされ、モダンなディスプレイでの高精細表示と自動アップデートに対応しています。開いたファイルのみにアクセスし、API キーをアプリ専用の隔離領域に安全に保管します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 최신 디스플레이의 선명한 배율 조정과 자동 업데이트를 제공합니다. 직접 연 문서에만 접근하며 API 키를 앱 전용 격리 저장소에 안전하게 보관합니다.",
+      "zh-Hans": "为 Intel、AMD 和 ARM 电脑从源代码直接构建，提供现代显示器的清晰缩放与自动更新。仅访问你主动打开的文档，并将 API 密钥安全存放在独立的应用存储空间中。"
+    },
+    "screenshots": [
+      "screenshots/01-docs-ai.png",
+      "screenshots/02-sheets-ai.png",
+      "screenshots/03-slides-ai.png",
+      "screenshots/04-whiteboard-ai.png"
+    ]
+  }
+}

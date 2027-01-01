@@ -1,0 +1,38 @@
+{
+  "id": "io.github.DetachHead.Rebased",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.DetachHead.Rebased.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "host-command-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Bundles Git out of the box, works with your SSH and GPG agents, and keeps saved credentials isolated without blanket home folder access.",
+    "why_flatport_i18n": {
+      "de": "Für Intel-, AMD- und ARM-Computer mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates. Enthält Git direkt ab Werk, arbeitet mit deinen SSH- und GPG-Agenten zusammen und schützt gespeicherte Zugangsdaten isoliert ohne pauschalen Zugriff auf dein Benutzerverzeichnis.",
+      "es": "Disponible para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Incluye Git listo para usar, se integra con tus agentes SSH y GPG y mantiene tus credenciales aisladas sin pedir acceso completo a tu carpeta personal.",
+      "fr": "Conçu pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques. Inclut Git prêt à l'emploi, fonctionne avec vos agents SSH et GPG et protège vos identifiants isolément sans accès global à votre dossier personnel.",
+      "ja": "Intel・AMD・ARM に対応し、モダンなディスプレイでの高精細表示と自動アップデートを備えています。Git を標準同梱し、SSH や GPG エージェントと連携しながら、ホームフォルダ全体へのアクセスを求めずに認証情報を分離して保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터에 맞춰 최신 디스플레이의 선명한 배율 조정과 자동 업데이트를 제공합니다. Git이 기본 포함되어 있으며 SSH 및 GPG 에이전트와 연동되고, 홈 폴더 전체 접근 권한 없이 저장된 자격 증명을 안전하게 격리합니다.",
+      "zh-Hans": "支持 Intel、AMD 与 ARM 电脑，具备现代显示器的清晰缩放与自动更新。开箱内置 Git，顺畅配合 SSH 与 GPG 代理使用，并在无需访问整个主目录的情况下将保存的凭据独立隔离保护。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ]
+  }
+}

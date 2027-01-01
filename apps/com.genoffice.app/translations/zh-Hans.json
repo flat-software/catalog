@@ -1,0 +1,21 @@
+{
+  "summary": "集文档、表格、演示与白板于一体的开源 AI 办公套件",
+  "description": [
+    "GenOffice 是一款免费开源的本地办公套件，将 Docs、Sheets、Slides、PDF、Markdown、HTML 与 Whiteboard 整合在同一工作区中。它原生读写标准 Word (.docx)、Excel (.xlsx) 与 PowerPoint (.pptx) 文件并完整保留未改动部分的原始格式，同时支持导入 ODF、旧版 Office、Visio、XMind 与 Hancom 文档。",
+    "每个编辑器都内置了可直接读写当前文档的 AI 助手，而非独立的侧边聊天框。你可以通过修订对比与一键回滚审阅每次修改，在表格中生成实时公式与图表，将幻灯片导出为带配音的视频，在无限白板上绘制架构图与思维导图，也可自由接入 Anthropic、OpenAI、Gemini、DeepSeek 或本地模型的自有 API 密钥。"
+  ],
+  "captions": [
+    "使用内置 AI 助手与一键回滚编辑 Word 文档的 Docs 编辑器",
+    "包含实时 SUMIF 公式、柱状图与 AI 数据分析的 Sheets 表格编辑器",
+    "借助 AI 生成并润色多页演示文稿的 Slides 幻灯片编辑器",
+    "支持 AI 辅助绘制系统架构图与便利贴的 Whiteboard 白板画布"
+  ],
+  "releases": {
+    "0.15.1296": [
+      "支持将幻灯片导出为配音演示视频或短视频，提供逐页可编辑旁白脚本、字幕、视觉指针与可选背景音乐。",
+      "在设置中录制一次自己的声音，即可用于语音回复与幻灯片旁白配音。",
+      "Whiteboard 新增完整思维导图功能，支持大纲视图、多种布局、配色主题、自定义字体以及 XMind、FreeMind 与 OPML 导入导出。",
+      "改进了 Docs 嵌入式图片与多栏排版，支持在 Sheets 中保存粘贴的图片，并可在 Whiteboard、Markdown 与 PDF 中直接向 AI 粘贴图片。"
+    ]
+  }
+}

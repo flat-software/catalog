@@ -1,0 +1,90 @@
+app-id: com.meld.desktop
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: meld
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Notifications
+  - --own-name=org.mpris.MediaPlayer2.meld
+  - --talk-name=com.canonical.Unity
+  - --talk-name=com.canonical.Unity.LauncherEntry
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-2-1
+  - --filesystem=xdg-download
+  - --filesystem=xdg-music
+
+modules:
+  - ../../shared/modules/squashfs-tools.json
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: meld
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        OFFSET="$(python3 -c '
+        import struct
+        with open("meld.AppImage", "rb") as f:
+            hdr = f.read(64)
+        e_shoff = struct.unpack_from("<Q", hdr, 40)[0]
+        e_shentsize, e_shnum = struct.unpack_from("<HH", hdr, 58)
+        print(e_shoff + e_shentsize * e_shnum)
+        ')"
+        /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d /app/meld meld.AppImage
+        rm -f /app/bin/unsquashfs
+        chmod -R u+w,a+rX /app/meld
+        test -x /app/meld/AppRun
+        test -x /app/meld/bin/Meld
+        test -x /app/meld/bin/Meld.bin
+      - install -Dm755 meld.sh /app/bin/meld
+      - install -Dm644 com.meld.desktop.desktop /app/share/applications/com.meld.desktop.desktop
+      - install -Dm644 com.meld.desktop.metainfo.xml /app/share/metainfo/com.meld.desktop.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.meld.desktop.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.meld.desktop.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: file
+        dest-filename: meld.AppImage
+        only-arches:
+          - x86_64
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.1.0/meld-desktop-linux-x64-1.1.0.AppImage
+        sha256: 68f91a3b4d72ba26678e3b277269c6f3cd0f8da08b52b2461f33c12a53460af2
+        x-checker-data:
+          type: json
+          is-main-source: true
+          url: https://api.github.com/repos/FrancescoGrazioso/Meld/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^meld-desktop-linux-x64-[0-9].*\\.AppImage$")) | .browser_download_url
+      - type: file
+        dest-filename: meld.AppImage
+        only-arches:
+          - aarch64
+        url: https://github.com/FrancescoGrazioso/Meld/releases/download/v1.1.0/meld-desktop-linux-arm64-1.1.0.AppImage
+        sha256: 798a8079647aec81c7b6be1e8d6796580fe014c6a1dd3d8c6f0bb5a682632c3f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/FrancescoGrazioso/Meld/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^meld-desktop-linux-arm64-[0-9].*\\.AppImage$")) | .browser_download_url
+      - type: file
+        path: meld.sh
+      - type: file
+        path: com.meld.desktop.desktop
+      - type: file
+        path: com.meld.desktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

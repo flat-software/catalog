@@ -1,0 +1,165 @@
+app-id: com.genoffice.app
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "26.08"
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.node24
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: genoffice
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --unset-env=ELECTRON_RUN_AS_NODE
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_TRASH=gio
+  - --metadata=X-Sandbox-Permissions=microphone=For voice commands and recording your own voice for slide narration
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für Sprachbefehle und die Aufnahme deiner eigenen Stimme für Folienkommentare
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para comandos de voz y grabar tu propia voz para la narración de diapositivas
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour les commandes vocales et l'enregistrement de votre voix pour la narration de diapositives
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=音声コマンドやスライドナレーション用の音声録音のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=음성 명령 및 슬라이드 내레이션용 본인 음성 녹음을 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于语音控制以及录制你自己的声音为幻灯片配音
+
+modules:
+  - name: genoffice
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/node24/bin:/usr/lib/sdk/rust-stable/bin
+      env:
+        CI: "true"
+        ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        npm_config_cache: /run/build/genoffice/flatpak-node/npm-cache
+        npm_config_offline: "true"
+        npm_config_nodedir: /usr/lib/sdk/node24
+        XDG_CACHE_HOME: /run/build/genoffice/flatpak-node/cache
+        NODE_OPTIONS: "--max-old-space-size=6144"
+        CARGO_HOME: /run/build/genoffice/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+    build-commands:
+      - npm ci --offline --ignore-scripts --cache=/run/build/genoffice/flatpak-node/npm-cache
+      - |
+        set -euo pipefail
+        mkdir -p node_modules/electron/dist
+        unzip -qo flatpak-node/electron.zip -d node_modules/electron/dist
+        test -x node_modules/electron/dist/electron
+        test -f node_modules/electron/dist/LICENSES.chromium.html
+      - cargo build --release --offline --manifest-path apps/sheets/native/xlsx-engine/Cargo.toml
+      - test -x apps/sheets/native/xlsx-engine/target/release/xlsx-sidecar
+      - node tools/gen-third-party-notices.mjs
+      - npm run build -w @genoffice/docs
+      - (cd apps/sheets && ../../node_modules/.bin/electron-vite build)
+      - npm run build -w @genoffice/slides
+      - npm run build -w @genoffice/pdf
+      - npm run build -w @genoffice/markdown
+      - npm run build -w @genoffice/html
+      - npm run build -w @genoffice/whiteboard
+      - GENOFFICE_APP_VERSION=0.15.1296 npm run build -w @genoffice/cli
+      - |
+        python3 - <<'PY'
+        import json
+        from pathlib import Path
+
+        p = Path("apps/shell/package.json")
+        pkg = json.loads(p.read_text(encoding="utf-8"))
+        pkg["desktopName"] = "com.genoffice.app.desktop"
+        p.write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+        PY
+      - npm run build -w @genoffice/shell
+      - |
+        set -euo pipefail
+        case "${FLATPAK_ARCH}" in
+          x86_64)  ARCH_FLAG="--x64";   export GENOFFICE_LINUX_ARM64=0 ;;
+          aarch64) ARCH_FLAG="--arm64"; export GENOFFICE_LINUX_ARM64=1 ;;
+          *) echo "Unsupported architecture: ${FLATPAK_ARCH}" >&2; exit 1 ;;
+        esac
+        ELECTRON_DIST="${PWD}/node_modules/electron/dist"
+        ELECTRON_VER="$(sed 's/^v//' "${ELECTRON_DIST}/version")"
+        (
+          cd apps/shell
+          ../../node_modules/.bin/electron-builder --linux dir "${ARCH_FLAG}" \
+            --config electron-builder.cjs \
+            --publish=never \
+            -c.npmRebuild=false \
+            "-c.electronVersion=${ELECTRON_VER}" \
+            "-c.electronDist=${ELECTRON_DIST}" \
+            "-c.extraMetadata.version=0.15.1296"
+        )
+      - |
+        set -euo pipefail
+        build_dir="$(ls -d apps/shell/release/linux*unpacked | head -n 1)"
+        test -d "$build_dir"
+        rm -rf /app/genoffice
+        cp -a "$build_dir" /app/genoffice
+        test -x /app/genoffice/genoffice
+        test -x /app/genoffice/resources/native/xlsx-sidecar
+        test -f /app/genoffice/resources/app.asar
+        rm -f /app/genoffice/resources/app-update.yml /app/genoffice/resources/apparmor-profile /app/genoffice/chrome-sandbox
+        chmod -R u+w,a+rX,a-s /app/genoffice
+        if command -v patch-electron-desktop-filename >/dev/null 2>&1; then
+          patch-electron-desktop-filename --desktop-filename com.genoffice.app /app/genoffice/resources/app.asar || true
+        fi
+        rm -rf node_modules apps/shell/release flatpak-node cargo apps/sheets/native/xlsx-engine/target
+      - install -Dm755 genoffice.sh /app/bin/genoffice
+      - install -Dm644 com.genoffice.app.desktop /app/share/applications/com.genoffice.app.desktop
+      - install -Dm644 com.genoffice.app.metainfo.xml /app/share/metainfo/com.genoffice.app.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.genoffice.app.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.genoffice.app.png
+      - install -Dm644 LICENSE /app/share/licenses/com.genoffice.app/LICENSE
+      - install -Dm644 NOTICE /app/share/licenses/com.genoffice.app/NOTICE
+    sources:
+      - type: archive
+        url: https://github.com/genspark-ai/genoffice/archive/refs/tags/v0.15.1296.tar.gz
+        sha256: 08f71c39816ac71fc9ca8e64517a9047610312b3b67d7e926966e313b337b4a0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/genspark-ai/genoffice/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/genspark-ai/genoffice/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - x86_64
+        url: https://github.com/electron/electron/releases/download/v43.8.10/electron-v43.8.10-linux-x64.zip
+        sha256: 657998e8d675aefd16f624b4771e7b9e8f6de34d6c11abfc9cf90d55894adc53
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^43\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-x64.zip"'
+      - type: file
+        dest: flatpak-node
+        dest-filename: electron.zip
+        only-arches:
+          - aarch64
+        url: https://github.com/electron/electron/releases/download/v43.8.10/electron-v43.8.10-linux-arm64.zip
+        sha256: 05db6b6a7005dff85c9324abb0d860f7fe6ffcdc372d194c4b53d1ffce56df04
+        x-checker-data:
+          type: json
+          url: https://releases.electronjs.org/releases.json
+          version-query: '[.[] | select(.version | test("^43\\.[0-9]+\\.[0-9]+$"))][0].version'
+          url-query: '"https://github.com/electron/electron/releases/download/v" + $version + "/electron-v" + $version + "-linux-arm64.zip"'
+      - npm-sources.json
+      - cargo-sources.json
+      - type: file
+        path: genoffice.sh
+      - type: file
+        path: com.genoffice.app.desktop
+      - type: file
+        path: com.genoffice.app.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.DetachHead.Rebased</id>
+  <launchable type="desktop-id">io.github.DetachHead.Rebased.desktop</launchable>
+  <name>Rebased</name>
+  <summary>Standalone Git client built on the IntelliJ platform</summary>
+  <summary xml:lang="de">Eigenständiger Git-Client auf Basis der IntelliJ-Plattform</summary>
+  <summary xml:lang="es">Cliente Git independiente basado en la plataforma IntelliJ</summary>
+  <summary xml:lang="fr">Client Git autonome basé sur la plateforme IntelliJ</summary>
+  <summary xml:lang="ja">IntelliJ プラットフォーム基盤の専用 Git クライアント</summary>
+  <summary xml:lang="ko">IntelliJ 플랫폼 기반의 독립형 Git 클라이언트</summary>
+  <summary xml:lang="zh-Hans">基于 IntelliJ 平台的独立 Git 客户端</summary>
+  <developer id="io.github.detachhead">
+    <name>DetachHead</name>
+  </developer>
+  <url type="homepage">https://github.com/DetachHead/rebased</url>
+  <url type="bugtracker">https://github.com/DetachHead/rebased/issues</url>
+  <url type="vcs-browser">https://github.com/DetachHead/rebased</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Rebased brings IntelliJ's acclaimed Git tools to a dedicated, lightweight desktop app. Review branch graphs, stage individual lines or hunks, resolve complex three-way merges, and run interactive rebases without launching a full language IDE.</p>
+    <p>Work seamlessly with GitHub and GitLab repositories, compare changes in a syntax-highlighted side-by-side diff viewer, inspect local history, and use the built-in terminal alongside Rebased-exclusive options like showing the Git log directly in the main workspace, keeping repositories free of .idea folders, and toggling background indexing on or off.</p>
+    <p xml:lang="de">Rebased bringt die geschätzten Git-Werkzeuge von IntelliJ in eine eigenständige, schlanke Desktop-App. Prüfe Branch-Graphen, stelle einzelne Zeilen oder Abschnitte bereit, löse komplexe Drei-Wege-Merges und führe interaktive Rebases durch, ohne eine komplette IDE zu starten.</p>
+    <p xml:lang="de">Arbeite nahtlos mit GitHub- und GitLab-Repositories, vergleiche Änderungen in der Diff-Ansicht mit Syntaxhervorhebung, sieh dir den lokalen Verlauf an und nutze das integrierte Terminal zusammen mit Rebased-exklusiven Optionen wie dem Git-Log im Hauptbereich, Projekten ohne .idea-Ordner und abschaltbarer Hintergrundindizierung.</p>
+    <p xml:lang="es">Rebased lleva las reconocidas herramientas Git de IntelliJ a una aplicación de escritorio dedicada y ligera. Explora grafos de ramas, prepara líneas o fragmentos concretos, resuelve fusiones complejas a tres bandas y realiza rebases interactivos sin abrir un IDE completo.</p>
+    <p xml:lang="es">Trabaja sin fricción con repositorios de GitHub y GitLab, compara cambios en un visor de diferencias lado a lado con resaltado de sintaxis, consulta el historial local y usa la terminal integrada junto con opciones exclusivas de Rebased como mostrar el registro Git en la ventana principal, evitar carpetas .idea en los repositorios y activar o desactivar la indexación en segundo plano.</p>
+    <p xml:lang="fr">Rebased réunit les outils Git réputés d'IntelliJ dans une application de bureau légère et dédiée. Parcourez les graphes de branches, indexez des lignes ou blocs précis, résolvez des fusions à trois voies complexes et réalisez des rebases interactifs sans lancer un IDE complet.</p>
+    <p xml:lang="fr">Travaillez facilement avec vos dépôts GitHub et GitLab, comparez vos modifications côte à côte avec la coloration syntaxique, consultez l'historique local et profitez du terminal intégré ainsi que d'options exclusives à Rebased : affichage du journal Git dans la fenêtre principale, dépôts sans dossier .idea et contrôle de l'indexation en arrière-plan.</p>
+    <p xml:lang="ja">Rebased は定評のある IntelliJ の Git 機能を独立した軽快なデスクトップアプリとして提供します。フル機能の IDE を起動することなく、ブランチグラフの確認、行単位やハンク単位のステージング、複雑な3ウェイマージの解決、インタラクティブリベースを快適に行えます。</p>
+    <p xml:lang="ja">GitHub や GitLab リポジトリとのシームレスな連携、シンタックスハイライト付きの左右比較 Diff ビューア、ローカル履歴、統合ターミナルに加えて、メイン画面への Git ログ表示、.idea フォルダの作成無効化、バックグラウンドインデックスの切り替えなど Rebased 独自の設定も備えています。</p>
+    <p xml:lang="ko">Rebased는 뛰어난 IntelliJ Git 도구를 가볍고 독립적인 데스크톱 앱으로 제공합니다. 전체 IDE를 실행하지 않고도 브랜치 그래프 탐색, 줄 및 청크 단위 스테이징, 복잡한 3방향 병합 해결, 대화형 리베이스를 빠르게 처리할 수 있습니다.</p>
+    <p xml:lang="ko">GitHub 및 GitLab 저장소 연동, 구문 강조를 지원하는 좌우 비교 Diff 뷰어, 로컬 히스토리, 내장 터미널을 갖추었으며 메인 작업 영역에 Git 로그 표시, 저장소 내 .idea 폴더 생성 비활성화, 백그라운드 인덱싱 제어 등 Rebased 전용 옵션도 제공합니다.</p>
+    <p xml:lang="zh-Hans">Rebased 将备受好评的 IntelliJ Git 工具带入轻巧独立的桌面应用中。无需启动完整的语言 IDE，即可浏览分支提交图、按行或按代码块暂存更改、处理复杂的三方合并并执行交互式变基。</p>
+    <p xml:lang="zh-Hans">支持无缝衔接 GitHub 与 GitLab 仓库，提供带语法高亮的并排差异对比视图、本地历史记录和内置终端，并包含 Rebased 专属功能：在主工作区直接展示 Git 日志、避免在项目目录生成 .idea 文件夹以及自由开关后台索引。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>RevisionControl</category>
+    <category>IDE</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#FFF1E8</color>
+    <color type="primary" scheme_preference="dark">#2B160D</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <caption>Project explorer and multi-branch Git log graph in dark mode</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.DetachHead.Rebased/screenshots/screenshot1.png</image>
+      <caption xml:lang="de">Projekt-Explorer und verzweigter Git-Log-Graph im dunklen Design</caption>
+      <caption xml:lang="es">Explorador de proyecto y grafo de historial Git con múltiples ramas en modo oscuro</caption>
+      <caption xml:lang="fr">Explorateur de projet et graphe d'historique Git multi-branches en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードのプロジェクトエクスプローラーと複数ブランチの Git ロググラフ</caption>
+      <caption xml:lang="ko">다크 모드의 프로젝트 탐색기와 다중 브랜치 Git 로그 그래프</caption>
+      <caption xml:lang="zh-Hans">深色模式下的项目文件树与多分支 Git 提交日志图</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <caption>Full-width Git commit history with branch graph, filters, and tag badges in light mode</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.DetachHead.Rebased/screenshots/screenshot2.png</image>
+      <caption xml:lang="de">Git-Commit-Verlauf in voller Breite mit Branch-Graph, Filtern und Tag-Markierungen im hellen Design</caption>
+      <caption xml:lang="es">Historial de commits Git a ancho completo con grafo de ramas, filtros y etiquetas en modo claro</caption>
+      <caption xml:lang="fr">Historique complet des commits Git avec graphe de branches, filtres et étiquettes en mode clair</caption>
+      <caption xml:lang="ja">ライトモードのブランチグラフ・フィルター・タグ表示を備えた全幅 Git コミット履歴</caption>
+      <caption xml:lang="ko">라이트 모드의 브랜치 그래프, 필터 및 태그 배지를 포함한 전체 너비 Git 커밋 기록</caption>
+      <caption xml:lang="zh-Hans">浅色模式下带有分支图、筛选栏与标签徽章的全宽 Git 提交历史</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Side-by-side diff viewer with syntax highlighting and inline change markers</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.DetachHead.Rebased/screenshots/screenshot3.png</image>
+      <caption xml:lang="de">Nebeneinander-Diff-Ansicht mit Syntaxhervorhebung und markierten Änderungen</caption>
+      <caption xml:lang="es">Visor de diferencias lado a lado con resaltado de sintaxis y marcadores de cambios en línea</caption>
+      <caption xml:lang="fr">Visionneuse de différences côte à côte avec coloration syntaxique et repères de modifications</caption>
+      <caption xml:lang="ja">シンタックスハイライトと変更箇所マーカーを備えた左右比較 Diff ビューア</caption>
+      <caption xml:lang="ko">구문 강조와 인라인 변경 표시가 포함된 좌우 비교 Diff 뷰어</caption>
+      <caption xml:lang="zh-Hans">带语法高亮和行内变更标记的并排差异对比视图</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="1.1.26" date="2026-12-23">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.26</url>
+      <description>
+        <ul>
+          <li>Updated the underlying IntelliJ platform to 2026.3.2 with the latest Git, diff, and stability fixes.</li>
+          <li xml:lang="de">Die zugrunde liegende IntelliJ-Plattform wurde auf 2026.3.2 mit aktuellen Git-, Diff- und Stabilitätskorrekturen aktualisiert.</li>
+          <li xml:lang="es">Se actualizó la plataforma IntelliJ base a la versión 2026.3.2 con las últimas mejoras de Git, diferencias y estabilidad.</li>
+          <li xml:lang="fr">Mise à jour de la plateforme IntelliJ sous-jacente vers 2026.3.2 avec les derniers correctifs Git, diff et de stabilité.</li>
+          <li xml:lang="ja">基盤となる IntelliJ プラットフォームを 2026.3.2 に更新し、最新の Git・差分表示・安定性の修正を取り込みました。</li>
+          <li xml:lang="ko">기반 IntelliJ 플랫폼을 2026.3.2로 업데이트하여 최신 Git, Diff 및 안정성 개선 사항을 반영했습니다.</li>
+          <li xml:lang="zh-Hans">底层 IntelliJ 平台升级至 2026.3.2，带来最新的 Git、差异对比与稳定性修复。</li>
+          <li>Always disables usage statistics collection so telemetry stays off by default.</li>
+          <li xml:lang="de">Die Erfassung von Nutzungsstatistiken ist nun dauerhaft deaktiviert.</li>
+          <li xml:lang="es">La recopilación de estadísticas de uso permanece desactivada de forma permanente.</li>
+          <li xml:lang="fr">La collecte de statistiques d'utilisation reste désormais toujours désactivée.</li>
+          <li xml:lang="ja">利用統計の収集チェックが常に無効になるように変更しました。</li>
+          <li xml:lang="ko">사용 통계 수집이 항상 비활성화되도록 변경했습니다.</li>
+          <li xml:lang="zh-Hans">始终禁用使用统计收集，默认保持遥测关闭。</li>
+          <li>Clarified the plugin restart button label to read Needs Restart.</li>
+          <li xml:lang="de">Die Schaltfläche zum Neustart nach Plugin-Änderungen trägt jetzt die klarere Beschriftung Needs Restart.</li>
+          <li xml:lang="es">Se aclaró la etiqueta del botón de reinicio de complementos para mostrar Needs Restart.</li>
+          <li xml:lang="fr">Libellé du bouton de redémarrage des extensions clarifié en Needs Restart.</li>
+          <li xml:lang="ja">プラグイン変更後の再起動ボタン表示を Needs Restart に分かりやすく更新しました。</li>
+          <li xml:lang="ko">플러그인 재시작 버튼 문구를 Needs Restart로 명확하게 변경했습니다.</li>
+          <li xml:lang="zh-Hans">将插件重启按钮文案调整为更清晰的 Needs Restart。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.25" date="2026-12-05">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.25</url>
+      <description>
+        <ul>
+          <li>Enabled the Git credential helper option by default for smoother authentication.</li>
+          <li>Fixed Local History actions appearing disabled in repositories.</li>
+          <li>Updated the underlying IntelliJ platform to 2026.3.1.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.24" date="2026-11-08">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.24</url>
+      <description>
+        <ul>
+          <li>Upgraded the IntelliJ platform base to 2026.3.</li>
+          <li>Removed the bundled Data Editor and Viewer plugin to keep the app lean and focused on Git.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.23" date="2026-10-31">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.23</url>
+      <description>
+        <ul>
+          <li>Updated the underlying IntelliJ platform to 2026.2.4 with stability and bug fixes.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.20" date="2026-10-06">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.20</url>
+      <description>
+        <ul>
+          <li>Removed the empty Commit Options header and corrected the commit options panel sizing.</li>
+          <li>Stopped showing the commit checks notice while repository files are still indexing.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.1.19" date="2026-09-27">
+      <url type="details">https://github.com/DetachHead/rebased/releases/tag/1.1.19</url>
+      <description>
+        <ul>
+          <li>Restored file indexing for project search and added a setting to turn indexing off when not needed.</li>
+          <li>Added a Rebased setting badge in preferences to highlight options exclusive to Rebased.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">host-command-access</value>
+  </custom>
+</component>

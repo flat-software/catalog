@@ -1,0 +1,38 @@
+{
+  "id": "com.meld.desktop",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.meld.desktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "music-folder-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install with smooth scaling on modern displays. Runs on Intel, AMD, and ARM computers, stays up to date automatically, and keeps your account tokens and personal files private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar mit scharfer Darstellung auf modernen Displays. Läuft auf Intel-, AMD- und ARM-Computern, bleibt automatisch aktuell und schützt deine Zugangsdaten sowie persönlichen Dateien.",
+      "es": "Listo para usar nada más instalarlo con escalado nítido en pantallas modernas. Funciona en equipos Intel, AMD y ARM, se actualiza automáticamente y mantiene privados tus credenciales y archivos personales.",
+      "fr": "Prêt à être lancé dès l'installation avec un affichage net sur les écrans modernes. Compatible avec les ordinateurs Intel, AMD et ARM, il se met à jour automatiquement tout en protégeant vos identifiants et fichiers personnels.",
+      "ja": "インストール後すぐ起動でき、高精細ディスプレイでも滑らかに表示されます。Intel・AMD・ARM のパソコンに対応し、自動更新で最新状態を保ちながらログイン情報や個人ファイルを守ります。",
+      "ko": "설치 직후 바로 실행되며 최신 디스플레이에서도 선명하고 부드럽게 표시됩니다. Intel, AMD, ARM 컴퓨터를 모두 지원하고 자동으로 최신 상태를 유지하며 계정 토큰과 개인 파일을 안전하게 보호합니다.",
+      "zh-Hans": "安装后即可直接启动，在现代高分屏上清晰流畅。全面支持 Intel、AMD 与 ARM 电脑，自动保持最新版本，同时隔离保护你的账号凭据与个人文件隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="go-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#26282E"/>
+      <stop offset="55%" stop-color="#16181D"/>
+      <stop offset="100%" stop-color="#0D0E12"/>
+    </linearGradient>
+    <linearGradient id="go-fg" x1="512" y1="205" x2="512" y2="819" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EBEEF3"/>
+    </linearGradient>
+    <mask id="go-cutout">
+      <rect width="1024" height="1024" fill="white"/>
+      <g transform="translate(14 14) scale(4.15)">
+        <path d="M99 102C99 93.1634 106.163 86 115 86H141V138C141 146.837 133.837 154 125 154H99V102Z" fill="black"/>
+      </g>
+    </mask>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#go-bg)"/>
+    <g mask="url(#go-cutout)">
+      <g transform="translate(14 14) scale(4.15)">
+        <rect x="51" y="46" width="90" height="108" rx="16" fill="url(#go-fg)"/>
+        <rect x="99" y="86" width="90" height="108" rx="16" fill="url(#go-fg)"/>
+      </g>
+    </g>
+  </g>
+</svg>

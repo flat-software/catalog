@@ -1,0 +1,37 @@
+{
+  "id": "io.github.frandavid100.leaf",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "io.github.frandavid100.leaf.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-main.png",
+      "screenshots/02-layout.png",
+      "screenshots/03-review.png",
+      "screenshots/04-format.png"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays, automatic updates, and strict offline privacy that only accesses the documents you open.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit scharfer Skalierung auf modernen Bildschirmen, automatischen Updates und Offline-Datenschutz, der nur auf von dir geöffnete Dokumente zugreift.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas, actualizaciones automáticas y privacidad sin conexión que solo accede a los documentos que abres.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes, des mises à jour automatiques et une confidentialité hors ligne qui n'accède qu'aux documents que vous ouvrez.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、モダンなディスプレイでの鮮明な表示、自動アップデート、開いた文書のみにアクセスするオフライン重視のプライバシー保護を備えています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 최신 디스플레이의 선명한 스케일링, 자동 업데이트, 사용자가 연 문서에만 접근하는 오프라인 개인정보 보호를 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代显示器的清晰缩放与自动更新，并采用完全离线隐私保护，仅访问你主动打开的文档。"
+    }
+  }
+}
