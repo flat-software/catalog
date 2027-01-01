@@ -548,9 +548,9 @@ modules:
           - Telegram/ThirdParty/twidget/rust/Cargo.lock
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/telegramdesktop/tdesktop/releases
-          tag-query: first | .tag_name
-          timestamp-query: first | .published_at
+          url: https://api.github.com/repos/telegramdesktop/tdesktop/releases/latest
+          tag-query: .tag_name
+          timestamp-query: .published_at
           version-query: $tag | sub("^[vV]"; "")
           is-important: true
       - tdesktop.yml
