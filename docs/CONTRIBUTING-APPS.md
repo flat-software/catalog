@@ -65,8 +65,9 @@ Before finalizing **any** new app or major repackaging PR, verify every applicab
    - Remove `resources/app-update.yml` (enforced by CI).
    - Patch `resources/app.asar` with `patch-electron-desktop-filename --desktop-filename <app-id> <path>/resources/app.asar` during build or `apply_extra.sh` so Wayland `app_id` and dock icon matching work reliably.
    - Set `--unset-env=ELECTRON_RUN_AS_NODE`, `--env=ELECTRON_OZONE_PLATFORM_HINT=auto`, `--env=ELECTRON_TRASH=gio`, `--env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons`, launch through `zypak-wrapper` with `--ozone-platform-hint=auto --enable-wayland-ime`, and set per-app `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"`.
-3. **Wayland-only & localized portal permission prompts:**
+3. **Wayland-only, minimal folder access & localized portal permission prompts:**
    - Wayland-native apps must grant only `--socket=wayland` (never `--socket=fallback-x11`, `--socket=x11`, or `--share=ipc`). Set `QT_QPA_PLATFORM=wayland` for Qt apps and `GDK_BACKEND=wayland` where needed.
+   - **Avoid unnecessary static `xdg-documents` / `xdg-music` / `xdg-pictures` / `xdg-videos` grants:** Editors, IDEs, vaults, and creative apps with native `org.freedesktop.portal.FileChooser` dialogs must rely on the portal instead of static folder grants. Only grant `xdg-download` for browsers/downloaders/chat apps, or scoped/portal-chosen folders when an app genuinely needs an automatic output or library directory.
    - Whenever an app accesses the microphone or camera, add localized `--metadata=X-Sandbox-Permissions=microphone[...]` / `camera[...]` strings across all 7 locales (`en`, `de`, `es`, `fr`, `ja`, `ko`, `zh_CN`).
 4. **Source builds & dual-arch (`x86_64` + `aarch64`):**
    - Package both `x86_64` and `aarch64` whenever upstream ships ARM64 artifacts or builds cleanly from source.

@@ -16,20 +16,18 @@
   "validation": {
     "badge": "pending",
     "wayland": "native",
-    "sandbox": "disclosed",
-    "disclosures": [
-      "videos-folder-access"
-    ]
+    "sandbox": "strict",
+    "disclosures": []
   },
   "store": {
-    "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware-accelerated video editing, crisp display scaling, and automatic updates. Works with your Videos folder while keeping the rest of your personal files private.",
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware-accelerated video editing, crisp display scaling, and automatic updates. Keeps your personal files private and only accesses the clips and projects you open or export.",
     "why_flatport_i18n": {
-      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit hardwarebeschleunigter Videobearbeitung, scharfer Bildschirmskalierung und automatischen Updates. Arbeitet mit deinem Ordner Videos und schützt deine übrigen persönlichen Dateien.",
-      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con edición de video acelerada por hardware, escalado nítido en pantalla y actualizaciones automáticas. Funciona con tu carpeta Videos manteniendo privados el resto de tus archivos personales.",
-      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec montage vidéo accéléré par le matériel, mise à l'échelle nette et mises à jour automatiques. Accède à votre dossier Vidéos tout en protégeant le reste de vos fichiers personnels.",
-      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ハードウェア加速の動画編集、鮮明な画面スケーリング、自動アップデートに対応します。ビデオフォルダを扱いつつ、他の個人ファイルをしっかり保護します。",
-      "ko": "Intel, AMD, ARM 컴퓨터를 위해 소스에서 직접 빌드되어 하드웨어 가속 동영상 편집, 선명한 화면 배율, 자동 업데이트를 제공합니다. 동영상 폴더를 사용하면서도 나머지 개인 파일은 안전하게 보호합니다.",
-      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，带来硬件加速视频剪辑、清晰的高清显示缩放与自动更新。可顺畅使用你的视频文件夹，同时保护其余个人文件的隐私安全。"
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit hardwarebeschleunigter Videobearbeitung, scharfer Bildschirmskalierung und automatischen Updates. Schützt deine persönlichen Dateien und greift nur auf Clips und Projekte zu, die du öffnest oder exportierst.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con edición de video acelerada por hardware, escalado nítido en pantalla y actualizaciones automáticas. Mantiene privados tus archivos personales y solo accede a los clips y proyectos que abres o exportas.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec montage vidéo accéléré par le matériel, mise à l'échelle nette et mises à jour automatiques. Protège vos fichiers personnels et n'accède qu'aux clips et projets que vous ouvrez ou exportez.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、ハードウェア加速の動画編集、鮮明な画面スケーリング、自動アップデートに対応します。個人ファイルを保護し、開いたり書き出したりするクリップやプロジェクトにのみアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터를 위해 소스에서 직접 빌드되어 하드웨어 가속 동영상 편집, 선명한 화면 배율, 자동 업데이트를 제공합니다. 개인 파일을 안전하게 보호하며 직접 열거나 내보내는 클립과 프로젝트에만 접근합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，带来硬件加速视频剪辑、清晰的高清显示缩放与自动更新。保护你的个人文件隐私，仅访问你主动打开或导出的素材与项目。"
     },
     "screenshots": [
       "screenshots/01-timeline-workspace.webp",

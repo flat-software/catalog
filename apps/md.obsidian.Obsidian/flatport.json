@@ -11,11 +11,10 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "silver",
+    "badge": "gold",
     "wayland": "native",
-    "sandbox": "disclosed",
+    "sandbox": "strict",
     "disclosures": [
-      "documents-folder-access",
       "proprietary-extra-data"
     ],
     "tested": {
@@ -28,7 +27,7 @@
     }
   },
   "store": {
-    "why_flatport": "Tested on real Linux hardware for Intel, AMD, and ARM computers, with crisp display scaling and automatic updates alongside your other apps. Access is limited to your Documents folder instead of your entire personal directory.",
+    "why_flatport": "Tested on real Linux hardware for Intel, AMD, and ARM computers, with crisp display scaling and automatic updates alongside your other apps. Keeps your personal files private and only accesses the vault folders you explicitly choose.",
     "pricing": {
       "model": "freemium",
       "free_tier": true,
@@ -110,12 +109,12 @@
       "screenshots/bases.png"
     ],
     "why_flatport_i18n": {
-      "fr": "Testé sur de vraies machines Linux pour Intel, AMD et ARM, avec un affichage net et des mises à jour automatiques avec vos autres apps. L'accès est limité à votre dossier Documents plutôt qu'à l'ensemble de votre dossier personnel.",
-      "de": "Auf echter Linux-Hardware für Intel-, AMD- und ARM-Computer getestet, mit gestochen scharfer Darstellung und automatischen Updates zusammen mit deinen anderen Apps. Der Zugriff bleibt auf deinen Dokumente-Ordner beschränkt statt auf dein gesamtes Benutzerverzeichnis.",
-      "es": "Probado en equipos Linux reales para Intel, AMD y ARM, con una visualización nítida y actualizaciones automáticas junto con tus demás apps. El acceso se limita a tu carpeta Documentos en lugar de toda tu carpeta personal.",
-      "ja": "Intel・AMD・ARM の Linux 実機で検証済み。くっきりした高精細表示と他のアプリと一緒の自動更新に対応し、アクセス範囲もホーム全体ではなくドキュメントフォルダのみに絞っています。",
-      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，支持清晰的高分屏显示并随其他应用自动更新。文件访问范围仅限于“文档”文件夹，无需触及你的整个个人目录。",
-      "ko": "Intel, AMD, ARM 기반 실제 Linux 하드웨어에서 검증되었으며, 선명한 화면 배율과 다른 앱과 함께 제공되는 자동 업데이트를 지원합니다. 접근 권한은 전체 개인 폴더가 아닌 문서 폴더로만 제한됩니다."
+      "fr": "Testé sur de vraies machines Linux pour Intel, AMD et ARM, avec un affichage net et des mises à jour automatiques avec vos autres apps. Protège vos fichiers personnels et n'accède qu'aux dossiers de coffre que vous choisissez explicitement.",
+      "de": "Auf echter Linux-Hardware für Intel-, AMD- und ARM-Computer getestet, mit gestochen scharfer Darstellung und automatischen Updates zusammen mit deinen anderen Apps. Schützt deine persönlichen Dateien und greift nur auf die Vault-Ordner zu, die du ausdrücklich auswählst.",
+      "es": "Probado en equipos Linux reales para Intel, AMD y ARM, con una visualización nítida y actualizaciones automáticas junto con tus demás apps. Mantiene privados tus archivos personales y solo accede a las carpetas de bóveda que eliges explícitamente.",
+      "ja": "Intel・AMD・ARM の Linux 実機で検証済み。くっきりした高精細表示と他のアプリと一緒の自動更新に対応し、明示的に選んだ保管庫フォルダ以外の個人ファイルにはアクセスしません。",
+      "zh-Hans": "已在 Intel、AMD 与 ARM 的真实 Linux 设备上验证，支持清晰的高分屏显示并随其他应用自动更新。保护你的个人文件隐私，仅访问你明确选择的笔记库文件夹。",
+      "ko": "Intel, AMD, ARM 기반 실제 Linux 하드웨어에서 검증되었으며, 선명한 화면 배율과 다른 앱과 함께 제공되는 자동 업데이트를 지원합니다. 개인 파일을 안전하게 보호하며 직접 선택한 보관함 폴더에만 접근합니다."
     }
   }
 }
