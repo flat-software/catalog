@@ -1,0 +1,39 @@
+{
+  "id": "org.tasks.desktop",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "org.tasks.desktop.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with isolated encrypted storage for your sync credentials, automatic updates alongside your other apps, and no access to your personal folders.",
+    "why_flatport_i18n": {
+      "de": "Sofort startklar auf Intel-, AMD- und ARM-Computern mit isoliertem, verschlüsseltem Speicher für deine Sync-Zugangsdaten, automatischen Updates zusammen mit deinen anderen Apps und ohne Zugriff auf deine persönlichen Ordner.",
+      "es": "Listo para usar en equipos Intel, AMD y ARM con almacenamiento cifrado y aislado para tus credenciales de sincronización, actualizaciones automáticas junto al resto de tus apps y sin acceso a tus carpetas personales.",
+      "fr": "Prêt à l'emploi sur les ordinateurs Intel, AMD et ARM avec un stockage chiffré et isolé pour vos identifiants de synchronisation, des mises à jour automatiques avec vos autres applications et aucun accès à vos dossiers personnels.",
+      "ja": "Intel、AMD、ARM コンピュータですぐに使え、同期用の認証情報を独立して暗号化保管します。他のアプリと一緒に自動で最新に保たれ、個人フォルダへのアクセスも行いません。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 설치 즉시 사용할 수 있으며 동기화 자격 증명을 격리된 암호화 저장소에 안전하게 보관합니다. 다른 앱과 함께 자동으로 업데이트되며 개인 폴더에는 접근하지 않습니다.",
+      "zh-Hans": "在 Intel、AMD 和 ARM 电脑上即装即用，通过独立加密存储保护你的同步凭据，随其他应用一起自动保持更新，且不访问你的个人文件夹。"
+    },
+    "screenshots": [
+      "screenshots/01-tasks-dark.png",
+      "screenshots/02-tasks-light.png",
+      "screenshots/03-board-dark.png",
+      "screenshots/04-search-light.png"
+    ]
+  }
+}

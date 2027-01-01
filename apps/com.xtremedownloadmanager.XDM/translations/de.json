@@ -1,0 +1,31 @@
+{
+  "summary": "Schneller Download-Beschleuniger, Video-Downloader und Torrent-Client",
+  "description": [
+    "Xtreme Download Manager (XDM) beschleunigt Dateidownloads über mehrere parallele Verbindungen, speichert Streaming-Videos, unterstützt BitTorrent- und Magnet-Links und setzt unterbrochene Downloads genau an der letzten Stelle fort. HTTP-Downloads werden direkt in die Zieldatei geschrieben, sodass selbst große Dateien sofort abgeschlossen sind.",
+    "Mit der passenden Erweiterung für Chrome oder Firefox werden Downloads und erkannte Videos automatisch übernommen, ohne Links von Hand zu kopieren. XDM erkennt HLS- und MPEG-DASH-Streams, bietet Auswahl von Qualität, Tonspur und SRT-Untertiteln und erstellt direkt abspielbare MP4-Dateien ganz ohne externe Werkzeuge.",
+    "Automatische Kategorien, eigene Ordnerregeln, Stapeldownloads, Warteschlangen, Geschwindigkeitsbegrenzungen pro Download, Zeitplaner, Prüfsummenkontrolle und ein Befehlszeilenmodus halten alle Übertragungen übersichtlich im Griff."
+  ],
+  "captions": [
+    "Hauptansicht mit Dateifiltern, Fortschrittsanzeigen und Kategorien im dunklen Design",
+    "Hauptansicht mit Sofortsuche, Sortierung und Kategorienleiste im hellen Design",
+    "Einstellungen für Downloads, Ordner, Browser-Integration, Netzwerk und BitTorrent"
+  ],
+  "releases": {
+    "9.0.13": [
+      "Geschwindigkeitsbegrenzung pro Download direkt im Fortschrittsfenster sowie Steuerung der Warteschlangenreihenfolge ergänzt.",
+      "Unterstützung für Video-Wiedergabelisten mit individueller Formatauswahl, Untertitel-Erkennung aus Web-Playern sowie Ziehen und Ablegen abgeschlossener Downloads in andere Apps hinzugefügt.",
+      "Einfarbiges Symbol für die Linux-Systemleiste, Löschen des Ordnerverlaufs und automatische Nutzung des System-Downloads-Ordners beim ersten Start ergänzt.",
+      "Der Zeitplaner merkt sich nun die zuletzt gewählten Standardzeiten."
+    ],
+    "9.0.12": [
+      "Dunkles Design mit hellerer Auswahlhervorhebung und besserem Textkontrast in der Download-Liste verbessert.",
+      "Automatisches Starten erfasster Videos und Option zum Mitverschieben der Kategorieordner beim Ändern des Standardordners ergänzt.",
+      "Startfehler auf Linux-Systemen mit aktivierter Barrierefreiheit behoben, Wiederholungsversuche verbessert und die Erfassung von HLS-Streams verfeinert."
+    ],
+    "9.0.11": [
+      "Option zum direkten Speichern von HLS-Streams als MP4 hinzugefügt und das integrierte Video-Muxing ohne externe Werkzeuge zuverlässiger gemacht.",
+      "Opus-Audioausgabe für Video-Downloads ergänzt und Fehler bei der Medienvorschau behoben.",
+      "Verbindungsstatus im Fortschrittsfenster verbessert und die Pfadverarbeitung für optionales FFmpeg korrigiert."
+    ]
+  }
+}

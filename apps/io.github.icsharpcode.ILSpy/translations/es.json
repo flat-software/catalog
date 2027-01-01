@@ -1,0 +1,19 @@
+{
+  "summary": "Explorador y descompilador de ensamblados .NET de código abierto",
+  "description": [
+    "ILSpy es el explorador y descompilador de ensamblados .NET de código abierto del equipo ICSharpCode. Abre bibliotecas y ejecutables .NET compilados para leer código C# moderno y claro o inspeccionar instrucciones IL lado a lado.",
+    "Explora espacios de nombres, tipos, métodos, recursos incrustados, vistas BAML/XAML, imágenes ReadyToRun y tablas de metadatos con navegación rápida por hipervínculos, marcadores y análisis de jerarquías de tipos. Carga paquetes directamente desde fuentes NuGet, busca en todos los ensamblados cargados, exporta proyectos C# completos y alterna fácilmente entre los temas claro y oscuro."
+  ],
+  "captions": [
+    "Espacio de trabajo oscuro de ILSpy con el árbol de ensamblados y código C# descompilado",
+    "Descompilación de C# en modo claro con resaltado de sintaxis y navegación de tipos",
+    "Vista de desensamblado intercalado de IL y C# con explorador de métodos en modo oscuro"
+  ],
+  "releases": {
+    "11.3": [
+      "Se reforzó el manejo de metadatos de ensamblados dañados y se corrigieron problemas de seguridad en el motor de descompilación.",
+      "Se añadió compatibilidad con archivos complementarios de documentación XML y símbolos PDB en paquetes, además de vistas emergentes con resaltado de sintaxis al pasar por bloques contraídos.",
+      "Se mejoró la descompilación de C# para registros con tipos base sin resolver, expresiones with asíncronas, cierres de funciones locales anidadas y menús de complementos."
+    ]
+  }
+}

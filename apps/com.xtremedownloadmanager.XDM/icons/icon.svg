@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Official XDM two-tone blue tile with curved horizon wave, full-bleed across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" fill="#3498DB"/>
+    <path d="M 72 414 Q 512 526 952 414 L 952 952 L 72 952 Z" fill="#2471A3"/>
+    <!-- Official XDM downward arrow, optically centered inside the 96..928 safe zone -->
+    <path d="M 367 244 H 657 V 476 H 792 L 512 818 L 232 476 H 367 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

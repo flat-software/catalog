@@ -1,0 +1,36 @@
+{
+  "id": "com.xtremedownloadmanager.XDM",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "com.xtremedownloadmanager.XDM.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-downloads-dark.png",
+      "screenshots/02-downloads-light.png",
+      "screenshots/03-settings-dark.png"
+    ],
+    "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Saves files straight to your Downloads folder or any folder you pick while keeping the rest of your personal files private.",
+    "why_flatport_i18n": {
+      "de": "Sofort startklar für Intel-, AMD- und ARM-Computer mit scharfer Darstellung auf modernen Bildschirmen und automatischen Updates. Speichert Dateien direkt in deinem Downloads-Ordner oder in einem gewählten Ordner und hält alle anderen persönlichen Dateien privat.",
+      "es": "Listo para usar en equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Guarda los archivos directamente en tu carpeta de Descargas o en la que elijas mientras mantiene privado el resto de tus archivos personales.",
+      "fr": "Prêt à l'emploi sur les ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et des mises à jour automatiques. Enregistre vos fichiers dans Téléchargements ou le dossier de votre choix tout en gardant vos autres fichiers personnels privés.",
+      "ja": "Intel、AMD、ARM 搭載パソコンですぐに使え、高精細ディスプレイでもくっきり表示され、常に自動で最新に保たれます。ファイルはダウンロードフォルダや選んだ保存先に直接保存し、その他の個人ファイルは安全に守ります。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 바로 실행할 수 있으며 최신 디스플레이에서 선명하게 표시되고 자동으로 업데이트됩니다. 파일은 다운로드 폴더나 직접 고른 폴더에 바로 저장하면서 나머지 개인 파일은 안전하게 보호합니다.",
+      "zh-Hans": "开箱即用，支持 Intel、AMD 与 ARM 电脑，在现代高分屏上清晰锐利并自动保持更新。文件可直接保存到下载文件夹或你选择的任意位置，同时保护其余个人文件隐私。"
+    }
+  }
+}

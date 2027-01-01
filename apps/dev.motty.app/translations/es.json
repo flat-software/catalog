@@ -1,0 +1,39 @@
+{
+  "summary": "Cliente SSH nativo con SFTP, reenvío de puertos, escritorios remotos y asistente de IA",
+  "description": [
+    "Motty es un cliente SSH rápido y de código abierto que reúne terminal, explorador de archivos SFTP, reenvío de puertos, escritorios remotos VNC y RDP y un asistente de IA en una sola ventana nativa. Organiza servidores con grupos, etiquetas, colores y hosts de salto, importa configuraciones existentes desde OpenSSH, PuTTY o MobaXterm y protege tus contraseñas en una bóveda cifrada con AES-256-GCM.",
+    "Trabaja sin interrupciones en conexiones inestables gracias a Mosh, divide paneles de terminal junto a monitores en tiempo real de CPU, memoria, disco y red, y controla túneles locales, remotos, SOCKS5 y HTTP CONNECT de un vistazo. Motty incluye también un centro de transferencias para cargas y descargas en cola, herramientas serie y ADB, fragmentos de comandos, sincronización cifrada opcional en la nube e integración MCP para flujos de trabajo con IA."
+  ],
+  "captions": [
+    "Gestor de servidores con grupos, etiquetas de color, filtros y búsqueda rápida en modo oscuro",
+    "Terminal SSH mostrando registros en vivo junto al explorador SFTP integrado en modo claro",
+    "Panel de monitoreo multi-host con gráficas en tiempo real de CPU, memoria, red y disco",
+    "Centro de transferencias con cargas y descargas SFTP activas, cola e historial"
+  ],
+  "releases": {
+    "0.5.24": [
+      "• Se amplió la seguridad de VNC con más modos RealVNC y VeNCrypt mostrando la autenticación y el cifrado activos",
+      "• Se añadieron estadísticas de recursos y procesos para dispositivos Android y un botón para minimizar el escritorio remoto en pantalla completa",
+      "• Ahora se puede elegir cualquier fuente instalada como respaldo CJK en el terminal y avanzar con Tab por carpetas con una sola coincidencia",
+      "• Se mejoraron las solicitudes de contraseña en hosts de salto, la detección de contenedores Podman, el redibujado de ventanas X11 y la vista previa de codificaciones heredadas"
+    ],
+    "0.5.23": [
+      "• Se añadieron controles de temporización para notificaciones OSC 99 con insignias no leídas y vista previa al pasar el cursor por las pestañas",
+      "• Se añadió conversión de LF a CRLF para conexiones serie y borrado opcional del texto seleccionado con Retroceso en la línea de comandos",
+      "• Se mejoró la velocidad de carga ZMODEM en enlaces de alta latencia, la decodificación ZRLE en VNC y la importación desde el historial de FileZilla",
+      "• Se corrigió el seguimiento de directorios SFTP en entornos Bash reforzados, el listado raíz por SCP y la conservación de enlaces OSC 8 tras restablecer estilos"
+    ],
+    "0.5.22": [
+      "• Se añadió un panel Logcat en vivo para sesiones ADB con filtrado en tiempo real, búsqueda y exportación de registros",
+      "• Se añadió gestión local de contenedores, acceso a su shell y exploración de archivos de contenedores en Linux",
+      "• Ahora es posible elegir Docker, Podman o nerdctl de forma independiente para cada sesión SSH en el mismo servidor",
+      "• Se conservan las rutas de salto y el espaciado entre grupos al importar o exportar catálogos de servidores"
+    ],
+    "0.5.21": [
+      "• Se añadieron borradores de comandos multilínea con pausas configurables línea por línea e indicador de progreso",
+      "• Se incorporaron múltiples perfiles de sincronización en la nube, reenvíos de puertos ligados a la sesión y protección opcional de copia con Ctrl+C",
+      "• Se añadió detección automática de codificaciones heredadas al abrir documentos, actualización manual de pantalla VNC y memoria de carpeta local SFTP por servidor",
+      "• Se mejoró el contraste de resaltado de sintaxis en los editores de código y Markdown y se corrigió el orden de subida de carpetas por SFTP"
+    ]
+  }
+}

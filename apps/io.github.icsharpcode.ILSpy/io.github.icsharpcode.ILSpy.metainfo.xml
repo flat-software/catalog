@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.icsharpcode.ILSpy</id>
+  <launchable type="desktop-id">io.github.icsharpcode.ILSpy.desktop</launchable>
+  <name>ILSpy</name>
+  <summary>Open-source .NET assembly browser and decompiler</summary>
+  <summary xml:lang="de">Open-Source-.NET-Assembly-Browser und Dekompiler</summary>
+  <summary xml:lang="es">Explorador y descompilador de ensamblados .NET de código abierto</summary>
+  <summary xml:lang="fr">Explorateur et décompilateur d'assemblys .NET open source</summary>
+  <summary xml:lang="ja">オープンソースの .NET アセンブリブラウザー＆逆コンパイラ</summary>
+  <summary xml:lang="ko">오픈소스 .NET 어셈블리 브라우저 및 디컴파일러</summary>
+  <summary xml:lang="zh-Hans">开源 .NET 程序集浏览器与反编译器</summary>
+  <developer id="io.github.icsharpcode">
+    <name>ICSharpCode Team</name>
+  </developer>
+  <url type="homepage">https://github.com/icsharpcode/ILSpy</url>
+  <url type="bugtracker">https://github.com/icsharpcode/ILSpy/issues</url>
+  <url type="help">https://github.com/icsharpcode/ILSpy/wiki</url>
+  <url type="vcs-browser">https://github.com/icsharpcode/ILSpy</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>ILSpy is the open-source .NET assembly browser and decompiler from the ICSharpCode team. Open compiled .NET libraries and executables to read clean, modern C# source code or inspect intermediate language (IL) instructions side by side.</p>
+    <p>Explore namespaces, types, methods, embedded resources, BAML/XAML views, ReadyToRun images, and low-level metadata tables with fast hyperlink navigation, bookmarks, and type hierarchy analysis. Load packages directly from NuGet feeds, search across all loaded assemblies, export complete C# projects, and switch seamlessly between light and dark themes.</p>
+    <p xml:lang="de">ILSpy ist der Open-Source-Assembly-Browser und Dekompiler für .NET vom ICSharpCode-Team. Öffne kompilierte .NET-Bibliotheken und ausführbare Dateien, um sauberen, modernen C#-Quellcode zu lesen oder IL-Anweisungen direkt daneben zu untersuchen.</p>
+    <p xml:lang="de">Erkunde Namespaces, Typen, Methoden, eingebettete Ressourcen, BAML/XAML-Ansichten, ReadyToRun-Images und Metadatentabellen mit schneller Hyperlink-Navigation, Lesezeichen und Typhierarchie-Analyse. Lade Pakete direkt aus NuGet-Feeds, durchsuche alle geladenen Assemblies, exportiere vollständige C#-Projekte und wechsle nahtlos zwischen hellem und dunklem Design.</p>
+    <p xml:lang="es">ILSpy es el explorador y descompilador de ensamblados .NET de código abierto del equipo ICSharpCode. Abre bibliotecas y ejecutables .NET compilados para leer código C# moderno y claro o inspeccionar instrucciones IL lado a lado.</p>
+    <p xml:lang="es">Explora espacios de nombres, tipos, métodos, recursos incrustados, vistas BAML/XAML, imágenes ReadyToRun y tablas de metadatos con navegación rápida por hipervínculos, marcadores y análisis de jerarquías de tipos. Carga paquetes directamente desde fuentes NuGet, busca en todos los ensamblados cargados, exporta proyectos C# completos y alterna fácilmente entre los temas claro y oscuro.</p>
+    <p xml:lang="fr">ILSpy est l'explorateur et décompilateur d'assemblys .NET open source développé par l'équipe ICSharpCode. Ouvrez des bibliothèques et exécutables .NET compilés pour lire un code source C# clair et moderne ou inspecter les instructions IL côte à côte.</p>
+    <p xml:lang="fr">Parcourez les espaces de noms, types, méthodes, ressources intégrées, vues BAML/XAML, images ReadyToRun et tables de métadonnées avec une navigation rapide par liens, des signets et l'analyse de hiérarchie des types. Chargez des paquets directement depuis les flux NuGet, recherchez dans tous les assemblys ouverts, exportez des projets C# complets et basculez facilement entre les thèmes clair et sombre.</p>
+    <p xml:lang="ja">ILSpy は ICSharpCode チームが開発するオープンソースの .NET アセンブリブラウザー兼逆コンパイラです。コンパイル済みの .NET ライブラリや実行ファイルを開き、読みやすいモダンな C# ソースコードとして閲覧したり、中間言語 (IL) 命令と並べて確認したりできます。</p>
+    <p xml:lang="ja">名前空間・型・メソッド・埋め込みリソース・BAML/XAML ビュー・ReadyToRun イメージ・メタデータテーブルを、軽快なハイパーリンク移動やブックマーク、型階層解析とともに探索できます。NuGet フィードから直接パッケージを読み込み、読み込み済みの全アセンブリを横断検索し、C# プロジェクト全体としてエクスポートできるほか、ライトテーマとダークテーマをスムーズに切り替えられます。</p>
+    <p xml:lang="ko">ILSpy는 ICSharpCode 팀이 개발한 오픈소스 .NET 어셈블리 브라우저이자 디컴파일러입니다. 컴파일된 .NET 라이브러리와 실행 파일을 열어 깔끔한 최신 C# 소스 코드로 읽거나 중간 언어(IL) 명령어와 나란히 분석할 수 있습니다.</p>
+    <p xml:lang="ko">빠른 하이퍼링크 탐색, 북마크, 형식 계층 분석 기능으로 네임스페이스, 형식, 메서드, 포함된 리소스, BAML/XAML 뷰, ReadyToRun 이미지 및 메타데이터 테이블을 탐색해 보세요. NuGet 피드에서 패키지를 바로 불러오고, 열린 모든 어셈블리에서 검색하며, 전체 C# 프로젝트를 내보내고 라이트 및 다크 테마를 자유롭게 전환할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">ILSpy 是由 ICSharpCode 团队打造的开源 .NET 程序集浏览器与反编译器。打开已编译的 .NET 库与可执行文件，即可阅读清晰现代的 C# 源代码，或对照查看中间语言 (IL) 指令。</p>
+    <p xml:lang="zh-Hans">借助快捷的超链接跳转、书签与类型层次分析，轻松浏览命名空间、类型、方法、嵌入资源、BAML/XAML 视图、ReadyToRun 映像与底层元数据表。支持直接从 NuGet 源加载程序包、跨所有已加载程序集搜索、导出完整 C# 项目，并在浅色与深色主题间流畅切换。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.icsharpcode.ILSpy/screenshots/screenshot1.png</image>
+      <caption>ILSpy dark workspace showing the assembly tree and decompiled C# code</caption>
+      <caption xml:lang="de">Dunkler ILSpy-Arbeitsbereich mit Assembly-Baum und dekompiliertem C#-Code</caption>
+      <caption xml:lang="es">Espacio de trabajo oscuro de ILSpy con el árbol de ensamblados y código C# descompilado</caption>
+      <caption xml:lang="fr">Espace de travail sombre d'ILSpy affichant l'arborescence des assemblys et le code C# décompilé</caption>
+      <caption xml:lang="ja">アセンブリツリーと逆コンパイルされた C# コードを表示する ILSpy ダークワークスペース</caption>
+      <caption xml:lang="ko">어셈블리 트리와 디컴파일된 C# 코드를 보여 주는 다크 모드의 ILSpy 작업 공간</caption>
+      <caption xml:lang="zh-Hans">展示程序集树与反编译 C# 代码的 ILSpy 深色工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.icsharpcode.ILSpy/screenshots/screenshot2.png</image>
+      <caption>Light mode C# decompilation with syntax highlighting and type navigation</caption>
+      <caption xml:lang="de">C#-Dekompilation im hellen Design mit Syntaxhervorhebung und Typnavigation</caption>
+      <caption xml:lang="es">Descompilación de C# en modo claro con resaltado de sintaxis y navegación de tipos</caption>
+      <caption xml:lang="fr">Décompilation C# en mode clair avec coloration syntaxique et navigation entre les types</caption>
+      <caption xml:lang="ja">シンタックスハイライトと型ナビゲーションを備えたライトモードの C# 逆コンパイル画面</caption>
+      <caption xml:lang="ko">구문 강조와 형식 탐색 기능을 갖춘 라이트 모드의 C# 디컴파일 화면</caption>
+      <caption xml:lang="zh-Hans">支持语法高亮与类型跳转的浅色模式 C# 反编译视图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/io.github.icsharpcode.ILSpy/screenshots/screenshot3.png</image>
+      <caption>Interleaved IL and C# disassembly view with method browser in dark mode</caption>
+      <caption xml:lang="de">Verzahnte IL- und C#-Disassemblierungsansicht mit Methoden-Browser im dunklen Design</caption>
+      <caption xml:lang="es">Vista de desensamblado intercalado de IL y C# con explorador de métodos en modo oscuro</caption>
+      <caption xml:lang="fr">Vue de désassemblage IL et C# entrelacé avec explorateur de méthodes en mode sombre</caption>
+      <caption xml:lang="ja">メソッド一覧を備えたダークモードの IL・C# 混在逆アセンブリ表示</caption>
+      <caption xml:lang="ko">다크 모드의 메서드 탐색기와 IL 및 C# 혼합 역어셈블리 보기</caption>
+      <caption xml:lang="zh-Hans">深色模式下带方法浏览器的 IL 与 C# 交错反汇编视图</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+    <category>Debugger</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="11.3" date="2026-12-12">
+      <url type="details">https://github.com/icsharpcode/ILSpy/releases/tag/v11.3</url>
+      <description>
+        <ul>
+          <li>Hardened malformed assembly metadata handling and resolved security issues across the decompiler engine.</li>
+          <li xml:lang="de">Robusterer Umgang mit fehlerhaften Assembly-Metadaten und behobene Sicherheitsprobleme in der Dekompiler-Engine.</li>
+          <li xml:lang="es">Se reforzó el manejo de metadatos de ensamblados dañados y se corrigieron problemas de seguridad en el motor de descompilación.</li>
+          <li xml:lang="fr">Renforcement de la gestion des métadonnées d'assemblys mal formés et correction de failles de sécurité dans le moteur de décompilation.</li>
+          <li xml:lang="ja">不正な形式のアセンブリメタデータ処理を強化し、逆コンパイラエンジン全体のセキュリティ問題を修正しました。</li>
+          <li xml:lang="ko">잘못된 형식의 어셈블리 메타데이터 처리를 강화하고 디컴파일러 엔진 전반의 보안 문제를 해결했습니다.</li>
+          <li xml:lang="zh-Hans">加固了异常程序集元数据的解析处理，并修复了反编译引擎中的多项安全问题。</li>
+          <li>Added support for package XML documentation and PDB symbol sidecar files, plus syntax-highlighted tooltips on collapsed code folds.</li>
+          <li xml:lang="de">Unterstützung für XML-Dokumentations- und PDB-Symbol-Begleitdateien in Paketen sowie farblich hervorgehobene Tooltips für eingeklappte Codeblöcke.</li>
+          <li xml:lang="es">Se añadió compatibilidad con archivos complementarios de documentación XML y símbolos PDB en paquetes, además de vistas emergentes con resaltado de sintaxis al pasar por bloques contraídos.</li>
+          <li xml:lang="fr">Prise en charge des fichiers compagnons de documentation XML et de symboles PDB dans les paquets, ainsi que des infobulles avec coloration syntaxique sur les blocs repliés.</li>
+          <li xml:lang="ja">パッケージ付属の XML ドキュメントおよび PDB シンボルファイルの読み込みと、折りたたんだコードブロックへのシンタックスハイライト付きツールチップを追加しました。</li>
+          <li xml:lang="ko">패키지 XML 문서 및 PDB 심볼 보조 파일 지원과 접힌 코드 블록에 대한 구문 강조 툴팁을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增对程序包 XML 文档与 PDB 符号附属文件的支持，并为折叠代码块提供带语法高亮的悬停提示。</li>
+          <li>Improved C# decompilation for records with unresolved base types, async with expressions, nested local function closures, and plugin menus.</li>
+          <li xml:lang="de">Verbesserte C#-Dekompilation für Records mit nicht aufgelöstem Basistyp, asynchrone with-Ausdrücke, verschachtelte lokale Funktions-Closures und Plugin-Menüs.</li>
+          <li xml:lang="es">Se mejoró la descompilación de C# para registros con tipos base sin resolver, expresiones with asíncronas, cierres de funciones locales anidadas y menús de complementos.</li>
+          <li xml:lang="fr">Décompilation C# améliorée pour les records dont le type de base n'est pas résolu, les expressions with asynchrones, les fermetures de fonctions locales imbriquées et les menus des extensions.</li>
+          <li xml:lang="ja">未解決の基底型を持つレコード、非同期の with 式、入れ子になったローカル関数のクロージャ、プラグインメニューの C# 逆コンパイルを改善しました。</li>
+          <li xml:lang="ko">확인되지 않은 기본 형식이 있는 레코드, 비동기 with 식, 중첩된 로컬 함수 클로저 및 플러그인 메뉴의 C# 디컴파일을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了基类未解析的 record 类型、异步 with 表达式、嵌套局部函数闭包以及插件菜单的 C# 反编译效果。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.2" date="2026-10-27">
+      <url type="details">https://github.com/icsharpcode/ILSpy/releases/tag/v11.2</url>
+      <description>
+        <ul>
+          <li>Added a search box to the Options tab for quickly finding decompiler and display settings.</li>
+          <li>Improved decompilation accuracy, performance, and memory efficiency across large assemblies.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.1" date="2026-09-23">
+      <url type="details">https://github.com/icsharpcode/ILSpy/releases/tag/v11.1</url>
+      <description>
+        <ul>
+          <li>Added C# 14 decompilation support for implicit span conversions and semi-auto properties using the field keyword.</li>
+          <li>Improved dark theme syntax color contrast, search responsiveness, keyboard navigation, and hover tooltips.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="11.0" date="2026-08-12">
+      <url type="details">https://github.com/icsharpcode/ILSpy/releases/tag/v11.0</url>
+      <description>
+        <ul>
+          <li>Introduced the new cross-platform Avalonia desktop interface with native Linux support.</li>
+          <li>Added opening packages from NuGet feeds, inspecting running processes, code bookmarks, and the navigation omnibar.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">xwayland-required</value>
+    <value key="FlatPort::sandbox">disclosed</value>
+    <value key="FlatPort::disclosures">xwayland-required</value>
+  </custom>
+</component>

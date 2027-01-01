@@ -1,0 +1,37 @@
+{
+  "id": "dev.motty.app",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "dev.motty.app.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with hardware GPU acceleration, crisp scaling on modern displays, and automatic updates. Keeps your personal folders private and stores vault keys in an isolated per-app keychain.",
+    "why_flatport_i18n": {
+      "de": "Sofort startklar auf Intel-, AMD- und ARM-Computern mit GPU-Beschleunigung, scharfer Skalierung auf modernen Displays und automatischen Updates. Hält deine persönlichen Ordner privat und speichert Tresorschlüssel isoliert pro App.",
+      "es": "Listo para usar en equipos Intel, AMD y ARM con aceleración por GPU, escalado nítido en pantallas modernas y actualizaciones automáticas. Mantiene privadas tus carpetas personales y guarda las claves de la bóveda de forma aislada.",
+      "fr": "Prêt à l'emploi sur les ordinateurs Intel, AMD et ARM avec accélération GPU, mise à l'échelle nette sur les écrans modernes et mises à jour automatiques. Protège vos dossiers personnels et isole les clés de votre coffre-fort.",
+      "ja": "Intel、AMD、ARM の各パソコンですぐに使え、GPU アクセラレーション、現代的なディスプレイでの高精細な表示、自動アップデートに対応しています。個人フォルダを保護し、ボールトの鍵もアプリ専用の領域に安全に保管します。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 설치 즉시 사용할 수 있으며 GPU 가속, 최신 디스플레이의 선명한 배율 조정, 자동 업데이트를 지원합니다. 개인 폴더를 안전하게 보호하고 볼트 키를 앱별 격리 저장소에 보관합니다.",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上安装即用，支持 GPU 硬件加速、现代高分屏清晰缩放与自动更新。保护你的个人文件夹隐私，并将保险库密钥安全存放在独立的应用密钥存储中。"
+    },
+    "screenshots": [
+      "screenshots/01-hosts-dark.png",
+      "screenshots/02-sftp-light.png",
+      "screenshots/03-monitor-dark.png",
+      "screenshots/04-transfers-dark.png"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.xtremedownloadmanager.XDM</id>
+  <launchable type="desktop-id">com.xtremedownloadmanager.XDM.desktop</launchable>
+  <name>Xtreme Download Manager</name>
+  <summary>Fast download accelerator, video grabber, and torrent client</summary>
+  <summary xml:lang="de">Schneller Download-Beschleuniger, Video-Downloader und Torrent-Client</summary>
+  <summary xml:lang="es">Acelerador de descargas, capturador de vídeo y cliente BitTorrent</summary>
+  <summary xml:lang="fr">Accélérateur de téléchargements, capture vidéo et client BitTorrent</summary>
+  <summary xml:lang="ja">高速ダウンロード支援、動画保存、トレント対応マネージャ</summary>
+  <summary xml:lang="ko">고속 다운로드 가속기, 동영상 저장 및 토렌트 클라이언트</summary>
+  <summary xml:lang="zh-Hans">高速多线程下载器、视频抓取与种子下载工具</summary>
+  <developer id="com.xtremedownloadmanager">
+    <name>Subhra Das Gupta</name>
+  </developer>
+  <url type="homepage">https://xtremedownloadmanager.com/</url>
+  <url type="bugtracker">https://github.com/subhra74/xdm/issues</url>
+  <url type="help">https://github.com/subhra74/xdm/blob/master/SUPPORT.md</url>
+  <url type="translate">https://github.com/subhra74/xdm/blob/master/TRANSLATING.md</url>
+  <url type="vcs-browser">https://github.com/subhra74/xdm</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <branding>
+    <color type="primary" scheme_preference="light">#cfe8f9</color>
+    <color type="primary" scheme_preference="dark">#1b4f72</color>
+  </branding>
+  <description>
+    <p>Xtreme Download Manager (XDM) accelerates file downloads by splitting transfers across multiple connections, saves streaming videos, handles BitTorrent and magnet links, and resumes interrupted downloads right where they stopped. HTTP transfers write directly to their final destination so large files finish the moment the last byte arrives.</p>
+    <p>Connect the companion Chrome or Firefox browser extension to capture downloads and streaming media automatically without copying links by hand. XDM detects HLS and MPEG-DASH video streams, lets you pick quality, audio tracks, and SRT subtitles, and muxes videos into ready-to-play MP4 files with no external tools required.</p>
+    <p>Stay organized with automatic download categories, custom folder rules, batch link grabbing, transfer queues, per-download speed limits, scheduled start and stop times, checksum verification, and a full command-line mode for terminal workflows.</p>
+    <p xml:lang="de">Xtreme Download Manager (XDM) beschleunigt Dateidownloads über mehrere parallele Verbindungen, speichert Streaming-Videos, unterstützt BitTorrent- und Magnet-Links und setzt unterbrochene Downloads genau an der letzten Stelle fort. HTTP-Downloads werden direkt in die Zieldatei geschrieben, sodass selbst große Dateien sofort abgeschlossen sind.</p>
+    <p xml:lang="de">Mit der passenden Erweiterung für Chrome oder Firefox werden Downloads und erkannte Videos automatisch übernommen, ohne Links von Hand zu kopieren. XDM erkennt HLS- und MPEG-DASH-Streams, bietet Auswahl von Qualität, Tonspur und SRT-Untertiteln und erstellt direkt abspielbare MP4-Dateien ganz ohne externe Werkzeuge.</p>
+    <p xml:lang="de">Automatische Kategorien, eigene Ordnerregeln, Stapeldownloads, Warteschlangen, Geschwindigkeitsbegrenzungen pro Download, Zeitplaner, Prüfsummenkontrolle und ein Befehlszeilenmodus halten alle Übertragungen übersichtlich im Griff.</p>
+    <p xml:lang="es">Xtreme Download Manager (XDM) acelera tus descargas dividiéndolas en múltiples conexiones, guarda vídeos en streaming, gestiona archivos torrent y enlaces magnet y reanuda descargas interrumpidas exactamente donde se detuvieron. Las transferencias HTTP escriben directamente en el archivo final para terminar al instante en cuanto llega el último byte.</p>
+    <p xml:lang="es">Conecta la extensión para Chrome o Firefox y captura descargas y vídeos automáticamente sin copiar enlaces a mano. XDM detecta transmisiones HLS y MPEG-DASH, permite elegir calidad, pista de audio y subtítulos SRT y genera archivos MP4 listos para reproducir sin herramientas externas.</p>
+    <p xml:lang="es">Mantén todo organizado con categorías automáticas, reglas de carpetas, descargas por lotes, colas de transferencia, límites de velocidad por descarga, programación de horarios, comprobación de sumas de verificación y un modo completo de línea de comandos.</p>
+    <p xml:lang="fr">Xtreme Download Manager (XDM) accélère vos téléchargements grâce aux connexions multiples, enregistre les vidéos en streaming, gère les fichiers torrent et les liens magnet et reprend les transferts interrompus exactement là où ils s'étaient arrêtés. Les téléchargements HTTP écrivent directement dans le fichier final pour se terminer dès le dernier octet reçu.</p>
+    <p xml:lang="fr">Ajoutez l'extension pour Chrome ou Firefox afin de capturer automatiquement fichiers et vidéos sans copier les liens manuellement. XDM détecte les flux HLS et MPEG-DASH, permet de choisir la qualité, la piste audio et les sous-titres SRT, et assemble des fichiers MP4 prêts à lire sans outil externe.</p>
+    <p xml:lang="fr">Gardez vos fichiers organisés grâce aux catégories automatiques, règles de dossiers, téléchargements par lots, files d'attente, limitations de vitesse par transfert, planification horaire, vérification d'empreintes et mode ligne de commande complet.</p>
+    <p xml:lang="ja">Xtreme Download Manager (XDM) は複数接続による分割ダウンロードで転送を高速化し、ストリーミング動画の保存や BitTorrent・マグネットリンクの取得に対応し、中断したダウンロードも途中から再開できます。HTTP ダウンロードは最終ファイルへ直接書き込むため、完了時の結合待ちが発生しません。</p>
+    <p xml:lang="ja">Chrome や Firefox の連携拡張機能を使えば、リンクを手動でコピーせずにダウンロードや動画を自動検出できます。HLS や MPEG-DASH ストリームに対応し、画質・音声トラック・SRT 字幕を選んで外部ツール不要で再生可能な MP4 ファイルへまとめられます。</p>
+    <p xml:lang="ja">自動カテゴリ分類、フォルダ振り分けルール、一括ダウンロード、キュー管理、個別速度制限、スケジュール実行、チェックサム検証、端末向けのコマンドラインモードまで幅広く備えています。</p>
+    <p xml:lang="ko">Xtreme Download Manager (XDM)는 파일을 여러 연결로 나누어 빠르게 내려받고, 스트리밍 동영상 저장과 BitTorrent 및 마그넷 링크 다운로드를 지원하며, 끊긴 다운로드도 멈춘 지점에서 이어받을 수 있습니다. HTTP 전송은 최종 파일에 바로 기록되므로 대용량 파일도 마지막 바이트가 도착하는 즉시 완료됩니다.</p>
+    <p xml:lang="ko">Chrome 또는 Firefox 브라우저 확장 프로그램을 연결하면 링크를 직접 복사하지 않아도 다운로드와 스트리밍 영상을 자동으로 감지합니다. HLS 및 MPEG-DASH 스트림에서 화질, 오디오 트랙, SRT 자막을 선택해 외부 도구 없이 바로 재생 가능한 MP4 파일로 저장할 수 있습니다.</p>
+    <p xml:lang="ko">자동 카테고리 분류, 사용자 지정 폴더 규칙, 일괄 다운로드, 대기열 관리, 항목별 속도 제한, 예약 시작 및 종료, 체크섬 검증, 터미널용 명령줄 모드까지 한곳에서 제공합니다.</p>
+    <p xml:lang="zh-Hans">Xtreme Download Manager (XDM) 通过多线程分段连接大幅提升下载速度，支持抓取流媒体视频、下载 BitTorrent 种子与磁力链接，并可在网络中断后从断点无缝续传。HTTP 下载直接写入目标文件，大文件在最后字节到达时即可瞬间完成。</p>
+    <p xml:lang="zh-Hans">搭配 Chrome 或 Firefox 浏览器扩展，可自动接管下载与页面流媒体，无需手动复制链接。支持识别 HLS 与 MPEG-DASH 视频流，可自由选择清晰度、音轨和 SRT 字幕，无需外部工具即可直接合并为可播放的 MP4 文件。</p>
+    <p xml:lang="zh-Hans">内置自动文件分类、自定义保存目录规则、批量链接抓取、队列调度、单任务限速、定时开始与停止、文件校验以及完整的命令行模式，轻松管理各类下载任务。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <caption>Main downloads library with file filters, progress badges, and categories in dark mode</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.xtremedownloadmanager.XDM/screenshots/01-downloads-dark.png</image>
+      <caption xml:lang="de">Hauptansicht mit Dateifiltern, Fortschrittsanzeigen und Kategorien im dunklen Design</caption>
+      <caption xml:lang="es">Lista de descargas con filtros, etiquetas de progreso y categorías en modo oscuro</caption>
+      <caption xml:lang="fr">Liste des téléchargements avec filtres, badges de progression et catégories en mode sombre</caption>
+      <caption xml:lang="ja">ファイルフィルター、進捗バッジ、カテゴリを備えたダークモードのダウンロード一覧</caption>
+      <caption xml:lang="ko">파일 필터, 진행 배지 및 카테고리가 있는 다크 모드의 다운로드 목록</caption>
+      <caption xml:lang="zh-Hans">深色模式下的主下载列表，支持文件筛选、进度标签与分类管理</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <caption>Main downloads library with instant search, sorting, and category filters in light mode</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.xtremedownloadmanager.XDM/screenshots/02-downloads-light.png</image>
+      <caption xml:lang="de">Hauptansicht mit Sofortsuche, Sortierung und Kategorienleiste im hellen Design</caption>
+      <caption xml:lang="es">Lista de descargas con búsqueda instantánea, ordenación y categorías en modo claro</caption>
+      <caption xml:lang="fr">Liste des téléchargements avec recherche instantanée, tri et catégories en mode clair</caption>
+      <caption xml:lang="ja">即時検索、並び替え、カテゴリフィルターを備えたライトモードのダウンロード一覧</caption>
+      <caption xml:lang="ko">즉시 검색, 정렬 및 카테고리 필터를 제공하는 라이트 모드의 다운로드 목록</caption>
+      <caption xml:lang="zh-Hans">浅色模式下的主下载列表，支持即时搜索、排序与分类筛选</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Settings for download behavior, folders, browser integration, network, and BitTorrent</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/com.xtremedownloadmanager.XDM/screenshots/03-settings-dark.png</image>
+      <caption xml:lang="de">Einstellungen für Downloads, Ordner, Browser-Integration, Netzwerk und BitTorrent</caption>
+      <caption xml:lang="es">Ajustes de descargas, carpetas, integración con el navegador, red y BitTorrent</caption>
+      <caption xml:lang="fr">Paramètres des téléchargements, dossiers, navigateur, réseau et BitTorrent</caption>
+      <caption xml:lang="ja">ダウンロード動作、フォルダ、ブラウザ連携、ネットワーク、BitTorrent の設定</caption>
+      <caption xml:lang="ko">다운로드 동작, 폴더, 브라우저 연동, 네트워크 및 BitTorrent 설정</caption>
+      <caption xml:lang="zh-Hans">下载行为、文件夹、浏览器集成、网络与 BitTorrent 设置</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="9.0.13" date="2026-12-16">
+      <url type="details">https://github.com/subhra74/xdm/releases/tag/9.0.13</url>
+      <description>
+        <ul>
+          <li>Added per-download speed limits directly in the progress window and queue ordering controls to download next or move items up and down.</li>
+          <li xml:lang="de">Geschwindigkeitsbegrenzung pro Download direkt im Fortschrittsfenster sowie Steuerung der Warteschlangenreihenfolge ergänzt.</li>
+          <li xml:lang="es">Límite de velocidad individual desde la ventana de progreso y controles de orden de cola para priorizar o reordenar descargas.</li>
+          <li xml:lang="fr">Ajout de la limitation de vitesse par téléchargement dans la fenêtre de progression et des commandes d'ordre dans la file d'attente.</li>
+          <li xml:lang="ja">進行状況ウィンドウからダウンロードごとの速度制限を設定できるようになり、キューの並び替え操作も追加しました。</li>
+          <li xml:lang="ko">진행 창에서 다운로드별 속도 제한을 바로 설정할 수 있으며 다음 항목 우선 실행 및 대기열 순서 이동 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">支持在进度窗口直接设置单个任务的限速，并新增队列排序控制以置顶或上下调整任务顺序。</li>
+          <li>Added video playlist support with per-video format picking, subtitle extraction from web players, and drag-and-drop for finished downloads into other apps.</li>
+          <li xml:lang="de">Unterstützung für Video-Wiedergabelisten mit individueller Formatauswahl, Untertitel-Erkennung aus Web-Playern sowie Ziehen und Ablegen abgeschlossener Downloads in andere Apps hinzugefügt.</li>
+          <li xml:lang="es">Compatibilidad con listas de reproducción de vídeo con selección de formato por vídeo, captura de subtítulos desde reproductores web y arrastre de descargas completadas hacia otras aplicaciones.</li>
+          <li xml:lang="fr">Prise en charge des listes de lecture vidéo avec choix du format par vidéo, extraction des sous-titres depuis les lecteurs web et glisser-déposer des fichiers terminés vers d'autres applications.</li>
+          <li xml:lang="ja">動画プレイリストの個別形式選択、ウェブプレーヤーからの字幕抽出、完了済みファイルの他アプリへのドラッグ＆ドロップに対応しました。</li>
+          <li xml:lang="ko">동영상 재생목록의 항목별 형식 선택, 웹 플레이어 자막 추출, 완료된 다운로드를 다른 앱으로 끌어다 놓는 기능을 지원합니다.</li>
+          <li xml:lang="zh-Hans">新增视频播放列表支持（可按视频单独选择格式）、从网页播放器提取字幕以及将已完成文件拖拽到其他应用。</li>
+          <li>Added a monochrome panel tray icon for Linux desktops, folder history clearing, and automatic use of the system Downloads folder on first launch.</li>
+          <li xml:lang="de">Einfarbiges Symbol für die Linux-Systemleiste, Löschen des Ordnerverlaufs und automatische Nutzung des System-Downloads-Ordners beim ersten Start ergänzt.</li>
+          <li xml:lang="es">Icono monocromo para la bandeja del sistema en Linux, limpieza del historial de carpetas y uso automático de la carpeta Descargas del sistema en el primer inicio.</li>
+          <li xml:lang="fr">Ajout d'une icône monochrome pour la zone de notification Linux, effacement de l'historique des dossiers et sélection automatique du dossier Téléchargements au premier lancement.</li>
+          <li xml:lang="ja">Linux パネル向けのモノクロトレイアイコン、フォルダ履歴の消去機能、初回起動時のシステムダウンロードフォルダ自動設定を追加しました。</li>
+          <li xml:lang="ko">Linux 패널용 단색 트레이 아이콘, 폴더 기록 지우기, 첫 실행 시 시스템 다운로드 폴더 자동 설정을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">为 Linux 面板新增单色托盘图标，支持清空目录历史记录，并在首次启动时自动采用系统下载文件夹。</li>
+          <li>Scheduler now remembers your previous schedule defaults for faster setup.</li>
+          <li xml:lang="de">Der Zeitplaner merkt sich nun die zuletzt gewählten Standardzeiten.</li>
+          <li xml:lang="es">El programador ahora recuerda tu última configuración para crear nuevas tareas más rápido.</li>
+          <li xml:lang="fr">Le planificateur mémorise désormais vos derniers réglages par défaut.</li>
+          <li xml:lang="ja">スケジューラが前回の設定内容を記憶し、次回の予約を素早く行えるようになりました。</li>
+          <li xml:lang="ko">예약 도구가 이전 설정값을 기억해 다음 예약을 더 빠르게 구성할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">定时计划程序现在会记住上次的默认排程设置，便于快速新建计划。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="9.0.12" date="2026-11-22">
+      <url type="details">https://github.com/subhra74/xdm/releases/tag/9.0.12</url>
+      <description>
+        <ul>
+          <li>Improved dark theme colors with brighter selection highlights and better text contrast across the download list.</li>
+          <li xml:lang="de">Dunkles Design mit hellerer Auswahlhervorhebung und besserem Textkontrast in der Download-Liste verbessert.</li>
+          <li xml:lang="es">Colores del tema oscuro mejorados con selecciones más claras y mayor contraste de texto en la lista de descargas.</li>
+          <li xml:lang="fr">Amélioration du thème sombre avec une mise en surbrillance plus lisible et un meilleur contraste du texte dans la liste.</li>
+          <li xml:lang="ja">ダークテーマの色味を見直し、選択行の視認性とダウンロード一覧の文字コントラストを向上しました。</li>
+          <li xml:lang="ko">다크 테마 색상을 개선해 선택 강조 표시와 다운로드 목록 텍스트 대비를 더 선명하게 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">优化深色主题配色，提高列表选中高亮清晰度与文字对比度。</li>
+          <li>Added automatic starting for captured videos and an option to move category folders when changing the default download folder.</li>
+          <li xml:lang="de">Automatisches Starten erfasster Videos und Option zum Mitverschieben der Kategorieordner beim Ändern des Standardordners ergänzt.</li>
+          <li xml:lang="es">Inicio automático para vídeos capturados y opción para mover las carpetas de categorías al cambiar la carpeta predeterminada.</li>
+          <li xml:lang="fr">Démarrage automatique des vidéos capturées et option pour déplacer les dossiers de catégories lors du changement du dossier par défaut.</li>
+          <li xml:lang="ja">検出した動画の自動ダウンロード開始と、既定フォルダ変更時にカテゴリフォルダをまとめて移動できるオプションを追加しました。</li>
+          <li xml:lang="ko">감지된 동영상 자동 다운로드 시작 기능과 기본 다운로드 폴더 변경 시 카테고리 폴더를 함께 이동하는 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增捕获视频自动开始下载，以及更改默认下载目录时同步迁移分类文件夹的选项。</li>
+          <li>Fixed startup failures on Linux systems with accessibility services enabled, improved retry handling, and refined HLS stream capture.</li>
+          <li xml:lang="de">Startfehler auf Linux-Systemen mit aktivierter Barrierefreiheit behoben, Wiederholungsversuche verbessert und die Erfassung von HLS-Streams verfeinert.</li>
+          <li xml:lang="es">Corrección de fallos de inicio en sistemas Linux con servicios de accesibilidad activos, mejor gestión de reintentos y captura de flujos HLS más fiable.</li>
+          <li xml:lang="fr">Correction des échecs de démarrage sur Linux lorsque les services d'accessibilité sont actifs, meilleure gestion des nouvelles tentatives et capture HLS affinée.</li>
+          <li xml:lang="ja">アクセシビリティ機能が有効な Linux 環境での起動失敗を修正し、リトライ処理と HLS ストリーム取得を改善しました。</li>
+          <li xml:lang="ko">접근성 서비스가 켜진 Linux 환경에서의 실행 오류를 수정하고 재시도 처리와 HLS 스트림 감지를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复启用无障碍服务的 Linux 系统无法启动的问题，改进重试逻辑并优化 HLS 流媒体捕获。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="9.0.11" date="2026-11-15">
+      <url type="details">https://github.com/subhra74/xdm/releases/tag/9.0.11</url>
+      <description>
+        <ul>
+          <li>Added a Save as MP4 where possible option for HLS streams and improved built-in video muxing reliability without external tools.</li>
+          <li xml:lang="de">Option zum direkten Speichern von HLS-Streams als MP4 hinzugefügt und das integrierte Video-Muxing ohne externe Werkzeuge zuverlässiger gemacht.</li>
+          <li xml:lang="es">Nueva opción para guardar flujos HLS como MP4 siempre que sea posible y mejoras de fiabilidad en el empaquetado de vídeo integrado sin herramientas externas.</li>
+          <li xml:lang="fr">Ajout de l'option d'enregistrement des flux HLS en MP4 lorsque c'est possible et amélioration du multiplexage vidéo intégré sans outil externe.</li>
+          <li xml:lang="ja">HLS ストリームを可能な限り MP4 として保存するオプションを追加し、外部ツール不要の内蔵動画結合の安定性を高めました。</li>
+          <li xml:lang="ko">HLS 스트림을 가능한 경우 MP4로 저장하는 옵션을 추가하고 외부 도구 없이 동작하는 내장 영상 병합 안정성을 높였습니다.</li>
+          <li xml:lang="zh-Hans">为 HLS 流新增尽可能保存为 MP4 的选项，并提升无需外部工具的内置视频混流可靠性。</li>
+          <li>Added Opus audio output support for video downloads and fixed media preview playback.</li>
+          <li xml:lang="de">Opus-Audioausgabe für Video-Downloads ergänzt und Fehler bei der Medienvorschau behoben.</li>
+          <li xml:lang="es">Soporte de salida de audio Opus para descargas de vídeo y correcciones en la vista previa multimedia.</li>
+          <li xml:lang="fr">Prise en charge de la sortie audio Opus pour les téléchargements vidéo et correction de l'aperçu multimédia.</li>
+          <li xml:lang="ja">動画ダウンロードの Opus 音声出力に対応し、メディアプレビュー再生の不具合を修正しました。</li>
+          <li xml:lang="ko">동영상 다운로드의 Opus 오디오 출력을 지원하고 미디어 미리보기 재생 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">视频下载支持输出 Opus 音频，并修复媒体预览播放问题。</li>
+          <li>Improved connection status display in the progress window and fixed fallback FFmpeg path handling.</li>
+          <li xml:lang="de">Verbindungsstatus im Fortschrittsfenster verbessert und die Pfadverarbeitung für optionales FFmpeg korrigiert.</li>
+          <li xml:lang="es">Estado de conexión más claro en la ventana de progreso y corrección en el manejo de rutas de FFmpeg.</li>
+          <li xml:lang="fr">Affichage plus précis de l'état des connexions dans la fenêtre de progression et correction de la gestion des chemins FFmpeg.</li>
+          <li xml:lang="ja">進行状況ウィンドウの接続状態表示を改善し、FFmpeg パス処理の不具合を修正しました。</li>
+          <li xml:lang="ko">진행 창의 연결 상태 표시를 개선하고 보조 FFmpeg 경로 처리 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">改进进度窗口中的连接状态显示，并修复备用 FFmpeg 路径处理问题。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <provides>
+    <binary>xdm-app</binary>
+  </provides>
+  <languages>
+    <lang>en</lang>
+    <lang>am</lang>
+    <lang>ar</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fr</lang>
+    <lang>hi</lang>
+    <lang>hr</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>kn</lang>
+    <lang>ko</lang>
+    <lang>ml</lang>
+    <lang>ne</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>si</lang>
+    <lang>sr</lang>
+    <lang>ta</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_Hant</lang>
+  </languages>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <internet>always</internet>
+  </supports>
+  <content_rating type="oars-1.1" />
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

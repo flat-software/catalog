@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.motty.app</id>
+  <launchable type="desktop-id">dev.motty.app.desktop</launchable>
+  <name>Motty</name>
+  <summary>Native SSH client with SFTP, port forwarding, remote desktops, and AI assistant</summary>
+  <summary xml:lang="de">Nativer SSH-Client mit SFTP, Portweiterleitung, Remote-Desktops und KI-Assistent</summary>
+  <summary xml:lang="es">Cliente SSH nativo con SFTP, reenvío de puertos, escritorios remotos y asistente de IA</summary>
+  <summary xml:lang="fr">Client SSH natif avec SFTP, redirection de ports, bureaux à distance et assistant IA</summary>
+  <summary xml:lang="ja">SFTP、ポート転送、リモートデスクトップ、AIアシスタントを備えたネイティブSSHクライアント</summary>
+  <summary xml:lang="ko">SFTP, 포트 포워딩, 원격 데스크톱, AI 어시스턴트를 갖춘 네이티브 SSH 클라이언트</summary>
+  <summary xml:lang="zh-Hans">集终端、SFTP、端口转发、远程桌面与 AI 助手于一体的原生 SSH 客户端</summary>
+  <developer id="dev.motty">
+    <name>Motty Contributors</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#E5F7EF</color>
+    <color type="primary" scheme_preference="dark">#19876E</color>
+  </branding>
+  <url type="homepage">https://motty.page</url>
+  <url type="bugtracker">https://github.com/t8y2/motty/issues</url>
+  <url type="help">https://motty.page/en/docs</url>
+  <url type="vcs-browser">https://github.com/t8y2/motty</url>
+  <project_license>Apache-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Motty is a fast, open-source SSH client that brings your terminal, SFTP file browser, port forwards, VNC and RDP remote desktops, and an AI assistant together in one native window. Organize servers with groups, tags, colors, and jump hosts, import existing configs from OpenSSH, PuTTY, or MobaXterm, and keep passwords protected in an AES-256-GCM encrypted vault.</p>
+    <p>Work smoothly across flaky connections with Mosh support, split terminal panes alongside live CPU, memory, disk, and network monitors, and manage local, remote, SOCKS5, and HTTP CONNECT tunnels at a glance. Motty also includes a transfer center for queued uploads and downloads, serial and ADB tools, command snippets, optional encrypted cloud sync, and MCP integration for AI workflows.</p>
+    <p xml:lang="de">Motty ist ein schneller Open-Source-SSH-Client, der Terminal, SFTP-Dateibrowser, Portweiterleitungen, VNC- und RDP-Remote-Desktops sowie einen KI-Assistenten in einem einzigen nativen Fenster vereint. Organisiere Server mit Gruppen, Tags, Farben und Jump-Hosts, importiere vorhandene Konfigurationen aus OpenSSH, PuTTY oder MobaXterm und schütze Passwörter in einem mit AES-256-GCM verschlüsselten Tresor.</p>
+    <p xml:lang="de">Arbeite dank Mosh-Unterstützung selbst über instabile Verbindungen flüssig weiter, teile Terminalbereiche neben Live-Monitoren für CPU, Arbeitsspeicher, Datenträger und Netzwerk und verwalte lokale, entfernte, SOCKS5- und HTTP-CONNECT-Tunnel auf einen Blick. Motty bietet außerdem ein Transfercenter für Uploads und Downloads, serielle und ADB-Werkzeuge, Befehls-Snippets, optionale verschlüsselte Cloud-Synchronisierung sowie MCP-Integration für KI-Arbeitsabläufe.</p>
+    <p xml:lang="es">Motty es un cliente SSH rápido y de código abierto que reúne terminal, explorador de archivos SFTP, reenvío de puertos, escritorios remotos VNC y RDP y un asistente de IA en una sola ventana nativa. Organiza servidores con grupos, etiquetas, colores y hosts de salto, importa configuraciones existentes desde OpenSSH, PuTTY o MobaXterm y protege tus contraseñas en una bóveda cifrada con AES-256-GCM.</p>
+    <p xml:lang="es">Trabaja sin interrupciones en conexiones inestables gracias a Mosh, divide paneles de terminal junto a monitores en tiempo real de CPU, memoria, disco y red, y controla túneles locales, remotos, SOCKS5 y HTTP CONNECT de un vistazo. Motty incluye también un centro de transferencias para cargas y descargas en cola, herramientas serie y ADB, fragmentos de comandos, sincronización cifrada opcional en la nube e integración MCP para flujos de trabajo con IA.</p>
+    <p xml:lang="fr">Motty est un client SSH rapide et open source qui réunit dans une même fenêtre native votre terminal, un explorateur de fichiers SFTP, la redirection de ports, les bureaux à distance VNC et RDP ainsi qu'un assistant IA. Organisez vos serveurs avec des groupes, étiquettes, couleurs et hôtes rebonds, importez vos configurations depuis OpenSSH, PuTTY ou MobaXterm et protégez vos mots de passe dans un coffre-fort chiffré en AES-256-GCM.</p>
+    <p xml:lang="fr">Travaillez sans coupure sur des connexions instables grâce à Mosh, partagez des panneaux de terminal aux côtés de graphiques en direct pour le processeur, la mémoire, les disques et le réseau, et gérez en un coup d'œil vos tunnels locaux, distants, SOCKS5 et HTTP CONNECT. Motty propose aussi un centre de transferts pour les envois et téléchargements en file d'attente, des outils série et ADB, des extraits de commandes, une synchronisation cloud chiffrée en option et la prise en charge MCP pour vos flux IA.</p>
+    <p xml:lang="ja">Motty は、ターミナル、SFTP ファイルブラウザ、ポート転送、VNC・RDP リモートデスクトップ、AI アシスタントを 1 つのネイティブウィンドウに統合した高速なオープンソース SSH クライアントです。グループ、タグ、カラー、踏み台サーバーでホストを整理でき、OpenSSH、PuTTY、MobaXterm からのインポートや AES-256-GCM 暗号化ボールトによる安全なパスワード管理に対応しています。</p>
+    <p xml:lang="ja">Mosh により不安定な回線でも作業を途切れさせず、分割ペインで CPU・メモリ・ディスク・ネットワークのリアルタイム監視とシェル操作を並べて行えます。ローカル、リモート、SOCKS5、HTTP CONNECT の各トンネル管理に加え、転送センター、シリアル・ADB 接続、コマンドスニペット、暗号化クラウド同期、AI ワークフロー向け MCP 連携も備えています。</p>
+    <p xml:lang="ko">Motty는 터미널, SFTP 파일 탐색기, 포트 포워딩, VNC 및 RDP 원격 데스크톱, AI 어시스턴트를 하나의 네이티브 창에 통합한 빠른 오픈소스 SSH 클라이언트입니다. 그룹, 태그, 색상, 점프 호스트로 서버를 깔끔하게 정리하고 OpenSSH, PuTTY, MobaXterm 설정을 바로 가져올 수 있으며 AES-256-GCM 암호화 볼트로 비밀번호를 안전하게 보호합니다.</p>
+    <p xml:lang="ko">Mosh 지원으로 불안정한 네트워크에서도 끊김 없이 작업할 수 있고, 터미널 분할 화면 옆에서 CPU, 메모리, 디스크, 네트워크 사용량을 실시간으로 모니터링하며 로컬, 원격, SOCKS5, HTTP CONNECT 터널을 한눈에 관리할 수 있습니다. 대기열 업로드 및 다운로드용 전송 센터, 시리얼 및 ADB 도구, 명령어 스니펫, 선택형 암호화 클라우드 동기화, AI 워크플로용 MCP 연동도 함께 제공합니다.</p>
+    <p xml:lang="zh-Hans">Motty 是一款高速开源的原生 SSH 客户端，将终端、SFTP 文件浏览器、端口转发、VNC 与 RDP 远程桌面以及 AI 助手整合在同一窗口中。你可以用分组、标签、颜色和跳板机井井有条地管理主机，从 OpenSSH、PuTTY 或 MobaXterm 导入现有配置，并通过 AES-256-GCM 加密保险库安全保存凭据。</p>
+    <p xml:lang="zh-Hans">借助 Mosh 支持，即使网络切换或波动也能保持会话不断线；你可以在分屏终端旁实时查看 CPU、内存、磁盘与网络监控，并一目了然地管理本地、远程、SOCKS5 和 HTTP CONNECT 隧道。Motty 还内置上传下载传输中心、串口与 ADB 工具、命令片段、可选加密云同步以及面向 AI 工作流的 MCP 集成。</p>
+  </description>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.motty.app/screenshots/01-hosts-dark.png</image>
+      <caption>Host manager with server groups, color labels, tags, and quick-connect search in dark mode</caption>
+      <caption xml:lang="de">Host-Verwaltung mit Servergruppen, Farbmarkierungen, Tags und Schnellsuche im Dunkelmodus</caption>
+      <caption xml:lang="es">Gestor de servidores con grupos, etiquetas de color, filtros y búsqueda rápida en modo oscuro</caption>
+      <caption xml:lang="fr">Gestionnaire d'hôtes avec groupes de serveurs, repères de couleur, étiquettes et connexion rapide en mode sombre</caption>
+      <caption xml:lang="ja">ダークモードでグループ、カラーラベル、タグ、クイック接続検索を備えたホスト一覧</caption>
+      <caption xml:lang="ko">다크 모드에서 서버 그룹, 색상 표시, 태그, 빠른 연결 검색을 제공하는 호스트 관리자</caption>
+      <caption xml:lang="zh-Hans">深色模式下的主机管理界面，支持服务器分组、颜色标识、标签与快速连接搜索</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.motty.app/screenshots/02-sftp-light.png</image>
+      <caption>SSH terminal streaming server logs beside the built-in SFTP file browser in light mode</caption>
+      <caption xml:lang="de">SSH-Terminal mit laufenden Serverprotokollen neben dem integrierten SFTP-Dateibrowser im Hellmodus</caption>
+      <caption xml:lang="es">Terminal SSH mostrando registros en vivo junto al explorador SFTP integrado en modo claro</caption>
+      <caption xml:lang="fr">Terminal SSH affichant des journaux serveur à côté de l'explorateur SFTP intégré en mode clair</caption>
+      <caption xml:lang="ja">ライトモードでログ監視中の SSH ターミナルと内蔵 SFTP ファイルブラウザを並べた画面</caption>
+      <caption xml:lang="ko">라이트 모드에서 서버 로그를 확인하는 SSH 터미널과 내장 SFTP 파일 탐색기 화면</caption>
+      <caption xml:lang="zh-Hans">浅色模式下实时查看日志的 SSH 终端与内置 SFTP 文件浏览器并排工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.motty.app/screenshots/03-monitor-dark.png</image>
+      <caption>Multi-host resource monitoring dashboard with live CPU, memory, network, and disk graphs</caption>
+      <caption xml:lang="de">Multi-Host-Ressourcenmonitor mit Live-Diagrammen für CPU, Arbeitsspeicher, Netzwerk und Speicherplatz</caption>
+      <caption xml:lang="es">Panel de monitoreo multi-host con gráficas en tiempo real de CPU, memoria, red y disco</caption>
+      <caption xml:lang="fr">Tableau de bord multi-hôtes avec graphiques en direct du processeur, de la mémoire, du réseau et des disques</caption>
+      <caption xml:lang="ja">複数ホストの CPU、メモリ、ネットワーク、ディスク使用状況をリアルタイム表示する監視ダッシュボード</caption>
+      <caption xml:lang="ko">여러 호스트의 CPU, 메모리, 네트워크, 디스크 지표를 실시간으로 보여주는 모니터링 대시보드</caption>
+      <caption xml:lang="zh-Hans">多主机资源监控仪表盘，实时展示 CPU、内存、网络流量与磁盘使用情况</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.motty.app/screenshots/04-transfers-dark.png</image>
+      <caption>Transfer center showing active SFTP uploads and downloads, queued tasks, and transfer history</caption>
+      <caption xml:lang="de">Transfercenter mit aktiven SFTP-Uploads und -Downloads, Warteschlange und Übertragungsverlauf</caption>
+      <caption xml:lang="es">Centro de transferencias con cargas y descargas SFTP activas, cola e historial</caption>
+      <caption xml:lang="fr">Centre de transferts présentant les envois et téléchargements SFTP actifs, la file d'attente et l'historique</caption>
+      <caption xml:lang="ja">進行中の SFTP アップロード・ダウンロード、待機中タスク、履歴を一覧管理する転送センター</caption>
+      <caption xml:lang="ko">진행 중인 SFTP 업로드·다운로드, 대기 작업, 전송 기록을 한눈에 확인하는 전송 센터</caption>
+      <caption xml:lang="zh-Hans">传输中心集中展示正在进行的 SFTP 上传下载、排队任务与历史记录</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>System</category>
+    <category>Network</category>
+    <category>TerminalEmulator</category>
+    <category>RemoteAccess</category>
+  </categories>
+  <languages>
+    <lang>en</lang>
+    <lang>ru</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <recommends>
+    <internet>always</internet>
+  </recommends>
+  <supports>
+    <internet>offline-only</internet>
+  </supports>
+  <provides>
+    <binary>motty</binary>
+  </provides>
+  <releases>
+    <release version="0.5.24" date="2027-01-01">
+      <url>https://github.com/t8y2/motty/releases/tag/v0.5.24</url>
+      <description>
+        <ul>
+          <li>Expanded VNC security support for additional RealVNC and VeNCrypt modes with visible active authentication and encryption details</li>
+          <li xml:lang="de">Erweiterte VNC-Sicherheitsunterstützung für weitere RealVNC- und VeNCrypt-Modi mit Anzeige der aktiven Authentifizierung und Verschlüsselung</li>
+          <li xml:lang="es">Se amplió la seguridad de VNC con más modos RealVNC y VeNCrypt mostrando la autenticación y el cifrado activos</li>
+          <li xml:lang="fr">Prise en charge étendue des modes de sécurité RealVNC et VeNCrypt avec affichage de l'authentification et du chiffrement actifs</li>
+          <li xml:lang="ja">追加の RealVNC および VeNCrypt セキュリティモードに対応し、接続後に実際の認証・暗号化方式を確認できるようになりました</li>
+          <li xml:lang="ko">추가 RealVNC 및 VeNCrypt 보안 모드를 지원하고 연결 후 실제 인증 및 암호화 방식을 확인할 수 있도록 확장했습니다</li>
+          <li xml:lang="zh-Hans">扩展支持更多 RealVNC 与 VeNCrypt 安全模式，并在连接后显示实际使用的认证与加密方式</li>
+          <li>Added resource usage and process monitoring for Android devices, plus a minimize control on the fullscreen remote desktop bar</li>
+          <li xml:lang="de">Ressourcen- und Prozessüberwachung für Android-Geräte sowie eine Minimieren-Schaltfläche in der Vollbild-Remote-Desktop-Leiste ergänzt</li>
+          <li xml:lang="es">Se añadieron estadísticas de recursos y procesos para dispositivos Android y un botón para minimizar el escritorio remoto en pantalla completa</li>
+          <li xml:lang="fr">Ajout du suivi des ressources et des processus sur les appareils Android ainsi que d'un bouton de réduction dans la barre plein écran du bureau à distance</li>
+          <li xml:lang="ja">Android 端末のリソース使用量とプロセス監視を追加し、全画面リモートデスクトップの上部バーから最小化できるようになりました</li>
+          <li xml:lang="ko">Android 기기의 리소스 사용량과 프로세스 모니터링을 추가하고 전체 화면 원격 데스크톱 상단 막대에 최소화 버튼을 넣었습니다</li>
+          <li xml:lang="zh-Hans">为 Android 设备新增资源占用和进程监控页，并支持从全屏远程桌面顶部工具栏最小化窗口</li>
+          <li>Allowed choosing any installed font as a terminal fallback for CJK characters and stepping through single-match folders with Tab completion</li>
+          <li xml:lang="de">Freie Auswahl beliebiger installierter Schriftarten als Terminal-Fallback für CJK-Zeichen und durchgängiges Tab-Vervollständigen bei eindeutigen Ordnern ermöglicht</li>
+          <li xml:lang="es">Ahora se puede elegir cualquier fuente instalada como respaldo CJK en el terminal y avanzar con Tab por carpetas con una sola coincidencia</li>
+          <li xml:lang="fr">Possibilité de choisir toute police installée comme police de secours CJK dans le terminal et d'avancer avec Tab dans les dossiers à correspondance unique</li>
+          <li xml:lang="ja">インストール済みの任意のフォントを CJK 補完用の端末フォールバックフォントに指定でき、単一候補のフォルダを Tab 補完で連続移動できるようになりました</li>
+          <li xml:lang="ko">설치된 모든 글꼴에서 CJK 보조 터미널 글꼴을 선택할 수 있으며 단일 후보 폴더를 Tab 키로 연속 이동할 수 있습니다</li>
+          <li xml:lang="zh-Hans">允许从所有已安装字体中选择终端中日韩回退字体，路径补全可连续按 Tab 进入唯一候选目录</li>
+          <li>Improved jump-host password prompts, Podman container detection, X11 forwarding window redraws, and legacy text encoding previews</li>
+          <li xml:lang="de">Passwortabfragen auf Jump-Hosts, Erkennung von Podman-Containern, Neuzeichnen von X11-Fenstern und Vorschau älterer Textkodierungen verbessert</li>
+          <li xml:lang="es">Se mejoraron las solicitudes de contraseña en hosts de salto, la detección de contenedores Podman, el redibujado de ventanas X11 y la vista previa de codificaciones heredadas</li>
+          <li xml:lang="fr">Amélioration des invites de mot de passe sur hôte rebond, de la détection des conteneurs Podman, du rafraîchissement des fenêtres X11 et de l'aperçu des encodages anciens</li>
+          <li xml:lang="ja">踏み台サーバーのパスワード応答、Podman コンテナ検出、X11 転送ウィンドウの再描画、旧文字コードのプレビュー判定を改善しました</li>
+          <li xml:lang="ko">점프 호스트 비밀번호 응답, Podman 컨테이너 자동 감지, X11 포워딩 창 다시 그리기, 구형 문자 인코딩 미리보기를 개선했습니다</li>
+          <li xml:lang="zh-Hans">改进跳板机密码应答、Podman 容器自动识别、X11 转发窗口重绘以及旧式文本编码预览</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.5.23" date="2026-12-31">
+      <url>https://github.com/t8y2/motty/releases/tag/v0.5.23</url>
+      <description>
+        <ul>
+          <li>Added OSC 99 terminal notification timing controls with unread badges and hover previews on tabs</li>
+          <li xml:lang="de">Zeitsteuerung für OSC-99-Terminalbenachrichtigungen mit Hinweispunkten und Vorschau beim Überfahren von Tabs hinzugefügt</li>
+          <li xml:lang="es">Se añadieron controles de temporización para notificaciones OSC 99 con insignias no leídas y vista previa al pasar el cursor por las pestañas</li>
+          <li xml:lang="fr">Ajout des réglages de délai pour les notifications terminal OSC 99 avec badges non lus et aperçu au survol des onglets</li>
+          <li xml:lang="ja">OSC 99 端末通知のタイミング設定と、未読バッジおよびタブのホバープレビューを追加しました</li>
+          <li xml:lang="ko">OSC 99 터미널 알림 타이밍 설정과 읽지 않은 알림 배지 및 탭 마우스오버 미리보기를 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增终端 OSC 99 通知时机设置，错过的通知会在标签页显示角标并支持悬停查看</li>
+          <li>Added LF-to-CRLF conversion for serial connections and optional Backspace deletion of selected command text</li>
+          <li xml:lang="de">LF-zu-CRLF-Umwandlung für serielle Verbindungen und optionales Löschen markierter Befehlstexte mit der Rücktaste ergänzt</li>
+          <li xml:lang="es">Se añadió conversión de LF a CRLF para conexiones serie y borrado opcional del texto seleccionado con Retroceso en la línea de comandos</li>
+          <li xml:lang="fr">Ajout de la conversion LF vers CRLF sur les liaisons série et de la suppression optionnelle du texte sélectionné avec Retour arrière</li>
+          <li xml:lang="ja">シリアル接続向けの LF から CRLF への変換と、選択中のコマンド文字列を Backspace で削除するオプションを追加しました</li>
+          <li xml:lang="ko">시리얼 연결의 LF-CRLF 변환 기능과 선택한 명령어 텍스트를 Backspace로 지우는 옵션을 추가했습니다</li>
+          <li xml:lang="zh-Hans">串口连接新增 LF 转 CRLF 选项，终端支持开启 Backspace 删除当前命令行选中文本</li>
+          <li>Improved ZMODEM upload throughput on high-latency links, faster ZRLE decoding in VNC, and host import from FileZilla history</li>
+          <li xml:lang="de">ZMODEM-Upload-Durchsatz bei hoher Latenz, schnellere ZRLE-Dekodierung für VNC und Host-Import aus dem FileZilla-Verlauf verbessert</li>
+          <li xml:lang="es">Se mejoró la velocidad de carga ZMODEM en enlaces de alta latencia, la decodificación ZRLE en VNC y la importación desde el historial de FileZilla</li>
+          <li xml:lang="fr">Amélioration du débit d'envoi ZMODEM sur les liens à forte latence, du décodage ZRLE sous VNC et de l'importation depuis l'historique FileZilla</li>
+          <li xml:lang="ja">高遅延回線での ZMODEM アップロード速度、VNC の ZRLE デコード速度、FileZilla 履歴からのホストインポートを改善しました</li>
+          <li xml:lang="ko">고지연 회선의 ZMODEM 업로드 속도, VNC의 ZRLE 디코딩 성능, FileZilla 최근 연결 기록 가져오기를 개선했습니다</li>
+          <li xml:lang="zh-Hans">提升高延迟链路下的 ZMODEM 上传吞吐量与 VNC ZRLE 解码速度，支持从 FileZilla 历史记录导入主机</li>
+          <li>Fixed SFTP directory tracking in hardened Bash shells, SCP root listing edge cases, and preserving OSC 8 hyperlinks across style resets</li>
+          <li xml:lang="de">SFTP-Verzeichnisverfolgung in gehärteten Bash-Umgebungen, SCP-Wurzelverzeichnisse und Erhalt von OSC-8-Links nach Stil-Resets behoben</li>
+          <li xml:lang="es">Se corrigió el seguimiento de directorios SFTP en entornos Bash reforzados, el listado raíz por SCP y la conservación de enlaces OSC 8 tras restablecer estilos</li>
+          <li xml:lang="fr">Correction du suivi de répertoire SFTP dans les shells Bash durcis, du listage racine SCP et de la conservation des liens OSC 8 après réinitialisation du style</li>
+          <li xml:lang="ja">強化された Bash 環境での SFTP ディレクトリ追従、SCP のルート一覧取得、スタイル初期化時の OSC 8 リンク保持を修正しました</li>
+          <li xml:lang="ko">보안 강화 Bash 환경의 SFTP 경로 추적, SCP 루트 목록 조회, 스타일 초기화 시 OSC 8 링크 유지 문제를 수정했습니다</li>
+          <li xml:lang="zh-Hans">修复加固 Bash 环境下的 SFTP 目录跟随、SCP 根目录查看异常，以及重置样式时保留 OSC 8 超链接</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.5.22" date="2026-12-31">
+      <url>https://github.com/t8y2/motty/releases/tag/v0.5.22</url>
+      <description>
+        <ul>
+          <li>Added a live Logcat panel for ADB sessions with real-time filtering, search, and log export</li>
+          <li xml:lang="de">Live-Logcat-Ansicht für ADB-Sitzungen mit Echtzeitfilter, Suche und Protokollexport hinzugefügt</li>
+          <li xml:lang="es">Se añadió un panel Logcat en vivo para sesiones ADB con filtrado en tiempo real, búsqueda y exportación de registros</li>
+          <li xml:lang="fr">Ajout d'un panneau Logcat en direct pour les sessions ADB avec filtrage en temps réel, recherche et export des journaux</li>
+          <li xml:lang="ja">ADB セッションにリアルタイム絞り込み、検索、ログ書き出しに対応した Logcat パネルを追加しました</li>
+          <li xml:lang="ko">ADB 세션에 실시간 필터링, 검색, 로그 내보내기를 지원하는 Logcat 패널을 추가했습니다</li>
+          <li xml:lang="zh-Hans">为 ADB 会话新增实时 Logcat 面板，支持筛选、搜索与日志导出</li>
+          <li>Added local container management, shell access, and container file browsing on Linux</li>
+          <li xml:lang="de">Lokale Container-Verwaltung, Shell-Zugriff und Dateibrowsing in Containern unter Linux ergänzt</li>
+          <li xml:lang="es">Se añadió gestión local de contenedores, acceso a su shell y exploración de archivos de contenedores en Linux</li>
+          <li xml:lang="fr">Ajout de la gestion locale des conteneurs, de l'accès shell et de la navigation dans les fichiers des conteneurs sous Linux</li>
+          <li xml:lang="ja">Linux でローカルコンテナの管理、コンテナシェル接続、コンテナ内ファイルの閲覧に対応しました</li>
+          <li xml:lang="ko">Linux에서 로컬 컨테이너 관리, 컨테이너 셸 실행, 컨테이너 내부 파일 탐색 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">在 Linux 上新增本地容器管理、容器 Shell 访问以及直接浏览容器文件功能</li>
+          <li>Allowed selecting Docker, Podman, or nerdctl per SSH session on the same host</li>
+          <li xml:lang="de">Pro SSH-Sitzung getrennte Auswahl von Docker, Podman oder nerdctl auf demselben Host ermöglicht</li>
+          <li xml:lang="es">Ahora es posible elegir Docker, Podman o nerdctl de forma independiente para cada sesión SSH en el mismo servidor</li>
+          <li xml:lang="fr">Possibilité de sélectionner Docker, Podman ou nerdctl individuellement par session SSH sur un même serveur</li>
+          <li xml:lang="ja">同一ホスト上の SSH セッションごとに Docker、Podman、nerdctl を個別に切り替えられるようになりました</li>
+          <li xml:lang="ko">같은 호스트의 SSH 세션별로 Docker, Podman, nerdctl 컨테이너 런타임을 개별 선택할 수 있게 했습니다</li>
+          <li xml:lang="zh-Hans">支持在每个 SSH 会话中单独切换同一主机上的 Docker、Podman 或 nerdctl 容器运行时</li>
+          <li>Preserved jump routes and group spacing when importing or exporting host catalogs</li>
+          <li xml:lang="de">Jump-Routen und Gruppenabstände beim Importieren und Exportieren von Host-Katalogen erhalten</li>
+          <li xml:lang="es">Se conservan las rutas de salto y el espaciado entre grupos al importar o exportar catálogos de servidores</li>
+          <li xml:lang="fr">Conservation des itinéraires rebonds et de l'espacement des groupes lors de l'importation et de l'exportation du catalogue d'hôtes</li>
+          <li xml:lang="ja">ホスト一覧のインポート・エクスポート時に踏み台ルートとグループ間隔を保持するよう改善しました</li>
+          <li xml:lang="ko">호스트 목록을 가져오거나 내보낼 때 점프 경로와 그룹 간격이 그대로 유지되도록 개선했습니다</li>
+          <li xml:lang="zh-Hans">导入和导出主机目录时保留跳板路由与分组间距</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.5.21" date="2026-12-31">
+      <url>https://github.com/t8y2/motty/releases/tag/v0.5.21</url>
+      <description>
+        <ul>
+          <li>Added multi-line command drafts with configurable line-by-line send delays and progress tracking</li>
+          <li xml:lang="de">Mehrzeilige Befehlsentwürfe mit einstellbarer Verzögerung pro Zeile und Fortschrittsanzeige hinzugefügt</li>
+          <li xml:lang="es">Se añadieron borradores de comandos multilínea con pausas configurables línea por línea e indicador de progreso</li>
+          <li xml:lang="fr">Ajout de brouillons de commandes multilignes avec délai d'envoi réglable ligne par ligne et suivi de progression</li>
+          <li xml:lang="ja">行ごとの送信間隔と進捗表示を備えた複数行コマンド下書き機能を追加しました</li>
+          <li xml:lang="ko">줄별 전송 간격 설정과 진행률 표시를 지원하는 여러 줄 명령어 초안 전송 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增多行命令草稿按自定义间隔逐行发送功能，并实时显示发送进度</li>
+          <li>Added support for multiple cloud sync profiles, session-scoped port forwarding controls, and optional Ctrl+C copy protection</li>
+          <li xml:lang="de">Unterstützung für mehrere Cloud-Sync-Profile, sitzungsgebundene Portweiterleitungen und optionalen Strg+C-Kopierschutz ergänzt</li>
+          <li xml:lang="es">Se incorporaron múltiples perfiles de sincronización en la nube, reenvíos de puertos ligados a la sesión y protección opcional de copia con Ctrl+C</li>
+          <li xml:lang="fr">Prise en charge de plusieurs profils de synchronisation cloud, de redirections de ports liées à la session et d'une protection de copie Ctrl+C en option</li>
+          <li xml:lang="ja">複数のクラウド同期プロファイル、セッション終了に連動するポート転送管理、任意の Ctrl+C コピー保護に対応しました</li>
+          <li xml:lang="ko">다중 클라우드 동기화 프로필, 세션 종료에 맞춰 닫히는 포트 포워딩 관리, 선택형 Ctrl+C 복사 보호를 추가했습니다</li>
+          <li xml:lang="zh-Hans">新增多台云同步服务器配置、随当前会话关闭的端口转发管理以及可选 Ctrl+C 复制保护</li>
+          <li>Added automatic legacy encoding detection for opened documents, manual VNC screen refresh, and per-host SFTP upload folder memory</li>
+          <li xml:lang="de">Automatische Erkennung älterer Textkodierungen beim Öffnen von Dateien, manuelles VNC-Neuladen und gemerkte SFTP-Upload-Ordner je Host hinzugefügt</li>
+          <li xml:lang="es">Se añadió detección automática de codificaciones heredadas al abrir documentos, actualización manual de pantalla VNC y memoria de carpeta local SFTP por servidor</li>
+          <li xml:lang="fr">Ajout de la détection automatique des encodages anciens à l'ouverture des fichiers, du rafraîchissement manuel VNC et de la mémorisation du dossier d'envoi SFTP par hôte</li>
+          <li xml:lang="ja">ファイル開封時の旧文字コード自動判定、VNC 画面の手動更新、ホストごとの SFTP アップロード元フォルダ記憶を追加しました</li>
+          <li xml:lang="ko">문서를 열 때 구형 문자 인코딩 자동 감지, VNC 수동 화면 새로고침, 호스트별 SFTP 업로드 폴더 기억 기능을 추가했습니다</li>
+          <li xml:lang="zh-Hans">打开文档时支持自动识别常见旧式字符编码，新增 VNC 手动刷新画面与按主机记忆 SFTP 上传目录</li>
+          <li>Improved syntax highlighting contrast in the code and Markdown editors and fixed SFTP folder upload ordering</li>
+          <li xml:lang="de">Kontrast der Syntaxhervorhebung im Code- und Markdown-Editor verbessert und die Reihenfolge bei SFTP-Ordner-Uploads korrigiert</li>
+          <li xml:lang="es">Se mejoró el contraste de resaltado de sintaxis en los editores de código y Markdown y se corrigió el orden de subida de carpetas por SFTP</li>
+          <li xml:lang="fr">Amélioration du contraste de coloration syntaxique dans les éditeurs de code et Markdown et correction de l'ordre d'envoi des dossiers en SFTP</li>
+          <li xml:lang="ja">コード・Markdown エディタの構文ハイライト視認性を高め、SFTP フォルダアップロード時のファイル順序を修正しました</li>
+          <li xml:lang="ko">코드 및 Markdown 편집기의 구문 강조 대비를 높이고 SFTP 폴더 업로드 순서를 바로잡았습니다</li>
+          <li xml:lang="zh-Hans">提高代码和 Markdown 编辑器的语法高亮对比度，并修正 SFTP 文件夹上传顺序</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

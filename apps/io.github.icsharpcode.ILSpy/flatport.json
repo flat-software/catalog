@@ -1,0 +1,38 @@
+{
+  "id": "io.github.icsharpcode.ILSpy",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.icsharpcode.ILSpy.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch right away with no separate .NET installation needed. Available for Intel, AMD, and ARM computers, stays up to date automatically, and only accesses the assemblies and folders you choose to open.",
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ],
+    "why_flatport_i18n": {
+      "de": "Sofort startklar, ohne separate .NET-Installation. Verfügbar für Intel-, AMD- und ARM-Computer, bleibt automatisch aktuell und greift nur auf die Assemblies und Ordner zu, die du gezielt öffnest.",
+      "es": "Listo para abrir al instante sin instalar .NET por separado. Disponible para ordenadores Intel, AMD y ARM, se actualiza automáticamente y solo accede a los ensamblados y carpetas que elijas abrir.",
+      "fr": "Prêt à l'emploi sans installation séparée de .NET. Disponible sur les ordinateurs Intel, AMD et ARM, maintenu à jour automatiquement et limité aux assemblys et dossiers que vous choisissez d'ouvrir.",
+      "ja": ".NET を別途インストールせずにすぐ起動できます。Intel・AMD・ARM のパソコンに対応し、自動で最新の状態を保ちつつ、開く操作で選んだアセンブリとフォルダだけにアクセスします。",
+      "ko": "별도의 .NET 설치 없이 바로 실행할 수 있습니다. Intel, AMD, ARM 컴퓨터를 모두 지원하고 자동으로 최신 상태를 유지하며, 사용자가 직접 열어 선택한 어셈블리와 폴더에만 접근합니다.",
+      "zh-Hans": "无需单独安装 .NET，安装后即可直接启动。支持 Intel、AMD 与 ARM 电脑，自动保持更新，并且仅访问你主动选择打开的程序集与文件夹。"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "summary": "Client SSH natif avec SFTP, redirection de ports, bureaux à distance et assistant IA",
+  "description": [
+    "Motty est un client SSH rapide et open source qui réunit dans une même fenêtre native votre terminal, un explorateur de fichiers SFTP, la redirection de ports, les bureaux à distance VNC et RDP ainsi qu'un assistant IA. Organisez vos serveurs avec des groupes, étiquettes, couleurs et hôtes rebonds, importez vos configurations depuis OpenSSH, PuTTY ou MobaXterm et protégez vos mots de passe dans un coffre-fort chiffré en AES-256-GCM.",
+    "Travaillez sans coupure sur des connexions instables grâce à Mosh, partagez des panneaux de terminal aux côtés de graphiques en direct pour le processeur, la mémoire, les disques et le réseau, et gérez en un coup d'œil vos tunnels locaux, distants, SOCKS5 et HTTP CONNECT. Motty propose aussi un centre de transferts pour les envois et téléchargements en file d'attente, des outils série et ADB, des extraits de commandes, une synchronisation cloud chiffrée en option et la prise en charge MCP pour vos flux IA."
+  ],
+  "captions": [
+    "Gestionnaire d'hôtes avec groupes de serveurs, repères de couleur, étiquettes et connexion rapide en mode sombre",
+    "Terminal SSH affichant des journaux serveur à côté de l'explorateur SFTP intégré en mode clair",
+    "Tableau de bord multi-hôtes avec graphiques en direct du processeur, de la mémoire, du réseau et des disques",
+    "Centre de transferts présentant les envois et téléchargements SFTP actifs, la file d'attente et l'historique"
+  ],
+  "releases": {
+    "0.5.24": [
+      "• Prise en charge étendue des modes de sécurité RealVNC et VeNCrypt avec affichage de l'authentification et du chiffrement actifs",
+      "• Ajout du suivi des ressources et des processus sur les appareils Android ainsi que d'un bouton de réduction dans la barre plein écran du bureau à distance",
+      "• Possibilité de choisir toute police installée comme police de secours CJK dans le terminal et d'avancer avec Tab dans les dossiers à correspondance unique",
+      "• Amélioration des invites de mot de passe sur hôte rebond, de la détection des conteneurs Podman, du rafraîchissement des fenêtres X11 et de l'aperçu des encodages anciens"
+    ],
+    "0.5.23": [
+      "• Ajout des réglages de délai pour les notifications terminal OSC 99 avec badges non lus et aperçu au survol des onglets",
+      "• Ajout de la conversion LF vers CRLF sur les liaisons série et de la suppression optionnelle du texte sélectionné avec Retour arrière",
+      "• Amélioration du débit d'envoi ZMODEM sur les liens à forte latence, du décodage ZRLE sous VNC et de l'importation depuis l'historique FileZilla",
+      "• Correction du suivi de répertoire SFTP dans les shells Bash durcis, du listage racine SCP et de la conservation des liens OSC 8 après réinitialisation du style"
+    ],
+    "0.5.22": [
+      "• Ajout d'un panneau Logcat en direct pour les sessions ADB avec filtrage en temps réel, recherche et export des journaux",
+      "• Ajout de la gestion locale des conteneurs, de l'accès shell et de la navigation dans les fichiers des conteneurs sous Linux",
+      "• Possibilité de sélectionner Docker, Podman ou nerdctl individuellement par session SSH sur un même serveur",
+      "• Conservation des itinéraires rebonds et de l'espacement des groupes lors de l'importation et de l'exportation du catalogue d'hôtes"
+    ],
+    "0.5.21": [
+      "• Ajout de brouillons de commandes multilignes avec délai d'envoi réglable ligne par ligne et suivi de progression",
+      "• Prise en charge de plusieurs profils de synchronisation cloud, de redirections de ports liées à la session et d'une protection de copie Ctrl+C en option",
+      "• Ajout de la détection automatique des encodages anciens à l'ouverture des fichiers, du rafraîchissement manuel VNC et de la mémorisation du dossier d'envoi SFTP par hôte",
+      "• Amélioration du contraste de coloration syntaxique dans les éditeurs de code et Markdown et correction de l'ordre d'envoi des dossiers en SFTP"
+    ]
+  }
+}

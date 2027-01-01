@@ -1,0 +1,35 @@
+{
+  "summary": "Gestor de tareas de código abierto, recordatorios y cliente CalDAV de escritorio",
+  "description": [
+    "Tasks.org es una aplicación de código abierto de tareas y recordatorios pensada para la privacidad y el control total. Organiza tus pendientes diarios, proyectos largos, subtareas anidadas, repeticiones, prioridades y notas en Markdown mediante listas y etiquetas personalizadas, o cambia al tablero Kanban con arrastrar y soltar para seguir tu trabajo de Pendiente a Completado.",
+    "Mantén tus tareas sincronizadas en todos tus dispositivos con servidores CalDAV estándar, Nextcloud, Radicale, EteSync, Google Tasks, Microsoft To Do o Tasks.org Cloud, o guárdalo todo únicamente en tu equipo. Incluye búsqueda instantánea de texto completo con Ctrl+K, filtros personalizables, notificaciones de recordatorio en el escritorio y un servidor MCP local opcional para asistentes de IA."
+  ],
+  "captions": [
+    "Lista de tareas, filtros en la barra lateral y editor de detalles en modo oscuro",
+    "Lista de tareas, etiquetas, listas y detalles de la tarea en modo claro",
+    "Vista de tablero Kanban con tarjetas de notas adhesivas en Pendiente, En progreso y Completado",
+    "Búsqueda instantánea de texto completo con coincidencias resaltadas en tareas, notas y listas"
+  ],
+  "releases": {
+    "15.16.1": [
+      "• Se mejoró la relevancia de búsqueda dando prioridad a las coincidencias al inicio de palabra y añadiendo ordenación en los resultados",
+      "• Se mejoró el rendimiento de búsqueda y se corrigió la lentitud al guardar tareas causada por la indexación",
+      "• Se corrigió un problema por el que la lista de tareas podía quedar en blanco al volver desde la búsqueda o los ajustes"
+    ],
+    "15.16": [
+      "• Se renovó la búsqueda en tareas, listas, etiquetas, filtros, lugares, comentarios y adjuntos con resaltado de coincidencias y frases exactas entre comillas",
+      "• Se añadieron los atajos Ctrl+K y Ctrl+F para abrir la búsqueda al instante y crear una tarea nueva desde la consulta",
+      "• Se añadió una opción para activar o desactivar el renderizado Markdown en los ajustes de apariencia"
+    ],
+    "15.15": [
+      "• Se añadió una vista de tablero estilo Kanban con columnas Pendiente, En progreso y Completado sincronizada mediante CalDAV y Tasks.org Cloud",
+      "• Se añadió arrastrar y soltar para mover tarjetas, fuentes y tamaños personalizables para notas adhesivas y reordenación de subtareas en el tablero",
+      "• Se añadió una opción para eliminar una cuenta de Tasks.org Cloud directamente desde los ajustes"
+    ],
+    "15.14.2": [
+      "• Se corrigieron los bloqueos durante la sincronización con Tasks.org Cloud y servidores CalDAV",
+      "• Se corrigió el análisis de fechas de todo el día y la importación de subtareas para Microsoft To Do",
+      "• Se corrigieron errores de cálculo de fecha y hora en horarios y recordatorios"
+    ]
+  }
+}

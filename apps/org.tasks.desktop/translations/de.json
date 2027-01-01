@@ -1,0 +1,35 @@
+{
+  "summary": "Open-Source-Aufgabenverwaltung, Erinnerungen und CalDAV-Desktop-Client",
+  "description": [
+    "Tasks.org ist eine Open-Source-App für Aufgaben und Erinnerungen mit Fokus auf Datenschutz und volle Kontrolle. Organisiere tägliche To-dos, größere Projekte, verschachtelte Unteraufgaben, wiederkehrende Termine, Prioritäten und Markdown-Notizen in eigenen Listen und Tags oder wechsle in die Kanban-Board-Ansicht mit Drag-and-Drop von Zu erledigen bis Erledigt.",
+    "Synchronisiere deine Aufgaben überall über Standard-CalDAV-Server, Nextcloud, Radicale, EteSync, Google Tasks, Microsoft To Do oder Tasks.org Cloud oder behalte alles vollständig lokal auf deinem Computer. Sofortige Volltextsuche mit Strg+K, anpassbare Filter, Desktop-Benachrichtigungen für Erinnerungen und ein optionaler lokaler MCP-Server für KI-Assistenten helfen dir, auch bei vollen Zeitplänen den Überblick zu behalten."
+  ],
+  "captions": [
+    "Aufgabenliste, Seitenleisten-Filter und Aufgaben-Detailansicht im Dunkelmodus",
+    "Aufgabenliste, Tags, Listen und Aufgabendetails im Hellmodus",
+    "Kanban-Board-Ansicht mit Haftnotiz-Karten für Zu erledigen, In Arbeit und Erledigt",
+    "Sofortige Volltextsuche mit hervorgehobenen Treffern in Aufgaben, Notizen und Listen"
+  ],
+  "releases": {
+    "15.16.1": [
+      "• Suchrelevanz verbessert durch höhere Gewichtung von Treffern am Wortanfang und eine Sortieroption für Suchergebnisse",
+      "• Suchleistung gesteigert und langsames Speichern von Aufgaben durch die Suchindexierung behoben",
+      "• Problem behoben, bei dem nach der Rückkehr aus der Suche oder den Einstellungen eine leere Aufgabenliste angezeigt werden konnte"
+    ],
+    "15.16": [
+      "• Neu gestaltete Suche über Aufgaben, Listen, Tags, Filter, Orte, Kommentare und Dateinamen mit Trefferhervorhebung und exakter Phrasensuche",
+      "• Tastenkürzel Strg+K und Strg+F zum sofortigen Öffnen der Suche sowie direktes Erstellen neuer Aufgaben aus der Suchanfrage hinzugefügt",
+      "• Schalter für Markdown-Darstellung in den Einstellungen unter Erscheinungsbild ergänzt"
+    ],
+    "15.15": [
+      "• Neue Kanban-Board-Ansicht mit den Spalten Zu erledigen, In Arbeit und Erledigt inklusive Synchronisierung über CalDAV und Tasks.org Cloud",
+      "• Drag-and-Drop für Karten, anpassbare Schriftarten und Größen für Haftnotizen sowie Umsortieren von Unteraufgaben direkt auf dem Board hinzugefügt",
+      "• Option zum Löschen eines Tasks.org-Cloud-Kontos direkt in den Einstellungen ergänzt"
+    ],
+    "15.14.2": [
+      "• Hängende Synchronisierung mit Tasks.org Cloud und CalDAV-Servern behoben",
+      "• Verarbeitung ganztägiger Termine und Import von Unteraufgaben für Microsoft To Do korrigiert",
+      "• Fehler bei der Datums- und Zeitberechnung für Zeitpläne und Erinnerungen behoben"
+    ]
+  }
+}

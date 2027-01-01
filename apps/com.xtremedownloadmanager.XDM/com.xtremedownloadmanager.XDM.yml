@@ -1,0 +1,87 @@
+app-id: com.xtremedownloadmanager.XDM
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: xdm-app
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=xdg-download:create
+  - --talk-name=org.freedesktop.FileManager1
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --own-name=org.kde.StatusNotifierItem-2-1
+  - --system-talk-name=org.freedesktop.login1
+
+modules:
+  - name: xdm
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        mkdir -p /app/xdm
+        cp -a xdm-dist/. /app/xdm/
+        chmod -R u+w,a+rX /app/xdm
+        test -x /app/xdm/bin/xdm-app
+        test -f /app/xdm/lib/app/xdm-app.cfg
+        # Disable built-in GitHub update checks so updates flow exclusively through Flatpak
+        APP_VERSION="$(sed -n 's|^java-options=-Djpackage\.app-version=||p' /app/xdm/lib/app/xdm-app.cfg | head -n 1)"
+        test -n "$APP_VERSION"
+        mkdir -p /app/xdm/lib/app/patch
+        printf '{"currentVersion":"%s","updateCheckUrl":"","downloadUrl":""}\n' "$APP_VERSION" > /app/xdm/lib/app/patch/app-version.json
+        printf '\njava-options=--patch-module=xdm.app=$APPDIR/patch\n' >> /app/xdm/lib/app/xdm-app.cfg
+      - install -Dm755 xdm-app.sh /app/bin/xdm-app
+      - install -Dm644 com.xtremedownloadmanager.XDM.desktop /app/share/applications/com.xtremedownloadmanager.XDM.desktop
+      - install -Dm644 com.xtremedownloadmanager.XDM.metainfo.xml /app/share/metainfo/com.xtremedownloadmanager.XDM.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.xtremedownloadmanager.XDM.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.xtremedownloadmanager.XDM.png
+      - install -Dm644 tray-icons/xdm-tray-symbolic.svg /app/share/icons/hicolor/scalable/status/com.xtremedownloadmanager.XDM-tray-symbolic.svg
+      - install -Dm644 tray-icons/xdm-tray-symbolic-22.svg /app/share/icons/hicolor/22x22/status/com.xtremedownloadmanager.XDM-tray-symbolic.svg
+      - install -Dm644 tray-icons/xdm-tray-symbolic-24.svg /app/share/icons/hicolor/24x24/status/com.xtremedownloadmanager.XDM-tray-symbolic.svg
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        dest: xdm-dist
+        only-arches:
+          - x86_64
+        url: https://github.com/subhra74/xdm/releases/download/9.0.13/xdm-app-9.0.13-linux-x64.tar.gz
+        sha256: 8a7cc7f20d5993942f8aad1e415695e751a67516ecb0a23140d9f0b08358aa06
+        x-checker-data:
+          type: json
+          is-main-source: true
+          url: https://api.github.com/repos/subhra74/xdm/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "xdm-app-" + $version + "-linux-x64.tar.gz") | .browser_download_url
+      - type: archive
+        dest: xdm-dist
+        only-arches:
+          - aarch64
+        url: https://github.com/subhra74/xdm/releases/download/9.0.13/xdm-app-9.0.13-linux-arm64.tar.gz
+        sha256: b985ae2807e8e7de4acb1fc75c5e23308ffc8096a4555257fc3ee3f8253400ea
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/subhra74/xdm/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name == "xdm-app-" + $version + "-linux-arm64.tar.gz") | .browser_download_url
+      - type: file
+        path: xdm-app.sh
+      - type: file
+        path: com.xtremedownloadmanager.XDM.desktop
+      - type: file
+        path: com.xtremedownloadmanager.XDM.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
+      - type: dir
+        path: tray-icons
+        dest: tray-icons

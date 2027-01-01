@@ -1,0 +1,91 @@
+app-id: dev.motty.app
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: motty
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --socket=ssh-auth
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=GDK_BACKEND=wayland
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --metadata=X-Sandbox-Permissions=microphone=For microphone forwarding in remote desktop sessions and local terminal audio
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Für die Mikrofonweiterleitung in Remote-Desktop-Sitzungen und lokales Terminal-Audio
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para reenviar el micrófono en sesiones de escritorio remoto y audio de terminal local
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour le transfert du microphone dans les sessions de bureau à distance et le terminal local
+  - --metadata=X-Sandbox-Permissions=microphone[ja]=リモートデスクトップのマイク転送やローカル端末での音声入力のため
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=원격 데스크톱 세션의 마이크 전달 및 로컬 터미널 오디오 입력을 위해
+  - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于远程桌面会话的麦克风转发和本地终端音频输入
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: motty
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 motty /app/libexec/motty
+      - install -Dm755 motty.sh /app/bin/motty
+      - install -Dm644 dev.motty.app.desktop /app/share/applications/dev.motty.app.desktop
+      - install -Dm644 dev.motty.app.metainfo.xml /app/share/metainfo/dev.motty.app.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.motty.app.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.motty.app.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - |
+        if ldd /app/libexec/motty | grep -q 'not found'; then
+          echo "Missing shared libraries for /app/libexec/motty:" >&2
+          ldd /app/libexec/motty | grep 'not found' >&2
+          exit 1
+        fi
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-amd64.tar.gz
+        sha256: 9060e2828b1b928419824bec197ab27cc10d3e24523e501114c84a63461389ca
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/t8y2/motty/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^motty-[0-9].*-linux-amd64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-arm64.tar.gz
+        sha256: fe292823cdea68ccef27967d530185044a775a248c41f79c8ae5d0f8f3fd4e0d
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/t8y2/motty/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: .assets[] | select(.name | test("^motty-[0-9].*-linux-arm64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+      - type: file
+        path: motty.sh
+      - type: file
+        path: dev.motty.app.desktop
+      - type: file
+        path: dev.motty.app.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

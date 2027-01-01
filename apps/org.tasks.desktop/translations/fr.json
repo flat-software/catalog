@@ -1,0 +1,35 @@
+{
+  "summary": "Gestionnaire de tâches open source, rappels et client CalDAV de bureau",
+  "description": [
+    "Tasks.org est une application open source de gestion de tâches et de rappels conçue pour préserver votre vie privée. Organisez vos tâches quotidiennes, projets au long cours, sous-tâches imbriquées, échéances récurrentes, priorités et notes Markdown à l'aide de listes et d'étiquettes personnalisées, ou passez en vue tableau Kanban par glisser-déposer pour suivre votre avancement de À faire à Terminé.",
+    "Synchronisez vos tâches partout via les serveurs CalDAV standard, Nextcloud, Radicale, EteSync, Google Tasks, Microsoft To Do ou Tasks.org Cloud, ou conservez toutes vos données uniquement en local. La recherche instantanée en texte intégral avec Ctrl+K, les filtres personnalisables, les notifications de rappel système et un serveur MCP local facultatif pour les assistants IA facilitent l'organisation au quotidien."
+  ],
+  "captions": [
+    "Liste de tâches, filtres dans la barre latérale et éditeur de détails en mode sombre",
+    "Liste de tâches, étiquettes, listes et détails d'une tâche en mode clair",
+    "Vue tableau Kanban organisant les cartes en colonnes À faire, En cours et Terminé",
+    "Recherche instantanée en texte intégral mettant en évidence les correspondances dans les tâches, notes et listes"
+  ],
+  "releases": {
+    "15.16.1": [
+      "• Amélioration de la pertinence de la recherche en priorisant les correspondances en début de mot et en ajoutant le tri des résultats",
+      "• Amélioration des performances de recherche et correction de la lenteur d'enregistrement liée à l'indexation",
+      "• Correction d'une liste de tâches vide pouvant apparaître au retour de la recherche ou des paramètres"
+    ],
+    "15.16": [
+      "• Nouvelle recherche couvrant tâches, listes, étiquettes, filtres, lieux, commentaires et pièces jointes avec surlignage des correspondances et recherche d'expression exacte",
+      "• Ajout des raccourcis Ctrl+K et Ctrl+F pour ouvrir la recherche instantanément et créer une tâche depuis la requête",
+      "• Ajout d'une option pour activer ou désactiver le rendu Markdown dans les paramètres d'apparence"
+    ],
+    "15.15": [
+      "• Ajout d'une vue tableau Kanban avec colonnes À faire, En cours et Terminé synchronisée via CalDAV et Tasks.org Cloud",
+      "• Ajout du glisser-déposer des cartes, de la personnalisation des polices et tailles des notes et de la réorganisation des sous-tâches sur le tableau",
+      "• Ajout d'une option pour supprimer un compte Tasks.org Cloud directement depuis les paramètres"
+    ],
+    "15.14.2": [
+      "• Correction des blocages de synchronisation avec Tasks.org Cloud et les serveurs CalDAV",
+      "• Correction de l'analyse des dates sur toute la journée et de l'import des sous-tâches pour Microsoft To Do",
+      "• Correction d'erreurs de calcul de date et d'heure dans les planifications et les rappels"
+    ]
+  }
+}

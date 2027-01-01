@@ -1,0 +1,67 @@
+app-id: io.github.icsharpcode.ILSpy
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: ilspy
+separate-locales: false
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  - --share=network
+
+modules:
+  - name: ilspy
+    buildsystem: simple
+    build-commands:
+      - install -d -m 755 /app/lib/ilspy
+      - cp -a ilspy-bin/. /app/lib/ilspy/
+      - chmod 755 /app/lib/ilspy/ILSpy
+      - install -Dm755 ilspy.sh /app/bin/ilspy
+      - install -Dm644 io.github.icsharpcode.ILSpy.desktop /app/share/applications/io.github.icsharpcode.ILSpy.desktop
+      - install -Dm644 io.github.icsharpcode.ILSpy.metainfo.xml /app/share/metainfo/io.github.icsharpcode.ILSpy.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.icsharpcode.ILSpy.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.icsharpcode.ILSpy.png
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        dest: ilspy-bin
+        strip-components: 0
+        url: https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_linux-x64_11.3.0.10298.zip
+        sha256: bad4899f0b3830874569d8a238ba92b2996142553619999ea5a1e33362a0c807
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/icsharpcode/ILSpy/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '.assets[] | select(.name | test("^ILSpy_linux-x64_.*\\.zip$")) | .browser_download_url'
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        dest: ilspy-bin
+        strip-components: 0
+        url: https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_linux-arm64_11.3.0.10298.zip
+        sha256: f5a2b2366a7acd6d941acbc6d2eb723df0111a11c20c6c1aa8d60e3009fed1cb
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/icsharpcode/ILSpy/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '.assets[] | select(.name | test("^ILSpy_linux-arm64_.*\\.zip$")) | .browser_download_url'
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: file
+        path: ilspy.sh
+      - type: file
+        path: io.github.icsharpcode.ILSpy.desktop
+      - type: file
+        path: io.github.icsharpcode.ILSpy.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,39 @@
+{
+  "summary": "Nativer SSH-Client mit SFTP, Portweiterleitung, Remote-Desktops und KI-Assistent",
+  "description": [
+    "Motty ist ein schneller Open-Source-SSH-Client, der Terminal, SFTP-Dateibrowser, Portweiterleitungen, VNC- und RDP-Remote-Desktops sowie einen KI-Assistenten in einem einzigen nativen Fenster vereint. Organisiere Server mit Gruppen, Tags, Farben und Jump-Hosts, importiere vorhandene Konfigurationen aus OpenSSH, PuTTY oder MobaXterm und schütze Passwörter in einem mit AES-256-GCM verschlüsselten Tresor.",
+    "Arbeite dank Mosh-Unterstützung selbst über instabile Verbindungen flüssig weiter, teile Terminalbereiche neben Live-Monitoren für CPU, Arbeitsspeicher, Datenträger und Netzwerk und verwalte lokale, entfernte, SOCKS5- und HTTP-CONNECT-Tunnel auf einen Blick. Motty bietet außerdem ein Transfercenter für Uploads und Downloads, serielle und ADB-Werkzeuge, Befehls-Snippets, optionale verschlüsselte Cloud-Synchronisierung sowie MCP-Integration für KI-Arbeitsabläufe."
+  ],
+  "captions": [
+    "Host-Verwaltung mit Servergruppen, Farbmarkierungen, Tags und Schnellsuche im Dunkelmodus",
+    "SSH-Terminal mit laufenden Serverprotokollen neben dem integrierten SFTP-Dateibrowser im Hellmodus",
+    "Multi-Host-Ressourcenmonitor mit Live-Diagrammen für CPU, Arbeitsspeicher, Netzwerk und Speicherplatz",
+    "Transfercenter mit aktiven SFTP-Uploads und -Downloads, Warteschlange und Übertragungsverlauf"
+  ],
+  "releases": {
+    "0.5.24": [
+      "• Erweiterte VNC-Sicherheitsunterstützung für weitere RealVNC- und VeNCrypt-Modi mit Anzeige der aktiven Authentifizierung und Verschlüsselung",
+      "• Ressourcen- und Prozessüberwachung für Android-Geräte sowie eine Minimieren-Schaltfläche in der Vollbild-Remote-Desktop-Leiste ergänzt",
+      "• Freie Auswahl beliebiger installierter Schriftarten als Terminal-Fallback für CJK-Zeichen und durchgängiges Tab-Vervollständigen bei eindeutigen Ordnern ermöglicht",
+      "• Passwortabfragen auf Jump-Hosts, Erkennung von Podman-Containern, Neuzeichnen von X11-Fenstern und Vorschau älterer Textkodierungen verbessert"
+    ],
+    "0.5.23": [
+      "• Zeitsteuerung für OSC-99-Terminalbenachrichtigungen mit Hinweispunkten und Vorschau beim Überfahren von Tabs hinzugefügt",
+      "• LF-zu-CRLF-Umwandlung für serielle Verbindungen und optionales Löschen markierter Befehlstexte mit der Rücktaste ergänzt",
+      "• ZMODEM-Upload-Durchsatz bei hoher Latenz, schnellere ZRLE-Dekodierung für VNC und Host-Import aus dem FileZilla-Verlauf verbessert",
+      "• SFTP-Verzeichnisverfolgung in gehärteten Bash-Umgebungen, SCP-Wurzelverzeichnisse und Erhalt von OSC-8-Links nach Stil-Resets behoben"
+    ],
+    "0.5.22": [
+      "• Live-Logcat-Ansicht für ADB-Sitzungen mit Echtzeitfilter, Suche und Protokollexport hinzugefügt",
+      "• Lokale Container-Verwaltung, Shell-Zugriff und Dateibrowsing in Containern unter Linux ergänzt",
+      "• Pro SSH-Sitzung getrennte Auswahl von Docker, Podman oder nerdctl auf demselben Host ermöglicht",
+      "• Jump-Routen und Gruppenabstände beim Importieren und Exportieren von Host-Katalogen erhalten"
+    ],
+    "0.5.21": [
+      "• Mehrzeilige Befehlsentwürfe mit einstellbarer Verzögerung pro Zeile und Fortschrittsanzeige hinzugefügt",
+      "• Unterstützung für mehrere Cloud-Sync-Profile, sitzungsgebundene Portweiterleitungen und optionalen Strg+C-Kopierschutz ergänzt",
+      "• Automatische Erkennung älterer Textkodierungen beim Öffnen von Dateien, manuelles VNC-Neuladen und gemerkte SFTP-Upload-Ordner je Host hinzugefügt",
+      "• Kontrast der Syntaxhervorhebung im Code- und Markdown-Editor verbessert und die Reihenfolge bei SFTP-Ordner-Uploads korrigiert"
+    ]
+  }
+}

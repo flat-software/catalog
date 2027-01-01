@@ -1,0 +1,89 @@
+app-id: org.tasks.desktop
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: tasks-org
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/doc
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: tasks-org
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/tasks-org /app/bin
+      - cp -a bin lib /app/lib/tasks-org/
+      - chmod -R u+w,a+rX /app/lib/tasks-org
+      - chmod 755 /app/lib/tasks-org/bin/tasks-org
+      - install -Dm755 tasks-org.sh /app/bin/tasks-org
+      - install -Dm644 org.tasks.desktop.desktop /app/share/applications/org.tasks.desktop.desktop
+      - install -Dm644 org.tasks.desktop.metainfo.xml /app/share/metainfo/org.tasks.desktop.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/org.tasks.desktop.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/org.tasks.desktop.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+      - |
+        export LD_LIBRARY_PATH="/app/lib/tasks-org/lib/runtime/lib:/app/lib/tasks-org/lib/runtime/lib/server"
+        for f in /app/lib/tasks-org/bin/tasks-org /app/lib/tasks-org/lib/runtime/lib/*.so /app/lib/tasks-org/lib/runtime/lib/server/*.so; do
+          [ -f "$f" ] || continue
+          if ldd "$f" | grep -q 'not found'; then
+            echo "Missing shared libraries for $f:" >&2
+            ldd "$f" | grep 'not found' >&2
+            exit 1
+          fi
+        done
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        strip-components: 1
+        url: https://github.com/tasks/tasks/releases/download/15.16.1/tasks-org-15.16.1-linux-amd64.tar.gz
+        sha256: 591dd4a153411e24d02f0935beef91489b466c7909b3b6630f05b120f38675b9
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tasks/tasks/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^tasks-org-[0-9].*-linux-amd64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+          is-main-source: true
+      - type: archive
+        only-arches:
+          - aarch64
+        strip-components: 1
+        url: https://github.com/tasks/tasks/releases/download/15.16.1/tasks-org-15.16.1-linux-aarch64.tar.gz
+        sha256: bb7e554d9d37eb89beea0c160cfcdeccc03ed7fb5129ae3fb121ec5c47c21031
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/tasks/tasks/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name | test("^tasks-org-[0-9].*-linux-aarch64\\.tar\\.gz$")) | .browser_download_url
+          timestamp-query: .published_at
+      - type: file
+        path: tasks-org.sh
+      - type: file
+        path: org.tasks.desktop.desktop
+      - type: file
+        path: org.tasks.desktop.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

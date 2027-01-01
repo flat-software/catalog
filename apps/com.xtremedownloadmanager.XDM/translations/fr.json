@@ -1,0 +1,31 @@
+{
+  "summary": "Accélérateur de téléchargements, capture vidéo et client BitTorrent",
+  "description": [
+    "Xtreme Download Manager (XDM) accélère vos téléchargements grâce aux connexions multiples, enregistre les vidéos en streaming, gère les fichiers torrent et les liens magnet et reprend les transferts interrompus exactement là où ils s'étaient arrêtés. Les téléchargements HTTP écrivent directement dans le fichier final pour se terminer dès le dernier octet reçu.",
+    "Ajoutez l'extension pour Chrome ou Firefox afin de capturer automatiquement fichiers et vidéos sans copier les liens manuellement. XDM détecte les flux HLS et MPEG-DASH, permet de choisir la qualité, la piste audio et les sous-titres SRT, et assemble des fichiers MP4 prêts à lire sans outil externe.",
+    "Gardez vos fichiers organisés grâce aux catégories automatiques, règles de dossiers, téléchargements par lots, files d'attente, limitations de vitesse par transfert, planification horaire, vérification d'empreintes et mode ligne de commande complet."
+  ],
+  "captions": [
+    "Liste des téléchargements avec filtres, badges de progression et catégories en mode sombre",
+    "Liste des téléchargements avec recherche instantanée, tri et catégories en mode clair",
+    "Paramètres des téléchargements, dossiers, navigateur, réseau et BitTorrent"
+  ],
+  "releases": {
+    "9.0.13": [
+      "Ajout de la limitation de vitesse par téléchargement dans la fenêtre de progression et des commandes d'ordre dans la file d'attente.",
+      "Prise en charge des listes de lecture vidéo avec choix du format par vidéo, extraction des sous-titres depuis les lecteurs web et glisser-déposer des fichiers terminés vers d'autres applications.",
+      "Ajout d'une icône monochrome pour la zone de notification Linux, effacement de l'historique des dossiers et sélection automatique du dossier Téléchargements au premier lancement.",
+      "Le planificateur mémorise désormais vos derniers réglages par défaut."
+    ],
+    "9.0.12": [
+      "Amélioration du thème sombre avec une mise en surbrillance plus lisible et un meilleur contraste du texte dans la liste.",
+      "Démarrage automatique des vidéos capturées et option pour déplacer les dossiers de catégories lors du changement du dossier par défaut.",
+      "Correction des échecs de démarrage sur Linux lorsque les services d'accessibilité sont actifs, meilleure gestion des nouvelles tentatives et capture HLS affinée."
+    ],
+    "9.0.11": [
+      "Ajout de l'option d'enregistrement des flux HLS en MP4 lorsque c'est possible et amélioration du multiplexage vidéo intégré sans outil externe.",
+      "Prise en charge de la sortie audio Opus pour les téléchargements vidéo et correction de l'aperçu multimédia.",
+      "Affichage plus précis de l'état des connexions dans la fenêtre de progression et correction de la gestion des chemins FFmpeg."
+    ]
+  }
+}
