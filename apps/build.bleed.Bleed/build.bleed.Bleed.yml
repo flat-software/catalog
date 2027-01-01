@@ -63,30 +63,37 @@ modules:
       - type: git
         url: https://github.com/google/dawn.git
         commit: 7e347c06066e20a4a670bb428a65c675ea0bcf5f
+        disable-submodules: true
       - type: git
         url: https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp
         commit: a5b9f7fdd5225f77e515aa56f9cd9810aa7cb43c
         dest: third_party/abseil-cpp
+        disable-submodules: true
       - type: git
         url: https://github.com/KhronosGroup/SPIRV-Headers.git
         commit: fb7d5ab23313c09950e95d55d88366a2ce6f40c6
         dest: third_party/spirv-headers/src
+        disable-submodules: true
       - type: git
         url: https://github.com/KhronosGroup/SPIRV-Tools.git
         commit: 58239f33b7dc29c1ed9c4d1eba6a4713bde04160
         dest: third_party/spirv-tools/src
+        disable-submodules: true
       - type: git
         url: https://github.com/KhronosGroup/Vulkan-Headers.git
         commit: 73622037ccd882a139502ab40c5e01e73bf14808
         dest: third_party/vulkan-headers/src
+        disable-submodules: true
       - type: git
         url: https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git
         commit: b4017aa3e6fed086b9147825265bd9e5616e5148
         dest: third_party/vulkan-utility-libraries/src
+        disable-submodules: true
       - type: git
         url: https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
         commit: 7e55b011e16182fc349149abbd3aaf3b1db46421
         dest: third_party/vulkan_memory_allocator
+        disable-submodules: true
 
   - name: bleed
     buildsystem: simple
