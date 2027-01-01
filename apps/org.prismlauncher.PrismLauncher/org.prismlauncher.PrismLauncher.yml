@@ -48,8 +48,8 @@ modules:
     builddir: true
     sources:
       - type: archive
-        url: https://github.com/marzer/tomlplusplus/archive/v3.4.0.tar.gz
-        sha256: 8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155
+        url: https://github.com/marzer/tomlplusplus/archive/v3.5.3.tar.gz
+        sha256: 0ba539d97d351fb66484f8331ba5225706d4ec7060dfa544738efa2846675919
         x-checker-data:
           type: json
           url: https://api.github.com/repos/marzer/tomlplusplus/releases/latest
@@ -104,8 +104,8 @@ modules:
       - -DGLFW_BUILD_TESTS:BOOL=OFF
     sources:
       - type: archive
-        url: https://github.com/glfw/glfw/archive/3.4.tar.gz
-        sha256: c038d34200234d071fae9345bc455e4a8f2f544ab60150765d7704e08f3dac01
+        url: https://github.com/glfw/glfw/archive/3.5.1.tar.gz
+        sha256: 5234f4f29473e9a06bc7847d8371858dd135d38466eeeaa652fdc9f8f9ff0c20
         x-checker-data:
           type: anitya
           project-id: 1180
