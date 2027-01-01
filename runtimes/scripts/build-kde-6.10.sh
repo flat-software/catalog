@@ -14,6 +14,7 @@ PINS_FILE="${REPO_ROOT}/runtimes/pins.json"
 ARCH=""
 WORKDIR=""
 OUT_REPO=""
+DEBUG_OUT_REPO=""
 CACHE_DIR=""
 DEPS_REMOTE="flathub"
 INCLUDE_SDK=1
@@ -31,9 +32,10 @@ Options:
   --pins <path>               Path to runtimes/pins.json
   --workdir <path>            Working directory for git checkout and flatpak-builder staging
   --out-repo <path>           Destination archive-z2 OSTree repo (default: <workdir>/repo)
+  --debug-out-repo <path>     Optional separate OSTree repo for .Debug refs (keeps CI artifacts <10 GB)
   --cache-dir <path>          flatpak-builder state/cache directory (default: <workdir>/fb-cache)
   --deps-remote <name>        Flatpak remote for build-time 25.08 SDK sub-extensions (default: flathub)
-  --include-sdk               Export org.kde.Sdk//6.10 ref in addition to Platform/Locale (default)
+  --include-sdk               Export org.kde.Sdk, Locale, Docs, and Debug refs in addition to Platform/Locale (default)
   --no-sdk                    Export org.kde.Platform//6.10 and Locale refs only
   --keep-builddir             Preserve temporary staging repo and builddir after export
   --stop-at <module>          Stop flatpak-builder before building <module> (skips repo export; for 2-stage CI)
@@ -59,6 +61,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --out-repo)
       OUT_REPO="${2:?missing value for --out-repo}"
+      shift 2
+      ;;
+    --debug-out-repo)
+      DEBUG_OUT_REPO="${2:?missing value for --debug-out-repo}"
       shift 2
       ;;
     --cache-dir)
@@ -181,6 +187,9 @@ if [[ -n "${STOP_AT}" ]]; then
   echo "    Stop at module:   ${STOP_AT} (stage-1 mode; skipping OSTree export)"
 else
   echo "    Output repo:      ${OUT_REPO}"
+  if [[ -n "${DEBUG_OUT_REPO}" ]]; then
+    echo "    Debug out repo:   ${DEBUG_OUT_REPO}"
+  fi
 fi
 if [[ -n "${IMPORT_CACHE_TAR}" ]]; then
   echo "    Import cache tar: ${IMPORT_CACHE_TAR}"
@@ -245,8 +254,8 @@ fi
 # Keep upstream org.kde.Sdk.json.in build-options untouched (no-debuginfo: false, strip: false):
 # flatpak-builder's builder_post_process_debuginfo() calls flatpak_break_hardlink() before eu-strip,
 # which works cleanly under rofiles-fuse (unlike strip: true, whose builder_post_process_strip()
-# runs GNU strip in-place and fails with EROFS on hardlinked binaries such as usr/bin/qtpaths).
-# Unused .Debug refs remain unexported by the allowlist exporter and are pruned afterwards.
+# runs GNU strip in-place and fails with EROFS on hardlinked binaries such as usr/bin/qtpaths)
+# and produces org.kde.Sdk.Debug//6.10 for full Flathub parity.
 if [[ -n "${STOP_AT}" ]]; then
   python3 - "${GENERATED_MANIFEST}" "${STOP_AT}" <<'PY'
 import json, sys
@@ -614,15 +623,27 @@ if [[ -n "${STOP_AT}" ]]; then
   exit 0
 fi
 
-# 5. Export ONLY the allowlisted runtime (and optional SDK) refs into OUT_REPO.
+# 5. Export ONLY the allowlisted runtime (and optional SDK) refs into OUT_REPO (and optional DEBUG_OUT_REPO).
 rm -rf "${OUT_REPO}"
 mkdir -p "${OUT_REPO}"
 ostree --repo="${OUT_REPO}" init --mode=archive-z2
 
+if [[ -n "${DEBUG_OUT_REPO}" ]]; then
+  rm -rf "${DEBUG_OUT_REPO}"
+fi
+
+is_debug_ref() {
+  local ref="$1"
+  [[ "${ref}" == runtime/*.Debug/* || "${ref}" == runtime/*.Debug.*/* ]]
+}
+
+EXPECTED_MAIN_REFS=()
+EXPECTED_DEBUG_REFS=()
+
 import_ref_list() {
   local src_repo="$1"
   shift
-  local ref
+  local ref dst_repo
   for ref in "$@"; do
     [[ -z "${ref}" ]] && continue
     if ! ostree --repo="${src_repo}" rev-parse "${ref}" >/dev/null 2>&1; then
@@ -631,55 +652,74 @@ import_ref_list() {
       ostree --repo="${src_repo}" refs >&2 || true
       exit 1
     fi
-    echo "  + Importing ${ref}"
+    dst_repo="${OUT_REPO}"
+    if [[ -n "${DEBUG_OUT_REPO}" ]] && is_debug_ref "${ref}"; then
+      if [[ ! -f "${DEBUG_OUT_REPO}/config" ]]; then
+        mkdir -p "${DEBUG_OUT_REPO}"
+        ostree --repo="${DEBUG_OUT_REPO}" init --mode=archive-z2
+      fi
+      dst_repo="${DEBUG_OUT_REPO}"
+      EXPECTED_DEBUG_REFS+=("${ref}")
+    else
+      EXPECTED_MAIN_REFS+=("${ref}")
+    fi
+    echo "  + Importing ${ref} -> ${dst_repo}"
     flatpak build-commit-from \
       --no-update-summary \
       --disable-fsync \
       --src-repo="${src_repo}" \
       --src-ref="${ref}" \
       --subject="${SUBJECT}" \
-      "${OUT_REPO}" "${ref}"
+      "${dst_repo}" "${ref}"
   done
 }
 
 mapfile -t NATIVE_RUNTIME_REFS < <(read_pin_field runtimes kde-6.10 target_refs "${ARCH}" runtime)
-echo "==> Exporting native ${ARCH} KDE 6.10 runtime refs into ${OUT_REPO}"
+echo "==> Exporting native ${ARCH} KDE 6.10 runtime refs"
 import_ref_list "${STAGE_REPO}" "${NATIVE_RUNTIME_REFS[@]}"
-
-EXPECTED_REFS=("${NATIVE_RUNTIME_REFS[@]}")
 
 if [[ "${INCLUDE_SDK}" -eq 1 ]]; then
   mapfile -t NATIVE_SDK_REFS < <(read_pin_field runtimes kde-6.10 target_refs "${ARCH}" sdk)
-  echo "==> Exporting native ${ARCH} KDE 6.10 SDK refs into ${OUT_REPO}"
+  echo "==> Exporting native ${ARCH} KDE 6.10 SDK refs"
   import_ref_list "${STAGE_REPO}" "${NATIVE_SDK_REFS[@]}"
-  EXPECTED_REFS+=("${NATIVE_SDK_REFS[@]}")
 fi
 
 # 6. Drop unreferenced intermediate commits pulled by build-commit-from, then verify integrity and refs.
-echo "==> Pruning unreferenced intermediate objects in ${OUT_REPO}"
-ostree --repo="${OUT_REPO}" prune --refs-only --depth=0
+verify_exported_repo() {
+  local repo_dir="$1"
+  shift
+  local expected=("$@")
+  echo "==> Pruning unreferenced intermediate objects in ${repo_dir}"
+  ostree --repo="${repo_dir}" prune --refs-only --depth=0
 
-echo "==> Verifying exported OSTree repository (${OUT_REPO})"
-if ! ostree --repo="${OUT_REPO}" fsck; then
-  echo "ERROR: ostree fsck failed on ${OUT_REPO}; checking stage repo integrity..." >&2
-  ostree --repo="${STAGE_REPO}" fsck >&2 || true
-  exit 1
-fi
-
-MISSING=0
-for ref in "${EXPECTED_REFS[@]}"; do
-  [[ -z "${ref}" ]] && continue
-  if rev="$(ostree --repo="${OUT_REPO}" rev-parse "${ref}" 2>/dev/null)"; then
-    printf '  [OK] %-62s %s\n' "${ref}" "${rev}"
-  else
-    printf '  [MISSING] %s\n' "${ref}" >&2
-    MISSING=1
+  echo "==> Verifying exported OSTree repository (${repo_dir})"
+  if ! ostree --repo="${repo_dir}" fsck; then
+    echo "ERROR: ostree fsck failed on ${repo_dir}; checking stage repo integrity..." >&2
+    ostree --repo="${STAGE_REPO}" fsck >&2 || true
+    exit 1
   fi
-done
 
-if [[ "${MISSING}" -ne 0 ]]; then
-  echo "ERROR: One or more required OSTree refs are missing from ${OUT_REPO}." >&2
-  exit 1
+  local missing=0 ref rev
+  for ref in "${expected[@]}"; do
+    [[ -z "${ref}" ]] && continue
+    if rev="$(ostree --repo="${repo_dir}" rev-parse "${ref}" 2>/dev/null)"; then
+      printf '  [OK] %-62s %s\n' "${ref}" "${rev}"
+    else
+      printf '  [MISSING] %s\n' "${ref}" >&2
+      missing=1
+    fi
+  done
+
+  if [[ "${missing}" -ne 0 ]]; then
+    echo "ERROR: One or more required OSTree refs are missing from ${repo_dir}." >&2
+    exit 1
+  fi
+}
+
+verify_exported_repo "${OUT_REPO}" "${EXPECTED_MAIN_REFS[@]}"
+if [[ "${#EXPECTED_DEBUG_REFS[@]}" -gt 0 ]]; then
+  verify_exported_repo "${DEBUG_OUT_REPO}" "${EXPECTED_DEBUG_REFS[@]}"
 fi
 
-echo "==> Successfully exported and verified ${#EXPECTED_REFS[@]} OSTree ref(s) in ${OUT_REPO}"
+TOTAL_EXPORTED=$(( ${#EXPECTED_MAIN_REFS[@]} + ${#EXPECTED_DEBUG_REFS[@]} ))
+echo "==> Successfully exported and verified ${TOTAL_EXPORTED} OSTree ref(s) (${#EXPECTED_MAIN_REFS[@]} main, ${#EXPECTED_DEBUG_REFS[@]} debug)"

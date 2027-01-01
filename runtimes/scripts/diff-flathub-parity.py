@@ -309,7 +309,12 @@ def compare_ref(
     result: dict = {
         "ref": ref,
         "in_flathub": ref in flathub_refs,
-        "is_locale_or_debug": ".Locale/" in ref or ".Debug/" in ref or ".Sources/" in ref,
+        "is_locale_or_debug": (
+            ".Locale/" in ref
+            or ".Debug/" in ref
+            or ".Debug." in ref
+            or ".Sources/" in ref
+        ),
         "metadata_diffs": [],
         "total_ours": 0,
         "total_flathub": 0,

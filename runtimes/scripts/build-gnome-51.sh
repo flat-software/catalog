@@ -15,6 +15,7 @@ PINS_FILE="${REPO_ROOT}/runtimes/pins.json"
 ARCH=""
 WORKDIR=""
 OUT_REPO=""
+DEBUG_OUT_REPO=""
 CACHE_DIR=""
 INCLUDE_SDK=1
 KEEP_CHECKOUT=0
@@ -28,8 +29,9 @@ Options:
   --pins <path>             Path to runtimes/pins.json
   --workdir <path>          Working directory for git checkout and bst staging
   --out-repo <path>         Destination archive-z2 OSTree repo (default: <workdir>/repo)
+  --debug-out-repo <path>   Optional separate OSTree repo for .Debug refs (keeps CI artifacts <10 GB)
   --cache-dir <path>        BuildStream local cache root (default: <workdir>/bst-cache)
-  --include-sdk             Export org.gnome.Sdk and Locale refs (default)
+  --include-sdk             Export org.gnome.Sdk, Locale, Docs, and Debug refs (default)
   --no-sdk                  Export org.gnome.Platform and Locale refs only
   --keep-checkout           Preserve temporary bst checkout directory after export
   -h, --help                Show this help message
@@ -52,6 +54,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --out-repo)
       OUT_REPO="${2:?missing value for --out-repo}"
+      shift 2
+      ;;
+    --debug-out-repo)
+      DEBUG_OUT_REPO="${2:?missing value for --debug-out-repo}"
       shift 2
       ;;
     --cache-dir)
@@ -158,6 +164,9 @@ echo "    CAS cache:      ${ARTIFACT_CACHE}"
 echo "    Junction cache: ${JUNCTION_CACHE}"
 echo "    Include SDK:    ${INCLUDE_SDK}"
 echo "    Output repo:    ${OUT_REPO}"
+if [[ -n "${DEBUG_OUT_REPO}" ]]; then
+  echo "    Debug out repo: ${DEBUG_OUT_REPO}"
+fi
 
 SRC_DIR="${WORKDIR}/gnome-build-meta"
 BST_CONF="${WORKDIR}/buildstream.conf"
@@ -264,17 +273,29 @@ bst --config "${BST_CONF}" \
   -o recc passthrough \
   artifact checkout "${BST_ELEMENT}" --directory "${CHECKOUT_NATIVE}"
 
-# 4. Export ONLY the allowlisted runtime (and optional SDK) refs into an archive-z2 OSTree repo.
+# 4. Export ONLY the allowlisted runtime (and optional SDK) refs into archive-z2 OSTree repo(s).
 rm -rf "${OUT_REPO}"
 mkdir -p "${OUT_REPO}"
 ostree --repo="${OUT_REPO}" init --mode=archive-z2
 
+if [[ -n "${DEBUG_OUT_REPO}" ]]; then
+  rm -rf "${DEBUG_OUT_REPO}"
+fi
+
 SUBJECT="Flatport GNOME 51 runtime (${ACTUAL_COMMIT})"
+
+is_debug_ref() {
+  local ref="$1"
+  [[ "${ref}" == runtime/*.Debug/* || "${ref}" == runtime/*.Debug.*/* ]]
+}
+
+EXPECTED_MAIN_REFS=()
+EXPECTED_DEBUG_REFS=()
 
 import_ref_list() {
   local src_repo="$1"
   shift
-  local ref
+  local ref dst_repo
   for ref in "$@"; do
     [[ -z "${ref}" ]] && continue
     if ! ostree --repo="${src_repo}" rev-parse "${ref}" >/dev/null 2>&1; then
@@ -283,55 +304,74 @@ import_ref_list() {
       ostree --repo="${src_repo}" refs >&2 || true
       exit 1
     fi
-    echo "  + Importing ${ref}"
+    dst_repo="${OUT_REPO}"
+    if [[ -n "${DEBUG_OUT_REPO}" ]] && is_debug_ref "${ref}"; then
+      if [[ ! -f "${DEBUG_OUT_REPO}/config" ]]; then
+        mkdir -p "${DEBUG_OUT_REPO}"
+        ostree --repo="${DEBUG_OUT_REPO}" init --mode=archive-z2
+      fi
+      dst_repo="${DEBUG_OUT_REPO}"
+      EXPECTED_DEBUG_REFS+=("${ref}")
+    else
+      EXPECTED_MAIN_REFS+=("${ref}")
+    fi
+    echo "  + Importing ${ref} -> ${dst_repo}"
     flatpak build-commit-from \
       --no-update-summary \
       --disable-fsync \
       --src-repo="${src_repo}" \
       --src-ref="${ref}" \
       --subject="${SUBJECT}" \
-      "${OUT_REPO}" "${ref}"
+      "${dst_repo}" "${ref}"
   done
 }
 
 mapfile -t NATIVE_RUNTIME_REFS < <(read_pin_field runtimes gnome-51 target_refs "${ARCH}" runtime)
-echo "==> Exporting native ${ARCH} GNOME 51 runtime refs into ${OUT_REPO}"
+echo "==> Exporting native ${ARCH} GNOME 51 runtime refs"
 import_ref_list "${CHECKOUT_NATIVE}" "${NATIVE_RUNTIME_REFS[@]}"
-
-EXPECTED_REFS=("${NATIVE_RUNTIME_REFS[@]}")
 
 if [[ "${INCLUDE_SDK}" -eq 1 ]]; then
   mapfile -t NATIVE_SDK_REFS < <(read_pin_field runtimes gnome-51 target_refs "${ARCH}" sdk)
-  echo "==> Exporting native ${ARCH} GNOME 51 SDK refs into ${OUT_REPO}"
+  echo "==> Exporting native ${ARCH} GNOME 51 SDK refs"
   import_ref_list "${CHECKOUT_NATIVE}" "${NATIVE_SDK_REFS[@]}"
-  EXPECTED_REFS+=("${NATIVE_SDK_REFS[@]}")
 fi
 
 # 5. Drop unreferenced intermediate commits pulled by build-commit-from, then verify integrity and refs.
-echo "==> Pruning unreferenced intermediate objects in ${OUT_REPO}"
-ostree --repo="${OUT_REPO}" prune --refs-only --depth=0
+verify_exported_repo() {
+  local repo_dir="$1"
+  shift
+  local expected=("$@")
+  echo "==> Pruning unreferenced intermediate objects in ${repo_dir}"
+  ostree --repo="${repo_dir}" prune --refs-only --depth=0
 
-echo "==> Verifying exported OSTree repository (${OUT_REPO})"
-if ! ostree --repo="${OUT_REPO}" fsck; then
-  echo "ERROR: ostree fsck failed on ${OUT_REPO}; checking source checkout integrity..." >&2
-  ostree --repo="${CHECKOUT_NATIVE}" fsck >&2 || true
-  exit 1
-fi
-
-MISSING=0
-for ref in "${EXPECTED_REFS[@]}"; do
-  [[ -z "${ref}" ]] && continue
-  if rev="$(ostree --repo="${OUT_REPO}" rev-parse "${ref}" 2>/dev/null)"; then
-    printf '  [OK] %-62s %s\n' "${ref}" "${rev}"
-  else
-    printf '  [MISSING] %s\n' "${ref}" >&2
-    MISSING=1
+  echo "==> Verifying exported OSTree repository (${repo_dir})"
+  if ! ostree --repo="${repo_dir}" fsck; then
+    echo "ERROR: ostree fsck failed on ${repo_dir}; checking source checkout integrity..." >&2
+    ostree --repo="${CHECKOUT_NATIVE}" fsck >&2 || true
+    exit 1
   fi
-done
 
-if [[ "${MISSING}" -ne 0 ]]; then
-  echo "ERROR: One or more required OSTree refs are missing from ${OUT_REPO}." >&2
-  exit 1
+  local missing=0 ref rev
+  for ref in "${expected[@]}"; do
+    [[ -z "${ref}" ]] && continue
+    if rev="$(ostree --repo="${repo_dir}" rev-parse "${ref}" 2>/dev/null)"; then
+      printf '  [OK] %-62s %s\n' "${ref}" "${rev}"
+    else
+      printf '  [MISSING] %s\n' "${ref}" >&2
+      missing=1
+    fi
+  done
+
+  if [[ "${missing}" -ne 0 ]]; then
+    echo "ERROR: One or more required OSTree refs are missing from ${repo_dir}." >&2
+    exit 1
+  fi
+}
+
+verify_exported_repo "${OUT_REPO}" "${EXPECTED_MAIN_REFS[@]}"
+if [[ "${#EXPECTED_DEBUG_REFS[@]}" -gt 0 ]]; then
+  verify_exported_repo "${DEBUG_OUT_REPO}" "${EXPECTED_DEBUG_REFS[@]}"
 fi
 
-echo "==> Successfully exported and verified ${#EXPECTED_REFS[@]} OSTree ref(s) in ${OUT_REPO}"
+TOTAL_EXPORTED=$(( ${#EXPECTED_MAIN_REFS[@]} + ${#EXPECTED_DEBUG_REFS[@]} ))
+echo "==> Successfully exported and verified ${TOTAL_EXPORTED} OSTree ref(s) (${#EXPECTED_MAIN_REFS[@]} main, ${#EXPECTED_DEBUG_REFS[@]} debug)"

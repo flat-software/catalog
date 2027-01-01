@@ -36,6 +36,7 @@ from ostree_sparse import (
     fetch_commit_tree_from_r2,
     object_rel_path,
     parse_commit_file,
+    read_summary_collection_id,
     read_summary_delta_keys,
     walk_local_commit_objects,
 )
@@ -43,7 +44,17 @@ from ostree_sparse import (
 COMMIT_MAP_FILENAME = "flatport-commit-map.json"
 COMMIT_MAP_MAX_PER_APP_ARCH = 20
 COMMIT_MAP_MAX_TOTAL = 10_000
+DEFAULT_COLLECTION_ID = "org.flatport.Stable"
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def is_debug_ref(ref: str) -> bool:
+    """Return True for any Flatpak debug runtime/extension ref (e.g. *.Debug/* or *.GL.Debug.default/*)."""
+    parts = ref.split("/")
+    if len(parts) < 2 or parts[0] != "runtime":
+        return False
+    ref_id = parts[1]
+    return ref_id.endswith(".Debug") or ".Debug." in ref_id
 
 
 def run(cmd: list[str], env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess:
@@ -57,11 +68,39 @@ def ensure_ostree_dirs(repo_dir: Path) -> None:
         (repo_dir / rel).mkdir(parents=True, exist_ok=True)
 
 
-def init_repo(repo_dir: Path) -> None:
+def get_repo_collection_id(repo_dir: Path) -> str:
+    """Read core.collection-id from an OSTree repo config, or empty string if unset."""
+    if not (repo_dir / "config").is_file():
+        return ""
+    res = subprocess.run(
+        ["ostree", f"--repo={repo_dir}", "config", "get", "core.collection-id"],
+        capture_output=True,
+        text=True,
+    )
+    return res.stdout.strip() if res.returncode == 0 else ""
+
+
+def set_repo_collection_id(repo_dir: Path, collection_id: str) -> bool:
+    """Set or unset core.collection-id on repo_dir. Returns True if config changed."""
+    current = get_repo_collection_id(repo_dir)
+    if collection_id:
+        if current == collection_id:
+            return False
+        run(["ostree", f"--repo={repo_dir}", "config", "set", "core.collection-id", collection_id])
+        return True
+    if not current:
+        return False
+    run(["ostree", f"--repo={repo_dir}", "config", "unset", "core.collection-id"])
+    return True
+
+
+def init_repo(repo_dir: Path, collection_id: str = "") -> None:
     if not (repo_dir / "config").is_file():
         repo_dir.mkdir(parents=True, exist_ok=True)
         run(["ostree", f"--repo={repo_dir}", "init", "--mode=archive-z2"])
     ensure_ostree_dirs(repo_dir)
+    if collection_id:
+        set_repo_collection_id(repo_dir, collection_id)
 
 
 def list_refs(repo_dir: Path) -> list[str]:
@@ -131,6 +170,75 @@ def ref_has_all_gpg_sigs(repo_dir: Path, ref: str, gpg_keys: list[str], gpg_home
     return sig_count >= len(gpg_keys)
 
 
+def ref_has_collection_binding(state_repo: Path, ref: str, expected_collection_id: str) -> bool:
+    """Return True if ref's head commit carries ostree.collection-binding == expected_collection_id."""
+    if not expected_collection_id:
+        return True
+    rev_res = subprocess.run(
+        ["ostree", f"--repo={state_repo}", "rev-parse", ref],
+        capture_output=True,
+        text=True,
+    )
+    if rev_res.returncode != 0:
+        return False
+    rev = rev_res.stdout.strip().lower()
+    commit_path = state_repo / object_rel_path(rev, "commit") if HEX64_RE.match(rev) else None
+    if commit_path and commit_path.is_file():
+        try:
+            info = parse_commit_file(commit_path)
+            meta = info.get("metadata")
+            if isinstance(meta, dict):
+                return meta.get("ostree.collection-binding") == expected_collection_id
+        except Exception:
+            pass
+    res = subprocess.run(
+        ["ostree", f"--repo={state_repo}", "show", "--print-metadata-key=ostree.collection-binding", ref],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        return False
+    return res.stdout.strip().strip("'\"") == expected_collection_id
+
+
+def find_unbound_refs(state_repo: Path, expected_collection_id: str) -> list[str]:
+    """Return all live refs in state_repo missing ostree.collection-binding == expected_collection_id."""
+    if not expected_collection_id:
+        return []
+    return [
+        ref for ref in sorted(list_refs(state_repo))
+        if not ref_has_collection_binding(state_repo, ref, expected_collection_id)
+    ]
+
+
+def _configure_summary_collection_id(state_repo: Path, collection_id: str) -> list[str]:
+    """Gate summary ostree.summary.collection-id advertisement on 100% ref binding.
+
+    libostree clients automatically adopt ostree.summary.collection-id from a signed summary
+    and immediately reject any commit whose ostree.collection-binding does not match.
+    During a staged rollout where some existing refs have not yet been rebuilt, keeping
+    core.collection-id unset for summary generation prevents client breakage while newly
+    committed refs still carry ostree.collection-binding=collection_id. The instant every
+    live ref is bound, core.collection-id is kept so summary advertises it atomically.
+    """
+    if not collection_id:
+        set_repo_collection_id(state_repo, "")
+        return []
+    unbound = find_unbound_refs(state_repo, collection_id)
+    if unbound:
+        set_repo_collection_id(state_repo, "")
+        sample = ", ".join(unbound[:8])
+        more = f" (+{len(unbound) - 8} more)" if len(unbound) > 8 else ""
+        print(
+            f"Deferring summary ostree.summary.collection-id={collection_id} until "
+            f"{len(unbound)} remaining ref(s) carry ostree.collection-binding: {sample}{more}",
+            flush=True,
+        )
+    else:
+        set_repo_collection_id(state_repo, collection_id)
+    return unbound
+
+
 def pull_built_repos(
     state_repo: Path,
     built_repos: list[Path],
@@ -141,7 +249,11 @@ def pull_built_repos(
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
     imported_refs: set[str] | None = None,
+    collection_id: str = "",
+    force_recommit: bool = False,
 ) -> int:
+    if collection_id:
+        set_repo_collection_id(state_repo, collection_id)
     imported = 0
     existing_refs = set(list_refs(state_repo))
     gen_map = ref_generations if ref_generations is not None else {}
@@ -152,7 +264,6 @@ def pull_built_repos(
         refs = [
             r for r in list_refs(src)
             if r.startswith(("app/", "runtime/"))
-            and not (r.startswith("runtime/") and ".Debug/" in r)
         ]
         if not refs:
             print(f"No app/runtime refs in {src}", file=sys.stderr)
@@ -173,14 +284,24 @@ def pull_built_repos(
                     flush=True,
                 )
                 continue
+            needs_force = force_recommit
             if ref in existing_refs:
                 src_fp = ref_content_fingerprint(src, ref)
                 dst_fp = ref_content_fingerprint(state_repo, ref)
-                if src_fp is not None and src_fp == dst_fp and ref_has_all_gpg_sigs(state_repo, ref, gpg_keys, gpg_homedir):
-                    print(f"No-op skip: {ref} content tree and GPG signatures are unchanged.", flush=True)
+                same_tree = src_fp is not None and src_fp == dst_fp
+                has_sigs = ref_has_all_gpg_sigs(state_repo, ref, gpg_keys, gpg_homedir)
+                has_cid = ref_has_collection_binding(state_repo, ref, collection_id)
+                if not force_recommit and same_tree and has_sigs and has_cid:
+                    print(
+                        f"No-op skip: {ref} content tree, GPG signatures, and collection binding are unchanged.",
+                        flush=True,
+                    )
                     if source_generation is not None and (prev_gen is None or source_generation >= prev_gen):
                         gen_map[ref] = {"generation": source_generation, "sha": source_sha or ""}
                     continue
+                if same_tree:
+                    # flatpak build-commit-from skips unchanged trees unless --force is passed.
+                    needs_force = True
             cmd = [
                 "flatpak",
                 "build-commit-from",
@@ -188,6 +309,8 @@ def pull_built_repos(
                 f"--src-repo={src}",
                 f"--src-ref={ref}",
             ]
+            if needs_force:
+                cmd.append("--force")
             for key in gpg_keys:
                 cmd.append(f"--gpg-sign={key}")
             if gpg_homedir:
@@ -246,6 +369,8 @@ def _import_unpacked_repo_dir(
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
     imported_refs: set[str] | None = None,
+    collection_id: str = "",
+    force_recommit: bool = False,
 ) -> int:
     repo_dir = unpack_dir / "repo"
     if not (repo_dir / "config").is_file():
@@ -261,6 +386,8 @@ def _import_unpacked_repo_dir(
         source_sha=source_sha,
         ref_generations=ref_generations,
         imported_refs=imported_refs,
+        collection_id=collection_id,
+        force_recommit=force_recommit,
     )
 
 
@@ -274,6 +401,8 @@ def import_single_tar_artifact(
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
     imported_refs: set[str] | None = None,
+    collection_id: str = "",
+    force_recommit: bool = False,
 ) -> int:
     """Unpack one single-app OSTree .tar, import it, and immediately delete temporary files."""
     unpack_dir = Path(tempfile.mkdtemp(prefix="ostree-unpack-", dir=work_root))
@@ -289,6 +418,8 @@ def import_single_tar_artifact(
             source_sha=source_sha,
             ref_generations=ref_generations,
             imported_refs=imported_refs,
+            collection_id=collection_id,
+            force_recommit=force_recommit,
         )
     finally:
         shutil.rmtree(unpack_dir, ignore_errors=True)
@@ -304,6 +435,8 @@ def import_zip_tar_artifact(
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
     imported_refs: set[str] | None = None,
+    collection_id: str = "",
+    force_recommit: bool = False,
 ) -> int:
     """Stream .tar member(s) directly out of a GitHub Actions .zip without writing an intermediate .tar."""
     unpack_dirs: list[Path] = []
@@ -331,6 +464,8 @@ def import_zip_tar_artifact(
                     source_sha=source_sha,
                     ref_generations=ref_generations,
                     imported_refs=imported_refs,
+                    collection_id=collection_id,
+                    force_recommit=force_recommit,
                 )
             finally:
                 shutil.rmtree(unpack_dir, ignore_errors=True)
@@ -353,6 +488,8 @@ def stream_github_run_artifacts(
     source_sha: str | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
     imported_refs: set[str] | None = None,
+    collection_id: str = "",
+    force_recommit: bool = False,
 ) -> int:
     """Download, unpack, import, and immediately delete GitHub Actions OSTree artifacts one by one."""
     if not github_token:
@@ -409,6 +546,8 @@ def stream_github_run_artifacts(
                 source_sha=source_sha,
                 ref_generations=ref_generations,
                 imported_refs=imported_refs,
+                collection_id=collection_id,
+                force_recommit=force_recommit,
             )
     return total_imported
 
@@ -737,8 +876,11 @@ def sanitize_appstream_branches(
     catalog_custom: dict[str, dict[str, str]] | None = None,
     resign_summary: bool = True,
     modified_refs: set[str] | None = None,
+    collection_id: str = "",
 ) -> list[str]:
-    """Strip EVERY flathub::* key and sync authoritative FlatPort::* keys across all appstream/* and appstream2/* branches."""
+    """Strip EVERY flathub::* key, sync authoritative FlatPort::* keys, and ensure collection binding across appstream* branches."""
+    if collection_id:
+        set_repo_collection_id(state_repo, collection_id)
     appstream_refs = [
         r for r in list_refs(state_repo) if r.startswith(("appstream/", "appstream2/"))
     ]
@@ -766,6 +908,9 @@ def sanitize_appstream_branches(
                         target.write_bytes(gzip.compress(cleaned, mtime=0))
                     else:
                         target.write_bytes(cleaned)
+
+            if collection_id and not ref_has_collection_binding(state_repo, ref, collection_id):
+                ref_modified = True
 
             if ref_modified:
                 any_modified = True
@@ -807,6 +952,7 @@ def sanitize_appstream_branches(
         if total_synced:
             print(f"Synchronized FlatPort::* custom metadata for {total_synced} AppStream component entry(ies).", flush=True)
         if resign_summary:
+            _configure_summary_collection_id(state_repo, collection_id)
             # Re-sign summary & indexed summaries without overwriting our sanitized appstream branches
             summary_cmd = [
                 "flatpak",
@@ -978,8 +1124,11 @@ def merge_appstream_branches_incremental(
     deleted_refs: set[str],
     gpg_keys: list[str],
     gpg_homedir: str | None,
+    collection_id: str = "",
 ) -> set[str]:
     """Incrementally update appstream/<arch> and appstream2/<arch> for imported/deleted apps without unchanged .filez."""
+    if collection_id:
+        set_repo_collection_id(state_repo, collection_id)
     by_arch_imported: dict[str, list[str]] = {}
     by_arch_deleted: dict[str, list[str]] = {}
 
@@ -1092,11 +1241,14 @@ def merge_appstream_branches_incremental(
 
 
 def generate_static_deltas_for_refs(state_repo: Path, target_refs: set[str]) -> None:
-    """Generate from-empty static deltas only for newly imported/updated refs and prune stale local superblocks."""
+    """Generate from-empty static deltas only for newly imported/updated non-debug refs and prune stale local superblocks."""
     live_heads = _read_all_ref_heads(state_repo)
     live_commits = set(live_heads.values())
 
     for ref in sorted(target_refs):
+        if is_debug_ref(ref):
+            print(f"Skipping static delta generation for debug ref: {ref}", flush=True)
+            continue
         rev = live_heads.get(ref)
         if not rev:
             continue
@@ -1184,14 +1336,18 @@ def update_repo_metadata_sparse(
     pub_keyring: Path | None = None,
     catalog_custom: dict[str, dict[str, str]] | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    collection_id: str = "",
 ) -> None:
     """Update AppStream incrementally, sanitize FlatPort::* keys, generate deltas for changed refs, and re-sign summary."""
+    if collection_id:
+        set_repo_collection_id(state_repo, collection_id)
     updated_as = merge_appstream_branches_incremental(
         state_repo,
         imported_refs=imported_refs,
         deleted_refs=deleted_refs,
         gpg_keys=gpg_keys,
         gpg_homedir=gpg_homedir,
+        collection_id=collection_id,
     )
     sanitized_as: set[str] = set()
     sanitize_appstream_branches(
@@ -1202,11 +1358,14 @@ def update_repo_metadata_sparse(
         catalog_custom=catalog_custom,
         resign_summary=False,
         modified_refs=sanitized_as,
+        collection_id=collection_id,
     )
     delta_targets = set(imported_refs) | {
         r for r in (updated_as | sanitized_as) if r.startswith("appstream2/")
     }
     generate_static_deltas_for_refs(state_repo, delta_targets)
+
+    _configure_summary_collection_id(state_repo, collection_id)
 
     summary_cmd = [
         "flatpak",
@@ -1343,7 +1502,10 @@ def update_repo_metadata(
     pub_keyring: Path | None = None,
     catalog_custom: dict[str, dict[str, str]] | None = None,
     ref_generations: dict[str, dict[str, object]] | None = None,
+    collection_id: str = "",
 ) -> None:
+    if collection_id:
+        set_repo_collection_id(state_repo, collection_id)
     cmd = [
         "flatpak",
         "build-update-repo",
@@ -1358,7 +1520,31 @@ def update_repo_metadata(
         cmd.append(f"--gpg-homedir={gpg_homedir}")
     cmd.append(str(state_repo))
     run(cmd)
-    sanitize_appstream_branches(state_repo, gpg_keys, gpg_homedir, title, catalog_custom=catalog_custom)
+    sanitized_as: set[str] = set()
+    sanitize_appstream_branches(
+        state_repo,
+        gpg_keys,
+        gpg_homedir,
+        title,
+        catalog_custom=catalog_custom,
+        resign_summary=False,
+        modified_refs=sanitized_as,
+        collection_id=collection_id,
+    )
+    unbound = _configure_summary_collection_id(state_repo, collection_id)
+    if sanitized_as or (collection_id and unbound):
+        summary_cmd = [
+            "flatpak",
+            "build-update-repo",
+            "--no-update-appstream",
+            f"--title={title}",
+        ]
+        for key in gpg_keys:
+            summary_cmd.append(f"--gpg-sign={key}")
+        if gpg_homedir:
+            summary_cmd.append(f"--gpg-homedir={gpg_homedir}")
+        summary_cmd.append(str(state_repo))
+        run(summary_cmd)
     verify_repo_integrity(state_repo, pub_keyring)
     write_commit_map(state_repo, ref_generations=ref_generations)
 
@@ -1587,7 +1773,8 @@ def clean_r2(state_repo: Path, r2_uri: str, endpoint_url: str) -> None:
 
 
 def run_self_test() -> int:
-    """Verify OSTree init, GPG signing, static deltas, and fsck in a temp dir."""
+    """Verify OSTree init, collection-id, GPG signing, .Debug handling, static deltas, force-recommit, and sparse mode."""
+    cid = DEFAULT_COLLECTION_ID
     with tempfile.TemporaryDirectory(prefix="flat-ostree-test-") as td:
         tmp = Path(td)
         gnupg = tmp / "gnupg"
@@ -1610,7 +1797,9 @@ def run_self_test() -> int:
         )
         fpr = next(line.split(":")[9] for line in out.splitlines() if line.startswith("fpr:"))
         repo = tmp / "repo"
-        init_repo(repo)
+        init_repo(repo, collection_id=cid)
+        assert get_repo_collection_id(repo) == cid, f"expected core.collection-id={cid} in config"
+
         # Verify content-tree no-op skip: first import commits, identical re-import is skipped
         src_repo = tmp / "src-repo"
         init_repo(src_repo)
@@ -1645,20 +1834,54 @@ def run_self_test() -> int:
         (tree / "metadata").write_text("[Application]\nname=org.example.Test\n", encoding="utf-8")
         ref = "app/org.example.Test/x86_64/stable"
         run(["ostree", f"--repo={src_repo}", "commit", "-b", ref, str(tree)])
+
+        # Also add a runtime ref and an app .Debug ref to src_repo to verify both are imported (not dropped!)
+        rt_tree = tmp / "rt-tree"
+        (rt_tree / "files").mkdir(parents=True)
+        (rt_tree / "files" / "lib.so").write_text("elf\n", encoding="utf-8")
+        (rt_tree / "metadata").write_text("[Runtime]\nname=org.example.Platform\n", encoding="utf-8")
+        ref_rt = "runtime/org.example.Platform/x86_64/1.0"
+        run(["ostree", f"--repo={src_repo}", "commit", "-b", ref_rt, str(rt_tree)])
+
+        dbg_tree = tmp / "dbg-tree"
+        (dbg_tree / "files").mkdir(parents=True)
+        (dbg_tree / "files" / "test.debug").write_text("dwarf\n", encoding="utf-8")
+        (dbg_tree / "metadata").write_text("[Runtime]\nname=org.example.Test.Debug\n", encoding="utf-8")
+        ref_dbg = "runtime/org.example.Test.Debug/x86_64/stable"
+        run(["ostree", f"--repo={src_repo}", "commit", "-b", ref_dbg, str(dbg_tree)])
+
         ref_gens: dict[str, dict[str, object]] = {}
         first_count = pull_built_repos(
             repo, [src_repo], [fpr], str(gnupg),
             source_generation=20, source_sha="aaaa20", ref_generations=ref_gens,
+            collection_id=cid,
         )
-        assert first_count == 1, f"expected first import count 1, got {first_count}"
+        assert first_count == 3, f"expected first import count 3 (app + runtime + .Debug), got {first_count}"
+        for check_ref in (ref, ref_rt, ref_dbg):
+            assert ref_has_collection_binding(repo, check_ref, cid), (
+                f"expected {check_ref} to carry ostree.collection-binding={cid}"
+            )
         rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         second_count = pull_built_repos(
             repo, [src_repo], [fpr], str(gnupg),
             source_generation=20, source_sha="aaaa20", ref_generations=ref_gens,
+            collection_id=cid,
         )
         assert second_count == 0, f"expected no-op re-import count 0, got {second_count}"
         rev_after = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         assert rev_before == rev_after, "no-op re-import unexpectedly changed commit hash"
+
+        # Verify --force-recommit commits a new revision even on an unchanged content tree
+        forced_count = pull_built_repos(
+            repo, [src_repo], [fpr], str(gnupg),
+            source_generation=20, source_sha="aaaa20", ref_generations=ref_gens,
+            collection_id=cid, force_recommit=True,
+        )
+        assert forced_count == 3, f"expected --force-recommit count 3, got {forced_count}"
+        rev_forced = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
+        assert rev_forced != rev_before, "expected --force-recommit to produce a new commit hash"
+        assert ref_has_collection_binding(repo, ref, cid)
+        rev_before = rev_forced
 
         # Verify stale-publish guard: an older generation (19 < 20) with different content MUST be skipped
         stale_src = tmp / "stale-src-repo"
@@ -1668,6 +1891,7 @@ def run_self_test() -> int:
         stale_count = pull_built_repos(
             repo, [stale_src], [fpr], str(gnupg),
             source_generation=19, source_sha="aaaa19", ref_generations=ref_gens,
+            collection_id=cid,
         )
         assert stale_count == 0, f"expected stale-publish guard to skip older generation, got {stale_count}"
         rev_still_new = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
@@ -1689,10 +1913,12 @@ def run_self_test() -> int:
         stream_count = import_zip_tar_artifact(
             zip_path, repo, [fpr], str(gnupg), work_root=tmp,
             source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+            collection_id=cid,
         )
         assert stream_count == 1, f"expected streamed zip->tar import count 1, got {stream_count}"
         assert not zip_path.exists(), "expected streamed zip to be deleted immediately"
         assert ref_gens[ref]["generation"] == 21
+        assert ref_has_collection_binding(repo, ref, cid)
         rev_before = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
 
         # Also import an app (org.example.Keep) that will stay completely UNCHANGED during sparse mode
@@ -1719,6 +1945,7 @@ def run_self_test() -> int:
         keep_count = pull_built_repos(
             repo, [keep_src], [fpr], str(gnupg),
             source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+            collection_id=cid,
         )
         assert keep_count == 1
 
@@ -1730,13 +1957,24 @@ def run_self_test() -> int:
             title="flat test",
             catalog_custom={"org.example.Test": {"FlatPort::tier": "gold", "FlatPort::sandbox": "strict"}},
             ref_generations=ref_gens,
+            collection_id=cid,
         )
+        # Verify summary advertises ostree.summary.collection-id = org.flatport.Stable and all refs are bound
+        assert get_repo_collection_id(repo) == cid
+        assert read_summary_collection_id(repo / "summary") == cid, (
+            f"expected summary collection-id={cid}, got {read_summary_collection_id(repo / 'summary')}"
+        )
+        assert find_unbound_refs(repo, cid) == [], f"expected 0 unbound refs, got {find_unbound_refs(repo, cid)}"
+
         # Verify published signed appstream/x86_64 (appstream.xml.gz) and appstream2/x86_64 (appstream.xml)
-        # have ZERO flathub::* keys and synced FlatPort::tier from pending -> gold
+        # carry ostree.collection-binding, have ZERO flathub::* keys, and synced FlatPort::tier
         as_refs = [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]
         assert as_refs, "expected flatpak build-update-repo to generate appstream branch(es)"
         checked_xml_count = 0
         for as_ref in as_refs:
+            assert ref_has_collection_binding(repo, as_ref, cid), (
+                f"expected {as_ref} to carry ostree.collection-binding={cid}"
+            )
             for rel_name, is_gzip in (("appstream.xml.gz", True), ("appstream.xml", False)):
                 cat = subprocess.run(
                     ["ostree", f"--repo={repo}", "cat", as_ref, f"/{rel_name}"],
@@ -1775,34 +2013,37 @@ def run_self_test() -> int:
         verify_repo_integrity(repo, None)
 
         # Verify SPARSE mode end-to-end: strip ALL .filez and non-root .dirtree/.dirmeta + delta parts
-        # for unchanged org.example.Test, keeping ONLY its .commit/.commitmeta + root .dirtree/.dirmeta
+        # for unchanged refs, keeping ONLY .commit/.commitmeta + root .dirtree/.dirmeta
         # + delta superblock + appstream* trees (exact mirror of sync_sparse_from_r2)!
-        as_keep_objs: set[str] = set()
-        for as_ref in [r for r in list_refs(repo) if r.startswith(("appstream/", "appstream2/"))]:
-            as_rev = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", as_ref], text=True).strip()
-            as_keep_objs |= walk_local_commit_objects(repo, as_rev)
-        root_keep_objs: set[str] = set()
-        for live_rev in set(_read_all_ref_heads(repo).values()):
-            c_info = parse_commit_file(repo / object_rel_path(live_rev, "commit"))
-            root_keep_objs.add(object_rel_path(str(c_info["root_dirtree"]), "dirtree"))
-            root_keep_objs.add(object_rel_path(str(c_info["root_dirmeta"]), "dirmeta"))
-        for p in list((repo / "objects").rglob("*")):
-            if not p.is_file():
-                continue
-            rel = p.relative_to(repo).as_posix()
-            if rel in as_keep_objs or rel in root_keep_objs or p.suffix in (".commit", ".commitmeta"):
-                continue
-            p.unlink()
-        for p in list((repo / "deltas").rglob("*")):
-            if p.is_file() and p.name != "superblock":
+        def _strip_to_sparse(target_repo: Path) -> None:
+            as_keep: set[str] = set()
+            for ar in [r for r in list_refs(target_repo) if r.startswith(("appstream/", "appstream2/"))]:
+                arev = subprocess.check_output(["ostree", f"--repo={target_repo}", "rev-parse", ar], text=True).strip()
+                as_keep |= walk_local_commit_objects(target_repo, arev)
+            root_keep: set[str] = set()
+            for live_rev in set(_read_all_ref_heads(target_repo).values()):
+                c_info = parse_commit_file(target_repo / object_rel_path(live_rev, "commit"))
+                root_keep.add(object_rel_path(str(c_info["root_dirtree"]), "dirtree"))
+                root_keep.add(object_rel_path(str(c_info["root_dirmeta"]), "dirmeta"))
+            for p in list((target_repo / "objects").rglob("*")):
+                if not p.is_file():
+                    continue
+                rel = p.relative_to(target_repo).as_posix()
+                if rel in as_keep or rel in root_keep or p.suffix in (".commit", ".commitmeta"):
+                    continue
                 p.unlink()
+            for p in list((target_repo / "deltas").rglob("*")):
+                if p.is_file() and p.name != "superblock":
+                    p.unlink()
 
+        _strip_to_sparse(repo)
         baseline = _snapshot_repo_object_and_delta_files(repo)
 
         # No-op skip must STILL work on org.example.Test even with 0 .filez on disk!
         noop_sparse = pull_built_repos(
             repo, [stream_src], [fpr], str(gnupg),
             source_generation=21, source_sha="aaaa21", ref_generations=ref_gens,
+            collection_id=cid,
         )
         assert noop_sparse == 0, f"expected sparse no-op skip 0, got {noop_sparse}"
 
@@ -1817,6 +2058,7 @@ def run_self_test() -> int:
             repo, [upd_src], [fpr], str(gnupg),
             source_generation=22, source_sha="aaaa22", ref_generations=ref_gens,
             imported_refs=sparse_imported,
+            collection_id=cid,
         )
         assert upd_count == 1 and ref in sparse_imported, f"expected sparse update of existing ref, got {upd_count}"
         rev_one_updated = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
@@ -1824,7 +2066,8 @@ def run_self_test() -> int:
         upd_info = parse_commit_file(repo / object_rel_path(rev_one_updated, "commit"))
         assert upd_info["parent"] == rev_before, f"expected parent {rev_before}, got {upd_info['parent']}"
 
-        # Also import a brand-new 2nd app (org.example.Two) into the sparse repo and incrementally update metadata
+        # Also import a brand-new 2nd app (org.example.Two) AND two debug refs (*.Debug/* and *.GL.Debug.default/*)
+        # into the sparse repo and verify debug refs are imported AND skip static-delta generation!
         two_src = tmp / "two-src-repo"
         init_repo(two_src)
         two_tree = tmp / "two-tree"
@@ -1847,12 +2090,21 @@ def run_self_test() -> int:
         ref_two = "app/org.example.Two/x86_64/stable"
         run(["ostree", f"--repo={two_src}", "commit", "-b", ref_two, str(two_tree)])
 
+        ref_two_dbg = "runtime/org.example.Two.Debug/x86_64/stable"
+        (dbg_tree / "metadata").write_text("[Runtime]\nname=org.example.Two.Debug\n", encoding="utf-8")
+        run(["ostree", f"--repo={two_src}", "commit", "-b", ref_two_dbg, str(dbg_tree)])
+
+        ref_gl_dbg = "runtime/org.freedesktop.Platform.GL.Debug.default/x86_64/26.08"
+        (dbg_tree / "metadata").write_text("[Runtime]\nname=org.freedesktop.Platform.GL.Debug.default\n", encoding="utf-8")
+        run(["ostree", f"--repo={two_src}", "commit", "-b", ref_gl_dbg, str(dbg_tree)])
+
         two_count = pull_built_repos(
             repo, [two_src], [fpr], str(gnupg),
             source_generation=22, source_sha="aaaa22", ref_generations=ref_gens,
             imported_refs=sparse_imported,
+            collection_id=cid,
         )
-        assert two_count == 1 and sparse_imported == {ref, ref_two}
+        assert two_count == 3 and sparse_imported == {ref, ref_two, ref_two_dbg, ref_gl_dbg}
 
         update_repo_metadata_sparse(
             repo,
@@ -1866,9 +2118,11 @@ def run_self_test() -> int:
                 "org.example.Two": {"FlatPort::tier": "silver", "FlatPort::sandbox": "disclosed"},
             },
             ref_generations=ref_gens,
+            collection_id=cid,
         )
         # Verify UNCHANGED org.example.Keep, UPDATED org.example.Test, AND NEW org.example.Two all appear in
-        # appstream2/x86_64 with 0 flathub::* keys and correct FlatPort::tier, AND all 3 have static deltas in summary!
+        # appstream2/x86_64 with 0 flathub::* keys and correct FlatPort::tier, AND non-debug refs have static deltas
+        # while .Debug refs SKIPPED static deltas!
         as2_xml = subprocess.check_output(["ostree", f"--repo={repo}", "cat", "appstream2/x86_64", "/appstream.xml"])
         assert b"org.example.Keep.desktop" in as2_xml, "unchanged app disappeared from incremental AppStream!"
         assert b"org.example.Test.desktop" in as2_xml, "updated app missing from incremental AppStream!"
@@ -1879,12 +2133,80 @@ def run_self_test() -> int:
         rev_keep = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_keep], text=True).strip()
         rev_one = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref], text=True).strip()
         rev_two = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_two], text=True).strip()
+        rev_two_dbg = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_two_dbg], text=True).strip()
+        rev_gl_dbg = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse", ref_gl_dbg], text=True).strip()
         assert rev_keep in dkeys, "unchanged app static delta disappeared from sparse summary!"
         assert rev_one in dkeys, "updated app static delta missing from sparse summary!"
         assert rev_two in dkeys, "new app static delta missing from sparse summary!"
+        assert rev_two_dbg not in dkeys, "expected .Debug ref to skip static-delta generation!"
+        assert rev_gl_dbg not in dkeys, "expected GL.Debug.default ref to skip static-delta generation!"
+        assert read_summary_collection_id(repo / "summary") == cid
+        for check_ref in (ref_two, ref_two_dbg, ref_gl_dbg, "appstream/x86_64", "appstream2/x86_64"):
+            assert ref_has_collection_binding(repo, check_ref, cid), (
+                f"expected sparse {check_ref} to carry ostree.collection-binding={cid}"
+            )
         new_upload = _snapshot_repo_object_and_delta_files(repo) - baseline
         assert new_upload, "expected new objects/deltas to upload in sparse diff"
-        print(f"OSTree self-test (full + sparse incremental) passed cleanly ({len(new_upload)} new files in sparse delta).")
+
+        # Verify MIXED SPARSE TRANSITION: existing repo with old unbound ref + newly imported bound ref!
+        mixed_repo = tmp / "mixed-repo"
+        init_repo(mixed_repo)  # NO collection-id initially
+        old_src = tmp / "mixed-old-src"
+        init_repo(old_src)
+        ref_old = "runtime/org.example.Old/x86_64/1.0"
+        (rt_tree / "metadata").write_text("[Runtime]\nname=org.example.Old\n", encoding="utf-8")
+        run(["ostree", f"--repo={old_src}", "commit", "-b", ref_old, str(rt_tree)])
+        assert pull_built_repos(mixed_repo, [old_src], [fpr], str(gnupg), collection_id="") == 1
+        update_repo_metadata(mixed_repo, [fpr], str(gnupg), prune_depth=2, title="mixed test", collection_id="")
+        assert not ref_has_collection_binding(mixed_repo, ref_old, cid)
+
+        # Convert mixed_repo to sparse (strip .filez/non-root blobs of untouched ref_old)
+        _strip_to_sparse(mixed_repo)
+
+        # Import a newly bound ref while ref_old remains untouched & unbound
+        new_src = tmp / "mixed-new-src"
+        init_repo(new_src)
+        ref_new = "runtime/org.example.New/x86_64/1.0"
+        (rt_tree / "metadata").write_text("[Runtime]\nname=org.example.New\n", encoding="utf-8")
+        run(["ostree", f"--repo={new_src}", "commit", "-b", ref_new, str(rt_tree)])
+        mixed_imp: set[str] = set()
+        assert pull_built_repos(
+            mixed_repo, [new_src], [fpr], str(gnupg),
+            imported_refs=mixed_imp, collection_id=cid,
+        ) == 1
+        update_repo_metadata_sparse(
+            mixed_repo, [fpr], str(gnupg), title="mixed test",
+            imported_refs=mixed_imp, deleted_refs=set(), collection_id=cid,
+        )
+        assert ref_has_collection_binding(mixed_repo, ref_new, cid), "new ref must be bound in mixed repo"
+        assert not ref_has_collection_binding(mixed_repo, ref_old, cid), "untouched old ref is still unbound"
+        assert read_summary_collection_id(mixed_repo / "summary") is None, (
+            "summary must defer ostree.summary.collection-id while unbound refs remain"
+        )
+
+        # Re-importing ref_old with IDENTICAL file tree must NOT be no-op skipped because it lacks collection-binding!
+        mixed_imp2: set[str] = set()
+        rebind_count = pull_built_repos(
+            mixed_repo, [old_src], [fpr], str(gnupg),
+            imported_refs=mixed_imp2, collection_id=cid,
+        )
+        assert rebind_count == 1 and ref_old in mixed_imp2, (
+            f"expected unbound existing ref to be re-committed even with identical tree, got {rebind_count}"
+        )
+        assert ref_has_collection_binding(mixed_repo, ref_old, cid), "re-imported old ref must now be bound"
+        update_repo_metadata_sparse(
+            mixed_repo, [fpr], str(gnupg), title="mixed test",
+            imported_refs=mixed_imp2, deleted_refs=set(), collection_id=cid,
+        )
+        assert find_unbound_refs(mixed_repo, cid) == []
+        assert get_repo_collection_id(mixed_repo) == cid
+        assert read_summary_collection_id(mixed_repo / "summary") == cid, (
+            "summary must advertise ostree.summary.collection-id once 100% of refs are bound"
+        )
+        print(
+            f"OSTree self-test (full + sparse + collection-id + .Debug + force-recommit + mixed transition) "
+            f"passed cleanly ({len(new_upload)} new files in sparse delta)."
+        )
     return 0
 
 
@@ -1896,6 +2218,16 @@ def main() -> int:
     parser.add_argument("--gpg-key", action="append", default=[], help="GPG key fingerprint (repeatable for dual-key rotation; defaults to comma-separated OSTREE_GPG_KEY_ID)")
     parser.add_argument("--gpg-homedir", default=os.environ.get("GNUPGHOME"), help="GPG homedir")
     parser.add_argument("--title", default="Flatport", help="Repository title")
+    parser.add_argument(
+        "--collection-id",
+        default=DEFAULT_COLLECTION_ID,
+        help=f"OSTree core.collection-id to bind onto commits and summary (default: {DEFAULT_COLLECTION_ID}; pass '' to disable)",
+    )
+    parser.add_argument(
+        "--force-recommit",
+        action="store_true",
+        help="Force recommitting imported refs even when the file tree fingerprint is unchanged",
+    )
     parser.add_argument("--prune-depth", type=int, default=4, help="Number of historical commits to keep per ref")
     parser.add_argument("--r2-uri", default=os.environ.get("R2_OSTREE_URI", ""), help="s3://<bucket>/repo")
     parser.add_argument("--r2-endpoint", default=os.environ.get("R2_ENDPOINT_URL", ""), help="Cloudflare R2 S3 endpoint URL")
@@ -1952,7 +2284,10 @@ def main() -> int:
                 raise
             recovered = True
 
-    init_repo(args.state_dir)
+    collection_id = (args.collection_id or "").strip()
+    init_repo(args.state_dir, collection_id=collection_id)
+    if not collection_id:
+        set_repo_collection_id(args.state_dir, "")
 
     ref_generations = load_existing_ref_generations(args.state_dir / COMMIT_MAP_FILENAME)
     mutated = False
@@ -1969,7 +2304,7 @@ def main() -> int:
             mutated = True
 
     if args.prune_debug:
-        debug_refs = [r for r in list_refs(args.state_dir) if r.startswith("runtime/") and ".Debug/" in r]
+        debug_refs = [r for r in list_refs(args.state_dir) if is_debug_ref(r)]
         for dbg in debug_refs:
             run(["ostree", f"--repo={args.state_dir}", "refs", "--delete", dbg])
             deleted_refs.add(dbg)
@@ -2003,6 +2338,8 @@ def main() -> int:
             source_sha=args.source_sha,
             ref_generations=ref_generations,
             imported_refs=imported_refs,
+            collection_id=collection_id,
+            force_recommit=args.force_recommit,
         )
         print(f"Streamed & imported {count} ref(s) into {args.state_dir}")
         if count > 0:
@@ -2019,12 +2356,28 @@ def main() -> int:
             source_sha=args.source_sha,
             ref_generations=ref_generations,
             imported_refs=imported_refs,
+            collection_id=collection_id,
+            force_recommit=args.force_recommit,
         )
         print(f"Imported {count} ref(s) into {args.state_dir}")
         if count > 0:
             mutated = True
 
     if args.refresh_metadata:
+        mutated = True
+
+    if (
+        not mutated
+        and had_existing
+        and collection_id
+        and read_summary_collection_id(args.state_dir / "summary") != collection_id
+        and not find_unbound_refs(args.state_dir, collection_id)
+    ):
+        print(
+            f"All existing refs carry ostree.collection-binding={collection_id}; "
+            f"promoting summary ostree.summary.collection-id.",
+            flush=True,
+        )
         mutated = True
 
     if not mutated and not recovered and had_existing:
@@ -2059,6 +2412,7 @@ def main() -> int:
             pub_keyring=pub_keyring,
             catalog_custom=catalog_custom,
             ref_generations=ref_generations,
+            collection_id=collection_id,
         )
         if args.r2_uri and args.r2_endpoint:
             upload_atomic_sparse_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint, baseline_files)
@@ -2072,6 +2426,7 @@ def main() -> int:
             pub_keyring,
             catalog_custom=catalog_custom,
             ref_generations=ref_generations,
+            collection_id=collection_id,
         )
         if args.r2_uri and args.r2_endpoint:
             upload_atomic_to_r2(args.state_dir, args.r2_uri, args.r2_endpoint)
