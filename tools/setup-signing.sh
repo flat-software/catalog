@@ -49,6 +49,7 @@ cat > "$ROOT/website/public/repo.flatpakrepo" <<EOF
 Title=Flatport
 Comment=Curated, patched, and hardware-validated Linux desktop apps
 Url=${REPO_URL}
+CollectionID=org.flatport.Stable
 Homepage=${HOMEPAGE_URL}
 Icon=${HOMEPAGE_URL}repo.svg
 GPGKey=${GPG_B64}
