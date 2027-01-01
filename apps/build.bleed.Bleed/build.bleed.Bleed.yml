@@ -1,0 +1,187 @@
+app-id: build.bleed.Bleed
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.llvm22
+command: bleed-desktop
+separate-locales: false
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --env=GDK_BACKEND=wayland
+  - --env=BLEED_NO_UPDATE_CHECK=1
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+modules:
+  - name: dawn-aarch64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    cleanup:
+      - /lib/dawn-stage
+    build-commands:
+      - |
+        cmake -G Ninja -S . -B build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DDAWN_FETCH_DEPENDENCIES=OFF \
+          -DDAWN_ENABLE_INSTALL=OFF \
+          -DDAWN_BUILD_MONOLITHIC_LIBRARY=STATIC \
+          -DBUILD_SHARED_LIBS=OFF \
+          -DDAWN_ENABLE_VULKAN=ON \
+          -DDAWN_ENABLE_NULL=ON \
+          -DDAWN_ENABLE_DESKTOP_GL=OFF \
+          -DDAWN_ENABLE_OPENGLES=OFF \
+          -DDAWN_ENABLE_D3D11=OFF \
+          -DDAWN_ENABLE_D3D12=OFF \
+          -DDAWN_ENABLE_METAL=OFF \
+          -DDAWN_USE_WAYLAND=ON \
+          -DDAWN_USE_X11=ON \
+          -DDAWN_USE_GLFW=OFF \
+          -DDAWN_BUILD_SAMPLES=OFF \
+          -DDAWN_BUILD_TESTS=OFF \
+          -DDAWN_BUILD_PROTOBUF=OFF \
+          -DTINT_BUILD_TESTS=OFF \
+          -DTINT_BUILD_CMD_TOOLS=OFF \
+          -DTINT_BUILD_IR_BINARY=OFF \
+          -DTINT_BUILD_GLSL_VALIDATOR=OFF \
+          -DTINT_BUILD_GLSL_WRITER=OFF \
+          -DTINT_BUILD_HLSL_WRITER=OFF \
+          -DTINT_BUILD_MSL_WRITER=OFF \
+          -DTINT_BUILD_SPV_READER=ON \
+          -DTINT_BUILD_SPV_WRITER=ON \
+          -DTINT_BUILD_WGSL_READER=ON \
+          -DTINT_BUILD_WGSL_WRITER=ON
+        cmake --build build --target webgpu_dawn -- -j"${FLATPAK_BUILDER_N_JOBS:-$(nproc)}"
+        mkdir -p /app/lib/dawn-stage/lib /app/lib/dawn-stage/include
+        install -Dm644 build/src/dawn/native/libwebgpu_dawn.a /app/lib/dawn-stage/lib/libwebgpu_dawn.a
+        cp -RL include/. /app/lib/dawn-stage/include/
+        cp -RL build/gen/include/. /app/lib/dawn-stage/include/
+    sources:
+      - type: git
+        url: https://github.com/google/dawn.git
+        commit: 7e347c06066e20a4a670bb428a65c675ea0bcf5f
+      - type: git
+        url: https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp
+        commit: a5b9f7fdd5225f77e515aa56f9cd9810aa7cb43c
+        dest: third_party/abseil-cpp
+      - type: git
+        url: https://github.com/KhronosGroup/SPIRV-Headers.git
+        commit: fb7d5ab23313c09950e95d55d88366a2ce6f40c6
+        dest: third_party/spirv-headers/src
+      - type: git
+        url: https://github.com/KhronosGroup/SPIRV-Tools.git
+        commit: 58239f33b7dc29c1ed9c4d1eba6a4713bde04160
+        dest: third_party/spirv-tools/src
+      - type: git
+        url: https://github.com/KhronosGroup/Vulkan-Headers.git
+        commit: 73622037ccd882a139502ab40c5e01e73bf14808
+        dest: third_party/vulkan-headers/src
+      - type: git
+        url: https://github.com/KhronosGroup/Vulkan-Utility-Libraries.git
+        commit: b4017aa3e6fed086b9147825265bd9e5616e5148
+        dest: third_party/vulkan-utility-libraries/src
+      - type: git
+        url: https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+        commit: 7e55b011e16182fc349149abbd3aaf3b1db46421
+        dest: third_party/vulkan_memory_allocator
+
+  - name: bleed
+    buildsystem: simple
+    build-options:
+      arch:
+        aarch64:
+          append-path: /usr/lib/sdk/llvm22/bin
+          prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
+    build-commands:
+      - |
+        set -euo pipefail
+        SRC="appdir"
+        if [ -d appdir/Bleed.AppDir ]; then
+          SRC="appdir/Bleed.AppDir"
+        fi
+        if [ "$(uname -m)" = "aarch64" ]; then
+          mkdir -p bleed-src/apps/desktop/bleed/third_party/dawn
+          cp -RL /app/lib/dawn-stage/lib /app/lib/dawn-stage/include bleed-src/apps/desktop/bleed/third_party/dawn/
+          sed -i 's|x86_64-linux-gnu|aarch64-linux-gnu|g' bleed-src/apps/desktop/bleed/package.blood
+          git -C blood-src update-ref refs/tags/v0.0.25 HEAD
+          export BLOOD_BIN="$PWD/blood-toolchain/blood"
+          export BLOOD_CC="/usr/lib/sdk/llvm22/bin/clang"
+          export BLOOD_CPU=generic
+          export BLOOD_PKG_OFFICIAL_REPO="$PWD/blood-src"
+          export BLOOD_PKG_ALLOW_LOCAL=1
+          (cd bleed-src && bash scripts/build-desktop.sh --release --with-cli --skip-deps --blood-src "$PWD/../blood-src")
+          test -x bleed-src/target/desktop/bleed-desktop
+          test -x bleed-src/target/desktop/bleed
+          ! ldd bleed-src/target/desktop/bleed-desktop | grep -q "not found"
+          ! ldd bleed-src/target/desktop/bleed | grep -q "not found"
+          install -Dm755 bleed-src/target/desktop/bleed-desktop /app/libexec/bleed-desktop
+          install -Dm755 bleed-src/target/desktop/bleed /app/bin/bleed
+        else
+          test -x "$SRC/usr/bin/bleed-desktop"
+          test -x "$SRC/usr/bin/bleed"
+          install -Dm755 "$SRC/usr/bin/bleed-desktop" /app/libexec/bleed-desktop
+          install -Dm755 "$SRC/usr/bin/bleed" /app/bin/bleed
+        fi
+        install -Dm755 bleed.sh /app/bin/bleed-desktop
+        mkdir -p /app/share/bleed
+        cp -a "$SRC/usr/share/bleed/public" /app/share/bleed/public
+        cp -a "$SRC/usr/share/bleed/dist" /app/share/bleed/dist
+        install -Dm644 "$SRC/usr/share/bleed/LICENSE" /app/share/bleed/LICENSE
+        install -Dm644 "$SRC/usr/share/bleed/THIRD-PARTY-NOTICES.md" /app/share/bleed/THIRD-PARTY-NOTICES.md
+        sed 's|<icon name="bleed"/>|<icon name="build.bleed.Bleed"/>|' \
+          "$SRC/usr/share/mime/packages/bleed-mime.xml" > build.bleed.Bleed.xml
+        install -Dm644 build.bleed.Bleed.xml /app/share/mime/packages/build.bleed.Bleed.xml
+      - install -Dm644 build.bleed.Bleed.desktop /app/share/applications/build.bleed.Bleed.desktop
+      - install -Dm644 build.bleed.Bleed.metainfo.xml /app/share/metainfo/build.bleed.Bleed.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/build.bleed.Bleed.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/build.bleed.Bleed.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/build.bleed.Bleed-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/build.bleed.Bleed-dark.png
+    sources:
+      - type: archive
+        dest: appdir
+        url: https://github.com/anomalyco/bleed/releases/download/v0.1.0-alpha.14/Bleed-linux-x86_64.tar.gz
+        sha256: a5cc72ebc91912754966d9d088b3d6ad77bcb33bbb3ac203b684a4408e48f7a7
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/bleed/releases
+          version-query: '[.[] | select(.assets[]? | .name == "Bleed-linux-x86_64.tar.gz")][0].tag_name | ltrimstr("v")'
+          url-query: '[.[] | select(.assets[]? | .name == "Bleed-linux-x86_64.tar.gz")][0].assets[] | select(.name == "Bleed-linux-x86_64.tar.gz") | .browser_download_url'
+      - type: archive
+        only-arches:
+          - aarch64
+        dest: blood-toolchain
+        strip-components: 0
+        url: https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz
+        sha256: 68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249
+      - type: git
+        only-arches:
+          - aarch64
+        url: https://github.com/anomalyco/blood.git
+        tag: v0.0.25
+        commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
+        dest: blood-src
+      - type: git
+        only-arches:
+          - aarch64
+        url: https://github.com/anomalyco/bleed.git
+        tag: v0.1.0-alpha.14
+        commit: 2bc698013abeacb0d1023ad70e3f9f0f9f2bfd2b
+        dest: bleed-src
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/anomalyco/bleed/releases
+          tag-query: '[.[] | select(.assets[]? | .name == "Bleed-linux-x86_64.tar.gz")][0].tag_name'
+          version-query: '$tag | ltrimstr("v")'
+      - type: file
+        path: bleed.sh
+      - type: file
+        path: build.bleed.Bleed.desktop
+      - type: file
+        path: build.bleed.Bleed.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

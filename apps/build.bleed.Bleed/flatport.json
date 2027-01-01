@@ -1,0 +1,36 @@
+{
+  "id": "build.bleed.Bleed",
+  "packaging": "hosted",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "build.bleed.Bleed.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install on Intel, AMD, and ARM computers with hardware GPU acceleration, crisp scaling on modern displays, and automatic updates. Keeps your projects local and only accesses the files you choose to open.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar auf Intel-, AMD- und ARM-Computern mit Hardware-GPU-Beschleunigung, scharfer Darstellung auf modernen Displays und automatischen Updates. Deine Projekte bleiben lokal und es werden nur Dateien geöffnet, die du auswählst.",
+      "es": "Listo para usar nada más instalarlo en equipos Intel, AMD y ARM, con aceleración por GPU, escalado nítido en pantallas modernas y actualizaciones automáticas. Mantiene tus proyectos en local y solo accede a los archivos que elijas abrir.",
+      "fr": "Prêt à être lancé dès l'installation sur les ordinateurs Intel, AMD et ARM avec accélération GPU matérielle, affichage net sur les écrans modernes et mises à jour automatiques. Vos projets restent en local et seuls les fichiers que vous choisissez d'ouvrir sont accessibles.",
+      "ja": "Intel、AMD、ARM コンピューターでインストール後すぐに起動でき、ハードウェアGPUアクセラレーション、モダンなディスプレイでの鮮明な表示、自動アップデートに対応します。プロジェクトはローカルに保持され、選んだファイルのみにアクセスします。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 설치 후 바로 실행할 수 있으며 하드웨어 GPU 가속, 최신 디스플레이의 선명한 배율 조정, 자동 업데이트를 지원합니다. 프로젝트는 로컬에 보관되며 사용자가 선택한 파일에만 접근합니다.",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上安装后即可直接启动，支持硬件 GPU 加速、现代显示器清晰缩放以及自动更新。项目文件保存在本地，仅访问你主动选择打开的文件。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ]
+  }
+}

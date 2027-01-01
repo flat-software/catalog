@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>build.bleed.Bleed</id>
+  <launchable type="desktop-id">build.bleed.Bleed.desktop</launchable>
+  <name>Bleed</name>
+  <summary>Layout, photo editing, live shaders, and code on one canvas</summary>
+  <summary xml:lang="de">Layout, Bildbearbeitung, Live-Shader und Code auf einer Zeichenfläche</summary>
+  <summary xml:lang="es">Diseño, edición de fotos, shaders en vivo y código en un solo lienzo</summary>
+  <summary xml:lang="fr">Mise en page, retouche photo, shaders en direct et code sur un seul canevas</summary>
+  <summary xml:lang="ja">レイアウト、写真編集、ライブシェーダー、コードをひとつのキャンバスで</summary>
+  <summary xml:lang="ko">레이아웃, 사진 편집, 라이브 셰이더, 코드를 하나의 캔버스에서</summary>
+  <summary xml:lang="zh-Hans">在一块画布上完成界面布局、照片编辑、实时着色器与代码导出</summary>
+  <developer id="build.bleed">
+    <name>Anomaly</name>
+  </developer>
+  <url type="homepage">https://bleed.build/</url>
+  <url type="bugtracker">https://github.com/anomalyco/bleed/issues</url>
+  <url type="vcs-browser">https://github.com/anomalyco/bleed</url>
+  <project_license>MIT</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Bleed is a free, open-source design studio that brings interface layout, photo editing, live GPU shaders, and code export together on a single fast canvas. It works locally with no account required and keeps your projects on your computer as standard .bleed files.</p>
+    <p>Build responsive interfaces with auto layout, CSS Grid, components, and vector tools, or switch directly to Photo mode for non-destructive adjustments, 3D LUTs, curves, and GPU background removal. Add live WGSL shader fills, inspect spacing and box models, copy production CSS, Tailwind, or React code, and collaborate with AI agents over MCP.</p>
+    <p>Open and export popular creative formats including .fig, layered PSD, SVG, PDF, AI, EPS, DXF, PNG, JPG, and WebP, with built-in prepress tools and access to thousands of fonts.</p>
+    <p xml:lang="de">Bleed ist ein kostenloses Open-Source-Designstudio, das Interface-Layout, Bildbearbeitung, Live-GPU-Shader und Code-Export auf einer schnellen Zeichenfläche vereint. Es läuft lokal ohne Benutzerkonto und speichert deine Projekte direkt als .bleed-Dateien auf deinem Computer.</p>
+    <p xml:lang="de">Gestalte responsive Oberflächen mit Auto-Layout, CSS Grid, Komponenten und Vektorwerkzeugen oder wechsle direkt in den Fotomodus für nicht-destruktive Anpassungen, 3D-LUTs, Gradationskurven und GPU-Hintergrundentfernung. Ergänze Live-WGSL-Shader-Füllungen, prüfe Abstände und Box-Modelle, kopiere fertigen CSS-, Tailwind- oder React-Code und arbeite per MCP mit KI-Agenten zusammen.</p>
+    <p xml:lang="de">Öffne und exportiere gängige Kreativformate wie .fig, mehrschichtige PSD-Dateien, SVG, PDF, AI, EPS, DXF, PNG, JPG und WebP mit integrierten Druckvorstufen-Werkzeugen und Zugriff auf tausende Schriftarten.</p>
+    <p xml:lang="es">Bleed es un estudio de diseño gratuito y de código abierto que reúne maquetación de interfaces, edición fotográfica, shaders GPU en vivo y exportación de código en un lienzo rápido. Funciona en local sin necesidad de cuenta y guarda tus proyectos en tu equipo como archivos .bleed.</p>
+    <p xml:lang="es">Crea interfaces adaptables con auto-layout, CSS Grid, componentes y herramientas vectoriales, o pasa al modo Foto para aplicar ajustes no destructivos, LUTs 3D, curvas y eliminación de fondos por GPU. Añade rellenos con shaders WGSL en tiempo real, inspecciona medidas y modelos de caja, copia código CSS, Tailwind o React y colabora con agentes de IA mediante MCP.</p>
+    <p xml:lang="es">Abre y exporta formatos creativos habituales como .fig, PSD con capas, SVG, PDF, AI, EPS, DXF, PNG, JPG y WebP, con herramientas de preimpresión integradas y acceso a miles de tipografías.</p>
+    <p xml:lang="fr">Bleed est un studio de création libre et gratuit qui réunit conception d'interfaces, retouche photo, shaders GPU en direct et export de code sur un même canevas rapide. Il fonctionne en local sans compte et conserve vos projets sur votre ordinateur au format .bleed.</p>
+    <p xml:lang="fr">Concevez des interfaces réactives avec mise en page automatique, CSS Grid, composants et outils vectoriels, ou passez en mode Photo pour des réglages non destructifs, des LUT 3D, des courbes et le détourage par GPU. Ajoutez des remplissages de shaders WGSL en direct, mesurez les espacements et le modèle de boîte, copiez du code CSS, Tailwind ou React et collaborez avec des agents IA via MCP.</p>
+    <p xml:lang="fr">Ouvrez et exportez les formats courants comme .fig, PSD multicalque, SVG, PDF, AI, EPS, DXF, PNG, JPG et WebP, avec des outils prépresse intégrés et des milliers de polices.</p>
+    <p xml:lang="ja">Bleed は、UI レイアウト、写真編集、ライブ GPU シェーダー、コード書き出しをひとつの高速なキャンバスに統合した無料のオープンソースデザインスタジオです。アカウント不要でローカル動作し、プロジェクトは標準の .bleed ファイルとしてパソコンに保存されます。</p>
+    <p xml:lang="ja">オートレイアウト、CSS Grid、コンポーネント、ベクターツールでレスポンシブな画面を設計でき、そのまま写真モードへ切り替えて非破壊補正、3D LUT、トーンカーブ、GPU 背景切り抜きを行えます。ライブ WGSL シェーダー塗りつぶしの追加、余白やボックスモデルの確認、CSS・Tailwind・React コードのコピー、MCP 経由での AI エージェント連携にも対応します。</p>
+    <p xml:lang="ja">.fig、レイヤー付き PSD、SVG、PDF、AI、EPS、DXF、PNG、JPG、WebP などの主要フォーマットを開いて書き出せ、プリプレス機能と数千種類のフォントも利用できます。</p>
+    <p xml:lang="ko">Bleed는 인터페이스 레이아웃, 사진 편집, 라이브 GPU 셰이더, 코드 내보내기를 하나의 빠른 캔버스에 모은 무료 오픈소스 디자인 스튜디오입니다. 계정 없이 로컬에서 동작하며 프로젝트는 컴퓨터에 표준 .bleed 파일로 저장됩니다.</p>
+    <p xml:lang="ko">오토 레이아웃, CSS Grid, 컴포넌트, 벡터 도구로 반응형 인터페이스를 설계하고, 사진 모드로 전환해 비파괴 보정, 3D LUT, 커브, GPU 배경 제거를 바로 작업할 수 있습니다. 라이브 WGSL 셰이더 채우기, 간격 및 박스 모델 검사, CSS·Tailwind·React 코드 복사, MCP 기반 AI 에이전트 협업도 지원합니다.</p>
+    <p xml:lang="ko">.fig, 레이어 포함 PSD, SVG, PDF, AI, EPS, DXF, PNG, JPG, WebP 등 주요 제작 포맷을 열고 내보낼 수 있으며 인쇄 전처리 도구와 수천 종의 폰트를 함께 제공합니다.</p>
+    <p xml:lang="zh-Hans">Bleed 是一款免费开源的设计工作室，将界面布局、照片编辑、实时 GPU 着色器与代码导出整合在同一块高速画布中。它无需注册账号即可本地运行，所有项目都会作为标准的 .bleed 文件保存在你的电脑上。</p>
+    <p xml:lang="zh-Hans">你可以使用自动布局、CSS Grid、组件与矢量工具设计响应式界面，也可以直接切换到照片模式进行无损调色、3D LUT、曲线调整与 GPU 背景抠图。还支持实时 WGSL 着色器填充、间距与盒模型检查、一键复制 CSS、Tailwind 或 React 代码，以及通过 MCP 与 AI 智能体协作。</p>
+    <p xml:lang="zh-Hans">支持打开和导出 .fig、分层 PSD、SVG、PDF、AI、EPS、DXF、PNG、JPG 和 WebP 等常用创作格式，并内置印前工具与数千款字体。</p>
+  </description>
+  <screenshots>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/build.bleed.Bleed/screenshots/screenshot1.png</image>
+      <caption>Design mode with a six-card layout grid, layers tree, and auto-layout inspector</caption>
+      <caption xml:lang="de">Design-Modus mit einem Sechs-Karten-Raster, Ebenenbaum und Auto-Layout-Inspektor</caption>
+      <caption xml:lang="es">Modo Diseño con cuadrícula de seis tarjetas, árbol de capas e inspector de auto-layout</caption>
+      <caption xml:lang="fr">Mode Design avec une grille de six cartes, l'arborescence des calques et l'inspecteur de mise en page</caption>
+      <caption xml:lang="ja">6 カードのレイアウトグリッド、レイヤーツリー、オートレイアウトインスペクターを備えたデザインモード</caption>
+      <caption xml:lang="ko">6개 카드 레이아웃 그리드, 레이어 트리, 오토 레이아웃 인스펙터가 열린 디자인 모드</caption>
+      <caption xml:lang="zh-Hans">设计模式展示六卡片网格布局、图层树与自动布局属性面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/build.bleed.Bleed/screenshots/screenshot2.png</image>
+      <caption>Photo mode with non-destructive color grading, live histogram, and Curves adjustments</caption>
+      <caption xml:lang="de">Fotomodus mit nicht-destruktiver Farbkorrektur, Live-Histogramm und Gradationskurven</caption>
+      <caption xml:lang="es">Modo Foto con etalonaje no destructivo, histograma en vivo y ajustes de curvas</caption>
+      <caption xml:lang="fr">Mode Photo avec étalonnage non destructif, histogramme en direct et réglages de courbes</caption>
+      <caption xml:lang="ja">非破壊カラーグレーディング、ライブヒストグラム、カーブ補正を備えた写真モード</caption>
+      <caption xml:lang="ko">비파괴 색보정, 실시간 히스토그램, 커브 조절 도구가 배치된 사진 모드</caption>
+      <caption xml:lang="zh-Hans">照片模式展示无损调色、实时直方图与曲线调整面板</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/build.bleed.Bleed/screenshots/screenshot3.png</image>
+      <caption>Live GPU shader fills alongside vector shapes and boolean operations</caption>
+      <caption xml:lang="de">Live-GPU-Shader-Füllungen neben Vektorformen und booleschen Operationen</caption>
+      <caption xml:lang="es">Rellenos con shaders GPU en vivo junto a formas vectoriales y operaciones booleanas</caption>
+      <caption xml:lang="fr">Remplissages de shaders GPU en direct accompagnés de formes vectorielles et d'opérations booléennes</caption>
+      <caption xml:lang="ja">ライブ GPU シェーダー塗りつぶしとベクター図形およびブーリアン演算</caption>
+      <caption xml:lang="ko">실시간 GPU 셰이더 채우기와 벡터 도형 및 불리언 연산 화면</caption>
+      <caption xml:lang="zh-Hans">实时 GPU 着色器填充与矢量图形及布尔运算效果</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/build.bleed.Bleed/screenshots/screenshot4.png</image>
+      <caption>Code mode showing canvas spacing measurements, box model details, and generated CSS</caption>
+      <caption xml:lang="de">Code-Modus mit Abstandsmessungen auf der Zeichenfläche, Box-Modell und generiertem CSS</caption>
+      <caption xml:lang="es">Modo Código con mediciones sobre el lienzo, modelo de caja y CSS generado</caption>
+      <caption xml:lang="fr">Mode Code affichant les mesures d'espacement sur le canevas, le modèle de boîte et le CSS généré</caption>
+      <caption xml:lang="ja">キャンバス上の間隔計測、ボックスモデル詳細、生成された CSS を表示するコードモード</caption>
+      <caption xml:lang="ko">캔버스 간격 측정, 박스 모델 정보, 생성된 CSS 코드를 표시하는 코드 모드</caption>
+      <caption xml:lang="zh-Hans">代码模式显示画布间距测量、盒模型详情与生成的 CSS 代码</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#f7c6c9</color>
+    <color type="primary" scheme_preference="dark">#7a141b</color>
+  </branding>
+  <categories>
+    <category>Graphics</category>
+    <category>2DGraphics</category>
+    <category>VectorGraphics</category>
+    <category>RasterGraphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <releases>
+    <release version="0.1.0-alpha.14" date="2027-01-01">
+      <url type="details">https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.14</url>
+      <description>
+        <ul>
+          <li>Added pro vector tools including gradient meshes, variable-width strokes, vector brushes, patterns, swatches, and a Paths panel.</li>
+          <li xml:lang="de">Neue Profi-Vektorwerkzeuge wie Verlaufsgitter, Striche mit variabler Breite, Vektorpinsel, Muster, Farbfelder und ein Pfade-Bedienfeld.</li>
+          <li xml:lang="es">Nuevas herramientas vectoriales avanzadas con mallas de degradado, trazos de ancho variable, pinceles vectoriales, patrones, muestras y panel de Trazados.</li>
+          <li xml:lang="fr">Ajout d'outils vectoriels avancés dont les filets de dégradé, les contours à largeur variable, les pinceaux vectoriels, les motifs, les nuanciers et un panneau Tracés.</li>
+          <li xml:lang="ja">グラデーションメッシュ、可変幅ストローク、ベクターブラシ、パターン、スウォッチ、パスパネルなどのプロ向けベクターツールを追加しました。</li>
+          <li xml:lang="ko">그라디언트 메시, 가변 폭 스트로크, 벡터 브러시, 패턴, 스와치, 패스 패널 등 고급 벡터 도구를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增专业矢量工具，包括渐变网格、可变宽度描边、矢量画笔、图案、色板和路径面板。</li>
+          <li>Added support for opening and exporting PDF, AI, EPS, DXF, and compressed SVG files, along with prepress checks and PDF/X export.</li>
+          <li xml:lang="de">Unterstützung für das Öffnen und Exportieren von PDF-, AI-, EPS-, DXF- und komprimierten SVG-Dateien samt Druckvorstufen-Prüfung und PDF/X-Export.</li>
+          <li xml:lang="es">Compatibilidad para abrir y exportar archivos PDF, AI, EPS, DXF y SVG comprimidos, junto con comprobaciones de preimpresión y exportación PDF/X.</li>
+          <li xml:lang="fr">Prise en charge de l'ouverture et de l'export des fichiers PDF, AI, EPS, DXF et SVG compressés, avec contrôle prépresse et export PDF/X.</li>
+          <li xml:lang="ja">PDF、AI、EPS、DXF、圧縮 SVG ファイルの読み込みと書き出し、プリプレスチェック、PDF/X 書き出しに対応しました。</li>
+          <li xml:lang="ko">PDF, AI, EPS, DXF 및 압축 SVG 파일 열기와 내보내기를 지원하며 인쇄 프리플라이트 검사와 PDF/X 내보내기를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 PDF、AI、EPS、DXF 与压缩 SVG 文件的打开与导出支持，并提供印前预检和 PDF/X 导出。</li>
+          <li>Added image tracing to convert photos and logos into editable vector paths.</li>
+          <li xml:lang="de">Bildnachzeichnung zum Umwandeln von Fotos und Logos in bearbeitbare Vektorpfade.</li>
+          <li xml:lang="es">Vectorización de imágenes para convertir fotos y logotipos en trazados editables.</li>
+          <li xml:lang="fr">Ajout de la vectorisation d'image pour transformer des photos et des logos en tracés modifiables.</li>
+          <li xml:lang="ja">写真やロゴを編集可能なベクターパスへ変換する画像トレース機能を追加しました。</li>
+          <li xml:lang="ko">사진과 로고를 편집 가능한 벡터 패스로 변환하는 이미지 트레이싱 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增图像描摹功能，可将照片与标志转换为可编辑矢量路径。</li>
+          <li>Improved interface text readability, panel spacing, brush smoothness, CMYK color display, and SVG and PDF text alignment.</li>
+          <li xml:lang="de">Verbesserte Lesbarkeit der Oberfläche, sauberere Abstände, flüssigere Pinselstriche, CMYK-Farbdarstellung sowie präzisere Textausrichtung in SVG und PDF.</li>
+          <li xml:lang="es">Mejoras en la legibilidad de la interfaz, el espaciado de paneles, la suavidad de los pinceles, el color CMYK y la alineación de texto en SVG y PDF.</li>
+          <li xml:lang="fr">Amélioration de la lisibilité de l'interface, de l'espacement des panneaux, de la fluidité des pinceaux, de l'affichage CMJN et de l'alignement du texte en SVG et PDF.</li>
+          <li xml:lang="ja">UI テキストの視認性、パネルの余白、ブラシの滑らかさ、CMYK カラー表示、SVG と PDF のテキスト配置を改善しました。</li>
+          <li xml:lang="ko">인터페이스 글꼴 가독성, 패널 여백, 브러시 부드러움, CMYK 색상 표시, SVG 및 PDF 텍스트 정렬을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">优化界面文字可读性、面板间距、画笔流畅度、CMYK 色彩显示以及 SVG 和 PDF 文本对齐精度。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.13" date="2027-01-01">
+      <url type="details">https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.13</url>
+      <description>
+        <ul>
+          <li>Added RAW photo processing, color management with bundled ICC profiles, and customizable workspace layouts on desktop.</li>
+          <li>Included the companion command-line tool for rendering, format conversion, and local MCP agent workflows.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0-alpha.12" date="2026-12-31">
+      <url type="details">https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.12</url>
+      <description>
+        <ul>
+          <li>Added shader caching and parallel pipeline compilation for faster warm launches.</li>
+          <li>Added horizontal touchpad scrolling, two-finger pinch zoom and pan on Wayland, and improved Linux clipboard handling.</li>
+          <li>Improved Figma, Photoshop, and HTML file imports with better image preservation and layout fidelity.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>
