@@ -13,7 +13,6 @@ finish-args:
   - --socket=pulseaudio
   - --filesystem=xdg-run/pipewire-0
   - --filesystem=xdg-videos:create
-  - --talk-name=org.freedesktop.secrets
   - --talk-name=org.freedesktop.ScreenSaver
   - --talk-name=org.freedesktop.Notifications
   - --metadata=X-Sandbox-Permissions=microphone=To record microphone audio for scenes, ISO tracks, and live streams
@@ -40,6 +39,8 @@ cleanup:
   - '*.la'
 
 modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
   - name: openh264
     buildsystem: meson
     config-opts:
@@ -61,7 +62,15 @@ modules:
           install -Dm755 "$bin" "/app/lib/isocast/$bin"
         done
       - install -Dm755 isocast-ui.sh /app/bin/isocast-ui
-      - ln -sf /app/lib/isocast/isocast /app/bin/isocast
+      - |
+        cat <<'EOF' >/app/bin/isocast
+        #!/bin/sh
+        set -eu
+        export TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"
+        mkdir -p "$TMPDIR"
+        exec /app/bin/secret-portal-bridge-exec /app/lib/isocast/isocast "$@"
+        EOF
+        chmod 755 /app/bin/isocast
       - install -Dm644 LICENSE-APACHE /app/share/licenses/dev.isocast.Isocast/LICENSE-APACHE
       - install -Dm644 LICENSE-MIT /app/share/licenses/dev.isocast.Isocast/LICENSE-MIT
       - install -Dm644 THIRD_PARTY_NOTICES /app/share/licenses/dev.isocast.Isocast/THIRD_PARTY_NOTICES

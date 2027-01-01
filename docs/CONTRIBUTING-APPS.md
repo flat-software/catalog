@@ -37,6 +37,7 @@ apps/<app-id>/
     - `--own-name=org.mpris.MediaPlayer2.*` (wildcard MPRIS; declare a single bus name)
     - `--own-name=org.kde.*` (wildcard KDE bus ownership)
     - `--socket=session-bus` and `--socket=system-bus` (unrestricted D-Bus access)
+    - `--talk-name=org.freedesktop.secrets` (shared desktop keychain access — always use isolated per-app storage via `org.freedesktop.portal.Secret` instead; see the **Mandatory Flatport Optimizations Checklist** below)
   - **Disclosed elevated permissions (capped at Silver / Compatible, never Gold):**
     - `--talk-name=org.freedesktop.Flatpak` (`flatpak-spawn --host` for developer tools/IDEs) — **must** set `validation.sandbox: "disclosed"` and include `"host-command-access"` in `validation.disclosures` so it is prominently flagged on the app's page.
   - **Wayland-only for Wayland-native apps:** Grant only `--socket=wayland` (never `--socket=fallback-x11`, `--socket=x11`, or `--share=ipc`) on apps marked `validation.wayland: "native"`. Reserve `--socket=x11` + `--share=ipc` strictly for `validation.wayland: "xwayland-required"` apps.
@@ -50,6 +51,30 @@ apps/<app-id>/
   - All updates must flow through Flatpak/OSTree.
   - Any Electron app referencing `app.asar` **must** delete `resources/app-update.yml` during build or `apply_extra.sh` (enforced both statically by `tools/validate.py` and on built `/files` trees by `tools/audit-flatpak.py`).
   - For non-Electron apps, disable built-in self-updaters via build flags, config defaults, or launcher flags.
+
+### Mandatory Flatport Optimizations Checklist
+
+Before finalizing **any** new app or major repackaging PR, verify every applicable Flatport optimization below:
+
+1. **Isolated per-app secret storage (`org.freedesktop.portal.Secret`) — never `--talk-name=org.freedesktop.secrets`:**
+   - **Non-Electron apps** using Secret Service (`libsecret`, Rust `keyring`/`oo7`/`zbus-secret-service`, QtKeychain, etc.): include `- ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json` in `modules:` and launch every binary/CLI entry point via `exec /app/bin/secret-portal-bridge-exec <binary> "$@"`. (For `libsecret`-only C/C++ apps that cannot run the in-sandbox D-Bus bridge, `shared/modules/libsecret-portal-shim/libsecret-portal-shim.json` is also available.)
+   - **Electron / Chromium apps:** pass `--enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption` in the launcher (combined with `WaylandWindowDecorations` and `WebRTCPipeWireCapturer,WebRtcPipeWireCamera` for media/conferencing apps).
+2. **Electron launcher & Wayland integration:**
+   - Remove `resources/app-update.yml` (enforced by CI).
+   - Patch `resources/app.asar` with `patch-electron-desktop-filename --desktop-filename <app-id> <path>/resources/app.asar` during build or `apply_extra.sh` so Wayland `app_id` and dock icon matching work reliably.
+   - Set `--unset-env=ELECTRON_RUN_AS_NODE`, `--env=ELECTRON_OZONE_PLATFORM_HINT=auto`, `--env=ELECTRON_TRASH=gio`, `--env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons`, launch through `zypak-wrapper` with `--ozone-platform-hint=auto --enable-wayland-ime`, and set per-app `TMPDIR="${TMPDIR:-$XDG_RUNTIME_DIR/app/$FLATPAK_ID}"`.
+3. **Wayland-only & localized portal permission prompts:**
+   - Wayland-native apps must grant only `--socket=wayland` (never `--socket=fallback-x11`, `--socket=x11`, or `--share=ipc`). Set `QT_QPA_PLATFORM=wayland` for Qt apps and `GDK_BACKEND=wayland` where needed.
+   - Whenever an app accesses the microphone or camera, add localized `--metadata=X-Sandbox-Permissions=microphone[...]` / `camera[...]` strings across all 7 locales (`en`, `de`, `es`, `fr`, `ja`, `ko`, `zh_CN`).
+4. **Source builds & dual-arch (`x86_64` + `aarch64`):**
+   - Package both `x86_64` and `aarch64` whenever upstream ships ARM64 artifacts or builds cleanly from source.
+   - For smaller open-source apps, prefer building from source even if upstream ships prebuilt binaries, unless source compilation carries major downsides.
+   - Add `disable-submodules: true` to external `type: git` sources whose submodules are unnecessary or private.
+5. **Icons & GTK `icon-theme.cache`:**
+   - Export square PNG icons (`256x256` and `512x512`) only — never export `/export/share/icons/hicolor/scalable/apps/*.svg`.
+   - In GTK/GNOME/Meson/CMake builds, always remove and rebuild `/app/share/icons/hicolor/icon-theme.cache` after installing/overriding icons.
+6. **Automated update tracking (`x-checker-data`):**
+   - Add verified `x-checker-data` rules (`is-main-source: true` on the primary source) on every versioned archive, binary, or `extra-data` source and verify with `flatpak-external-data-checker --lint`.
 
 ---
 
@@ -187,7 +212,6 @@ Apps and games may optionally include hosted video trailers (adaptive fMP4 HLS u
 
    | Disclosure Code | Triggering Permission / Condition |
    | --- | --- |
-   | `secret-service-keyring` | `--talk-name=org.freedesktop.secrets` |
    | `documents-folder-access` | `--filesystem=xdg-documents` (`:ro` / `:rw` / `:create`) |
    | `pictures-folder-access` | `--filesystem=xdg-pictures` (`:ro` / `:rw` / `:create`) |
    | `videos-folder-access` | `--filesystem=xdg-videos` (`:ro` / `:rw` / `:create`) |

@@ -49,6 +49,13 @@ FORBIDDEN_PERMISSIONS = [
     (re.compile(r"^--own-name=org\.kde\.\*$"), "wildcard org.kde.* ownership is forbidden"),
     (re.compile(r"^--socket=session-bus$"), "unrestricted session-bus access is forbidden"),
     (re.compile(r"^--socket=system-bus$"), "unrestricted system-bus access is forbidden"),
+    (
+        re.compile(r"^--talk-name=org\.freedesktop\.secrets$"),
+        "shared desktop keychain access (--talk-name=org.freedesktop.secrets) is forbidden; "
+        "use shared/modules/secret-portal-bridge/secret-portal-bridge.json (or "
+        "--enable-features=DbusSecretPortal,SecretPortalKeyProviderUseForEncryption for Electron/Chromium) "
+        "for isolated per-app encrypted storage via org.freedesktop.portal.Secret",
+    ),
 ]
 
 # Mapping from sensitive finish-arg patterns to expected disclosure codes in flatport.json.
@@ -57,11 +64,6 @@ SENSITIVE_PERMISSION_DISCLOSURES: list[tuple[re.Pattern[str], set[str], str]] = 
         re.compile(r"^--talk-name=org\.freedesktop\.Flatpak$"),
         {"host-command-access"},
         "host command access (org.freedesktop.Flatpak / flatpak-spawn)",
-    ),
-    (
-        re.compile(r"^--talk-name=org\.freedesktop\.secrets$"),
-        {"secret-service-keyring"},
-        "keyring access (org.freedesktop.secrets)",
     ),
     (
         re.compile(r"^--filesystem=xdg-documents(?::(?:ro|rw|create))?$"),
@@ -1043,11 +1045,17 @@ org.freedesktop.Flatpak=talk
     assert any("share=ipc" in e for e in errs)
     assert not check_permissions_against_policy("org.example.Test", ["--socket=wayland", "--device=dri"], fake_app_meta)
 
-    # 3. Undisclosed sensitive permissions rejected, disclosed accepted
+    # 3. Raw org.freedesktop.secrets is always forbidden (even if disclosed); disclosed sensitive perms accepted
     keyring_only = ["--talk-name=org.freedesktop.secrets"]
     assert check_permissions_against_policy("org.example.Test", keyring_only, fake_app_meta)
-    disclosed_meta = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["secret-service-keyring"]}}
-    assert not check_permissions_against_policy("org.example.Test", keyring_only, disclosed_meta)
+    disclosed_keyring = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["secret-service-keyring"]}}
+    keyring_errs = check_permissions_against_policy("org.example.Test", keyring_only, disclosed_keyring)
+    assert any("secret-portal-bridge" in e for e in keyring_errs), keyring_errs
+
+    videos_only = ["--filesystem=xdg-videos:create"]
+    assert check_permissions_against_policy("org.example.Test", videos_only, fake_app_meta)
+    disclosed_videos = {"validation": {"wayland": "native", "sandbox": "disclosed", "disclosures": ["videos-folder-access"]}}
+    assert not check_permissions_against_policy("org.example.Test", videos_only, disclosed_videos)
 
     host_cmd_only = ["--talk-name=org.freedesktop.Flatpak"]
     assert check_permissions_against_policy("org.example.Test", host_cmd_only, fake_app_meta)
