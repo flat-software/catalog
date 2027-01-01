@@ -215,7 +215,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
               activeOptions={{exact: true}}
               className={isCatalogRoute ? "active" : undefined}
             >
-              <Trans>Catalog</Trans>
+              <Trans>Apps</Trans>
             </NavLink>
             <NavLink to="/publishers">
               <Trans>Publishers</Trans>
