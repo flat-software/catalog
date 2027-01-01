@@ -2,11 +2,21 @@ app-id: sh.ppy.osu
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet10
 command: start-osu
 separate-locales: false
 
 build-options:
   no-debuginfo: true
+  arch:
+    aarch64:
+      append-path: /usr/lib/sdk/dotnet10/bin
+      append-ld-library-path: /usr/lib/sdk/dotnet10/lib
+      env:
+        DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+        DOTNET_NOLOGO: "1"
+        DOTNET_ROOT: /usr/lib/sdk/dotnet10/lib
 
 finish-args:
   - --share=network
@@ -36,7 +46,22 @@ modules:
           url: https://www.freedesktop.org/software/libevdev/
           pattern: (libevdev-(\d+\.\d+\.\d+)\.tar\.xz)
 
-  - name: osu-lazer
+  - name: libstbi
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - cmake -S libstbi -B build -DCMAKE_BUILD_TYPE=Release
+      - cmake --build build -j${FLATPAK_BUILDER_N_JOBS}
+      - install -Dm755 build/libstbi.so /app/bin/libstbi.so
+    sources:
+      - type: git
+        url: https://github.com/tom94/stbi-sharp.git
+        commit: 8554ce85dbbeaad0949d67eb4ee7ec8cebae56e8
+
+  - name: osu-lazer-x86_64
+    only-arches:
+      - x86_64
     buildsystem: simple
     build-commands:
       - |
@@ -50,21 +75,11 @@ modules:
         print(e_shoff + e_shentsize * e_shnum)
         ')"
         /app/bin/unsquashfs -f -no-progress -no-xattrs -o "$OFFSET" -d squashfs-root osu.AppImage
-        rm -f /app/bin/unsquashfs
         chmod -R u+w,a+rX squashfs-root
         install -d -m 755 /app/bin
         cp -a squashfs-root/usr/bin/. /app/bin/
         test -x "/app/bin/osu!"
         rm -rf squashfs-root
-      - ln -sf /usr/lib/x86_64-linux-gnu/libasound.so.2 /app/bin/libasound.so
-      - install -Dm644 ld.so.conf /app/etc/ld.so.conf
-      - install -Dm755 start-osu.sh /app/bin/start-osu
-      - install -Dm644 x-osu.xml /app/share/mime/packages/sh.ppy.osu.xml
-      - install -Dm644 app-data.json /app/share/app-data/app-data.json
-      - install -Dm644 sh.ppy.osu.desktop /app/share/applications/sh.ppy.osu.desktop
-      - install -Dm644 sh.ppy.osu.metainfo.xml /app/share/metainfo/sh.ppy.osu.metainfo.xml
-      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/sh.ppy.osu.png
-      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/sh.ppy.osu.png
     sources:
       - type: file
         dest-filename: osu.AppImage
@@ -78,6 +93,47 @@ modules:
           version-query: .tag_name
           url-query: .assets[] | select(.name=="osu.AppImage") | .browser_download_url
           is-main-source: true
+
+  - name: osu-lazer-aarch64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        export HOME="$PWD/.dotnet-home"
+        mkdir -p "$HOME"
+        dotnet publish osu.Desktop/osu.Desktop.csproj \
+          -f net10.0 \
+          -r linux-arm64 \
+          -c Release \
+          -p:Version=2026.1231.0-lazer \
+          -p:RuntimeFrameworkVersion=10.0.16 \
+          --self-contained \
+          --source ./nuget-sources \
+          -o /app/bin
+        test -x "/app/bin/osu!"
+    sources:
+      - type: git
+        url: https://github.com/ppy/osu.git
+        tag: 2026.1231.0-lazer
+        commit: fbbb469a0f91864804a1bd2b1f39a03b020a8add
+      - nuget-sources.json
+
+  - name: osu-lazer-assets
+    buildsystem: simple
+    build-commands:
+      - rm -f /app/bin/unsquashfs
+      - ln -sf /usr/lib/${FLATPAK_ARCH}-linux-gnu/libasound.so.2 /app/bin/libasound.so
+      - install -Dm644 ld.so.conf /app/etc/ld.so.conf
+      - install -Dm755 start-osu.sh /app/bin/start-osu
+      - install -Dm644 x-osu.xml /app/share/mime/packages/sh.ppy.osu.xml
+      - install -Dm644 app-data.json /app/share/app-data/app-data.json
+      - install -Dm644 sh.ppy.osu.desktop /app/share/applications/sh.ppy.osu.desktop
+      - install -Dm644 sh.ppy.osu.metainfo.xml /app/share/metainfo/sh.ppy.osu.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/sh.ppy.osu.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/sh.ppy.osu.png
+    sources:
       - type: file
         path: start-osu.sh
       - type: file
