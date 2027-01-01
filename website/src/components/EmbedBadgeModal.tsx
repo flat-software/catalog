@@ -111,7 +111,7 @@ const CopySnippetBtn = tiwi(ButtonBase)`
   }}
 `;
 
-const BADGE_URL = `${SITE_ORIGIN}/badges/get-it-on-flatport.svg`;
+const BADGE_URL = `${SITE_ORIGIN}/badges/download-on-flatport.svg`;
 
 export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
   open,
@@ -175,7 +175,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
             <PreviewGrid>
               <PreviewSwatch $surface="light">
                 <img
-                  src="/badges/get-it-on-flatport.svg"
+                  src="/badges/download-on-flatport.svg"
                   alt="Download on Flatport"
                   width={154}
                   height={56}
@@ -187,7 +187,7 @@ export const EmbedBadgeModal: FC<EmbedBadgeModalProps> = ({
               </PreviewSwatch>
               <PreviewSwatch $surface="dark">
                 <img
-                  src="/badges/get-it-on-flatport.svg"
+                  src="/badges/download-on-flatport.svg"
                   alt="Download on Flatport"
                   width={154}
                   height={56}
