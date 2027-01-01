@@ -2,7 +2,7 @@ const IMMUTABLE_PREFIXES = ["/assets/", "/media/"];
 const R2_FALLBACK_PREFIXES = ["/assets/", "/media/", "/__tsr/"];
 const R2_WEBSITE_PREFIX = "website/";
 const BADGE_CACHE_CONTROL = "public, max-age=3600, stale-while-revalidate=86400";
-const DYNAMIC_BADGE_RE = /^\/badges\/(?:apps|publishers)\/[A-Za-z0-9._-]+\.svg$/;
+const DYNAMIC_BADGE_RE = /^\/badges\/(?:apps|publisher|publishers)\/[A-Za-z0-9._-]+\.svg$/;
 const CANONICAL_BADGE_PATH = "/badges/download-on-flatport.svg";
 
 const CONTENT_TYPES = {
