@@ -2,8 +2,16 @@ app-id: dev.openpencil.OpenPencil
 runtime: org.gnome.Platform
 runtime-version: "51"
 sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node24
 command: openpencil
 separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node24/bin
+  strip: true
+  no-debuginfo: true
 
 finish-args:
   - --share=network
@@ -15,7 +23,9 @@ finish-args:
 modules:
   - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
 
-  - name: openpencil
+  - name: openpencil-x86_64
+    only-arches:
+      - x86_64
     buildsystem: simple
     build-commands:
       - mkdir -p stage
@@ -33,15 +43,196 @@ modules:
     sources:
       - type: file
         dest-filename: openpencil.deb
-        only-arches:
-          - x86_64
         url: https://github.com/open-pencil/open-pencil/releases/download/v0.19.0/OpenPencil_0.19.0_amd64.deb
         sha256: e37333851e5883c32f7b7643ec8d8a446607bfb0b9e73fbe1baf5a1a748cc355
         x-checker-data:
           type: json
           url: https://api.github.com/repos/open-pencil/open-pencil/releases/latest
+          is-main-source: true
           version-query: .tag_name | ltrimstr("v")
           url-query: .assets[] | select(.name | test("^OpenPencil_[0-9].*_amd64\\.deb$")) | .browser_download_url
+      - type: file
+        path: openpencil.sh
+      - type: file
+        path: dev.openpencil.OpenPencil.desktop
+      - type: file
+        path: dev.openpencil.OpenPencil.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons
+
+  - name: openpencil-aarch64
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-options:
+      env:
+        HOME: /run/build/openpencil-aarch64
+        CARGO_HOME: /run/build/openpencil-aarch64/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "thin"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+        NODE_OPTIONS: --max-old-space-size=6144
+    build-commands:
+      - |
+        set -euo pipefail
+        mkdir -p _bin
+        install -Dm755 _bun/bun _bin/bun
+        ln -sf bun _bin/bunx
+        export PATH="$PWD/_bin:$PATH"
+
+        python3 - <<'PY' &
+        import http.server, socketserver
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, directory="bun-tarballs", **kwargs)
+            def log_message(self, *args):
+                pass
+        class ThreadedHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+            daemon_threads = True
+        srv = ThreadedHTTPServer(("127.0.0.1", 0), QuietHandler)
+        with open(".bun-registry-port", "w") as f:
+            f.write(str(srv.server_address[1]))
+        srv.serve_forever()
+        PY
+        SRV_PID=$!
+        trap 'kill "$SRV_PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 50); do
+          [ -s .bun-registry-port ] && break
+          sleep 0.1
+        done
+        PORT="$(cat .bun-registry-port)"
+
+        bun install \
+          --frozen-lockfile \
+          --ignore-scripts \
+          --no-cache \
+          --registry="http://127.0.0.1:${PORT}"
+
+        kill "$SRV_PID" 2>/dev/null || true
+        wait "$SRV_PID" 2>/dev/null || true
+        rm -rf bun-tarballs .bun-registry-port
+
+        tar -xzf prebuilt-canvaskit.tgz -C packages/canvaskit --strip-components=1 package/dist
+        tar -xzf prebuilt-taffy.tgz -C packages/taffy --strip-components=1 package/dist
+        tar -xzf prebuilt-html-engine.tgz -C packages/html-engine --strip-components=1 package/wasm package/dist
+        rm -f prebuilt-canvaskit.tgz prebuilt-taffy.tgz prebuilt-html-engine.tgz
+
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("packages/html-engine/package.json")
+        src = p.read_text(encoding="utf-8")
+        old = '"build": "bun run build:wasm && bunx tsdown --config tsdown.config.ts"'
+        new = '"build": "bunx tsdown --config tsdown.config.ts"'
+        assert old in src, "html-engine build script not found"
+        p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        PY
+
+        bun run generate:icons --target desktop
+        bun run generate:tauri-menu
+        bun run build:packages
+        bunx --bun vite build
+        test -f dist/index.html
+        rm -rf node_modules _bun _bin .cache dist-widget
+      - |
+        python3 - <<'PY'
+        import re, tomllib
+        from pathlib import Path
+
+        p = Path("Cargo.toml")
+        src = p.read_text(encoding="utf-8")
+        src, n = re.subn(r'members\s*=\s*\[[^\]]*\]', 'members = ["desktop"]', src, count=1)
+        assert n == 1, "workspace members not found in Cargo.toml"
+        idx = src.find('[patch.')
+        if idx != -1:
+            src = src[:idx]
+        p.write_text(src, encoding="utf-8")
+
+        lock_path = Path("Cargo.lock")
+        lock_text = lock_path.read_text(encoding="utf-8")
+        lock_data = tomllib.loads(lock_text)
+        by_name = {}
+        for pkg in lock_data["package"]:
+            by_name.setdefault(pkg["name"], []).append(pkg)
+        keep = set()
+        stack = [pkg for pkg in lock_data["package"] if pkg["name"] == "open_pencil"]
+        while stack:
+            pkg = stack.pop()
+            key = (pkg["name"], pkg["version"], pkg.get("source", ""))
+            if key in keep:
+                continue
+            keep.add(key)
+            for dep in pkg.get("dependencies", []):
+                parts = dep.split()
+                dname, dver = parts[0], (parts[1] if len(parts) > 1 else None)
+                for cand in by_name.get(dname, []):
+                    if dver is None or cand["version"] == dver:
+                        stack.append(cand)
+        parts = re.split(r'(?m)^(?=\[\[package\]\]$)', lock_text)
+        kept_blocks = []
+        for block in parts[1:]:
+            parsed = tomllib.loads(block)["package"][0]
+            key = (parsed["name"], parsed["version"], parsed.get("source", ""))
+            if key in keep:
+                kept_blocks.append(block)
+        assert len(kept_blocks) == len(keep), f"Expected {len(keep)} blocks, got {len(kept_blocks)}"
+        lock_path.write_text(parts[0] + "".join(kept_blocks), encoding="utf-8")
+        PY
+      - rm -f rust-toolchain.toml
+      - cargo build --release --offline --manifest-path desktop/Cargo.toml --features tauri/custom-protocol
+      - test -x target/release/OpenPencil
+      - install -Dm755 target/release/OpenPencil /app/libexec/OpenPencil
+      - install -Dm755 openpencil.sh /app/bin/openpencil
+      - install -Dm644 dev.openpencil.OpenPencil.desktop /app/share/applications/dev.openpencil.OpenPencil.desktop
+      - install -Dm644 dev.openpencil.OpenPencil.metainfo.xml /app/share/metainfo/dev.openpencil.OpenPencil.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.openpencil.OpenPencil.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.openpencil.OpenPencil.png
+      - install -Dm644 icons/icon256-dark.png /app/share/icons/hicolor/256x256/apps/dev.openpencil.OpenPencil-dark.png
+      - install -Dm644 icons/icon512-dark.png /app/share/icons/hicolor/512x512/apps/dev.openpencil.OpenPencil-dark.png
+      - install -Dm644 LICENSE /app/share/licenses/dev.openpencil.OpenPencil/LICENSE
+    sources:
+      - type: archive
+        url: https://github.com/open-pencil/open-pencil/archive/refs/tags/v0.19.0.tar.gz
+        sha256: 3afe55da0a5a88965e6b900781a949175f8975338e95dc8d973529387ddc3b26
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/open-pencil/open-pencil/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/open-pencil/open-pencil/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - type: archive
+        url: https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64.zip
+        sha256: 24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159
+        dest: _bun
+      - type: file
+        dest-filename: prebuilt-canvaskit.tgz
+        url: https://registry.npmjs.org/@open-pencil/canvaskit/-/canvaskit-0.19.0.tgz
+        sha256: 4ca29f64ddd42a777a62aff9b2ed6c8b67267e3cf55d4c09aac8a03d8919ec75
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/open-pencil/open-pencil/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://registry.npmjs.org/@open-pencil/canvaskit/-/canvaskit-" + (.tag_name | ltrimstr("v")) + ".tgz"'
+      - type: file
+        dest-filename: prebuilt-taffy.tgz
+        url: https://registry.npmjs.org/@open-pencil/taffy/-/taffy-0.19.0.tgz
+        sha256: 198fdf146f4b4ae2ee953633129717e8e96285d267aa19d48a25aa87a68baba4
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/open-pencil/open-pencil/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://registry.npmjs.org/@open-pencil/taffy/-/taffy-" + (.tag_name | ltrimstr("v")) + ".tgz"'
+      - type: file
+        dest-filename: prebuilt-html-engine.tgz
+        url: https://registry.npmjs.org/@open-pencil/html-engine/-/html-engine-0.19.0.tgz
+        sha256: 3b326073957351d6d29d2d6e7dbf7c3a80d5a5d6aa1079575ae258489aeff671
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/open-pencil/open-pencil/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://registry.npmjs.org/@open-pencil/html-engine/-/html-engine-" + (.tag_name | ltrimstr("v")) + ".tgz"'
+      - bun-sources.json
+      - cargo-sources.json
       - type: file
         path: openpencil.sh
       - type: file
