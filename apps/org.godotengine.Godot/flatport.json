@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "4.8",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from upstream source for Intel, AMD, and ARM computers with native Wayland rendering, Vulkan and OpenGL graphics acceleration, and gamepad input support. Keeps your personal folders private, opens only the project files you select, and stays current with automatic updates.",

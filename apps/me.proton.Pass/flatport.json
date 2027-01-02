@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "1.46.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from Proton's open-source code for Intel, AMD, and ARM Linux systems, with sharp scaling on modern displays. Protects your vault with isolated per-app encryption and disabled crash dumps, ensures reliable Wayland clipboard copying, stays updated automatically, and keeps personal folders private.",

@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "4.3.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with hardware-accelerated video editing, crisp display scaling, and automatic updates. Keeps your personal files private and only accesses the clips and projects you open or export.",

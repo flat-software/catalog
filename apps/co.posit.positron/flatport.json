@@ -12,14 +12,22 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "host-command-access",
       "proprietary-extra-data"
     ],
-    "host_commands": "optional"
+    "host_commands": "optional",
+    "tested": {
+      "version": "2026.12.0-353",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Install Positron cleanly on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps, keeping your broader home directory private instead of requesting full filesystem access.",

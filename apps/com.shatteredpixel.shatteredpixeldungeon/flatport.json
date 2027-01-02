@@ -12,10 +12,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "4.0.4",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to play right after install with Java included for Intel, AMD, and ARM computers. Runs completely offline with smooth scaling on modern displays and keeps your personal folders private.",

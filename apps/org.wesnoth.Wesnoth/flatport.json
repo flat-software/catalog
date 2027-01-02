@@ -13,10 +13,18 @@
     "extra_disk_space": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "1.18.8",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern displays and built-in multiplayer and add-ons support. Keeps your personal folders private and stays up to date automatically.",

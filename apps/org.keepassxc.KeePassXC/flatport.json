@@ -12,10 +12,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "2.8.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Qt6 display scaling and automatic updates. Runs completely offline with zero network access and only opens the vault files you explicitly select through system portals, keeping your credentials isolated from the rest of your files.",

@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "26.11",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Qt6 Wayland scaling, bundled mpv audio playback, and automatic updates. Syncs decks with AnkiWeb while keeping your collection inside a strict sandbox without broad home folder access.",

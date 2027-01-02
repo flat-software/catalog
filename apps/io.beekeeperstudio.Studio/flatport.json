@@ -12,10 +12,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "6.3.7",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates alongside your other apps. Keeps your personal folders private and only accesses the database files and scripts you choose to open.",

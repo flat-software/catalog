@@ -12,10 +12,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "5.3.2",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth Qt6 display scaling and automatic updates. Saves transfers directly to your Downloads folder while keeping the rest of your personal files private, without broad host filesystem access.",

@@ -276,10 +276,13 @@
     </release>
   </releases>
   <custom>
-    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::tier">compatible</value>
     <value key="FlatPort::wayland">xwayland-required</value>
     <value key="FlatPort::sandbox">disclosed</value>
     <value key="FlatPort::disclosures">xwayland-required</value>
+    <value key="FlatPort::tested-version">5.0.12-patch1</value>
+    <value key="FlatPort::tested-arch">aarch64</value>
+    <value key="FlatPort::tested-date">2027-01-02</value>
     <value key="FlatPort::system-requirements">{"minimum":{"cpu":"64-bit processor","cpu_cores":2,"apple_silicon":"Apple M1 or newer","ram":"1 GB","ram_gb":1,"gpu":"Integrated GPU","opengl":"2.0","storage":"300 MB","storage_gb":0.3},"recommended":{"cpu":"64-bit multi-core processor","cpu_cores":4,"apple_silicon":"Apple M1 or newer","ram":"4 GB","ram_gb":4,"gpu":"Modern integrated or dedicated GPU","opengl":"3.0","storage":"500 MB","storage_gb":0.5}}</value>
   </custom>
 </component>

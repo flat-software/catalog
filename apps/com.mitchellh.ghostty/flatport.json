@@ -12,13 +12,21 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "host-command-access"
     ],
-    "host_commands": "needed"
+    "host_commands": "needed",
+    "tested": {
+      "version": "1.4.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

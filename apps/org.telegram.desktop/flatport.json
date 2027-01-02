@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "7.6.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp native display scaling and automatic updates. Uses PipeWire portals for calls and screen sharing instead of broad hardware access, and only reads files you choose to share while keeping your personal folders private.",

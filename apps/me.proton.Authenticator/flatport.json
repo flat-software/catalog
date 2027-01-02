@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "1.1.7",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with native Wayland rendering and a strict sandbox. Keeps your 2FA storage key isolated through the per-app Secret portal bridge, opens imports via system file dialogs without home folder access, and stays current automatically.",

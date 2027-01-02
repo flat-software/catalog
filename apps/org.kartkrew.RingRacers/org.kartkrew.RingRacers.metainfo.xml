@@ -254,9 +254,12 @@
     </release>
   </releases>
   <custom>
-    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::tier">gold</value>
     <value key="FlatPort::wayland">native</value>
     <value key="FlatPort::sandbox">strict</value>
+    <value key="FlatPort::tested-version">2.4</value>
+    <value key="FlatPort::tested-arch">x86_64,aarch64</value>
+    <value key="FlatPort::tested-date">2027-01-01</value>
     <value key="FlatPort::system-requirements">{"minimum":{"cpu":"Dual-core Intel, AMD, or ARM CPU","cpu_cores":2,"apple_silicon":"Apple M1 or newer","ram":"2 GB","ram_gb":2,"gpu":"Integrated GPU or software rendering","opengl":"2.1","storage":"1.2 GB","storage_gb":1.2},"recommended":{"cpu":"Quad-core Intel, AMD, or ARM CPU","cpu_cores":4,"apple_silicon":"Apple M1 or newer","ram":"4 GB","ram_gb":4,"gpu":"Modern integrated or dedicated GPU (512 MB+ VRAM)","vram_gb":0.5,"opengl":"3.3","storage":"1.5 GB","storage_gb":1.5}}</value>
   </custom>
 </component>

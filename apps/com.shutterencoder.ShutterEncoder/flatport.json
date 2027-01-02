@@ -14,12 +14,20 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "compatible",
     "wayland": "xwayland-required",
     "sandbox": "disclosed",
     "disclosures": [
       "xwayland-required"
-    ]
+    ],
+    "tested": {
+      "version": "20.6",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

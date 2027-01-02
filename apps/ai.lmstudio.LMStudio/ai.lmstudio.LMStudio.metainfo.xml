@@ -217,10 +217,13 @@
     <lang>zh_CN</lang>
   </languages>
   <custom>
-    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::tier">silver</value>
     <value key="FlatPort::wayland">native</value>
     <value key="FlatPort::sandbox">disclosed</value>
     <value key="FlatPort::disclosures">proprietary-extra-data</value>
+    <value key="FlatPort::tested-version">0.4.32-3</value>
+    <value key="FlatPort::tested-arch">aarch64</value>
+    <value key="FlatPort::tested-date">2027-01-01</value>
     <value key="FlatPort::system-requirements">{"minimum":{"cpu":"64-bit x86 CPU with AVX2 or 64-bit ARM CPU","cpu_cores":4,"ram":"8 GB","ram_gb":8,"storage":"4 GB for app and small models","storage_gb":4},"recommended":{"cpu":"Multi-core x86_64 (AVX2) or ARM64 processor","cpu_cores":8,"ram":"16 GB or more","ram_gb":16,"gpu":"Vulkan, CUDA, or ROCm compatible GPU with 8+ GB VRAM","vram_gb":8,"storage":"20 GB+ SSD space for local GGUF models","storage_gb":20},"note":"Model memory requirements depend on parameter count and quantization. Larger models benefit from additional RAM and dedicated GPU VRAM."}</value>
   </custom>
 </component>

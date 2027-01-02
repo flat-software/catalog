@@ -12,12 +12,20 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "compatible",
     "wayland": "xwayland-required",
     "sandbox": "disclosed",
     "disclosures": [
       "xwayland-required"
-    ]
+    ],
+    "tested": {
+      "version": "11.3",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to launch right away with no separate .NET installation needed. Available for Intel, AMD, and ARM computers, stays up to date automatically, and only accesses the assemblies and folders you choose to open.",

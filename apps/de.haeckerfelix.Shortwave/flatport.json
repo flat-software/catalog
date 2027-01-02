@@ -12,12 +12,21 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "music-folder-access"
-    ]
+    ],
+    "tested": {
+      "version": "5.1.0",
+      "arch": [
+        "x86_64",
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "screenshots": [

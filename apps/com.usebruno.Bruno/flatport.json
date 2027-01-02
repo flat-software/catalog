@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "4.4.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from Bruno's open-source repository for both Intel/AMD and ARM Linux systems with Git bundled inside the app. Opens collections through the system file chooser so your personal folders stay private, with crisp Wayland scaling and isolated per-app secret encryption.",

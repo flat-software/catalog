@@ -14,10 +14,19 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "5.3.1",
+      "arch": [
+        "x86_64",
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built for Intel, AMD, and ARM computers with hardware GPU acceleration for Vulkan, OpenGL, and Cycles rendering plus crisp display scaling. Keeps your personal folders private, opens only the projects you pick, and updates automatically.",

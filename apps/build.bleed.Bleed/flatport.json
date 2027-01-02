@@ -11,10 +11,18 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "0.1.0-alpha.15",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to launch right after install on Intel, AMD, and ARM computers with hardware GPU acceleration, crisp scaling on modern displays, and automatic updates. Keeps your projects local and only accesses the files you choose to open.",

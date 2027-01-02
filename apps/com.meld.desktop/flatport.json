@@ -11,12 +11,20 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "music-folder-access"
-    ]
+    ],
+    "tested": {
+      "version": "1.1.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Ready to launch right after install with smooth scaling on modern displays. Runs on Intel, AMD, and ARM computers, stays up to date automatically, and keeps your account tokens and personal files private.",

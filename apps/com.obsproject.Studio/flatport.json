@@ -14,13 +14,22 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "direct-camera-v4l2",
       "videos-folder-access"
-    ]
+    ],
+    "tested": {
+      "version": "33.1.0",
+      "arch": [
+        "x86_64",
+        "aarch64"
+      ],
+      "date": "2027-01-01",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with native Wayland screen capture through PipeWire, hardware video encoding, and browser sources. Saves recordings to your Videos folder and accesses webcams directly while keeping the rest of your home directory private.",

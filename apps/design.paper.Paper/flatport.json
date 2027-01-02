@@ -11,12 +11,20 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
     "disclosures": [
       "proprietary-extra-data"
-    ]
+    ],
+    "tested": {
+      "version": "0.5.21",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Downloads the official Paper Desktop app during install for Intel, AMD, and ARM computers, with crisp scaling on modern displays, automatic updates, and private file access.",

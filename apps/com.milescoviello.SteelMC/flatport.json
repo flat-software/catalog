@@ -12,12 +12,20 @@
     "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
   },
   "validation": {
-    "badge": "pending",
+    "badge": "silver",
     "wayland": "native",
     "sandbox": "disclosed",
     "disclosures": [
       "gpu-hardware-access"
-    ]
+    ],
+    "tested": {
+      "version": "0.1.7",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern displays and direct hardware access for SteelSeries keyboards, mice, and headsets. Keeps your personal folders private and updates automatically.",

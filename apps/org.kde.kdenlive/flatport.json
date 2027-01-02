@@ -14,10 +14,18 @@
     "use_hostfs_mount": true
   },
   "validation": {
-    "badge": "pending",
+    "badge": "gold",
     "wayland": "native",
     "sandbox": "strict",
-    "disclosures": []
+    "disclosures": [],
+    "tested": {
+      "version": "26.12.0",
+      "arch": [
+        "aarch64"
+      ],
+      "date": "2027-01-02",
+      "environment": "wayland-hardware-verified"
+    }
   },
   "store": {
     "why_flatport": "Built from source on Flatport for Intel, AMD, and ARM computers with bundled FFmpeg, MLT, Frei0r, and Qt6 Wayland scaling. Hardware video acceleration works through DRI while a strict sandbox opens only the media and project files you select through system portals, without broad host filesystem access.",
