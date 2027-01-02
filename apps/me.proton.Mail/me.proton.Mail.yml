@@ -61,6 +61,7 @@ modules:
         XDG_CACHE_HOME: /run/build/proton-mail/flatpak-node/cache
         FLATPAK_ELECTRON_ZIP_DIR: /run/build/proton-mail/flatpak-node/cache/electron
         npm_config_nodedir: /usr/lib/sdk/node24
+        pnpm_config_manage_package_manager_versions: "false"
         SWC_NATIVE_BINDING_CACHE: /tmp/swc
         NODE_ENV: production
         RELEASE: production
