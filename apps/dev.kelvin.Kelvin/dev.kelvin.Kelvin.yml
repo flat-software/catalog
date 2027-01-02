@@ -62,7 +62,30 @@ modules:
         assert old in src, "Expected allowed() function in crates/app/src/update_notice.rs"
         p.write_text(src.replace(old, new, 1), encoding="utf-8")
         PY
-      - cargo build --release --offline --bin kelvin-app --bin kelvin
+      # Separate rune git-vendored crates into cargo/vendor-rune so rune's forked
+      # tiny-skia-path 0.11.4 never collides with crates.io tiny-skia-path 0.11.4
+      - |
+        mkdir -p cargo/vendor-rune
+        for d in accesskit_macos accesskit_windows parley_engine rune-highlights rune-motion rune-staging rune-taffy tiny-skia-path winit; do
+          mv "cargo/vendor/$d" "cargo/vendor-rune/$d"
+        done
+        cat > cargo/config.toml <<'EOF'
+        [source.vendored-sources]
+        directory = "cargo/vendor"
+
+        [source.vendored-rune]
+        directory = "cargo/vendor-rune"
+
+        [source.crates-io]
+        replace-with = "vendored-sources"
+
+        [source."https://github.com/anomalyco/rune"]
+        git = "https://github.com/anomalyco/rune"
+        rev = "eb5ae6c9f77b1a0051d8e1e5ee936ebea086bb90"
+        replace-with = "vendored-rune"
+        EOF
+        rm -f cargo/config
+      - cargo build --release --locked --offline --bin kelvin-app --bin kelvin
       - install -Dm755 target/release/kelvin-app /app/libexec/kelvin-app
       - install -Dm755 target/release/kelvin /app/libexec/kelvin
       - install -Dm755 kelvin.sh /app/bin/kelvin
