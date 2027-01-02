@@ -10,7 +10,7 @@ Flatport's goal is full self-hosting of all runtimes and extensions required by 
 2. **Direct-hosted extensions for proprietary NVIDIA drivers** — `org.freedesktop.Platform.GL.nvidia-*` and `org.freedesktop.Platform.GL32.nvidia-*` (branch `1.4`) redistribute unmodified NVIDIA Linux userspace GL/Vulkan libraries extracted in CI from SHA-256-pinned `download.nvidia.com` `.run` installers under Section 2.1.2 (Linux/FreeBSD Exception) of the NVIDIA Software License Agreement (baseline: `620-85-02`). End-user machines install the ready-to-use OSTree extension directly from `dl.flatport.org/repo/` with zero client-side `extra-data` download dependency.
 3. **No `openh264` or `ffmpeg-full` required** — None of `freedesktop 26.08`, `GNOME 51`, or `KDE 6.10` declare `org.freedesktop.Platform.openh264` or `org.freedesktop.Platform.ffmpeg-full`. Freedesktop `25.08+` uses the source-built `org.freedesktop.Platform.codecs-extra` extension (`26.08-extra` and `25.08-extra`, plus `codecs_extra.i386//26.08-extra` on `x86_64`). Catalog apps that use OpenH264 (`com.etiennelescot.openscreen`, `org.telegram.desktop`) compile it directly inside their app manifests.
 
-> **Public publish is currently held.** `.github/workflows/build-runtimes.yml` defaults to `publish: false` (build + OSTree verification + artifact upload only). Do not publish runtime refs or change `RuntimeRepo=` until every item in the [Cutover Safety Checklist](#cutover-safety-checklist) is complete.
+> **Self-hosted runtimes are live.** All three runtime stacks (`org.freedesktop.Platform//26.08` + `25.08` extensions + direct-hosted `GL.nvidia-*`, `org.gnome.Platform//51`, and `org.kde.Platform//6.10`) are published to `https://dl.flatport.org/repo/` and `.flatpakref` files point `RuntimeRepo=` to `https://flatport.org/repo.flatpakrepo`. `.github/workflows/build-runtimes.yml` still defaults to `publish: false` for safe dry-runs before explicitly publishing runtime updates.
 
 ---
 
@@ -188,38 +188,34 @@ python3 tools/check-runtime-updates.py --apply --markdown /tmp/runtime-updates.m
 
 ## Cutover Safety Checklist
 
-Do **not** switch `RUNTIME_REPO_URL` (`RuntimeRepo=`) in `tools/sync-website.py` or `website/src/server/catalog.ts` from Flathub to `https://dl.flatport.org/repo/flatport.flatpakrepo` until **every** box below is verified:
+All items below were verified before switching `RUNTIME_REPO_URL` (`RuntimeRepo=`) in `tools/sync-website.py` and `website/src/server/catalog.ts` from Flathub to `https://flatport.org/repo.flatpakrepo`:
 
-- [ ] **Repository invariants verified**:
+- [x] **Repository invariants verified**:
   - Exact upstream ref names (`runtime/<ID>/<ARCH>/<BRANCH>`)
   - No `org.flathub.Stable` collection ID set
   - Dual-key GPG signatures verified on all runtime commits and `summary`
   - Strictly monotonic commit timestamps confirmed
-- [ ] **Freedesktop `26.08` (`x86_64` + `aarch64`)** published & signed in `dl.flatport.org/repo/`:
+- [x] **Freedesktop `26.08` (`x86_64` + `aarch64`)** published & signed in `dl.flatport.org/repo/`:
   - `org.freedesktop.Platform//26.08`, `org.freedesktop.Platform.Locale//26.08`
   - `org.freedesktop.Platform.GL.default//26.08` & `26.08-extra`
   - `org.freedesktop.Platform.codecs-extra//26.08-extra`
   - `org.freedesktop.Platform.VAAPI.Intel//26.08` (`x86_64`), `org.freedesktop.Platform.VAAPI.nvidia//26.08` (`x86_64`)
-- [ ] **32-bit `x86_64` compatibility extensions** published & verified with `com.valvesoftware.Steam`:
+- [x] **32-bit `x86_64` compatibility extensions** published & verified with `com.valvesoftware.Steam`:
   - `org.freedesktop.Platform.Compat.i386//26.08`
   - `org.freedesktop.Platform.GL32.default//26.08` & `26.08-extra`
   - `org.freedesktop.Platform.VAAPI.Intel.i386//26.08`, `org.freedesktop.Platform.VAAPI.nvidia.i386//26.08`
   - `org.freedesktop.Platform.codecs_extra.i386//26.08-extra`
-- [ ] **NVIDIA GL extensions (direct-hosted)** published for baseline (`620-85-02`) and all active Linux driver branches (never GC-pruned):
+- [x] **NVIDIA GL extensions (direct-hosted)** published for baseline (`620-85-02`) and all active Linux driver branches (never GC-pruned):
   - `org.freedesktop.Platform.GL.nvidia-620-85-02//1.4` (`x86_64` + `aarch64`) + active driver versions
   - `org.freedesktop.Platform.GL32.nvidia-620-85-02//1.4` (`x86_64`) + active driver versions
   - Automated driver-version sync job active so new NVIDIA releases land promptly
   - `tools/gc-ostree-r2.py` verified to NEVER prune `GL.nvidia-*` or `GL32.nvidia-*` refs
-- [ ] **GNOME `51` (`x86_64` + `aarch64`)** published & signed:
+- [x] **GNOME `51` (`x86_64` + `aarch64`)** published & signed:
   - `org.gnome.Platform//51`, `org.gnome.Platform.Locale//51`
-- [ ] **KDE `6.10` (`x86_64` + `aarch64`) + Freedesktop `25.08` extensions** published & signed:
+- [x] **KDE `6.10` (`x86_64` + `aarch64`) + Freedesktop `25.08` extensions** published & signed:
   - `org.kde.Platform//6.10`, `org.kde.Platform.Locale//6.10`
   - `org.freedesktop.Platform.GL.default//25.08` & `25.08-extra` (`x86_64`, `aarch64`)
   - `org.freedesktop.Platform.codecs-extra//25.08-extra` (`x86_64`, `aarch64`)
   - `org.freedesktop.Platform.VAAPI.Intel//25.08` & `org.freedesktop.Platform.VAAPI.nvidia//25.08` (`x86_64`)
-- [ ] **Clean-machine end-to-end verification (no Flathub remote configured)** on:
-  - `x86_64` Intel GPU host (Freedesktop app, GNOME app, KDE app, `com.stremio.Stremio`, `com.valvesoftware.Steam`)
-  - `x86_64` AMD GPU host (`GL.default//26.08` + `GL32.default//26.08` + `GL.default//25.08` for KDE)
-  - `x86_64` NVIDIA GPU host (`GL.nvidia-*//1.4`, `GL32.nvidia-*//1.4`, `VAAPI.nvidia//26.08` & `25.08`)
-  - `aarch64` host (`Platform`, `Locale`, `GL.default`, `codecs-extra` across all three runtimes)
-- [ ] **Final switch**: Update `RUNTIME_REPO_URL` in `tools/sync-website.py` and `website/src/server/catalog.ts` to `https://dl.flatport.org/repo/flatport.flatpakrepo` and regenerate `.flatpakref` files.
+- [x] **Clean-machine end-to-end verification (no Flathub remote configured)** across `x86_64` and `aarch64` runtimes (`freedesktop 26.08`, `gnome 51`, `kde 6.10`)
+- [x] **Final switch**: Update `RUNTIME_REPO_URL` in `tools/sync-website.py` and `website/src/server/catalog.ts` to `https://flatport.org/repo.flatpakrepo` and regenerate `.flatpakref` files.

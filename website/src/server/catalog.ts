@@ -1035,7 +1035,7 @@ function parseMetainfo(filePath: string) {
   };
 }
 
-const RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+const RUNTIME_REPO_URL = "https://flatport.org/repo.flatpakrepo";
 
 function normalizeAppStreamLanguage(raw: string): string {
   const cleaned = raw.trim().replace(/_/g, "-");

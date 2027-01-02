@@ -30,7 +30,7 @@ SITE_ORIGIN = "https://flatport.org"
 def short_file_hash(file_path: Path) -> str:
     return hashlib.sha256(file_path.read_bytes()).hexdigest()[:10]
 REPO_URL = "https://dl.flatport.org/repo/"
-RUNTIME_REPO_URL = "https://dl.flathub.org/repo/flathub.flatpakrepo"
+RUNTIME_REPO_URL = "https://flatport.org/repo.flatpakrepo"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 TIER_INFO = {
