@@ -62,7 +62,7 @@ modules:
         assert old in src, "Expected allowed() function in crates/app/src/update_notice.rs"
         p.write_text(src.replace(old, new, 1), encoding="utf-8")
         PY
-      - cargo build --release --locked --offline --bin kelvin-app --bin kelvin
+      - cargo build --release --offline --bin kelvin-app --bin kelvin
       - install -Dm755 target/release/kelvin-app /app/libexec/kelvin-app
       - install -Dm755 target/release/kelvin /app/libexec/kelvin
       - install -Dm755 kelvin.sh /app/bin/kelvin
