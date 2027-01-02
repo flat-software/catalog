@@ -94,8 +94,8 @@ modules:
           version-query: .Releases | map(select(.CategoryName == "Stable")) | .[0].Version
           tag-query: '"proton-pass@" + (.Releases | map(select(.CategoryName == "Stable")) | .[0].Version)'
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.8.1.tgz
-        sha512: f1b0d9d2566509d8b6aef9c5ba5ec4620702ef329e5927bbeb2f09576a17a1b692f29f62f5de8f49fe8b80bb533347c8ed1f4e87878b09bbde5f2343326bd9fa
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.31.0.tgz
+        sha512: 15b5e3cc5c56c51c66360783e8cebf6081d0b80fb3dff872be53ea0afadf7bc68dd2f7a4bfe414a7b16bbad230a9dda2aa1392b995901c24ee95174257f433ea
         dest: pnpm-exe
         only-arches:
           - x86_64
@@ -105,8 +105,8 @@ modules:
           version-query: .version
           url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.8.1.tgz
-        sha512: ab8b3d6bd5f63b737d69e505a285b6e28acdaf1beedb4fa3c9550547945a9cf0aa38a28f06b82cda2cb0324041c75697924cdd593e78fe67f3f017bcb0995613
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.31.0.tgz
+        sha512: cec1d7bec4ea30373274e63a0c60f825e36a5890fbe0818f93e5287687d7080a814336b504a9dab66249828af2a8fe8cb299dce3e7087465d2972901e26c1b1e
         dest: pnpm-exe
         only-arches:
           - aarch64
