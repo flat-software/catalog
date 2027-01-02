@@ -26,10 +26,10 @@ modules:
       - install -Dm755 shatteredpixeldungeon.sh /app/bin/shatteredpixeldungeon
       - install -Dm644 com.shatteredpixel.shatteredpixeldungeon.desktop /app/share/applications/com.shatteredpixel.shatteredpixeldungeon.desktop
       - install -Dm644 com.shatteredpixel.shatteredpixeldungeon.metainfo.xml /app/share/metainfo/com.shatteredpixel.shatteredpixeldungeon.metainfo.xml
-      - install -Dm644 icons/icon64.png /app/share/icons/hicolor/64x64/apps/com.shatteredpixel.shatteredpixeldungeon.png
-      - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/com.shatteredpixel.shatteredpixeldungeon.png
-      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.shatteredpixel.shatteredpixeldungeon.png
-      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.shatteredpixel.shatteredpixeldungeon.png
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.shatteredpixel.shatteredpixeldungeon.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.shatteredpixel.shatteredpixeldungeon.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.shatteredpixel.shatteredpixeldungeon.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.shatteredpixel.shatteredpixeldungeon.png
     sources:
       - type: file
         url: https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v4.0.4/ShatteredPD-v4.0.4-Java.jar

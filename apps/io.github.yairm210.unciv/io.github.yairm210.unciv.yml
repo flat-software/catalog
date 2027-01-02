@@ -28,10 +28,10 @@ modules:
       - install -Dm755 unciv.sh /app/bin/unciv
       - install -Dm644 io.github.yairm210.unciv.desktop /app/share/applications/io.github.yairm210.unciv.desktop
       - install -Dm644 io.github.yairm210.unciv.metainfo.xml /app/share/metainfo/io.github.yairm210.unciv.metainfo.xml
-      - install -Dm644 icons/icon64.png /app/share/icons/hicolor/64x64/apps/io.github.yairm210.unciv.png
-      - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/io.github.yairm210.unciv.png
-      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.yairm210.unciv.png
-      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.yairm210.unciv.png
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/io.github.yairm210.unciv.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/io.github.yairm210.unciv.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/io.github.yairm210.unciv.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/io.github.yairm210.unciv.png
     sources:
       - type: file
         url: https://github.com/yairm210/Unciv/releases/download/5.0.12-patch1/Unciv.jar

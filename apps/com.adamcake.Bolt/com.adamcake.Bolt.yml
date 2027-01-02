@@ -174,7 +174,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p wine-staging
-      - tar xf wine-staging.tar.xz -C wine-staging --strip-components=1
+      - tar --no-same-owner -xf wine-staging.tar.xz -C wine-staging --strip-components=1
       - cp -r wine-staging/bin/* /app/bin/
       - cp -r wine-staging/lib/* /app/lib/
       - cp -r wine-staging/share/* /app/share/

@@ -5,12 +5,13 @@
     "append-path": "/usr/lib/sdk/rust-stable/bin"
   },
   "build-commands": [
-    "rustc --edition=2021 -C opt-level=s -C strip=symbols -o /app/bin/flatport-wayland-scale main.rs"
+    "rustc --edition=2021 -C opt-level=s -C strip=symbols -o flatport-wayland-scale flatport-wayland-scale.rs",
+    "install -Dm755 flatport-wayland-scale /app/bin/flatport-wayland-scale"
   ],
   "sources": [
     {
       "type": "file",
-      "path": "../flatport-wayland-scale/main.rs"
+      "path": "../flatport-wayland-scale/flatport-wayland-scale.rs"
     }
   ]
 }
