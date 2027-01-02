@@ -1,0 +1,82 @@
+name: Repo Drift Monitor
+
+on:
+  schedule:
+    # Run every 2 hours so failed or stuck OSTree publishes are caught quickly
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      grace_minutes:
+        description: "Grace window in minutes before reporting drift as stale"
+        required: false
+        default: "120"
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: repo-drift-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check git main vs live dl.flatport.org/repo/
+        id: drift
+        env:
+          GRACE_MINUTES: ${{ inputs.grace_minutes || '120' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          python3 tools/check-repo-drift.py \
+            --grace-minutes "$GRACE_MINUTES" \
+            --run-url "$RUN_URL" \
+            --out-md drift-report.md \
+            --out-json drift-report.json
+          RC=$?
+          set -e
+          cat drift-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+          if [ "$RC" -eq 2 ]; then
+            echo "::error::Failed to query live OSTree repository metadata."
+            exit 2
+          fi
+
+      - name: Open, update, or close drift alert issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRIFT_RC: ${{ steps.drift.outputs.exit_code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ISSUE_TITLE="Repo Drift Alert: git main ahead of dl.flatport.org"
+          LABEL="drift-alert"
+
+          gh label create "$LABEL" --color "D93F0B" --description "Git main is ahead of the published OSTree repository" --force >/dev/null 2>&1 || true
+
+          EXISTING="$(gh issue list --state open --label "$LABEL" --json number,title --jq ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1)"
+
+          if [ "$DRIFT_RC" = "1" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --body-file drift-report.md
+              echo "Updated existing drift alert issue #$EXISTING"
+            else
+              gh issue create --title "$ISSUE_TITLE" --label "$LABEL" --body-file drift-report.md
+              echo "Opened new drift alert issue"
+            fi
+            exit 1
+          else
+            if [ -n "$EXISTING" ]; then
+              gh issue close "$EXISTING" --comment "Resolved: all catalog apps in \`main\` older than the grace window now match live \`dl.flatport.org/repo/\` ($RUN_URL)."
+              echo "Closed resolved drift alert issue #$EXISTING"
+            else
+              echo "No stale drift detected."
+            fi
+          fi

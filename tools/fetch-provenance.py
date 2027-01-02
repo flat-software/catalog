@@ -528,6 +528,7 @@ def _decode_ostree_filez(raw: bytes, filename: str) -> bytes:
 def fetch_live_appstream_versions(
     repo_base_url: str,
     timeout: float,
+    known_app_ids: set[str] | None = None,
 ) -> tuple[dict[str, dict[str, str]], str | None]:
     """Read authoritative published app versions directly from live OSTree `appstream2/{arch}`."""
     base = repo_base_url.rstrip("/")
@@ -595,7 +596,10 @@ def fetch_live_appstream_versions(
             cid = (comp.findtext("id") or "").strip()
             if not cid:
                 continue
-            if cid.endswith(".desktop"):
+            if known_app_ids is not None:
+                if cid not in known_app_ids and cid.endswith(".desktop") and cid[:-8] in known_app_ids:
+                    cid = cid[:-8]
+            elif cid.endswith(".desktop.desktop"):
                 cid = cid[:-8]
             arch_components += 1
             rel = comp.find("./releases/release")
@@ -858,7 +862,11 @@ def main() -> int:
                 if inst_sz is not None or dl_sz is not None:
                     sized_reports += 1
 
-    published_versions, appstream_err = fetch_live_appstream_versions(args.repo_base_url, timeout=args.timeout)
+    published_versions, appstream_err = fetch_live_appstream_versions(
+        args.repo_base_url,
+        timeout=args.timeout,
+        known_app_ids=set(published_apps),
+    )
     if appstream_err is not None or not published_versions:
         print(
             f"ERROR: {appstream_err or 'Empty published_versions from live appstream2'}; aborting without overwriting output.",
