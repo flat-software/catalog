@@ -1,0 +1,63 @@
+app-id: com.singularity6.Palia
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: palia
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: palia
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 palia-launcher.sh /app/bin/palia
+      - install -Dm644 com.singularity6.Palia.desktop /app/share/applications/com.singularity6.Palia.desktop
+      - install -Dm644 com.singularity6.Palia.metainfo.xml /app/share/metainfo/com.singularity6.Palia.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.singularity6.Palia.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.singularity6.Palia.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.singularity6.Palia.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.singularity6.Palia.png
+    sources:
+      - type: extra-data
+        filename: PaliaInstaller.exe
+        only-arches:
+          - x86_64
+        url: https://update.palia.com/launcher/PaliaInstaller.exe
+        sha256: a78fab23b2c6be29fafc7ec3221c9db309eda0574688fc69f226d291aec96a3c
+        size: 17088408
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: palia-launcher.sh
+      - type: file
+        path: com.singularity6.Palia.desktop
+      - type: file
+        path: com.singularity6.Palia.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

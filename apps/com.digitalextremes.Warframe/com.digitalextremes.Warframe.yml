@@ -1,0 +1,63 @@
+app-id: com.digitalextremes.Warframe
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: warframe
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: warframe
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 warframe-launcher.sh /app/bin/warframe
+      - install -Dm644 com.digitalextremes.Warframe.desktop /app/share/applications/com.digitalextremes.Warframe.desktop
+      - install -Dm644 com.digitalextremes.Warframe.metainfo.xml /app/share/metainfo/com.digitalextremes.Warframe.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.digitalextremes.Warframe.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.digitalextremes.Warframe.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.digitalextremes.Warframe.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.digitalextremes.Warframe.png
+    sources:
+      - type: extra-data
+        filename: Warframe.msi
+        only-arches:
+          - x86_64
+        url: https://content.warframe.com/dl/Warframe.msi
+        sha256: a89d4ee10741dce84144d35d59f2454893e1169b5a951e7246a10bdec14c942a
+        size: 111427584
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: warframe-launcher.sh
+      - type: file
+        path: com.digitalextremes.Warframe.desktop
+      - type: file
+        path: com.digitalextremes.Warframe.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

@@ -1,0 +1,69 @@
+app-id: com.ccpgames.EVEOnline
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: eve-online
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: eve-online
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 eve-launcher.sh /app/bin/eve-online
+      - install -Dm644 com.ccpgames.EVEOnline.desktop /app/share/applications/com.ccpgames.EVEOnline.desktop
+      - install -Dm644 com.ccpgames.EVEOnline.metainfo.xml /app/share/metainfo/com.ccpgames.EVEOnline.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.ccpgames.EVEOnline.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.ccpgames.EVEOnline.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.ccpgames.EVEOnline.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.ccpgames.EVEOnline.png
+    sources:
+      - type: extra-data
+        filename: eve-online-Setup.exe
+        only-arches:
+          - x86_64
+        url: https://launcher.ccpgames.com/eve-online/release/win32/x64/eve-online-1.17.14+Setup.exe
+        sha256: 295ab8f302ee622436807a1a0bc8e4cba7081c1a3ce9d1c07492367f6e475179
+        size: 230957232
+        x-checker-data:
+          type: html
+          url: https://launcher.ccpgames.com/eve-online/release/win32/x64/RELEASES
+          version-pattern: eve-online-([\d.]+)-full\.nupkg
+          url-template: https://launcher.ccpgames.com/eve-online/release/win32/x64/eve-online-$version+Setup.exe
+          is-main-source: true
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: eve-launcher.sh
+      - type: file
+        path: com.ccpgames.EVEOnline.desktop
+      - type: file
+        path: com.ccpgames.EVEOnline.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

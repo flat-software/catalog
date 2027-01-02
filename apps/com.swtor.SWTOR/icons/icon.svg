@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <!-- Warm obsidian-bronze galactic tile (elevated cleanly off #000000 for dark mode) -->
+    <linearGradient id="swtor-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#331E15"/>
+      <stop offset="55%" stop-color="#22130D"/>
+      <stop offset="100%" stop-color="#190E0A"/>
+    </linearGradient>
+    <radialGradient id="swtor-disc" cx="460" cy="430" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#753418"/>
+      <stop offset="55%" stop-color="#4A1F0E"/>
+      <stop offset="100%" stop-color="#291108"/>
+    </radialGradient>
+    <!-- Brushed metallic gold gradients -->
+    <linearGradient id="swtor-gold-ring" x1="220" y1="190" x2="800" y2="830" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="28%" stop-color="#F2B844"/>
+      <stop offset="62%" stop-color="#C97F1C"/>
+      <stop offset="85%" stop-color="#F4C553"/>
+      <stop offset="100%" stop-color="#9A5910"/>
+    </linearGradient>
+    <linearGradient id="swtor-gold-emblem" x1="280" y1="220" x2="760" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEC9E"/>
+      <stop offset="35%" stop-color="#F5BA42"/>
+      <stop offset="72%" stop-color="#D7891E"/>
+      <stop offset="100%" stop-color="#AA6212"/>
+    </linearGradient>
+    <linearGradient id="swtor-gold-bevel" x1="512" y1="200" x2="512" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6C4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#6B3708" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed warm obsidian-bronze tile -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#swtor-bg)"/>
+
+    <!-- 2. Official SWTOR Split Galactic Republic / Sith Empire Medallion (r=314, ~61% canvas) -->
+    <!-- Inner textured-bronze medallion disc -->
+    <circle cx="512" cy="512" r="300" fill="url(#swtor-disc)"/>
+    <!-- Subtle inner shadow ring -->
+    <circle cx="512" cy="512" r="288" fill="none" stroke="#180A04" stroke-width="14" stroke-opacity="0.55"/>
+
+    <!-- Outer metallic gold double-bezel ring -->
+    <circle cx="512" cy="512" r="304" fill="none" stroke="url(#swtor-gold-ring)" stroke-width="24"/>
+    <circle cx="512" cy="512" r="292" fill="none" stroke="#6E3B0C" stroke-width="4" stroke-opacity="0.8"/>
+    <circle cx="512" cy="512" r="315" fill="none" stroke="#FFF4BE" stroke-width="3" stroke-opacity="0.45"/>
+
+    <!-- Left Half: Galactic Republic Winged Crest -->
+    <!-- Outer sweeping tall crescent wing -->
+    <path d="M416 268
+             C326 304 268 388 268 486
+             C268 584 316 672 396 716
+             C418 728 438 734 456 734
+             L456 696
+             C402 688 358 648 338 594
+             C364 624 398 644 434 646
+             C416 618 408 588 408 552
+             C372 562 332 544 312 508
+             C346 516 382 502 406 472
+             C374 446 356 404 358 356
+             C360 318 382 288 416 268 Z"
+          fill="url(#swtor-gold-emblem)" stroke="#5E2D08" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Inner Republic central spear & crown prongs -->
+    <path d="M494 344
+             C468 362 454 394 454 430
+             C454 468 468 498 474 528
+             C480 562 480 618 476 690
+             C454 676 426 670 398 674
+             C430 698 452 728 466 764
+             L496 764
+             L496 428
+             L474 416
+             L496 406
+             L476 394
+             L496 384
+             Z"
+          fill="url(#swtor-gold-emblem)" stroke="#5E2D08" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Republic inner crown accent removed to keep notched spear razor-clean -->
+
+    <!-- Right Half: Sith Empire Angular Hex-Spoke Crest -->
+    <path d="M526 244
+             L608 292
+             L594 318
+             L552 294
+             L548 414
+             L604 446
+             L692 396
+             L658 376
+             L672 350
+             L758 400
+             L758 498
+             L730 498
+             L730 444
+             L624 504
+             L624 520
+             L730 580
+             L730 526
+             L758 526
+             L758 624
+             L672 674
+             L658 648
+             L692 628
+             L604 578
+             L548 610
+             L552 730
+             L594 706
+             L608 732
+             L526 780
+             Z"
+          fill="url(#swtor-gold-emblem)" stroke="#5E2D08" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Crisp subtle specular highlight line along Sith vertical spine -->
+    <line x1="534" y1="262" x2="534" y2="762" stroke="url(#swtor-gold-bevel)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

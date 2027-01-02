@@ -1,0 +1,152 @@
+{
+  "id": "com.hoyoverse.ZenlessZoneZero",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.hoyoverse.ZenlessZoneZero.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official HoYoPlay launcher during install, verifies its digital fingerprint, and runs unmodified with hardware GPU acceleration while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Installation den offiziellen HoYoPlay-Launcher herunter, prüft seinen digitalen Fingerabdruck und läuft unverändert mit Hardware-Grafikbeschleunigung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el lanzador oficial HoYoPlay al instalar, verifica su huella digital y se ejecuta sin modificaciones con aceleración gráfica por hardware manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge le lanceur officiel HoYoPlay lors de l'installation, vérifie son empreinte numérique et s'exécute sans modification avec accélération graphique matérielle tout en gardant vos dossiers personnels privés.",
+      "ja": "インストール時に公式 HoYoPlay ランチャーを取得して署名を検証し、改変なしでハードウェア GPU アクセラレーションに対応しながら個人フォルダを保護します。",
+      "ko": "설치 시 공식 HoYoPlay 런처를 다운로드해 디지털 지문을 검증하며, 원본 그대로 하드웨어 GPU 가속을 지원하고 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "安装时自动获取官方 HoYoPlay 启动器并校验数字指纹，无需任何修改即可提供硬件 GPU 加速，同时保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "in-app-purchases",
+      "free_tier": true,
+      "headline": {
+        "amount": "$4.99",
+        "period": "from-month"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "Full urban action RPG story, Hollow combat modes, and seasonal events.",
+          "summary_i18n": {
+            "de": "Komplette Urban-Action-RPG-Story, Höhlen-Kampfmodi und saisonale Events.",
+            "es": "Historia completa de RPG de acción urbano, modos de combate en Cavidades y eventos.",
+            "fr": "Histoire complète de RPG d'action urbain, combats en Néantres et événements saisonniers.",
+            "ja": "ストーリー、ホロウ戦闘コンテンツ、季節イベントまで基本プレイ無料で体験。",
+            "ko": "메인 스토리, 공동 전투 모드 및 시즌 이벤트 전체 무료 제공.",
+            "zh-Hans": "免费畅玩完整都市动作 RPG 剧情、空洞战斗玩法与版本活动。"
+          }
+        },
+        {
+          "name": "Inter-Knot Membership",
+          "amount": "$4.99",
+          "period": "month",
+          "summary": "Daily Polychrome rewards delivered over 30 days.",
+          "summary_i18n": {
+            "de": "Tägliche Polychrom-Belohnungen über 30 Tage hinweg.",
+            "es": "Recompensas diarias de Películas durante 30 días.",
+            "fr": "Récompenses quotidiennes de Polychromes pendant 30 jours.",
+            "ja": "30日間にわたり毎日ポリクロームを受け取れる月額パス。",
+            "ko": "30일 동안 매일 폴리크롬 보상을 지급하는 월간 혜택.",
+            "zh-Hans": "连续 30 天每日领取菲林奖励的绳网会员。"
+          },
+          "prices": {
+            "USD": "$4.99",
+            "EUR": "€4.99",
+            "GBP": "£4.99",
+            "JPY": "¥610",
+            "KRW": "₩5,900",
+            "CNY": "¥30"
+          }
+        },
+        {
+          "name": "New Eridu City Fund",
+          "amount": "$9.99",
+          "period": "one-time",
+          "summary": "Seasonal Growth Plan Battle Pass rewards; optional Monochrome packs from $0.99.",
+          "summary_i18n": {
+            "de": "Saisonale Battle-Pass-Belohnungen; optionale Monochrom-Pakete ab 0,99 $.",
+            "es": "Recompensas de Pase de Batalla de temporada; paquetes de Monocromos desde $0,99.",
+            "fr": "Récompenses du Passe de bataille saisonnier ; packs de Monochromes dès 0,99 $.",
+            "ja": "シーズンバトルパス報酬（モノクロームパックは$0.99から任意購入）。",
+            "ko": "시즌 성장 플랜 패스 보상(모노크롬 팩 $0.99부터 선택 구매).",
+            "zh-Hans": "解锁当期丽都城募成长计划奖励；另提供 $0.99 起的可选菲林底片礼包。"
+          },
+          "prices": {
+            "USD": "$9.99",
+            "EUR": "€9.99",
+            "GBP": "£9.99",
+            "JPY": "¥1,220",
+            "KRW": "₩12,000",
+            "CNY": "¥68"
+          }
+        }
+      ],
+      "url": "https://zenless.hoyoverse.com/en-us/main"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "7th Gen Intel Core i5 / AMD Ryzen 5",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Vulkan 1.3 GPU (GTX 970 / RX 570)",
+        "vram_gb": 4,
+        "vulkan": "1.3",
+        "storage": "75 GB",
+        "storage_gb": 75
+      },
+      "recommended": {
+        "cpu": "10th Gen Intel Core i7 / AMD Ryzen 5 5600",
+        "cpu_cores": 6,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 6 GB VRAM (GTX 1660 / RX 5600 XT)",
+        "vram_gb": 6,
+        "vulkan": "1.3",
+        "storage": "90 GB SSD (with update headroom)",
+        "storage_gb": 90
+      },
+      "note": "Broadband internet, Vulkan 1.3 driver, and SSD strongly recommended; install size grows with updates and voice packs.",
+      "note_i18n": {
+        "de": "Breitband-Internet, Vulkan-1.3-Treiber und SSD dringend empfohlen; der Speicherbedarf wächst mit Updates und Sprachpaketen.",
+        "es": "Se recomienda internet de banda ancha, controlador Vulkan 1.3 y SSD; el tamaño aumenta con actualizaciones y paquetes de voz.",
+        "fr": "Connexion haut débit, pilote Vulkan 1.3 et SSD vivement recommandés ; l'espace disque augmente avec les mises à jour et packs de voix.",
+        "ja": "ブロードバンド接続、Vulkan 1.3 ドライバー、SSD を強く推奨します。アップデートやボイスパックにより容量が増加します。",
+        "ko": "초고속 인터넷, Vulkan 1.3 드라이버 및 SSD를 강력히 권장하며, 업데이트와 음성 팩에 따라 용량이 늘어납니다.",
+        "zh-Hans": "强烈建议使用宽带网络、Vulkan 1.3 驱动和 SSD；随着版本更新与语音包增加，占用空间会继续扩大。"
+      }
+    },
+    "keywords": [
+      "zzz",
+      "zenless",
+      "hoyoverse",
+      "hoyoplay",
+      "action rpg",
+      "anime",
+      "hack and slash",
+      "gacha",
+      "urban fantasy",
+      "free to play"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+app-id: com.hoyoverse.ZenlessZoneZero
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: zenless-zone-zero
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: zenless-zone-zero
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 zzz-launcher.sh /app/bin/zenless-zone-zero
+      - install -Dm644 com.hoyoverse.ZenlessZoneZero.desktop /app/share/applications/com.hoyoverse.ZenlessZoneZero.desktop
+      - install -Dm644 com.hoyoverse.ZenlessZoneZero.metainfo.xml /app/share/metainfo/com.hoyoverse.ZenlessZoneZero.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.hoyoverse.ZenlessZoneZero.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.hoyoverse.ZenlessZoneZero.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.hoyoverse.ZenlessZoneZero.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.hoyoverse.ZenlessZoneZero.png
+    sources:
+      - type: extra-data
+        filename: ZenlessZoneZeroSetup.exe
+        only-arches:
+          - x86_64
+        url: https://download-porter.hoyoverse.com/download-porter/2026/11/12/ZenlessZoneZero_setup_202610281225.exe
+        sha256: 79b64723c0eb008b307320b3311129baa82108acefd1f2b7fa518d043b34629a
+        size: 218453400
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: zzz-launcher.sh
+      - type: file
+        path: com.hoyoverse.ZenlessZoneZero.desktop
+      - type: file
+        path: com.hoyoverse.ZenlessZoneZero.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <!-- Elevated urban slate-graphite gradient so tile separates cleanly on dark surfaces (#18191f) -->
+    <linearGradient id="zzz-bg" x1="160" y1="72" x2="864" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#353B48"/>
+      <stop offset="52%" stop-color="#252A35"/>
+      <stop offset="100%" stop-color="#1C2029"/>
+    </linearGradient>
+    <!-- Signature Zenless Zone Zero electric acid-lime gradient -->
+    <linearGradient id="zzz-lime" x1="220" y1="220" x2="780" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEFF38"/>
+      <stop offset="55%" stop-color="#D2F800"/>
+      <stop offset="100%" stop-color="#B0E200"/>
+    </linearGradient>
+    <!-- Kinetic urban orange accent -->
+    <linearGradient id="zzz-orange" x1="180" y1="760" x2="840" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5500"/>
+      <stop offset="100%" stop-color="#FF8C1A"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Full-bleed opaque tile background -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#zzz-bg)"/>
+
+    <!-- Subtle kinetic street-tech diagonal speed stripes in background -->
+    <polygon points="72,690 690,72 785,72 72,785" fill="#FFFFFF" fill-opacity="0.04"/>
+    <polygon points="240,952 952,240 952,315 315,952" fill="#D2F800" fill-opacity="0.05"/>
+
+    <!-- Iconic Zenless Zone Zero interlocking triple-Z monogram (optically centered inside 96..928 safe zone) -->
+    <g transform="translate(512 512) scale(0.92) rotate(-8) translate(-512 -512)">
+      <!-- Glowing neon-orange kinetic slash behind the interlocking ZZZ monogram -->
+      <polygon points="214,680 792,276 822,316 244,720" fill="url(#zzz-orange)" fill-opacity="0.95"/>
+
+      <!-- Upper-left bold Z (electric acid-lime) -->
+      <path d="M256 276 L516 276 L496 340 L378 340 L318 456 L458 456 L438 518 L224 518 L244 456 L354 340 L236 340 Z"
+            fill="url(#zzz-lime)"/>
+
+      <!-- Primary tall center diagonal Z spanning full height (crisp pure white) -->
+      <path d="M362 246 L686 246 L664 316 L438 696 L658 696 L636 766 L312 766 L334 696 L560 316 L340 316 Z"
+            fill="#FFFFFF"/>
+
+      <!-- Lower-right bold Z (electric acid-lime) -->
+      <path d="M566 496 L792 496 L772 558 L662 674 L782 674 L762 738 L502 738 L522 674 L638 558 L546 558 Z"
+            fill="url(#zzz-lime)"/>
+
+      <!-- Crisp dark cutout notches separating the interlocking strokes -->
+      <polygon points="348,316 552,316 544,332 340,332" fill="#1C2029" fill-opacity="0.3"/>
+      <polygon points="462,680 656,680 648,696 454,696" fill="#1C2029" fill-opacity="0.3"/>
+    </g>
+
+    <!-- Subtle inner highlight border on outer tile edge -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="6"/>
+  </g>
+</svg>

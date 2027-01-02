@@ -1,0 +1,64 @@
+app-id: com.grindinggear.PathOfExile
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: path-of-exile
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --device=input
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: path-of-exile
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 poe-launcher.sh /app/bin/path-of-exile
+      - install -Dm644 com.grindinggear.PathOfExile.desktop /app/share/applications/com.grindinggear.PathOfExile.desktop
+      - install -Dm644 com.grindinggear.PathOfExile.metainfo.xml /app/share/metainfo/com.grindinggear.PathOfExile.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.grindinggear.PathOfExile.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.grindinggear.PathOfExile.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.grindinggear.PathOfExile.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.grindinggear.PathOfExile.png
+    sources:
+      - type: extra-data
+        filename: PathOfExileInstaller.exe
+        only-arches:
+          - x86_64
+        url: https://web.poecdn.com/protected/downloads/PathOfExileInstaller.exe?key=lpKVe-ZJOqVrur8612s8gg
+        sha256: 7b5ba09a5e3bd1c0cd06760f7c89c715e1735ab4189e9c55588050531014d0e2
+        size: 28109008
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: poe-launcher.sh
+      - type: file
+        path: com.grindinggear.PathOfExile.desktop
+      - type: file
+        path: com.grindinggear.PathOfExile.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

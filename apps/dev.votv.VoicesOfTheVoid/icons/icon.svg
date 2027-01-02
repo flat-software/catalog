@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="votv-sky" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272D50"/>
+      <stop offset="52%" stop-color="#19203A"/>
+      <stop offset="100%" stop-color="#111A28"/>
+    </linearGradient>
+    <radialGradient id="votv-beacon-glow" cx="352" cy="276" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF453A" stop-opacity="0.92"/>
+      <stop offset="22%" stop-color="#FF3B30" stop-opacity="0.52"/>
+      <stop offset="58%" stop-color="#D92027" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D92027" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="votv-dish-face" x1="360" y1="310" x2="720" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F6FC"/>
+      <stop offset="55%" stop-color="#C8D6E8"/>
+      <stop offset="100%" stop-color="#8FA4BE"/>
+    </linearGradient>
+    <linearGradient id="votv-dish-back" x1="420" y1="440" x2="680" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#768DA8"/>
+      <stop offset="100%" stop-color="#3E5168"/>
+    </linearGradient>
+    <linearGradient id="votv-tower" x1="520" y1="590" x2="620" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAC9DC"/>
+      <stop offset="50%" stop-color="#7D91AA"/>
+      <stop offset="100%" stop-color="#4A5C72"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Deep alpine starlit night sky tile (72..952) -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#votv-sky)"/>
+
+    <!-- Starfield -->
+    <circle cx="196" cy="214" r="3.2" fill="#E6EEFF" fill-opacity="0.72"/>
+    <circle cx="272" cy="168" r="2.2" fill="#E6EEFF" fill-opacity="0.58"/>
+    <circle cx="486" cy="164" r="2.8" fill="#E6EEFF" fill-opacity="0.65"/>
+    <circle cx="620" cy="194" r="3.4" fill="#FFFFFF" fill-opacity="0.75"/>
+    <circle cx="748" cy="176" r="2.5" fill="#E6EEFF" fill-opacity="0.6"/>
+    <circle cx="826" cy="252" r="3" fill="#E6EEFF" fill-opacity="0.68"/>
+    <circle cx="792" cy="340" r="2.2" fill="#E6EEFF" fill-opacity="0.52"/>
+    <circle cx="212" cy="382" r="2.4" fill="#E6EEFF" fill-opacity="0.5"/>
+    <circle cx="164" cy="480" r="2.8" fill="#E6EEFF" fill-opacity="0.48"/>
+    <circle cx="848" cy="472" r="2.5" fill="#E6EEFF" fill-opacity="0.45"/>
+    <circle cx="546" cy="242" r="2" fill="#E6EEFF" fill-opacity="0.46"/>
+
+    <!-- Subtle mountain ridge silhouette -->
+    <path d="M72 790 L210 706 L342 752 L488 688 L644 748 L802 694 L952 762 L952 952 L72 952 Z" fill="#13212E"/>
+    <!-- Alpine pine forest foreground silhouette -->
+    <path d="M72 820 L114 762 L152 820 L186 756 L226 822 L262 766 L300 826 L342 770 L382 832 L430 784 L474 842 L680 842 L722 772 L764 828 L804 762 L846 822 L886 756 L928 818 L952 792 L952 952 L72 952 Z" fill="#0B161F"/>
+
+    <!-- Red beacon atmospheric glow & faint signal wave arcs -->
+    <circle cx="352" cy="276" r="240" fill="url(#votv-beacon-glow)"/>
+    <path d="M262 346 A114 114 0 0 1 422 186" fill="none" stroke="#FF6961" stroke-opacity="0.42" stroke-width="6" stroke-linecap="round"/>
+    <path d="M214 384 A174 174 0 0 1 460 138" fill="none" stroke="#FF6961" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Radio telescope base & pedestal tower -->
+    <path d="M474 848 L510 662 L632 662 L668 848 Z" fill="url(#votv-tower)"/>
+    <rect x="498" y="618" width="146" height="52" rx="10" fill="#637892"/>
+    <rect x="454" y="838" width="234" height="32" rx="8" fill="#3D4E63"/>
+    <!-- Tower structural ribs -->
+    <line x1="518" y1="696" x2="624" y2="696" stroke="#2D3C4E" stroke-width="7"/>
+    <line x1="504" y1="760" x2="638" y2="760" stroke="#2D3C4E" stroke-width="7"/>
+    <line x1="528" y1="696" x2="616" y2="760" stroke="#2D3C4E" stroke-width="6"/>
+    <line x1="614" y1="696" x2="526" y2="760" stroke="#2D3C4E" stroke-width="6"/>
+
+    <!-- Parabolic dish exterior shell (tilted toward upper-left sky) -->
+    <g transform="rotate(-38 538 492)">
+      <!-- Dish underside bowl -->
+      <path d="M268 486 C296 636 410 676 538 676 C666 676 780 636 808 486 Z" fill="url(#votv-dish-back)"/>
+      <!-- Dish mounting cradle -->
+      <rect x="486" y="644" width="104" height="56" rx="12" fill="#4C5F76"/>
+      <!-- Dish interior reflective parabolic face -->
+      <ellipse cx="538" cy="486" rx="272" ry="76" fill="url(#votv-dish-face)"/>
+      <!-- Subtle parabolic panel grid rings -->
+      <ellipse cx="538" cy="486" rx="186" ry="50" fill="none" stroke="#8FA5BF" stroke-width="4" stroke-opacity="0.7"/>
+      <ellipse cx="538" cy="486" rx="98" ry="26" fill="none" stroke="#8FA5BF" stroke-width="4" stroke-opacity="0.7"/>
+      <!-- Rim highlight -->
+      <ellipse cx="538" cy="486" rx="272" ry="76" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.75"/>
+      <!-- Central receiver hub -->
+      <ellipse cx="538" cy="486" rx="28" ry="11" fill="#4B6078"/>
+    </g>
+
+    <!-- Tripod feedhorn support struts from dish rim to beacon at (352, 276) -->
+    <line x1="330" y1="600" x2="352" y2="276" stroke="#CBD8E8" stroke-width="13" stroke-linecap="round"/>
+    <line x1="726" y1="316" x2="352" y2="276" stroke="#CBD8E8" stroke-width="13" stroke-linecap="round"/>
+    <line x1="528" y1="484" x2="352" y2="276" stroke="#8EA4BE" stroke-width="11" stroke-linecap="round"/>
+
+    <!-- Feed horn housing & glowing crimson beacon -->
+    <circle cx="352" cy="276" r="30" fill="#FF3B30"/>
+    <circle cx="352" cy="276" r="19" fill="#FF8A80"/>
+    <circle cx="352" cy="276" r="10" fill="#FFF3F2"/>
+  </g>
+</svg>

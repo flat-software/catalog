@@ -1,0 +1,86 @@
+{
+  "id": "dev.votv.VoicesOfTheVoid",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "dev.votv.VoicesOfTheVoid.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads and unpacks the official build automatically during install, verifies its digital fingerprint, and runs completely offline with hardware GPU acceleration while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt den offiziellen Build bei der Installation automatisch herunter, entpackt ihn, prüft seinen digitalen Fingerabdruck und läuft komplett offline mit Hardware-Grafikbeschleunigung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga y descomprime automáticamente la versión oficial al instalar, verifica su huella digital y funciona totalmente sin conexión con aceleración gráfica por hardware manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge et extrait automatiquement la version officielle lors de l'installation, vérifie son empreinte numérique et fonctionne entièrement hors ligne avec accélération graphique matérielle tout en protégeant vos dossiers personnels.",
+      "ja": "インストール時に公式ビルドを自動で取得・展開し署名を検証します。ハードウェア GPU アクセラレーションに対応し、個人フォルダを保護しながら完全オフラインで遊べます。",
+      "ko": "설치 과정에서 공식 빌드를 자동으로 다운로드해 압축을 풀고 디지털 지문을 검증하며, 개인 폴더를 안전하게 보호하면서 하드웨어 GPU 가속으로 완전 오프라인 실행됩니다.",
+      "zh-Hans": "安装时自动获取并解压官方版本、校验数字指纹，在保护个人文件夹隐私的同时提供硬件 GPU 加速，全程支持完全离线游玩。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Quad-core CPU (Intel Core i5 / AMD Ryzen 3)",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Vulkan 1.3 GPU, 2 GB+ VRAM (GTX 960 / RX 470)",
+        "vram_gb": 2,
+        "vulkan": "1.3",
+        "storage": "6 GB",
+        "storage_gb": 6
+      },
+      "recommended": {
+        "cpu": "Modern quad-core+ (Intel Core i5 / AMD Ryzen 5)",
+        "cpu_cores": 4,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 4 GB+ VRAM (GTX 1060 / RX 580)",
+        "vram_gb": 4,
+        "vulkan": "1.3",
+        "storage": "8 GB SSD",
+        "storage_gb": 8
+      },
+      "note": "Runs completely offline with no internet connection required; lowering Volumetric Light in settings improves performance on older GPUs.",
+      "note_i18n": {
+        "de": "Läuft komplett offline ohne Internetverbindung; das Reduzieren von Volumetric Light in den Einstellungen verbessert die Leistung auf älteren GPUs.",
+        "es": "Funciona totalmente sin conexión a internet; reducir la luz volumétrica en los ajustes mejora el rendimiento en GPU antiguas.",
+        "fr": "Fonctionne entièrement hors ligne sans connexion Internet ; réduire la lumière volumétrique dans les paramètres améliore les performances sur les GPU anciens.",
+        "ja": "インターネット接続不要の完全オフラインで動作します。古い GPU では設定の Volumetric Light を下げると快適になります。",
+        "ko": "인터넷 연결 없이 완전 오프라인으로 실행됩니다. 구형 GPU에서는 설정에서 Volumetric Light 옵션을 낮추면 성능이 향상됩니다.",
+        "zh-Hans": "无需联网即可完全离线游玩；在较旧显卡上调低设置中的体积光（Volumetric Light）选项可显著提升帧率。"
+      }
+    },
+    "keywords": [
+      "voices of the void",
+      "votv",
+      "horror",
+      "sci-fi",
+      "simulation",
+      "space",
+      "signals",
+      "observatory",
+      "mystery",
+      "sandbox",
+      "singleplayer",
+      "offline"
+    ]
+  }
+}

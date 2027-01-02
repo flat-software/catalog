@@ -1,0 +1,147 @@
+{
+  "id": "com.swtor.SWTOR",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.swtor.SWTOR.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official Broadsword installer during setup, checks its digital fingerprint, and runs with built-in hardware GPU acceleration while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Einrichtung den offiziellen Broadsword-Installer herunter, prüft seinen digitalen Fingerabdruck und läuft mit Hardware-Grafikbeschleunigung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el instalador oficial de Broadsword durante la instalación, verifica su huella digital y se ejecuta con aceleración gráfica por hardware manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge l'installeur officiel de Broadsword lors de la configuration, vérifie son empreinte numérique et s'exécute avec accélération graphique matérielle tout en gardant vos dossiers personnels privés.",
+      "ja": "セットアップ時に公式 Broadsword インストーラーを取得してデジタル指紋を検証し、ハードウェア GPU アクセラレーションを有効にしたまま個人フォルダを保護して実行します。",
+      "ko": "설치 과정에서 공식 Broadsword 설치 프로그램을 다운로드해 디지털 지문을 검증하며, 하드웨어 GPU 가속과 함께 개인 폴더의 프라이버시를 안전하게 보호합니다.",
+      "zh-Hans": "安装时自动获取官方 Broadsword 安装程序并校验数字指纹，内置硬件 GPU 加速运行，同时保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$14.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free-to-Play",
+          "is_free": true,
+          "summary": "Play all eight full class stories up to level 60 with no monthly fee.",
+          "summary_i18n": {
+            "de": "Spiele alle acht kompletten Klassenstories bis Stufe 60 ohne monatliche Gebühr.",
+            "es": "Juega las ocho historias de clase completas hasta el nivel 60 sin cuota mensual.",
+            "fr": "Jouez aux huit histoires de classe complètes jusqu'au niveau 60 sans abonnement mensuel.",
+            "ja": "8つすべてのクラスストーリーをレベル60まで月額無料でプレイ可能。",
+            "ko": "월 정액 없이 8개 클래스의 전체 스토리를 레벨 60까지 무료로 플레이할 수 있습니다.",
+            "zh-Hans": "免月费畅玩全部八大职业完整剧情，最高升至 60 级。"
+          }
+        },
+        {
+          "name": "Subscriber",
+          "amount": "$14.99",
+          "period": "month",
+          "summary": "Unlocks all story expansions up to level 85, Operations, and 500 monthly Cartel Coins.",
+          "summary_i18n": {
+            "de": "Schaltet alle Story-Erweiterungen bis Stufe 85, Operationen und monatlich 500 Kartellmünzen frei.",
+            "es": "Desbloquea todas las expansiones hasta el nivel 85, Operaciones y 500 Monedas de Cártel al mes.",
+            "fr": "Débloque toutes les extensions jusqu'au niveau 85, les Opérations et 500 pièces du cartel par mois.",
+            "ja": "レベル85までの全ストーリー拡張、オペレーション、毎月500カルテルコインを解放。",
+            "ko": "레벨 85까지의 모든 스토리 확장팩, 오퍼레이션, 매월 500 카르텔 코인을 제공합니다.",
+            "zh-Hans": "解锁全部剧情资料片（上限 85 级）、团队副本以及每月 500 枚卡特尔币。"
+          },
+          "prices": {
+            "USD": "$14.99",
+            "EUR": "€12.99",
+            "GBP": "£8.99"
+          }
+        },
+        {
+          "name": "180-Day Subscriber",
+          "amount": "$12.99",
+          "period": "month",
+          "summary": "Billed every 180 days ($77.94) with full expansion access and 600 monthly Cartel Coins.",
+          "summary_i18n": {
+            "de": "Abrechnung alle 180 Tage (77,94 $) mit vollem Erweiterungszugriff und monatlich 600 Kartellmünzen.",
+            "es": "Facturado cada 180 días ($77.94) con acceso completo a expansiones y 600 Monedas de Cártel al mes.",
+            "fr": "Facturé tous les 180 jours (77,94 $) avec accès complet aux extensions et 600 pièces du cartel par mois.",
+            "ja": "180日ごとの一括請求（$77.94）で全拡張へのアクセスと毎月600カルテルコインが付与されます。",
+            "ko": "180일마다 $77.94가 결제되며 모든 확장팩 이용 권한과 매월 600 카르텔 코인을 제공합니다.",
+            "zh-Hans": "每 180 天计费一次（$77.94），包含全部资料片权限与每月 600 枚卡特尔币。"
+          },
+          "prices": {
+            "USD": "$12.99",
+            "EUR": "€11.99",
+            "GBP": "£7.99"
+          }
+        }
+      ],
+      "url": "https://www.swtor.com/buy"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Dual-core 2.0 GHz (Intel Core 2 Duo / AMD Athlon 64 X2 4000+)",
+        "cpu_cores": 2,
+        "ram": "6 GB",
+        "ram_gb": 6,
+        "gpu": "Vulkan 1.3 GPU with 1 GB VRAM",
+        "vram_gb": 1,
+        "vulkan": "1.3",
+        "storage": "75 GB",
+        "storage_gb": 75
+      },
+      "recommended": {
+        "cpu": "Modern quad-core+ (Intel Core i5 / AMD Ryzen 5)",
+        "cpu_cores": 4,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 4 GB+ VRAM (GTX 1060 / RX 580)",
+        "vram_gb": 4,
+        "vulkan": "1.3",
+        "storage": "75 GB SSD",
+        "storage_gb": 75
+      },
+      "note": "Broadband internet and Vulkan 1.3 driver required; SSD strongly recommended.",
+      "note_i18n": {
+        "de": "Breitband-Internet und Vulkan-1.3-Treiber erforderlich; SSD dringend empfohlen.",
+        "es": "Requiere internet de banda ancha y controlador Vulkan 1.3; se recomienda SSD.",
+        "fr": "Connexion haut débit et pilote Vulkan 1.3 requis ; SSD vivement recommandé.",
+        "ja": "ブロードバンドインターネット接続と Vulkan 1.3 ドライバーが必要です。SSD を強く推奨します。",
+        "ko": "초고속 인터넷 연결과 Vulkan 1.3 드라이버가 필요하며, SSD 사용을 강력히 권장합니다.",
+        "zh-Hans": "需要宽带网络和 Vulkan 1.3 驱动，强烈建议使用 SSD。"
+      }
+    },
+    "keywords": [
+      "swtor",
+      "star wars",
+      "mmorpg",
+      "rpg",
+      "sci-fi",
+      "bioware",
+      "broadsword",
+      "jedi",
+      "sith",
+      "multiplayer",
+      "free to play"
+    ]
+  }
+}

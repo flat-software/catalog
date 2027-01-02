@@ -1,0 +1,130 @@
+{
+  "id": "com.grindinggear.PathOfExile",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.grindinggear.PathOfExile.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install with hardware GPU and gamepad support built in. Verifies the official Grinding Gear Games client during setup and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar mit integrierter Hardware-Grafikbeschleunigung und Gamepad-Unterstützung. Prüft den offiziellen Client von Grinding Gear Games bei der Einrichtung und schützt deine persönlichen Ordner.",
+      "es": "Listo para iniciar nada más instalarlo con aceleración gráfica por hardware y soporte para mandos integrados. Verifica el cliente oficial de Grinding Gear Games durante la instalación y mantiene privadas tus carpetas personales.",
+      "fr": "Prêt à démarrer dès l'installation avec accélération graphique matérielle et prise en charge des manettes intégrées. Vérifie le client officiel de Grinding Gear Games lors de l'installation tout en gardant vos dossiers personnels privés.",
+      "ja": "ハードウェア GPU アクセラレーションとゲームパッド対応を標準で備え、インストール後すぐに起動できます。セットアップ時に Grinding Gear Games 公式クライアントを検証し、個人フォルダも保護します。",
+      "ko": "하드웨어 GPU 가속과 게임패드 지원이 기본으로 구성되어 설치 직후 바로 플레이할 수 있습니다. 설치 과정에서 공식 Grinding Gear Games 클라이언트를 검증하며 개인 폴더의 프라이버시를 안전하게 보호합니다.",
+      "zh-Hans": "内置硬件 GPU 加速与手柄支持，安装后即可直接启动。安装时自动校验 Grinding Gear Games 官方客户端，并保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "in-app-purchases",
+      "free_tier": true,
+      "headline": {
+        "amount": "$30",
+        "period": "from-one-time"
+      },
+      "plans": [
+        {
+          "name": "Free to Play",
+          "is_free": true,
+          "summary": "Full ten-act campaign, every Ascendancy class, seasonal challenge leagues, and the entire Atlas endgame with no pay-to-win items.",
+          "summary_i18n": {
+            "de": "Komplette Zehn-Akt-Kampagne, alle Aszendenz-Klassen, saisonale Ligen und das gesamte Atlas-Endgame ohne Pay-to-Win.",
+            "es": "Campaña completa de diez actos, todas las clases de Ascendencia, ligas de desafío y todo el endgame del Atlas sin pay-to-win.",
+            "fr": "Campagne complète en dix actes, toutes les classes d'Ascendance, ligues saisonnières et tout le contenu endgame de l'Atlas sans pay-to-win.",
+            "ja": "全10章のキャンペーン、全アセンダンシークラス、季節ごとのリーグ、アトラスのエンドゲームをすべて無料でプレイ可能。",
+            "ko": "10막 전체 캠페인, 모든 전직 클래스, 시즌 챌린지 리그, 아틀라스 엔드게임 전체를 페이투윈 없이 무료로 즐길 수 있습니다.",
+            "zh-Hans": "免费畅玩完整十章战役、全部升华职业、赛季挑战以及完整异界终局内容，无付费数值道具。"
+          }
+        },
+        {
+          "name": "Optional Cosmetics & Supporter Packs",
+          "amount": "$30",
+          "period": "from-one-time",
+          "summary": "Optional cosmetic armor sets, skill effects, stash tabs, and seasonal Supporter Packs.",
+          "summary_i18n": {
+            "de": "Optionale kosmetische Rüstungssets, Fertigkeitseffekte, Truhenfächer und saisonale Unterstützerpakete.",
+            "es": "Conjuntos cosméticos opcionales, efectos de habilidad, pestañas de alijo y paquetes de apoyo de temporada.",
+            "fr": "Ensembles cosmétiques optionnels, effets d'aptitude, onglets de réserve et packs de mécène saisonniers.",
+            "ja": "任意のコスメティック防具、スキルエフェクト、スタッシュタブ、シーズンごとのサポーターパック。",
+            "ko": "선택형 꾸미기 방어구 세트, 스킬 이펙트, 보관함 탭 및 시즌 서포터 팩.",
+            "zh-Hans": "可选外观护甲套装、技能特效、仓库页与赛季支持者礼包。"
+          },
+          "prices": {
+            "USD": "$30",
+            "EUR": "€28",
+            "GBP": "£24"
+          }
+        }
+      ],
+      "url": "https://www.pathofexile.com/purchase"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Quad-core 2.6 GHz x86_64 processor",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Vulkan 1.3 GPU, 2 GB+ VRAM (GTX 650 Ti / Radeon HD 7850)",
+        "vram_gb": 2,
+        "vulkan": "1.3",
+        "storage": "40 GB",
+        "storage_gb": 40
+      },
+      "recommended": {
+        "cpu": "Quad-core 3.2 GHz+ x86_64 processor",
+        "cpu_cores": 4,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 4 GB+ VRAM (GTX 1050 Ti / RX 560)",
+        "vram_gb": 4,
+        "vulkan": "1.3",
+        "storage": "40 GB SSD",
+        "storage_gb": 40
+      },
+      "note": "Broadband internet, Vulkan 1.3 driver, and SSD storage strongly recommended.",
+      "note_i18n": {
+        "de": "Breitband-Internet, Vulkan-1.3-Treiber und eine SSD werden dringend empfohlen.",
+        "es": "Se recomiendan encarecidamente conexión de banda ancha, controlador Vulkan 1.3 y almacenamiento SSD.",
+        "fr": "Une connexion haut débit, un pilote Vulkan 1.3 et un SSD sont vivement recommandés.",
+        "ja": "ブロードバンドインターネット接続、Vulkan 1.3 ドライバー、SSD ストレージを強く推奨します。",
+        "ko": "초고속 인터넷 연결, Vulkan 1.3 드라이버 및 SSD 저장 장치를 강력히 권장합니다.",
+        "zh-Hans": "强烈建议使用宽带网络、Vulkan 1.3 驱动和固态硬盘（SSD）。"
+      }
+    },
+    "keywords": [
+      "arpg",
+      "action rpg",
+      "diablo",
+      "hack and slash",
+      "loot",
+      "poe",
+      "path of exile",
+      "dungeon crawler",
+      "co-op",
+      "multiplayer",
+      "free to play",
+      "dark fantasy",
+      "grinding gear games"
+    ]
+  }
+}

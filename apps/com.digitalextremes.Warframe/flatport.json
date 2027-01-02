@@ -1,0 +1,149 @@
+{
+  "id": "com.digitalextremes.Warframe",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.digitalextremes.Warframe.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Downloads the official standalone Warframe installer during setup, verifies its digital fingerprint, and runs with hardware GPU acceleration while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Lädt bei der Einrichtung den offiziellen eigenständigen Warframe-Installer herunter, prüft seinen digitalen Fingerabdruck und läuft mit Hardware-Grafikbeschleunigung bei geschützten persönlichen Ordnern.",
+      "es": "Descarga el instalador independiente oficial de Warframe al instalar, verifica su huella digital y se ejecuta con aceleración gráfica por hardware manteniendo privadas tus carpetas personales.",
+      "fr": "Télécharge l'installateur autonome officiel de Warframe lors de l'installation, vérifie son empreinte numérique et s'exécute avec accélération graphique matérielle tout en gardant vos dossiers personnels privés.",
+      "ja": "インストール時に公式スタンドアロン版 Warframe インストーラーを取得して署名を検証し、ハードウェア GPU アクセラレーションで動作しながら個人フォルダを保護します。",
+      "ko": "설치 시 공식 독립 실행형 Warframe 설치 프로그램을 다운로드해 디지털 지문을 검증하며, 하드웨어 GPU 가속으로 실행되면서 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "安装时自动获取官方独立版 Warframe 安装程序并校验数字指纹，提供硬件 GPU 加速的同时保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "in-app-purchases",
+      "free_tier": true,
+      "headline": {
+        "amount": "$4.99",
+        "period": "from-one-time"
+      },
+      "plans": [
+        {
+          "name": "Free",
+          "is_free": true,
+          "summary": "All cinematic quests, open worlds, Warframes, and weapons earnable through gameplay.",
+          "summary_i18n": {
+            "de": "Alle Story-Quests, offenen Welten, Warframes und Waffen im Spiel erspielbar.",
+            "es": "Todas las aventuras, mundos abiertos, Warframes y armas obtenibles jugando.",
+            "fr": "Toutes les quêtes, mondes ouverts, Warframes et armes déblocables en jouant.",
+            "ja": "全クエスト、オープンワールド、Warframe や武器をプレイで入手可能。",
+            "ko": "모든 퀘스트, 오픈 월드, 워프레임 및 무기를 플레이로 획득 가능.",
+            "zh-Hans": "全部剧情任务、开放世界、战甲与武器均可通过游玩免费获取。"
+          }
+        },
+        {
+          "name": "Platinum Packs",
+          "amount": "$4.99",
+          "period": "from-one-time",
+          "summary": "Optional in-game currency for cosmetics, slots, and player-to-player trading.",
+          "summary_i18n": {
+            "de": "Optionale Spielwährung für Kosmetik, Slots und Handel zwischen Spielern.",
+            "es": "Moneda opcional para cosméticos, ranuras e intercambio entre jugadores.",
+            "fr": "Monnaie optionnelle pour cosmétiques, emplacements et échanges entre joueurs.",
+            "ja": "コスメティックやスロット、プレイヤー間トレードに使える任意通貨パック。",
+            "ko": "외형 아이템, 슬롯 및 플레이어 간 거래에 사용할 수 있는 선택 구매 재화.",
+            "zh-Hans": "可选白金礼包，用于购买外观装饰、槽位以及玩家间交易。"
+          },
+          "prices": {
+            "USD": "$4.99",
+            "EUR": "€4.49",
+            "GBP": "£3.99",
+            "JPY": "¥700",
+            "KRW": "₩6,500",
+            "CNY": "¥36"
+          }
+        },
+        {
+          "name": "Prime Access",
+          "amount": "$49.99",
+          "period": "from-one-time",
+          "summary": "Optional supporter bundles with newly released Prime Warframes, weapons, and Platinum.",
+          "summary_i18n": {
+            "de": "Optionale Supporter-Pakete mit neuen Prime-Warframes, Waffen und Platinum.",
+            "es": "Paquetes opcionales con nuevos Warframes Prime, armas y Platinum.",
+            "fr": "Packs optionnels avec les nouveaux Warframes Prime, armes et Platinum.",
+            "ja": "最新 Prime Warframe、武器、プラチナを含む任意サポーターバンドル。",
+            "ko": "신규 프라임 워프레임, 무기, 플래티넘이 포함된 선택 서포터 번들.",
+            "zh-Hans": "可选 Prime Access 礼包，包含最新 Prime 战甲、武器与白金。"
+          },
+          "prices": {
+            "USD": "$49.99",
+            "EUR": "€44.99",
+            "GBP": "£39.99"
+          }
+        }
+      ],
+      "url": "https://www.warframe.com/buyplatinum"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Intel Core i7-860 / AMD FX-4100 (SSE4.2)",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Vulkan 1.3 GPU (GTX 750 Ti / RX 460)",
+        "vram_gb": 2,
+        "vulkan": "1.3",
+        "storage": "75 GB",
+        "storage_gb": 75
+      },
+      "recommended": {
+        "cpu": "Intel Core i5-12400F / AMD Ryzen 5 5600",
+        "cpu_cores": 6,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 6 GB VRAM (GTX 1660 / RX 5600 XT)",
+        "vram_gb": 6,
+        "vulkan": "1.3",
+        "storage": "85 GB SSD (with update headroom)",
+        "storage_gb": 85
+      },
+      "note": "Broadband internet and Vulkan 1.3 driver required; SSD strongly recommended for faster open-world loading.",
+      "note_i18n": {
+        "de": "Breitband-Internet und Vulkan-1.3-Treiber erforderlich; SSD für schnellere Ladezeiten in offenen Welten dringend empfohlen.",
+        "es": "Requiere internet de banda ancha y controlador Vulkan 1.3; se recomienda SSD para cargar más rápido los mundos abiertos.",
+        "fr": "Connexion haut débit et pilote Vulkan 1.3 requis ; SSD vivement recommandé pour des chargements plus rapides en monde ouvert.",
+        "ja": "ブロードバンド接続と Vulkan 1.3 ドライバーが必要です。オープンワールドの高速読み込みのため SSD を強く推奨します。",
+        "ko": "초고속 인터넷 연결과 Vulkan 1.3 드라이버가 필요하며, 빠른 오픈 월드 로딩을 위해 SSD 사용을 권장합니다.",
+        "zh-Hans": "需要宽带网络和 Vulkan 1.3 驱动；强烈建议使用 SSD 以加快开放世界加载速度。"
+      }
+    },
+    "keywords": [
+      "warframe",
+      "digital extremes",
+      "sci-fi",
+      "looter shooter",
+      "third-person shooter",
+      "co-op",
+      "action",
+      "multiplayer",
+      "space ninja",
+      "free to play"
+    ]
+  }
+}

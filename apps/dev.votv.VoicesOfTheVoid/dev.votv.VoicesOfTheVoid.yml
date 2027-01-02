@@ -1,0 +1,85 @@
+app-id: dev.votv.VoicesOfTheVoid
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: voices-of-the-void
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: 7zip
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 7zz /app/libexec/7z
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz
+        sha256: 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ip7z/7zip/releases/latest
+          version-query: .tag_name
+          url-query: '.assets[] | select(.name | test("^7z[0-9]+-linux-x64\\.tar\\.xz$")) | .browser_download_url'
+
+  - name: voices-of-the-void
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 votv-launcher.sh /app/bin/voices-of-the-void
+      - install -Dm644 dev.votv.VoicesOfTheVoid.desktop /app/share/applications/dev.votv.VoicesOfTheVoid.desktop
+      - install -Dm644 dev.votv.VoicesOfTheVoid.metainfo.xml /app/share/metainfo/dev.votv.VoicesOfTheVoid.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/dev.votv.VoicesOfTheVoid.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/dev.votv.VoicesOfTheVoid.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/dev.votv.VoicesOfTheVoid.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/dev.votv.VoicesOfTheVoid.png
+    sources:
+      - type: extra-data
+        filename: votv.7z
+        only-arches:
+          - x86_64
+        url: https://r2.votv.dev/archive/votv/090n.7z
+        sha256: 4b80dacb0926d21d6650c6842e17785c3d9dbeaade5e2a3159346c39bba20799
+        size: 2310549280
+        x-checker-data:
+          type: json
+          url: https://archive.votv.dev/manifest.json
+          version-query: .builds | map(select(.gameId == "game_votv" and (.channel // "" | startswith("stable")))) | max_by(.releaseDateUnix // 0) | .version
+          url-query: '"https://r2.votv.dev/" + (.builds | map(select(.gameId == "game_votv" and (.channel // "" | startswith("stable")))) | max_by(.releaseDateUnix // 0) | .files[0].relPath)'
+          is-main-source: true
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: votv-launcher.sh
+      - type: file
+        path: dev.votv.VoicesOfTheVoid.desktop
+      - type: file
+        path: dev.votv.VoicesOfTheVoid.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

@@ -1,0 +1,63 @@
+app-id: com.swtor.SWTOR
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+command: swtor
+separate-locales: false
+tags:
+  - proprietary
+
+build-options:
+  strip: false
+  no-debuginfo: true
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --allow=multiarch
+  - --talk-name=org.freedesktop.portal.Desktop
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.ScreenSaver
+
+modules:
+  - ../../shared/modules/ge-proton.json
+
+  - name: swtor
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm755 swtor-launcher.sh /app/bin/swtor
+      - install -Dm644 com.swtor.SWTOR.desktop /app/share/applications/com.swtor.SWTOR.desktop
+      - install -Dm644 com.swtor.SWTOR.metainfo.xml /app/share/metainfo/com.swtor.SWTOR.metainfo.xml
+      - install -Dm644 icon64.png /app/share/icons/hicolor/64x64/apps/com.swtor.SWTOR.png
+      - install -Dm644 icon128.png /app/share/icons/hicolor/128x128/apps/com.swtor.SWTOR.png
+      - install -Dm644 icon256.png /app/share/icons/hicolor/256x256/apps/com.swtor.SWTOR.png
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/com.swtor.SWTOR.png
+    sources:
+      - type: extra-data
+        filename: SWTOR_setup.exe
+        only-arches:
+          - x86_64
+        url: https://swtor-a.akamaihd.net/installer/SWTOR_setup.exe
+        sha256: fc63ed25bc9145769433d84c93c386c4adb26af17b90b7adae96052466a67f45
+        size: 3270176
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: swtor-launcher.sh
+      - type: file
+        path: com.swtor.SWTOR.desktop
+      - type: file
+        path: com.swtor.SWTOR.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png

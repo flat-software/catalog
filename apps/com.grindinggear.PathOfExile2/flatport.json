@@ -1,0 +1,130 @@
+{
+  "id": "com.grindinggear.PathOfExile2",
+  "packaging": "extra-data",
+  "provenance": "extra-data",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.grindinggear.PathOfExile2.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required",
+      "proprietary-extra-data"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to launch right after install with hardware GPU and gamepad support built in. Verifies the official Grinding Gear Games client during setup and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation startklar mit integrierter Hardware-Grafikbeschleunigung und Gamepad-Unterstützung. Prüft den offiziellen Client von Grinding Gear Games bei der Einrichtung und schützt deine persönlichen Ordner.",
+      "es": "Listo para iniciar nada más instalarlo con aceleración gráfica por hardware y soporte para mandos integrados. Verifica el cliente oficial de Grinding Gear Games durante la instalación y mantiene privadas tus carpetas personales.",
+      "fr": "Prêt à démarrer dès l'installation avec accélération graphique matérielle et prise en charge des manettes intégrées. Vérifie le client officiel de Grinding Gear Games lors de l'installation tout en gardant vos dossiers personnels privés.",
+      "ja": "ハードウェア GPU アクセラレーションとゲームパッド対応を標準で備え、インストール後すぐに起動できます。セットアップ時に Grinding Gear Games 公式クライアントを検証し、個人フォルダも保護します。",
+      "ko": "하드웨어 GPU 가속과 게임패드 지원이 기본으로 구성되어 설치 직후 바로 플레이할 수 있습니다. 설치 과정에서 공식 Grinding Gear Games 클라이언트를 검증하며 개인 폴더의 프라이버시를 안전하게 보호합니다.",
+      "zh-Hans": "内置硬件 GPU 加速与手柄支持，安装后即可直接启动。安装时自动校验 Grinding Gear Games 官方客户端，并保护你的个人文件夹隐私。"
+    },
+    "pricing": {
+      "model": "in-app-purchases",
+      "free_tier": true,
+      "headline": {
+        "amount": "$30",
+        "period": "from-one-time"
+      },
+      "plans": [
+        {
+          "name": "Free to Play",
+          "is_free": true,
+          "summary": "Full six-act campaign, all character classes, co-op multiplayer, and the complete Atlas endgame with no pay-to-win items.",
+          "summary_i18n": {
+            "de": "Komplette Sechs-Akt-Kampagne, alle Charakterklassen, Koop-Mehrspieler und das gesamte Atlas-Endgame ohne Pay-to-Win.",
+            "es": "Campaña completa de seis actos, todas las clases, multijugador cooperativo y todo el endgame del Atlas sin mecánicas pay-to-win.",
+            "fr": "Campagne complète en six actes, toutes les classes, multijoueur coopératif et tout le contenu endgame de l'Atlas sans pay-to-win.",
+            "ja": "全6章のキャンペーン、全クラス、協力マルチプレイ、エンドゲームのアトラスをすべて無料でプレイ可能。",
+            "ko": "6막 전체 캠페인, 모든 직업, 협동 멀티플레이, 아틀라스 엔드게임 전체를 페이투윈 없이 무료로 플레이할 수 있습니다.",
+            "zh-Hans": "免费畅玩完整六章战役、全部职业、多人合作以及完整异界终局玩法，无付费数值道具。"
+          }
+        },
+        {
+          "name": "Optional Cosmetics & Supporter Packs",
+          "amount": "$30",
+          "period": "from-one-time",
+          "summary": "Optional cosmetic armor sets, stash tabs, and seasonal Supporter Packs shared across Path of Exile and Path of Exile 2.",
+          "summary_i18n": {
+            "de": "Optionale kosmetische Rüstungssets, Truhenfächer und saisonale Unterstützerpakete, die zwischen Path of Exile und Path of Exile 2 geteilt werden.",
+            "es": "Conjuntos cosméticos opcionales, pestañas de alijo y paquetes de apoyo de temporada compartidos entre Path of Exile y Path of Exile 2.",
+            "fr": "Ensembles cosmétiques optionnels, onglets de réserve et packs de mécène saisonniers partagés entre Path of Exile et Path of Exile 2.",
+            "ja": "Path of Exile と Path of Exile 2 で共有される任意のコスメティック、スタッシュタブ、サポーターパック。",
+            "ko": "Path of Exile과 Path of Exile 2에서 공유되는 선택형 꾸미기 아이템, 보관함 탭 및 시즌 서포터 팩.",
+            "zh-Hans": "可选外观套装、仓库页与赛季支持者礼包，与《流放之路》账号通用共享。"
+          },
+          "prices": {
+            "USD": "$30",
+            "EUR": "€28",
+            "GBP": "£24"
+          }
+        }
+      ],
+      "url": "https://www.pathofexile.com/purchase"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Intel Core i7-7700 / AMD Ryzen 5 2500X",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Vulkan 1.3 GPU, 3 GB+ VRAM (GTX 960 / Arc A380 / RX 470)",
+        "vram_gb": 3,
+        "vulkan": "1.3",
+        "storage": "155 GB",
+        "storage_gb": 155
+      },
+      "recommended": {
+        "cpu": "Intel Core i5-10500 / AMD Ryzen 7 3700X",
+        "cpu_cores": 6,
+        "ram": "16 GB",
+        "ram_gb": 16,
+        "gpu": "Vulkan 1.3 GPU, 6 GB+ VRAM (RTX 2060 / Arc A770 / RX 5600 XT)",
+        "vram_gb": 6,
+        "vulkan": "1.3",
+        "storage": "155 GB SSD",
+        "storage_gb": 155
+      },
+      "note": "Broadband internet, Vulkan 1.3 driver, and SSD storage strongly recommended.",
+      "note_i18n": {
+        "de": "Breitband-Internet, Vulkan-1.3-Treiber und eine SSD werden dringend empfohlen.",
+        "es": "Se recomiendan encarecidamente conexión de banda ancha, controlador Vulkan 1.3 y almacenamiento SSD.",
+        "fr": "Une connexion haut débit, un pilote Vulkan 1.3 et un SSD sont vivement recommandés.",
+        "ja": "ブロードバンドインターネット接続、Vulkan 1.3 ドライバー、SSD ストレージを強く推奨します。",
+        "ko": "초고속 인터넷 연결, Vulkan 1.3 드라이버 및 SSD 저장 장치를 강력히 권장합니다.",
+        "zh-Hans": "强烈建议使用宽带网络、Vulkan 1.3 驱动和固态硬盘（SSD）。"
+      }
+    },
+    "keywords": [
+      "arpg",
+      "action rpg",
+      "diablo",
+      "hack and slash",
+      "loot",
+      "poe2",
+      "path of exile 2",
+      "dungeon crawler",
+      "co-op",
+      "multiplayer",
+      "free to play",
+      "dark fantasy",
+      "grinding gear games"
+    ]
+  }
+}
