@@ -18,9 +18,12 @@ finish-args:
   - --env=LADSPA_PATH=/app/extensions/Plugins/ladspa:/app/lib/ladspa
   - --env=PACKAGE_TYPE=flatpak
   - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers for video timelines
-  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare für Videoprojekte aufzunehmen
-  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off en tus proyectos de vídeo
-  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off dans vos montages vidéo
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachkommentare für Videoprojekte
+    aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off en tus
+    proyectos de vídeo
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off
+    dans vos montages vidéo
   - --metadata=X-Sandbox-Permissions=microphone[ja]=動画タイムラインのナレーションを録音するため
   - --metadata=X-Sandbox-Permissions=microphone[ko]=동영상 타임라인에 내레이션을 녹음하기 위해
   - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于为视频时间轴录制旁白
@@ -130,7 +133,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/bplaum/gavl.git
-        commit: 59f4f9c52da1eb68de4b00f172c95fbd0105ff4c
+        tag: v2.0.1
+        commit: b9385e30071d4cd2062b172a4e263410f6e8f4b3
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -218,7 +222,8 @@ modules:
     sources:
       - type: git
         url: https://bitbucket.org/leo_sutic/bigsh0t
-        commit: d973312f2c1f4bc6ed7d20e11c3f6cebb510a77b
+        tag: '2.7'
+        commit: ec8c0c6eb2192c33d15918202c7b0575ed2c67a3
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
@@ -299,8 +304,8 @@ modules:
     sources:
       - type: git
         url: https://gitlab.com/AOMediaCodec/SVT-AV1.git
-        tag: v3.1.2
-        commit: b33dcc56cc64fcb3b3569094af8ab1d0d81ab4c1
+        tag: v4.3.0
+        commit: e3d63405f9ba8219913a7276c2c47d10e5d022fe
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -365,13 +370,14 @@ modules:
       - -DBUILD_TOOLS=OFF
     sources:
       - type: archive
-        url: https://github.com/intel/libvpl/archive/refs/tags/v2023.4.0.tar.gz
-        sha256: 978398c7bb1665a6ad7a1a15cc57dc0204608e56c88436e376b717320a9e63fd
+        url: https://github.com/intel/libvpl/archive/refs/tags/v2.18.0.tar.gz
+        sha256: 94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be
         x-checker-data:
           type: json
           url: https://api.github.com/repos/intel/libvpl/releases/latest
           version-query: .tag_name | ltrimstr("v")
-          url-query: '"https://github.com/intel/libvpl/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          url-query: '"https://github.com/intel/libvpl/archive/refs/tags/" + .tag_name
+            + ".tar.gz"'
 
   - name: ffmpeg
     config-opts:
@@ -493,13 +499,14 @@ modules:
       - -DKDDockWidgets_FRONTENDS=qtwidgets
     sources:
       - type: archive
-        url: https://github.com/KDAB/KDDockWidgets/releases/download/v2.4.0/kddockwidgets-2.4.0.tar.gz
-        sha256: 51dbf24fe72e43dd7cb9a289d3cab47112010f1a2ed69b6fc8ac0dff31991ed2
+        url: https://github.com/KDAB/KDDockWidgets/releases/download/v2.5.1/kddockwidgets-2.5.1.tar.gz
+        sha256: d86c86c7a186a16400e08f78da2c6d0ac792d45822ced5cba29e3537edee952a
         x-checker-data:
           type: json
           url: https://api.github.com/repos/KDAB/KDDockWidgets/releases/latest
           version-query: .tag_name | ltrimstr("v")
-          url-query: '.assets[] | select(.name == "kddockwidgets-" + $version + ".tar.gz") | .browser_download_url'
+          url-query: '.assets[] | select(.name == "kddockwidgets-" + $version + ".tar.gz")
+            | .browser_download_url'
 
   - name: libspatialaudio
     buildsystem: cmake-ninja
@@ -532,7 +539,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/mltframework/mlt.git
-        commit: c2eb23979eacbfaf5b06ba997f6e71651ed2ea60
+        commit: 41cd08683546ba39bcc139c769aab4c77aa6c575
         x-checker-data:
           type: json
           url: https://api.github.com/repos/mltframework/mlt/commits/HEAD
@@ -549,8 +556,8 @@ modules:
       - -DPYTHON=OFF
     sources:
       - type: archive
-        url: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.1.12.tar.gz
-        sha256: 8a1bc258f3149b5729c2f4f8ffd337c0e57f09096e4ba9784329f40c4a9035da
+        url: https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.2.3.tar.gz
+        sha256: e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8
         x-checker-data:
           type: anitya
           project-id: 223366
