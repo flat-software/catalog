@@ -37,8 +37,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/krb5/krb5.git
-        tag: krb5-1.22.3-final
-        commit: f5bee90a501da6c351b3db46c1ae837b033a714c
+        tag: krb5-1.22.5-final
+        commit: ea4b8614b484807b1923f989c819c2b5d12fb8d0
         disable-submodules: true
         x-checker-data:
           type: git
@@ -180,9 +180,9 @@ modules:
       - cp -r wine-staging/share/* /app/share/
     sources:
       - type: file
-        url: https://github.com/Kron4ek/Wine-Builds/releases/download/11.1/wine-11.1-staging-amd64-wow64.tar.xz
+        url: https://github.com/Kron4ek/Wine-Builds/releases/download/12.0-rc2/wine-12.0-rc2-staging-amd64-wow64.tar.xz
         dest-filename: wine-staging.tar.xz
-        sha256: 65d83e5ea0fb71cc88c54e19b7d694eeba67fc25dad73a38e58acd90de9e2f5b
+        sha256: 50844ef4b170df5184c1c88f42d6946982502ddeb16be0a2972398b999b5e311
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Kron4ek/Wine-Builds/releases/latest
