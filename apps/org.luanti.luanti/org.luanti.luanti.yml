@@ -2,6 +2,8 @@ app-id: org.luanti.luanti
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
 command: luanti
 
 finish-args:
@@ -21,6 +23,7 @@ cleanup:
   - '*.a'
 
 modules:
+  - ../../shared/modules/flatport-wayland-scale.json
   - name: luajit
     no-autogen: true
     make-args:

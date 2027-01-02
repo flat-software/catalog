@@ -2,6 +2,8 @@ app-id: org.openttd.OpenTTD
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
 command: openttd
 
 finish-args:
@@ -19,6 +21,7 @@ cleanup:
   - '*.la'
 
 modules:
+  - ../../shared/modules/flatport-wayland-scale.json
   - name: fluidsynth
     buildsystem: cmake-ninja
     builddir: true

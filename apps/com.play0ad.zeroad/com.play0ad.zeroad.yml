@@ -21,6 +21,7 @@ cleanup:
   - '*.la'
 
 modules:
+  - ../../shared/modules/flatport-wayland-scale.json
   - name: boost
     buildsystem: simple
     build-commands:

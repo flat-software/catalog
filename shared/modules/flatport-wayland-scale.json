@@ -1,0 +1,16 @@
+{
+  "name": "flatport-wayland-scale",
+  "buildsystem": "simple",
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin"
+  },
+  "build-commands": [
+    "rustc --edition=2021 -C opt-level=s -C strip=symbols -o /app/bin/flatport-wayland-scale main.rs"
+  ],
+  "sources": [
+    {
+      "type": "file",
+      "path": "../flatport-wayland-scale/main.rs"
+    }
+  ]
+}
