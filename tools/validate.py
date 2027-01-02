@@ -21,6 +21,7 @@ VALID_PACKAGING = {"hosted", "hosted-oci", "extra-data"}
 VALID_BADGES = {"gold", "silver", "compatible", "pending"}
 VALID_WAYLAND = {"native", "xwayland-required"}
 VALID_SANDBOX = {"strict", "disclosed"}
+VALID_HOST_COMMANDS = {"needed", "optional"}
 HARDWARE_VERIFIED_ENVS = {"wayland-hardware-verified", "wayland-nvidia"}
 MAX_SCREENSHOT_WIDTH = 2560
 MAX_SCREENSHOT_HEIGHT = 1800
@@ -47,6 +48,7 @@ VALID_APPSTREAM_VIDEO_CODECS = {"vp9", "av1"}
 
 SANDBOX_PERMISSION_PREFIX = "--metadata=X-Sandbox-Permissions="
 ALLOWED_SANDBOX_PERMISSION_KEYS = frozenset({"microphone", "camera", "files", "notifications", "location"})
+SANDBOX_PERMISSION_BOOL_KEYS = frozenset({"host-commands-optional"})
 VALID_SANDBOX_PERMISSION_LOCALES = frozenset({"de", "es", "fr", "it", "ja", "ko", "pt_BR", "zh_CN", "zh_TW"})
 REQUIRED_CATALOG_SANDBOX_LOCALES = ("de", "es", "fr", "ja", "ko", "zh_CN")
 MAX_SANDBOX_PERMISSION_REASON_LEN = 120
@@ -152,6 +154,9 @@ def expected_flatport_custom(meta: dict) -> dict[str, str]:
     disclosures = [str(d).strip() for d in (val.get("disclosures") or []) if str(d).strip()]
     if disclosures:
         out["FlatPort::disclosures"] = ",".join(disclosures)
+    host_commands = val.get("host_commands")
+    if host_commands in VALID_HOST_COMMANDS:
+        out["FlatPort::host-commands"] = str(host_commands)
     tested = val.get("tested") or {}
     if val.get("badge") != "pending" and str(tested.get("environment") or "") in HARDWARE_VERIFIED_ENVS:
         t_ver = str(tested.get("version") or "").strip()
@@ -302,10 +307,21 @@ def validate_sandbox_permissions(
             continue
 
         base_key, locale = key_match.group(1), key_match.group(2)
+        if base_key in SANDBOX_PERMISSION_BOOL_KEYS:
+            if locale is not None:
+                errors.append(
+                    f"{app_id}: X-Sandbox-Permissions flag {base_key!r} must not have a locale suffix ({raw_key!r})"
+                )
+            elif reason != "true":
+                errors.append(
+                    f"{app_id}: X-Sandbox-Permissions flag {base_key!r} must be set to 'true' (got {reason!r})"
+                )
+            continue
+
         if base_key not in ALLOWED_SANDBOX_PERMISSION_KEYS:
             errors.append(
                 f"{app_id}: unsupported X-Sandbox-Permissions key {base_key!r} "
-                f"(allowed: {', '.join(sorted(ALLOWED_SANDBOX_PERMISSION_KEYS))})"
+                f"(allowed: {', '.join(sorted(ALLOWED_SANDBOX_PERMISSION_KEYS | SANDBOX_PERMISSION_BOOL_KEYS))})"
             )
             continue
 
@@ -615,6 +631,42 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
         finish_args = extract_manifest_finish_args(manifest_text)
         discs = set(val.get("disclosures") or []) if isinstance(val, dict) else set()
         errors.extend(validate_sandbox_permissions(app_id, finish_args, discs))
+        has_host_commands = any(arg == "--talk-name=org.freedesktop.Flatpak" for arg in finish_args)
+        has_host_commands_optional_mark = any(
+            arg == "--metadata=X-Sandbox-Permissions=host-commands-optional=true" for arg in finish_args
+        )
+        host_commands_val = val.get("host_commands") if isinstance(val, dict) else None
+        if host_commands_val is not None and host_commands_val not in VALID_HOST_COMMANDS:
+            errors.append(
+                f"{app_id}: validation.host_commands must be one of {sorted(VALID_HOST_COMMANDS)} "
+                f"(got {host_commands_val!r})"
+            )
+        if has_host_commands:
+            if host_commands_val not in VALID_HOST_COMMANDS:
+                errors.append(
+                    f"{app_id}: --talk-name=org.freedesktop.Flatpak requires validation.host_commands "
+                    f"('needed' or 'optional') in flatport.json"
+                )
+            elif host_commands_val == "optional" and not has_host_commands_optional_mark:
+                errors.append(
+                    f"{app_id}: validation.host_commands='optional' requires "
+                    f"--metadata=X-Sandbox-Permissions=host-commands-optional=true in manifest finish-args"
+                )
+            elif host_commands_val == "needed" and has_host_commands_optional_mark:
+                errors.append(
+                    f"{app_id}: validation.host_commands='needed' must not set "
+                    f"--metadata=X-Sandbox-Permissions=host-commands-optional=true in manifest finish-args"
+                )
+        else:
+            if host_commands_val is not None:
+                errors.append(
+                    f"{app_id}: validation.host_commands is set ({host_commands_val!r}) but manifest "
+                    f"does not request --talk-name=org.freedesktop.Flatpak"
+                )
+            if has_host_commands_optional_mark:
+                errors.append(
+                    f"{app_id}: manifest sets host-commands-optional=true without --talk-name=org.freedesktop.Flatpak"
+                )
         # Electron apps shipping app.asar must strip app-update.yml to disable electron-updater
         combined_build_text = manifest_text
         apply_extra_path = app_dir / "apply_extra.sh"

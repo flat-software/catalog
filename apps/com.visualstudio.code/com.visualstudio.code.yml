@@ -17,6 +17,7 @@ finish-args:
   - --device=dri
   - --allow=devel
   - --talk-name=org.freedesktop.Flatpak
+  - --metadata=X-Sandbox-Permissions=host-commands-optional=true
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.kde.StatusNotifierWatcher
   - --unset-env=ELECTRON_RUN_AS_NODE

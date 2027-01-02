@@ -12,6 +12,7 @@ finish-args:
   - --socket=ssh-auth
   - --socket=gpg-agent
   - --talk-name=org.freedesktop.Flatpak
+  - --metadata=X-Sandbox-Permissions=host-commands-optional=true
   - --talk-name=org.freedesktop.Notifications
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
 

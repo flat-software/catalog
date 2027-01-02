@@ -21,6 +21,7 @@ FLATPORT_KEY_ORDER = (
     "FlatPort::wayland",
     "FlatPort::sandbox",
     "FlatPort::disclosures",
+    "FlatPort::host-commands",
     "FlatPort::tested-version",
     "FlatPort::tested-arch",
     "FlatPort::tested-date",
@@ -111,6 +112,10 @@ def expected_custom_values(meta: dict) -> dict[str, str]:
     disclosures = [str(d).strip() for d in (val.get("disclosures") or []) if str(d).strip()]
     if disclosures:
         out["FlatPort::disclosures"] = ",".join(disclosures)
+
+    host_commands = val.get("host_commands")
+    if host_commands in ("needed", "optional"):
+        out["FlatPort::host-commands"] = str(host_commands)
 
     tested = val.get("tested") or {}
     env = str(tested.get("environment") or "")
