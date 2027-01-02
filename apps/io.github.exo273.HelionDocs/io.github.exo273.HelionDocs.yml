@@ -79,6 +79,51 @@ modules:
         src = src.replace(old_cur, new_cur, 1)
         p.write_text(src, encoding="utf-8")
         PY
+      # Fall back cleanly when fs::hard_link() fails with EPERM/ENOSYS/EXDEV/EOPNOTSUPP (e.g. xdg-document-portal FUSE, FAT32/exFAT)
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("apps/docs/src/files.rs")
+        src = p.read_text(encoding="utf-8")
+        old_write = (
+            "        let r = fs::hard_link(&tmp, p);\n"
+            "        let _ = fs::remove_file(tmp);\n"
+            "        r.map_err(|e| e.to_string())?;"
+        )
+        new_write = (
+            "        let r = match fs::hard_link(&tmp, p) {\n"
+            "            Ok(()) => Ok(()),\n"
+            "            Err(e)\n"
+            "                if matches!(\n"
+            "                    e.kind(),\n"
+            "                    std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::Unsupported\n"
+            "                ) || matches!(e.raw_os_error(), Some(1 | 18 | 38 | 95)) =>\n"
+            "            {\n"
+            "                if p.exists() {\n"
+            "                    Err(std::io::Error::new(\n"
+            "                        std::io::ErrorKind::AlreadyExists,\n"
+            "                        \"El archivo ya existe.\",\n"
+            "                    ))\n"
+            "                } else {\n"
+            "                    fs::rename(&tmp, p).or_else(|_| {\n"
+            "                        let mut f = fs::OpenOptions::new()\n"
+            "                            .create_new(true)\n"
+            "                            .write(true)\n"
+            "                            .open(p)?;\n"
+            "                        f.write_all(b)?;\n"
+            "                        f.sync_all()\n"
+            "                    })\n"
+            "                }\n"
+            "            }\n"
+            "            Err(e) => Err(e),\n"
+            "        };\n"
+            "        let _ = fs::remove_file(&tmp);\n"
+            "        r.map_err(|e| e.to_string())?;"
+        )
+        assert old_write in src, "checked_write() hard_link target not found in apps/docs/src/files.rs"
+        src = src.replace(old_write, new_write, 1)
+        p.write_text(src, encoding="utf-8")
+        PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
       - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline -p helion-docs

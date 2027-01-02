@@ -105,6 +105,48 @@ modules:
         src = src.replace(old_def, new_def, 1)
         p.write_text(src, encoding="utf-8")
         PY
+      # Fall back cleanly when fs::hard_link() fails with EPERM/ENOSYS/EXDEV/EOPNOTSUPP (e.g. xdg-document-portal FUSE, FAT32/exFAT)
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("apps/slides/src/export.rs")
+        src = p.read_text(encoding="utf-8")
+        old_link = (
+            "            if self.format >= 10 {\n"
+            "                fs::hard_link(&tmp, &dest).map_err(msg)?;\n"
+            "                let _ = fs::remove_file(&tmp);\n"
+            "                Ok(())\n"
+            "            }"
+        )
+        new_link = (
+            "            if self.format >= 10 {\n"
+            "                let r = match fs::hard_link(&tmp, &dest) {\n"
+            "                    Ok(()) => Ok(()),\n"
+            "                    Err(e)\n"
+            "                        if matches!(\n"
+            "                            e.kind(),\n"
+            "                            std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::Unsupported\n"
+            "                        ) || matches!(e.raw_os_error(), Some(1 | 18 | 38 | 95)) =>\n"
+            "                    {\n"
+            "                        if dest.exists() {\n"
+            "                            Err(std::io::Error::new(\n"
+            "                                std::io::ErrorKind::AlreadyExists,\n"
+            "                                \"Ese nombre ya está en uso.\",\n"
+            "                            ))\n"
+            "                        } else {\n"
+            "                            fs::rename(&tmp, &dest)\n"
+            "                        }\n"
+            "                    }\n"
+            "                    Err(e) => Err(e),\n"
+            "                };\n"
+            "                let _ = fs::remove_file(&tmp);\n"
+            "                r.map_err(msg)\n"
+            "            }"
+        )
+        assert old_link in src, "export.rs hard_link target not found in apps/slides/src/export.rs"
+        src = src.replace(old_link, new_link, 1)
+        p.write_text(src, encoding="utf-8")
+        PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
       - sed -i 's/println!("cargo:rustc-link-arg=-lGLESv2");/println!("cargo:rustc-link-arg=-lGLESv2"); println!("cargo:rustc-link-arg=-lc");/' apps/slides/build.rs
