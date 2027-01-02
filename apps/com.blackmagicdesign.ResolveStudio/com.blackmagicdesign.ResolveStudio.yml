@@ -32,12 +32,17 @@ finish-args:
   - --persist=Videos/CacheClip
   - --persist=Videos/.gallery
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
-  - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers and audio tracks in Fairlight
-  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachaufnahmen und Audiospuren in Fairlight aufzunehmen
-  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off y pistas de audio en Fairlight
-  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off et des pistes audio dans Fairlight
+  - --metadata=X-Sandbox-Permissions=microphone=To record voiceovers and audio tracks
+    in Fairlight
+  - --metadata=X-Sandbox-Permissions=microphone[de]=Um Sprachaufnahmen und Audiospuren
+    in Fairlight aufzunehmen
+  - --metadata=X-Sandbox-Permissions=microphone[es]=Para grabar voces en off y pistas
+    de audio en Fairlight
+  - --metadata=X-Sandbox-Permissions=microphone[fr]=Pour enregistrer des voix off
+    et des pistes audio dans Fairlight
   - --metadata=X-Sandbox-Permissions=microphone[ja]=Fairlightでナレーションやオーディオトラックを録音するため
-  - --metadata=X-Sandbox-Permissions=microphone[ko]=Fairlight에서 내레이션과 오디오 트랙을 녹음하기 위해
+  - --metadata=X-Sandbox-Permissions=microphone[ko]=Fairlight에서 내레이션과 오디오 트랙을 녹음하기
+    위해
   - --metadata=X-Sandbox-Permissions=microphone[zh_CN]=用于在 Fairlight 中录制旁白和音轨
 
 modules:
@@ -80,6 +85,7 @@ modules:
       - type: git
         url: https://github.com/uxlfoundation/oneTBB.git
         tag: v2023.3.0
+        commit: ffcea93a2c43897055bc98b8df296ced0a5faa45
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -161,6 +167,7 @@ modules:
       - type: git
         url: https://github.com/mstorsjo/fdk-aac.git
         tag: v3.0.0
+        commit: a68a51aa45d86a43c7b228e3d45624af09dcdd8d
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -186,7 +193,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/AquaroTorres/dvcp-aac.git
-        commit: 568a710b9efa60bb68caebf2d1964978bed8e4a7
+        commit: 9441c967a64a17791f665092c8f9833973be41dc
         x-checker-data:
           type: json
           url: https://api.github.com/repos/AquaroTorres/dvcp-aac/commits/HEAD
@@ -195,7 +202,7 @@ modules:
           timestamp-query: .commit.committer.date
       - type: git
         url: https://github.com/hexitnz/Resolve-Linux-Studio-AAC-FDK-Encoder-plugin.git
-        commit: 232a5e04cb605236541cf0cd08bde3eed9f1f20a
+        commit: 337315fe50c752df2e162b815cf687bbddda7bd7
         dest: encoder
         x-checker-data:
           type: json
