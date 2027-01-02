@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -103,6 +104,45 @@ def flatport_build_config_changed(base: str, head: str, rel_path: str) -> bool:
     return any(old.get(k) != new.get(k) for k in build_keys)
 
 
+def _strip_flatport_custom_xml(raw_xml: str) -> str | None:
+    """Return canonical XML with all `FlatPort::*` <custom><value> nodes removed."""
+    try:
+        root = ET.fromstring(raw_xml)
+    except ET.ParseError:
+        return None
+    for custom in list(root.findall("./custom")):
+        for val in list(custom.findall("value")):
+            if (val.get("key") or "").startswith("FlatPort::"):
+                custom.remove(val)
+        if len(custom) == 0:
+            root.remove(custom)
+    # Normalize inter-tag whitespace so removing/adding indented <value> lines compares equal.
+    for el in root.iter():
+        if el.text is not None and not el.text.strip():
+            el.text = ""
+        if el.tail is not None and not el.tail.strip():
+            el.tail = ""
+    return ET.canonicalize(ET.tostring(root, encoding="unicode"))
+
+
+def metainfo_only_flatport_custom_changed(base: str, head: str, rel_path: str) -> bool:
+    """Return True if a .metainfo.xml change only modified FlatPort::* <custom> values."""
+    if not base or set(base) == {"0"}:
+        return False
+    try:
+        old_raw = subprocess.check_output(
+            ["git", "show", f"{base}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        )
+        new_raw = subprocess.check_output(
+            ["git", "show", f"{head}:{rel_path}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        )
+    except Exception:
+        return False
+    old_norm = _strip_flatport_custom_xml(old_raw)
+    new_norm = _strip_flatport_custom_xml(new_raw)
+    return old_norm is not None and new_norm is not None and old_norm == new_norm
+
+
 def is_store_only_change(base: str, head: str, rel_path: str) -> bool:
     """Return True if a file under apps/<id>/ only affects storefront/website metadata, not the Flatpak binary."""
     parts = rel_path.split("/")
@@ -113,7 +153,18 @@ def is_store_only_change(base: str, head: str, rel_path: str) -> bool:
         return True
     if sub in ("flatport.json", "flatsoftware.json"):
         return not flatport_build_config_changed(base, head, rel_path)
+    if sub.endswith(".metainfo.xml"):
+        return metainfo_only_flatport_custom_changed(base, head, rel_path)
     return False
+
+
+def is_ostree_custom_metadata_file(rel_path: str) -> bool:
+    """Return True if a store-only file affects FlatPort::* custom tags injected into OSTree appstream2."""
+    parts = rel_path.split("/")
+    if len(parts) < 3:
+        return False
+    sub = parts[2]
+    return sub in ("flatport.json", "flatsoftware.json") or sub.endswith(".metainfo.xml")
 
 
 def main() -> int:
@@ -127,6 +178,7 @@ def main() -> int:
 
     all_apps = load_all_apps()
 
+    needs_metadata_refresh = False
     if args.app:
         requested = [a.strip() for a in args.app.split(",") if a.strip()]
         selected_ids = sorted(a for a in requested if a in all_apps)
@@ -145,6 +197,8 @@ def main() -> int:
                     parts = f.split("/")
                     if len(parts) >= 2 and parts[1] in all_apps:
                         if args.mode == "build" and is_store_only_change(args.base, args.head, f):
+                            if is_ostree_custom_metadata_file(f):
+                                needs_metadata_refresh = True
                             continue
                         touched.add(parts[1])
                 elif f.startswith("shared/"):
@@ -174,13 +228,18 @@ def main() -> int:
     standard = expand_arches([e for e in entries if not e["use_hostfs_mount"]])
     custom = expand_arches([e for e in entries if e["use_hostfs_mount"]])
 
+    # Only trigger standalone refresh_metadata when no binary builds are already running
+    # (publish-ostree automatically refreshes FlatPort::* custom metadata whenever any build publishes).
+    standalone_refresh = needs_metadata_refresh and len(entries) == 0
+
     out = {
         "all": entries,
         "standard": standard,
         "custom": custom,
         "has_standard": len(standard) > 0,
         "has_custom": len(custom) > 0,
-        "has_any": len(entries) > 0,
+        "needs_metadata_refresh": standalone_refresh,
+        "has_any": len(entries) > 0 or standalone_refresh,
         "app_ids": selected_ids,
     }
     print(json.dumps(out))

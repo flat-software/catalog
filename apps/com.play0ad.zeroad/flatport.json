@@ -48,22 +48,24 @@
     ],
     "system_requirements": {
       "minimum": {
-        "cpu": "2 GHz Intel/AMD processor or Apple M1",
+        "cpu": "2 GHz Intel or AMD processor",
         "cpu_cores": 2,
+        "apple_silicon": "Apple M1 or newer",
         "ram": "1 GB",
         "ram_gb": 1,
-        "gpu": "OpenGL 2.1 GPU (128 MB VRAM) or Apple M1",
+        "gpu": "Integrated GPU (128 MB VRAM)",
         "vram_gb": 0.2,
         "opengl": "2.1",
         "storage": "4 GB",
         "storage_gb": 4
       },
       "recommended": {
-        "cpu": "Modern multi-core CPU (3 GHz+) or Apple M1 or newer",
+        "cpu": "Modern multi-core CPU (3 GHz+)",
         "cpu_cores": 4,
+        "apple_silicon": "Apple M1 or newer",
         "ram": "4 GB",
         "ram_gb": 4,
-        "gpu": "OpenGL 3.3+ GPU (512 MB+ VRAM) or Apple M1",
+        "gpu": "Modern integrated or dedicated GPU (512 MB+ VRAM)",
         "vram_gb": 0.5,
         "opengl": "3.3",
         "storage": "4 GB",

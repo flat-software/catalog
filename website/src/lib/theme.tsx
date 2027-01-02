@@ -20,7 +20,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 /** Inline script injected in <head> to avoid light/dark flash on first paint. */
-export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("${STORAGE_KEY}");var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("${STORAGE_KEY}");var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 function getSystemTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
@@ -30,6 +30,7 @@ function getSystemTheme(): "light" | "dark" {
 export const ThemeProvider: FC<{children: ReactNode}> = ({children}) => {
   const [mode, setModeState] = useState<ThemeMode>("system");
   const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     setSystemTheme(getSystemTheme());
@@ -41,6 +42,7 @@ export const ThemeProvider: FC<{children: ReactNode}> = ({children}) => {
     } catch {
       // ignore storage errors
     }
+    setHydrated(true);
 
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (e: MediaQueryListEvent) => setSystemTheme(e.matches ? "dark" : "light");
@@ -51,8 +53,10 @@ export const ThemeProvider: FC<{children: ReactNode}> = ({children}) => {
   const resolved: "light" | "dark" = mode === "system" ? systemTheme : mode;
 
   useEffect(() => {
+    if (!hydrated) return;
     document.documentElement.classList.toggle("dark", resolved === "dark");
-  }, [resolved]);
+    document.documentElement.style.colorScheme = resolved;
+  }, [hydrated, resolved]);
 
   const setMode = (next: ThemeMode) => {
     setModeState(next);

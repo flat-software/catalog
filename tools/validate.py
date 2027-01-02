@@ -120,14 +120,14 @@ def normalize_system_requirements(raw: object) -> dict | None:
     if not isinstance(raw, dict):
         return None
     out: dict = {}
-    str_keys = ("cpu", "ram", "gpu", "vulkan", "opengl", "storage")
+    str_keys = ("cpu", "apple_silicon", "ram", "gpu", "vulkan", "opengl", "storage")
     num_keys = ("cpu_cores", "ram_gb", "vram_gb", "storage_gb")
     for tier_key in ("minimum", "recommended"):
         tier_raw = raw.get(tier_key)
         if not isinstance(tier_raw, dict):
             continue
         tier_out: dict = {}
-        for k in ("cpu", "cpu_cores", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
+        for k in ("cpu", "cpu_cores", "apple_silicon", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
             val = tier_raw.get(k)
             if k in str_keys and isinstance(val, str) and val.strip():
                 tier_out[k] = val.strip()
@@ -846,7 +846,7 @@ def validate_app(app_dir: Path, run_system_tools: bool) -> list[str]:
                         continue
                     has_any_tier = True
                     for spec_k, spec_v in tier_obj.items():
-                        if spec_k in ("cpu", "ram", "gpu", "vulkan", "opengl", "storage"):
+                        if spec_k in ("cpu", "apple_silicon", "ram", "gpu", "vulkan", "opengl", "storage"):
                             if not isinstance(spec_v, str) or not spec_v.strip():
                                 errors.append(f"{app_id}: store.system_requirements.{tier_key}.{spec_k} must be a non-empty string")
                         elif spec_k in ("cpu_cores", "ram_gb", "vram_gb", "storage_gb"):

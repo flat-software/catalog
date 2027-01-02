@@ -93,6 +93,7 @@ import {
   toAgeBracket,
 } from "../lib/contentRating";
 import {useLocalCurrency} from "../lib/currency";
+import {useSystemReqPlatform} from "../lib/requirementsPreference";
 import {
   formatMaintenanceDetail,
   formatMaintenanceLines,
@@ -351,7 +352,6 @@ const SpecsGrid = tiwi.div`
 const SpecCard = tiwi.div`
   well min-w-0 p-4
   only:col-span-full
-  sm:row-span-5
   sm:grid
   sm:grid-rows-subgrid
 `;
@@ -370,7 +370,6 @@ const SpecList = tiwi.dl`
   grid
   gap-y-4
   sm:mt-0
-  sm:row-span-4
   sm:grid-rows-subgrid
 `;
 
@@ -387,7 +386,20 @@ const SpecLabel = tiwi.dt`
 const SpecValue = tiwi.dd`
   text-sm
   leading-relaxed
+  text-pretty
 `;
+
+function renderSpecValue(text: string) {
+  const match = text.match(/^(.*\S)\s+(\([^()]+\))$/);
+  if (!match) return text;
+  const [, head, tail] = match;
+  return (
+    <>
+      {head}{" "}
+      <span className="inline-block">{tail}</span>
+    </>
+  );
+}
 
 const TrustItem = tiwi.li`
   flex
@@ -689,6 +701,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
   const localCurrency = useLocalCurrency(locale);
+  const [sysReqPlatform, setSysReqPlatform] = useSystemReqPlatform();
   const [showOlderReleases, setShowOlderReleases] = useState(false);
   const [licenseModalOpen, setLicenseModalOpen] = useState(false);
   const [languagesModalOpen, setLanguagesModalOpen] = useState(false);
@@ -1131,6 +1144,11 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
             ? (() => {
                 const sysReq = app.system_requirements;
                 const sysReqNote = sysReq.note_i18n?.[locale] ?? sysReq.note;
+                const hasAppleSilicon = Boolean(
+                  sysReq.minimum?.apple_silicon || sysReq.recommended?.apple_silicon
+                );
+                const activePlatform = hasAppleSilicon ? sysReqPlatform : "x86";
+                const isAppleSilicon = activePlatform === "apple-silicon";
                 const tiers = [
                   ...(sysReq.minimum ? [{key: "minimum" as const, data: sysReq.minimum}] : []),
                   ...(sysReq.recommended
@@ -1138,13 +1156,47 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                     : []),
                 ];
                 return (
-                  <Section id="system-requirements" className="scroll-mt-24">
-                    <SectionTitle>
-                      <Trans>System Requirements</Trans>
-                    </SectionTitle>
+                  <Section
+                    id="system-requirements"
+                    className="scroll-mt-24"
+                    data-sysreq-has-apple={hasAppleSilicon ? "true" : undefined}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <SectionTitle>
+                        <Trans>System Requirements</Trans>
+                      </SectionTitle>
+                      {hasAppleSilicon ? (
+                        <div
+                          role="tablist"
+                          aria-label={t`Platform`}
+                          className="inline-flex items-center rounded-lg border border-black/[0.08] bg-zinc-100 p-0.5 dark:border-white/[0.08] dark:bg-zinc-900"
+                        >
+                          <button
+                            type="button"
+                            role="tab"
+                            data-sysreq-tab="x86"
+                            aria-selected={!isAppleSilicon}
+                            onClick={() => setSysReqPlatform("x86")}
+                            className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                          >
+                            Intel / AMD
+                          </button>
+                          <button
+                            type="button"
+                            role="tab"
+                            data-sysreq-tab="apple-silicon"
+                            aria-selected={isAppleSilicon}
+                            onClick={() => setSysReqPlatform("apple-silicon")}
+                            className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                          >
+                            Apple Silicon
+                          </button>
+                        </div>
+                      ) : null}
+                    </div>
                     <SpecsGrid>
                       {tiers.map(({key, data}) => (
-                        <SpecCard key={key}>
+                        <SpecCard key={key} data-sysreq-card="" className="sm:row-span-5">
                           <SpecCardTitle>
                             {key === "minimum" ? (
                               <Trans>Minimum</Trans>
@@ -1152,13 +1204,21 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                               <Trans>Recommended</Trans>
                             )}
                           </SpecCardTitle>
-                          <SpecList>
+                          <SpecList data-sysreq-list="" className="sm:row-span-4">
+                            {data.apple_silicon ? (
+                              <SpecItem data-sysreq-only="apple-silicon">
+                                <SpecLabel>
+                                  <Trans>Chip</Trans>
+                                </SpecLabel>
+                                <SpecValue>{renderSpecValue(data.apple_silicon)}</SpecValue>
+                              </SpecItem>
+                            ) : null}
                             {data.cpu ? (
-                              <SpecItem>
+                              <SpecItem data-sysreq-only="x86">
                                 <SpecLabel>
                                   <Trans>Processor</Trans>
                                 </SpecLabel>
-                                <SpecValue>{data.cpu}</SpecValue>
+                                <SpecValue>{renderSpecValue(data.cpu)}</SpecValue>
                               </SpecItem>
                             ) : null}
                             {data.ram ? (
@@ -1166,15 +1226,15 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                                 <SpecLabel>
                                   <Trans>Memory</Trans>
                                 </SpecLabel>
-                                <SpecValue>{data.ram}</SpecValue>
+                                <SpecValue>{renderSpecValue(data.ram)}</SpecValue>
                               </SpecItem>
                             ) : null}
                             {data.gpu ? (
-                              <SpecItem>
+                              <SpecItem data-sysreq-only="x86">
                                 <SpecLabel>
                                   <Trans>Graphics</Trans>
                                 </SpecLabel>
-                                <SpecValue>{data.gpu}</SpecValue>
+                                <SpecValue>{renderSpecValue(data.gpu)}</SpecValue>
                               </SpecItem>
                             ) : null}
                             {data.storage ? (
@@ -1182,7 +1242,7 @@ function AppDetailContent({app, publisherSlug, siblingApps, similarApps}: AppDet
                                 <SpecLabel>
                                   <Trans>Storage</Trans>
                                 </SpecLabel>
-                                <SpecValue>{data.storage}</SpecValue>
+                                <SpecValue>{renderSpecValue(data.storage)}</SpecValue>
                               </SpecItem>
                             ) : null}
                           </SpecList>

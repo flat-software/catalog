@@ -1588,6 +1588,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
           minimum?: {
             cpu?: string | null;
             cpu_cores?: number | null;
+            apple_silicon?: string | null;
             ram?: string | null;
             ram_gb?: number | null;
             gpu?: string | null;
@@ -1600,6 +1601,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
           recommended?: {
             cpu?: string | null;
             cpu_cores?: number | null;
+            apple_silicon?: string | null;
             ram?: string | null;
             ram_gb?: number | null;
             gpu?: string | null;
@@ -1895,6 +1897,7 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         | {
             cpu?: string | null;
             cpu_cores?: number | null;
+            apple_silicon?: string | null;
             ram?: string | null;
             ram_gb?: number | null;
             gpu?: string | null;
@@ -1912,6 +1915,9 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       if (typeof raw.cpu === "string" && raw.cpu.trim()) tier.cpu = raw.cpu.trim();
       if (typeof raw.cpu_cores === "number" && Number.isFinite(raw.cpu_cores) && raw.cpu_cores > 0) {
         tier.cpu_cores = raw.cpu_cores;
+      }
+      if (typeof raw.apple_silicon === "string" && raw.apple_silicon.trim()) {
+        tier.apple_silicon = raw.apple_silicon.trim();
       }
       if (typeof raw.ram === "string" && raw.ram.trim()) tier.ram = raw.ram.trim();
       if (typeof raw.ram_gb === "number" && Number.isFinite(raw.ram_gb) && raw.ram_gb > 0) {

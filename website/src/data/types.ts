@@ -142,6 +142,7 @@ export interface AppBuildReport {
 export interface SystemRequirementTier {
   cpu?: string | null;
   cpu_cores?: number | null;
+  apple_silicon?: string | null;
   ram?: string | null;
   ram_gb?: number | null;
   gpu?: string | null;

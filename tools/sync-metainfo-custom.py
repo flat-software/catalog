@@ -71,14 +71,14 @@ def _normalize_system_requirements(raw: object) -> dict | None:
     if not isinstance(raw, dict):
         return None
     out: dict = {}
-    str_keys = ("cpu", "ram", "gpu", "vulkan", "opengl", "storage")
+    str_keys = ("cpu", "apple_silicon", "ram", "gpu", "vulkan", "opengl", "storage")
     num_keys = ("cpu_cores", "ram_gb", "vram_gb", "storage_gb")
     for tier_key in ("minimum", "recommended"):
         tier_raw = raw.get(tier_key)
         if not isinstance(tier_raw, dict):
             continue
         tier_out: dict = {}
-        for k in ("cpu", "cpu_cores", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
+        for k in ("cpu", "cpu_cores", "apple_silicon", "ram", "ram_gb", "gpu", "vram_gb", "vulkan", "opengl", "storage", "storage_gb"):
             val = tier_raw.get(k)
             if k in str_keys and isinstance(val, str) and val.strip():
                 tier_out[k] = val.strip()

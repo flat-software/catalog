@@ -16,7 +16,7 @@ Each app lives under `apps/<app-id>/` and must contain:
 - `icons/` — Must include an SVG or at least a 256×256 / 512×512 PNG icon (plus symbolic icon when available).
 - `screenshots/` — Local Retina/HiDPI PNG/JPEG/WebP screenshots committed in the app directory (synced to `https://flatport.org/media/<app-id>/screenshots/`). Target **≥ 2000px wide (2× Retina)**; hard CI minimum is **≥ 1600px wide** for standard desktop windows (`tools/validate.py` rejects blurry low-res screenshots).
 - `translations/*.json` (optional) — Per-locale JSON (`summary`, `description`, `captions`), compiled into `<app-id>.metainfo.xml` via `python3 tools/compile-i18n.py`.
-- `flatport.json` — Build configuration, validation badge tier, disclosures, and store media paths. For ARM64-compatible games (native or when ARM64/FEX support ships), include Apple Silicon M-series chips (e.g. `Apple M1`, `Apple M1 Pro / M2`, `Apple M2 Pro`) inline in `store.system_requirements` `cpu` and `gpu` fields alongside Intel/AMD/NVIDIA specs.
+- `flatport.json` — Build configuration, validation badge tier, disclosures, and store media paths. For ARM64-compatible games (native or when ARM64/FEX support ships), set `store.system_requirements.{minimum,recommended}.apple_silicon` (e.g. `"Apple M1 or newer"`, `"Apple M1 Pro / M2 or newer"`, `"Apple M2 Pro or newer"`) while keeping `cpu` and `gpu` clean for Intel/AMD PCs.
 
 ## App ID Convention
 

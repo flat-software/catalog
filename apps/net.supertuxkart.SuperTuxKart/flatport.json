@@ -46,22 +46,24 @@
     ],
     "system_requirements": {
       "minimum": {
-        "cpu": "Dual-core Intel, AMD, or Apple M1 CPU",
+        "cpu": "Dual-core Intel or AMD CPU",
         "cpu_cores": 2,
+        "apple_silicon": "Apple M1 or newer",
         "ram": "1 GB",
         "ram_gb": 1,
-        "gpu": "OpenGL 3.3 GPU, 512 MB VRAM (GTX 470 / Intel HD 4000 / Apple M1)",
+        "gpu": "Integrated GPU, 512 MB VRAM (GTX 470 / Intel HD 4000)",
         "vram_gb": 0.5,
         "opengl": "3.3",
         "storage": "800 MB",
         "storage_gb": 0.8
       },
       "recommended": {
-        "cpu": "Intel Core i5 / AMD Ryzen / Apple M1 or newer",
+        "cpu": "Intel Core i5 / AMD Ryzen or better",
         "cpu_cores": 4,
+        "apple_silicon": "Apple M1 or newer",
         "ram": "2 GB",
         "ram_gb": 2,
-        "gpu": "OpenGL 3.3 GPU, 1 GB+ VRAM (GTX 950 / RX 460 / Apple M1)",
+        "gpu": "Dedicated GPU, 1 GB+ VRAM (GTX 950 / RX 460)",
         "vram_gb": 1,
         "opengl": "3.3",
         "storage": "1 GB",

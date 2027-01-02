@@ -46,21 +46,23 @@
     ],
     "system_requirements": {
       "minimum": {
-        "cpu": "64-bit multi-core CPU or Apple M1",
+        "cpu": "64-bit multi-core CPU",
         "cpu_cores": 2,
+        "apple_silicon": "Apple M1 or newer",
         "ram": "4 GB",
         "ram_gb": 4,
-        "gpu": "Vulkan-capable GPU or Apple M1",
+        "gpu": "Vulkan-capable integrated or dedicated GPU",
         "vulkan": "1.2",
         "storage": "2 GB",
         "storage_gb": 2
       },
       "recommended": {
-        "cpu": "Modern multi-core CPU or Apple M1 Pro / M2",
+        "cpu": "Modern multi-core CPU",
         "cpu_cores": 4,
+        "apple_silicon": "Apple M1 Pro / M2 or newer",
         "ram": "8 GB",
         "ram_gb": 8,
-        "gpu": "Dedicated Vulkan GPU (2 GB+ VRAM) or Apple M1 Pro / M2",
+        "gpu": "Dedicated GPU (2 GB+ VRAM)",
         "vram_gb": 2,
         "vulkan": "1.3",
         "storage": "4 GB SSD",

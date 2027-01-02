@@ -54,6 +54,7 @@ jobs:
       custom: ${{ steps.plan.outputs.custom }}
       has_standard: ${{ steps.plan.outputs.has_standard }}
       has_custom: ${{ steps.plan.outputs.has_custom }}
+      needs_metadata_refresh: ${{ steps.plan.outputs.needs_metadata_refresh }}
       has_any: ${{ steps.plan.outputs.has_any }}
     steps:
       - name: Checkout
@@ -65,7 +66,7 @@ jobs:
         id: plan
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ "${{ inputs.refresh_metadata }}" = "true" ] || [ -n "${{ inputs.publish_from_run_id }}" ]; } && [ -z "${{ inputs.app_id }}" ]; then
-            PLAN='{"standard":[],"custom":[],"has_standard":false,"has_custom":false,"has_any":true}'
+            PLAN='{"standard":[],"custom":[],"has_standard":false,"has_custom":false,"needs_metadata_refresh":false,"has_any":true}'
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.app_id }}" ]; then
               PLAN=$(python3 tools/changed-apps.py --app "${{ inputs.app_id }}")
@@ -82,6 +83,7 @@ jobs:
           echo "custom=$(echo "$PLAN" | jq -c '.custom')" >> "$GITHUB_OUTPUT"
           echo "has_standard=$(echo "$PLAN" | jq -r '.has_standard')" >> "$GITHUB_OUTPUT"
           echo "has_custom=$(echo "$PLAN" | jq -r '.has_custom')" >> "$GITHUB_OUTPUT"
+          echo "needs_metadata_refresh=$(echo "$PLAN" | jq -r '.needs_metadata_refresh // false')" >> "$GITHUB_OUTPUT"
           echo "has_any=$(echo "$PLAN" | jq -r '.has_any')" >> "$GITHUB_OUTPUT"
 
   build-standard:
@@ -406,7 +408,7 @@ jobs:
           if [ "${{ inputs.resign_all }}" = "true" ]; then
             ARGS+=(--resign-all)
           fi
-          if [ "${{ inputs.refresh_metadata }}" = "true" ]; then
+          if [ "${{ inputs.refresh_metadata }}" = "true" ] || [ "${{ needs.detect.outputs.needs_metadata_refresh }}" = "true" ]; then
             ARGS+=(--refresh-metadata)
           fi
           if [ "${{ inputs.force_recommit }}" = "true" ]; then

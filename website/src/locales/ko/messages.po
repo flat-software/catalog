@@ -11,23 +11,23 @@ msgstr ""
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
 #: src/components/AppCard.tsx:274
-#: src/components/SearchModal.tsx:740
+#: src/components/SearchModal.tsx:751
 #: src/routes/publishers.$slug.tsx:239
 #: src/routes/publishers.index.tsx:126
 msgid "{0, plural, one {# app} other {# apps}}"
 msgstr "{0, plural, other {앱 #개}}"
 
 #. placeholder {0}: flatItems.length
-#: src/components/SearchModal.tsx:779
+#: src/components/SearchModal.tsx:790
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {결과 #건}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1284
+#: src/routes/apps.$appId.tsx:1337
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {이전 버전 #개 더 보기}}"
 
-#: src/routes/apps.$appId.tsx:1824
+#: src/routes/apps.$appId.tsx:1878
 msgid "{appName} Age Rating"
 msgstr "{appName} 연령 등급"
 
@@ -39,11 +39,11 @@ msgstr "{appName} 권장 연령은 {age}입니다"
 msgid "{appName} is suitable for all ages"
 msgstr "{appName}은(는) 모든 연령에 적합합니다"
 
-#: src/routes/apps.$appId.tsx:1768
+#: src/routes/apps.$appId.tsx:1822
 msgid "{appName} Languages"
 msgstr "{appName} 지원 언어"
 
-#: src/routes/apps.$appId.tsx:1899
+#: src/routes/apps.$appId.tsx:1953
 msgid "{appName} License"
 msgstr "{appName} 라이선스"
 
@@ -76,7 +76,7 @@ msgstr "{installsCompact}회 설치 / 30일"
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "최근 30일간 {installsFormatted}회 설치"
 
-#: src/routes/apps.$appId.tsx:1590
+#: src/routes/apps.$appId.tsx:1643
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {#개 언어}}"
 
@@ -105,7 +105,7 @@ msgstr "{appName} 소개"
 msgid "Active"
 msgstr "활발"
 
-#: src/components/EmbedBadgeModal.tsx:166
+#: src/components/EmbedBadgeModal.tsx:170
 msgid "Add an official Flatport badge to {targetName}'s README or website."
 msgstr "{targetName}의 README나 공식 웹사이트에 Flatport 공식 배지를 추가하세요."
 
@@ -117,9 +117,9 @@ msgstr "Flatport를 한 번만 추가하면 Flathub와 함께 소프트웨어 �
 msgid "Add Flatport Repository"
 msgstr "Flatport 저장소 추가"
 
-#: src/components/Header.tsx:287
-#: src/components/Header.tsx:288
-#: src/components/Header.tsx:293
+#: src/components/Header.tsx:289
+#: src/components/Header.tsx:290
+#: src/components/Header.tsx:295
 msgid "Add Repo"
 msgstr "저장소 추가"
 
@@ -127,8 +127,8 @@ msgstr "저장소 추가"
 msgid "Add the Flatport repository"
 msgstr "Flatport 저장소 추가"
 
-#: src/routes/apps.$appId.tsx:1466
-#: src/routes/apps.$appId.tsx:1560
+#: src/routes/apps.$appId.tsx:1519
+#: src/routes/apps.$appId.tsx:1613
 msgid "Age rating"
 msgstr "연령 등급"
 
@@ -160,7 +160,7 @@ msgstr "앱이 표준 시스템 카메라 권한 요청을 지원하기 전까�
 msgid "App ID copied"
 msgstr "App ID를 복사했습니다"
 
-#: src/routes/apps.$appId.tsx:1781
+#: src/routes/apps.$appId.tsx:1835
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "이 패키지에 포함된 앱 인터페이스 언어({languagesCount}개)입니다."
 
@@ -168,11 +168,12 @@ msgstr "이 패키지에 포함된 앱 인터페이스 언어({languagesCount}�
 msgid "App not found in the harbor"
 msgstr "항구에서 앱을 찾을 수 없습니다"
 
-#: src/routes/apps.$appId.tsx:1377
+#: src/routes/apps.$appId.tsx:1430
 msgid "Approved by the app's developer"
 msgstr "앱 개발자의 공식 승인을 받았습니다"
 
-#: src/components/SearchModal.tsx:618
+#: src/components/Header.tsx:220
+#: src/components/SearchModal.tsx:629
 msgid "Apps"
 msgstr "앱"
 
@@ -184,7 +185,7 @@ msgstr "{pubName}의 앱"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "앱은 컴퓨터 전체나 홈 폴더에 대한 포괄적 접근 없이 안전하게 격리됩니다. 개발자 명령 실행 등 추가 권한이 필요한 경우 앱 페이지에 명확히 표시됩니다."
 
-#: src/routes/apps.$appId.tsx:1616
+#: src/routes/apps.$appId.tsx:1669
 msgid "Architectures"
 msgstr "지원 아키텍처"
 
@@ -212,7 +213,7 @@ msgstr "카탈로그로 돌아가기"
 msgid "Back to home"
 msgstr "홈으로 돌아가기"
 
-#: src/routes/apps.$appId.tsx:1881
+#: src/routes/apps.$appId.tsx:1935
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "Linux 자녀 보호 기능에서 사용하는 표준 OARS 1.1 메타데이터를 기반으로 합니다."
 
@@ -233,7 +234,7 @@ msgstr "짧은 예술적 또는 비성적 노출"
 msgid "Browse all {totalCount} apps"
 msgstr "전체 앱 {totalCount}개 둘러보기"
 
-#: src/routes/apps.$appId.tsx:1742
+#: src/routes/apps.$appId.tsx:1795
 msgid "Browse full catalog →"
 msgstr "전체 카탈로그 보기 →"
 
@@ -242,7 +243,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "Flatport에 앱을 제공하는 독립 개발자, 오픈소스 팀, 기업을 둘러보세요."
 
 #: src/components/BuildReportModal.tsx:238
-#: src/routes/apps.$appId.tsx:1696
+#: src/routes/apps.$appId.tsx:1749
 msgid "Build & security report"
 msgstr "빌드 및 보안 리포트"
 
@@ -275,8 +276,7 @@ msgid "Cartoon violence"
 msgstr "만화적 폭력 표현"
 
 #: src/components/CatalogView.tsx:811
-#: src/components/Footer.tsx:83
-#: src/components/Header.tsx:218
+#: src/components/Footer.tsx:85
 msgid "Catalog"
 msgstr "카탈로그"
 
@@ -288,27 +288,31 @@ msgstr "카탈로그 JSON:"
 msgid "Category or tier not found"
 msgstr "카테고리 또는 등급을 찾을 수 없습니다"
 
+#: src/routes/apps.$appId.tsx:1204
+msgid "Chip"
+msgstr "칩"
+
 #: src/components/CatalogView.tsx:937
-#: src/components/SearchModal.tsx:594
+#: src/components/SearchModal.tsx:605
 msgid "Clear search"
 msgstr "검색어 지우기"
 
 #: src/components/BuildReportModal.tsx:242
 #: src/components/BuildReportModal.tsx:505
-#: src/components/EmbedBadgeModal.tsx:156
-#: src/components/EmbedBadgeModal.tsx:251
+#: src/components/EmbedBadgeModal.tsx:160
+#: src/components/EmbedBadgeModal.tsx:255
 #: src/components/InstallSplitButton.tsx:350
 #: src/components/InstallSplitButton.tsx:416
-#: src/components/SearchModal.tsx:599
-#: src/components/SearchModal.tsx:773
-#: src/routes/apps.$appId.tsx:1772
-#: src/routes/apps.$appId.tsx:1812
-#: src/routes/apps.$appId.tsx:1828
-#: src/routes/apps.$appId.tsx:1887
-#: src/routes/apps.$appId.tsx:1903
-#: src/routes/apps.$appId.tsx:2010
-#: src/routes/publishers.$slug.tsx:336
-#: src/routes/publishers.$slug.tsx:405
+#: src/components/SearchModal.tsx:610
+#: src/components/SearchModal.tsx:784
+#: src/routes/apps.$appId.tsx:1826
+#: src/routes/apps.$appId.tsx:1866
+#: src/routes/apps.$appId.tsx:1882
+#: src/routes/apps.$appId.tsx:1941
+#: src/routes/apps.$appId.tsx:1957
+#: src/routes/apps.$appId.tsx:2064
+#: src/routes/publishers.$slug.tsx:337
+#: src/routes/publishers.$slug.tsx:406
 msgid "Close"
 msgstr "닫기"
 
@@ -353,24 +357,24 @@ msgid "Contains no violence"
 msgstr "폭력적인 내용이 없습니다"
 
 #: src/routes/apps.$appId.tsx:915
-#: src/routes/apps.$appId.tsx:1525
+#: src/routes/apps.$appId.tsx:1578
 msgid "Controller"
 msgstr "컨트롤러"
 
 #: src/components/BuildReportModal.tsx:330
 #: src/components/CopyCommand.tsx:127
-#: src/components/EmbedBadgeModal.tsx:219
-#: src/components/EmbedBadgeModal.tsx:241
+#: src/components/EmbedBadgeModal.tsx:223
+#: src/components/EmbedBadgeModal.tsx:245
 msgid "Copied"
 msgstr "복사됨"
 
 #: src/components/BuildReportModal.tsx:330
 #: src/components/CopyCommand.tsx:124
 #: src/components/CopyCommand.tsx:127
-#: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
-#: src/components/EmbedBadgeModal.tsx:237
+#: src/components/EmbedBadgeModal.tsx:223
 #: src/components/EmbedBadgeModal.tsx:241
+#: src/components/EmbedBadgeModal.tsx:245
 msgid "Copy"
 msgstr "복사"
 
@@ -395,11 +399,11 @@ msgid "Crude or slapstick humor"
 msgstr "거칠거나 슬랩스틱한 유머"
 
 #: src/components/InstallSplitButton.tsx:370
-#: src/routes/publishers.$slug.tsx:359
+#: src/routes/publishers.$slug.tsx:360
 msgid "Current user only (--user)"
 msgstr "현재 사용자만 (--user)"
 
-#: src/components/EmbedBadgeModal.tsx:197
+#: src/components/EmbedBadgeModal.tsx:201
 msgid "Dark background"
 msgstr "어두운 배경"
 
@@ -443,7 +447,7 @@ msgstr "디자인 및 사진"
 msgid "Desktop Apps"
 msgstr "데스크톱 앱"
 
-#: src/routes/apps.$appId.tsx:1470
+#: src/routes/apps.$appId.tsx:1523
 msgid "Details"
 msgstr "자세히"
 
@@ -495,7 +499,7 @@ msgstr "설치 시 개발사로부터 공식 앱을 직접 다운로드하고 �
 msgid "Drugs"
 msgstr "약물 및 음주"
 
-#: src/routes/apps.$appId.tsx:1702
+#: src/routes/apps.$appId.tsx:1755
 #: src/routes/publishers.$slug.tsx:301
 msgid "Embed badge"
 msgstr "배지 삽입"
@@ -512,7 +516,7 @@ msgstr "불법 약물 사용 조장"
 msgid "Encouragement of tobacco use"
 msgstr "흡연 조장"
 
-#: src/routes/apps.$appId.tsx:1588
+#: src/routes/apps.$appId.tsx:1641
 msgid "English only"
 msgstr "영어만 지원"
 
@@ -578,12 +582,12 @@ msgstr "판타지 폭력 표현"
 msgid "Featured"
 msgstr "추천순"
 
-#: src/components/SearchModal.tsx:620
+#: src/components/SearchModal.tsx:631
 msgid "Featured Apps"
 msgstr "추천 앱"
 
 #: src/components/InstallSplitButton.tsx:390
-#: src/routes/publishers.$slug.tsx:379
+#: src/routes/publishers.$slug.tsx:380
 msgid "First time? Add Flatport remote"
 msgstr "처음이신가요? Flatport 저장소 추가"
 
@@ -607,7 +611,7 @@ msgstr "최저"
 msgid "Games"
 msgstr "게임"
 
-#: src/components/EmbedBadgeModal.tsx:152
+#: src/components/EmbedBadgeModal.tsx:156
 msgid "Get it on Flatport Badge"
 msgstr "Flatport 배지"
 
@@ -640,16 +644,16 @@ msgstr "잔혹한 인간 또는 동물 희생 제의 묘사"
 msgid "Graphic depictions of sexual violence"
 msgstr "노골적인 성폭력 묘사"
 
-#: src/routes/apps.$appId.tsx:1175
+#: src/routes/apps.$appId.tsx:1228
 msgid "Graphics"
 msgstr "그래픽"
 
 #: src/routes/apps.$appId.tsx:923
-#: src/routes/apps.$appId.tsx:1533
+#: src/routes/apps.$appId.tsx:1586
 msgid "Graphics tablet"
 msgstr "그래픽 태블릿"
 
-#: src/routes/apps.$appId.tsx:1325
+#: src/routes/apps.$appId.tsx:1378
 msgid "Hardware-tested by Flatport"
 msgstr "Flatport 실기기 테스트 완료"
 
@@ -673,7 +677,7 @@ msgstr "파일마다 확인을 요청하는 대신 사진 폴더에 지속적으
 msgid "Has ongoing read and write access to your Videos folder instead of asking file by file."
 msgstr "파일마다 확인을 요청하는 대신 동영상 폴더에 지속적으로 읽기 및 쓰기 접근 권한을 가집니다."
 
-#: src/routes/apps.$appId.tsx:1282
+#: src/routes/apps.$appId.tsx:1335
 msgid "Hide older releases"
 msgstr "이전 버전 접기"
 
@@ -685,7 +689,7 @@ msgstr "역사적 분쟁에 대한 언급"
 msgid "Historical references to slavery"
 msgstr "노예제에 대한 역사적 언급"
 
-#: src/routes/apps.$appId.tsx:1452
+#: src/routes/apps.$appId.tsx:1505
 msgid "How Flatport tiers work →"
 msgstr "Flatport 등급 안내 →"
 
@@ -693,7 +697,7 @@ msgstr "Flatport 등급 안내 →"
 msgid "How tiers work"
 msgstr "등급 기준 보기"
 
-#: src/components/EmbedBadgeModal.tsx:228
+#: src/components/EmbedBadgeModal.tsx:232
 msgid "HTML"
 msgstr "HTML"
 
@@ -727,7 +731,7 @@ msgstr "모든 앱 공통"
 msgid "Infrequent"
 msgstr "드문 업데이트"
 
-#: src/routes/apps.$appId.tsx:1517
+#: src/routes/apps.$appId.tsx:1570
 msgid "Input"
 msgstr "입력 장치"
 
@@ -743,7 +747,7 @@ msgstr "터미널로 {appName} 설치"
 msgid "Install all {appsCount}"
 msgstr "{appsCount}개 모두 설치"
 
-#: src/routes/publishers.$slug.tsx:330
+#: src/routes/publishers.$slug.tsx:331
 msgid "Install all {appsCount} apps by {pubName}"
 msgstr "{pubName}의 앱 {appsCount}개 모두 설치"
 
@@ -755,7 +759,7 @@ msgstr "앱 설치 및 자동 업데이트"
 msgid "Install any app from the catalog, and get fast, verified updates automatically whenever you update your system."
 msgstr "카탈로그에서 원하는 앱을 설치하면 시스템을 업데이트할 때마다 빠르고 검증된 업데이트를 자동으로 받을 수 있습니다."
 
-#: src/routes/publishers.$slug.tsx:353
+#: src/routes/publishers.$slug.tsx:354
 msgid "Install command ({appsCount} apps)"
 msgstr "설치 명령 (앱 {appsCount}개)"
 
@@ -768,16 +772,16 @@ msgid "Install Flatport"
 msgstr "Flatport 설치"
 
 #: src/components/InstallSplitButton.tsx:373
-#: src/routes/publishers.$slug.tsx:362
+#: src/routes/publishers.$slug.tsx:363
 msgid "Install for your account without administrator privileges."
 msgstr "관리자 권한 없이 현재 계정에만 설치합니다."
 
-#: src/routes/apps.$appId.tsx:1426
+#: src/routes/apps.$appId.tsx:1479
 msgid "Install Notes"
 msgstr "설치 참고 사항"
 
 #: src/components/BuildReportModal.tsx:370
-#: src/routes/apps.$appId.tsx:1625
+#: src/routes/apps.$appId.tsx:1678
 msgid "Install size"
 msgstr "설치 크기"
 
@@ -825,7 +829,7 @@ msgstr "강한 사실적 폭력 표현"
 msgid "Internet & Mail"
 msgstr "인터넷 및 메일"
 
-#: src/routes/apps.$appId.tsx:1353
+#: src/routes/apps.$appId.tsx:1406
 msgid "Isolated sandbox, plus direct access to the specific items listed below"
 msgstr "격리된 샌드박스 환경이며 아래에 명시된 항목에 직접 접근"
 
@@ -833,24 +837,24 @@ msgstr "격리된 샌드박스 환경이며 아래에 명시된 항목에 직접
 msgid "Issues"
 msgstr "문제 발견"
 
-#: src/routes/apps.$appId.tsx:1538
-#: src/routes/apps.$appId.tsx:1541
+#: src/routes/apps.$appId.tsx:1591
+#: src/routes/apps.$appId.tsx:1594
 msgid "Keyboard"
 msgstr "키보드"
 
-#: src/components/Header.tsx:254
+#: src/components/Header.tsx:256
 msgid "Language"
 msgstr "언어"
 
-#: src/routes/apps.$appId.tsx:1577
+#: src/routes/apps.$appId.tsx:1630
 msgid "Languages"
 msgstr "지원 언어"
 
-#: src/routes/apps.$appId.tsx:1600
+#: src/routes/apps.$appId.tsx:1653
 msgid "License"
 msgstr "라이선스"
 
-#: src/components/EmbedBadgeModal.tsx:185
+#: src/components/EmbedBadgeModal.tsx:189
 msgid "Light background"
 msgstr "밝은 배경"
 
@@ -866,7 +870,7 @@ msgstr "제한된 음성 채팅"
 msgid "Load more"
 msgstr "더 보기"
 
-#: src/components/EmbedBadgeModal.tsx:206
+#: src/components/EmbedBadgeModal.tsx:210
 msgid "Markdown (GitHub README)"
 msgstr "Markdown (GitHub README)"
 
@@ -882,7 +886,7 @@ msgstr "미디어"
 msgid "Media Folders"
 msgstr "미디어 폴더"
 
-#: src/routes/apps.$appId.tsx:1167
+#: src/routes/apps.$appId.tsx:1220
 msgid "Memory"
 msgstr "메모리"
 
@@ -922,7 +926,7 @@ msgstr "약간 선정적인 의상 또는 외형"
 msgid "Mild suggestive themes"
 msgstr "경미한 선정적 주제"
 
-#: src/routes/apps.$appId.tsx:1150
+#: src/routes/apps.$appId.tsx:1194
 msgid "Minimum"
 msgstr "최소 사양"
 
@@ -942,7 +946,7 @@ msgstr "관리되는 온라인 채팅"
 msgid "Money"
 msgstr "결제 및 광고"
 
-#: src/routes/apps.$appId.tsx:1714
+#: src/routes/apps.$appId.tsx:1767
 msgid "More by {developerName}"
 msgstr "{developerName}의 다른 앱"
 
@@ -961,8 +965,8 @@ msgstr "설치 많은순"
 msgid "Most Starred"
 msgstr "스타 많은순"
 
-#: src/routes/apps.$appId.tsx:1546
-#: src/routes/apps.$appId.tsx:1549
+#: src/routes/apps.$appId.tsx:1599
+#: src/routes/apps.$appId.tsx:1602
 msgid "Mouse"
 msgstr "마우스"
 
@@ -970,7 +974,7 @@ msgstr "마우스"
 msgid "Music Folder"
 msgstr "음악 폴더"
 
-#: src/components/SearchModal.tsx:761
+#: src/components/SearchModal.tsx:772
 msgid "Navigate"
 msgstr "이동"
 
@@ -991,7 +995,7 @@ msgstr "조건에 맞는 앱이 없습니다."
 msgid "No Drugs"
 msgstr "약물 및 음주 없음"
 
-#: src/components/SearchModal.tsx:606
+#: src/components/SearchModal.tsx:617
 msgid "No matching apps or publishers"
 msgstr "일치하는 앱이나 개발사가 없습니다"
 
@@ -1019,7 +1023,7 @@ msgstr "거친 언어 없음"
 msgid "No Violence"
 msgstr "폭력 없음"
 
-#: src/routes/apps.$appId.tsx:1503
+#: src/routes/apps.$appId.tsx:1556
 msgid "No violence, mature themes, or online chat declared."
 msgstr "폭력, 성인용 주제 또는 온라인 채팅이 신고되지 않았습니다."
 
@@ -1039,7 +1043,7 @@ msgstr "간헐적 간접 광고"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "개발사 공식 릴리스를 Flatport가 패키징 및 서명"
 
-#: src/routes/apps.$appId.tsx:1998
+#: src/routes/apps.$appId.tsx:2052
 msgid "Official license & terms"
 msgstr "공식 라이선스 및 약관"
 
@@ -1059,7 +1063,7 @@ msgstr "ARM 지원"
 msgid "one-time"
 msgstr "일회성"
 
-#: src/components/SearchModal.tsx:767
+#: src/components/SearchModal.tsx:778
 msgid "Open"
 msgstr "열기"
 
@@ -1087,7 +1091,7 @@ msgstr "OSTree 커밋"
 msgid "OSTree Remote:"
 msgstr "OSTree 원격 주소:"
 
-#: src/routes/apps.$appId.tsx:1511
+#: src/routes/apps.$appId.tsx:1564
 msgid "Package Details"
 msgstr "패키지 정보"
 
@@ -1123,11 +1127,15 @@ msgstr "검토 중"
 msgid "Pictures Folder"
 msgstr "사진 폴더"
 
+#: src/routes/apps.$appId.tsx:1154
+msgid "Platform"
+msgstr "플랫폼"
+
 #: src/components/ScreenshotGallery.tsx:562
 msgid "Play trailer"
 msgstr "소개 영상 재생"
 
-#: src/components/EmbedBadgeModal.tsx:173
+#: src/components/EmbedBadgeModal.tsx:177
 msgid "Preview"
 msgstr "미리보기"
 
@@ -1144,7 +1152,7 @@ msgstr "가격"
 msgid "Private by default"
 msgstr "기본 개인정보 보호"
 
-#: src/routes/apps.$appId.tsx:1159
+#: src/routes/apps.$appId.tsx:1212
 msgid "Processor"
 msgstr "프로세서"
 
@@ -1152,7 +1160,7 @@ msgstr "프로세서"
 msgid "Productivity"
 msgstr "생산성"
 
-#: src/routes/apps.$appId.tsx:1641
+#: src/routes/apps.$appId.tsx:1694
 msgid "Project Website"
 msgstr "공식 웹사이트"
 
@@ -1161,7 +1169,7 @@ msgid "Promoted to Gold automatically once the app no longer needs extra permiss
 msgstr "앱이 더 이상 추가 권한을 필요로 하지 않으면 자동으로 골드 등급으로 승격됩니다."
 
 #: src/routes/apps.$appId.tsx:702
-#: src/routes/apps.$appId.tsx:1980
+#: src/routes/apps.$appId.tsx:2034
 msgid "Proprietary"
 msgstr "독점 라이선스"
 
@@ -1177,9 +1185,9 @@ msgstr "퍼블리셔를 찾을 수 없습니다"
 msgid "Publisher Website"
 msgstr "개발사 웹사이트"
 
-#: src/components/Footer.tsx:86
-#: src/components/Header.tsx:221
-#: src/components/SearchModal.tsx:673
+#: src/components/Footer.tsx:88
+#: src/components/Header.tsx:223
+#: src/components/SearchModal.tsx:684
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
 msgstr "개발사"
@@ -1188,7 +1196,7 @@ msgstr "개발사"
 msgid "Randomized paid items or loot boxes"
 msgstr "유료 확률형 아이템 또는 전리품 상자"
 
-#: src/routes/apps.$appId.tsx:2145
+#: src/routes/apps.$appId.tsx:2199
 msgid "Read more"
 msgstr "더 읽기"
 
@@ -1223,7 +1231,7 @@ msgstr "최근 업데이트순"
 msgid "Recently Updated"
 msgstr "최근 업데이트"
 
-#: src/routes/apps.$appId.tsx:1152
+#: src/routes/apps.$appId.tsx:1196
 msgid "Recommended"
 msgstr "권장 사양"
 
@@ -1267,7 +1275,7 @@ msgstr "성폭력에 대한 언급"
 msgid "References to tobacco"
 msgstr "흡연에 대한 언급"
 
-#: src/routes/apps.$appId.tsx:1209
+#: src/routes/apps.$appId.tsx:1262
 msgid "Release Notes"
 msgstr "릴리스 노트"
 
@@ -1279,11 +1287,11 @@ msgstr "공식 릴리스 패키징"
 msgid "Repo Manifest:"
 msgstr "저장소 매니페스트:"
 
-#: src/routes/apps.$appId.tsx:1653
+#: src/routes/apps.$appId.tsx:1706
 msgid "Report an Issue"
 msgstr "문제 신고"
 
-#: src/routes/apps.$appId.tsx:1682
+#: src/routes/apps.$appId.tsx:1735
 msgid "Report packaging issue"
 msgstr "패키징 문제 신고"
 
@@ -1299,7 +1307,7 @@ msgstr "그래픽 태블릿 필요"
 msgid "Reset filters"
 msgstr "필터 초기화"
 
-#: src/routes/apps.$appId.tsx:1428
+#: src/routes/apps.$appId.tsx:1481
 msgid "Reviewed Permissions & Notes"
 msgstr "검토된 권한 및 참고 사항"
 
@@ -1311,11 +1319,11 @@ msgstr "실행 명령을 복사했습니다"
 msgid "Run this command in your terminal to install directly from the Flatport repository."
 msgstr "터미널에서 아래 명령을 실행하면 Flatport 저장소에서 바로 설치할 수 있습니다."
 
-#: src/routes/publishers.$slug.tsx:346
+#: src/routes/publishers.$slug.tsx:347
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "터미널에서 아래 명령 한 줄을 실행하면 Flatport에서 {pubName}의 앱 {appsCount}개를 모두 설치할 수 있습니다."
 
-#: src/routes/apps.$appId.tsx:1338
+#: src/routes/apps.$appId.tsx:1391
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "디스플레이 호환 모드(XWayland)로 실행"
 
@@ -1324,7 +1332,7 @@ msgstr "디스플레이 호환 모드(XWayland)로 실행"
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "최신 디스플레이에서 네이티브로 실행되며, 검토된 특정 폴더·하드웨어·개발 도구에 접근합니다."
 
-#: src/routes/apps.$appId.tsx:1336
+#: src/routes/apps.$appId.tsx:1389
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "최신 Linux 디스플레이(Wayland)에서 매끄럽게 실행"
 
@@ -1344,27 +1352,27 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "스크린샷 {shotNum}"
 
-#: src/components/Header.tsx:235
 #: src/components/Header.tsx:237
-#: src/components/SearchModal.tsx:560
+#: src/components/Header.tsx:239
+#: src/components/SearchModal.tsx:571
 msgid "Search apps and publishers"
 msgstr "앱 및 개발사 검색"
 
-#: src/components/SearchModal.tsx:561
+#: src/components/SearchModal.tsx:572
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "앱, 개발사, 카테고리 또는 App ID 검색…"
 
-#: src/components/Header.tsx:241
+#: src/components/Header.tsx:243
 msgid "Search…"
 msgstr "검색…"
 
-#: src/components/Footer.tsx:92
-#: src/components/Header.tsx:227
+#: src/components/Footer.tsx:94
+#: src/components/Header.tsx:229
 msgid "Setup"
 msgstr "설치"
 
 #: src/components/InstallSplitButton.tsx:404
-#: src/routes/publishers.$slug.tsx:393
+#: src/routes/publishers.$slug.tsx:394
 msgid "Setup Guide"
 msgstr "설치 안내"
 
@@ -1396,7 +1404,7 @@ msgstr "다른 사용자와 정확한 위치 공유"
 msgid "Shares user profile info with other users"
 msgstr "다른 사용자와 프로필 정보 공유"
 
-#: src/routes/apps.$appId.tsx:2145
+#: src/routes/apps.$appId.tsx:2199
 msgid "Show less"
 msgstr "접기"
 
@@ -1420,7 +1428,7 @@ msgstr "실버"
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "실버 등급 앱은 골드만큼 매끄럽게 실행되지만, 문서·사진·음악 폴더, 웹캠, 로컬 개발 도구 등 샌드박스 외부의 특정 리소스에 직접 접근합니다."
 
-#: src/routes/apps.$appId.tsx:1736
+#: src/routes/apps.$appId.tsx:1789
 msgid "Similar apps"
 msgstr "비슷한 앱"
 
@@ -1452,7 +1460,7 @@ msgstr "별도의 업데이트 팝업 없이 다른 앱들과 함께 자동으�
 msgid "Steady"
 msgstr "꾸준함"
 
-#: src/routes/apps.$appId.tsx:1183
+#: src/routes/apps.$appId.tsx:1236
 msgid "Storage"
 msgstr "저장 공간"
 
@@ -1468,7 +1476,7 @@ msgstr "강한 비속어 및 욕설"
 msgid "Strong Language"
 msgstr "언어 표현"
 
-#: src/routes/apps.$appId.tsx:1349
+#: src/routes/apps.$appId.tsx:1402
 msgid "Strongest privacy protection: only accesses files you choose to open"
 msgstr "최고 수준의 개인정보 보호: 직접 선택한 파일만 접근"
 
@@ -1518,7 +1526,7 @@ msgstr "게임 컨트롤러 지원"
 msgid "Supports graphics tablets"
 msgstr "그래픽 태블릿 지원"
 
-#: src/routes/apps.$appId.tsx:1143
+#: src/routes/apps.$appId.tsx:1149
 msgid "System Requirements"
 msgstr "시스템 요구 사항"
 
@@ -1551,7 +1559,7 @@ msgstr "최신 Linux 디스플레이(Wayland)에서 실기기 테스트를 완�
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "설치 직후 안정적으로 실행되는지 테스트했습니다."
 
-#: src/routes/apps.$appId.tsx:1984
+#: src/routes/apps.$appId.tsx:2038
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "이 앱은 개발사의 공식 약관과 라이선스 계약에 따라 배포되는 독점 소프트웨어입니다. 소스 코드는 수정이나 재배포용으로 공개되지 않았습니다."
 
@@ -1563,13 +1571,13 @@ msgstr "이 카테고리나 등급은 카탈로그에 없습니다."
 msgid "This link drifted out of harbor."
 msgstr "이 링크는 항구 밖으로 떠내려간 것 같습니다."
 
-#: src/components/Footer.tsx:89
-#: src/components/Header.tsx:224
+#: src/components/Footer.tsx:91
+#: src/components/Header.tsx:226
 msgid "Tiers"
 msgstr "등급"
 
-#: src/components/Header.tsx:277
-#: src/components/Header.tsx:278
+#: src/components/Header.tsx:279
+#: src/components/Header.tsx:280
 msgid "Toggle dark mode"
 msgstr "다크 모드 전환"
 
@@ -1581,7 +1589,7 @@ msgstr "소개 영상"
 msgid "Trailer {trailerNum}"
 msgstr "소개 영상 {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1310
+#: src/routes/apps.$appId.tsx:1363
 msgid "Trust & Verification"
 msgstr "신뢰 및 검증"
 
@@ -1589,11 +1597,11 @@ msgstr "신뢰 및 검증"
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "믿을 수 있는 Linux 데스크톱 앱, <0>실제 기기에서 검증했습니다.</0>"
 
-#: src/components/Footer.tsx:77
+#: src/components/Footer.tsx:79
 msgid "Trusted Linux desktop apps, tested on real hardware"
 msgstr "실제 기기에서 검증된 믿을 수 있는 Linux 데스크톱 앱"
 
-#: src/components/SearchModal.tsx:609
+#: src/components/SearchModal.tsx:620
 msgid "Try another name, category, or App ID."
 msgstr "다른 앱 이름, 카테고리 또는 App ID로 검색해 보세요."
 
@@ -1702,34 +1710,34 @@ msgid "Videos Folder"
 msgstr "비디오 폴더"
 
 #: src/routes/apps.$appId.tsx:890
-#: src/routes/apps.$appId.tsx:1461
-#: src/routes/apps.$appId.tsx:1566
+#: src/routes/apps.$appId.tsx:1514
+#: src/routes/apps.$appId.tsx:1619
 msgid "View age rating details"
 msgstr "연령 등급 세부 정보 보기"
 
-#: src/routes/apps.$appId.tsx:1960
+#: src/routes/apps.$appId.tsx:2014
 msgid "View full SPDX license text"
 msgstr "SPDX 라이선스 전문 보기"
 
 #: src/routes/apps.$appId.tsx:956
-#: src/routes/apps.$appId.tsx:1606
+#: src/routes/apps.$appId.tsx:1659
 msgid "View license"
 msgstr "라이선스 보기"
 
 #: src/components/BuildReportModal.tsx:493
-#: src/routes/apps.$appId.tsx:1668
+#: src/routes/apps.$appId.tsx:1721
 msgid "View Manifest on GitHub"
 msgstr "GitHub에서 매니페스트 보기"
 
-#: src/routes/apps.$appId.tsx:1721
+#: src/routes/apps.$appId.tsx:1774
 msgid "View publisher page →"
 msgstr "개발사 페이지 보기 →"
 
-#: src/routes/apps.$appId.tsx:1583
+#: src/routes/apps.$appId.tsx:1636
 msgid "View supported languages"
 msgstr "지원 언어 보기"
 
-#: src/routes/apps.$appId.tsx:1386
+#: src/routes/apps.$appId.tsx:1439
 msgid "View verification"
 msgstr "승인 내역 보기"
 
@@ -1766,12 +1774,12 @@ msgstr "웹캠 접근"
 msgid "Why Flatport"
 msgstr "Flatport만의 장점"
 
-#: src/components/SearchModal.tsx:441
+#: src/components/SearchModal.tsx:451
 #: src/routes/apps.$appId.tsx:907
 msgid "Works offline"
 msgstr "오프라인 사용 가능"
 
-#: src/routes/apps.$appId.tsx:1366
+#: src/routes/apps.$appId.tsx:1419
 msgid "Works offline: no internet access required or granted"
 msgstr "오프라인 전용: 인터넷 연결 불필요 및 차단"
 

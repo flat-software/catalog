@@ -10,23 +10,23 @@ msgstr ""
 #. placeholder {0}: app.included_apps_count
 #. placeholder {0}: pub.appCount
 #: src/components/AppCard.tsx:274
-#: src/components/SearchModal.tsx:740
+#: src/components/SearchModal.tsx:751
 #: src/routes/publishers.$slug.tsx:239
 #: src/routes/publishers.index.tsx:126
 msgid "{0, plural, one {# app} other {# apps}}"
 msgstr "{0, plural, other {# 款应用}}"
 
 #. placeholder {0}: flatItems.length
-#: src/components/SearchModal.tsx:779
+#: src/components/SearchModal.tsx:790
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {共 # 条结果}}"
 
 #. placeholder {0}: olderReleases.length
-#: src/routes/apps.$appId.tsx:1284
+#: src/routes/apps.$appId.tsx:1337
 msgid "{0, plural, one {Show # older release} other {Show # older releases}}"
 msgstr "{0, plural, other {查看 # 个历史版本}}"
 
-#: src/routes/apps.$appId.tsx:1824
+#: src/routes/apps.$appId.tsx:1878
 msgid "{appName} Age Rating"
 msgstr "{appName} 年龄分级"
 
@@ -38,11 +38,11 @@ msgstr "{appName} 适合 {age} 年龄段使用"
 msgid "{appName} is suitable for all ages"
 msgstr "{appName} 适合所有年龄段使用"
 
-#: src/routes/apps.$appId.tsx:1768
+#: src/routes/apps.$appId.tsx:1822
 msgid "{appName} Languages"
 msgstr "{appName} 支持的语言"
 
-#: src/routes/apps.$appId.tsx:1899
+#: src/routes/apps.$appId.tsx:1953
 msgid "{appName} License"
 msgstr "{appName} 许可证"
 
@@ -75,7 +75,7 @@ msgstr "{installsCompact} 次安装 / 30天"
 msgid "{installsFormatted} installs in the last 30 days"
 msgstr "近 30 天安装 {installsFormatted} 次"
 
-#: src/routes/apps.$appId.tsx:1590
+#: src/routes/apps.$appId.tsx:1643
 msgid "{languagesCount, plural, one {# language} other {# languages}}"
 msgstr "{languagesCount, plural, other {# 种语言}}"
 
@@ -104,7 +104,7 @@ msgstr "关于 {appName}"
 msgid "Active"
 msgstr "活跃"
 
-#: src/components/EmbedBadgeModal.tsx:166
+#: src/components/EmbedBadgeModal.tsx:170
 msgid "Add an official Flatport badge to {targetName}'s README or website."
 msgstr "将官方 Flatport 徽章添加到 {targetName} 的 README 或官网。"
 
@@ -116,9 +116,9 @@ msgstr "只需添加一次 Flatport，即可在软件中心或终端中安装并
 msgid "Add Flatport Repository"
 msgstr "添加 Flatport 软件源"
 
-#: src/components/Header.tsx:287
-#: src/components/Header.tsx:288
-#: src/components/Header.tsx:293
+#: src/components/Header.tsx:289
+#: src/components/Header.tsx:290
+#: src/components/Header.tsx:295
 msgid "Add Repo"
 msgstr "添加软件源"
 
@@ -126,8 +126,8 @@ msgstr "添加软件源"
 msgid "Add the Flatport repository"
 msgstr "添加 Flatport 软件源"
 
-#: src/routes/apps.$appId.tsx:1466
-#: src/routes/apps.$appId.tsx:1560
+#: src/routes/apps.$appId.tsx:1519
+#: src/routes/apps.$appId.tsx:1613
 msgid "Age rating"
 msgstr "年龄分级"
 
@@ -159,7 +159,7 @@ msgstr "在应用支持标准系统摄像头授权提示之前，允许直接访
 msgid "App ID copied"
 msgstr "已复制 App ID"
 
-#: src/routes/apps.$appId.tsx:1781
+#: src/routes/apps.$appId.tsx:1835
 msgid "App interface languages included in this install ({languagesCount})."
 msgstr "此安装包内含的应用界面语言（共 {languagesCount} 种）。"
 
@@ -167,11 +167,12 @@ msgstr "此安装包内含的应用界面语言（共 {languagesCount} 种）。
 msgid "App not found in the harbor"
 msgstr "在港口中未找到该应用"
 
-#: src/routes/apps.$appId.tsx:1377
+#: src/routes/apps.$appId.tsx:1430
 msgid "Approved by the app's developer"
 msgstr "已获应用开发者官方认可"
 
-#: src/components/SearchModal.tsx:618
+#: src/components/Header.tsx:220
+#: src/components/SearchModal.tsx:629
 msgid "Apps"
 msgstr "应用"
 
@@ -183,7 +184,7 @@ msgstr "{pubName} 的应用"
 msgid "Apps stay safely isolated without blanket access to your computer or home folder. Any extra permission, such as developer command access, is clearly flagged on the app's page."
 msgstr "应用保持安全隔离，不会获取整台电脑或主目录的广泛权限。如需要开发者命令等额外权限，都会在应用详情页明确标出。"
 
-#: src/routes/apps.$appId.tsx:1616
+#: src/routes/apps.$appId.tsx:1669
 msgid "Architectures"
 msgstr "支持架构"
 
@@ -211,7 +212,7 @@ msgstr "返回目录"
 msgid "Back to home"
 msgstr "返回首页"
 
-#: src/routes/apps.$appId.tsx:1881
+#: src/routes/apps.$appId.tsx:1935
 msgid "Based on standard OARS 1.1 metadata used by Linux parental controls."
 msgstr "基于 Linux 家长控制所使用的标准 OARS 1.1 元数据。"
 
@@ -232,7 +233,7 @@ msgstr "短暂的艺术性或非性相关裸露"
 msgid "Browse all {totalCount} apps"
 msgstr "浏览全部 {totalCount} 款应用"
 
-#: src/routes/apps.$appId.tsx:1742
+#: src/routes/apps.$appId.tsx:1795
 msgid "Browse full catalog →"
 msgstr "浏览完整目录 →"
 
@@ -241,7 +242,7 @@ msgid "Browse the independent developers, open-source teams, and companies behin
 msgstr "探索 Flatport 应用背后的独立开发者、开源社区与软件团队。"
 
 #: src/components/BuildReportModal.tsx:238
-#: src/routes/apps.$appId.tsx:1696
+#: src/routes/apps.$appId.tsx:1749
 msgid "Build & security report"
 msgstr "构建与安全报告"
 
@@ -274,8 +275,7 @@ msgid "Cartoon violence"
 msgstr "卡通暴力"
 
 #: src/components/CatalogView.tsx:811
-#: src/components/Footer.tsx:83
-#: src/components/Header.tsx:218
+#: src/components/Footer.tsx:85
 msgid "Catalog"
 msgstr "应用目录"
 
@@ -287,27 +287,31 @@ msgstr "目录 JSON："
 msgid "Category or tier not found"
 msgstr "未找到该分类或等级"
 
+#: src/routes/apps.$appId.tsx:1204
+msgid "Chip"
+msgstr "芯片"
+
 #: src/components/CatalogView.tsx:937
-#: src/components/SearchModal.tsx:594
+#: src/components/SearchModal.tsx:605
 msgid "Clear search"
 msgstr "清除搜索"
 
 #: src/components/BuildReportModal.tsx:242
 #: src/components/BuildReportModal.tsx:505
-#: src/components/EmbedBadgeModal.tsx:156
-#: src/components/EmbedBadgeModal.tsx:251
+#: src/components/EmbedBadgeModal.tsx:160
+#: src/components/EmbedBadgeModal.tsx:255
 #: src/components/InstallSplitButton.tsx:350
 #: src/components/InstallSplitButton.tsx:416
-#: src/components/SearchModal.tsx:599
-#: src/components/SearchModal.tsx:773
-#: src/routes/apps.$appId.tsx:1772
-#: src/routes/apps.$appId.tsx:1812
-#: src/routes/apps.$appId.tsx:1828
-#: src/routes/apps.$appId.tsx:1887
-#: src/routes/apps.$appId.tsx:1903
-#: src/routes/apps.$appId.tsx:2010
-#: src/routes/publishers.$slug.tsx:336
-#: src/routes/publishers.$slug.tsx:405
+#: src/components/SearchModal.tsx:610
+#: src/components/SearchModal.tsx:784
+#: src/routes/apps.$appId.tsx:1826
+#: src/routes/apps.$appId.tsx:1866
+#: src/routes/apps.$appId.tsx:1882
+#: src/routes/apps.$appId.tsx:1941
+#: src/routes/apps.$appId.tsx:1957
+#: src/routes/apps.$appId.tsx:2064
+#: src/routes/publishers.$slug.tsx:337
+#: src/routes/publishers.$slug.tsx:406
 msgid "Close"
 msgstr "关闭"
 
@@ -352,24 +356,24 @@ msgid "Contains no violence"
 msgstr "不含暴力内容"
 
 #: src/routes/apps.$appId.tsx:915
-#: src/routes/apps.$appId.tsx:1525
+#: src/routes/apps.$appId.tsx:1578
 msgid "Controller"
 msgstr "手柄支持"
 
 #: src/components/BuildReportModal.tsx:330
 #: src/components/CopyCommand.tsx:127
-#: src/components/EmbedBadgeModal.tsx:219
-#: src/components/EmbedBadgeModal.tsx:241
+#: src/components/EmbedBadgeModal.tsx:223
+#: src/components/EmbedBadgeModal.tsx:245
 msgid "Copied"
 msgstr "已复制"
 
 #: src/components/BuildReportModal.tsx:330
 #: src/components/CopyCommand.tsx:124
 #: src/components/CopyCommand.tsx:127
-#: src/components/EmbedBadgeModal.tsx:215
 #: src/components/EmbedBadgeModal.tsx:219
-#: src/components/EmbedBadgeModal.tsx:237
+#: src/components/EmbedBadgeModal.tsx:223
 #: src/components/EmbedBadgeModal.tsx:241
+#: src/components/EmbedBadgeModal.tsx:245
 msgid "Copy"
 msgstr "复制"
 
@@ -394,11 +398,11 @@ msgid "Crude or slapstick humor"
 msgstr "粗俗或滑稽幽默"
 
 #: src/components/InstallSplitButton.tsx:370
-#: src/routes/publishers.$slug.tsx:359
+#: src/routes/publishers.$slug.tsx:360
 msgid "Current user only (--user)"
 msgstr "仅当前用户 (--user)"
 
-#: src/components/EmbedBadgeModal.tsx:197
+#: src/components/EmbedBadgeModal.tsx:201
 msgid "Dark background"
 msgstr "深色背景"
 
@@ -442,7 +446,7 @@ msgstr "设计与图像"
 msgid "Desktop Apps"
 msgstr "桌面应用"
 
-#: src/routes/apps.$appId.tsx:1470
+#: src/routes/apps.$appId.tsx:1523
 msgid "Details"
 msgstr "详情"
 
@@ -494,7 +498,7 @@ msgstr "安装时从开发者处下载官方应用，并核对其数字指纹以
 msgid "Drugs"
 msgstr "烟酒与药物"
 
-#: src/routes/apps.$appId.tsx:1702
+#: src/routes/apps.$appId.tsx:1755
 #: src/routes/publishers.$slug.tsx:301
 msgid "Embed badge"
 msgstr "嵌入徽章"
@@ -511,7 +515,7 @@ msgstr "鼓励使用非法药物"
 msgid "Encouragement of tobacco use"
 msgstr "鼓励吸烟"
 
-#: src/routes/apps.$appId.tsx:1588
+#: src/routes/apps.$appId.tsx:1641
 msgid "English only"
 msgstr "仅英文"
 
@@ -577,12 +581,12 @@ msgstr "奇幻暴力"
 msgid "Featured"
 msgstr "精选推荐"
 
-#: src/components/SearchModal.tsx:620
+#: src/components/SearchModal.tsx:631
 msgid "Featured Apps"
 msgstr "精选应用"
 
 #: src/components/InstallSplitButton.tsx:390
-#: src/routes/publishers.$slug.tsx:379
+#: src/routes/publishers.$slug.tsx:380
 msgid "First time? Add Flatport remote"
 msgstr "首次使用？添加 Flatport 软件源"
 
@@ -606,7 +610,7 @@ msgstr "起"
 msgid "Games"
 msgstr "游戏"
 
-#: src/components/EmbedBadgeModal.tsx:152
+#: src/components/EmbedBadgeModal.tsx:156
 msgid "Get it on Flatport Badge"
 msgstr "Get it on Flatport 徽章"
 
@@ -639,16 +643,16 @@ msgstr "血腥的人类或动物献祭描写"
 msgid "Graphic depictions of sexual violence"
 msgstr "露骨的性暴力描写"
 
-#: src/routes/apps.$appId.tsx:1175
+#: src/routes/apps.$appId.tsx:1228
 msgid "Graphics"
 msgstr "显卡"
 
 #: src/routes/apps.$appId.tsx:923
-#: src/routes/apps.$appId.tsx:1533
+#: src/routes/apps.$appId.tsx:1586
 msgid "Graphics tablet"
 msgstr "数位板"
 
-#: src/routes/apps.$appId.tsx:1325
+#: src/routes/apps.$appId.tsx:1378
 msgid "Hardware-tested by Flatport"
 msgstr "已通过 Flatport 真机测试"
 
@@ -672,7 +676,7 @@ msgstr "对你的“图片”文件夹拥有持续的读写权限，无需逐个
 msgid "Has ongoing read and write access to your Videos folder instead of asking file by file."
 msgstr "对你的“视频”文件夹拥有持续的读写权限，无需逐个文件确认。"
 
-#: src/routes/apps.$appId.tsx:1282
+#: src/routes/apps.$appId.tsx:1335
 msgid "Hide older releases"
 msgstr "收起历史版本"
 
@@ -684,7 +688,7 @@ msgstr "涉及历史冲突的内容"
 msgid "Historical references to slavery"
 msgstr "涉及奴隶制的历史内容"
 
-#: src/routes/apps.$appId.tsx:1452
+#: src/routes/apps.$appId.tsx:1505
 msgid "How Flatport tiers work →"
 msgstr "了解 Flatport 认证等级 →"
 
@@ -692,7 +696,7 @@ msgstr "了解 Flatport 认证等级 →"
 msgid "How tiers work"
 msgstr "了解认证等级"
 
-#: src/components/EmbedBadgeModal.tsx:228
+#: src/components/EmbedBadgeModal.tsx:232
 msgid "HTML"
 msgstr "HTML"
 
@@ -726,7 +730,7 @@ msgstr "全站标配"
 msgid "Infrequent"
 msgstr "更新较少"
 
-#: src/routes/apps.$appId.tsx:1517
+#: src/routes/apps.$appId.tsx:1570
 msgid "Input"
 msgstr "输入支持"
 
@@ -742,7 +746,7 @@ msgstr "在终端中安装 {appName}"
 msgid "Install all {appsCount}"
 msgstr "全部安装 ({appsCount})"
 
-#: src/routes/publishers.$slug.tsx:330
+#: src/routes/publishers.$slug.tsx:331
 msgid "Install all {appsCount} apps by {pubName}"
 msgstr "安装 {pubName} 的全部 {appsCount} 款应用"
 
@@ -754,7 +758,7 @@ msgstr "安装并保持应用最新"
 msgid "Install any app from the catalog, and get fast, verified updates automatically whenever you update your system."
 msgstr "从目录安装任意应用，每次更新系统时都会自动获得快速且经过验证的更新。"
 
-#: src/routes/publishers.$slug.tsx:353
+#: src/routes/publishers.$slug.tsx:354
 msgid "Install command ({appsCount} apps)"
 msgstr "安装命令（共 {appsCount} 款应用）"
 
@@ -767,16 +771,16 @@ msgid "Install Flatport"
 msgstr "安装 Flatport"
 
 #: src/components/InstallSplitButton.tsx:373
-#: src/routes/publishers.$slug.tsx:362
+#: src/routes/publishers.$slug.tsx:363
 msgid "Install for your account without administrator privileges."
 msgstr "仅安装到当前账户，无需管理员权限。"
 
-#: src/routes/apps.$appId.tsx:1426
+#: src/routes/apps.$appId.tsx:1479
 msgid "Install Notes"
 msgstr "安装说明"
 
 #: src/components/BuildReportModal.tsx:370
-#: src/routes/apps.$appId.tsx:1625
+#: src/routes/apps.$appId.tsx:1678
 msgid "Install size"
 msgstr "安装大小"
 
@@ -824,7 +828,7 @@ msgstr "强烈写实暴力"
 msgid "Internet & Mail"
 msgstr "网络与邮件"
 
-#: src/routes/apps.$appId.tsx:1353
+#: src/routes/apps.$appId.tsx:1406
 msgid "Isolated sandbox, plus direct access to the specific items listed below"
 msgstr "运行在隔离沙箱中，并直接访问下方列出的特定项目"
 
@@ -832,24 +836,24 @@ msgstr "运行在隔离沙箱中，并直接访问下方列出的特定项目"
 msgid "Issues"
 msgstr "存在问题"
 
-#: src/routes/apps.$appId.tsx:1538
-#: src/routes/apps.$appId.tsx:1541
+#: src/routes/apps.$appId.tsx:1591
+#: src/routes/apps.$appId.tsx:1594
 msgid "Keyboard"
 msgstr "键盘"
 
-#: src/components/Header.tsx:254
+#: src/components/Header.tsx:256
 msgid "Language"
 msgstr "语言"
 
-#: src/routes/apps.$appId.tsx:1577
+#: src/routes/apps.$appId.tsx:1630
 msgid "Languages"
 msgstr "支持语言"
 
-#: src/routes/apps.$appId.tsx:1600
+#: src/routes/apps.$appId.tsx:1653
 msgid "License"
 msgstr "许可证"
 
-#: src/components/EmbedBadgeModal.tsx:185
+#: src/components/EmbedBadgeModal.tsx:189
 msgid "Light background"
 msgstr "浅色背景"
 
@@ -865,7 +869,7 @@ msgstr "受限语音聊天"
 msgid "Load more"
 msgstr "加载更多"
 
-#: src/components/EmbedBadgeModal.tsx:206
+#: src/components/EmbedBadgeModal.tsx:210
 msgid "Markdown (GitHub README)"
 msgstr "Markdown（GitHub README）"
 
@@ -881,7 +885,7 @@ msgstr "媒体"
 msgid "Media Folders"
 msgstr "媒体文件夹"
 
-#: src/routes/apps.$appId.tsx:1167
+#: src/routes/apps.$appId.tsx:1220
 msgid "Memory"
 msgstr "内存"
 
@@ -921,7 +925,7 @@ msgstr "轻微暗示性服饰或外观"
 msgid "Mild suggestive themes"
 msgstr "轻微暗示性主题"
 
-#: src/routes/apps.$appId.tsx:1150
+#: src/routes/apps.$appId.tsx:1194
 msgid "Minimum"
 msgstr "最低配置"
 
@@ -941,7 +945,7 @@ msgstr "受监管的在线聊天"
 msgid "Money"
 msgstr "付费与广告"
 
-#: src/routes/apps.$appId.tsx:1714
+#: src/routes/apps.$appId.tsx:1767
 msgid "More by {developerName}"
 msgstr "{developerName} 的更多应用"
 
@@ -960,8 +964,8 @@ msgstr "最多安装"
 msgid "Most Starred"
 msgstr "最多星标"
 
-#: src/routes/apps.$appId.tsx:1546
-#: src/routes/apps.$appId.tsx:1549
+#: src/routes/apps.$appId.tsx:1599
+#: src/routes/apps.$appId.tsx:1602
 msgid "Mouse"
 msgstr "鼠标"
 
@@ -969,7 +973,7 @@ msgstr "鼠标"
 msgid "Music Folder"
 msgstr "音乐文件夹"
 
-#: src/components/SearchModal.tsx:761
+#: src/components/SearchModal.tsx:772
 msgid "Navigate"
 msgstr "选择"
 
@@ -990,7 +994,7 @@ msgstr "未找到匹配的应用。"
 msgid "No Drugs"
 msgstr "无烟酒与药物"
 
-#: src/components/SearchModal.tsx:606
+#: src/components/SearchModal.tsx:617
 msgid "No matching apps or publishers"
 msgstr "未找到相关结果"
 
@@ -1018,7 +1022,7 @@ msgstr "无粗俗语言"
 msgid "No Violence"
 msgstr "无暴力内容"
 
-#: src/routes/apps.$appId.tsx:1503
+#: src/routes/apps.$appId.tsx:1556
 msgid "No violence, mature themes, or online chat declared."
 msgstr "未声明暴力、成人主题或在线聊天内容。"
 
@@ -1038,7 +1042,7 @@ msgstr "偶发产品植入"
 msgid "Official developer release, packaged and signed by Flatport"
 msgstr "官方开发者版本，由 Flatport 打包并签名"
 
-#: src/routes/apps.$appId.tsx:1998
+#: src/routes/apps.$appId.tsx:2052
 msgid "Official license & terms"
 msgstr "查看官方许可协议"
 
@@ -1058,7 +1062,7 @@ msgstr "款支持 ARM"
 msgid "one-time"
 msgstr "买断"
 
-#: src/components/SearchModal.tsx:767
+#: src/components/SearchModal.tsx:778
 msgid "Open"
 msgstr "打开"
 
@@ -1086,7 +1090,7 @@ msgstr "OSTree 提交"
 msgid "OSTree Remote:"
 msgstr "OSTree 地址："
 
-#: src/routes/apps.$appId.tsx:1511
+#: src/routes/apps.$appId.tsx:1564
 msgid "Package Details"
 msgstr "软件包详情"
 
@@ -1122,11 +1126,15 @@ msgstr "待验证"
 msgid "Pictures Folder"
 msgstr "图片文件夹"
 
+#: src/routes/apps.$appId.tsx:1154
+msgid "Platform"
+msgstr "平台"
+
 #: src/components/ScreenshotGallery.tsx:562
 msgid "Play trailer"
 msgstr "播放预告片"
 
-#: src/components/EmbedBadgeModal.tsx:173
+#: src/components/EmbedBadgeModal.tsx:177
 msgid "Preview"
 msgstr "预览"
 
@@ -1143,7 +1151,7 @@ msgstr "定价"
 msgid "Private by default"
 msgstr "默认守护隐私"
 
-#: src/routes/apps.$appId.tsx:1159
+#: src/routes/apps.$appId.tsx:1212
 msgid "Processor"
 msgstr "处理器"
 
@@ -1151,7 +1159,7 @@ msgstr "处理器"
 msgid "Productivity"
 msgstr "效率办公"
 
-#: src/routes/apps.$appId.tsx:1641
+#: src/routes/apps.$appId.tsx:1694
 msgid "Project Website"
 msgstr "官方网站"
 
@@ -1160,7 +1168,7 @@ msgid "Promoted to Gold automatically once the app no longer needs extra permiss
 msgstr "一旦应用不再需要额外权限，即会自动升级为金牌。"
 
 #: src/routes/apps.$appId.tsx:702
-#: src/routes/apps.$appId.tsx:1980
+#: src/routes/apps.$appId.tsx:2034
 msgid "Proprietary"
 msgstr "专有软件"
 
@@ -1176,9 +1184,9 @@ msgstr "未找到该发布者"
 msgid "Publisher Website"
 msgstr "发布者官网"
 
-#: src/components/Footer.tsx:86
-#: src/components/Header.tsx:221
-#: src/components/SearchModal.tsx:673
+#: src/components/Footer.tsx:88
+#: src/components/Header.tsx:223
+#: src/components/SearchModal.tsx:684
 #: src/routes/publishers.index.tsx:93
 msgid "Publishers"
 msgstr "发布者"
@@ -1187,7 +1195,7 @@ msgstr "发布者"
 msgid "Randomized paid items or loot boxes"
 msgstr "付费随机道具或战利品箱"
 
-#: src/routes/apps.$appId.tsx:2145
+#: src/routes/apps.$appId.tsx:2199
 msgid "Read more"
 msgstr "展开更多"
 
@@ -1222,7 +1230,7 @@ msgstr "最近更新"
 msgid "Recently Updated"
 msgstr "最近更新"
 
-#: src/routes/apps.$appId.tsx:1152
+#: src/routes/apps.$appId.tsx:1196
 msgid "Recommended"
 msgstr "推荐配置"
 
@@ -1266,7 +1274,7 @@ msgstr "涉及性暴力内容"
 msgid "References to tobacco"
 msgstr "涉及烟草内容"
 
-#: src/routes/apps.$appId.tsx:1209
+#: src/routes/apps.$appId.tsx:1262
 msgid "Release Notes"
 msgstr "更新日志"
 
@@ -1278,11 +1286,11 @@ msgstr "官方发行版"
 msgid "Repo Manifest:"
 msgstr "软件源清单："
 
-#: src/routes/apps.$appId.tsx:1653
+#: src/routes/apps.$appId.tsx:1706
 msgid "Report an Issue"
 msgstr "反馈问题"
 
-#: src/routes/apps.$appId.tsx:1682
+#: src/routes/apps.$appId.tsx:1735
 msgid "Report packaging issue"
 msgstr "反馈打包问题"
 
@@ -1298,7 +1306,7 @@ msgstr "需要使用数位板"
 msgid "Reset filters"
 msgstr "重置筛选"
 
-#: src/routes/apps.$appId.tsx:1428
+#: src/routes/apps.$appId.tsx:1481
 msgid "Reviewed Permissions & Notes"
 msgstr "已审核的权限"
 
@@ -1310,11 +1318,11 @@ msgstr "已复制启动命令"
 msgid "Run this command in your terminal to install directly from the Flatport repository."
 msgstr "在终端中运行以下命令，即可直接从 Flatport 软件源安装。"
 
-#: src/routes/publishers.$slug.tsx:346
+#: src/routes/publishers.$slug.tsx:347
 msgid "Run this single command in your terminal to install all {appsCount} apps by {pubName} from Flatport."
 msgstr "在终端中运行以下命令，即可一次性从 Flatport 安装 {pubName} 的全部 {appsCount} 款应用。"
 
-#: src/routes/apps.$appId.tsx:1338
+#: src/routes/apps.$appId.tsx:1391
 msgid "Runs in display compatibility mode (XWayland)"
 msgstr "以显示兼容模式（XWayland）运行"
 
@@ -1323,7 +1331,7 @@ msgstr "以显示兼容模式（XWayland）运行"
 msgid "Runs natively on modern displays, with reviewed access to specific folders, hardware, or developer tools."
 msgstr "在现代显示器上原生运行，并拥有经审核的特定文件夹、硬件或开发工具访问权限。"
 
-#: src/routes/apps.$appId.tsx:1336
+#: src/routes/apps.$appId.tsx:1389
 msgid "Runs smoothly on modern Linux displays (Wayland)"
 msgstr "在现代 Linux 显示器（Wayland）上流畅运行"
 
@@ -1343,27 +1351,27 @@ msgstr "SBOM (CycloneDX)"
 msgid "Screenshot {shotNum}"
 msgstr "截图 {shotNum}"
 
-#: src/components/Header.tsx:235
 #: src/components/Header.tsx:237
-#: src/components/SearchModal.tsx:560
+#: src/components/Header.tsx:239
+#: src/components/SearchModal.tsx:571
 msgid "Search apps and publishers"
 msgstr "搜索应用与发布者"
 
-#: src/components/SearchModal.tsx:561
+#: src/components/SearchModal.tsx:572
 msgid "Search apps, publishers, categories, or App IDs…"
 msgstr "搜索应用、发布者、分类或 App ID…"
 
-#: src/components/Header.tsx:241
+#: src/components/Header.tsx:243
 msgid "Search…"
 msgstr "搜索…"
 
-#: src/components/Footer.tsx:92
-#: src/components/Header.tsx:227
+#: src/components/Footer.tsx:94
+#: src/components/Header.tsx:229
 msgid "Setup"
 msgstr "安装指南"
 
 #: src/components/InstallSplitButton.tsx:404
-#: src/routes/publishers.$slug.tsx:393
+#: src/routes/publishers.$slug.tsx:394
 msgid "Setup Guide"
 msgstr "安装指南"
 
@@ -1395,7 +1403,7 @@ msgstr "与其他用户共享精确位置"
 msgid "Shares user profile info with other users"
 msgstr "与其他用户共享个人资料信息"
 
-#: src/routes/apps.$appId.tsx:2145
+#: src/routes/apps.$appId.tsx:2199
 msgid "Show less"
 msgstr "收起"
 
@@ -1419,7 +1427,7 @@ msgstr "银牌"
 msgid "Silver apps run just as smoothly as Gold, but have direct access to a specific resource outside their sandbox, such as your Documents, Pictures, or Music folder, your webcam, or local developer tools."
 msgstr "银牌应用的运行流畅度与金牌无异，但会直接访问沙箱外的某项特定资源，例如你的“文档”“图片”或“音乐”文件夹、摄像头或本地开发工具。"
 
-#: src/routes/apps.$appId.tsx:1736
+#: src/routes/apps.$appId.tsx:1789
 msgid "Similar apps"
 msgstr "相似应用"
 
@@ -1451,7 +1459,7 @@ msgstr "随其他应用一起自动保持最新，不会弹出额外的更新窗
 msgid "Steady"
 msgstr "稳定更新"
 
-#: src/routes/apps.$appId.tsx:1183
+#: src/routes/apps.$appId.tsx:1236
 msgid "Storage"
 msgstr "存储空间"
 
@@ -1467,7 +1475,7 @@ msgstr "强烈粗俗用语"
 msgid "Strong Language"
 msgstr "语言内容"
 
-#: src/routes/apps.$appId.tsx:1349
+#: src/routes/apps.$appId.tsx:1402
 msgid "Strongest privacy protection: only accesses files you choose to open"
 msgstr "最高级别隐私保护：仅访问你主动打开的文件"
 
@@ -1517,7 +1525,7 @@ msgstr "支持游戏手柄"
 msgid "Supports graphics tablets"
 msgstr "支持数位板"
 
-#: src/routes/apps.$appId.tsx:1143
+#: src/routes/apps.$appId.tsx:1149
 msgid "System Requirements"
 msgstr "系统要求"
 
@@ -1550,7 +1558,7 @@ msgstr "已在现代 Linux 显示器（Wayland）上完成实机测试。"
 msgid "Tested to install and launch reliably right out of the box."
 msgstr "经测试开箱即可可靠安装并顺畅启动。"
 
-#: src/routes/apps.$appId.tsx:1984
+#: src/routes/apps.$appId.tsx:2038
 msgid "This application is proprietary software distributed under the vendor's official terms and license agreement. Source code is not publicly licensed for modification or redistribution."
 msgstr "此应用为专有软件，按开发商官方许可协议分发，源代码未以开源协议开放修改或再分发。"
 
@@ -1562,13 +1570,13 @@ msgstr "此分类或等级在目录中不存在。"
 msgid "This link drifted out of harbor."
 msgstr "这个链接漂出了港口。"
 
-#: src/components/Footer.tsx:89
-#: src/components/Header.tsx:224
+#: src/components/Footer.tsx:91
+#: src/components/Header.tsx:226
 msgid "Tiers"
 msgstr "认证等级"
 
-#: src/components/Header.tsx:277
-#: src/components/Header.tsx:278
+#: src/components/Header.tsx:279
+#: src/components/Header.tsx:280
 msgid "Toggle dark mode"
 msgstr "切换主题"
 
@@ -1580,7 +1588,7 @@ msgstr "预告片"
 msgid "Trailer {trailerNum}"
 msgstr "预告片 {trailerNum}"
 
-#: src/routes/apps.$appId.tsx:1310
+#: src/routes/apps.$appId.tsx:1363
 msgid "Trust & Verification"
 msgstr "信任与安全"
 
@@ -1588,11 +1596,11 @@ msgstr "信任与安全"
 msgid "Trusted Linux desktop apps, <0>tested on real hardware.</0>"
 msgstr "值得信赖的 Linux 桌面应用，<0>全线真机实测。</0>"
 
-#: src/components/Footer.tsx:77
+#: src/components/Footer.tsx:79
 msgid "Trusted Linux desktop apps, tested on real hardware"
 msgstr "全线真机实测的值得信赖的 Linux 桌面应用"
 
-#: src/components/SearchModal.tsx:609
+#: src/components/SearchModal.tsx:620
 msgid "Try another name, category, or App ID."
 msgstr "试试其他名称、分类或 App ID。"
 
@@ -1701,34 +1709,34 @@ msgid "Videos Folder"
 msgstr "视频文件夹"
 
 #: src/routes/apps.$appId.tsx:890
-#: src/routes/apps.$appId.tsx:1461
-#: src/routes/apps.$appId.tsx:1566
+#: src/routes/apps.$appId.tsx:1514
+#: src/routes/apps.$appId.tsx:1619
 msgid "View age rating details"
 msgstr "查看年龄分级详情"
 
-#: src/routes/apps.$appId.tsx:1960
+#: src/routes/apps.$appId.tsx:2014
 msgid "View full SPDX license text"
 msgstr "查看完整 SPDX 许可文本"
 
 #: src/routes/apps.$appId.tsx:956
-#: src/routes/apps.$appId.tsx:1606
+#: src/routes/apps.$appId.tsx:1659
 msgid "View license"
 msgstr "查看许可证"
 
 #: src/components/BuildReportModal.tsx:493
-#: src/routes/apps.$appId.tsx:1668
+#: src/routes/apps.$appId.tsx:1721
 msgid "View Manifest on GitHub"
 msgstr "在 GitHub 查看清单"
 
-#: src/routes/apps.$appId.tsx:1721
+#: src/routes/apps.$appId.tsx:1774
 msgid "View publisher page →"
 msgstr "查看发布者 →"
 
-#: src/routes/apps.$appId.tsx:1583
+#: src/routes/apps.$appId.tsx:1636
 msgid "View supported languages"
 msgstr "查看支持的语言"
 
-#: src/routes/apps.$appId.tsx:1386
+#: src/routes/apps.$appId.tsx:1439
 msgid "View verification"
 msgstr "查看证明"
 
@@ -1765,12 +1773,12 @@ msgstr "摄像头访问"
 msgid "Why Flatport"
 msgstr "为何选择 Flatport"
 
-#: src/components/SearchModal.tsx:441
+#: src/components/SearchModal.tsx:451
 #: src/routes/apps.$appId.tsx:907
 msgid "Works offline"
 msgstr "支持离线"
 
-#: src/routes/apps.$appId.tsx:1366
+#: src/routes/apps.$appId.tsx:1419
 msgid "Works offline: no internet access required or granted"
 msgstr "离线运行：无需且未授予联网权限"
 

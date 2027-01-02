@@ -356,4 +356,71 @@
       mask-composite: intersect;
     }
   }
+
+  /* Zero-flash System Requirements platform switcher driven by html[data-sysreq-platform] */
+  [data-sysreq-has-apple="true"] [data-sysreq-only="apple-silicon"] {
+    display: none;
+  }
+
+  html[data-sysreq-platform="apple-silicon"] [data-sysreq-has-apple="true"] [data-sysreq-only="x86"] {
+    display: none;
+  }
+
+  html[data-sysreq-platform="apple-silicon"]
+    [data-sysreq-has-apple="true"]
+    [data-sysreq-only="apple-silicon"] {
+    display: block;
+  }
+
+  @media (width >= 40rem) {
+    html[data-sysreq-platform="apple-silicon"] [data-sysreq-has-apple="true"] [data-sysreq-card] {
+      grid-row: span 4 / span 4;
+    }
+
+    html[data-sysreq-platform="apple-silicon"] [data-sysreq-has-apple="true"] [data-sysreq-list] {
+      grid-row: span 3 / span 3;
+    }
+  }
+
+  [data-sysreq-tab="x86"] {
+    background-color: white;
+    color: var(--color-zinc-900);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  }
+
+  html.dark [data-sysreq-tab="x86"] {
+    background-color: var(--color-zinc-800);
+    color: var(--color-zinc-50);
+  }
+
+  [data-sysreq-tab="apple-silicon"] {
+    background-color: transparent;
+    color: var(--color-zinc-500);
+    box-shadow: none;
+  }
+
+  html.dark [data-sysreq-tab="apple-silicon"] {
+    color: var(--color-zinc-400);
+  }
+
+  html[data-sysreq-platform="apple-silicon"] [data-sysreq-tab="x86"] {
+    background-color: transparent;
+    color: var(--color-zinc-500);
+    box-shadow: none;
+  }
+
+  html.dark[data-sysreq-platform="apple-silicon"] [data-sysreq-tab="x86"] {
+    color: var(--color-zinc-400);
+  }
+
+  html[data-sysreq-platform="apple-silicon"] [data-sysreq-tab="apple-silicon"] {
+    background-color: white;
+    color: var(--color-zinc-900);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  }
+
+  html.dark[data-sysreq-platform="apple-silicon"] [data-sysreq-tab="apple-silicon"] {
+    background-color: var(--color-zinc-800);
+    color: var(--color-zinc-50);
+  }
 }

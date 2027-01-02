@@ -11,6 +11,7 @@ import {NotFoundView} from "../components/NotFoundView";
 import {SITE_ORIGIN} from "../data/types";
 import {LocaleProvider} from "../lib/i18n";
 import {buildOgMeta, getSiteOgImageUrl} from "../lib/og";
+import {SYSREQ_PLATFORM_INIT_SCRIPT} from "../lib/requirementsPreference";
 import {THEME_INIT_SCRIPT, ThemeProvider} from "../lib/theme";
 import {getCatalogIndex} from "../server/catalogFns";
 import appCss from "../styles/app.css?url";
@@ -58,6 +59,7 @@ function RootDocument({children}: {children: ReactNode}) {
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{__html: THEME_INIT_SCRIPT}} />
+        <script dangerouslySetInnerHTML={{__html: SYSREQ_PLATFORM_INIT_SCRIPT}} />
       </head>
       <body>
         {children}
