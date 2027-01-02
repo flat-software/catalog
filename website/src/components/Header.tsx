@@ -1,7 +1,8 @@
 import {Trans, useLingui} from "@lingui/react/macro";
 import {Link, useLocation} from "@tanstack/react-router";
 import {Command, Download, Globe, Moon, Search, Sun} from "lucide-react";
-import {type FC, useEffect, useState} from "react";
+import {type FC, useEffect, useRef, useState} from "react";
+import {flushSync} from "react-dom";
 import tiwi from "tiwi";
 import type {CatalogAppSummary} from "../data/types";
 import {
@@ -164,6 +165,11 @@ export const Header: FC<HeaderProps> = ({apps}) => {
   const {t} = useLingui();
   const {resolved, cycle} = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const openSearch = () => {
+    flushSync(() => setSearchOpen(true));
+    searchInputRef.current?.focus({preventScroll: true});
+  };
   const {pathname} = useLocation();
   const isCatalogRoute =
     pathname === "/browse" ||
@@ -233,7 +239,7 @@ export const Header: FC<HeaderProps> = ({apps}) => {
           <Actions>
             <SearchTrigger
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={openSearch}
               aria-label={t`Search apps and publishers`}
               aria-keyshortcuts="/ Control+K Meta+K"
               title={`${t`Search apps and publishers`} (/)`}
@@ -299,7 +305,12 @@ export const Header: FC<HeaderProps> = ({apps}) => {
         </Inner>
       </Bar>
 
-      <SearchModal open={searchOpen} onOpenChange={setSearchOpen} apps={apps} />
+      <SearchModal
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        apps={apps}
+        inputRef={searchInputRef}
+      />
     </>
   );
 };

@@ -5,6 +5,7 @@ import {Building2, CornerDownLeft, Search, X} from "lucide-react";
 import {
   type FC,
   type KeyboardEvent,
+  type RefObject,
   useEffect,
   useId,
   useMemo,
@@ -22,6 +23,7 @@ interface SearchModalProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
   readonly apps: CatalogAppSummary[];
+  readonly inputRef?: RefObject<HTMLInputElement | null>;
 }
 
 interface SearchPublisherItem {
@@ -392,12 +394,18 @@ function scorePublisherMatch(
   return score;
 }
 
-export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) => {
+export const SearchModal: FC<SearchModalProps> = ({
+  open,
+  onOpenChange,
+  apps,
+  inputRef: externalInputRef,
+}) => {
   const {locale} = useLocale();
   const {i18n, t} = useLingui();
   const navigate = useNavigate();
   const listboxId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const internalInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = externalInputRef ?? internalInputRef;
   const optionRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   const [query, setQuery] = useState("");
@@ -583,6 +591,9 @@ export const SearchModal: FC<SearchModalProps> = ({open, onOpenChange, apps}) =>
             <SearchInput
               ref={inputRef}
               type="text"
+              enterKeyHint="search"
+              autoCorrect="off"
+              autoCapitalize="off"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
