@@ -1,0 +1,20 @@
+{
+  "summary": "PCB- und Schaltplaneditor für KiCad-Projekte",
+  "description": [
+    "Kelvin ist ein quelloffener, in Rust geschriebener PCB-Design-Editor für KiCad-10-Projekte. Arbeite mit Schaltplänen, mehrlagigen Leiterplatten-Layouts, Gerber-Ansichten, Footprints, Symbolen und einem 3D-Platinenbetrachter in einem einzigen schnellen Fenster.",
+    "Führe integrierte SPICE-Schaltungssimulationen mit ngspice aus, prüfe Platinen mit Live-Designregelprüfungen und arbeite über die enthaltene Befehlszeile sowie den Model-Context-Protocol-(MCP)-Server mit KI-Agenten zusammen."
+  ],
+  "captions": [
+    "PCB-Layout-Arbeitsbereich mit Kupferlagen, Netzen und interaktiven Routing-Werkzeugen",
+    "Mehrlagiges Leiterplatten-Layout im Dunkelmodus mit Lagen-Panel und Zeichenleiste",
+    "Hardwarebeschleunigter 3D-Platinenbetrachter in Studio-Beleuchtung mit bestückten Bauteilmodellen",
+    "Integrierter SPICE-Simulator mit AC-Verstärkungs- und Phasendiagramm eines Tiefpassfilters"
+  ],
+  "releases": {
+    "0.3.6": [
+      "• Prüfe Stücklisten, Bestückungsdateien und Gerber-ZIP-Archive direkt im integrierten Assistenten-Chat und bearbeite oder entferne eingereihte Anweisungen vor der Ausführung.",
+      "• Öffne Symbole und Footprints direkt aus den Eigenschaften, halte die Netzliste auf kleineren Fenstern über den Lagenvorlagen sichtbar und fülle betroffene Kupferflächen beim Zusammenführen von Änderungen automatisch neu.",
+      "• Verbesserte Agenten-Werkzeuge mit klareren Suchbegriffen für Routing und Spannungsabfall-Analyse, automatischen Wiederholungen bei unterbrochenen Lesevorgängen und einer Entwurfsoption für unfertige Änderungen."
+    ]
+  }
+}

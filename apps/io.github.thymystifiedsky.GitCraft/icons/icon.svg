@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Flatport shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0" y1="72" x2="0" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a2e38"/>
+      <stop offset="100%" stop-color="#1e212a"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed dark slate background across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bg-grad)"/>
+
+    <!-- 2. GitCraft branch graph mark optically centered inside 96..928 safe zone -->
+    <!-- Vertical main branch stem (cyan) -->
+    <line x1="383.2" y1="286.0" x2="383.2" y2="738.0" stroke="#15a0bf" stroke-width="89.7" stroke-linecap="round"/>
+
+    <!-- Feature branch stem (magenta) overlapping vertical stem -->
+    <line x1="648.8" y1="348.1" x2="422.9" y2="608.6" stroke="#c517b6" stroke-width="89.7" stroke-linecap="round"/>
+
+    <!-- Commit node outer rings (bottom cyan ring sits above magenta stem) -->
+    <circle cx="383.2" cy="286.0" r="96.6" fill="#15a0bf"/>
+    <circle cx="383.2" cy="738.0" r="96.6" fill="#15a0bf"/>
+    <circle cx="648.8" cy="348.1" r="96.6" fill="#c517b6"/>
+
+    <!-- Commit node white inner cores -->
+    <circle cx="383.2" cy="286.0" r="48.3" fill="#ffffff"/>
+    <circle cx="383.2" cy="738.0" r="48.3" fill="#ffffff"/>
+    <circle cx="648.8" cy="348.1" r="48.3" fill="#ffffff"/>
+  </g>
+</svg>

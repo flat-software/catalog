@@ -1,0 +1,35 @@
+{
+  "summary": "Configurez claviers, souris, casques, écrans OLED et égaliseur SteelSeries",
+  "description": [
+    "SteelMC est un centre de contrôle rapide et open source pour les périphériques gaming SteelSeries sous Linux. Gérez vos claviers Apex, souris Aerox et Rival, casques Arctis, tapis de souris et accessoires depuis une interface native unique, sans logiciel propriétaire.",
+    "Réglez finement le point d'activation touche par touche, le Rapid Trigger, le Rapid Tap, les zones de protection, les raccourcis sur plusieurs couches, l'éclairage RGB et le miroir d'écran OLED sur les claviers Apex. Changez automatiquement de profil de clavier ou de souris selon le jeu ou l'application au premier plan, ou transformez les touches analogiques en manette virtuelle.",
+    "Personnalisez les paliers DPI, la fréquence d'interrogation, les boutons, la mise en veille et l'éclairage de votre souris tout en suivant l'autonomie sans fil et les alertes de batterie faible dans la barre d'état. Sur vos casques, ajustez le retour micro, le limiteur de volume, la balance ChatMix entre jeu et discussion ainsi que des égaliseurs 10 bandes pour le casque et le micro."
+  ],
+  "captions": [
+    "Apex Pro : activation, Rapid Trigger, course en direct et écran OLED",
+    "Aerox 9 Wireless : boutons, paliers DPI, fréquence et éclairage RGB",
+    "Arctis 9 Wireless : batterie, retour micro, gain et égaliseur 10 bandes",
+    "Onglet Son : balance Jeu/Discussion et égaliseurs casque et micro"
+  ],
+  "releases": {
+    "0.1.7": [
+      "Ajout de commandes visuelles pour chaque appareil pris en charge, remplaçant la saisie texte par des sélecteurs de couleur, paliers DPI, menus de boutons et curseurs d'égaliseur classés par section.",
+      "Ajout de profils de souris nommés avec bascule automatique par application ou par jeu pour les souris Aerox et autres modèles pris en charge.",
+      "Ajout d'une vue clavier interactive pour les Apex Pro TKL, Apex Pro Mini, Apex 9, Apex 7 et Apex 5 permettant de régler l'activation, le Rapid Trigger et l'éclairage par clic et glisser.",
+      "Amélioration des messages lorsqu'un autre programme occupe l'interface d'un périphérique et prise en charge des touches supplémentaires des premiers claviers Apex."
+    ],
+    "0.1.6": [
+      "Adaptation automatique des noms de touches, raccourcis, paires Rapid Tap et règles de manette à la disposition de clavier de votre bureau.",
+      "Affichage direct de votre souris, clavier et casque dans leurs onglets dédiés avec mémorisation du choix lorsque plusieurs appareils sont branchés.",
+      "Correction de la saisie de texte par macros et raccourcis afin de conserver correctement les accents et caractères propres à votre disposition."
+    ],
+    "0.1.5": [
+      "Ajout d'une fenêtre dédiée dans l'onglet Clavier pour associer des profils enregistrés et effets lumineux aux applications et jeux ouverts.",
+      "Ajout d'un commutateur d'éclairage GameSense dans l'onglet Clavier pour les effets réactifs pilotés par les jeux.",
+      "Correction de l'affichage des souris et casques sans fil éteints qui apparaissaient chargés à bloc ou en cours de démarrage."
+    ],
+    "0.1.4": [
+      "Ajout de l'onglet Son avec sorties séparées Jeu et Discussion, balance ChatMix, choix de la sortie audio et égaliseurs pour le casque et le microphone."
+    ]
+  }
+}

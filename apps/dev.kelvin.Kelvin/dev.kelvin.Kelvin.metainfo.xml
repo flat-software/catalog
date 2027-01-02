@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.kelvin.Kelvin</id>
+  <launchable type="desktop-id">dev.kelvin.Kelvin.desktop</launchable>
+  <name>Kelvin</name>
+  <summary>PCB and schematic editor for KiCad projects</summary>
+  <summary xml:lang="de">PCB- und Schaltplaneditor für KiCad-Projekte</summary>
+  <summary xml:lang="es">Editor de PCB y esquemas para proyectos de KiCad</summary>
+  <summary xml:lang="fr">Éditeur de schémas et de circuits imprimés pour les projets KiCad</summary>
+  <summary xml:lang="ja">KiCad プロジェクト向け PCB・回路図エディタ</summary>
+  <summary xml:lang="ko">KiCad 프로젝트용 PCB 및 회로도 편집기</summary>
+  <summary xml:lang="zh-Hans">面向 KiCad 项目的开源 PCB 与原理图编辑器</summary>
+  <developer id="dev.kelvin">
+    <name>The Kelvin authors</name>
+  </developer>
+  <url type="homepage">https://trykelvin.app/</url>
+  <url type="help">https://trykelvin.app/manual/</url>
+  <url type="bugtracker">https://github.com/hridaya423/kelvin/issues</url>
+  <url type="vcs-browser">https://github.com/hridaya423/kelvin</url>
+  <project_license>GPL-3.0-or-later</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>Kelvin is an open-source PCB design editor built in Rust for KiCad 10 projects. Work across schematics, multi-layer board layouts, Gerber inspection, footprints, symbols, and a 3D board viewer in a single fast window.</p>
+    <p>Run built-in SPICE circuit simulations with ngspice, validate boards with live design rule checks, and collaborate with AI coding agents through the bundled command-line interface and Model Context Protocol (MCP) server.</p>
+    <p xml:lang="de">Kelvin ist ein quelloffener, in Rust geschriebener PCB-Design-Editor für KiCad-10-Projekte. Arbeite mit Schaltplänen, mehrlagigen Leiterplatten-Layouts, Gerber-Ansichten, Footprints, Symbolen und einem 3D-Platinenbetrachter in einem einzigen schnellen Fenster.</p>
+    <p xml:lang="de">Führe integrierte SPICE-Schaltungssimulationen mit ngspice aus, prüfe Platinen mit Live-Designregelprüfungen und arbeite über die enthaltene Befehlszeile sowie den Model-Context-Protocol-(MCP)-Server mit KI-Agenten zusammen.</p>
+    <p xml:lang="es">Kelvin es un editor de diseño de PCB de código abierto escrito en Rust para proyectos de KiCad 10. Trabaja con esquemas, diseños de placas multicapa, inspección Gerber, huellas, símbolos y un visor 3D en una sola ventana rápida.</p>
+    <p xml:lang="es">Ejecuta simulaciones de circuitos SPICE integradas con ngspice, valida placas con comprobaciones de reglas de diseño en vivo y colabora con agentes de IA mediante la interfaz de línea de comandos y el servidor Model Context Protocol (MCP) incluidos.</p>
+    <p xml:lang="fr">Kelvin est un éditeur de conception de circuits imprimés open source écrit en Rust pour les projets KiCad 10. Travaillez sur les schémas, le routage multicouche, l'inspection Gerber, les empreintes, les symboles et la vue 3D dans une seule fenêtre rapide.</p>
+    <p xml:lang="fr">Lancez des simulations de circuits SPICE intégrées avec ngspice, validez vos cartes grâce aux contrôles de règles de conception en direct et collaborez avec des agents d'IA via la ligne de commande et le serveur Model Context Protocol (MCP) inclus.</p>
+    <p xml:lang="ja">Kelvin は KiCad 10 プロジェクト向けに Rust で開発されたオープンソースの PCB 設計エディタです。回路図、多層基板レイアウト、ガーバー表示、フットプリント、シンボル、3D 基板ビューアをひとつの高速なウィンドウで扱えます。</p>
+    <p xml:lang="ja">内蔵の ngspice による SPICE 回路シミュレーションやリアルタイムの設計ルールチェック（DRC）を実行でき、同梱のコマンドラインツールと Model Context Protocol（MCP）サーバーを通じて AI コーディングエージェントとも連携できます。</p>
+    <p xml:lang="ko">Kelvin은 KiCad 10 프로젝트를 위해 Rust로 만든 오픈소스 PCB 설계 편집기입니다. 회로도, 다층 기판 레이아웃, 거버 검사, 풋프린트, 심볼, 3D 보드 뷰어를 하나의 빠른 창에서 모두 다룰 수 있습니다.</p>
+    <p xml:lang="ko">내장된 ngspice로 SPICE 회로 시뮬레이션을 실행하고 실시간 설계 규칙 검사(DRC)로 보드를 검증하며, 함께 제공되는 명령줄 도구와 Model Context Protocol(MCP) 서버를 통해 AI 코딩 에이전트와 협업할 수 있습니다.</p>
+    <p xml:lang="zh-Hans">Kelvin 是一款使用 Rust 开发的开源 PCB 设计编辑器，专为 KiCad 10 项目打造。在一个流畅的窗口中即可完成原理图绘制、多层电路板布局、Gerber 检查、封装、符号编辑与 3D 预览。</p>
+    <p xml:lang="zh-Hans">内置 ngspice 可直接运行 SPICE 电路仿真，支持实时设计规则检查（DRC），并通过自带的命令行工具与 Model Context Protocol（MCP）服务器与 AI 编程智能体协同设计。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>Electronics</category>
+    <category>Engineering</category>
+  </categories>
+  <provides>
+    <binary>kelvin</binary>
+    <binary>kelvin-cli</binary>
+  </provides>
+  <languages>
+    <lang>en</lang>
+  </languages>
+  <screenshots>
+    <screenshot type="default" environment="gnome">
+      <caption>PCB layout workspace showing copper layers, nets, and interactive routing tools</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.kelvin.Kelvin/screenshots/screenshot1.webp</image>
+      <caption xml:lang="de">PCB-Layout-Arbeitsbereich mit Kupferlagen, Netzen und interaktiven Routing-Werkzeugen</caption>
+      <caption xml:lang="es">Espacio de diseño PCB con capas de cobre, redes y herramientas de enrutado interactivas</caption>
+      <caption xml:lang="fr">Espace de conception PCB affichant les couches de cuivre, les réseaux et les outils de routage interactifs</caption>
+      <caption xml:lang="ja">銅箔レイヤー、ネット、対話型配線ツールを備えた PCB レイアウト作業画面</caption>
+      <caption xml:lang="ko">동박 레이어, 넷, 대화형 배선 도구가 표시된 PCB 레이아웃 작업 공간</caption>
+      <caption xml:lang="zh-Hans">展示铜箔图层、网络与交互式布线工具的 PCB 布局工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <caption>Multi-layer circuit board layout in dark mode with the Layers panel and drawing toolbar</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.kelvin.Kelvin/screenshots/screenshot2.webp</image>
+      <caption xml:lang="de">Mehrlagiges Leiterplatten-Layout im Dunkelmodus mit Lagen-Panel und Zeichenleiste</caption>
+      <caption xml:lang="es">Diseño de placa multicapa en modo oscuro con el panel de capas y la barra de dibujo</caption>
+      <caption xml:lang="fr">Conception de carte multicouche en mode sombre avec le panneau des couches et la barre de dessin</caption>
+      <caption xml:lang="ja">レイヤーパネルと描画ツールバーを表示したダークモードの多層基板レイアウト</caption>
+      <caption xml:lang="ko">레이어 패널과 그리기 도구 모음이 포함된 다크 모드의 다층 회로 기판 레이아웃</caption>
+      <caption xml:lang="zh-Hans">深色模式下带图层面板与绘图工具栏的多层电路板布局</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <caption>Hardware-accelerated 3D board viewer in Studio lighting with assembled component models</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.kelvin.Kelvin/screenshots/screenshot3.webp</image>
+      <caption xml:lang="de">Hardwarebeschleunigter 3D-Platinenbetrachter in Studio-Beleuchtung mit bestückten Bauteilmodellen</caption>
+      <caption xml:lang="es">Visor de placas 3D acelerado por hardware con iluminación de estudio y modelos de componentes montados</caption>
+      <caption xml:lang="fr">Visionneuse de carte 3D accélérée par matériel avec éclairage studio et modèles de composants assemblés</caption>
+      <caption xml:lang="ja">スタジオ照明と実装部品モデルによるハードウェア加速 3D 基板ビューア</caption>
+      <caption xml:lang="ko">스튜디오 조명과 실장 부품 모델로 표현된 하드웨어 가속 3D 보드 뷰어</caption>
+      <caption xml:lang="zh-Hans">采用工作室灯光与已装配器件模型的硬件加速 3D 电路板视图</caption>
+    </screenshot>
+    <screenshot environment="gnome">
+      <caption>Built-in SPICE simulator plotting AC gain and phase response for a low-pass filter</caption>
+      <image>https://raw.githubusercontent.com/flatport/catalog/main/apps/dev.kelvin.Kelvin/screenshots/screenshot4.webp</image>
+      <caption xml:lang="de">Integrierter SPICE-Simulator mit AC-Verstärkungs- und Phasendiagramm eines Tiefpassfilters</caption>
+      <caption xml:lang="es">Simulador SPICE integrado con gráficas de ganancia y fase en CA de un filtro paso bajo</caption>
+      <caption xml:lang="fr">Simulateur SPICE intégré traçant le gain et la phase en analyse AC d'un filtre passe-bas</caption>
+      <caption xml:lang="ja">ローパスフィルタの AC 利得・位相特性を描画する内蔵 SPICE シミュレータ</caption>
+      <caption xml:lang="ko">저역 통과 필터의 AC 이득과 위상 응답을 표시하는 내장 SPICE 시뮬레이터</caption>
+      <caption xml:lang="zh-Hans">内置 SPICE 仿真器绘制低通滤波器的交流增益与相位响应曲线</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <releases>
+    <release version="0.3.6" date="2027-01-01">
+      <url type="details">https://github.com/hridaya423/kelvin/releases/tag/v0.3.6</url>
+      <description>
+        <ul>
+          <li>Review bills of materials, placement files, and Gerber ZIP archives directly in the built-in assistant chat, and edit or withdraw queued instructions before they run.</li>
+          <li xml:lang="de">Prüfe Stücklisten, Bestückungsdateien und Gerber-ZIP-Archive direkt im integrierten Assistenten-Chat und bearbeite oder entferne eingereihte Anweisungen vor der Ausführung.</li>
+          <li xml:lang="es">Revisa listas de materiales, archivos de posicionamiento y archivos ZIP Gerber directamente en el chat del asistente integrado, y edita o retira instrucciones en cola antes de que se ejecuten.</li>
+          <li xml:lang="fr">Examinez vos nomenclatures, fichiers de placement et archives ZIP Gerber directement dans le chat de l'assistant intégré, et modifiez ou annulez les instructions en file d'attente avant leur exécution.</li>
+          <li xml:lang="ja">部品表、実装位置ファイル、ガーバー ZIP を内蔵アシスタントチャットで直接レビューでき、実行前の待機中指示を編集または取り消せるようになりました。</li>
+          <li xml:lang="ko">내장 어시스턴트 채팅에서 BOM, 부품 배치 파일, 거버 ZIP 아카이브를 바로 검토하고 실행 전 대기 중인 지시를 수정하거나 취소할 수 있습니다.</li>
+          <li xml:lang="zh-Hans">支持在内置助手聊天中直接审查物料清单、贴片坐标文件与 Gerber ZIP 压缩包，并可在执行前编辑或撤回排队指令。</li>
+          <li>Open symbols and footprints directly from Properties, keep the Nets list visible above Layer Presets on smaller windows, and refill affected copper zones automatically when merging board edits.</li>
+          <li xml:lang="de">Öffne Symbole und Footprints direkt aus den Eigenschaften, halte die Netzliste auf kleineren Fenstern über den Lagenvorlagen sichtbar und fülle betroffene Kupferflächen beim Zusammenführen von Änderungen automatisch neu.</li>
+          <li xml:lang="es">Abre símbolos y huellas directamente desde Propiedades, mantén visible la lista de redes encima de los ajustes predefinidos de capas en ventanas pequeñas y rellena automáticamente las zonas de cobre afectadas al fusionar cambios.</li>
+          <li xml:lang="fr">Ouvrez les symboles et empreintes directement depuis les Propriétés, gardez la liste des réseaux visible au-dessus des préréglages de couches sur les petites fenêtres et remplissez automatiquement les zones de cuivre concernées lors de la fusion de modifications.</li>
+          <li xml:lang="ja">プロパティからシンボルやフットプリントを直接開けるようになり、小さいウィンドウでもネット一覧をレイヤープリセットの上に表示したままにできるほか、基板編集のマージ時に影響する銅箔ゾーンを自動再充填します。</li>
+          <li xml:lang="ko">속성 창에서 심볼과 풋프린트를 바로 열 수 있고 작은 창에서도 레이어 프리셋 위에 넷 목록을 유지하며, 보드 편집 병합 시 영향받는 동박 영역을 자동으로 다시 채웁니다.</li>
+          <li xml:lang="zh-Hans">可在属性面板中直接打开符号与封装编辑器，小窗口下网络列表会保持显示在图层预设上方，合并电路板修改时自动重新填充受影响的铺铜区域。</li>
+          <li>Improved agent tools with clearer search terms for routing and voltage-drop analysis, automatic retries on interrupted reads, and a keep-draft option when saving unfinished edits.</li>
+          <li xml:lang="de">Verbesserte Agenten-Werkzeuge mit klareren Suchbegriffen für Routing und Spannungsabfall-Analyse, automatischen Wiederholungen bei unterbrochenen Lesevorgängen und einer Entwurfsoption für unfertige Änderungen.</li>
+          <li xml:lang="es">Herramientas para agentes mejoradas con términos de búsqueda más claros para enrutado y análisis de caída de tensión, reintentos automáticos en lecturas interrumpidas y opción para conservar borradores al guardar cambios sin terminar.</li>
+          <li xml:lang="fr">Outils d'agents améliorés avec des termes de recherche plus clairs pour le routage et l'analyse de chute de tension, des tentatives automatiques en cas de lecture interrompue et une option pour conserver le brouillon lors de l'enregistrement de modifications inachevées.</li>
+          <li xml:lang="ja">配線や電圧降下解析の見つけやすい検索語、中断された読み取りの自動再試行、未完了の編集を保存時に下書きとして保持するオプションなど、エージェント向けツールを改善しました。</li>
+          <li xml:lang="ko">배선과 전압 강하 분석을 위한 더 명확한 검색어, 중단된 읽기 자동 재시도, 미완성 편집 저장 시 초안을 유지하는 옵션 등 에이전트 도구를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进智能体工具，优化布线与压降分析的搜索关键词，支持读取中断自动重试，并在保存未完成修改时提供保留草稿选项。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

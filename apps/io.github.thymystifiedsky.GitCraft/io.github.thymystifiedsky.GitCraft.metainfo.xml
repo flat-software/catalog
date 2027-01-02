@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.thymystifiedsky.GitCraft</id>
+  <launchable type="desktop-id">io.github.thymystifiedsky.GitCraft.desktop</launchable>
+  <name>GitCraft</name>
+  <summary>Fast native Git client with commit graph, split diffs, and rebase tools</summary>
+  <summary xml:lang="de">Schneller nativer Git-Client mit Commit-Graph, Split-Diffs und Rebase-Werkzeugen</summary>
+  <summary xml:lang="es">Cliente Git nativo y rápido con gráfico de commits, diffs divididos y rebase</summary>
+  <summary xml:lang="fr">Client Git natif et rapide avec graphe de commits, diffs côte à côte et rebase</summary>
+  <summary xml:lang="ja">コミットグラフ、分割差分、リベースを備えた高速ネイティブ Git クライアント</summary>
+  <summary xml:lang="ko">커밋 그래프, 분할 Diff, 리베이스를 지원하는 빠른 네이티브 Git 클라이언트</summary>
+  <summary xml:lang="zh-Hans">内置提交图谱、分栏对比与交互式变基的原生高速 Git 客户端</summary>
+  <developer id="io.github.thymystifiedsky">
+    <name>ThyMystifiedSky</name>
+  </developer>
+  <url type="homepage">https://github.com/ThyMystifiedSky/GitCraft</url>
+  <url type="help">https://github.com/ThyMystifiedSky/GitCraft/blob/main/docs/quickstart.md</url>
+  <url type="bugtracker">https://github.com/ThyMystifiedSky/GitCraft/issues</url>
+  <url type="vcs-browser">https://github.com/ThyMystifiedSky/GitCraft</url>
+  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>GitCraft is a fast, open-source desktop Git client designed for exploring repository history and managing everyday changes. Trace branches across merges in a clear visual commit graph, inspect commits with inline blame and file history, and stage individual hunks or lines to keep every commit focused.</p>
+    <p>Switch smoothly between hunk, inline, split, and image diff views, untangle merge conflicts in a dedicated editor with per-resolution undo, and reorder or squash commits with interactive rebase. Work across multiple repositories with tabs, workspaces, worktrees, stashes, and a built-in terminal.</p>
+    <p>Connect GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg, or self-hosted Forgejo accounts to review pull requests, comment on specific lines, and track reviewed files across sessions. GitCraft also supports VS Code syntax themes, crash draft recovery, and optional AI helpers.</p>
+    <p xml:lang="de">GitCraft ist ein schneller, quelloffener Desktop-Git-Client zum Erkunden von Repository-Verläufen und für tägliche Änderungen. Verfolge Branches über Merges hinweg in einem übersichtlichen Commit-Graphen, prüfe Commits mit Inline-Blame und Dateiverlauf und stelle einzelne Hunks oder Zeilen gezielt bereit.</p>
+    <p xml:lang="de">Wechsle nahtlos zwischen Hunk-, Inline-, Split- und Bild-Diff-Ansichten, löse Merge-Konflikte in einem eigenen Editor mit schrittweisem Rückgängigmachen und sortiere oder kombiniere Commits per interaktivem Rebase. Arbeite projektübergreifend mit Tabs, Workspaces, Worktrees, Stashes und integriertem Terminal.</p>
+    <p xml:lang="de">Verbinde Konten von GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg oder selbst gehostetem Forgejo, um Pull Requests zu prüfen, einzelne Zeilen zu kommentieren und deinen Review-Fortschritt sitzungsübergreifend zu behalten. GitCraft unterstützt außerdem VS-Code-Farbschemata, Entwurfswiederherstellung nach Abstürzen und optionale KI-Hilfen.</p>
+    <p xml:lang="es">GitCraft es un cliente Git de escritorio rápido y de código abierto diseñado para explorar el historial de repositorios y gestionar los cambios del día a día. Sigue ramas a través de fusiones en un gráfico visual claro, inspecciona commits con blame en línea e historial de archivos y prepara bloques o líneas individuales para mantener cada commit enfocado.</p>
+    <p xml:lang="es">Alterna con fluidez entre vistas de diferencias por bloques, en línea, divididas y de imágenes, resuelve conflictos de fusión en un editor dedicado con deshacer por resolución y reordena o combina commits con rebase interactivo. Trabaja con varios repositorios mediante pestañas, espacios de trabajo, worktrees, stashes y una terminal integrada.</p>
+    <p xml:lang="es">Conecta cuentas de GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg o instancias propias de Forgejo para revisar pull requests, comentar líneas concretas y recordar los archivos revisados entre sesiones. GitCraft también admite temas de sintaxis de VS Code, recuperación de borradores y asistentes de IA opcionales.</p>
+    <p xml:lang="fr">GitCraft est un client Git de bureau rapide et open source conçu pour explorer l'historique des dépôts et gérer vos modifications quotidiennes. Suivez les branches au fil des fusions sur un graphe visuel clair, consultez le blame intégré et l'historique des fichiers, et indexez des blocs ou des lignes précis pour garder des commits propres.</p>
+    <p xml:lang="fr">Passez instantanément des vues de diff par bloc, en ligne, côte à côte et d'images, résolvez les conflits de fusion dans un éditeur dédié avec annulation individuelle et réorganisez vos commits via le rebase interactif. Travaillez sur plusieurs dépôts grâce aux onglets, espaces de travail, worktrees, remises et au terminal intégré.</p>
+    <p xml:lang="fr">Connectez vos comptes GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg ou Forgejo auto-hébergé pour relire les pull requests, commenter des lignes précises et conserver votre suivi de relecture entre deux sessions. GitCraft prend aussi en charge les thèmes de coloration VS Code, la récupération de brouillons et des assistants IA optionnels.</p>
+    <p xml:lang="ja">GitCraft は、リポジトリの履歴探索や日々の変更管理を快適に行える高速なオープンソースのデスクトップ Git クライアントです。見やすいビジュアルコミットグラフでマージをまたぐブランチの流れを追い、インライン blame やファイル履歴で変更理由を確認し、ハンクや行単位でステージングして整理されたコミットを作成できます。</p>
+    <p xml:lang="ja">ハンク・インライン・分割・画像差分の各ビューを自在に切り替え、専用の競合エディタで解決ごとに取り消しながらマージ競合を整理し、インタラクティブリベースでコミットの並び替えや統合を行えます。タブ、ワークスペース、ワークツリー、スタッシュ、内蔵ターミナルで複数リポジトリの作業もスムーズです。</p>
+    <p xml:lang="ja">GitHub、GitLab、Bitbucket、Azure DevOps、Gitea、Codeberg、セルフホスト Forgejo と連携し、プルリクエストのレビューや行コメント、レビュー済みファイルの進捗保持に対応します。VS Code のカラーテーマ、クラッシュ後の下書き復元、任意の AI アシスタント連携も利用できます。</p>
+    <p xml:lang="ko">GitCraft는 저장소 기록을 탐색하고 일상적인 변경 사항을 효율적으로 관리할 수 있는 빠르고 가벼운 오픈소스 데스크톱 Git 클라이언트입니다. 명확한 시각적 커밋 그래프로 병합을 가로지르는 브랜치 흐름을 파악하고, 인라인 Blame과 파일 기록으로 변경 이유를 확인하며, 헝크나 줄 단위로 스테이징해 깔끔한 커밋을 유지할 수 있습니다.</p>
+    <p xml:lang="ko">헝크, 인라인, 분할, 이미지 Diff 보기를 자유롭게 전환하고, 개별 해결 취소를 지원하는 전용 병합 충돌 편집기와 대화형 리베이스로 커밋을 손쉽게 정리할 수 있습니다. 탭, 워크스페이스, 워크트리, 스태시, 내장 터미널을 통해 여러 저장소를 매끄럽게 오가며 작업하세요.</p>
+    <p xml:lang="ko">GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg 및 자체 호스팅 Forgejo 계정을 연결해 풀 리퀘스트를 리뷰하고, 특정 줄에 댓글을 달며, 세션 간 검토 진행 상태를 이어갈 수 있습니다. VS Code 구문 테마, 비정상 종료 후 초안 복구, 선택적 AI 도우미도 지원합니다.</p>
+    <p xml:lang="zh-Hans">GitCraft 是一款快速、开源的桌面端 Git 客户端，专为浏览仓库历史与管理日常改动而打造。通过清晰的提交图谱追踪跨合并分支，借助行内 Blame 与文件历史追溯每一行代码的来龙去脉，并按代码块或单行精准暂存改动，让每次提交都保持专注整洁。</p>
+    <p xml:lang="zh-Hans">在代码块、行内、分栏和图片差异视图间流畅切换，在支持逐步撤销的专用冲突编辑器中化解合并冲突，并使用交互式变基轻松重排或压缩提交。配合多标签页、工作区、工作树、储藏与内置终端，高效处理多个仓库的并行任务。</p>
+    <p xml:lang="zh-Hans">支持连接 GitHub、GitLab、Bitbucket、Azure DevOps、Gitea、Codeberg 以及自托管 Forgejo，直接审阅拉取请求、逐行发表评论并跨会话保留已审阅文件进度。同时支持 VS Code 语法配色主题、崩溃后草稿恢复以及可选的 AI 辅助功能。</p>
+  </description>
+  <categories>
+    <category>Development</category>
+    <category>RevisionControl</category>
+  </categories>
+  <keywords>
+    <keyword>git</keyword>
+    <keyword>version control</keyword>
+    <keyword>commit</keyword>
+    <keyword>branch</keyword>
+    <keyword>diff</keyword>
+    <keyword>merge</keyword>
+    <keyword>rebase</keyword>
+    <keyword>gitkraken</keyword>
+    <keyword>github</keyword>
+    <keyword>gitlab</keyword>
+    <keyword>repository</keyword>
+  </keywords>
+  <provides>
+    <binary>gitcraft</binary>
+  </provides>
+  <screenshots>
+    <screenshot environment="gnome:dark" type="default">
+      <image>https://flatport.org/media/io.github.thymystifiedsky.GitCraft/screenshots/screenshot1.png</image>
+      <caption>Commit graph, branch sidebar, and pending changes workspace</caption>
+      <caption xml:lang="de">Commit-Graph, Branch-Seitenleiste und Arbeitsbereich für ausstehende Änderungen</caption>
+      <caption xml:lang="es">Gráfico de commits, barra lateral de ramas y panel de cambios pendientes</caption>
+      <caption xml:lang="fr">Graphe de commits, barre latérale des branches et panneau des modifications en attente</caption>
+      <caption xml:lang="ja">コミットグラフ、ブランチサイドバー、保留中の変更をまとめたワークスペース</caption>
+      <caption xml:lang="ko">커밋 그래프, 브랜치 사이드바 및 대기 중인 변경 사항 작업 영역</caption>
+      <caption xml:lang="zh-Hans">提交图谱、分支侧边栏与待处理更改工作区</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/io.github.thymystifiedsky.GitCraft/screenshots/screenshot2.png</image>
+      <caption>Side-by-side split diff view for inspecting and staging changes</caption>
+      <caption xml:lang="de">Zweispaltige Split-Diff-Ansicht zum Prüfen und Bereitstellen von Änderungen</caption>
+      <caption xml:lang="es">Vista de diferencias dividida lado a lado para revisar y preparar cambios</caption>
+      <caption xml:lang="fr">Vue diff côte à côte pour examiner et indexer des modifications ciblées</caption>
+      <caption xml:lang="ja">変更を比較してハンクや行をステージングできる左右分割差分ビュー</caption>
+      <caption xml:lang="ko">변경 사항을 나란히 비교하고 스테이징하는 분할 Diff 보기</caption>
+      <caption xml:lang="zh-Hans">用于并排比对与精准暂存改动的分栏差异视图</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://flatport.org/media/io.github.thymystifiedsky.GitCraft/screenshots/screenshot3.png</image>
+      <caption>Inline blame view showing the author and commit beside each line</caption>
+      <caption xml:lang="de">Inline-Blame-Ansicht mit Autor und Commit direkt neben jeder Zeile</caption>
+      <caption xml:lang="es">Vista de blame en línea que muestra el autor y el commit junto a cada línea</caption>
+      <caption xml:lang="fr">Vue blame intégrée affichant l'auteur et le commit à côté de chaque ligne</caption>
+      <caption xml:lang="ja">各行の横に作成者とコミット情報を表示するインライン blame ビュー</caption>
+      <caption xml:lang="ko">각 줄 옆에 작성자와 커밋 정보를 표시하는 인라인 Blame 보기</caption>
+      <caption xml:lang="zh-Hans">在每行代码旁展示作者与提交信息的行内 Blame 视图</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <languages>
+    <lang>ar</lang>
+    <lang>cs</lang>
+    <lang>de</lang>
+    <lang>el</lang>
+    <lang>en</lang>
+    <lang>es</lang>
+    <lang>fa</lang>
+    <lang>fr</lang>
+    <lang>hi</lang>
+    <lang>hu</lang>
+    <lang>id</lang>
+    <lang>it</lang>
+    <lang>ja</lang>
+    <lang>ko</lang>
+    <lang>nl</lang>
+    <lang>pl</lang>
+    <lang>pt_BR</lang>
+    <lang>ro</lang>
+    <lang>ru</lang>
+    <lang>sv</lang>
+    <lang>th</lang>
+    <lang>tr</lang>
+    <lang>uk</lang>
+    <lang>vi</lang>
+    <lang>zh_CN</lang>
+    <lang>zh_TW</lang>
+  </languages>
+  <releases>
+    <release version="0.1.85" date="2027-01-01">
+      <url type="details">https://github.com/ThyMystifiedSky/GitCraft/releases/tag/v0.1.85</url>
+      <description>
+        <ul>
+          <li>Added guided Git setup assistance and a retry action when Git cannot start.</li>
+          <li xml:lang="de">Geführte Hilfe zur Git-Einrichtung und eine Wiederholen-Option hinzugefügt, falls Git nicht gestartet werden kann.</li>
+          <li xml:lang="es">Se añadió asistencia guiada para configurar Git y un botón de reintento cuando Git no puede iniciarse.</li>
+          <li xml:lang="fr">Ajout d'une aide guidée pour configurer Git et d'une option de nouvel essai lorsque Git ne démarre pas.</li>
+          <li xml:lang="ja">Git が起動できない場合のインストール案内と再試行アクションを追加しました。</li>
+          <li xml:lang="ko">Git을 시작할 수 없을 때 설치 안내와 다시 시도 기능을 제공하도록 추가했습니다.</li>
+          <li xml:lang="zh-Hans">在 Git 无法启动时新增安装指引与重试操作。</li>
+          <li>Fixed a Linux D-Bus deadlock that could leave desktop services unresponsive.</li>
+          <li xml:lang="de">Einen Linux-D-Bus-Deadlock behoben, der Desktop-Dienste blockieren konnte.</li>
+          <li xml:lang="es">Se corrigió un bloqueo en D-Bus en Linux que podía dejar sin respuesta a los servicios de escritorio.</li>
+          <li xml:lang="fr">Correction d'un blocage D-Bus sous Linux pouvant empêcher les services du bureau de répondre.</li>
+          <li xml:lang="ja">Linux でデスクトップサービスが応答しなくなる D-Bus デッドロックを修正しました。</li>
+          <li xml:lang="ko">Linux에서 데스크톱 서비스 응답이 멈출 수 있던 D-Bus 교착 상태를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Linux 环境下可能导致桌面服务无响应的 D-Bus 死锁问题。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.84" date="2026-12-31">
+      <url type="details">https://github.com/ThyMystifiedSky/GitCraft/releases/tag/v0.1.84</url>
+      <description>
+        <ul>
+          <li>Added per-profile hosting accounts so each profile can connect a separate account per service.</li>
+          <li xml:lang="de">Profilspezifische Hosting-Konten hinzugefügt, sodass jedes Profil ein eigenes Konto pro Dienst nutzen kann.</li>
+          <li xml:lang="es">Se añadieron cuentas de alojamiento por perfil para conectar una cuenta distinta en cada servicio.</li>
+          <li xml:lang="fr">Ajout de comptes d'hébergement par profil afin d'associer un compte distinct à chaque service.</li>
+          <li xml:lang="ja">プロファイルごとに各ホスティングサービスの別アカウントを選べるようにしました。</li>
+          <li xml:lang="ko">프로필마다 각 호스팅 서비스의 계정을 따로 연결할 수 있도록 지원했습니다.</li>
+          <li xml:lang="zh-Hans">新增按配置文件独立绑定托管账号的功能，每个配置均可为不同平台选择各自账号。</li>
+          <li>Added optional automatic cleanup of unrelated repository tabs when switching profiles or workspaces.</li>
+          <li xml:lang="de">Optionale automatische Bereinigung nicht zugehöriger Repository-Tabs beim Wechseln von Profilen oder Workspaces ergänzt.</li>
+          <li xml:lang="es">Se incorporó el cierre automático opcional de pestañas no relacionadas al cambiar de perfil o espacio de trabajo.</li>
+          <li xml:lang="fr">Ajout d'une fermeture automatique optionnelle des onglets non liés lors du changement de profil ou d'espace de travail.</li>
+          <li xml:lang="ja">プロファイルやワークスペースの切り替え時に無関係なリポジトリタブを自動で閉じるオプションを追加しました。</li>
+          <li xml:lang="ko">프로필이나 워크스페이스를 전환할 때 관련 없는 저장소 탭을 자동으로 닫는 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增在切换配置文件或工作区时自动关闭无关仓库标签页的可选设置。</li>
+          <li>Improved commit graph column resizing in narrow windows and fixed repository watching around unreadable folders.</li>
+          <li xml:lang="de">Spaltenanpassung im Commit-Graphen bei schmalen Fenstern verbessert und Dateiüberwachung bei unlesbaren Ordnern korrigiert.</li>
+          <li xml:lang="es">Se mejoró el ajuste de columnas del gráfico en ventanas estrechas y la vigilancia de repositorios con carpetas sin permisos de lectura.</li>
+          <li xml:lang="fr">Amélioration du redimensionnement des colonnes du graphe sur fenêtres étroites et correction de la surveillance en présence de dossiers illisibles.</li>
+          <li xml:lang="ja">狭いウィンドウでのグラフ列幅の自動調整を改善し、読み取れないフォルダがある場合の監視停止を修正しました。</li>
+          <li xml:lang="ko">좁은 창에서의 그래프 열 너비 조정을 개선하고, 읽을 수 없는 폴더가 있을 때 저장소 감시가 중단되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">优化窄窗口下的提交图谱列宽缩放，并修复仓库中存在不可读目录时文件监控中断的问题。</li>
+          <li>Improved light theme contrast for commit avatars, active terminal tabs, and status indicators.</li>
+          <li xml:lang="de">Kontrast im hellen Design für Commit-Avatare, aktive Terminal-Tabs und Statusanzeigen verbessert.</li>
+          <li xml:lang="es">Se mejoró el contraste del tema claro en avatares de commits, pestañas activas de la terminal e indicadores de estado.</li>
+          <li xml:lang="fr">Amélioration du contraste en thème clair pour les avatars de commits, l'onglet actif du terminal et les indicateurs d'état.</li>
+          <li xml:lang="ja">ライトテーマにおけるコミットアバター名、アクティブなターミナルタブ、ステータス表示の視認性を改善しました。</li>
+          <li xml:lang="ko">라이트 테마에서 커밋 아바타 이름, 활성 터미널 탭, 상태 표시의 대비를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改善浅色主题下提交头像文字、当前终端标签页及状态指示的对比度。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.83" date="2026-12-29">
+      <url type="details">https://github.com/ThyMystifiedSky/GitCraft/releases/tag/v0.1.83</url>
+      <description>
+        <ul>
+          <li>Updated Stage and Unstage buttons to display selection counts and act on selected files or folders.</li>
+          <li xml:lang="de">Die Schaltflächen zum Bereitstellen und Zurücknehmen zeigen nun die Anzahl ausgewählter Einträge und wirken auf ausgewählte Dateien oder Ordner.</li>
+          <li xml:lang="es">Los botones de preparar y retirar muestran ahora el número de elementos seleccionados y actúan sobre los archivos o carpetas marcados.</li>
+          <li xml:lang="fr">Les boutons d'indexation affichent désormais le nombre d'éléments sélectionnés et s'appliquent aux fichiers ou dossiers choisis.</li>
+          <li xml:lang="ja">保留中の変更のステージ・アンステージボタンに選択件数を表示し、選択したファイルやフォルダに適用できるようにしました。</li>
+          <li xml:lang="ko">대기 중인 변경 사항의 스테이징 및 해제 버튼이 선택된 항목 수를 표시하고 선택한 파일이나 폴더에 적용되도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">待处理更改面板中的暂存与取消暂存按钮现会显示已选数量，并直接作用于所选文件或文件夹。</li>
+          <li>Increased the maximum width of the Pending Changes panel on larger screens.</li>
+          <li xml:lang="de">Die maximale Breite des Bereichs für ausstehende Änderungen wurde auf großen Bildschirmen erhöht.</li>
+          <li xml:lang="es">Se amplió el ancho máximo del panel de cambios pendientes en pantallas grandes.</li>
+          <li xml:lang="fr">Augmentation de la largeur maximale du panneau des modifications en attente sur les grands écrans.</li>
+          <li xml:lang="ja">広い画面で保留中の変更パネルをより広く引き伸ばせるようにしました。</li>
+          <li xml:lang="ko">넓은 화면에서 대기 중인 변경 사항 패널의 최대 너비를 늘렸습니다.</li>
+          <li xml:lang="zh-Hans">提升了大屏幕下待处理更改面板可拖拽展开的最大宽度。</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.82" date="2026-12-28">
+      <url type="details">https://github.com/ThyMystifiedSky/GitCraft/releases/tag/v0.1.82</url>
+      <description>
+        <ul>
+          <li>Added an image diff viewer with side-by-side, swipe, onion skin, and pixel difference modes, including SVG preview.</li>
+          <li xml:lang="de">Bild-Diff-Ansicht mit Nebeneinander-, Wisch-, Zwiebelschalen- und Pixeldifferenz-Modus inklusive SVG-Vorschau hinzugefügt.</li>
+          <li xml:lang="es">Se añadió un comparador de imágenes con modos lado a lado, deslizamiento, papel cebolla y diferencia de píxeles, incluida vista previa de SVG.</li>
+          <li xml:lang="fr">Ajout d'une comparaison visuelle d'images avec modes côte à côte, balayage, pelure d'oignon et différence de pixels, avec aperçu SVG.</li>
+          <li xml:lang="ja">並列、スワイプ、オニオンスキン、ピクセル差分の4モードを備えた画像差分ビューアと SVG プレビューを追加しました。</li>
+          <li xml:lang="ko">나란히 보기, 스와이프, 어니언 스킨, 픽셀 차이 모드와 SVG 미리 보기를 지원하는 이미지 Diff 뷰어를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增图片差异查看器，提供并排、滑动卷帘、洋葱皮叠透和像素差异四种模式，并支持 SVG 预览。</li>
+          <li>Added icons to every action in the commit context menu for faster scanning.</li>
+          <li xml:lang="de">Symbole für alle Einträge im Commit-Kontextmenü zur schnelleren Orientierung ergänzt.</li>
+          <li xml:lang="es">Se agregaron iconos a todas las acciones del menú contextual de commits para localizarlas de un vistazo.</li>
+          <li xml:lang="fr">Ajout d'icônes sur toutes les commandes du menu contextuel des commits pour un repérage plus rapide.</li>
+          <li xml:lang="ja">コミットの右クリックメニューの全項目にアイコンを追加し、操作を見つけやすくしました。</li>
+          <li xml:lang="ko">커밋 컨텍스트 메뉴의 모든 항목에 아이콘을 추가해 원하는 작업을 빠르게 찾을 수 있게 했습니다.</li>
+          <li xml:lang="zh-Hans">为提交右键菜单中的所有操作补充图标，方便快速辨识常用命令。</li>
+          <li>Added optional hosting list caching so Clone, New Repository, and Add Remote dialogs open right away.</li>
+          <li xml:lang="de">Optionales Zwischenspeichern von Hosting-Listen hinzugefügt, damit Klonen-, Neues-Repository- und Remote-Dialoge sofort öffnen.</li>
+          <li xml:lang="es">Se añadió caché opcional de listas de repositorios alojados para abrir al instante los diálogos de clonar, crear repositorio y añadir remoto.</li>
+          <li xml:lang="fr">Ajout d'un cache optionnel pour les listes de dépôts distants afin d'ouvrir instantanément les fenêtres de clonage et de création.</li>
+          <li xml:lang="ja">ホスティング先のリポジトリ一覧キャッシュを追加し、クローンや新規作成ダイアログをすぐ開けるようにしました。</li>
+          <li xml:lang="ko">원격 저장소 목록 캐시 옵션을 추가해 복제, 새 저장소, 원격 추가 대화상자가 즉시 열리도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">新增托管仓库列表缓存选项，让克隆、新建仓库和添加远程对话框打开更快。</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <custom>
+    <value key="FlatPort::tier">pending</value>
+    <value key="FlatPort::wayland">native</value>
+    <value key="FlatPort::sandbox">strict</value>
+  </custom>
+</component>

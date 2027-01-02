@@ -1,0 +1,102 @@
+app-id: dev.kelvin.Kelvin
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: kelvin
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+
+modules:
+  - name: ngspice
+    cleanup:
+      - /bin
+      - /include
+      - /share/man
+    config-opts:
+      - --disable-silent-rules
+      - --enable-xspice
+      - --enable-cider
+      - --enable-openmp
+      - --with-ngshared
+    rm-configure: true
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/47/ngspice-47.tar.gz
+        sha256: 894e649651f1838a14095e5a5439e7d3aa63e87ede14d283173fda4fcdef675f
+        x-checker-data:
+          type: html
+          url: https://ngspice.sourceforge.io/download.html
+          url-template: https://downloads.sourceforge.net/project/ngspice/ng-spice-rework/$version/ngspice-$version.tar.gz
+          version-pattern: <strong>ngspice-([\d.]+)</strong>
+
+  - name: kelvin
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/kelvin/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "thin"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+        KELVIN_COMMIT_HASH: "71ced60f47f41558d4a36e0f05c424ef367ee20d"
+    build-commands:
+      - rm -f .cargo/config.toml
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("crates/app/src/update_notice.rs")
+        src = p.read_text(encoding="utf-8")
+        old = 'pub fn allowed(dir: &Path) -> bool {\n    flag(dir, "/update/enabled")\n}'
+        new = 'pub fn allowed(dir: &Path) -> bool {\n    if std::env::var_os("FLATPAK_ID").is_some() {\n        return false;\n    }\n    flag(dir, "/update/enabled")\n}'
+        assert old in src, "Expected allowed() function in crates/app/src/update_notice.rs"
+        p.write_text(src.replace(old, new, 1), encoding="utf-8")
+        PY
+      - cargo build --release --locked --offline --bin kelvin-app --bin kelvin
+      - install -Dm755 target/release/kelvin-app /app/libexec/kelvin-app
+      - install -Dm755 target/release/kelvin /app/libexec/kelvin
+      - install -Dm755 kelvin.sh /app/bin/kelvin
+      - install -Dm755 kelvin-cli.sh /app/bin/kelvin-cli
+      - install -Dm644 assets/brand/film/kelvin-intro.mp4 /app/share/kicad/intro/kelvin-intro.mp4
+      - install -Dm644 dev.kelvin.Kelvin.desktop /app/share/applications/dev.kelvin.Kelvin.desktop
+      - install -Dm644 dev.kelvin.Kelvin.metainfo.xml /app/share/metainfo/dev.kelvin.Kelvin.metainfo.xml
+      - install -Dm644 dev.kelvin.Kelvin.mime.xml /app/share/mime/packages/dev.kelvin.Kelvin.xml
+      - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/dev.kelvin.Kelvin.png
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.kelvin.Kelvin.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.kelvin.Kelvin.png
+      - install -Dm644 LICENSE /app/share/licenses/dev.kelvin.Kelvin/LICENSE
+      - install -Dm644 NOTICE /app/share/licenses/dev.kelvin.Kelvin/NOTICE
+    sources:
+      - type: archive
+        url: https://github.com/hridaya423/kelvin/archive/refs/tags/v0.3.6.tar.gz
+        sha256: 0aa81a9995d1f670f9108cf5f846c747b274d14931f1b71289bdf6b99f841eb8
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/hridaya423/kelvin/releases/latest
+          is-main-source: true
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/hridaya423/kelvin/archive/refs/tags/" + .tag_name + ".tar.gz"'
+      - cargo-sources.json
+      - type: file
+        path: kelvin.sh
+      - type: file
+        path: kelvin-cli.sh
+      - type: file
+        path: dev.kelvin.Kelvin.desktop
+      - type: file
+        path: dev.kelvin.Kelvin.metainfo.xml
+      - type: file
+        path: dev.kelvin.Kelvin.mime.xml
+      - type: dir
+        path: icons
+        dest: icons

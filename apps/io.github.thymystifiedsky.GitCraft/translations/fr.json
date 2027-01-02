@@ -1,0 +1,34 @@
+{
+  "summary": "Client Git natif et rapide avec graphe de commits, diffs côte à côte et rebase",
+  "description": [
+    "GitCraft est un client Git de bureau rapide et open source conçu pour explorer l'historique des dépôts et gérer vos modifications quotidiennes. Suivez les branches au fil des fusions sur un graphe visuel clair, consultez le blame intégré et l'historique des fichiers, et indexez des blocs ou des lignes précis pour garder des commits propres.",
+    "Passez instantanément des vues de diff par bloc, en ligne, côte à côte et d'images, résolvez les conflits de fusion dans un éditeur dédié avec annulation individuelle et réorganisez vos commits via le rebase interactif. Travaillez sur plusieurs dépôts grâce aux onglets, espaces de travail, worktrees, remises et au terminal intégré.",
+    "Connectez vos comptes GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg ou Forgejo auto-hébergé pour relire les pull requests, commenter des lignes précises et conserver votre suivi de relecture entre deux sessions. GitCraft prend aussi en charge les thèmes de coloration VS Code, la récupération de brouillons et des assistants IA optionnels."
+  ],
+  "captions": [
+    "Graphe de commits, barre latérale des branches et panneau des modifications en attente",
+    "Vue diff côte à côte pour examiner et indexer des modifications ciblées",
+    "Vue blame intégrée affichant l'auteur et le commit à côté de chaque ligne"
+  ],
+  "releases": {
+    "0.1.85": [
+      "• Ajout d'une aide guidée pour configurer Git et d'une option de nouvel essai lorsque Git ne démarre pas.",
+      "• Correction d'un blocage D-Bus sous Linux pouvant empêcher les services du bureau de répondre."
+    ],
+    "0.1.84": [
+      "• Ajout de comptes d'hébergement par profil afin d'associer un compte distinct à chaque service.",
+      "• Ajout d'une fermeture automatique optionnelle des onglets non liés lors du changement de profil ou d'espace de travail.",
+      "• Amélioration du redimensionnement des colonnes du graphe sur fenêtres étroites et correction de la surveillance en présence de dossiers illisibles.",
+      "• Amélioration du contraste en thème clair pour les avatars de commits, l'onglet actif du terminal et les indicateurs d'état."
+    ],
+    "0.1.83": [
+      "• Les boutons d'indexation affichent désormais le nombre d'éléments sélectionnés et s'appliquent aux fichiers ou dossiers choisis.",
+      "• Augmentation de la largeur maximale du panneau des modifications en attente sur les grands écrans."
+    ],
+    "0.1.82": [
+      "• Ajout d'une comparaison visuelle d'images avec modes côte à côte, balayage, pelure d'oignon et différence de pixels, avec aperçu SVG.",
+      "• Ajout d'icônes sur toutes les commandes du menu contextuel des commits pour un repérage plus rapide.",
+      "• Ajout d'un cache optionnel pour les listes de dépôts distants afin d'ouvrir instantanément les fenêtres de clonage et de création."
+    ]
+  }
+}

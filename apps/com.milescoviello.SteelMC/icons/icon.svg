@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+
+    <!-- Elevated dark gunmetal tile gradient (clean separation on #18191f dark mode) -->
+    <linearGradient id="bg-grad" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#303540"/>
+      <stop offset="52%" stop-color="#22262e"/>
+      <stop offset="100%" stop-color="#191c22"/>
+    </linearGradient>
+
+    <!-- Subtle radial glow behind hardware module -->
+    <radialGradient id="under-glow" cx="512" cy="512" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5480ff" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#2f53c9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2f53c9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Outer sculpted keycap / control housing -->
+    <linearGradient id="cap-base" x1="512" y1="224" x2="512" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#454b57"/>
+      <stop offset="100%" stop-color="#23272f"/>
+    </linearGradient>
+
+    <!-- Inner recessed keycap dish -->
+    <linearGradient id="cap-top" x1="512" y1="268" x2="512" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#343943"/>
+      <stop offset="100%" stop-color="#252932"/>
+    </linearGradient>
+
+    <!-- Electric cobalt LED accent -->
+    <linearGradient id="accent-blue" x1="256" y1="256" x2="768" y2="768" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#76a0ff"/>
+      <stop offset="50%" stop-color="#5480ff"/>
+      <stop offset="100%" stop-color="#3359d6"/>
+    </linearGradient>
+
+    <!-- Precision machined silver glyph -->
+    <linearGradient id="steel-light" x1="512" y1="330" x2="512" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d5dce8"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- 1. Full-bleed solid opaque dark metallic tile across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bg-grad)"/>
+
+    <!-- Subtle top-edge specular sheen inside tile -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="6"/>
+
+    <!-- Ambient cobalt underglow centered inside safe zone -->
+    <circle cx="512" cy="512" r="340" fill="url(#under-glow)"/>
+
+    <!-- 2. Precision hardware control keycap centered at (512, 512), 576x576 (~56% canvas) -->
+    <!-- Illuminated perimeter LED ring -->
+    <rect x="214" y="214" width="596" height="596" rx="126" ry="126" fill="none" stroke="url(#accent-blue)" stroke-width="18" stroke-opacity="0.95"/>
+
+    <!-- Machined outer bevel housing -->
+    <rect x="232" y="232" width="560" height="560" rx="110" ry="110" fill="url(#cap-base)"/>
+    <rect x="232" y="232" width="560" height="560" rx="110" ry="110" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4"/>
+
+    <!-- Sculpted keycap top deck -->
+    <rect x="272" y="264" width="480" height="476" rx="84" ry="84" fill="url(#cap-top)"/>
+    <rect x="272" y="264" width="480" height="476" rx="84" ry="84" fill="none" stroke="#0f1116" stroke-opacity="0.55" stroke-width="5"/>
+
+    <!-- 3. Precision SteelMC emblem: 3 analog actuation / EQ columns + precision apex ring -->
+    <!-- Subtle dark instrument well -->
+    <circle cx="512" cy="502" r="168" fill="#1b1e25" stroke="#454c5a" stroke-width="5"/>
+
+    <!-- Left slider track (key actuation / bass) -->
+    <rect x="410" y="392" width="32" height="220" rx="16" fill="#2c313c"/>
+    <rect x="410" y="476" width="32" height="136" rx="16" fill="url(#accent-blue)"/>
+    <circle cx="426" cy="476" r="22" fill="url(#steel-light)"/>
+
+    <!-- Center slider track (rapid trigger / mid) -->
+    <rect x="496" y="392" width="32" height="220" rx="16" fill="#2c313c"/>
+    <rect x="496" y="424" width="32" height="188" rx="16" fill="url(#accent-blue)"/>
+    <circle cx="512" cy="424" r="22" fill="#f0b64d"/>
+
+    <!-- Right slider track (DPI / treble) -->
+    <rect x="582" y="392" width="32" height="220" rx="16" fill="#2c313c"/>
+    <rect x="582" y="512" width="32" height="100" rx="16" fill="url(#accent-blue)"/>
+    <circle cx="598" cy="512" r="22" fill="url(#steel-light)"/>
+
+    <!-- Bottom keycap front status LED bar -->
+    <rect x="436" y="756" width="152" height="14" rx="7" fill="url(#accent-blue)"/>
+  </g>
+</svg>

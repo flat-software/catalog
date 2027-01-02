@@ -1,0 +1,139 @@
+app-id: io.github.thymystifiedsky.GitCraft
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: gitcraft
+separate-locales: false
+
+build-options:
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --device=dri
+  - --socket=ssh-auth
+  - --socket=gpg-agent
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.FileManager1
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/man
+  - "*.a"
+  - "*.la"
+
+modules:
+  - ../../shared/modules/secret-portal-bridge/secret-portal-bridge.json
+
+  - name: git
+    cleanup:
+      - /share/doc
+      - /share/man
+      - /share/locale
+      - /share/gitweb
+      - /share/git-gui
+      - /share/gitk
+    make-args:
+      - NO_PERL=1
+      - NO_TCLTK=1
+      - NO_RUST=1
+    make-install-args:
+      - INSTALL_SYMLINKS=1
+      - NO_PERL=1
+      - NO_TCLTK=1
+      - NO_RUST=1
+    sources:
+      - type: archive
+        url: https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
+        sha256: e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
+        x-checker-data:
+          type: anitya
+          project-id: 5350
+          url-template: https://www.kernel.org/pub/software/scm/git/git-$version.tar.xz
+
+  - name: gitcraft
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/gitcraft/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "off"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        GITCRAFT_VERSION: "0.1.85"
+    build-commands:
+      - |
+        python3 - <<'PY'
+        import os, re
+        from pathlib import Path
+
+        version = os.environ["GITCRAFT_VERSION"]
+        cargo = Path("Cargo.toml")
+        text = cargo.read_text(encoding="utf-8")
+        new_text, n = re.subn(
+            r'(?m)(^\[workspace\.package\]\r?\n(?:[^[\r\n][^\r\n]*\r?\n)*?version = ")[^"\r\n]+',
+            lambda m: m.group(1) + version,
+            text,
+            count=1,
+        )
+        assert n == 1, "Missing [workspace.package] version in Cargo.toml"
+        cargo.write_text(new_text, encoding="utf-8")
+
+        lock = Path("Cargo.lock")
+        lock_text = lock.read_text(encoding="utf-8")
+        for pkg in ("gitcraft", "gitcraft-core", "gitcraft-l10n"):
+            lock_text, m = re.subn(
+                r'(?m)(^\[\[package\]\]\r?\nname = "' + re.escape(pkg) + r'"\r?\nversion = ")[^"\r\n]+("\r?\n)(?!source = )',
+                lambda mo: mo.group(1) + version + mo.group(2),
+                lock_text,
+                count=1,
+            )
+            assert m == 1, f"Missing workspace package {pkg} in Cargo.lock"
+        lock.write_text(lock_text, encoding="utf-8")
+        PY
+      - cargo build --release --locked --offline -p gitcraft
+      - install -Dm755 target/release/gitcraft /app/libexec/gitcraft
+      - install -Dm755 gitcraft.sh /app/bin/gitcraft
+      - install -Dm644 io.github.thymystifiedsky.GitCraft.desktop /app/share/applications/io.github.thymystifiedsky.GitCraft.desktop
+      - install -Dm644 io.github.thymystifiedsky.GitCraft.metainfo.xml /app/share/metainfo/io.github.thymystifiedsky.GitCraft.metainfo.xml
+      - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/io.github.thymystifiedsky.GitCraft.png
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.thymystifiedsky.GitCraft.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.thymystifiedsky.GitCraft.png
+      - install -Dm644 LICENSE /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE
+      - install -Dm644 crates/gitcraft-core/src/licenses/README.md /app/share/licenses/io.github.thymystifiedsky.GitCraft/Repository-templates.md
+      - install -Dm644 crates/gitcraft/assets/dictionaries/LICENSE-en_US.txt /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-en_US.txt
+      - install -Dm644 crates/gitcraft/assets/dictionaries/LICENSE-es_ES.md /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-es_ES.md
+      - install -Dm644 crates/gitcraft/assets/dictionaries/MPL-1.1-es_ES.txt /app/share/licenses/io.github.thymystifiedsky.GitCraft/MPL-1.1-es_ES.txt
+      - install -Dm644 crates/gitcraft/assets/dictionaries/LICENSE-fr_FR.md /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-fr_FR.md
+      - install -Dm644 crates/gitcraft/assets/dictionaries/MPL-2.0-fr_FR.txt /app/share/licenses/io.github.thymystifiedsky.GitCraft/MPL-2.0-fr_FR.txt
+      - install -Dm644 crates/gitcraft/assets/fonts/LICENSE-DejaVu /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-DejaVu
+      - install -Dm644 crates/gitcraft/assets/fonts/LICENSE-EguiEmoji /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-EguiEmoji
+      - install -Dm644 crates/gitcraft/assets/fonts/LICENSE-OpenSans /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-OpenSans
+      - install -Dm644 crates/gitcraft/assets/icons/LICENSE-lucide /app/share/licenses/io.github.thymystifiedsky.GitCraft/LICENSE-lucide
+    sources:
+      - type: archive
+        url: https://github.com/ThyMystifiedSky/GitCraft/archive/refs/tags/v0.1.85.tar.gz
+        sha256: b11d8569c015edace03f1465962db792599cd6843918856d0b184baf20e29c62
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/ThyMystifiedSky/GitCraft/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/ThyMystifiedSky/GitCraft/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          is-main-source: true
+      - cargo-sources.json
+      - type: file
+        path: gitcraft.sh
+      - type: file
+        path: io.github.thymystifiedsky.GitCraft.desktop
+      - type: file
+        path: io.github.thymystifiedsky.GitCraft.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

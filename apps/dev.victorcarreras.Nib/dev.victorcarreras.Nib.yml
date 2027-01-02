@@ -1,0 +1,85 @@
+app-id: dev.victorcarreras.Nib
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: nib
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/nib/cargo
+    CARGO_NET_OFFLINE: "true"
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+  # Direct Android Open Accessory (usbfs) cable transport without ADB or broad --device=all.
+  - --device=usb
+  # Virtual PipeWire speaker (pw-record), microphone (pw-cat), and webcam (pipewiresink).
+  - --filesystem=xdg-run/pipewire-0
+  # Optional iPhone/iPad USB cable tunnel via host usbmuxd when present.
+  - --filesystem=/run/usbmuxd
+  # Remember and restore monitor layout across virtual display sessions on GNOME/Mutter.
+  - --talk-name=org.gnome.Mutter.DisplayConfig
+  # Auto-resume streams cleanly after screen lock or system suspend.
+  - --talk-name=org.gnome.ScreenSaver
+  - --system-talk-name=org.freedesktop.login1
+  # Optional StatusNotifierItem system tray indicator (uses unique bus name, no wildcard).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /man
+  - /share/man
+  - /share/gtk-doc
+  - /share/gir-1.0
+  - /share/vala
+  - "*.la"
+  - "*.a"
+
+modules:
+  - name: nib
+    buildsystem: simple
+    build-commands:
+      - mkdir -p .cargo
+      - cp cargo/config .cargo/config.toml
+      - cargo build --release --offline --locked
+      - install -Dm755 target/release/nib /app/libexec/nib
+      - install -Dm755 nib.sh /app/bin/nib
+      - install -Dm644 dev.victorcarreras.Nib.desktop /app/share/applications/dev.victorcarreras.Nib.desktop
+      - install -Dm644 dev.victorcarreras.Nib.metainfo.xml /app/share/metainfo/dev.victorcarreras.Nib.metainfo.xml
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/dev.victorcarreras.Nib.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/dev.victorcarreras.Nib.png
+      - rm -f /app/share/icons/hicolor/icon-theme.cache
+      - gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+    sources:
+      - type: archive
+        url: https://github.com/vicajilau/nib/archive/refs/tags/v0.9.2.tar.gz
+        sha256: 102a658b3c2835e7ff4e6db8d20fbc4eae4c925d891bbd6db6cb67ec792a9db8
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/vicajilau/nib/releases/latest
+          version-query: .tag_name | ltrimstr("v")
+          url-query: '"https://github.com/vicajilau/nib/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          is-main-source: true
+      - cargo-sources.json
+      - type: file
+        path: nib.sh
+      - type: file
+        path: dev.victorcarreras.Nib.desktop
+      - type: file
+        path: dev.victorcarreras.Nib.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

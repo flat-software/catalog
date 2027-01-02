@@ -1,0 +1,20 @@
+{
+  "summary": "Editor de PCB y esquemas para proyectos de KiCad",
+  "description": [
+    "Kelvin es un editor de diseño de PCB de código abierto escrito en Rust para proyectos de KiCad 10. Trabaja con esquemas, diseños de placas multicapa, inspección Gerber, huellas, símbolos y un visor 3D en una sola ventana rápida.",
+    "Ejecuta simulaciones de circuitos SPICE integradas con ngspice, valida placas con comprobaciones de reglas de diseño en vivo y colabora con agentes de IA mediante la interfaz de línea de comandos y el servidor Model Context Protocol (MCP) incluidos."
+  ],
+  "captions": [
+    "Espacio de diseño PCB con capas de cobre, redes y herramientas de enrutado interactivas",
+    "Diseño de placa multicapa en modo oscuro con el panel de capas y la barra de dibujo",
+    "Visor de placas 3D acelerado por hardware con iluminación de estudio y modelos de componentes montados",
+    "Simulador SPICE integrado con gráficas de ganancia y fase en CA de un filtro paso bajo"
+  ],
+  "releases": {
+    "0.3.6": [
+      "• Revisa listas de materiales, archivos de posicionamiento y archivos ZIP Gerber directamente en el chat del asistente integrado, y edita o retira instrucciones en cola antes de que se ejecuten.",
+      "• Abre símbolos y huellas directamente desde Propiedades, mantén visible la lista de redes encima de los ajustes predefinidos de capas en ventanas pequeñas y rellena automáticamente las zonas de cobre afectadas al fusionar cambios.",
+      "• Herramientas para agentes mejoradas con términos de búsqueda más claros para enrutado y análisis de caída de tensión, reintentos automáticos en lecturas interrumpidas y opción para conservar borradores al guardar cambios sin terminar."
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "dev.kelvin.Kelvin",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "dev.kelvin.Kelvin.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to launch on Intel, AMD, and ARM computers with hardware GPU acceleration, bundled ngspice circuit simulation, and both desktop and MCP command-line tools. Only accesses the files you choose to open and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Direkt startklar auf Intel-, AMD- und ARM-Computern mit Hardware-GPU-Beschleunigung, integrierter ngspice-Schaltungssimulation sowie Desktop-App und MCP-Befehlszeile. Greift nur auf Dateien zu, die du öffnest, und bleibt automatisch aktuell.",
+      "es": "Listo para usar en equipos Intel, AMD y ARM con aceleración por GPU, simulación de circuitos ngspice integrada y herramientas de escritorio y línea de comandos MCP. Solo accede a los archivos que elijas abrir y se actualiza automáticamente.",
+      "fr": "Prêt à l'emploi sur les ordinateurs Intel, AMD et ARM avec accélération GPU matérielle, simulation de circuits ngspice intégrée ainsi que l'application de bureau et la ligne de commande MCP. N'accède qu'aux fichiers que vous ouvrez et reste à jour automatiquement.",
+      "ja": "Intel、AMD、ARM コンピューターですぐに起動でき、ハードウェアGPUアクセラレーション、内蔵の ngspice 回路シミュレーション、デスクトップ版と MCP コマンドラインツールを備えています。開いたファイルのみにアクセスし、自動で最新の状態に保たれます。",
+      "ko": "Intel, AMD, ARM 컴퓨터에서 바로 실행할 수 있으며 하드웨어 GPU 가속, 내장 ngspice 회로 시뮬레이션, 데스크톱 앱과 MCP 명령줄 도구를 함께 제공합니다. 사용자가 연 파일에만 접근하며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "在 Intel、AMD 与 ARM 电脑上即装即用，支持硬件 GPU 加速、内置 ngspice 电路仿真，并同时包含桌面端与 MCP 命令行工具。仅访问你主动打开的文件，并自动保持更新。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.webp",
+      "screenshots/screenshot2.webp",
+      "screenshots/screenshot3.webp",
+      "screenshots/screenshot4.webp"
+    ],
+    "keywords": [
+      "pcb",
+      "kicad",
+      "electronics",
+      "eda",
+      "circuit",
+      "schematic",
+      "spice",
+      "mcp",
+      "cad",
+      "hardware"
+    ]
+  }
+}

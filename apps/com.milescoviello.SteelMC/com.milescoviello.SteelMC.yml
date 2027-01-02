@@ -1,0 +1,97 @@
+app-id: com.milescoviello.SteelMC
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: steelmc
+separate-locales: false
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  strip: true
+  no-debuginfo: true
+
+finish-args:
+  - --socket=wayland
+  - --device=all
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --env=STEELMC_NO_UPDATE_CHECK=1
+
+modules:
+  - name: libraqm
+    buildsystem: meson
+    config-opts:
+      - -Ddocs=false
+      - -Dtests=false
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/HOST-Oman/libraqm/releases/download/v0.11.0/raqm-0.11.0.tar.xz
+        sha256: 3d0add115f7d4a9410d3377462ed3c05e86342193ef984183e4380e3787b2d4c
+        x-checker-data:
+          type: anitya
+          project-id: 14734
+          stable-only: true
+          url-template: https://github.com/HOST-Oman/libraqm/releases/download/v$version/raqm-$version.tar.xz
+
+  - name: steelmc
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/steelmc/cargo
+        CARGO_NET_OFFLINE: "true"
+        CARGO_PROFILE_RELEASE_LTO: "thin"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+        CARGO_PROFILE_RELEASE_DEBUG: "0"
+    build-commands:
+      - |
+        sed -i 's/pub const APP_ID: &str = "net.local.steelmc";/pub const APP_ID: \&str = "com.milescoviello.SteelMC";/' gui/src/lib.rs
+        grep -q 'com.milescoviello.SteelMC' gui/src/lib.rs
+      - >
+        cargo build --release --locked --offline
+        -p steelmc -p arctis -p apex-analog -p aerox -p steelmc-devices
+        -p apex-oled -p steelmc-tray -p steelmc-audio
+      - install -Dm755 target/release/steelmc /app/libexec/steelmc
+      - install -Dm755 steelmc.sh /app/bin/steelmc
+      - |
+        for tool in arctis apex-analog aerox steelmc-devices apex-oled apex-oledd steelmc-tray steelmc-audio; do
+          install -Dm755 "target/release/${tool}" "/app/bin/${tool}"
+        done
+      - install -Dm755 apex-oled/apex-oledd-supervise /app/lib/steelmc/apex-oled/apex-oledd-supervise
+      - install -Dm644 apex-oled/config.example.toml /app/lib/steelmc/apex-oled/config.example.toml
+      - ln -sfn /app/lib/steelmc/apex-oled/apex-oledd-supervise /app/bin/apex-oledd-supervise
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/${FLATPAK_ID}.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 ${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/${FLATPAK_ID}/LICENSE
+    sources:
+      - type: archive
+        url: https://github.com/milescoviello/steelmc/archive/refs/tags/v0.1.7.tar.gz
+        sha256: 13975a1b71f3ab143a25216c8108b57f57f37effbb902cced0659dc71ecc91e0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/milescoviello/steelmc/releases/latest
+          is-main-source: true
+          version-query: .tag_name | sub("^v"; "")
+          url-query: '"https://github.com/milescoviello/steelmc/archive/refs/tags/" + .tag_name + ".tar.gz"'
+
+      - cargo-sources.json
+
+      - type: file
+        path: steelmc.sh
+
+      - type: file
+        path: com.milescoviello.SteelMC.desktop
+
+      - type: file
+        path: com.milescoviello.SteelMC.metainfo.xml
+
+      - type: dir
+        path: icons
+        dest: icons

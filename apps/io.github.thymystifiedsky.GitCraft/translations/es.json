@@ -1,0 +1,34 @@
+{
+  "summary": "Cliente Git nativo y rápido con gráfico de commits, diffs divididos y rebase",
+  "description": [
+    "GitCraft es un cliente Git de escritorio rápido y de código abierto diseñado para explorar el historial de repositorios y gestionar los cambios del día a día. Sigue ramas a través de fusiones en un gráfico visual claro, inspecciona commits con blame en línea e historial de archivos y prepara bloques o líneas individuales para mantener cada commit enfocado.",
+    "Alterna con fluidez entre vistas de diferencias por bloques, en línea, divididas y de imágenes, resuelve conflictos de fusión en un editor dedicado con deshacer por resolución y reordena o combina commits con rebase interactivo. Trabaja con varios repositorios mediante pestañas, espacios de trabajo, worktrees, stashes y una terminal integrada.",
+    "Conecta cuentas de GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg o instancias propias de Forgejo para revisar pull requests, comentar líneas concretas y recordar los archivos revisados entre sesiones. GitCraft también admite temas de sintaxis de VS Code, recuperación de borradores y asistentes de IA opcionales."
+  ],
+  "captions": [
+    "Gráfico de commits, barra lateral de ramas y panel de cambios pendientes",
+    "Vista de diferencias dividida lado a lado para revisar y preparar cambios",
+    "Vista de blame en línea que muestra el autor y el commit junto a cada línea"
+  ],
+  "releases": {
+    "0.1.85": [
+      "• Se añadió asistencia guiada para configurar Git y un botón de reintento cuando Git no puede iniciarse.",
+      "• Se corrigió un bloqueo en D-Bus en Linux que podía dejar sin respuesta a los servicios de escritorio."
+    ],
+    "0.1.84": [
+      "• Se añadieron cuentas de alojamiento por perfil para conectar una cuenta distinta en cada servicio.",
+      "• Se incorporó el cierre automático opcional de pestañas no relacionadas al cambiar de perfil o espacio de trabajo.",
+      "• Se mejoró el ajuste de columnas del gráfico en ventanas estrechas y la vigilancia de repositorios con carpetas sin permisos de lectura.",
+      "• Se mejoró el contraste del tema claro en avatares de commits, pestañas activas de la terminal e indicadores de estado."
+    ],
+    "0.1.83": [
+      "• Los botones de preparar y retirar muestran ahora el número de elementos seleccionados y actúan sobre los archivos o carpetas marcados.",
+      "• Se amplió el ancho máximo del panel de cambios pendientes en pantallas grandes."
+    ],
+    "0.1.82": [
+      "• Se añadió un comparador de imágenes con modos lado a lado, deslizamiento, papel cebolla y diferencia de píxeles, incluida vista previa de SVG.",
+      "• Se agregaron iconos a todas las acciones del menú contextual de commits para localizarlas de un vistazo.",
+      "• Se añadió caché opcional de listas de repositorios alojados para abrir al instante los diálogos de clonar, crear repositorio y añadir remoto."
+    ]
+  }
+}

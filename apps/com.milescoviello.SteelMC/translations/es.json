@@ -1,0 +1,35 @@
+{
+  "summary": "Configura teclados, ratones, auriculares, pantallas OLED y ecualizador de SteelSeries",
+  "description": [
+    "SteelMC es un centro de control rápido y de código abierto para periféricos gaming de SteelSeries en Linux. Gestiona teclados Apex, ratones Aerox y Rival, auriculares Arctis, alfombrillas y accesorios desde una única interfaz nativa sin depender del software del fabricante.",
+    "Ajusta con precisión el punto de actuación por tecla, Rapid Trigger, Rapid Tap, zonas de protección, asignaciones por capas, efectos de iluminación RGB y pantallas OLED reflejadas en teclados Apex. Cambia automáticamente de perfil de teclado o ratón al abrir un juego o aplicación, o convierte las teclas analógicas en un mando virtual.",
+    "Personaliza niveles de DPI, tasa de sondeo, botones, temporizadores de reposo e iluminación del ratón mientras controlas la batería inalámbrica y las alertas de batería baja en la bandeja del sistema. En auriculares, ajusta el retorno de voz, el limitador de volumen, el balance ChatMix entre juego y chat y ecualizadores de 10 bandas para salida y micrófono."
+  ],
+  "captions": [
+    "Apex Pro: actuación, Rapid Trigger, recorrido en vivo y pantalla OLED",
+    "Aerox 9 Wireless: botones, niveles de DPI, tasa de sondeo e iluminación",
+    "Arctis 9 Wireless: batería, retorno de voz, ganancia de micro y EQ",
+    "Pestaña Sonido: balance entre juego y chat y ecualizadores de 10 bandas"
+  ],
+  "releases": {
+    "0.1.7": [
+      "Se añadieron controles visuales para todos los dispositivos compatibles, sustituyendo campos de texto por selectores de color, niveles de DPI, menús de botones y deslizadores de ecualizador organizados en secciones claras.",
+      "Se incorporaron configuraciones guardadas para ratón con cambio automático por aplicación o juego en Aerox y otros ratones compatibles.",
+      "Se añadió una vista interactiva del teclado para los modelos Apex Pro TKL, Apex Pro Mini, Apex 9, Apex 7 y Apex 5 con ajuste por clic y arrastre de actuación, Rapid Trigger e iluminación.",
+      "Se mejoraron los avisos cuando otro programa ocupa la interfaz de control de un dispositivo y se añadió soporte para teclas adicionales en los primeros teclados Apex."
+    ],
+    "0.1.6": [
+      "Las etiquetas de teclas, atajos, pares de Rapid Tap y reglas del mando ahora siguen automáticamente la distribución internacional de tu teclado.",
+      "Tu ratón, teclado y auriculares conectados aparecen ahora directamente en sus pestañas dedicadas recordando la selección cuando hay varios dispositivos.",
+      "Se corrigió la escritura de texto en macros y atajos para respetar acentos y caracteres propios de cada distribución."
+    ],
+    "0.1.5": [
+      "Se añadió una ventana propia en la pestaña Teclado para asignar configuraciones y efectos de iluminación a juegos y aplicaciones abiertas.",
+      "Se incorporó un interruptor de iluminación GameSense en la pestaña Teclado para efectos reactivos controlados por juegos.",
+      "Se corrigió un fallo por el que ratones y auriculares inalámbricos apagados se mostraban con carga completa o iniciándose."
+    ],
+    "0.1.4": [
+      "Se añadió la pestaña Sonido con salidas independientes para Juego y Chat, balance ChatMix, selección de salida y ecualizadores para auriculares y micrófono."
+    ]
+  }
+}

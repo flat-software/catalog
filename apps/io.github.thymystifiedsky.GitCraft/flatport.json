@@ -1,0 +1,49 @@
+{
+  "id": "io.github.thymystifiedsky.GitCraft",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.thymystifiedsky.GitCraft.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with crisp scaling on modern displays and automatic updates. Bundles Git out of the box, supports your SSH and GPG keys, and isolates saved credentials.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung auf modernen Displays und automatischen Updates. Enthält Git direkt ab Werk, unterstützt deine SSH- und GPG-Schlüssel und schützt gespeicherte Zugangsdaten isoliert.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas modernas y actualizaciones automáticas. Incluye Git listo para usar, funciona con tus claves SSH y GPG y mantiene tus credenciales aisladas.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec un affichage net sur les écrans modernes et des mises à jour automatiques. Inclut Git prêt à l'emploi, fonctionne avec vos clés SSH et GPG et protège vos identifiants isolément.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、モダンなディスプレイでの高精細表示と自動アップデートを備えています。Git を標準同梱し、SSH や GPG キーに対応しつつ保存された認証情報を独立して保護します。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 최신 디스플레이의 선명한 배율 조정과 자동 업데이트를 제공합니다. Git을 기본 포함하고 SSH 및 GPG 키를 지원하며 저장된 자격 증명을 안전하게 격리합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，具备现代显示器的清晰缩放与自动更新。开箱内置 Git，顺畅支持你的 SSH 与 GPG 密钥，并将保存的凭据独立隔离保护。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png"
+    ],
+    "keywords": [
+      "git",
+      "version control",
+      "commit",
+      "branch",
+      "diff",
+      "merge",
+      "rebase",
+      "gitkraken",
+      "github",
+      "gitlab",
+      "repository"
+    ]
+  }
+}

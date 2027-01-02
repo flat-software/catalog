@@ -1,0 +1,34 @@
+{
+  "summary": "Schneller nativer Git-Client mit Commit-Graph, Split-Diffs und Rebase-Werkzeugen",
+  "description": [
+    "GitCraft ist ein schneller, quelloffener Desktop-Git-Client zum Erkunden von Repository-Verläufen und für tägliche Änderungen. Verfolge Branches über Merges hinweg in einem übersichtlichen Commit-Graphen, prüfe Commits mit Inline-Blame und Dateiverlauf und stelle einzelne Hunks oder Zeilen gezielt bereit.",
+    "Wechsle nahtlos zwischen Hunk-, Inline-, Split- und Bild-Diff-Ansichten, löse Merge-Konflikte in einem eigenen Editor mit schrittweisem Rückgängigmachen und sortiere oder kombiniere Commits per interaktivem Rebase. Arbeite projektübergreifend mit Tabs, Workspaces, Worktrees, Stashes und integriertem Terminal.",
+    "Verbinde Konten von GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Codeberg oder selbst gehostetem Forgejo, um Pull Requests zu prüfen, einzelne Zeilen zu kommentieren und deinen Review-Fortschritt sitzungsübergreifend zu behalten. GitCraft unterstützt außerdem VS-Code-Farbschemata, Entwurfswiederherstellung nach Abstürzen und optionale KI-Hilfen."
+  ],
+  "captions": [
+    "Commit-Graph, Branch-Seitenleiste und Arbeitsbereich für ausstehende Änderungen",
+    "Zweispaltige Split-Diff-Ansicht zum Prüfen und Bereitstellen von Änderungen",
+    "Inline-Blame-Ansicht mit Autor und Commit direkt neben jeder Zeile"
+  ],
+  "releases": {
+    "0.1.85": [
+      "• Geführte Hilfe zur Git-Einrichtung und eine Wiederholen-Option hinzugefügt, falls Git nicht gestartet werden kann.",
+      "• Einen Linux-D-Bus-Deadlock behoben, der Desktop-Dienste blockieren konnte."
+    ],
+    "0.1.84": [
+      "• Profilspezifische Hosting-Konten hinzugefügt, sodass jedes Profil ein eigenes Konto pro Dienst nutzen kann.",
+      "• Optionale automatische Bereinigung nicht zugehöriger Repository-Tabs beim Wechseln von Profilen oder Workspaces ergänzt.",
+      "• Spaltenanpassung im Commit-Graphen bei schmalen Fenstern verbessert und Dateiüberwachung bei unlesbaren Ordnern korrigiert.",
+      "• Kontrast im hellen Design für Commit-Avatare, aktive Terminal-Tabs und Statusanzeigen verbessert."
+    ],
+    "0.1.83": [
+      "• Die Schaltflächen zum Bereitstellen und Zurücknehmen zeigen nun die Anzahl ausgewählter Einträge und wirken auf ausgewählte Dateien oder Ordner.",
+      "• Die maximale Breite des Bereichs für ausstehende Änderungen wurde auf großen Bildschirmen erhöht."
+    ],
+    "0.1.82": [
+      "• Bild-Diff-Ansicht mit Nebeneinander-, Wisch-, Zwiebelschalen- und Pixeldifferenz-Modus inklusive SVG-Vorschau hinzugefügt.",
+      "• Symbole für alle Einträge im Commit-Kontextmenü zur schnelleren Orientierung ergänzt.",
+      "• Optionales Zwischenspeichern von Hosting-Listen hinzugefügt, damit Klonen-, Neues-Repository- und Remote-Dialoge sofort öffnen."
+    ]
+  }
+}

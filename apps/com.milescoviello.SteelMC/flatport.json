@@ -1,0 +1,59 @@
+{
+  "id": "com.milescoviello.SteelMC",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.milescoviello.SteelMC.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "gpu-hardware-access"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern displays and direct hardware access for SteelSeries keyboards, mice, and headsets. Keeps your personal folders private and updates automatically.",
+    "why_flatport_i18n": {
+      "de": "Direkt aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit gestochen scharfer Darstellung und direktem Hardwarezugriff für SteelSeries-Tastaturen, -Mäuse und -Headsets. Hält persönliche Ordner privat und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido y acceso directo de hardware para teclados, ratones y auriculares SteelSeries. Mantiene privadas tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis le code source pour ordinateurs Intel, AMD et ARM avec un affichage net et un accès matériel direct pour vos claviers, souris et casques SteelSeries. Garde vos dossiers personnels privés et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、高精細表示と SteelSeries のキーボード・マウス・ヘッドセットへの直接アクセスを備えています。個人フォルダを保護しながら自動で最新に保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되어 선명한 화면 배율과 SteelSeries 키보드, 마우스, 헤드셋에 대한 직접 하드웨어 접근을 제공합니다. 개인 폴더를 안전하게 지키며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "为 Intel、AMD 和 ARM 电脑从源代码直接构建，提供清晰的高分屏缩放与对 SteelSeries 键盘、鼠标和耳机的直接硬件访问。保护你的个人文件夹隐私，并自动保持版本更新。"
+    },
+    "screenshots": [
+      "screenshots/01-keyboard-dark.png",
+      "screenshots/02-mouse-dark.png",
+      "screenshots/03-headset-dark.png",
+      "screenshots/04-sound-dark.png"
+    ],
+    "screenshot_upgrade_pending": true,
+    "keywords": [
+      "steelseries",
+      "gaming",
+      "mouse",
+      "keyboard",
+      "headset",
+      "rgb",
+      "dpi",
+      "peripherals",
+      "hid",
+      "aerox",
+      "apex",
+      "arctis",
+      "rapid trigger",
+      "actuation",
+      "oled",
+      "chatmix",
+      "equalizer"
+    ]
+  }
+}

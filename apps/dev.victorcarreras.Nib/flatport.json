@@ -1,0 +1,52 @@
+{
+  "id": "dev.victorcarreras.Nib",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.gnome.Platform//51",
+  "build": {
+    "manifest": "dev.victorcarreras.Nib.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:gnome-51"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "screenshots": [
+      "screenshots/01-dark.png",
+      "screenshots/02-light.png"
+    ],
+    "keywords": [
+      "second display",
+      "second monitor",
+      "tablet",
+      "phone",
+      "android",
+      "ipad",
+      "screen",
+      "mirror",
+      "extend",
+      "wayland",
+      "virtual display",
+      "sidecar",
+      "spacedesk",
+      "stylus",
+      "touchscreen"
+    ],
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern Wayland displays, automatic updates, and scoped permissions that keep your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer gebaut, mit flüssiger Skalierung auf modernen Wayland-Bildschirmen, automatischen Updates und begrenzten Berechtigungen zum Schutz deiner persönlichen Ordner.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM con escalado nítido en pantallas Wayland modernas, actualizaciones automáticas y permisos acotados que mantienen tus carpetas personales privadas.",
+      "fr": "Compilé depuis les sources pour les ordinateurs Intel, AMD et ARM avec mise à l'échelle fluide sur les écrans Wayland modernes, mises à jour automatiques et permissions ciblées qui protègent vos dossiers personnels.",
+      "ja": "Intel、AMD、ARM 向けにソースからビルドされ、モダンな Wayland ディスプレイでの滑らかなスケーリング、自動アップデート、個人フォルダを守る最小限の権限を備えています。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며, 최신 Wayland 디스플레이의 매끄러운 스케일링, 자동 업데이트, 개인 폴더를 보호하는 최소 권한 구성을 제공합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代 Wayland 显示器的流畅缩放、自动更新，并通过精简权限保护您的个人文件夹隐私。"
+    }
+  }
+}
