@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Flatport two-zone shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="bolt-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D3039"/>
+      <stop offset="55%" stop-color="#23252C"/>
+      <stop offset="100%" stop-color="#1B1D23"/>
+    </linearGradient>
+    <radialGradient id="bolt-glow" cx="512" cy="480" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDF00" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#FFBB01" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#1B1D23" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Full-bleed elevated charcoal tile across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bolt-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#bolt-glow)"/>
+    <!-- Official Bolt lightning emblem from Adamcake/Bolt icon/bolt.svg, optically centered in 96..928 safe zone -->
+    <g transform="translate(110 99) scale(48.5)">
+      <path fill="#fff1a0" d="m 5.1319419,15.023686 1.3325406,-4.052868 1.0619615,0.02525 z"/>
+      <path fill="#ffbb01" d="m 13.798072,1.9850747 h -1.767088 l -3.7479892,5.804213 h 1.0683098 l -0.032336,-7.74e-5 z"/>
+      <path fill="#ffdf00" d="M 8.4962423,1.9858089 2.838743,11.435374 h 3.9852214 l -1.6927513,3.58861 6.9201039,-6.7065869 -3.8305054,-0.00705 h -1.068305 l 4.0839584,-6.324456 z"/>
+      <path fill="#f6b80f" d="M 12.910634,8.3373917 5.9905295,15.043985 14.671585,8.3406208 Z"/>
+      <path fill="#fff1a0" d="M 8.5366839,1.9858089 H 6.3294189 L 2.07038,11.435374 h 0.8088045 z"/>
+    </g>
+  </g>
+</svg>

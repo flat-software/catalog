@@ -1,0 +1,70 @@
+{
+  "id": "io.github.endless_sky.endless_sky",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.endless_sky.endless_sky.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth display scaling and hardware graphics acceleration. Runs completely offline with zero network access, keeps your personal folders private, and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit flüssiger Skalierung und Hardware-Grafikbeschleunigung. Läuft vollständig offline ohne Netzwerkzugriff, schützt persönliche Ordner und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado fluido y aceleración gráfica por hardware. Funciona completamente sin conexión, mantiene privadas tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage fluide et l'accélération graphique matérielle. Fonctionne entièrement hors ligne sans accès réseau, protège vos dossiers personnels et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM の各コンピュータ向けにソースからビルドされ、滑らかな表示スケーリングとハードウェアグラフィックス加速に対応します。ネットワークを使わず完全にオフラインで動作し、個人フォルダを守りながら自動で最新状態を保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 부드러운 화면 배율과 하드웨어 그래픽 가속을 제공합니다. 네트워크 연결 없이 완전히 오프라인으로 실행되고 개인 폴더를 보호하며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持流畅缩放与硬件图形加速。无需联网即可完全离线畅玩，保护个人文件夹隐私并自动保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit Intel, AMD, or ARM CPU",
+        "cpu_cores": 2,
+        "ram": "750 MB",
+        "ram_gb": 0.75,
+        "gpu": "OpenGL 3.0 GPU",
+        "opengl": "3.0",
+        "storage": "400 MB",
+        "storage_gb": 0.4
+      },
+      "recommended": {
+        "cpu": "Quad-core Intel, AMD, or ARM CPU",
+        "cpu_cores": 4,
+        "ram": "2 GB",
+        "ram_gb": 2,
+        "gpu": "OpenGL 3.3 GPU",
+        "opengl": "3.3",
+        "storage": "1.5 GB (grows with saves and plugins)",
+        "storage_gb": 1.5
+      }
+    },
+    "keywords": [
+      "space",
+      "spaceship",
+      "trading",
+      "combat",
+      "exploration",
+      "escape velocity",
+      "sandbox",
+      "sci-fi",
+      "offline"
+    ]
+  }
+}

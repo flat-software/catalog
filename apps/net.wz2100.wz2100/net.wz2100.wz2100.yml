@@ -1,0 +1,198 @@
+app-id: net.wz2100.wz2100
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: warzone2100
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --env=SDL_VIDEODRIVER=wayland
+  - --env=SDL_VIDEO_DRIVER=wayland
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
+  - '*.a'
+  - '*.la'
+
+modules:
+  - name: prebuilt-texture-packages
+    cleanup:
+      - '*'
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/prestaged-dl
+      - cp high.wz /app/prestaged-dl/
+    sources:
+      - type: file
+        url: https://github.com/Warzone2100/data-terrain-high/releases/download/v3/high.wz
+        sha512: 9df47796c5833ed7b767a11c314325dcba5284fbe2fa2220e6b72de836e0e4ade81505731ca697789fca4f5c4bb1aeb29e5b5b77e258e250a294a36cd856b934
+        dest-filename: high.wz
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Warzone2100/data-terrain-high/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "high.wz") | .browser_download_url
+
+  - name: physfs
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DPHYSFS_BUILD_TEST=OFF
+    sources:
+      - type: archive
+        url: https://github.com/icculus/physfs/archive/d70c3fcf06814f8608c8327d3e8136063ee0133d.zip
+        sha512: d2ee14800be053d91ce4417db09c13825b0a3468fd7eddc05e79709ed0dd971528dff39b04122ea501b67cf715c2e6ce69b0c2b837d67c75ef9b570515ddde98
+
+  - name: libsodium
+    sources:
+      - type: archive
+        url: https://github.com/jedisct1/libsodium/releases/download/1.0.20-RELEASE/libsodium-1.0.20.tar.gz
+        sha256: ebb65ef6ca439333c2bb41a0c1990587288da07f6c7fd07cb3a18cc18d30ce19
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/jedisct1/libsodium/releases/latest
+          version-query: .tag_name | sub("-RELEASE$"; "")
+          url-query: .assets[] | select(.name == "libsodium-" + $version + ".tar.gz") | .browser_download_url
+
+  - name: abseil-cpp
+    buildsystem: cmake-ninja
+    builddir: true
+    cleanup:
+      - '*'
+    config-opts:
+      - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_CXX_STANDARD=17
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      - -DBUILD_SHARED_LIBS:BOOL=OFF
+    sources:
+      - type: archive
+        url: https://github.com/abseil/abseil-cpp/releases/download/20250127.1/abseil-cpp-20250127.1.tar.gz
+        sha256: b396401fd29e2e679cace77867481d388c807671dc2acc602a0259eeb79b7811
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/abseil/abseil-cpp/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "abseil-cpp-" + $version + ".tar.gz") | .browser_download_url
+
+  - name: protobuf
+    buildsystem: cmake-ninja
+    builddir: true
+    cleanup:
+      - /bin
+      - /lib/debug/bin
+      - /lib/libprotoc.*
+      - /lib/debug/lib/libprotoc.*
+    config-opts:
+      - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_BUILD_TYPE=Release
+      - -Dprotobuf_BUILD_TESTS:BOOL=OFF
+      - -Dprotobuf_BUILD_PROTOBUF_BINARIES:BOOL=ON
+      - -Dprotobuf_BUILD_PROTOC_BINARIES:BOOL=ON
+      - -Dprotobuf_BUILD_SHARED_LIBS:BOOL=ON
+    sources:
+      - type: archive
+        url: https://github.com/protocolbuffers/protobuf/releases/download/v30.1/protobuf-30.1.tar.gz
+        sha256: 1451b03faec83aed17cdc71671d1bbdfd72e54086b827f5f6fd02bf7a4041b68
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/protocolbuffers/protobuf/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "protobuf-" + $version + ".tar.gz") | .browser_download_url
+
+  - name: libzip
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_INSTALL_PREFIX=/app
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_COMMONCRYPTO=OFF
+      - -DENABLE_GNUTLS=OFF
+      - -DENABLE_MBEDTLS=OFF
+      - -DENABLE_OPENSSL=OFF
+      - -DENABLE_WINDOWS_CRYPTO=OFF
+      - -DENABLE_LZMA=OFF
+      - -DENABLE_ZSTD=OFF
+      - -DBUILD_TOOLS=OFF
+      - -DBUILD_REGRESS=OFF
+      - -DBUILD_OSSFUZZ=OFF
+      - -DBUILD_EXAMPLES=OFF
+      - -DBUILD_DOC=OFF
+    sources:
+      - type: archive
+        url: https://github.com/nih-at/libzip/releases/download/v1.11.3/libzip-1.11.3.tar.gz
+        sha512: 476ac845be5ae75cb666076bada9fb00c08d267308623672e9c7685998aeff40378a96d0fb37cde5b6d0f0c61935c84bd0e63900deff1554c9e0208f626ff390
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/nih-at/libzip/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "libzip-" + $version + ".tar.gz") | .browser_download_url
+
+  - name: warzone2100
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DWZ_SKIP_OUTPUT_NAME_SUFFIX_ON_BINARY=ON
+      - -DWZ_APPSTREAM_ID=net.wz2100.wz2100
+      - -DENABLE_DISCORD:BOOL=OFF
+      - -DWZ_BUILD_SENTRY:BOOL=OFF
+      - -DWZ_DOWNLOAD_PREBUILT_PACKAGES_ASSET_DIR=/app/prestaged-dl
+      - -DENABLE_GNS_NETWORK_BACKEND:BOOL=ON
+      - -DWZ_SKIP_ELF_SEPARATE_DEBUG:BOOL=ON
+    post-install:
+      - install -Dm644 ../standard-quality-en-sequences.wz /app/share/warzone2100/sequences.wz
+      - rm -f /app/share/applications/net.wz2100.wz2100.desktop
+      - rm -f /app/share/metainfo/net.wz2100.wz2100.metainfo.xml
+      - rm -f /app/share/icons/net.wz2100.wz2100.png
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/net.wz2100.wz2100.*
+      - install -Dm644 ../net.wz2100.wz2100.desktop /app/share/applications/net.wz2100.wz2100.desktop
+      - install -Dm644 ../net.wz2100.wz2100.metainfo.xml /app/share/metainfo/net.wz2100.wz2100.metainfo.xml
+      - install -Dm644 ../icons/icon64.png /app/share/icons/hicolor/64x64/apps/net.wz2100.wz2100.png
+      - install -Dm644 ../icons/icon128.png /app/share/icons/hicolor/128x128/apps/net.wz2100.wz2100.png
+      - install -Dm644 ../icons/icon256.png /app/share/icons/hicolor/256x256/apps/net.wz2100.wz2100.png
+      - install -Dm644 ../icons/icon512.png /app/share/icons/hicolor/512x512/apps/net.wz2100.wz2100.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/Warzone2100/warzone2100/releases/download/4.7.0/warzone2100_src.tar.xz
+        sha256: 95ee4d5b88680ea1b1cf230b67ea84028e08a2458b84605ac9f7fb9eb97c4e37
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Warzone2100/warzone2100/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "warzone2100_src.tar.xz") | .browser_download_url
+          is-main-source: true
+      - type: file
+        url: https://github.com/Warzone2100/wz-sequences/releases/download/v3/standard-quality-en-sequences.wz
+        sha256: 142ae905be288cca33357a49f42b884c190e828fc0b1b1773ded5dff774f41a3
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Warzone2100/wz-sequences/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "standard-quality-en-sequences.wz") | .browser_download_url
+      - type: file
+        path: net.wz2100.wz2100.desktop
+      - type: file
+        path: net.wz2100.wz2100.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

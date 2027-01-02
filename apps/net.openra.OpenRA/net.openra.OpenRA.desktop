@@ -1,0 +1,36 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenRA - Red Alert
+GenericName=Real-Time Strategy Game
+GenericName[de]=Echtzeit-Strategiespiel
+GenericName[es]=Juego de estrategia en tiempo real
+GenericName[fr]=Jeu de stratégie en temps réel
+GenericName[ja]=リアルタイムストラテジーゲーム
+GenericName[ko]=실시간 전략 게임
+GenericName[zh_CN]=即时战略游戏
+Comment=Classic Red Alert real-time strategy game powered by the OpenRA engine
+Comment[de]=Klassisches Red-Alert-Echtzeit-Strategiespiel auf Basis der OpenRA-Engine
+Comment[es]=Juego clásico de estrategia en tiempo real Red Alert impulsado por el motor OpenRA
+Comment[fr]=Jeu classique de stratégie en temps réel Red Alert propulsé par le moteur OpenRA
+Comment[ja]=OpenRA エンジンで甦る名作リアルタイムストラテジー Red Alert
+Comment[ko]=OpenRA 엔진으로 구동되는 클래식 레드 얼럿 실시간 전략 게임
+Comment[zh_CN]=基于 OpenRA 引擎打造的经典《红色警戒》即时战略游戏
+Icon=net.openra.OpenRA
+Exec=openra-ra %U
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=openra;red alert;command and conquer;tiberian dawn;dune 2000;rts;strategy;multiplayer;westwood;
+StartupNotify=true
+StartupWMClass=net.openra.OpenRA
+MimeType=x-scheme-handler/openra-ra-release-20250330;
+PrefersNonDefaultGPU=true
+Actions=TiberianDawn;Dune2000;
+
+[Desktop Action TiberianDawn]
+Name=OpenRA - Tiberian Dawn
+Exec=openra-cnc %U
+
+[Desktop Action Dune2000]
+Name=OpenRA - Dune 2000
+Exec=openra-d2k %U

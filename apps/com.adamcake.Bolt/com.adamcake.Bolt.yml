@@ -1,0 +1,240 @@
+app-id: com.adamcake.Bolt
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: bolt
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk21
+
+build-options:
+  cflags: -O3
+  cflags-override: true
+  cppflags: -O3
+  cppflags-override: true
+  cxxflags: -O3
+  cxxflags-override: true
+
+finish-args:
+  - --device=dri
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --allow=multiarch
+  - --env=JAVA_HOME=/app/jre
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: krb5
+    buildsystem: simple
+    subdir: src
+    build-commands:
+      - autoreconf
+      - ./configure --prefix=/app
+      - make -j $FLATPAK_BUILDER_N_JOBS
+      - make install
+    sources:
+      - type: git
+        url: https://github.com/krb5/krb5.git
+        tag: krb5-1.22.3-final
+        commit: f5bee90a501da6c351b3db46c1ae837b033a714c
+        disable-submodules: true
+        x-checker-data:
+          type: git
+          tag-pattern: ^krb5-([\d.]+)-final$
+      - type: patch
+        path: patches/krb5-configure-with-autoconf-2.73.patch
+
+  - name: openjdk
+    buildsystem: simple
+    build-commands:
+      - /usr/lib/sdk/openjdk21/install.sh
+
+  - name: gnome-themes-extra
+    rm-configure: true
+    config-opts:
+      - --disable-dependency-tracking
+      - --disable-gtk3-engine
+    cleanup:
+      - /share/themes/Adwaita/gtk-3.0
+      - /share/themes/Adwaita-dark/gtk-3.0
+      - /share/themes/HighContrast/gtk-3.0
+      - '*.la'
+    sources:
+      - type: archive
+        url: https://download.gnome.org/sources/gnome-themes-extra/3.28/gnome-themes-extra-3.28.tar.xz
+        sha256: 7c4ba0bff001f06d8983cfc105adaac42df1d1267a2591798a780bac557a5819
+      - type: shell
+        commands:
+          - sed -i 's/icons//' themes/HighContrast/Makefile.am
+      - type: script
+        commands:
+          - autoreconf -fsi
+    modules:
+      - ../../shared/modules/intltool-0.51.json
+      - name: gtk2
+        cleanup:
+          - /bin
+          - /share/gtk-2.0
+          - /share/aclocal
+          - /share/gtk-doc
+          - /lib/pkgconfig
+          - /lib/gtk-2.0/include
+          - /include
+          - '*.la'
+        config-opts:
+          - --disable-dependency-tracking
+          - --disable-gtk-doc-html
+          - --disable-introspection
+          - --with-xinput=xfree
+        sources:
+          - type: archive
+            url: https://download.gnome.org/sources/gtk+/2.24/gtk+-2.24.33.tar.xz
+            sha256: ac2ac757f5942d318a311a54b0c80b5ef295f299c2a73c632f6bfb1ff49cc6da
+          - type: patch
+            paths:
+              - patches/gtk2-use-adwaita-theme.patch
+              - patches/gtk2-fix-crash-in-show-uri.patch
+              - patches/gtk2-gcc14.patch
+              - patches/gtk2-gcc15.patch
+      - name: ibus-gtk2
+        config-opts:
+          - --disable-xim
+          - --disable-dconf
+          - --disable-gconf
+          - --disable-memconf
+          - --disable-schemas-compile
+          - --disable-schemas-install
+          - --disable-gtk3
+          - --disable-setup
+          - --disable-ui
+          - --disable-engine
+          - --disable-python-library
+          - --disable-libnotify
+          - --disable-emoji-dict
+          - --disable-appindicator
+          - --disable-glibtest
+          - --disable-tests
+          - --disable-unicode-dict
+          - --disable-introspection
+          - --disable-python2
+        make-install-args:
+          - -C
+          - client/gtk2
+        post-install:
+          - gtk-query-immodules-2.0 > immodules.cache
+          - install immodules.cache -t $(pkg-config --variable=libdir gtk+-2.0)/gtk-2.0/2.10.0/
+        sources:
+          - type: archive
+            url: https://github.com/ibus/ibus/releases/download/1.5.23/ibus-1.5.23.tar.gz
+            sha256: b7e8d5bdb7d71a5ba4ee43cdf374675f77121a71c1679c9b9e7e02875bd0e150
+          - type: patch
+            path: patches/ibus-gcc15.patch
+
+  - name: openssl
+    buildsystem: simple
+    build-commands:
+      - ./config --prefix=/app --openssldir=/app/ssl shared zlib
+      - make -j $FLATPAK_BUILDER_N_JOBS
+      - make install_sw
+    sources:
+      - type: git
+        url: https://github.com/openssl/openssl.git
+        tag: OpenSSL_1_1_1w
+        commit: e04bd3433fd84e1861bf258ea37928d9845e6a86
+        disable-submodules: true
+
+  - name: luajit
+    no-autogen: true
+    make-args:
+      - BUILDMODE=dynamic
+      - PREFIX=/app
+    make-install-args:
+      - PREFIX=/app
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /share/man
+    sources:
+      - type: git
+        url: https://github.com/openresty/luajit2.git
+        tag: v2.1-20261117
+        commit: 2769af8852a4b32687dfdfc55040c4cb4e6a8417
+        disable-submodules: true
+        x-checker-data:
+          type: git
+          tag-pattern: ^v([\d.-]+)$
+          stable-only: false
+
+  - name: wine-staging
+    only-arches:
+      - x86_64
+    buildsystem: simple
+    build-commands:
+      - mkdir -p wine-staging
+      - tar xf wine-staging.tar.xz -C wine-staging --strip-components=1
+      - cp -r wine-staging/bin/* /app/bin/
+      - cp -r wine-staging/lib/* /app/lib/
+      - cp -r wine-staging/share/* /app/share/
+    sources:
+      - type: file
+        url: https://github.com/Kron4ek/Wine-Builds/releases/download/11.1/wine-11.1-staging-amd64-wow64.tar.xz
+        dest-filename: wine-staging.tar.xz
+        sha256: 65d83e5ea0fb71cc88c54e19b7d694eeba67fc25dad73a38e58acd90de9e2f5b
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Kron4ek/Wine-Builds/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "wine-" + $version + "-staging-amd64-wow64.tar.xz") | .browser_download_url
+
+  - name: bolt
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBOLT_META_NAME=com.adamcake.Bolt
+      - -DBOLT_BINDIR=bin
+      - -DBOLT_LIBDIR=lib
+      - -DBOLT_SHAREDIR=share
+    post-install:
+      - rm -f /app/share/applications/com.adamcake.Bolt.desktop
+      - rm -f /app/share/applications/com.adamcake.Bolt.RuneScape.desktop
+      - rm -f /app/share/metainfo/com.adamcake.Bolt.metainfo.xml
+      - rm -rf /app/share/icons/hicolor/scalable
+      - rm -f /app/share/icons/hicolor/*/apps/com.adamcake.Bolt.*
+      - install -Dm644 com.adamcake.Bolt.desktop /app/share/applications/com.adamcake.Bolt.desktop
+      - install -Dm644 com.adamcake.Bolt.metainfo.xml /app/share/metainfo/com.adamcake.Bolt.metainfo.xml
+      - install -Dm644 icons/icon64.png /app/share/icons/hicolor/64x64/apps/com.adamcake.Bolt.png
+      - install -Dm644 icons/icon128.png /app/share/icons/hicolor/128x128/apps/com.adamcake.Bolt.png
+      - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/com.adamcake.Bolt.png
+      - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.adamcake.Bolt.png
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://adamcake.com/cef/cef-139.0.7258.139-linux-x86_64-minimal-ungoogled-flatpak-25.08.tar.gz
+        sha256: a7e8ca9afef73f58cb61120653c2bb9949a229232d5df42925ca83a2abc91bd4
+        dest: cef/dist
+      - type: git
+        url: https://codeberg.org/Adamcake/Bolt
+        tag: 0.25.1
+        commit: 730844fb53412037fdddb2f077fc69ea5008b10d
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
+          is-main-source: true
+      - type: file
+        path: com.adamcake.Bolt.desktop
+      - type: file
+        path: com.adamcake.Bolt.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

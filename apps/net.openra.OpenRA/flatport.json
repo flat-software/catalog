@@ -1,0 +1,80 @@
+{
+  "id": "net.openra.OpenRA",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "net.openra.OpenRA.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth display scaling, hardware graphics acceleration, and all three classic games included. Keeps your personal folders private and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit flüssiger Skalierung, Hardware-Grafikbeschleunigung und allen drei Klassikern an Bord. Schützt persönliche Ordner und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado fluido, aceleración gráfica por hardware y los tres juegos clásicos incluidos. Protege tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage net, l'accélération graphique et les trois jeux classiques inclus. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、滑らかな表示スケーリングとハードウェアグラフィックス加速を備え、3 つの名作ゲームをすべて収録しています。個人フォルダを守りながら自動で最新状態を保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 부드러운 화면 배율, 하드웨어 그래픽 가속, 세 가지 클래식 게임을 모두 포함합니다. 개인 폴더를 보호하고 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持清晰缩放与硬件图形加速，内置全部三款经典游戏。保护个人文件夹隐私并自动保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit dual-core CPU",
+        "cpu_cores": 2,
+        "ram": "2 GB",
+        "ram_gb": 2,
+        "gpu": "OpenGL 3.3 compatible GPU",
+        "opengl": "3.3",
+        "storage": "1 GB (plus downloaded classic game assets)",
+        "storage_gb": 1
+      },
+      "recommended": {
+        "cpu": "Quad-core CPU",
+        "cpu_cores": 4,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "Modern OpenGL 3.3+ GPU",
+        "opengl": "3.3",
+        "storage": "2 GB",
+        "storage_gb": 2
+      },
+      "note": "Downloads official freeware classic game assets automatically on first launch.",
+      "note_i18n": {
+        "de": "Lädt beim ersten Start automatisch die offiziellen kostenlosen Spielinhalte herunter.",
+        "es": "Descarga automáticamente los recursos gratuitos oficiales de los juegos clásicos en el primer inicio.",
+        "fr": "Télécharge automatiquement les ressources gratuites officielles des jeux classiques au premier lancement.",
+        "ja": "初回起動時に公式のフリーウェア版クラシックゲーム素材を自動でダウンロードします。",
+        "ko": "처음 실행할 때 공식 무료 클래식 게임 에셋을 자동으로 다운로드합니다.",
+        "zh-Hans": "首次启动时会自动下载官方免费经典游戏资源包。"
+      }
+    },
+    "keywords": [
+      "command and conquer",
+      "red alert",
+      "tiberian dawn",
+      "dune 2000",
+      "rts",
+      "strategy",
+      "multiplayer",
+      "real-time strategy",
+      "westwood",
+      "classic"
+    ]
+  }
+}

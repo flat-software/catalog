@@ -1,0 +1,126 @@
+{
+  "id": "com.adamcake.Bolt",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.adamcake.Bolt.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "why_flatport": "Built from source with Java and game client runtimes bundled so RuneLite, HDOS, and RuneScape 3 launch right away. Keeps your personal folders private and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode erstellt, mit integrierter Java- und Spielclient-Laufzeit, damit RuneLite, HDOS und RuneScape 3 sofort starten. Schützt deine persönlichen Ordner und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente con Java y los entornos de cliente integrados para que RuneLite, HDOS y RuneScape 3 arranquen al instante. Mantiene privadas tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources avec Java et les moteurs de jeu intégrés pour lancer RuneLite, HDOS et RuneScape 3 immédiatement. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Java とゲームクライアント実行環境を同梱してソースからビルドされており、RuneLite・HDOS・RuneScape 3 をすぐに起動できます。個人フォルダを守りつつ自動で最新状態を保ちます。",
+      "ko": "Java와 게임 클라이언트 실행 환경이 함께 포함된 소스 빌드로 RuneLite, HDOS, RuneScape 3을 바로 실행할 수 있습니다. 개인 폴더를 안전하게 보호하며 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "从源码构建并内置 Java 与游戏客户端运行环境，开箱即可启动 RuneLite、HDOS 与 RuneScape 3。保护你的个人文件夹隐私，并自动保持最新版本。"
+    },
+    "pricing": {
+      "model": "freemium",
+      "free_tier": true,
+      "headline": {
+        "amount": "$13.99",
+        "period": "month"
+      },
+      "plans": [
+        {
+          "name": "Free-to-Play",
+          "is_free": true,
+          "summary": "Bolt Launcher is free and open source; play free-to-play Old School RuneScape and RuneScape 3 worlds at no cost.",
+          "summary_i18n": {
+            "de": "Bolt Launcher ist kostenlos und Open Source; spiele kostenlose Welten in Old School RuneScape und RuneScape 3.",
+            "es": "Bolt Launcher es gratuito y de código abierto; juega gratis en los mundos gratuitos de Old School RuneScape y RuneScape 3.",
+            "fr": "Bolt Launcher est gratuit et open source ; jouez gratuitement aux mondes gratuits d'Old School RuneScape et RuneScape 3.",
+            "ja": "Bolt Launcher は無料のオープンソース。Old School RuneScape と RuneScape 3 の無料ワールドを無料で遊べます。",
+            "ko": "Bolt Launcher는 무료 오픈소스이며, Old School RuneScape와 RuneScape 3의 무료 월드를 비용 없이 즐길 수 있습니다.",
+            "zh-Hans": "Bolt Launcher 免费开源，可免费畅玩 Old School RuneScape 与 RuneScape 3 的免费世界内容。"
+          }
+        },
+        {
+          "name": "RuneScape Membership",
+          "amount": "$13.99",
+          "period": "month",
+          "summary": "Optional Jagex membership unlocking member worlds, skills, quests, and bosses across both OSRS and RuneScape 3.",
+          "summary_i18n": {
+            "de": "Optionale Jagex-Mitgliedschaft für Mitgliederwelten, Fertigkeiten, Quests und Bosse in OSRS und RuneScape 3.",
+            "es": "Membresía opcional de Jagex que desbloquea mundos, habilidades, misiones y jefes en OSRS y RuneScape 3.",
+            "fr": "Abonnement Jagex optionnel débloquant les mondes membres, compétences, quêtes et boss dans OSRS et RuneScape 3.",
+            "ja": "OSRS と RuneScape 3 の両方でメンバーワールド・スキル・クエスト・ボスを解放する任意の Jagex メンバーシップ。",
+            "ko": "OSRS와 RuneScape 3 모두에서 멤버 월드, 스킬, 퀘스트, 보스를 해제하는 선택형 Jagex 멤버십입니다.",
+            "zh-Hans": "可选 Jagex 会员订阅，同时解锁 OSRS 与 RuneScape 3 的会员世界、技能、任务与首领挑战。"
+          },
+          "prices": {
+            "USD": "$13.99",
+            "EUR": "€12.49",
+            "GBP": "£9.99"
+          }
+        }
+      ],
+      "url": "https://www.runescape.com/members_benefits"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Dual-core 64-bit Intel or AMD CPU",
+        "cpu_cores": 2,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "OpenGL 3.3+ GPU, 1 GB VRAM",
+        "vram_gb": 1,
+        "opengl": "3.3",
+        "storage": "8 GB",
+        "storage_gb": 8
+      },
+      "recommended": {
+        "cpu": "Quad-core Intel Core i5 / AMD Ryzen 5 or better",
+        "cpu_cores": 4,
+        "ram": "8 GB",
+        "ram_gb": 8,
+        "gpu": "Dedicated OpenGL 4.5 / Vulkan GPU, 2 GB+ VRAM (for RuneLite 117 HD / RS3)",
+        "vram_gb": 2,
+        "opengl": "4.5",
+        "vulkan": "1.2",
+        "storage": "15 GB",
+        "storage_gb": 15
+      },
+      "note": "Broadband internet connection and a free Jagex Account required.",
+      "note_i18n": {
+        "de": "Breitband-Internetverbindung und ein kostenloses Jagex-Konto erforderlich.",
+        "es": "Requiere conexión a internet de banda ancha y una cuenta gratuita de Jagex.",
+        "fr": "Connexion Internet haut débit et compte Jagex gratuit requis.",
+        "ja": "ブロードバンドインターネット接続と無料の Jagex アカウントが必要です。",
+        "ko": "초고속 인터넷 연결과 무료 Jagex 계정이 필요합니다.",
+        "zh-Hans": "需要宽带网络连接与免费的 Jagex 账号。"
+      }
+    },
+    "keywords": [
+      "runescape",
+      "osrs",
+      "old school runescape",
+      "runelite",
+      "rs3",
+      "jagex",
+      "mmorpg",
+      "rpg",
+      "fantasy"
+    ]
+  }
+}

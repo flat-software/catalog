@@ -1,0 +1,160 @@
+app-id: net.openra.OpenRA
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet10
+command: openra-ra
+separate-locales: false
+
+build-options:
+  no-debuginfo: true
+  append-path: /usr/lib/sdk/dotnet10/bin
+  append-ld-library-path: /usr/lib/sdk/dotnet10/lib
+  env:
+    DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    DOTNET_NOLOGO: "1"
+    DOTNET_ROOT: /usr/lib/sdk/dotnet10/lib
+  arch:
+    x86_64:
+      env:
+        DOTNET_RID: linux-x64
+    aarch64:
+      env:
+        DOTNET_RID: linux-arm64
+
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+
+modules:
+  - name: lua-5.1
+    buildsystem: simple
+    cleanup:
+      - "*.a"
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /man
+    build-commands:
+      - make -j${FLATPAK_BUILDER_N_JOBS} CFLAGS="${CFLAGS} -fPIC -DLUA_USE_LINUX" linux
+      - make INSTALL_TOP=${FLATPAK_DEST} TO_LIB='liblua.a liblua.so.5.1.5' install
+      - ln -sf liblua.so.5.1.5 ${FLATPAK_DEST}/lib/liblua.so
+      - ln -sf liblua.so.5.1.5 ${FLATPAK_DEST}/lib/liblua.so.5.1
+      - install -Dm644 etc/lua.pc ${FLATPAK_DEST}/lib/pkgconfig/lua.pc
+      - ln -sf lua.pc ${FLATPAK_DEST}/lib/pkgconfig/lua51.pc
+      - ln -sf lua.pc ${FLATPAK_DEST}/lib/pkgconfig/lua5.1.pc
+      - ln -sf lua.pc ${FLATPAK_DEST}/lib/pkgconfig/lua-5.1.pc
+    sources:
+      - type: archive
+        url: https://www.lua.org/ftp/lua-5.1.5.tar.gz
+        sha256: 2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333
+      - type: patch
+        path: lua-5.1.5-so.patch
+      - type: patch
+        path: 0004-Fix-stack-overflow-in-vararg-functions.patch
+      - type: shell
+        commands:
+          - sed -i "s|/usr/local|${FLATPAK_DEST}|" etc/lua.pc src/luaconf.h
+
+  - name: openra
+    buildsystem: simple
+    build-commands:
+      - |
+        set -euo pipefail
+        export HOME="$PWD/.dotnet-home"
+        mkdir -p "$HOME"
+
+        # Retarget from EOL net6.0 to supported .NET 10 LTS and disable upstream version nag
+        sed -i 's|>net6.0<|>net10.0<|g' Directory.Build.props
+        sed -i 's|public bool CheckVersion = true;|public bool CheckVersion = false;|' OpenRA.Game/Settings.cs
+
+        dotnet publish OpenRA.sln \
+          -c Release \
+          -r "${DOTNET_RID}" \
+          -p:TargetPlatform=unix-generic \
+          -p:RuntimeFrameworkVersion=10.0.16 \
+          -p:CopyGenericLauncher=True \
+          -p:CopyCncDll=True \
+          -p:CopyD2kDll=True \
+          --self-contained true \
+          --source ./nuget-sources \
+          -p:PublishDir=/app/lib/openra
+
+        # Install engine data and official mods (Red Alert, Tiberian Dawn, Dune 2000)
+        for f in VERSION AUTHORS COPYING IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP "global mix database.dat"; do
+          install -Dm644 "$f" "/app/lib/openra/$f"
+        done
+        cp -a glsl /app/lib/openra/
+        install -d /app/lib/openra/mods
+        for m in common common-content ra ra-content cnc cnc-content d2k d2k-content; do
+          cp -a "mods/$m" /app/lib/openra/mods/
+        done
+
+        # Link native runtime libraries from Freedesktop Platform 26.08 and source-built Lua 5.1
+        rm -f /app/lib/openra/SDL2.so /app/lib/openra/soft_oal.so /app/lib/openra/freetype6.so /app/lib/openra/lua51.so
+        ln -sf "/usr/lib/${FLATPAK_ARCH}-linux-gnu/libSDL2-2.0.so.0" /app/lib/openra/SDL2.so
+        ln -sf "/usr/lib/${FLATPAK_ARCH}-linux-gnu/libopenal.so.1" /app/lib/openra/soft_oal.so
+        ln -sf "/usr/lib/${FLATPAK_ARCH}-linux-gnu/libfreetype.so.6" /app/lib/openra/freetype6.so
+        ln -sf /app/lib/liblua.so.5.1.5 /app/lib/openra/lua51.so
+
+        test -x /app/lib/openra/OpenRA
+
+        # Install unified native-Wayland launcher and per-mod entrypoints
+        install -Dm755 openra-launch.sh /app/bin/openra-launch
+        for cmd in openra-ra openra-cnc openra-d2k openra-ra-server openra-cnc-server openra-d2k-server; do
+          ln -sf openra-launch "/app/bin/${cmd}"
+        done
+
+        # Install desktop files and AppStream metadata
+        install -Dm644 net.openra.OpenRA.desktop /app/share/applications/net.openra.OpenRA.desktop
+        install -Dm644 net.openra.OpenRA.cnc.desktop /app/share/applications/net.openra.OpenRA.cnc.desktop
+        install -Dm644 net.openra.OpenRA.d2k.desktop /app/share/applications/net.openra.OpenRA.d2k.desktop
+        install -Dm644 net.openra.OpenRA.metainfo.xml /app/share/metainfo/net.openra.OpenRA.metainfo.xml
+
+        # Install PNG-only hicolor icons for main app and sub-apps
+        for sz in 64 128 256 512; do
+          install -Dm644 "icons/icon${sz}.png" "/app/share/icons/hicolor/${sz}x${sz}/apps/net.openra.OpenRA.png"
+          install -Dm644 "icons/cnc${sz}.png" "/app/share/icons/hicolor/${sz}x${sz}/apps/net.openra.OpenRA.cnc.png"
+          install -Dm644 "icons/d2k${sz}.png" "/app/share/icons/hicolor/${sz}x${sz}/apps/net.openra.OpenRA.d2k.png"
+        done
+
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330-source.tar.bz2
+        sha256: 496a3d0b457dd8d5f53807e740e984278167292882e0ec3566d5add2d3fdf05f
+        strip-components: 0
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/OpenRA/OpenRA/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "OpenRA-" + $version + "-source.tar.bz2") | .browser_download_url
+          is-main-source: true
+      - type: file
+        url: https://raw.githubusercontent.com/flathub/net.openra.OpenRA/ca24db67074ff0eb0331c05ee4092f876ac18ebb/IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP
+        sha256: bcd681556019a0f369f966f6bb2ac8abfacf846aec49807450e2d715afb772a8
+        dest-filename: IP2LOCATION-LITE-DB1.IPV6.BIN.ZIP
+      - type: file
+        path: nuget.config
+      - nuget-sources.json
+      - type: file
+        path: openra-launch.sh
+      - type: file
+        path: net.openra.OpenRA.desktop
+      - type: file
+        path: net.openra.OpenRA.cnc.desktop
+      - type: file
+        path: net.openra.OpenRA.d2k.desktop
+      - type: file
+        path: net.openra.OpenRA.metainfo.xml
+      - type: dir
+        path: icons
+        dest: icons

@@ -1,0 +1,149 @@
+app-id: org.wesnoth.Wesnoth
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: wesnoth
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+  - --env=SDL_VIDEODRIVER=wayland
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/aclocal
+  - /share/man
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: SDL2_image
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DSDL2IMAGE_BACKEND_STB=OFF
+      - -DSDL2IMAGE_DEPS_SHARED=OFF
+      - -DSDL2IMAGE_STRICT=ON
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.12/SDL2_image-2.8.12.tar.gz
+        sha256: 393f5efb50536ec13ca4f4affb69cc9966d3c3f969e6c5e701faddf9f9785381
+        x-checker-data:
+          type: anitya
+          project-id: 382729
+          stable-only: true
+          url-template: https://github.com/libsdl-org/SDL_image/releases/download/release-$version/SDL2_image-$version.tar.gz
+
+  - name: SDL2_mixer
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DSDL2MIXER_MOD=OFF
+      - -DSDL2MIXER_MIDI=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz
+        sha256: 938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7
+        x-checker-data:
+          type: anitya
+          project-id: 389478
+          stable-only: true
+          url-template: https://github.com/libsdl-org/SDL_mixer/releases/download/release-$version/SDL2_mixer-$version.tar.gz
+
+  - name: boost
+    buildsystem: simple
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/libboost_*.a
+    build-commands:
+      - ./bootstrap.sh --prefix=/app --with-libraries=filesystem,locale,iostreams,program_options,regex,random,thread,coroutine,context,graph
+      - ./b2 install variant=release link=shared runtime-link=shared cxxflags="$CXXFLAGS" linkflags="$LDFLAGS" --layout=system --prefix=/app -j $FLATPAK_BUILDER_N_JOBS
+    sources:
+      - type: archive
+        url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.bz2
+        sha256: f398a9271c363c7a6bb51f57734db9226dd8a89be2bad6792ba906c9e5b0febb
+        x-checker-data:
+          type: anitya
+          project-id: 6845
+          stable-only: true
+          url-template: https://archives.boost.io/release/$version/source/boost_${major}_${minor}_${patch}.tar.bz2
+
+  - name: wesnoth
+    buildsystem: cmake-ninja
+    builddir: true
+    license-files:
+      - data/COPYING.txt
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DENABLE_GAME=ON
+      - -DENABLE_SERVER=ON
+      - -DENABLE_CAMPAIGN_SERVER=OFF
+      - -DENABLE_TESTS=OFF
+      - -DENABLE_NLS=ON
+      - -DENABLE_NOTIFICATIONS=OFF
+      - -DENABLE_DISPLAY_REVISION=OFF
+      - -DFIFO_DIR=/app/var/run/wesnothd
+    post-install:
+      - mv /app/bin/wesnoth /app/bin/wesnoth.bin
+      - install -Dm755 ../wesnoth.sh /app/bin/wesnoth
+      - rm -f /app/share/applications/org.wesnoth.Wesnoth.desktop /app/share/applications/wesnoth_editor.desktop
+      - rm -f /app/share/metainfo/org.wesnoth.Wesnoth.appdata.xml /app/share/metainfo/org.wesnoth.Wesnoth.metainfo.xml
+      - rm -rf /app/share/icons/hicolor /app/share/icons/HighContrast
+      - install -Dm644 ../org.wesnoth.Wesnoth.desktop /app/share/applications/org.wesnoth.Wesnoth.desktop
+      - install -Dm644 ../org.wesnoth.Wesnoth.metainfo.xml /app/share/metainfo/org.wesnoth.Wesnoth.metainfo.xml
+      - install -Dm644 ../icon64.png /app/share/icons/hicolor/64x64/apps/org.wesnoth.Wesnoth.png
+      - install -Dm644 ../icon128.png /app/share/icons/hicolor/128x128/apps/org.wesnoth.Wesnoth.png
+      - install -Dm644 ../icon256.png /app/share/icons/hicolor/256x256/apps/org.wesnoth.Wesnoth.png
+      - install -Dm644 ../icon512.png /app/share/icons/hicolor/512x512/apps/org.wesnoth.Wesnoth.png
+      - install -Dm644 ../app-data.json /app/share/app-data/app-data.json
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/wesnoth/wesnoth-1.18/wesnoth-1.18.8/wesnoth-1.18.8.tar.bz2
+        sha256: fce3bd71d4ed32c9d11c0f707d19743cec6adf5c34761fab94ab72754aaedd89
+        x-checker-data:
+          type: anitya
+          project-id: 8621
+          stable-only: true
+          url-template: https://downloads.sourceforge.net/project/wesnoth/wesnoth-$major.$minor/wesnoth-$version/wesnoth-$version.tar.bz2
+          is-main-source: true
+      - type: shell
+        commands:
+          - test -e src/modules/lua/.git || touch src/modules/lua/.git
+          - printf 'Flatpak\n' > data/dist
+      - type: file
+        path: wesnoth.sh
+      - type: file
+        path: org.wesnoth.Wesnoth.desktop
+      - type: file
+        path: org.wesnoth.Wesnoth.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: app-data.json

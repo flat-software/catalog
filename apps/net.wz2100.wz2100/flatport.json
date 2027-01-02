@@ -1,0 +1,74 @@
+{
+  "id": "net.wz2100.wz2100",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "net.wz2100.wz2100.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with campaign videos and high-resolution terrain ready right after install. Runs smoothly on modern displays with hardware GPU acceleration while keeping your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, inklusive Kampagnenvideos und hochauflösendem Gelände direkt nach der Installation. Läuft flüssig mit Hardware-Grafikbeschleunigung auf modernen Displays und schützt deine persönlichen Ordner.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con vídeos de campaña y terreno en alta resolución listos al instante. Funciona con fluidez y aceleración gráfica por hardware mientras mantiene privadas tus carpetas personales.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec les vidéos de campagne et les terrains haute résolution prêts dès l'installation. Profitez d'un affichage fluide avec accélération matérielle tout en gardant vos dossiers personnels privés.",
+      "ja": "Intel・AMD・ARM 向けにソースからビルドされ、キャンペーン映像と高解像度地形をインストール直後から楽しめます。ハードウェア GPU 加速と滑らかな表示に対応し、個人フォルダのプライバシーも守ります。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 캠페인 영상과 고해상도 지형이 설치 직후 바로 준비됩니다. 최신 디스플레이에서 하드웨어 GPU 가속으로 매끄럽게 실행되며 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，安装即附带战役过场视频与高清地形素材。支持硬件 GPU 加速与清晰画面缩放，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Dual-core 64-bit Intel, AMD, or ARM CPU",
+        "cpu_cores": 2,
+        "ram": "2 GB",
+        "ram_gb": 2,
+        "gpu": "OpenGL 3.3 or Vulkan 1.1 GPU, 512 MB VRAM",
+        "vram_gb": 0.5,
+        "opengl": "3.3",
+        "vulkan": "1.1",
+        "storage": "1.5 GB",
+        "storage_gb": 1.5
+      },
+      "recommended": {
+        "cpu": "Quad-core Intel, AMD, or ARM CPU",
+        "cpu_cores": 4,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "Dedicated OpenGL 3.3 / Vulkan 1.1+ GPU, 2 GB+ VRAM",
+        "vram_gb": 2,
+        "opengl": "3.3",
+        "vulkan": "1.1",
+        "storage": "2 GB",
+        "storage_gb": 2
+      }
+    },
+    "keywords": [
+      "rts",
+      "real-time strategy",
+      "sci-fi",
+      "post-apocalyptic",
+      "tanks",
+      "base building",
+      "multiplayer",
+      "campaign",
+      "3d"
+    ]
+  }
+}

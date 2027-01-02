@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Flatport two-zone shipped outer bleed tile: 72..952 (880x880, r=140) -->
+    <clipPath id="fp-tile-clip">
+      <rect x="72" y="72" width="880" height="880" rx="140" ry="140"/>
+    </clipPath>
+    <linearGradient id="wz-tile-bg" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22324A"/>
+      <stop offset="55%" stop-color="#152133"/>
+      <stop offset="100%" stop-color="#0E1726"/>
+    </linearGradient>
+    <radialGradient id="wz-tile-glow" cx="512" cy="430" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0E1726" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wz-steel-bevel" x1="210" y1="185" x2="814" y2="835" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F4FF"/>
+      <stop offset="28%" stop-color="#9BC9F5"/>
+      <stop offset="52%" stop-color="#D8EEFF"/>
+      <stop offset="78%" stop-color="#76A9DE"/>
+      <stop offset="100%" stop-color="#B9DDFA"/>
+    </linearGradient>
+    <linearGradient id="wz-armor-core" x1="512" y1="220" x2="512" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#263B59"/>
+      <stop offset="45%" stop-color="#18273E"/>
+      <stop offset="100%" stop-color="#0D1626"/>
+    </linearGradient>
+    <linearGradient id="wz-letter-metal" x1="240" y1="240" x2="780" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#CBE7FF"/>
+      <stop offset="65%" stop-color="#F0F8FF"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <linearGradient id="wz-num-metal" x1="360" y1="640" x2="660" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4FAFF"/>
+      <stop offset="50%" stop-color="#BCE0FF"/>
+      <stop offset="100%" stop-color="#8EC3F8"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#fp-tile-clip)">
+    <!-- Full-bleed tactical slate-navy tile across 72..952 -->
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#wz-tile-bg)"/>
+    <rect x="72" y="72" width="880" height="880" rx="140" ry="140" fill="url(#wz-tile-glow)"/>
+
+    <!-- Iconic Warzone 2100 metallic hexagonal-shield crest, optically centered inside 96..928 -->
+    <g transform="translate(0 10)">
+      <!-- Outer metallic beveled shield silhouette (continuous rim around upper shield + lower 2100 hexagon) -->
+      <polygon
+        points="244,186 780,186 836,238 836,568 748,654 714,654 736,694 644,804 380,804 288,694 310,654 276,654 188,568 188,238"
+        fill="url(#wz-steel-bevel)"
+        stroke="#0A1220"
+        stroke-width="10"
+        stroke-linejoin="miter"/>
+
+      <!-- Dark recessed bezel separating steel rim from upper plate -->
+      <polygon
+        points="260,214 764,214 806,254 806,554 734,624 674,624 636,576 388,576 350,624 290,624 218,554 218,254"
+        fill="#0B1322"/>
+
+      <!-- Upper armored tactical plate -->
+      <polygon
+        points="269,224 755,224 795,261 795,546 729,611 680,611 642,564 382,564 344,611 295,611 229,546 229,261"
+        fill="url(#wz-armor-core)"/>
+
+      <!-- Subtle diagonal sheen across upper plate -->
+      <polygon
+        points="269,224 590,224 385,564 295,611 229,546 229,261"
+        fill="#FFFFFF"
+        fill-opacity="0.06"/>
+
+      <!-- Upper WZ bold geometric steel letters -->
+      <!-- W -->
+      <path
+        d="M 272,254 H 330 V 452 C 330,482 352,496 370,482 L 408,446 V 254 H 464 V 446 L 502,482 C 520,496 542,482 542,452 V 254 H 600 V 466 C 600,524 544,560 490,534 L 436,494 L 382,534 C 328,560 272,524 272,466 Z"
+        fill="url(#wz-letter-metal)"
+        stroke="#0A1322"
+        stroke-width="10"
+        stroke-linejoin="round"/>
+      <!-- Z -->
+      <path
+        d="M 624,254 H 768 V 306 L 690,482 H 772 V 540 H 618 V 488 L 696,312 H 624 Z"
+        fill="url(#wz-letter-metal)"
+        stroke="#0A1322"
+        stroke-width="10"
+        stroke-linejoin="round"/>
+
+      <!-- Lower hexagonal 2100 plaque recessed bezel (cleanly inset inside steel rim) -->
+      <polygon
+        points="396,608 628,608 702,694 630,776 394,776 322,694"
+        fill="#0A1220"/>
+      <!-- Lower hexagonal 2100 armored core -->
+      <polygon
+        points="404,619 620,619 687,694 622,765 402,765 337,694"
+        fill="url(#wz-armor-core)"/>
+
+      <!-- Crisp geometric 2100 numerals centered inside lower hexagonal plate -->
+      <g fill="url(#wz-num-metal)" stroke="#0A1220" stroke-width="4" stroke-linejoin="round">
+        <!-- 2 -->
+        <path d="M 380,670 C 380,650 394,640 413,640 C 432,640 445,651 445,668 C 445,682 437,692 422,704 L 403,720 H 446 V 740 H 378 V 721 L 410,693 C 419,685 423,679 423,671 C 423,663 418,659 412,659 C 405,659 400,664 400,673 H 380 Z"/>
+        <!-- 1 -->
+        <path d="M 472,641 H 498 V 740 H 474 V 666 L 459,677 V 656 Z"/>
+        <!-- 0 -->
+        <path fill-rule="evenodd" d="M 548,640 C 570,640 582,657 582,690 C 582,723 570,741 548,741 C 526,741 514,723 514,690 C 514,657 526,640 548,640 Z M 548,659 C 539,659 536,669 536,690 C 536,711 539,722 548,722 C 557,722 560,711 560,690 C 560,669 557,659 548,659 Z"/>
+        <!-- 0 -->
+        <path fill-rule="evenodd" d="M 620,640 C 642,640 654,657 654,690 C 654,723 642,741 620,741 C 598,741 586,723 586,690 C 586,657 598,640 620,640 Z M 620,659 C 611,659 608,669 608,690 C 608,711 611,722 620,722 C 629,722 632,711 632,690 C 632,669 629,659 620,659 Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

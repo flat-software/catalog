@@ -1,0 +1,70 @@
+{
+  "id": "org.wesnoth.Wesnoth",
+  "packaging": "hosted",
+  "provenance": "source",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "org.wesnoth.Wesnoth.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08",
+    "extra_disk_space": true
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Built from source for Intel, AMD, and ARM computers with smooth scaling on modern displays and built-in multiplayer and add-ons support. Keeps your personal folders private and stays up to date automatically.",
+    "why_flatport_i18n": {
+      "de": "Aus dem Quellcode für Intel-, AMD- und ARM-Computer erstellt, mit scharfer Skalierung auf modernen Displays sowie integriertem Mehrspieler- und Add-on-Zugang. Hält deine persönlichen Ordner privat und bleibt automatisch aktuell.",
+      "es": "Compilado desde el código fuente para equipos Intel, AMD y ARM, con escalado nítido en pantallas modernas y soporte integrado para multijugador y complementos. Mantiene privadas tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Compilé depuis les sources pour ordinateurs Intel, AMD et ARM, avec un affichage net sur les écrans modernes et la prise en charge intégrée du multijoueur et des extensions. Vos dossiers personnels restent privés et les mises à jour sont automatiques.",
+      "ja": "Intel・AMD・ARM の各コンピュータ向けにソースからビルドされ、モダンなディスプレイでの鮮明な表示とマルチプレイ・アドオン機能を備えます。個人フォルダを守りながら自動で最新状態を保ちます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용으로 소스에서 직접 빌드되었으며 최신 디스플레이의 선명한 배율 조정과 멀티플레이어 및 애드온 기능을 지원합니다. 개인 폴더를 안전하게 보호하고 자동으로 최신 상태를 유지합니다.",
+      "zh-Hans": "面向 Intel、AMD 与 ARM 电脑从源码构建，支持现代显示器上的清晰缩放以及内置多人联机与扩展包下载。保护你的个人文件夹隐私并自动保持最新版本。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "Dual-core 64-bit Intel, AMD, or ARM CPU",
+        "cpu_cores": 2,
+        "ram": "2 GB",
+        "ram_gb": 2,
+        "gpu": "OpenGL 2.1 compatible GPU",
+        "opengl": "2.1",
+        "storage": "1.5 GB",
+        "storage_gb": 1.5
+      },
+      "recommended": {
+        "cpu": "Quad-core Intel, AMD, or ARM CPU",
+        "cpu_cores": 4,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "OpenGL 3.3 compatible GPU",
+        "opengl": "3.3",
+        "storage": "2 GB (grows with saves and add-ons)",
+        "storage_gb": 2
+      }
+    },
+    "keywords": [
+      "turn-based",
+      "tactics",
+      "strategy",
+      "fantasy",
+      "hex",
+      "rpg",
+      "campaign",
+      "multiplayer"
+    ]
+  }
+}

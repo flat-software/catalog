@@ -1,0 +1,69 @@
+{
+  "id": "com.shatteredpixel.shatteredpixeldungeon",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "com.shatteredpixel.shatteredpixeldungeon.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "native",
+    "sandbox": "strict",
+    "disclosures": []
+  },
+  "store": {
+    "why_flatport": "Ready to play right after install with Java included for Intel, AMD, and ARM computers. Runs completely offline with smooth scaling on modern displays and keeps your personal folders private.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation spielbereit mit integriertem Java für Intel-, AMD- und ARM-Computer. Läuft komplett offline mit scharfer Darstellung auf modernen Displays und hält deine persönlichen Ordner privat.",
+      "es": "Listo para jugar nada más instalarlo, con Java integrado para equipos Intel, AMD y ARM. Funciona totalmente sin conexión con gráficos nítidos en pantallas modernas y mantiene privadas tus carpetas personales.",
+      "fr": "Prêt à jouer dès l'installation avec Java intégré pour les ordinateurs Intel, AMD et ARM. Fonctionne entièrement hors ligne avec un affichage net sur les écrans modernes et préserve vos dossiers personnels.",
+      "ja": "Intel、AMD、ARM コンピュータ向けに Java を同梱し、インストール後すぐに遊べます。完全オフラインで動作し、最新ディスプレイでもくっきり表示され、個人フォルダのプライバシーも守ります。",
+      "ko": "Intel, AMD, ARM 컴퓨터용 Java가 내장되어 설치 직후 바로 플레이할 수 있습니다. 완전한 오프라인 환경에서 최신 디스플레이에 선명하게 표시되며 개인 폴더를 안전하게 보호합니다.",
+      "zh-Hans": "为 Intel、AMD 与 ARM 电脑内置 Java，安装即可开玩。支持完全离线运行，在现代屏幕上呈现清晰画面，同时保护你的个人文件夹隐私。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.jpg",
+      "screenshots/screenshot2.jpg",
+      "screenshots/screenshot3.jpg",
+      "screenshots/screenshot4.jpg",
+      "screenshots/screenshot5.jpg",
+      "screenshots/screenshot6.jpg"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit processor",
+        "cpu_cores": 2,
+        "ram": "512 MB",
+        "ram_gb": 0.5,
+        "gpu": "OpenGL 2.0 GPU",
+        "opengl": "2.0",
+        "storage": "250 MB",
+        "storage_gb": 0.25
+      },
+      "recommended": {
+        "cpu": "64-bit multi-core processor",
+        "cpu_cores": 2,
+        "ram": "1 GB",
+        "ram_gb": 1,
+        "gpu": "OpenGL 3.0+ integrated or dedicated GPU",
+        "opengl": "3.0",
+        "storage": "300 MB",
+        "storage_gb": 0.3
+      }
+    },
+    "keywords": [
+      "roguelike",
+      "dungeon crawler",
+      "pixel art",
+      "turn-based",
+      "rpg",
+      "offline"
+    ]
+  }
+}

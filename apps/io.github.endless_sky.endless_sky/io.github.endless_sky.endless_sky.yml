@@ -1,0 +1,153 @@
+app-id: io.github.endless_sky.endless_sky
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: endless-sky
+separate-locales: false
+
+finish-args:
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --env=SDL_VIDEODRIVER=wayland
+  - --env=ALSOFT_DRIVERS=pulse
+
+cleanup:
+  - /include
+  - /lib/cmake
+  - /lib/pkgconfig
+  - /share/man
+  - '*.a'
+  - '*.la'
+
+modules:
+  - ../../shared/modules/glu/glu-9.json
+
+  - name: glew
+    no-autogen: true
+    make-args:
+      - SYSTEM=linux-egl
+      - GLEW_PREFIX=${FLATPAK_DEST}
+      - GLEW_DEST=${FLATPAK_DEST}
+      - LIBDIR=${FLATPAK_DEST}/lib
+      - CFLAGS.EXTRA:=${CFLAGS} -fPIC -DGLEW_EGL
+      - LDFLAGS.EXTRA=${LDFLAGS}
+    make-install-args:
+      - SYSTEM=linux-egl
+      - GLEW_PREFIX=${FLATPAK_DEST}
+      - GLEW_DEST=${FLATPAK_DEST}
+      - LIBDIR=${FLATPAK_DEST}/lib
+      - CFLAGS.EXTRA:=${CFLAGS} -fPIC -DGLEW_EGL
+      - LDFLAGS.EXTRA=${LDFLAGS}
+    cleanup:
+      - /bin
+      - /include
+      - /lib/pkgconfig
+      - /lib/*.a
+    sources:
+      - type: archive
+        url: https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.tgz
+        sha256: b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889
+        x-checker-data:
+          type: anitya
+          project-id: 7878
+          stable-only: true
+          url-template: https://github.com/nigels-com/glew/releases/download/glew-$version/glew-$version.tgz
+
+  - name: libmad
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: archive
+        url: https://codeberg.org/tenacityteam/libmad/releases/download/0.16.5/libmad-0.16.5.tar.gz
+        sha256: f401b2ccf49c26ad0c3a6ef0179b1cbbff2406338b0603bb2033e6dcaf706114
+        x-checker-data:
+          type: json
+          url: https://codeberg.org/api/v1/repos/tenacityteam/libmad/releases?limit=5
+          version-query: '[.[] | select(.prerelease == false and .draft == false)][0].tag_name'
+          url-query: '"https://codeberg.org/tenacityteam/libmad/releases/download/" + $version + "/libmad-" + $version + ".tar.gz"'
+
+  - name: minizip
+    subdir: contrib/minizip
+    cleanup:
+      - /include
+      - /lib/pkgconfig
+      - /lib/*.a
+      - /lib/*.la
+    sources:
+      - type: archive
+        url: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+        sha256: 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+        x-checker-data:
+          type: anitya
+          project-id: 5303
+          stable-only: true
+          url-template: https://github.com/madler/zlib/releases/download/v$version/zlib-$version.tar.gz
+      - type: shell
+        commands:
+          - cd contrib/minizip && autoreconf -ifv
+
+  - name: endless-sky
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_TESTING=OFF
+      - -DES_USE_VCPKG=OFF
+    post-install:
+      - install -Dm755 /app/games/endless-sky /app/bin/endless-sky.bin
+      - rm -rf /app/games
+      - install -Dm755 ../endless-sky.sh /app/bin/endless-sky
+      - mkdir -p /app/share/games/endless-sky/plugins
+      - rm -f /app/share/applications/io.github.endless_sky.endless_sky.desktop
+      - rm -f /app/share/metainfo/io.github.endless_sky.endless_sky.appdata.xml
+      - rm -rf /app/share/icons/hicolor /app/share/pixmaps
+      - install -Dm644 ../io.github.endless_sky.endless_sky.desktop /app/share/applications/io.github.endless_sky.endless_sky.desktop
+      - install -Dm644 ../io.github.endless_sky.endless_sky.metainfo.xml /app/share/metainfo/io.github.endless_sky.endless_sky.metainfo.xml
+      - install -Dm644 ../icon64.png /app/share/icons/hicolor/64x64/apps/io.github.endless_sky.endless_sky.png
+      - install -Dm644 ../icon128.png /app/share/icons/hicolor/128x128/apps/io.github.endless_sky.endless_sky.png
+      - install -Dm644 ../icon256.png /app/share/icons/hicolor/256x256/apps/io.github.endless_sky.endless_sky.png
+      - install -Dm644 ../icon512.png /app/share/icons/hicolor/512x512/apps/io.github.endless_sky.endless_sky.png
+      - install -Dm644 ../app-data.json /app/share/app-data/app-data.json
+      - |
+        rm -f /app/share/icons/hicolor/icon-theme.cache
+        if command -v gtk4-update-icon-cache >/dev/null 2>&1; then
+          gtk4-update-icon-cache -q -t -f /app/share/icons/hicolor
+        elif command -v gtk-update-icon-cache >/dev/null 2>&1; then
+          gtk-update-icon-cache -q -t -f /app/share/icons/hicolor
+        fi
+    sources:
+      - type: archive
+        url: https://github.com/endless-sky/endless-sky/archive/refs/tags/v0.11.4.tar.gz
+        sha256: 971399cc91956171261f5a36429572201a35662db2b1d3615fd6043ee4a38a61
+        x-checker-data:
+          type: anitya
+          project-id: 10359
+          stable-only: true
+          url-template: https://github.com/endless-sky/endless-sky/archive/refs/tags/v$version.tar.gz
+          is-main-source: true
+      - type: patch
+        path: use-app-not-usr-directory.patch
+      - type: file
+        path: endless-sky.sh
+      - type: file
+        path: io.github.endless_sky.endless_sky.desktop
+      - type: file
+        path: io.github.endless_sky.endless_sky.metainfo.xml
+      - type: file
+        path: icons/icon64.png
+      - type: file
+        path: icons/icon128.png
+      - type: file
+        path: icons/icon256.png
+      - type: file
+        path: icons/icon512.png
+      - type: file
+        path: app-data.json

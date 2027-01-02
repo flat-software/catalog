@@ -1,0 +1,70 @@
+{
+  "id": "io.github.yairm210.unciv",
+  "packaging": "hosted",
+  "provenance": "repackaged",
+  "arches": [
+    "x86_64",
+    "aarch64"
+  ],
+  "runtime": "org.freedesktop.Platform//26.08",
+  "build": {
+    "manifest": "io.github.yairm210.unciv.yml",
+    "container": "ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08"
+  },
+  "validation": {
+    "badge": "pending",
+    "wayland": "xwayland-required",
+    "sandbox": "disclosed",
+    "disclosures": [
+      "xwayland-required"
+    ]
+  },
+  "store": {
+    "why_flatport": "Ready to play right after install with Java included for Intel, AMD, and ARM computers. Stores your saves and mods cleanly in app data, keeps your personal folders private, and updates automatically.",
+    "why_flatport_i18n": {
+      "de": "Direkt nach der Installation spielbereit mit integriertem Java für Intel-, AMD- und ARM-Computer. Speichert Spielstände und Mods sauber im App-Verzeichnis, hält deine persönlichen Ordner privat und bleibt automatisch aktuell.",
+      "es": "Listo para jugar nada más instalarlo, con Java integrado para equipos Intel, AMD y ARM. Guarda tus partidas y mods de forma ordenada, protege tus carpetas personales y se actualiza automáticamente.",
+      "fr": "Prêt à jouer dès l'installation avec Java intégré pour les ordinateurs Intel, AMD et ARM. Range proprement vos sauvegardes et mods, préserve vos dossiers personnels et se met à jour automatiquement.",
+      "ja": "Intel、AMD、ARM コンピュータ向けに Java を同梱し、インストール後すぐにプレイできます。セーブデータや MOD を専用領域に整理して保存し、個人フォルダを守りながら自動更新されます。",
+      "ko": "Intel, AMD, ARM 컴퓨터용 Java가 내장되어 설치 즉시 플레이할 수 있습니다. 저장 파일과 모드를 앱 데이터에 깔끔하게 보관하고 개인 폴더를 안전하게 보호하며 자동으로 업데이트됩니다.",
+      "zh-Hans": "为 Intel、AMD 与 ARM 电脑内置 Java，安装即可畅玩。存档与模组整齐保存在应用专属目录中，保护你的个人文件夹隐私，并自动保持更新。"
+    },
+    "screenshots": [
+      "screenshots/screenshot1.png",
+      "screenshots/screenshot2.png",
+      "screenshots/screenshot3.png",
+      "screenshots/screenshot4.png"
+    ],
+    "system_requirements": {
+      "minimum": {
+        "cpu": "64-bit processor",
+        "cpu_cores": 2,
+        "ram": "1 GB",
+        "ram_gb": 1,
+        "gpu": "OpenGL 2.0 GPU",
+        "opengl": "2.0",
+        "storage": "300 MB",
+        "storage_gb": 0.3
+      },
+      "recommended": {
+        "cpu": "64-bit multi-core processor",
+        "cpu_cores": 4,
+        "ram": "4 GB",
+        "ram_gb": 4,
+        "gpu": "OpenGL 3.0+ integrated or dedicated GPU",
+        "opengl": "3.0",
+        "storage": "500 MB",
+        "storage_gb": 0.5
+      }
+    },
+    "keywords": [
+      "civilization",
+      "civ 5",
+      "4x",
+      "turn-based",
+      "strategy",
+      "empire",
+      "multiplayer"
+    ]
+  }
+}
