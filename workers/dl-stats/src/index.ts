@@ -299,7 +299,7 @@ export function cacheControlForPath(pathname: string): string {
   // Detached GPG signatures (.commitmeta) change on signing-key rotation and
   // must never be cached as immutable for a year.
   if (pathname.endsWith(".commitmeta")) {
-    return "public, max-age=300";
+    return "public, max-age=600";
   }
   if (
     pathname.startsWith("/repo/objects/") ||

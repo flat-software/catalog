@@ -90,7 +90,7 @@ test("cacheControlForPath applies immutable vs short TTL policies", () => {
   );
   assert.equal(
     cacheControlForPath("/repo/objects/ab/1234.commitmeta"),
-    "public, max-age=300",
+    "public, max-age=600",
   );
   assert.equal(
     cacheControlForPath("/repo/deltas/ab/xyz/superblock"),

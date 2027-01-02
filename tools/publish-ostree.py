@@ -1453,7 +1453,7 @@ def upload_atomic_sparse_to_r2(
         r2.upload_many(
             new_commitmetas,
             state_repo,
-            cache_control="public, max-age=300",
+            cache_control="public, max-age=600",
             max_workers=32,
         )
 
