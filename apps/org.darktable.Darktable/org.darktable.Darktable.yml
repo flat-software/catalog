@@ -59,8 +59,8 @@ modules:
       - /man
     sources:
       - type: archive
-        url: https://www.lua.org/ftp/lua-5.4.6.tar.gz
-        sha256: 7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88
+        url: https://www.lua.org/ftp/lua-5.4.9.tar.gz
+        sha256: 2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
         x-checker-data:
           type: anitya
           project-id: 1847
@@ -106,8 +106,8 @@ modules:
           version-query: .tag_name | ltrimstr("v")
           url-query: '"https://github.com/lensfun/lensfun/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: file
-        url: https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz
-        sha256: 45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21
+        url: https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
+        sha256: 6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6
         x-checker-data:
           type: pypi
           name: lxml
@@ -117,7 +117,7 @@ modules:
       - type: git
         dest: lensfun-git
         url: https://github.com/lensfun/lensfun.git
-        commit: 25dd15aed13b099d6948fb75e3721e3af7a88606
+        commit: 87f8212fb2378b23f40b02cb9c826894970ebb3a
         x-checker-data:
           type: json
           url: https://api.github.com/repos/lensfun/lensfun/commits/HEAD
@@ -196,8 +196,8 @@ modules:
     buildsystem: cmake-ninja
     sources:
       - type: archive
-        url: https://github.com/PortMidi/portmidi/archive/refs/tags/v2.0.4.tar.gz
-        sha256: 64893e823ae146cabd3ad7f9a9a9c5332746abe7847c557b99b2577afa8a607c
+        url: https://github.com/PortMidi/portmidi/archive/refs/tags/v2.0.7.tar.gz
+        sha256: 43fa65b4ed7ebaa68b0028a538ba8b2ca4dc9b86a7e22ec48842070e010f823f
         x-checker-data:
           type: json
           url: https://api.github.com/repos/PortMidi/portmidi/releases/latest
@@ -263,8 +263,8 @@ modules:
       - -Dtests=false
     sources:
       - type: archive
-        url: https://download.gnome.org/sources/libsoup/2.74/libsoup-2.74.3.tar.xz
-        sha256: e4b77c41cfc4c8c5a035fcdc320c7bc6cfb75ef7c5a034153df1413fa1d92f13
+        url: https://download.gnome.org/sources/libsoup/2.99/libsoup-2.99.9.tar.xz
+        sha256: 20fe3306836fa759a1d2a98942cfc5bdb0e3ce8c2ff103f42834896413e915cc
         x-checker-data:
           type: gnome
           name: libsoup
@@ -347,8 +347,8 @@ modules:
       - /lib/*.so
     sources:
       - type: archive
-        url: https://src.fedoraproject.org/repo/pkgs/gmic/gmic_4.0.3.tar.gz/sha512/98c913e3023789f846caf7a50d239c59358bb01b0e29ec23cac2f7a1ab2148208d769e1abde4cadd696d19170b61f72f1891ac53e8adb567d676fd8e080ff07a/gmic_4.0.3.tar.gz
-        sha256: 40384654ac667c8c5d86543a1b6bf6d239fb9788d76ad671325e63ac36a5f82b
+        url: https://github.com/GreycLab/gmic/releases/download/v.4.1.2/gmic_4.1.2.tar.gz
+        sha256: 9075280d46a768c8416adb5273533e836de6a824d219a32d0bb7f03112c709ee
         x-checker-data:
           type: json
           url: https://api.github.com/repos/GreycLab/gmic/releases/latest
@@ -473,8 +473,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/microsoft/onnxruntime.git
-        tag: v1.27.1
-        commit: df2ba1cf8108aa63627cf4cdf8f807880b938616
+        tag: v1.32.0
+        commit: fab30a46491a40f5e4c968b80e8a59acbbb91b53
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
