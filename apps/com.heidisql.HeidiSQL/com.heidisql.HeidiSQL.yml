@@ -30,8 +30,8 @@ modules:
       - /bin/mariadb_config
     sources:
       - type: archive
-        url: https://archive.mariadb.org/connector-c-3.4.9/mariadb-connector-c-3.4.9-src.tar.gz
-        sha256: a84bba97e59b6a322637a189964d4fd72bd8d92f2d22a9f8d6a5f0657c821e97
+        url: https://archive.mariadb.org/connector-c-3.4.12/mariadb-connector-c-3.4.12-src.tar.gz
+        sha256: 212f15c99175e4b167c765576bec69f893809099957f78fca29b4f1b921c09d7
         x-checker-data:
           type: anitya
           project-id: 16939
@@ -49,8 +49,8 @@ modules:
       - /lib/pkgconfig
     sources:
       - type: archive
-        url: https://ftp.postgresql.org/pub/source/v18.6/postgresql-18.6.tar.bz2
-        sha256: 555610c24d53e4316da5b7d3fc25c279d96856d5e0e23ee308c328c5fa881d9f
+        url: https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.bz2
+        sha256: a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d
         x-checker-data:
           type: json
           url: https://www.postgresql.org/versions.json
@@ -71,8 +71,8 @@ modules:
       - /bin
     sources:
       - type: archive
-        url: https://www.freetds.org/files/stable/freetds-1.5.9.tar.gz
-        sha256: 955738fde3c3aad226a40be94702fbb21f16ab79fccc8b7ebeb954c4b3d0f8d4
+        url: https://www.freetds.org/files/stable/freetds-1.6.7.tar.gz
+        sha256: bff196766bcc5943722df7b0df0b1652b79285b5bdf586548f3999578dc2afd2
         x-checker-data:
           type: anitya
           project-id: 8198
