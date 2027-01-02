@@ -141,8 +141,8 @@ modules:
           version-query: '[.assets[] | .name | capture("^x265_(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
           url-query: '.assets[] | select(.name == "x265_" + $version + ".tar.gz") | .browser_download_url'
       - type: file
-        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.5.5.tar.bz2
-        sha256: afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.6.0.tar.bz2
+        sha256: 5df52713ac44bb3465aa423ff6000974a783ff09d6b0bff4099488ea30bdc061
         dest: download
         dest-filename: dav1d-1.5.5.tar.bz2
         x-checker-data:
@@ -223,8 +223,8 @@ modules:
       - type: file
         only-arches:
           - x86_64
-        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libvpl-2.17.0.tar.gz
-        sha256: 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libvpl-2.18.0.tar.gz
+        sha256: 94c7cec85c81564f5d3c2f0226dfd74c72cdcc35ab881a4b143d27ec6c2028be
         dest: download
         dest-filename: libvpl-2.17.0.tar.gz
         x-checker-data:
@@ -255,8 +255,8 @@ modules:
           version-query: '[.assets[] | .name | capture("^nv-codec-headers-(?<v>[0-9.]+)\\.tar\\.gz$").v] | sort_by(split(".") | map(tonumber)) | last'
           url-query: '.assets[] | select(.name == "nv-codec-headers-" + $version + ".tar.gz") | .browser_download_url'
       - type: file
-        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.4.0_vendor.tar.gz
-        sha256: d3fcafc092c65609bc358f0e763063f4861d2daa7576d3406747a31c46ce729c
+        url: https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.5.0_vendor.tar.gz
+        sha256: 8679ce21282c184cd057dc6c754f89591b9dac3851ac0e652164e35541f4d49c
         dest: download
         dest-filename: dovi_tool-libdovi-3.4.0_vendor.tar.gz
         x-checker-data:
