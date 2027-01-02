@@ -287,7 +287,7 @@ test("worker serves R2 objects with Range support and records non-CI install tel
   req.cf = { asn: 7922, country: "US" };
   const res = await worker.fetch(req, env, ctx);
   assert.equal(res.status, 200);
-  assert.equal(res.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  assert.equal(res.headers.get("cache-control"), "public, max-age=600");
   assert.equal(await res.text(), "0123456789abcdef");
   await Promise.all(pending);
 
