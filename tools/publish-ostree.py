@@ -1379,6 +1379,7 @@ def update_repo_metadata_sparse(
         r for r in (updated_as | sanitized_as) if r.startswith("appstream2/")
     }
     generate_static_deltas_for_refs(state_repo, delta_targets)
+    run(["ostree", f"--repo={state_repo}", "static-delta", "reindex"])
 
     _configure_summary_collection_id(state_repo, collection_id)
 
@@ -1418,21 +1419,22 @@ def upload_atomic_sparse_to_r2(
         f for f in new_files
         if f.startswith("objects/") and f.endswith(".commit")
     ]
-    new_commitmetas = [
+    new_sig_files = [
         f for f in new_files
-        if f.startswith("objects/") and f.endswith(".commitmeta")
+        if (f.startswith("objects/") and f.endswith(".commitmeta"))
+        or (f.startswith("deltas/") and f.endswith("/superblock"))
     ]
-    commit_and_meta_set = set(new_commits) | set(new_commitmetas)
-    new_leaves_and_deltas = [f for f in new_files if f not in commit_and_meta_set]
+    commit_and_sig_set = set(new_commits) | set(new_sig_files)
+    new_leaves_and_deltas = [f for f in new_files if f not in commit_and_sig_set]
 
     print(
-        f"Sparse R2 upload: {len(new_leaves_and_deltas)} new object/delta file(s) + "
-        f"{len(new_commits)} new commit file(s) + {len(new_commitmetas)} commitmeta file(s) "
+        f"Sparse R2 upload: {len(new_leaves_and_deltas)} new object/delta-part file(s) + "
+        f"{len(new_commits)} new commit file(s) + {len(new_sig_files)} commitmeta/superblock file(s) "
         f"(skipping {len(baseline_files)} unchanged baseline file(s)).",
         flush=True,
     )
 
-    # 1a. Leaf/tree objects and new static deltas FIRST
+    # 1a. Leaf/tree objects and new static delta part files FIRST (truly immutable)
     if new_leaves_and_deltas:
         r2.upload_many(
             new_leaves_and_deltas,
@@ -1441,7 +1443,7 @@ def upload_atomic_sparse_to_r2(
             max_workers=32,
         )
 
-    # 1b. Commit objects (immutable) + commitmeta detached GPG signatures (short TTL for key rotation)
+    # 1b. Commit objects (immutable) + commitmeta/superblock files carrying detached GPG signatures (10-min TTL)
     if new_commits:
         r2.upload_many(
             new_commits,
@@ -1449,9 +1451,9 @@ def upload_atomic_sparse_to_r2(
             cache_control="public, max-age=31536000, immutable",
             max_workers=32,
         )
-    if new_commitmetas:
+    if new_sig_files:
         r2.upload_many(
-            new_commitmetas,
+            new_sig_files,
             state_repo,
             cache_control="public, max-age=600",
             max_workers=32,
@@ -2375,8 +2377,77 @@ def main() -> int:
             f"Cleanly re-signed {len(sign_refs)} existing ref(s) "
             f"({len(signed_revs)} unique commit(s)) with {len(gpg_keys)} key(s)."
         )
-        # Force commitmeta files to be re-uploaded in sparse mode after re-signing
-        baseline_files = {f for f in baseline_files if not f.endswith(".commitmeta")}
+        # Update embedded commitmeta inside every live static delta superblock so
+        # static-delta pulls verify against the new GPG keys without regenerating delta parts.
+        deltas_root = args.state_dir / "deltas"
+        updated_superblocks = 0
+        if deltas_root.is_dir():
+            import gi
+            gi.require_version("GLib", "2.0")
+            from gi.repository import GLib
+
+            sb_type = GLib.VariantType.new("(a{sv}tayay(a{sv}aya(ss)sstayay)aya(uayttay)a(yaytt))")
+            cm_type = GLib.VariantType.new("a{sv}")
+            meta_dict_type = GLib.VariantType.new("a{sv}")
+
+            for sb_path in sorted(deltas_root.rglob("superblock")):
+                if not sb_path.is_file():
+                    continue
+                sb_bytes = sb_path.read_bytes()
+                sb = GLib.Variant.new_from_bytes(sb_type, GLib.Bytes.new(sb_bytes), False)
+                if not sb.is_normal_form():
+                    raise RuntimeError(f"Non-normal OSTree static-delta superblock: {sb_path}")
+                to_bytes = bytes(sb.get_child_value(3).get_data_as_bytes().get_data())
+                if len(to_bytes) != 32:
+                    continue
+                to_rev = to_bytes.hex()
+                if to_rev not in signed_revs:
+                    continue
+                cm_path = args.state_dir / object_rel_path(to_rev, "commitmeta")
+                if not cm_path.is_file():
+                    continue
+                cm = GLib.Variant.new_from_bytes(cm_type, GLib.Bytes.new(cm_path.read_bytes()), False)
+                if not cm.is_normal_form():
+                    raise RuntimeError(f"Non-normal OSTree commitmeta: {cm_path}")
+                meta = sb.get_child_value(0)
+                mb = GLib.VariantBuilder.new(meta_dict_type)
+                replaced = False
+                for i in range(meta.n_children()):
+                    entry = meta.get_child_value(i)
+                    k = entry.get_child_value(0).get_string()
+                    if k.endswith("/commitmeta"):
+                        mb.add_value(
+                            GLib.Variant.new_dict_entry(
+                                GLib.Variant.new_string(k),
+                                GLib.Variant.new_variant(cm),
+                            )
+                        )
+                        replaced = True
+                    else:
+                        mb.add_value(entry)
+                if not replaced:
+                    rel_delta = sb_path.parent.relative_to(args.state_dir).as_posix()
+                    mb.add_value(
+                        GLib.Variant.new_dict_entry(
+                            GLib.Variant.new_string(f"{rel_delta}/commitmeta"),
+                            GLib.Variant.new_variant(cm),
+                        )
+                    )
+                tb = GLib.VariantBuilder.new(sb_type)
+                tb.add_value(mb.end())
+                for i in range(1, sb.n_children()):
+                    tb.add_value(sb.get_child_value(i))
+                new_sb = tb.end()
+                if not new_sb.is_normal_form():
+                    raise RuntimeError(f"Rebuilt superblock is non-normal: {sb_path}")
+                sb_path.write_bytes(bytes(new_sb.get_data_as_bytes().get_data()))
+                updated_superblocks += 1
+        print(f"Updated embedded GPG signatures in {updated_superblocks} static-delta superblock(s).")
+        # Force commitmeta and superblock files to be re-uploaded in sparse mode after re-signing
+        baseline_files = {
+            f for f in baseline_files
+            if not f.endswith(".commitmeta") and not f.endswith("/superblock")
+        }
         mutated = True
 
     if args.stream_github_run_id:

@@ -296,9 +296,10 @@ export function parseOstreeTelemetryPath(pathname: string): ParsedTelemetryEvent
 }
 
 export function cacheControlForPath(pathname: string): string {
-  // Detached GPG signatures (.commitmeta) change on signing-key rotation and
-  // must never be cached as immutable for a year.
-  if (pathname.endsWith(".commitmeta")) {
+  // Detached GPG signatures (.commitmeta) and static-delta superblocks (which
+  // embed commitmeta) change on signing-key rotation and must never be cached
+  // as immutable for a year. Bulk delta part chunks (/0, /1, ...) stay immutable.
+  if (pathname.endsWith(".commitmeta") || pathname.endsWith("/superblock")) {
     return "public, max-age=600";
   }
   if (
@@ -1136,10 +1137,11 @@ const worker = {
     }
 
     const edgeCache = getEdgeCache();
-    // Versioned cache key for .commitmeta invalidates pre-rotation immutable entries worldwide.
-    const cacheUrl = url.pathname.endsWith(".commitmeta")
-      ? `${url.origin}${url.pathname}?sigver=2`
-      : `${url.origin}${url.pathname}`;
+    // Versioned cache key for .commitmeta and /superblock invalidates pre-rotation immutable entries worldwide.
+    const cacheUrl =
+      url.pathname.endsWith(".commitmeta") || url.pathname.endsWith("/superblock")
+        ? `${url.origin}${url.pathname}?sigver=2`
+        : `${url.origin}${url.pathname}`;
     const cacheKey = new Request(cacheUrl, { method: "GET" });
 
     if (request.method === "HEAD") {

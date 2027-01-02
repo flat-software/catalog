@@ -94,6 +94,10 @@ test("cacheControlForPath applies immutable vs short TTL policies", () => {
   );
   assert.equal(
     cacheControlForPath("/repo/deltas/ab/xyz/superblock"),
+    "public, max-age=600",
+  );
+  assert.equal(
+    cacheControlForPath("/repo/deltas/ab/xyz/0"),
     "public, max-age=31536000, immutable",
   );
   assert.equal(
