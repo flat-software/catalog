@@ -74,6 +74,7 @@ const Developer = tiwi.p`
 
 const Summary = tiwi.p`
   mt-3
+  min-h-[41px]
   line-clamp-2
   text-[13.5px]
   leading-[1.52]
@@ -102,25 +103,28 @@ const MetaTags = tiwi.div`
 `;
 
 const Tag = tiwi.span`
+  inline-flex
+  h-[20px]
+  items-center
   shrink-0
   whitespace-nowrap
   rounded-[5px]
   bg-black/[0.05]
   px-1.5
-  py-0.5
   text-[11px]
   font-medium
   text-zinc-600
   dark:bg-white/[0.08]
   dark:text-zinc-300
   ${{
-    truncate: `shrink min-w-0 truncate`,
+    truncate: `shrink min-w-0 truncate block leading-[20px]`,
     accent: `bg-emerald-500/[0.11] text-emerald-800 dark:bg-emerald-400/[0.14] dark:text-emerald-300`,
   }}
 `;
 
 const BundleTag = tiwi.span`
   inline-flex
+  h-[20px]
   shrink-0
   whitespace-nowrap
   items-center
@@ -128,7 +132,6 @@ const BundleTag = tiwi.span`
   rounded-[5px]
   bg-indigo-500/[0.11]
   px-1.5
-  py-0.5
   text-[11px]
   font-medium
   text-indigo-700
