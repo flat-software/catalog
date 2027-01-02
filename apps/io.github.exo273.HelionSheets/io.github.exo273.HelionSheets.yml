@@ -25,7 +25,7 @@ modules:
       - |
         python3 - <<'PY'
         from pathlib import Path
-        p = Path("src/i18n.rs")
+        p = Path("apps/sheets/src/i18n.rs")
         src = p.read_text(encoding="utf-8")
         old_cur = (
             "fn current_language() -> &'static str {\n"
@@ -76,7 +76,7 @@ modules:
         src = src.replace(old_cur, new_cur, 1)
         p.write_text(src, encoding="utf-8")
         PY
-      - cargo build --release --locked --offline
+      - cargo build --release --locked --offline -p helion-sheets
       - install -Dm755 target/release/helion-sheets /app/bin/helion-sheets
       - install -Dm644 io.github.exo273.HelionSheets.desktop /app/share/applications/io.github.exo273.HelionSheets.desktop
       - install -Dm644 io.github.exo273.HelionSheets.metainfo.xml /app/share/metainfo/io.github.exo273.HelionSheets.metainfo.xml
@@ -84,13 +84,13 @@ modules:
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionSheets.png
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-sheets/archive/refs/tags/v1.0.0-rc.58.tar.gz
-        sha256: d8e7bfcb30f2a1d0a87353a12a088d14e8c5d2ce1906814fa6c97521c48be553
+        url: https://github.com/exo273/helion-suite/archive/refs/tags/v1.0.0-rc.73.tar.gz
+        sha256: ffd0ce81cb8adc8c8b71db1302e943f75288226b2f52d973f65a56110d9d04fb
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/exo273/helion-sheets/releases
-          version-query: .[0].tag_name | ltrimstr("v")
-          url-query: '"https://github.com/exo273/helion-sheets/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+          url: https://api.github.com/repos/exo273/helion-suite/releases
+          version-query: '[.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name | ltrimstr("v")'
+          url-query: '"https://github.com/exo273/helion-suite/archive/refs/tags/" + ([.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name) + ".tar.gz"'
       - cargo-sources.json
       - type: file
         path: io.github.exo273.HelionSheets.desktop

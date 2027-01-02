@@ -27,7 +27,7 @@ modules:
       - |
         python3 - <<'PY'
         from pathlib import Path
-        p = Path("src/i18n.rs")
+        p = Path("apps/slides/src/i18n.rs")
         src = p.read_text(encoding="utf-8")
         old_def = (
             "impl Default for Preferences {\n"
@@ -107,31 +107,27 @@ modules:
         PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
-      - sed -i 's/println!("cargo:rustc-link-arg=-lGLESv2");/println!("cargo:rustc-link-arg=-lGLESv2"); println!("cargo:rustc-link-arg=-lc");/' build.rs
-      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline
+      - sed -i 's/println!("cargo:rustc-link-arg=-lGLESv2");/println!("cargo:rustc-link-arg=-lGLESv2"); println!("cargo:rustc-link-arg=-lc");/' apps/slides/build.rs
+      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline -p helion-slides
       - install -Dm755 target/release/helion-slides /app/bin/helion-slides
       - install -Dm644 io.github.exo273.HelionSlides.desktop /app/share/applications/io.github.exo273.HelionSlides.desktop
       - install -Dm644 io.github.exo273.HelionSlides.metainfo.xml /app/share/metainfo/io.github.exo273.HelionSlides.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.exo273.HelionSlides.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionSlides.png
       - mkdir -p /app/bin/engines /app/share/helion-slides /app/share/mime/packages
-      - cp -a engines/assets engines/licenses /app/bin/engines/
-      - install -Dm644 assets/Bienvenida.mslide /app/share/helion-slides/Bienvenida.mslide
-      - install -Dm644 assets/Patron.mslide /app/share/helion-slides/Patron.mslide
-      - install -Dm644 assets/Ensayo.mslide /app/share/helion-slides/Ensayo.mslide
-      - install -Dm644 assets/Datos.mslide /app/share/helion-slides/Datos.mslide
-      - install -Dm644 assets/Materiales.mslide /app/share/helion-slides/Materiales.mslide
-      - install -Dm644 assets/LICENSE-python-pptx /app/share/licenses/io.github.exo273.HelionSlides/python-pptx
+      - cp -a apps/slides/engines/assets apps/slides/engines/licenses /app/bin/engines/
+      - for f in apps/slides/assets/*.mslide; do install -Dm644 "$f" "/app/share/helion-slides/$(basename "$f")"; done
+      - install -Dm644 apps/slides/assets/LICENSE-python-pptx /app/share/licenses/io.github.exo273.HelionSlides/python-pptx
       - install -Dm644 io.github.exo273.HelionSlides.xml /app/share/mime/packages/io.github.exo273.HelionSlides.xml
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-slides/archive/refs/tags/v1.0.0-rc.58.tar.gz
-        sha256: e78abe00a901e9322b20153cae860b290043516f40bbaeac3fd9d33548683c4b
+        url: https://github.com/exo273/helion-suite/archive/refs/tags/v1.0.0-rc.73.tar.gz
+        sha256: ffd0ce81cb8adc8c8b71db1302e943f75288226b2f52d973f65a56110d9d04fb
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/exo273/helion-slides/releases
-          version-query: .[0].tag_name | ltrimstr("v")
-          url-query: '"https://github.com/exo273/helion-slides/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+          url: https://api.github.com/repos/exo273/helion-suite/releases
+          version-query: '[.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name | ltrimstr("v")'
+          url-query: '"https://github.com/exo273/helion-suite/archive/refs/tags/" + ([.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name) + ".tar.gz"'
       - cargo-sources.json
       - type: file
         path: io.github.exo273.HelionSlides.desktop

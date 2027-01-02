@@ -26,7 +26,7 @@ modules:
       - |
         python3 - <<'PY'
         from pathlib import Path
-        p = Path("src/i18n.rs")
+        p = Path("apps/notes/src/i18n.rs")
         src = p.read_text(encoding="utf-8")
         old_def = (
             "impl Default for Preferences {\n"
@@ -106,24 +106,24 @@ modules:
         PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
-      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline
+      - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline -p helion-notes
       - install -Dm755 target/release/helion-notes /app/bin/helion-notes
       - install -Dm644 io.github.exo273.HelionNotes.desktop /app/share/applications/io.github.exo273.HelionNotes.desktop
       - install -Dm644 io.github.exo273.HelionNotes.metainfo.xml /app/share/metainfo/io.github.exo273.HelionNotes.metainfo.xml
       - install -Dm644 icons/icon256.png /app/share/icons/hicolor/256x256/apps/io.github.exo273.HelionNotes.png
       - install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/io.github.exo273.HelionNotes.png
       - mkdir -p /app/bin/engines
-      - cp -a engines/assets engines/licenses /app/bin/engines/
-      - install -Dm644 icons/LICENSE-Lucide /app/share/licenses/io.github.exo273.HelionNotes/Lucide
+      - cp -a apps/notes/engines/assets apps/notes/engines/licenses /app/bin/engines/
+      - install -Dm644 apps/notes/icons/LICENSE-Lucide /app/share/licenses/io.github.exo273.HelionNotes/Lucide
     sources:
       - type: archive
-        url: https://github.com/exo273/helion-notes/archive/refs/tags/v1.0.0-rc.58.tar.gz
-        sha256: 53d3cf1d6b1cfc5aaeff873b641c71f1da8d8dfa93246d19d58ecbd3ee1f14c2
+        url: https://github.com/exo273/helion-suite/archive/refs/tags/v1.0.0-rc.73.tar.gz
+        sha256: ffd0ce81cb8adc8c8b71db1302e943f75288226b2f52d973f65a56110d9d04fb
         x-checker-data:
           type: json
-          url: https://api.github.com/repos/exo273/helion-notes/releases
-          version-query: .[0].tag_name | ltrimstr("v")
-          url-query: '"https://github.com/exo273/helion-notes/archive/refs/tags/" + .[0].tag_name + ".tar.gz"'
+          url: https://api.github.com/repos/exo273/helion-suite/releases
+          version-query: '[.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name | ltrimstr("v")'
+          url-query: '"https://github.com/exo273/helion-suite/archive/refs/tags/" + ([.[] | select(.tag_name | test("^v[0-9]"))][0].tag_name) + ".tar.gz"'
       - cargo-sources.json
       - type: file
         path: io.github.exo273.HelionNotes.desktop
