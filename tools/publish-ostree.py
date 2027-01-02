@@ -1416,13 +1416,19 @@ def upload_atomic_sparse_to_r2(
 
     new_commits = [
         f for f in new_files
-        if f.startswith("objects/") and (f.endswith(".commit") or f.endswith(".commitmeta"))
+        if f.startswith("objects/") and f.endswith(".commit")
     ]
-    new_leaves_and_deltas = [f for f in new_files if f not in set(new_commits)]
+    new_commitmetas = [
+        f for f in new_files
+        if f.startswith("objects/") and f.endswith(".commitmeta")
+    ]
+    commit_and_meta_set = set(new_commits) | set(new_commitmetas)
+    new_leaves_and_deltas = [f for f in new_files if f not in commit_and_meta_set]
 
     print(
         f"Sparse R2 upload: {len(new_leaves_and_deltas)} new object/delta file(s) + "
-        f"{len(new_commits)} new commit file(s) (skipping {len(baseline_files)} unchanged baseline file(s)).",
+        f"{len(new_commits)} new commit file(s) + {len(new_commitmetas)} commitmeta file(s) "
+        f"(skipping {len(baseline_files)} unchanged baseline file(s)).",
         flush=True,
     )
 
@@ -1435,12 +1441,19 @@ def upload_atomic_sparse_to_r2(
             max_workers=32,
         )
 
-    # 1b. Commit + commitmeta objects ONLY after 100% of leaf/tree objects are safely on R2
+    # 1b. Commit objects (immutable) + commitmeta detached GPG signatures (short TTL for key rotation)
     if new_commits:
         r2.upload_many(
             new_commits,
             state_repo,
             cache_control="public, max-age=31536000, immutable",
+            max_workers=32,
+        )
+    if new_commitmetas:
+        r2.upload_many(
+            new_commitmetas,
+            state_repo,
+            cache_control="public, max-age=300",
             max_workers=32,
         )
 
@@ -2334,15 +2347,34 @@ def main() -> int:
             print(f"Pruned {len(debug_refs)} .Debug ref(s) from {args.state_dir}.", flush=True)
 
     if args.resign_all:
-        app_refs = [r for r in list_refs(args.state_dir) if r.startswith(("app/", "runtime/"))]
-        for ref in app_refs:
+        sign_refs = [
+            r for r in list_refs(args.state_dir)
+            if r.startswith(("app/", "runtime/", "appstream/", "appstream2/"))
+        ]
+        # Strip existing detached .commitmeta signatures first so zero old-key
+        # signatures remain on any live ref after clean key rotation.
+        signed_revs: set[str] = set()
+        for ref in sign_refs:
+            rev = subprocess.check_output(
+                ["ostree", f"--repo={args.state_dir}", "rev-parse", ref],
+                text=True,
+            ).strip()
+            if rev in signed_revs:
+                continue
+            cm_path = args.state_dir / object_rel_path(rev, "commitmeta")
+            if cm_path.is_file():
+                cm_path.unlink()
             cmd = ["ostree", f"--repo={args.state_dir}", "gpg-sign"]
             if args.gpg_homedir:
                 cmd.append(f"--gpg-homedir={args.gpg_homedir}")
-            cmd.append(ref)
+            cmd.append(rev)
             cmd.extend(gpg_keys)
             run(cmd)
-        print(f"Re-signed {len(app_refs)} existing ref(s) with {len(gpg_keys)} key(s).")
+            signed_revs.add(rev)
+        print(
+            f"Cleanly re-signed {len(sign_refs)} existing ref(s) "
+            f"({len(signed_revs)} unique commit(s)) with {len(gpg_keys)} key(s)."
+        )
         # Force commitmeta files to be re-uploaded in sparse mode after re-signing
         baseline_files = {f for f in baseline_files if not f.endswith(".commitmeta")}
         mutated = True
