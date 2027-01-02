@@ -30,8 +30,8 @@ modules:
       - install -Dm755 pnpm -t "${FLATPAK_DEST}/bin"
     sources:
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
-        sha512: 0dbd93e82b5234ef218c6e8521290e699d8f5bf3a9ca7a17713fa3584878e310e0481b7af2b81b8c621bce35d2289faf1f69a4a14c5a51909c2cbbac055a9e97
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.31.0.tgz
+        sha512: 15b5e3cc5c56c51c66360783e8cebf6081d0b80fb3dff872be53ea0afadf7bc68dd2f7a4bfe414a7b16bbad230a9dda2aa1392b995901c24ee95174257f433ea
         only-arches:
           - x86_64
         x-checker-data:
@@ -40,8 +40,8 @@ modules:
           version-query: .version
           url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
-        sha512: e79362ebecde6e72f6cddbcaab6ded6421166ed3d230a790d4cc09030a83a92fd58c3fd9ea14f40652524c5bc729482b58e0719c7e74d624c8c9080b543f827f
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.31.0.tgz
+        sha512: cec1d7bec4ea30373274e63a0c60f825e36a5890fbe0818f93e5287687d7080a814336b504a9dab66249828af2a8fe8cb299dce3e7087465d2972901e26c1b1e
         only-arches:
           - aarch64
         x-checker-data:
