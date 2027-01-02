@@ -40,8 +40,8 @@ modules:
       - install -Dm644 assets/dictionaries/en_US/README_en_US.txt /app/share/doc/mailcraft/LICENSE-en_US-dictionary.txt
     sources:
       - type: archive
-        url: https://github.com/UCSLabs/mailcraft/archive/refs/tags/v0.19.0.tar.gz
-        sha256: 7e9536a65636131bf72843789ce2c0cb189f1441adf2cbaaea60a28c2d9aaba1
+        url: https://github.com/UCSLabs/mailcraft/archive/refs/tags/v0.20.0.tar.gz
+        sha256: 6db0d48ddf53db28ee011db4b4111ed20145c17c72c874375d53eec91b5a87a4
         x-checker-data:
           type: json
           url: https://api.github.com/repos/UCSLabs/mailcraft/releases/latest
