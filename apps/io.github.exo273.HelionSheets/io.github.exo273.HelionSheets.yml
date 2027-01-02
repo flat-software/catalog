@@ -76,6 +76,45 @@ modules:
         src = src.replace(old_cur, new_cur, 1)
         p.write_text(src, encoding="utf-8")
         PY
+      # Localize default Save As / fallback workbook filename ("Libro")
+      - |
+        python3 - <<'PY'
+        import json
+        from pathlib import Path
+
+        translations = {
+            "en": "Workbook",
+            "fr": "Classeur",
+            "de": "Arbeitsmappe",
+            "it": "Cartella di lavoro",
+            "pt": "Livro",
+            "nl": "Werkmap",
+            "pl": "Skoroszyt",
+            "sv": "Arbetsbok",
+            "cs": "Sešit",
+            "ro": "Registru",
+            "el": "Βιβλίο εργασίας",
+            "uk": "Книга",
+            "ru": "Книга",
+        }
+        for code, word in translations.items():
+            lp = Path(f"apps/sheets/locales/{code}.json")
+            data = json.loads(lp.read_text(encoding="utf-8"))
+            data.setdefault("Libro", word)
+            lp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        p = Path("apps/sheets/src/files.rs")
+        src = p.read_text(encoding="utf-8")
+        old_save = '                .unwrap_or_else(|| "Libro".into());'
+        new_save = '                .unwrap_or_else(|| tr("Libro").into());'
+        assert old_save in src, "Libro default save name target not found in apps/sheets/src/files.rs"
+        src = src.replace(old_save, new_save, 1)
+        old_xlsx = '                        .unwrap_or("Libro.xlsx"),'
+        new_xlsx = '                        .unwrap_or(&format!("{}.xlsx", tr("Libro"))),'
+        assert old_xlsx in src, "Libro.xlsx fallback target not found in apps/sheets/src/files.rs"
+        src = src.replace(old_xlsx, new_xlsx, 1)
+        p.write_text(src, encoding="utf-8")
+        PY
       - cargo build --release --locked --offline -p helion-sheets
       - install -Dm755 target/release/helion-sheets /app/bin/helion-sheets
       - install -Dm644 io.github.exo273.HelionSheets.desktop /app/share/applications/io.github.exo273.HelionSheets.desktop

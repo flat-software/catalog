@@ -122,6 +122,14 @@ modules:
         )
         assert old_write in src, "checked_write() hard_link target not found in apps/docs/src/files.rs"
         src = src.replace(old_write, new_write, 1)
+        old_doc = '                    .unwrap_or("Documento");'
+        new_doc = '                    .unwrap_or(tr("Documento"));'
+        assert old_doc in src, "Documento fallback target not found in apps/docs/src/files.rs"
+        src = src.replace(old_doc, new_doc, 1)
+        old_untitled = '                .unwrap_or("Sin título");'
+        new_untitled = '                .unwrap_or(tr("Sin título"));'
+        assert old_untitled in src, "Sin título fallback target not found in apps/docs/src/files.rs"
+        src = src.replace(old_untitled, new_untitled, 1)
         p.write_text(src, encoding="utf-8")
         PY
       - mkdir -p .flatpak-lib

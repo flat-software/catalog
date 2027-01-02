@@ -104,6 +104,18 @@ modules:
         src = src.replace(old_def, new_def, 1)
         p.write_text(src, encoding="utf-8")
         PY
+      # Localize default SVG diagram export filename ("diagrama.svg")
+      - |
+        python3 - <<'PY'
+        from pathlib import Path
+        p = Path("apps/notes/src/diagram.rs")
+        src = p.read_text(encoding="utf-8")
+        old_diag = '            .initial_name("diagrama.svg")'
+        new_diag = '            .initial_name(format!("{}.svg", tr("Diagrama").to_lowercase()))'
+        assert old_diag in src, "diagrama.svg target not found in apps/notes/src/diagram.rs"
+        src = src.replace(old_diag, new_diag, 1)
+        p.write_text(src, encoding="utf-8")
+        PY
       - mkdir -p .flatpak-lib
       - ln -sf /usr/lib/$(gcc -print-multiarch)/libhunspell-1.7.so .flatpak-lib/libhunspell.so
       - RUSTFLAGS="-L native=$PWD/.flatpak-lib" cargo build --release --locked --offline -p helion-notes
