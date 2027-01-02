@@ -11,6 +11,11 @@
     "Compara un libro con una versión anterior en el panel de revisión"
   ],
   "releases": {
+    "0.1.0-beta.2": [
+      "Se corrigió el respeto a las hojas protegidas para que las celdas bloqueadas no puedan combinarse, modificarse ni perder su formato por error.",
+      "Se mejoró la accesibilidad con anuncios de lector de pantalla para la celda activa, la selección y los estilos de texto, además de navegación por teclado con F6 y Ctrl+Alt+5.",
+      "Se corrigieron la inserción de filas y columnas, las áreas de impresión con varios rangos, las fórmulas GETPIVOTDATA, los menús contextuales recortados y el uso excesivo de memoria en libros OpenDocument grandes."
+    ],
     "0.1.0-beta.1": [
       "Primera versión beta con conservación completa de gráficos al editarlos, barras de error y mejoras importantes de memoria en libros grandes.",
       "• Al editar gráficos existentes ahora se conservan los límites de ejes, etiquetas, fuentes, ajustes 3D y barras de error que no hayas modificado.",

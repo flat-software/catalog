@@ -104,6 +104,41 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2026.53.2" date="2027-01-02">
+      <url type="details">https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.2</url>
+      <description>
+        <ul>
+          <li>Strengthened site isolation so PDFs, local files, and sandboxed pages run in separate processes and cookies are no longer shared across separate sub-sites.</li>
+          <li xml:lang="de">Website-Isolierung verstärkt, sodass PDFs, lokale Dateien und Sandbox-Seiten in eigenen Prozessen laufen und Cookies nicht mehr zwischen getrennten Unterseiten geteilt werden.</li>
+          <li xml:lang="es">Se reforzó el aislamiento de sitios para que los PDF, archivos locales y páginas en entorno aislado se ejecuten en procesos separados y no se compartan cookies entre sitios independientes.</li>
+          <li xml:lang="fr">Renforcement de l'isolation des sites afin que les PDF, fichiers locaux et pages isolées s'exécutent dans des processus distincts sans partage de cookies entre sites séparés.</li>
+          <li xml:lang="ja">サイト分離を強化し、PDF、ローカルファイル、サンドボックス化されたページを別プロセスで実行するとともに、独立した下位サイト間での Cookie 共有を防ぎました。</li>
+          <li xml:lang="ko">PDF, 로컬 파일, 샌드박스 페이지를 별도 프로세스로 분리하고 독립적인 하위 사이트 간 쿠키 공유를 차단해 사이트 격리를 강화했습니다.</li>
+          <li xml:lang="zh-Hans">加强站点隔离，将 PDF、本地文件和沙盒页面置于独立进程运行，并不再在独立子站点之间共享 Cookie。</li>
+          <li>Hardened HTML paste sanitization and fixed a style memory safety bug.</li>
+          <li xml:lang="de">Bereinigung beim Einfügen von HTML gehärtet und einen Speicherfehler bei Elementstilen behoben.</li>
+          <li xml:lang="es">Se reforzó la limpieza al pegar HTML y se corrigió un problema de seguridad de memoria en estilos.</li>
+          <li xml:lang="fr">Durcissement du filtrage lors du collage HTML et correction d'un bug de sécurité mémoire dans la gestion des styles.</li>
+          <li xml:lang="ja">HTML 貼り付け時のサニタイズ処理を強化し、スタイル処理におけるメモリ安全性の不具合を修正しました。</li>
+          <li xml:lang="ko">HTML 붙여넣기 정제 처리를 강화하고 스타일 메모리 안전성 버그를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">加固了粘贴 HTML 时的内容净化逻辑，并修复了一处样式内存安全缺陷。</li>
+          <li>Fixed a Linux camera crash on PipeWire 1.6 and newer, prevented large canvases from crashing the shared graphics process, and resolved tab crashes across cookie banners and dynamic pages.</li>
+          <li xml:lang="de">Kamera-Absturz unter Linux mit PipeWire 1.6 und neuer behoben, Abstürze des gemeinsamen Grafikprozesses bei großen Canvas-Elementen verhindert sowie Tab-Abstürze bei Cookie-Bannern und dynamischen Seiten gelöst.</li>
+          <li xml:lang="es">Se corrigió un cierre de cámara en Linux con PipeWire 1.6 o posterior, se evitó que los lienzos grandes cierren el proceso gráfico compartido y se resolvieron cierres de pestañas en páginas dinámicas.</li>
+          <li xml:lang="fr">Correction d'un plantage caméra sous Linux avec PipeWire 1.6 et versions ultérieures, prévention des plantages du processus graphique sur les grands canevas et résolution de plantages d'onglets.</li>
+          <li xml:lang="ja">PipeWire 1.6 以降の Linux 環境でのカメラクラッシュや大規模キャンバスによる共有グラフィックスプロセスのクラッシュ、Cookie バナー・動的ページでのタブクラッシュを修正しました。</li>
+          <li xml:lang="ko">PipeWire 1.6 이상 Linux 환경의 카메라 충돌, 대형 캔버스로 인한 공유 그래픽 프로세스 충돌, 쿠키 배너 및 동적 페이지의 탭 충돌을 해결했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 PipeWire 1.6 及更新版本 Linux 系统上的摄像头崩溃、大尺寸画布导致共享图形进程崩溃以及 Cookie 横幅和动态页面引发的标签页崩溃。</li>
+          <li>Fixed blank layout boxes in background tabs and improved WebGL 2 shader and GPU reset recovery.</li>
+          <li xml:lang="de">Leere Flächen in Hintergrund-Tabs behoben sowie WebGL-2-Shader und die Wiederherstellung nach GPU-Resets verbessert.</li>
+          <li xml:lang="es">Se corrigieron los recuadros vacíos en pestañas en segundo plano y se mejoró la recuperación de WebGL 2 y reinicios de GPU.</li>
+          <li xml:lang="fr">Correction des zones vides dans les onglets en arrière-plan et amélioration des shaders WebGL 2 ainsi que de la reprise après réinitialisation GPU.</li>
+          <li xml:lang="ja">バックグラウンドタブで空白領域が表示される不具合を修正し、WebGL 2 シェーダーと GPU リセットからの復旧を改善しました。</li>
+          <li xml:lang="ko">백그라운드 탭에서 빈 상자가 표시되던 문제를 수정하고 WebGL 2 셰이더와 GPU 재설정 복구 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复了后台标签页出现空白区块的问题，并改进了 WebGL 2 着色器与 GPU 重置后的恢复能力。</li>
+        </ul>
+      </description>
+    </release>
     <release version="2026.53.1" date="2026-12-31">
       <url type="details">https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.1</url>
       <description>

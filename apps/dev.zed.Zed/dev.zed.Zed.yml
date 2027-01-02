@@ -118,8 +118,8 @@ modules:
         ./bin/patchelf --force-rpath --set-rpath "\$ORIGIN/../libzed:/usr/lib/${MULTIARCH}" /app/libexec/zed-editor
     sources:
       - type: archive
-        url: https://github.com/NixOS/patchelf/releases/download/0.19.0/patchelf-0.19.0-x86_64.tar.gz
-        sha256: a493df96abeecee55d539071e9bace94d32458a3baf54d9495da94f44c647d86
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3-x86_64.tar.gz
+        sha256: 38861b171079e440b25ac86483284f690d0ee7921dba98b0c8fe04a9b0a11667
         strip-components: 0
         only-arches:
           - x86_64
@@ -130,8 +130,8 @@ modules:
           url-query: '.assets[] | select(.name == "patchelf-" + $version + "-x86_64.tar.gz") | .browser_download_url'
 
       - type: archive
-        url: https://github.com/NixOS/patchelf/releases/download/0.19.0/patchelf-0.19.0-aarch64.tar.gz
-        sha256: ef0868f7f6e932c1ba974850ab68e893b3206b581442e734258dea66cbc0ebea
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3-aarch64.tar.gz
+        sha256: 2281dd071995b449b9ce7c53c71d6d56ec3a280ae1cc66b779442abf624f7c10
         strip-components: 0
         only-arches:
           - aarch64

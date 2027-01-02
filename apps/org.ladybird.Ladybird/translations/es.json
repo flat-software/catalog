@@ -10,6 +10,12 @@
     "Ajustes de apariencia con colores de acento, modo oscuro forzado y diseños de pestañas laterales"
   ],
   "releases": {
+    "2026.53.2": [
+      "Se reforzó el aislamiento de sitios para que los PDF, archivos locales y páginas en entorno aislado se ejecuten en procesos separados y no se compartan cookies entre sitios independientes.",
+      "Se reforzó la limpieza al pegar HTML y se corrigió un problema de seguridad de memoria en estilos.",
+      "Se corrigió un cierre de cámara en Linux con PipeWire 1.6 o posterior, se evitó que los lienzos grandes cierren el proceso gráfico compartido y se resolvieron cierres de pestañas en páginas dinámicas.",
+      "Se corrigieron los recuadros vacíos en pestañas en segundo plano y se mejoró la recuperación de WebGL 2 y reinicios de GPU."
+    ],
     "2026.53.1": [
       "Las peticiones de red de las extensiones ahora se aíslan por sitio para que no compartan cookies entre sitios distintos.",
       "Se ha mejorado la fiabilidad de la cámara y la captura de pantalla en Linux y se ha corregido un cierre al cambiar la calidad de vídeo.",

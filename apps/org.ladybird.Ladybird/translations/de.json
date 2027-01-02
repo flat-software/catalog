@@ -10,6 +10,12 @@
     "Darstellungseinstellungen mit Akzentfarben, erzwungenem Dunkelmodus und Tab-Layouts für die Seitenleiste"
   ],
   "releases": {
+    "2026.53.2": [
+      "Website-Isolierung verstärkt, sodass PDFs, lokale Dateien und Sandbox-Seiten in eigenen Prozessen laufen und Cookies nicht mehr zwischen getrennten Unterseiten geteilt werden.",
+      "Bereinigung beim Einfügen von HTML gehärtet und einen Speicherfehler bei Elementstilen behoben.",
+      "Kamera-Absturz unter Linux mit PipeWire 1.6 und neuer behoben, Abstürze des gemeinsamen Grafikprozesses bei großen Canvas-Elementen verhindert sowie Tab-Abstürze bei Cookie-Bannern und dynamischen Seiten gelöst.",
+      "Leere Flächen in Hintergrund-Tabs behoben sowie WebGL-2-Shader und die Wiederherstellung nach GPU-Resets verbessert."
+    ],
     "2026.53.1": [
       "Netzwerkanfragen von Erweiterungen werden jetzt pro Website isoliert, sodass Cookies nicht mehr websiteübergreifend geteilt werden.",
       "Zuverlässigkeit von Kamera- und Bildschirmfreigabe unter Linux verbessert und ein Absturz beim Wechseln der Videoqualität behoben.",

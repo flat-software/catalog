@@ -65,8 +65,8 @@ modules:
           tag-query: '"proton-authenticator@" + (.Releases | map(select(.CategoryName == "Stable")) | .[0].Version)'
 
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
-        sha256: d87a4f26827e8fb8e7f3f32ce67817980b0881ae716ccc94820e65ed7c46669b
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.31.0.tgz
+        sha256: 00ba7af7b68c4d5ad38960cfd746c41b543991542e1c3462a0fc83e0aefd926a
         dest: pnpm-exe
         only-arches:
           - x86_64
@@ -77,8 +77,8 @@ modules:
           url-query: '"https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-" + $version + ".tgz"'
 
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
-        sha256: 5af93b74d5cfbb4c8ce24de398f3bff6b24471322a547a9c2ad8380108c6e914
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.31.0.tgz
+        sha256: 3e3801d54c2b399160a7c10ebdcaccc5d7ed2a4ccd97140b2546d1ed48285a73
         dest: pnpm-exe
         only-arches:
           - aarch64

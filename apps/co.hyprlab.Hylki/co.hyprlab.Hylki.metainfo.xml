@@ -88,6 +88,34 @@
     <internet>always</internet>
   </requires>
   <releases>
+    <release version="2.4.1" date="2027-01-01">
+      <url type="details">https://github.com/hyprlab/hylki/releases/tag/v2.4.1</url>
+      <description>
+        <ul>
+          <li>Fixed Move To and drag-and-drop moving the wrong messages, including after creating or renaming folders.</li>
+          <li xml:lang="de">Fehler behoben, bei dem Verschieben und Drag-and-Drop falsche Nachrichten bewegten, auch nach dem Erstellen oder Umbenennen von Ordnern.</li>
+          <li xml:lang="es">Se corrigió un error por el que Mover a y arrastrar y soltar movían correos equivocados, incluso tras crear o renombrar carpetas.</li>
+          <li xml:lang="fr">Correction d'un bug où Déplacer vers et le glisser-déposer déplaçaient les mauvais messages, y compris après la création ou le renommage d'un dossier.</li>
+          <li xml:lang="ja">フォルダーの作成や名前変更後を含め、移動メニューやドラッグ＆ドロップで選択外のメールが移動される不具合を修正しました。</li>
+          <li xml:lang="ko">폴더를 만들거나 이름을 바꾼 뒤를 포함해 이동 및 드래그 앤 드롭 시 다른 메일이 이동되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了创建或重命名文件夹后使用移动到或拖放操作时会误移动其他邮件的问题。</li>
+          <li>Fixed undo, open windows, and in-progress moves acting on the wrong account after removing an account.</li>
+          <li xml:lang="de">Fehler behoben, bei dem Rückgängig, offene Fenster und laufende Verschiebungen nach dem Entfernen eines Kontos ein anderes Konto betrafen.</li>
+          <li xml:lang="es">Se corrigió que deshacer, las ventanas abiertas y los movimientos en curso afectaran a otra cuenta tras eliminar una cuenta.</li>
+          <li xml:lang="fr">Correction d'un problème où Annuler, les fenêtres ouvertes et les déplacements en cours agissaient sur un autre compte après la suppression d'un compte.</li>
+          <li xml:lang="ja">アカウント削除後に元に戻す操作、開いているウィンドウ、実行中の移動が別アカウントに作用する不具合を修正しました。</li>
+          <li xml:lang="ko">계정을 삭제한 뒤 실행 취소, 열린 창, 진행 중인 이동 작업이 다른 계정에 적용되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了移除账户后撤销操作、已打开窗口和进行中的移动会作用于其他账户的问题。</li>
+          <li>Fixed typing inside a new message accidentally archiving or deleting mail.</li>
+          <li xml:lang="de">Fehler behoben, bei dem das Tippen in einer neuen Nachricht versehentlich E-Mails archivierte oder löschte.</li>
+          <li xml:lang="es">Se corrigió un fallo por el que escribir en un mensaje nuevo archivaba o eliminaba correos por error.</li>
+          <li xml:lang="fr">Correction d'un bug où la saisie dans un nouveau message archivait ou supprimait des e-mails par erreur.</li>
+          <li xml:lang="ja">新規メッセージ作成中の文字入力でメールが誤ってアーカイブまたは削除される不具合を修正しました。</li>
+          <li xml:lang="ko">새 메시지를 작성하며 입력할 때 메일이 실수로 보관되거나 삭제되던 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了撰写新邮件时打字会误将邮件归档或删除的问题。</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.4.0" date="2026-12-31">
       <url type="details">https://github.com/hyprlab/hylki/releases/tag/v2.4.0</url>
       <description>

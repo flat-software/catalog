@@ -2,15 +2,15 @@
     {
         "type": "git",
         "url": "https://github.com/frandavid100/deckcraft",
-        "commit": "aaa3dc615998952b2750741f703b0b0e7c019c38",
-        "dest": "flatpak-cargo/git/deckcraft-aaa3dc6",
+        "commit": "2c52a5f06450ad960737c22f42efe4bdae552454",
+        "dest": "flatpak-cargo/git/deckcraft-2c52a5f",
         "disable-submodules": true
     },
     {
         "type": "git",
         "url": "https://github.com/frandavid100/posy-ui",
-        "commit": "8d4b6f1527960654a2c73c596c71b4a64ef3c156",
-        "dest": "flatpak-cargo/git/posy-ui-8d4b6f1",
+        "commit": "32a0adce827bdc5d7a1fe61aa94c3f06697ba36b",
+        "dest": "flatpak-cargo/git/posy-ui-32a0adc",
         "disable-submodules": true
     },
     {
@@ -5278,12 +5278,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/anim\" \"cargo/vendor/deckcraft-anim\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/anim\" \"cargo/vendor/deckcraft-anim\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-anim\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft slide show timing: animation sequences, per-shape animation state over time, and transition frame layouts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\n",
+        "contents": "[package]\nname = \"deckcraft-anim\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft slide show timing: animation sequences, per-shape animation state over time, and transition frame layouts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\n",
         "dest": "cargo/vendor/deckcraft-anim",
         "dest-filename": "Cargo.toml"
     },
@@ -5296,7 +5296,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/color\" \"cargo/vendor/deckcraft-color\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/color\" \"cargo/vendor/deckcraft-color\""
         ]
     },
     {
@@ -5314,12 +5314,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/engine\" \"cargo/vendor/deckcraft-engine\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/engine\" \"cargo/vendor/deckcraft-engine\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-engine\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft engine: sessions, undo history, selection, the command registry every frontend dispatches through, and pointer tools\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-mime = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-render = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-pdf = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-format = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-pptx = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-ppt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-media = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\ni_overlay = \"9\"\nthiserror = \"2\"\nlog = \"0.4\"\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\nchrono = { version = \"0.4\", default-features = false, features = [\"std\"] }\nunicode-properties = { version = \"0.1\", features = [\"general-category\"] }\n\n[target.\"cfg(target_arch = \\\"wasm32\\\")\".dependencies]\njs-sys = \"0.3\"\n",
+        "contents": "[package]\nname = \"deckcraft-engine\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft engine: sessions, undo history, selection, the command registry every frontend dispatches through, and pointer tools\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-mime = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-render = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-pdf = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-format = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-pptx = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-ppt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-media = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\ni_overlay = \"9\"\nthiserror = \"2\"\nlog = \"0.4\"\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\nchrono = { version = \"0.4\", default-features = false, features = [\"std\"] }\nunicode-properties = { version = \"0.1\", features = [\"general-category\"] }\n\n[target.\"cfg(target_arch = \\\"wasm32\\\")\".dependencies]\njs-sys = \"0.3\"\n",
         "dest": "cargo/vendor/deckcraft-engine",
         "dest-filename": "Cargo.toml"
     },
@@ -5332,7 +5332,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/fonts\" \"cargo/vendor/deckcraft-fonts\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/fonts\" \"cargo/vendor/deckcraft-fonts\""
         ]
     },
     {
@@ -5350,12 +5350,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/format\" \"cargo/vendor/deckcraft-format\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/format\" \"cargo/vendor/deckcraft-format\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-format\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft native file format (.deckcraft: zip of a JSON manifest plus media) and outline text import/export\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-deckcraft-format = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ncraft-rtf = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\n",
+        "contents": "[package]\nname = \"deckcraft-format\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft native file format (.deckcraft: zip of a JSON manifest plus media) and outline text import/export\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-deckcraft-format = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ncraft-rtf = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\n",
         "dest": "cargo/vendor/deckcraft-format",
         "dest-filename": "Cargo.toml"
     },
@@ -5368,7 +5368,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/geom\" \"cargo/vendor/deckcraft-geom\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/geom\" \"cargo/vendor/deckcraft-geom\""
         ]
     },
     {
@@ -5386,7 +5386,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/media\" \"cargo/vendor/deckcraft-media\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/media\" \"cargo/vendor/deckcraft-media\""
         ]
     },
     {
@@ -5404,12 +5404,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/model\" \"cargo/vendor/deckcraft-model\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/model\" \"cargo/vendor/deckcraft-model\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-model\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft document model: presentations, masters, layouts, slides, shapes, text, themes, transitions, animations\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nthiserror = \"2\"\nunicode-segmentation = \"1\"\n",
+        "contents": "[package]\nname = \"deckcraft-model\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft document model: presentations, masters, layouts, slides, shapes, text, themes, transitions, animations\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nthiserror = \"2\"\nunicode-segmentation = \"1\"\n",
         "dest": "cargo/vendor/deckcraft-model",
         "dest-filename": "Cargo.toml"
     },
@@ -5422,12 +5422,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/pdf\" \"cargo/vendor/deckcraft-pdf\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/pdf\" \"cargo/vendor/deckcraft-pdf\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-pdf\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft PDF export (craft-pdf/Krilla): slides, notes pages and handouts with a selectable text layer, links and bookmarks\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-render = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ncraft-pdf = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\", default-features = false, features = [\"write\", \"write-simple-text\"] }\nkurbo = { version = \"0.13\", features = [\"serde\"] }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nthiserror = \"2\"\nlog = \"0.4\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nkrilla = { version = \"=0.8.2\", default-features = false, features = [\"rayon\"] }\n",
+        "contents": "[package]\nname = \"deckcraft-pdf\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft PDF export (craft-pdf/Krilla): slides, notes pages and handouts with a selectable text layer, links and bookmarks\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-render = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ncraft-pdf = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\", default-features = false, features = [\"write\", \"write-simple-text\"] }\nkurbo = { version = \"0.13\", features = [\"serde\"] }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nthiserror = \"2\"\nlog = \"0.4\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nkrilla = { version = \"=0.8.2\", default-features = false, features = [\"rayon\"] }\n",
         "dest": "cargo/vendor/deckcraft-pdf",
         "dest-filename": "Cargo.toml"
     },
@@ -5440,12 +5440,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/ppt\" \"cargo/vendor/deckcraft-ppt\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/ppt\" \"cargo/vendor/deckcraft-ppt\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-ppt\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft legacy PowerPoint 97-2003 (.ppt/.pot/.pps) import, written from the public [MS-PPT], [MS-ODRAW] and [MS-CFB] Open Specifications\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nminiz_oxide = { version = \"0.9\", default-features = false, features = [\"with-alloc\"] }\nthiserror = \"2\"\nlog = \"0.4\"\n",
+        "contents": "[package]\nname = \"deckcraft-ppt\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft legacy PowerPoint 97-2003 (.ppt/.pot/.pps) import, written from the public [MS-PPT], [MS-ODRAW] and [MS-CFB] Open Specifications\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nminiz_oxide = { version = \"0.9\", default-features = false, features = [\"with-alloc\"] }\nthiserror = \"2\"\nlog = \"0.4\"\n",
         "dest": "cargo/vendor/deckcraft-ppt",
         "dest-filename": "Cargo.toml"
     },
@@ -5458,12 +5458,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/pptx\" \"cargo/vendor/deckcraft-pptx\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/pptx\" \"cargo/vendor/deckcraft-pptx\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-pptx\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft PPTX: Office Open XML (PresentationML/DrawingML) import and export, written from the public ECMA-376 standard\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-audio = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\", default-features = false, features = [\"opus-decode\", \"flac-decode\"] }\ncraft-pptx = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-opc = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-xml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-cfb = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nthiserror = \"2\"\n",
+        "contents": "[package]\nname = \"deckcraft-pptx\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft PPTX: Office Open XML (PresentationML/DrawingML) import and export, written from the public ECMA-376 standard\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft-audio = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\", default-features = false, features = [\"opus-decode\", \"flac-decode\"] }\ncraft-pptx = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-opc = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-xml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-cfb = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nthiserror = \"2\"\n",
         "dest": "cargo/vendor/deckcraft-pptx",
         "dest-filename": "Cargo.toml"
     },
@@ -5476,12 +5476,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/render\" \"cargo/vendor/deckcraft-render\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/render\" \"cargo/vendor/deckcraft-render\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-render\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft renderer: slides, layouts and masters to pixels (vello_cpu): fills, outlines, effects, pictures, text, tables, charts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-anim = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nvello_cpu = \"0.2\"\nvello_common = { version = \"0.2\", default-features = false }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\npng = \"0.18\"\nlog = \"0.4\"\nkurbo = { version = \"0.13\", features = [\"serde\"] }\nskrifa = \"0.47\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nvello_cpu = { version = \"0.2\", features = [\"multithreading\"] }\n",
+        "contents": "[package]\nname = \"deckcraft-render\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft renderer: slides, layouts and masters to pixels (vello_cpu): fills, outlines, effects, pictures, text, tables, charts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"=0.1.0\" }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-anim = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-text = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nvello_cpu = \"0.2\"\nvello_common = { version = \"0.2\", default-features = false }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\npng = \"0.18\"\nlog = \"0.4\"\nkurbo = { version = \"0.13\", features = [\"serde\"] }\nskrifa = \"0.47\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nvello_cpu = { version = \"0.2\", features = [\"multithreading\"] }\n",
         "dest": "cargo/vendor/deckcraft-render",
         "dest-filename": "Cargo.toml"
     },
@@ -5494,12 +5494,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-aaa3dc6/crates/text\" \"cargo/vendor/deckcraft-text\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/deckcraft-2c52a5f/crates/text\" \"cargo/vendor/deckcraft-text\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"deckcraft-text\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft text layout: runs to shaped glyph lines with bullets, indents, spacing, alignment, anchoring, autofit and caret hit testing\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\", features = [\"text\"] }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\" }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\nunicode-linebreak = \"0.1\"\nunicode-segmentation = \"1\"\nunicode-bidi = \"0.3\"\nchrono = { version = \"0.4\", default-features = false, features = [\"std\"] }\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nchrono = { version = \"0.4\", default-features = false, features = [\"std\", \"clock\"] }\n",
+        "contents": "[package]\nname = \"deckcraft-text\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"DeckCraft text layout: runs to shaped glyph lines with bullets, indents, spacing, alignment, anchoring, autofit and caret hit testing\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\ntype_complexity = \"allow\"\nself_named_constructors = \"allow\"\nlarge_enum_variant = \"allow\"\nresult_large_err = \"allow\"\n\n[dependencies]\ncraft = { git = \"https://github.com/storytold/craft-libs\", rev = \"c7f3ca30aba60683533097983e3a3a18eace6348\", version = \"0.1.0\", features = [\"text\"] }\ndeckcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-geom = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-color = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\ndeckcraft-fonts = { version = \"0.20.0\", git = \"https://github.com/frandavid100/deckcraft\", rev = \"2c52a5f06450ad960737c22f42efe4bdae552454\" }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\", \"webp\", \"gif\", \"tiff\", \"bmp\"] }\nunicode-linebreak = \"0.1\"\nunicode-segmentation = \"1\"\nunicode-bidi = \"0.3\"\nchrono = { version = \"0.4\", default-features = false, features = [\"std\"] }\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\nchrono = { version = \"0.4\", default-features = false, features = [\"std\", \"clock\"] }\n",
         "dest": "cargo/vendor/deckcraft-text",
         "dest-filename": "Cargo.toml"
     },
@@ -5530,12 +5530,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/posy-ui-8d4b6f1/.\" \"cargo/vendor/posy-ui\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/posy-ui-32a0adc/.\" \"cargo/vendor/posy-ui\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"posy-ui\"\nversion = \"0.1.0\"\nedition = \"2024\"\nrust-version = \"1.95\"\nlicense = \"GPL-3.0-or-later\"\npublish = false\ndescription = \"Piezas de interfaz comunes a Leaf, Stem y Petal\"\n\n[features]\nai = [\"dep:posy-ai\", \"dep:futures-channel\", \"dep:futures-util\"]\n\n[dependencies]\nposy-ai = { optional = true, version = \"0.1.0\", git = \"https://github.com/frandavid100/posy-ui\", rev = \"8d4b6f1527960654a2c73c596c71b4a64ef3c156\" }\nfutures-channel = { version = \"0.3\", optional = true }\nfutures-util = { version = \"0.3\", default-features = false, optional = true }\nadw = { package = \"libadwaita\", version = \"0.8\", features = [\"v1_5\"] }\ngtk = { package = \"gtk4\", version = \"0.10\", features = [\"v4_14\"] }\n\n[target.\"cfg(target_os = \\\"macos\\\")\".dependencies]\nobjc2 = \"0.6\"\nobjc2-foundation = { version = \"0.3\", default-features = false, features = [\"std\", \"NSBundle\", \"NSString\", \"NSDictionary\"] }\n\n[[test]]\nname = \"conversation\"\nrequired-features = [\"ai\"]\n\n[[test]]\nname = \"assistant_settings\"\nrequired-features = [\"ai\"]\n",
+        "contents": "[package]\nname = \"posy-ui\"\nversion = \"0.1.0\"\nedition = \"2024\"\nrust-version = \"1.95\"\nlicense = \"GPL-3.0-or-later\"\npublish = false\ndescription = \"Piezas de interfaz comunes a Leaf, Stem y Petal\"\n\n[features]\nai = [\"dep:posy-ai\", \"dep:futures-channel\", \"dep:futures-util\"]\n\n[dependencies]\nposy-ai = { optional = true, version = \"0.1.0\", git = \"https://github.com/frandavid100/posy-ui\", rev = \"32a0adce827bdc5d7a1fe61aa94c3f06697ba36b\" }\nfutures-channel = { version = \"0.3\", optional = true }\nfutures-util = { version = \"0.3\", default-features = false, optional = true }\nadw = { package = \"libadwaita\", version = \"0.8\", features = [\"v1_5\"] }\ngtk = { package = \"gtk4\", version = \"0.10\", features = [\"v4_14\"] }\n\n[target.\"cfg(target_os = \\\"macos\\\")\".dependencies]\nobjc2 = \"0.6\"\nobjc2-foundation = { version = \"0.3\", default-features = false, features = [\"std\", \"NSBundle\", \"NSString\", \"NSDictionary\"] }\n\n[[test]]\nname = \"conversation\"\nrequired-features = [\"ai\"]\n\n[[test]]\nname = \"assistant_settings\"\nrequired-features = [\"ai\"]\n",
         "dest": "cargo/vendor/posy-ui",
         "dest-filename": "Cargo.toml"
     },
@@ -5547,7 +5547,7 @@
     },
     {
         "type": "inline",
-        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/deckcraft\"]\ngit = \"https://github.com/frandavid100/deckcraft\"\nrev = \"aaa3dc615998952b2750741f703b0b0e7c019c38\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/posy-ui\"]\ngit = \"https://github.com/frandavid100/posy-ui\"\nrev = \"8d4b6f1527960654a2c73c596c71b4a64ef3c156\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/storytold/craft-libs\"]\ngit = \"https://github.com/storytold/craft-libs\"\nrev = \"c7f3ca30aba60683533097983e3a3a18eace6348\"\nreplace-with = \"vendored-sources\"\n",
+        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/deckcraft\"]\ngit = \"https://github.com/frandavid100/deckcraft\"\nrev = \"2c52a5f06450ad960737c22f42efe4bdae552454\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/posy-ui\"]\ngit = \"https://github.com/frandavid100/posy-ui\"\nrev = \"32a0adce827bdc5d7a1fe61aa94c3f06697ba36b\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/storytold/craft-libs\"]\ngit = \"https://github.com/storytold/craft-libs\"\nrev = \"c7f3ca30aba60683533097983e3a3a18eace6348\"\nreplace-with = \"vendored-sources\"\n",
         "dest": "cargo",
         "dest-filename": "config"
     }

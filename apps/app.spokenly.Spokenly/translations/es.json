@@ -10,6 +10,11 @@
     "Elige modelos locales de dictado rápidos y privados como Cohere Transcribe y NVIDIA Parakeet"
   ],
   "releases": {
+    "1.5.27": [
+      "Se corrigieron los atajos globales de dictado al usar herramientas de reasignación de teclas como kanata y Toshy.",
+      "Se añadió el modo rápido para Claude al usar tu propia clave API de Anthropic.",
+      "Los dictados fallidos ahora aparecen marcados como errores en el historial y la voz suave se distingue mejor en la onda de audio."
+    ],
     "1.5.25": [
       "• Se corrigió el pegado de texto dictado en Brave y otros navegadores basados en Chromium bajo Wayland.",
       "• Se corrigió el recorte del panel flotante de grabación al usar tamaños grandes de texto del sistema."

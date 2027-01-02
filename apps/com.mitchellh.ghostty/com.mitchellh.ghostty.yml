@@ -43,8 +43,8 @@ modules:
       - chmod a+x /app/zig/zig
     sources:
       - type: archive
-        url: https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz
-        sha256: 1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026
+        url: https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
+        sha256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
         only-arches:
           - x86_64
         x-checker-data:
@@ -53,8 +53,8 @@ modules:
           version-query: 'keys | map(select(test("^0\\.17\\.[0-9]+$"))) | sort_by(split(".") | map(tonumber)) | last'
           url-query: '.[$version]."x86_64-linux".tarball'
       - type: archive
-        url: https://ziglang.org/download/0.17.0/zig-aarch64-linux-0.17.0.tar.xz
-        sha256: 9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8
+        url: https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz
+        sha256: a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
         only-arches:
           - aarch64
         x-checker-data:
@@ -76,8 +76,8 @@ modules:
     buildsystem: meson
     sources:
       - type: archive
-        url: https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/v1.1.0.tar.gz
-        sha256: 98284281260a5eef5b4f63a55f16c4bf6a788a1020a6db037ecb0f71fa336988
+        url: https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/v1.3.0.tar.gz
+        sha256: 1ebb01ab14e98afd1727f68f64981c37bd23305b1f131f5667c02b94cf593192
         x-checker-data:
           type: json
           url: https://api.github.com/repos/wmww/gtk4-layer-shell/releases/latest
@@ -92,8 +92,8 @@ modules:
       - install -Dm755 bin/pandoc /app/bin/pandoc
     sources:
       - type: archive
-        url: https://github.com/jgm/pandoc/releases/download/3.6.3/pandoc-3.6.3-linux-amd64.tar.gz
-        sha256: d04c95c138202f87d6b00ac19aa3dd874c681f60a9feb3b55c74f764d6d1a17d
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
+        sha256: b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac
         only-arches:
           - x86_64
         x-checker-data:
@@ -102,8 +102,8 @@ modules:
           version-query: .tag_name
           url-query: '.assets[] | select(.name == "pandoc-" + $version + "-linux-amd64.tar.gz") | .browser_download_url'
       - type: archive
-        url: https://github.com/jgm/pandoc/releases/download/3.6.3/pandoc-3.6.3-linux-arm64.tar.gz
-        sha256: 4e774cb1bdb6e56bc55b8eb79200bd9aa6a39905a04ecda7267f5149116f0881
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz
+        sha256: 715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052
         only-arches:
           - aarch64
         x-checker-data:

@@ -2,8 +2,8 @@
     {
         "type": "git",
         "url": "https://github.com/frandavid100/gridcraft",
-        "commit": "30c42bcf42431f0cfe19056192a77a45b7b1e597",
-        "dest": "flatpak-cargo/git/gridcraft-30c42bc",
+        "commit": "514de80ead6b0d65225d089a549be896d3bae224",
+        "dest": "flatpak-cargo/git/gridcraft-514de80",
         "disable-submodules": true
     },
     {
@@ -16,8 +16,8 @@
     {
         "type": "git",
         "url": "https://github.com/frandavid100/posy-ui",
-        "commit": "433d032c6cadad2d9109e0008d9ee0625c95102e",
-        "dest": "flatpak-cargo/git/posy-ui-433d032",
+        "commit": "0c4d37861f36601bfd601474bc33f8776d4e2b29",
+        "dest": "flatpak-cargo/git/posy-ui-0c4d378",
         "disable-submodules": true
     },
     {
@@ -4114,12 +4114,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/calc\" \"cargo/vendor/gridcraft-calc\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/calc\" \"cargo/vendor/gridcraft-calc\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-calc\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft calculation engine: dependency graph, recalculation, evaluator, dynamic arrays\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-functions = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nlog = { version = \"0.4\" }\n",
+        "contents": "[package]\nname = \"gridcraft-calc\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft calculation engine: dependency graph, recalculation, evaluator, dynamic arrays\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-functions = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nlog = { version = \"0.4\" }\n",
         "dest": "cargo/vendor/gridcraft-calc",
         "dest-filename": "Cargo.toml"
     },
@@ -4132,12 +4132,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/chart\" \"cargo/vendor/gridcraft-chart\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/chart\" \"cargo/vendor/gridcraft-chart\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-chart\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft charts: data resolution, layout into toolkit-free primitives, sparklines and a small rasteriser\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-calc = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\n",
+        "contents": "[package]\nname = \"gridcraft-chart\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft charts: data resolution, layout into toolkit-free primitives, sparklines and a small rasteriser\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-calc = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\n",
         "dest": "cargo/vendor/gridcraft-chart",
         "dest-filename": "Cargo.toml"
     },
@@ -4150,7 +4150,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/core\" \"cargo/vendor/gridcraft-core\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/core\" \"cargo/vendor/gridcraft-core\""
         ]
     },
     {
@@ -4168,12 +4168,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/engine\" \"cargo/vendor/gridcraft-engine\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/engine\" \"cargo/vendor/gridcraft-engine\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-engine\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft engine: sessions, commands, history, clipboard, fill, sort, filter\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-functions = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-calc = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nweb-time = { version = \"1.1.0\" }\nthiserror = { version = \"2\" }\nlog = { version = \"0.4\" }\ngridcraft-xlsx = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ncraft-csv = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-html = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nencoding_rs = { version = \"0.8\" }\ncraft-pages = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-gridcraft-format = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ngridcraft-chart = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-pdf = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\"] }\nunicode-segmentation = \"=1.13.3\"\nurl = \"2.5\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\ncap-std = \"4.0.3\"\ngetrandom = \"0.4\"\n",
+        "contents": "[package]\nname = \"gridcraft-engine\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft engine: sessions, commands, history, clipboard, fill, sort, filter\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-numfmt = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-functions = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-calc = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nweb-time = { version = \"1.1.0\" }\nthiserror = { version = \"2\" }\nlog = { version = \"0.4\" }\ngridcraft-xlsx = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ncraft-csv = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-html = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nencoding_rs = { version = \"0.8\" }\ncraft-pages = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-gridcraft-format = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ngridcraft-chart = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-pdf = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nimage = { version = \"0.25\", default-features = false, features = [\"png\", \"jpeg\"] }\nunicode-segmentation = \"=1.13.3\"\nurl = \"2.5\"\n\n[target.\"cfg(not(target_arch = \\\"wasm32\\\"))\".dependencies]\ncap-std = \"4.0.3\"\ngetrandom = \"0.4\"\n",
         "dest": "cargo/vendor/gridcraft-engine",
         "dest-filename": "Cargo.toml"
     },
@@ -4186,12 +4186,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/formula\" \"cargo/vendor/gridcraft-formula\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/formula\" \"cargo/vendor/gridcraft-formula\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-formula\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft formula language: lexer, parser, printer and reference adjustment\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nthiserror = { version = \"2\" }\nunicode-general-category = \"1.1\"\n",
+        "contents": "[package]\nname = \"gridcraft-formula\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft formula language: lexer, parser, printer and reference adjustment\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nthiserror = { version = \"2\" }\nunicode-general-category = \"1.1\"\n",
         "dest": "cargo/vendor/gridcraft-formula",
         "dest-filename": "Cargo.toml"
     },
@@ -4204,12 +4204,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/functions\" \"cargo/vendor/gridcraft-functions\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/functions\" \"cargo/vendor/gridcraft-functions\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-functions\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft worksheet function library: math, statistics, text, dates, lookup, financial, engineering\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nregex = { version = \"1\", default-features = false, features = [\"std\", \"unicode\", \"perf\"] }\n",
+        "contents": "[package]\nname = \"gridcraft-functions\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft worksheet function library: math, statistics, text, dates, lookup, financial, engineering\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nregex = { version = \"1\", default-features = false, features = [\"std\", \"unicode\", \"perf\"] }\n",
         "dest": "cargo/vendor/gridcraft-functions",
         "dest-filename": "Cargo.toml"
     },
@@ -4222,7 +4222,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/math\" \"cargo/vendor/gridcraft-math\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/math\" \"cargo/vendor/gridcraft-math\""
         ]
     },
     {
@@ -4240,12 +4240,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/model\" \"cargo/vendor/gridcraft-model\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/model\" \"cargo/vendor/gridcraft-model\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-model\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft document model: workbooks, sheets, cells, styles, tables, charts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[features]\ntest-support = []\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nsha1 = { version = \"0.11\", default-features = false }\nsha2 = { version = \"0.11\", default-features = false }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nthiserror = { version = \"2\" }\n",
+        "contents": "[package]\nname = \"gridcraft-model\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft document model: workbooks, sheets, cells, styles, tables, charts\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[features]\ntest-support = []\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nsha1 = { version = \"0.11\", default-features = false }\nsha2 = { version = \"0.11\", default-features = false }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\nserde = { version = \"1\", features = [\"derive\", \"rc\"] }\nserde_json = { version = \"1\", features = [\"float_roundtrip\"] }\nthiserror = { version = \"2\" }\n",
         "dest": "cargo/vendor/gridcraft-model",
         "dest-filename": "Cargo.toml"
     },
@@ -4258,12 +4258,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/numfmt\" \"cargo/vendor/gridcraft-numfmt\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/numfmt\" \"cargo/vendor/gridcraft-numfmt\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-numfmt\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft number formats: Excel format codes, General display, TEXT()\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\n",
+        "contents": "[package]\nname = \"gridcraft-numfmt\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft number formats: Excel format codes, General display, TEXT()\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\n",
         "dest": "cargo/vendor/gridcraft-numfmt",
         "dest-filename": "Cargo.toml"
     },
@@ -4276,7 +4276,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/pdf\" \"cargo/vendor/gridcraft-pdf\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/pdf\" \"cargo/vendor/gridcraft-pdf\""
         ]
     },
     {
@@ -4294,12 +4294,12 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-30c42bc/crates/xlsx\" \"cargo/vendor/gridcraft-xlsx\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/gridcraft-514de80/crates/xlsx\" \"cargo/vendor/gridcraft-xlsx\""
         ]
     },
     {
         "type": "inline",
-        "contents": "[package]\nname = \"gridcraft-xlsx\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft file formats: XLSX (SpreadsheetML) and CSV import/export\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[features]\ntest-support = []\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\" }\ncraft-cfb = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-csv = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nkurbo = { version = \"0.13\" }\ncraft-math = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-odf = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-ods = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-offcrypto = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-opc = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xls = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xml = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xlsx = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nthiserror = { version = \"2\" }\nquick-xml = { version = \"0.42\" }\nzip = { version = \"9.8.2\", default-features = false, features = [\"deflate\"] }\nsha2 = { version = \"0.11\", default-features = false }\naes-gcm = { version = \"0.11\" }\nargon2 = { version = \"0.6\", default-features = false, features = [\"alloc\"] }\nblowfish = { version = \"0.10\" }\nflate2 = { version = \"1\", default-features = false, features = [\"rust_backend\"] }\nhmac = { version = \"0.13\", default-features = false }\nsha1 = { version = \"0.11\", default-features = false }\n",
+        "contents": "[package]\nname = \"gridcraft-xlsx\"\nversion = \"0.20.0\"\nedition = \"2024\"\nlicense = \"MIT OR Apache-2.0\"\ndescription = \"GridCraft file formats: XLSX (SpreadsheetML) and CSV import/export\"\n\n[lints.rust]\nunsafe_code = \"forbid\"\n\n[lints.clippy]\ncognitive_complexity = \"deny\"\ntoo_many_arguments = \"deny\"\nwildcard_imports = \"deny\"\ndbg_macro = \"warn\"\ntodo = \"warn\"\n\n[features]\ntest-support = []\n\n[dependencies]\ngridcraft-core = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-formula = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-math = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ngridcraft-model = { version = \"0.20.0\", git = \"https://github.com/frandavid100/gridcraft\", rev = \"514de80ead6b0d65225d089a549be896d3bae224\" }\ncraft-cfb = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-csv = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-drawingml = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-metafile = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nkurbo = { version = \"0.13\" }\ncraft-math = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-odf = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-ods = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-offcrypto = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-opc = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xls = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xml = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\ncraft-xlsx = { git = \"https://github.com/storytold/craft-libs\", rev = \"d525cf04982a102cd219b437c96f4823b831d436\", version = \"0.1.0\" }\nthiserror = { version = \"2\" }\nquick-xml = { version = \"0.42\" }\nzip = { version = \"9.8.2\", default-features = false, features = [\"deflate\"] }\nsha2 = { version = \"0.11\", default-features = false }\naes-gcm = { version = \"0.11\" }\nargon2 = { version = \"0.6\", default-features = false, features = [\"alloc\"] }\nblowfish = { version = \"0.10\" }\nflate2 = { version = \"1\", default-features = false, features = [\"rust_backend\"] }\nhmac = { version = \"0.13\", default-features = false }\nsha1 = { version = \"0.11\", default-features = false }\n",
         "dest": "cargo/vendor/gridcraft-xlsx",
         "dest-filename": "Cargo.toml"
     },
@@ -4330,7 +4330,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/posy-ui-433d032\" \"cargo/vendor/posy-ui\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/posy-ui-0c4d378\" \"cargo/vendor/posy-ui\""
         ]
     },
     {
@@ -4347,7 +4347,7 @@
     },
     {
         "type": "inline",
-        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/gridcraft\"]\ngit = \"https://github.com/frandavid100/gridcraft\"\nrev = \"30c42bcf42431f0cfe19056192a77a45b7b1e597\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/storytold/craft-libs\"]\ngit = \"https://github.com/storytold/craft-libs\"\nrev = \"d525cf04982a102cd219b437c96f4823b831d436\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/posy-ui\"]\ngit = \"https://github.com/frandavid100/posy-ui\"\nrev = \"433d032c6cadad2d9109e0008d9ee0625c95102e\"\nreplace-with = \"vendored-sources\"\n",
+        "contents": "[source.vendored-sources]\ndirectory = \"cargo/vendor\"\n\n[source.crates-io]\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/gridcraft\"]\ngit = \"https://github.com/frandavid100/gridcraft\"\nrev = \"514de80ead6b0d65225d089a549be896d3bae224\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/storytold/craft-libs\"]\ngit = \"https://github.com/storytold/craft-libs\"\nrev = \"d525cf04982a102cd219b437c96f4823b831d436\"\nreplace-with = \"vendored-sources\"\n\n[source.\"https://github.com/frandavid100/posy-ui\"]\ngit = \"https://github.com/frandavid100/posy-ui\"\nrev = \"0c4d37861f36601bfd601474bc33f8776d4e2b29\"\nreplace-with = \"vendored-sources\"\n",
         "dest": "cargo",
         "dest-filename": "config"
     }

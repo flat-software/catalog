@@ -11,6 +11,11 @@
     "Herramientas para editar páginas, añadir marcas de agua, reducir tamaño y cifrar documentos"
   ],
   "releases": {
+    "1.10.12": [
+      "El censurado directo de PDF ahora es atómico con soporte para deshacer y rehacer, eliminando limpiamente anotaciones, datos de formularios y enlaces obsoletos.",
+      "Se mejoró la inspección de formularios para conservar con precisión los valores, opciones y atributos heredados de los campos padre.",
+      "Se eliminaron los retrasos al cancelar el OCR por página y se corrigieron el ajuste de palabras de derecha a izquierda y los picos de memoria al detectar rotación."
+    ],
     "1.10.7": [
       "• Los identificadores de página, línea y palabra en exportaciones hOCR desde la línea de comandos se mantienen únicos entre varios archivos conservando los números de página originales."
     ],

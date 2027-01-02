@@ -11,6 +11,11 @@
     "Comparez un classeur à une version précédente dans le panneau de révision"
   ],
   "releases": {
+    "0.1.0-beta.2": [
+      "Correction du respect des feuilles protégées afin que les cellules verrouillées ne puissent plus être fusionnées, modifiées ou perdre leur mise en forme.",
+      "Amélioration de l'accessibilité avec annonces par lecteur d'écran pour la cellule active, la sélection et les styles de texte, ainsi que la navigation clavier avec F6 et Ctrl+Alt+5.",
+      "Correction de l'insertion de lignes et colonnes, des zones d'impression multi-plages, des formules GETPIVOTDATA, des menus contextuels tronqués et de la consommation mémoire sur les grands classeurs OpenDocument."
+    ],
     "0.1.0-beta.1": [
       "Première version bêta avec préservation complète des graphiques, barres d'erreur et forte réduction de la mémoire sur les grands classeurs.",
       "• La modification d'un graphique existant conserve désormais les limites d'axes, étiquettes, polices, réglages 3D et barres d'erreur non modifiés à l'enregistrement.",

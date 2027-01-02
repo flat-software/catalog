@@ -11,6 +11,11 @@
     "Outils d'édition de pages, filigrane, réduction de taille et chiffrement"
   ],
   "releases": {
+    "1.10.12": [
+      "La biffure directe de PDF devient atomique avec annulation et rétablissement, tout en supprimant proprement annotations, données de formulaire et liens morts.",
+      "Amélioration de l'inspection des formulaires pour conserver fidèlement les valeurs, options et attributs hérités des champs parents.",
+      "Suppression des délais lors de l'annulation de l'OCR par page et correction de l'alignement des mots de droite à gauche ainsi que des pics de mémoire lors de la détection de rotation."
+    ],
     "1.10.7": [
       "• Les identifiants de page, de ligne et de mot restent uniques lors des exports hOCR en ligne de commande sur plusieurs fichiers, tout en conservant les numéros de page d'origine."
     ],

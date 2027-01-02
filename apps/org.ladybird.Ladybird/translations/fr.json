@@ -10,6 +10,12 @@
     "Réglages d'apparence avec couleurs d'accentuation, mode sombre forcé et dispositions d'onglets latéraux"
   ],
   "releases": {
+    "2026.53.2": [
+      "Renforcement de l'isolation des sites afin que les PDF, fichiers locaux et pages isolées s'exécutent dans des processus distincts sans partage de cookies entre sites séparés.",
+      "Durcissement du filtrage lors du collage HTML et correction d'un bug de sécurité mémoire dans la gestion des styles.",
+      "Correction d'un plantage caméra sous Linux avec PipeWire 1.6 et versions ultérieures, prévention des plantages du processus graphique sur les grands canevas et résolution de plantages d'onglets.",
+      "Correction des zones vides dans les onglets en arrière-plan et amélioration des shaders WebGL 2 ainsi que de la reprise après réinitialisation GPU."
+    ],
     "2026.53.1": [
       "Les requêtes réseau des extensions sont désormais isolées par site afin de ne plus partager les cookies entre différents sites.",
       "Fiabilité améliorée pour la caméra et le partage d'écran sur Linux, et correction d'un plantage lors du changement de qualité vidéo.",

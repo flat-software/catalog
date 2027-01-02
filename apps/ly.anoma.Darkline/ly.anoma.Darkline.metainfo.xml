@@ -122,6 +122,34 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="1.10.12" date="2027-01-01">
+      <url type="details">https://github.com/anomalyco/darkline/releases/tag/v1.10.12</url>
+      <description>
+        <ul>
+          <li>Made direct PDF redaction atomic with undo and redo support while cleanly removing hit annotations, popups, form data, and dead links.</li>
+          <li xml:lang="de">Direkte PDF-Schwärzung mit atomarem Rückgängig und Wiederherstellen ausgestattet und betroffene Kommentare, Formulardaten sowie ungültige Verknüpfungen sauber entfernt.</li>
+          <li xml:lang="es">El censurado directo de PDF ahora es atómico con soporte para deshacer y rehacer, eliminando limpiamente anotaciones, datos de formularios y enlaces obsoletos.</li>
+          <li xml:lang="fr">La biffure directe de PDF devient atomique avec annulation et rétablissement, tout en supprimant proprement annotations, données de formulaire et liens morts.</li>
+          <li xml:lang="ja">PDF の直接墨消しを元に戻す・やり直し対応のアトミック処理にし、対象の注釈、フォームデータ、無効なリンクを確実に除去できるようになりました。</li>
+          <li xml:lang="ko">PDF 직접 가리기 작업을 실행 취소와 다시 실행이 가능한 원자적 처리로 개선하고 주석, 양식 데이터, 끊긴 링크를 깔끔하게 제거합니다.</li>
+          <li xml:lang="zh-Hans">将直接 PDF 密文涂黑改进为支持撤销与重做的原子操作，并彻底清除命中的批注、表单数据和失效链接。</li>
+          <li>Improved form inspection to preserve inherited parent field values, options, and flags accurately.</li>
+          <li xml:lang="de">Formularprüfung verbessert, damit vererbte Werte, Optionen und Eigenschaften übergeordneter Felder zuverlässig erhalten bleiben.</li>
+          <li xml:lang="es">Se mejoró la inspección de formularios para conservar con precisión los valores, opciones y atributos heredados de los campos padre.</li>
+          <li xml:lang="fr">Amélioration de l'inspection des formulaires pour conserver fidèlement les valeurs, options et attributs hérités des champs parents.</li>
+          <li xml:lang="ja">フォーム検査を改善し、親フィールドから継承される値、選択肢、フラグを正確に保持します。</li>
+          <li xml:lang="ko">상위 필드에서 상속된 값, 옵션, 속성을 정확하게 유지하도록 양식 검사 기능을 개선했습니다.</li>
+          <li xml:lang="zh-Hans">改进了表单检查逻辑，可准确保留父字段继承的值、选项和属性。</li>
+          <li>Eliminated per-page OCR cancellation delays and fixed right-to-left word snapping and memory spikes during page rotation detection.</li>
+          <li xml:lang="de">Verzögerungen beim Abbrechen der Texterkennung beseitigt sowie Wortausrichtung bei Rechts-nach-links-Text und Speicherspitzen bei der Drehungserkennung behoben.</li>
+          <li xml:lang="es">Se eliminaron los retrasos al cancelar el OCR por página y se corrigieron el ajuste de palabras de derecha a izquierda y los picos de memoria al detectar rotación.</li>
+          <li xml:lang="fr">Suppression des délais lors de l'annulation de l'OCR par page et correction de l'alignement des mots de droite à gauche ainsi que des pics de mémoire lors de la détection de rotation.</li>
+          <li xml:lang="ja">ページ単位の OCR キャンセル時の遅延を解消し、右から左へ書く言語の単語位置合わせと回転検出時のメモリ急増を修正しました。</li>
+          <li xml:lang="ko">페이지별 OCR 취소 지연을 없애고 오른쪽에서 왼쪽으로 쓰는 언어의 단어 정렬과 회전 감지 중 메모리 급증 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">消除了逐页 OCR 取消时的卡顿，并修复了从右向左文字的选词对齐问题和页面旋转检测时的内存峰值。</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.10.7" date="2027-01-01">
       <url type="details">https://github.com/anomalyco/darkline/releases/tag/v1.10.7</url>
       <description>

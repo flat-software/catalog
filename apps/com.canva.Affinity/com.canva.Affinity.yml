@@ -29,8 +29,8 @@ modules:
   - name: cabextract
     sources:
       - type: archive
-        url: https://www.cabextract.org.uk/cabextract-1.11.tar.gz
-        sha256: b5546db1155e4c718ff3d4b278573604f30dd64c3c5bfd4657cd089b823a3ac6
+        url: https://www.cabextract.org.uk/cabextract-1.12.tar.gz
+        sha256: 8f39ad5f9c076b9c62c67dea4f8649e75dcc16899a2d8122ca32ba68262cb713
         x-checker-data:
           type: anitya
           project-id: 245
@@ -47,8 +47,8 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz
-        sha256: 2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e
+        url: https://github.com/ip7z/7zip/releases/download/26.07/7z2607-linux-x64.tar.xz
+        sha256: 727abe35ce156da6eb45c369467e2d10ca22939b647fe5c011745d9556a55615
         strip-components: 0
         x-checker-data:
           type: json
