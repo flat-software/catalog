@@ -60,8 +60,8 @@ modules:
           tag-pattern: ^v([\d.]+)$
           is-main-source: true
       - type: file
-        url: https://dl.strem.io/server/v4.23.0/desktop/server.js
-        sha256: 0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8
+        url: https://dl.strem.io/server/v4.25.2/desktop/server.js
+        sha256: 325d8c9c570394f233e34863ace6ef85c52cbe077cda4e762141e6c8b7325bdc
         x-checker-data:
           type: html
           url: https://raw.githubusercontent.com/Stremio/stremio-linux-shell/main/Cargo.toml
@@ -90,8 +90,8 @@ modules:
           - /lib/pkgconfig
         sources:
           - type: archive
-            url: https://github.com/mpv-player/mpv/archive/v0.41.0.tar.gz
-            sha256: ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209
+            url: https://github.com/mpv-player/mpv/archive/v0.42.0.tar.gz
+            sha256: bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd
             x-checker-data:
               type: anitya
               project-id: 5348
@@ -108,8 +108,8 @@ modules:
             sources:
               - type: git
                 url: https://github.com/haasn/libplacebo.git
-                tag: v7.360.1
-                commit: cee9b076f2c63104ccfd497fa79c39a867293ec4
+                tag: v7.387.0
+                commit: 275f7dea27924cdd34ab2e6c20e448b6bc4fab65
                 x-checker-data:
                   type: git
                   tag-pattern: ^v([\d.]+)$
@@ -120,8 +120,8 @@ modules:
               - /lib/pkgconfig
             sources:
               - type: archive
-                url: https://github.com/libass/libass/archive/0.17.4.tar.gz
-                sha256: c287d180d93dc9c9021872574b618ac49027e84cc90e1289318b1ee68bb42251
+                url: https://github.com/libass/libass/archive/0.17.5.tar.gz
+                sha256: fa286fc9ee1ba3b932703a3df7b8474d01dc8abe29ec69b6fa68781dc4bf7acc
                 x-checker-data:
                   type: anitya
                   project-id: 1560
