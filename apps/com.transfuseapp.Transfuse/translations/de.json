@@ -11,6 +11,12 @@
     "gRPC-Methoden direkt im selben Fenster aufrufen und strukturierte Antworten lesen"
   ],
   "releases": {
+    "0.38.0": [
+      "• Parallele Ordnerläufe mit geordneten Ergebnissen, eigene Drag-and-Drop-Sortierung in teilbaren .order-Dateien sowie optionales manuelles Speichern mit Zurücksetzen hinzugefügt.",
+      "• Wiederverwendung bestehender Verbindungen für schnellere aufeinanderfolgende Anfragen sowie integrierte native WebSocket- und gRPC-Verarbeitung ohne externe Hilfsprogramme ergänzt.",
+      "• Kopieren von JSON-Feldpfaden und -werten per Klick, automatische Prüfvorschläge, ignorierte Diff-Felder, Navigation von Änderung zu Änderung, Variablenherkunft und OpenAPI-Ordnerupdates hinzugefügt.",
+      "• Farbige Emojis und native Fenstertitelleisten unter Linux GNOME sowie Layout-Korrekturen für schmale Fenster ergänzt."
+    ],
     "0.34.0": [
       "Geteilte Client-Zertifikate werden beim Import jetzt nur noch für Hosts übernommen, die in der geteilten Datei vorkommen, inklusive Unterstützung für IPv6-Hosts",
       "Client-Zertifikate ohne Port gelten nun für alle Ports des jeweiligen Hosts, während ungültige Portangaben abgewiesen werden",

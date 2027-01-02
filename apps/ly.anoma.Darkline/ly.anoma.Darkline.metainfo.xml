@@ -122,6 +122,41 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="1.11.0" date="2027-01-02">
+      <url type="details">https://github.com/anomalyco/darkline/releases/tag/v1.11.0</url>
+      <description>
+        <ul>
+          <li>Added Find form fields across the app, CLI, and MCP to turn flat PDF blanks into fillable fields with single-step undo, and refined transparent checkbox rendering on rotated pages.</li>
+          <li xml:lang="de">Formularfelder suchen in der App, der Befehlszeile und über MCP hinzugefügt, um flache PDF-Bereiche mit einem Schritt rückgängig machbar in ausfüllbare Felder umzuwandeln, sowie transparente Kontrollkästchen auf gedrehten Seiten verfeinert.</li>
+          <li xml:lang="es">Se añadió Buscar campos de formulario en la aplicación, la línea de comandos y MCP para convertir espacios planos de un PDF en campos rellenables con deshacer en un solo paso, y se mejoró el dibujo de casillas transparentes en páginas giradas.</li>
+          <li xml:lang="fr">Ajout de la détection de champs de formulaire dans l'application, la ligne de commande et MCP pour transformer les blancs d'un PDF en champs remplissables avec annulation en une étape, et affichage affiné des cases transparentes sur les pages pivotées.</li>
+          <li xml:lang="ja">アプリ、CLI、MCP にフォームフィールド検出を追加し、入力欄のない PDF の空欄を1ステップで元に戻せる入力可能フィールドへ変換できるようになり、回転ページでの透明チェックボックス表示も改善しました。</li>
+          <li xml:lang="ko">앱, CLI, MCP에 양식 필드 찾기 기능을 추가해 일반 PDF 빈칸을 한 번에 실행 취소할 수 있는 입력 필드로 변환할 수 있으며 회전된 페이지의 투명 체크박스 표시도 다듬었습니다.</li>
+          <li xml:lang="zh-Hans">在应用、命令行与 MCP 中新增查找表单字段功能，可将平面 PDF 空白处转换为可填写字段并支持一步撤销，同时优化了旋转页面上透明复选框的显示。</li>
+          <li>Added smooth continuous-hold keyboard scrolling for arrow keys, Page Up and Page Down, and Space while respecting Reduced Motion.</li>
+          <li xml:lang="de">Flüssiges Scrollen bei gedrückt gehaltenen Pfeiltasten, Bild auf, Bild ab und Leertaste unter Berücksichtigung der Systemeinstellung für reduzierte Bewegung hinzugefügt.</li>
+          <li xml:lang="es">Se añadió desplazamiento suave continuo al mantener pulsadas las flechas, Re Pág, Av Pág y Espacio, respetando el ajuste de reducir movimiento.</li>
+          <li xml:lang="fr">Ajout du défilement continu fluide au clavier avec les flèches, Page précédente, Page suivante et Espace tout en respectant la réduction des animations.</li>
+          <li xml:lang="ja">矢印キー、Page Up、Page Down、Space キーを押し続けた際の滑らかなスクロールを追加し、視差効果を減らす設定にも対応しました。</li>
+          <li xml:lang="ko">화살표 키, Page Up, Page Down, 스페이스바를 길게 누를 때 동작 줄이기 설정을 존중하는 부드러운 연속 스크롤을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增按住方向键、Page Up、Page Down 和空格键时的平滑连续滚动，并遵循系统的减少动态效果设置。</li>
+          <li>Added full hover tooltips for truncated sidebar outline titles and fixed sizing and scrolling in EPUB note preview popups.</li>
+          <li xml:lang="de">Vollständige Kurzinfos beim Überfahren gekürzter Einträge im Inhaltsverzeichnis ergänzt sowie Größe und Scrollen von EPUB-Notizvorschauen korrigiert.</li>
+          <li xml:lang="es">Se muestran descripciones emergentes completas al pasar el cursor sobre títulos acortados en el índice lateral y se corrigieron el tamaño y el desplazamiento de las vistas previas de notas EPUB.</li>
+          <li xml:lang="fr">Affichage d'infobulles complètes au survol des titres tronqués du sommaire latéral, avec taille et défilement corrigés pour les aperçus de notes EPUB.</li>
+          <li xml:lang="ja">サイドバーの目次で省略されたタイトルをホバー時に全文表示し、EPUB の注釈プレビューポップアップのサイズとスクロールを修正しました。</li>
+          <li xml:lang="ko">사이드바 목차에서 잘린 제목에 마우스를 올리면 전체 제목을 툴팁으로 보여 주고 EPUB 주석 미리보기 팝업의 크기와 스크롤을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">为侧边栏目录中被截断的标题添加完整悬停提示，并修复了 EPUB 注释预览弹窗的尺寸与滚动问题。</li>
+          <li>Sped up multi-page document exports by reusing full-page drafts and classifying pages in parallel.</li>
+          <li xml:lang="de">Mehrseitige Dokumentexporte durch Wiederverwendung von Seitenentwürfen und parallele Seitenanalyse beschleunigt.</li>
+          <li xml:lang="es">Se aceleró la exportación de documentos de varias páginas reutilizando borradores completos y clasificando páginas en paralelo.</li>
+          <li xml:lang="fr">Accélération de l'export de documents multipages en réutilisant les brouillons de page et en classant les pages en parallèle.</li>
+          <li xml:lang="ja">ページ全体のドラフト再利用と並列ページ分類により、複数ページ文書の書き出しを高速化しました。</li>
+          <li xml:lang="ko">전체 페이지 초안을 재사용하고 페이지를 병렬로 분류해 여러 페이지 문서 내보내기 속도를 높였습니다.</li>
+          <li xml:lang="zh-Hans">通过复用整页草稿与并行分类页面，显著加快了多页文档的导出速度。</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.10.12" date="2027-01-01">
       <url type="details">https://github.com/anomalyco/darkline/releases/tag/v1.10.12</url>
       <description>

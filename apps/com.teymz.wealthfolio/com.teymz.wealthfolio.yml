@@ -65,6 +65,7 @@ modules:
           url: https://api.github.com/repos/wealthfolio/wealthfolio/releases/latest
           version-query: .tag_name | ltrimstr("v")
           url-query: '"https://github.com/wealthfolio/wealthfolio/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          is-main-source: true
       - type: archive
         url: https://registry.npmjs.org/pnpm/-/pnpm-10.34.9.tgz
         sha256: 7e8a946108e7baab119e51d27c24d6178b46545422643dbc91e34e2f1ee32e0f

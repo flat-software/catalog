@@ -111,6 +111,7 @@ modules:
           url: http://localhost:5173/version/stable
           version-query: .version
           url-query: .url
+          is-main-source: true
 
       - type: file
         path: shell/setup.sh

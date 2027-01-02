@@ -99,6 +99,7 @@ modules:
           url: https://api.github.com/repos/Anuken/Mindustry/releases/latest
           version-query: .tag_name
           url-query: '"https://github.com/Anuken/Mindustry/archive/refs/tags/" + .tag_name + ".tar.gz"'
+          is-main-source: true
       - type: archive
         dest: Arc
         url: https://github.com/Anuken/Arc/archive/refs/tags/v160.9.tar.gz

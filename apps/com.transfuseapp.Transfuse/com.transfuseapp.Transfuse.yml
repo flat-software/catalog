@@ -82,8 +82,8 @@ modules:
         install -Dm644 icons/icon512.png /app/share/icons/hicolor/512x512/apps/com.transfuseapp.Transfuse.png
     sources:
       - type: archive
-        url: https://github.com/s-kris/transfuse/archive/refs/tags/v0.34.0.tar.gz
-        sha256: 88c9b2a3f1c1f58290d38ee660b8ff3854812d65f7b6202d9ffebb6b96e28235
+        url: https://github.com/s-kris/transfuse/archive/refs/tags/v0.38.0.tar.gz
+        sha256: cd309ff91c013053cb12fe192d71b5964511ba035ce59c5865bf501ddd88e604
         x-checker-data:
           type: json
           url: https://api.github.com/repos/s-kris/transfuse/releases/latest
@@ -92,21 +92,21 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-x86_64.tar.gz
-        sha256: 0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84
+        url: https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+        sha256: 634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab
         strip-components: 0
         dest: _toolchain/blood
       - type: archive
         only-arches:
           - aarch64
-        url: https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-linux-arm64.tar.gz
-        sha256: 68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249
+        url: https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-arm64.tar.gz
+        sha256: db755c912a1de54152ba1cb7bebcc0cf7266356416df4f29e650df3bae96a387
         strip-components: 0
         dest: _toolchain/blood
       - type: git
         url: https://github.com/anomalyco/blood.git
-        tag: v0.0.25
-        commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
+        tag: v0.0.30
+        commit: c28f09053cb2fdabfd3bd6ee6aa8222ad3614309
         dest: _toolchain/blood-repo
       - type: archive
         only-arches:

@@ -88,6 +88,41 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.38.0" date="2027-01-02">
+      <url type="details">https://github.com/s-kris/transfuse/releases/tag/v0.38.0</url>
+      <description>
+        <ul>
+          <li>Added parallel folder request runs with ordered results, custom drag-and-drop request ordering saved in shareable .order files, and optional manual request saving with revert.</li>
+          <li xml:lang="de">Parallele Ordnerläufe mit geordneten Ergebnissen, eigene Drag-and-Drop-Sortierung in teilbaren .order-Dateien sowie optionales manuelles Speichern mit Zurücksetzen hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron ejecuciones paralelas de carpetas con resultados ordenados, orden personalizado mediante arrastrar y soltar guardado en archivos .order compartibles y guardado manual opcional con opción de revertir.</li>
+          <li xml:lang="fr">Ajout de l'exécution parallèle des dossiers avec résultats ordonnés, du tri personnalisé par glisser-déposer enregistré dans des fichiers .order partageables et de l'enregistrement manuel facultatif avec annulation.</li>
+          <li xml:lang="ja">結果順を保ったフォルダ内リクエストの並列実行、共有可能な .order ファイルに保存されるドラッグ＆ドロップ並び替え、元に戻せる手動保存モードを追加しました。</li>
+          <li xml:lang="ko">결과 순서를 유지하는 폴더 요청 병렬 실행, 공유 가능한 .order 파일에 저장되는 드래그 앤 드롭 사용자 순서 지정, 되돌리기를 지원하는 수동 요청 저장 옵션을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增保持结果顺序的目录并发请求运行、支持拖拽自定义排序并保存至可共享的 .order 文件，以及带还原功能的可选手动保存模式。</li>
+          <li>Added persistent connection reuse for faster sequential requests and native built-in WebSocket and gRPC handling without external helper processes.</li>
+          <li xml:lang="de">Wiederverwendung bestehender Verbindungen für schnellere aufeinanderfolgende Anfragen sowie integrierte native WebSocket- und gRPC-Verarbeitung ohne externe Hilfsprogramme ergänzt.</li>
+          <li xml:lang="es">Se incorporó reutilización de conexiones para acelerar peticiones consecutivas y manejo nativo integrado de WebSocket y gRPC sin procesos auxiliares externos.</li>
+          <li xml:lang="fr">Ajout de la réutilisation des connexions pour accélérer les requêtes successives et de la gestion native intégrée des WebSockets et de gRPC sans programmes externes.</li>
+          <li xml:lang="ja">同一サーバーへの接続再利用による連続リクエストの高速化と、外部ヘルパーを使わない内蔵ネイティブ WebSocket・gRPC 接続に対応しました。</li>
+          <li xml:lang="ko">연속 요청 속도를 높이는 연결 재사용 기능과 외부 보조 프로그램 없이 자체 처리하는 네이티브 WebSocket 및 gRPC 지원을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增持久连接复用以加快连续请求速度，并内置原生 WebSocket 与 gRPC 连接处理，不再依赖外部辅助进程。</li>
+          <li>Added click-to-copy JSON field paths and values, automatic response check creation, ignored diff fields, change-by-change diff navigation, variable source inspection, and OpenAPI folder updates.</li>
+          <li xml:lang="de">Kopieren von JSON-Feldpfaden und -werten per Klick, automatische Prüfvorschläge, ignorierte Diff-Felder, Navigation von Änderung zu Änderung, Variablenherkunft und OpenAPI-Ordnerupdates hinzugefügt.</li>
+          <li xml:lang="es">Se añadieron copia de rutas y valores JSON con un clic, creación asistida de comprobaciones, campos ignorados en comparaciones, navegación entre cambios, inspección del origen de variables y actualización de carpetas desde OpenAPI.</li>
+          <li xml:lang="fr">Ajout de la copie en un clic des chemins et valeurs JSON, de la création assistée de vérifications, des champs ignorés dans les diffs, de la navigation entre différences, de l'origine des variables et de la mise à jour de dossiers OpenAPI.</li>
+          <li xml:lang="ja">JSON フィールドのパスや値のクリックコピー、応答チェックの自動提案、差分比較での特定フィールド除外、変更箇所ごとの移動、変数参照元の確認、OpenAPI からのフォルダ更新を追加しました。</li>
+          <li xml:lang="ko">JSON 필드 경로와 값 원클릭 복사, 자동 응답 검사 생성, 비교 시 특정 필드 무시, 변경 사항별 이동, 변수 출처 확인, OpenAPI 폴더 업데이트 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增点击复制 JSON 字段路径与值、自动生成响应校验、差异对比忽略指定字段、逐项跳转变更、变量来源查看以及从新版 OpenAPI 更新目录功能。</li>
+          <li>Added color emoji rendering and native window title bars on Linux GNOME desktops alongside layout fixes for narrow windows.</li>
+          <li xml:lang="de">Farbige Emojis und native Fenstertitelleisten unter Linux GNOME sowie Layout-Korrekturen für schmale Fenster ergänzt.</li>
+          <li xml:lang="es">Se añadieron emojis a color y barras de título nativas en escritorios GNOME de Linux junto con correcciones de diseño para ventanas estrechas.</li>
+          <li xml:lang="fr">Ajout du rendu des emojis en couleur et des barres de titre natives sous Linux GNOME ainsi que de corrections de mise en page pour les fenêtres étroites.</li>
+          <li xml:lang="ja">Linux GNOME デスクトップでのカラー絵文字表示とネイティブタイトルバーに対応し、狭いウィンドウでの表示崩れも修正しました。</li>
+          <li xml:lang="ko">Linux GNOME 데스크톱에서 컬러 이모지 렌더링과 기본 창 제목 표시줄을 지원하고 좁은 창의 레이아웃 문제를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">在 Linux GNOME 桌面新增彩色表情符号渲染与原生窗口标题栏，并修复了窄窗口下的布局问题。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.34.0" date="2027-01-01">
       <url>https://github.com/s-kris/transfuse/releases/tag/v0.34.0</url>
       <description>

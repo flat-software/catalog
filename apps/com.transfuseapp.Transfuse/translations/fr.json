@@ -11,6 +11,12 @@
     "Appelez des méthodes gRPC et consultez les réponses structurées dans la même fenêtre"
   ],
   "releases": {
+    "0.38.0": [
+      "• Ajout de l'exécution parallèle des dossiers avec résultats ordonnés, du tri personnalisé par glisser-déposer enregistré dans des fichiers .order partageables et de l'enregistrement manuel facultatif avec annulation.",
+      "• Ajout de la réutilisation des connexions pour accélérer les requêtes successives et de la gestion native intégrée des WebSockets et de gRPC sans programmes externes.",
+      "• Ajout de la copie en un clic des chemins et valeurs JSON, de la création assistée de vérifications, des champs ignorés dans les diffs, de la navigation entre différences, de l'origine des variables et de la mise à jour de dossiers OpenAPI.",
+      "• Ajout du rendu des emojis en couleur et des barres de titre natives sous Linux GNOME ainsi que de corrections de mise en page pour les fenêtres étroites."
+    ],
     "0.34.0": [
       "Import des certificats clients partagés renforcé pour ne s'appliquer qu'aux hôtes présents dans le fichier partagé, avec prise en charge des hôtes IPv6",
       "Les certificats clients sans numéro de port s'appliquent désormais à tous les ports de leur hôte tout en refusant les ports mal formés",

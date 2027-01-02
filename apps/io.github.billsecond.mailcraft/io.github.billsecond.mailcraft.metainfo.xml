@@ -79,6 +79,41 @@
     <internet>always</internet>
   </requires>
   <releases>
+    <release version="0.20.0" date="2027-01-02">
+      <url type="details">https://github.com/UCSLabs/mailcraft/releases/tag/v0.20.0</url>
+      <description>
+        <ul>
+          <li>Important security update fixing multiple security issues and holding pending actions inside externally modified mailbox files until you review them.</li>
+          <li xml:lang="de">Wichtiges Sicherheitsupdate, das mehrere Sicherheitsprobleme behebt und ausstehende Aktionen in extern geänderten Postfachdateien bis zur Prüfung zurückhält.</li>
+          <li xml:lang="es">Actualización de seguridad importante que corrige varios problemas de seguridad y detiene acciones pendientes en archivos de buzón modificados externamente hasta que las revises.</li>
+          <li xml:lang="fr">Mise à jour de sécurité importante corrigeant plusieurs failles et mettant en attente les actions en cours dans un fichier de boîte aux lettres modifié en externe jusqu'à votre vérification.</li>
+          <li xml:lang="ja">複数のセキュリティ問題を修正し、外部で変更されたメールボックス内の保留操作を確認するまで実行しないようにする重要なセキュリティアップデートです。</li>
+          <li xml:lang="ko">여러 보안 문제를 해결하고 외부에서 변경된 메일함 파일의 대기 작업을 사용자가 검토하기 전까지 보류하는 중요한 보안 업데이트입니다.</li>
+          <li xml:lang="zh-Hans">重要安全更新，修复了多项安全问题，并在邮箱文件被外部修改时暂停待执行操作，等待用户确认后再处理。</li>
+          <li>Added mail snooze on desktop and automatically stripped known tracking parameters from links opened in messages.</li>
+          <li xml:lang="de">Zurückstellen von E-Mails auf dem Desktop hinzugefügt sowie automatisches Entfernen bekannter Tracking-Parameter aus Links in Nachrichten.</li>
+          <li xml:lang="es">Se añadió la función para posponer correos en escritorio y se eliminan automáticamente los parámetros de seguimiento conocidos de los enlaces abiertos en mensajes.</li>
+          <li xml:lang="fr">Ajout de la mise en attente des courriels sur le bureau et suppression automatique des paramètres de suivi connus sur les liens ouverts depuis les messages.</li>
+          <li xml:lang="ja">デスクトップでのメールのスヌーズ機能を追加し、メッセージ内で開くリンクから既知のトラッキングパラメータを自動除去するようになりました。</li>
+          <li xml:lang="ko">데스크톱 메일 다시 알림 기능을 추가하고 메시지에서 여는 링크의 알려진 추적 매개변수를 자동으로 제거합니다.</li>
+          <li xml:lang="zh-Hans">桌面端新增邮件稍后提醒功能，并在打开邮件链接时自动清除已知跟踪参数。</li>
+          <li>Added preview support for syncing calendar and contact edits back to CalDAV and CardDAV servers, dedicated Calendar and People windows, and a redesigned Rules window.</li>
+          <li xml:lang="de">Vorschau-Unterstützung zum Zurückschreiben von Kalender- und Kontaktänderungen auf CalDAV- und CardDAV-Server, eigene Fenster für Kalender und Kontakte sowie ein neu gestaltetes Regelfenster ergänzt.</li>
+          <li xml:lang="es">Se incorporó soporte preliminar para enviar cambios de calendario y contactos a servidores CalDAV y CardDAV, ventanas dedicadas para Calendario y Personas y una ventana de Reglas rediseñada.</li>
+          <li xml:lang="fr">Prise en charge en aperçu de la synchronisation des modifications d'agenda et de contacts vers les serveurs CalDAV et CardDAV, fenêtres dédiées pour Agenda et Contacts et fenêtre Règles repensée.</li>
+          <li xml:lang="ja">CalDAV・CardDAV サーバーへのカレンダーおよび連絡先編集の同期プレビュー、専用のカレンダー・連絡先ウィンドウ、刷新されたルールウィンドウを追加しました。</li>
+          <li xml:lang="ko">CalDAV 및 CardDAV 서버로 캘린더와 연락처 변경 사항을 동기화하는 미리보기 기능, 독립된 캘린더 및 주소록 창, 새로 단장한 규칙 창을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增向 CalDAV 与 CardDAV 服务器回写日历和联系人更改的预览支持，提供独立的日历与联系人窗口，并重新设计了规则窗口。</li>
+          <li>Allowed reordering standard folders such as Inbox, Drafts, Sent Items, and Deleted Items alongside custom folders, and added preview Finnish and Korean interface languages.</li>
+          <li xml:lang="de">Freie Sortierung von Standardordnern wie Posteingang, Entwürfe, Gesendet und Gelöscht neben eigenen Ordnern ermöglicht sowie Finnisch und Koreanisch als Vorschausprachen hinzugefügt.</li>
+          <li xml:lang="es">Ahora es posible reordenar carpetas estándar como Bandeja de entrada, Borradores, Enviados y Eliminados junto a carpetas personalizadas, y se añadieron finés y coreano como idiomas preliminares.</li>
+          <li xml:lang="fr">Possibilité de réordonner librement les dossiers standard comme Boîte de réception, Brouillons, Éléments envoyés et Éléments supprimés avec vos dossiers personnalisés, plus aperçu des langues finnoise et coréenne.</li>
+          <li xml:lang="ja">受信トレイ、下書き、送信済み、削除済みなどの標準フォルダもカスタムフォルダと一緒に自由に並び替えられるようになり、フィンランド語と韓国語のプレビュー表示に対応しました。</li>
+          <li xml:lang="ko">받은편지함, 임시보관함, 보낸편지함, 지운편지함 같은 기본 폴더도 사용자 폴더와 함께 자유롭게 순서를 바꿀 수 있으며 핀란드어와 한국어 미리보기 언어를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">支持将收件箱、草稿、已发送和已删除等默认文件夹与自定义文件夹自由拖动排序，并新增芬兰语和韩语界面预览。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.19.0" date="2026-12-23">
       <url>https://github.com/UCSLabs/mailcraft/releases/tag/v0.19.0</url>
       <description>

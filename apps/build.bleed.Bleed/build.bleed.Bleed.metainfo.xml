@@ -100,6 +100,41 @@
     <display_length compare="ge">760</display_length>
   </requires>
   <releases>
+    <release version="0.1.0-alpha.15" date="2027-01-02">
+      <url type="details">https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.15</url>
+      <description>
+        <ul>
+          <li>Added a non-destructive Photo Library with ratings, Keep or Reject flags, color labels, keywords, albums, smart albums, stacks, duplicate detection, batch export, and read-only Lightroom catalog import.</li>
+          <li xml:lang="de">Nicht-destruktive Fotobibliothek mit Bewertungen, Behalten- oder Ablehnen-Markierungen, Farbetiketten, Stichwörtern, Alben, intelligenten Alben, Stapeln, Duplikatsuche, Stapel-Export und schreibgeschütztem Lightroom-Katalogimport hinzugefügt.</li>
+          <li xml:lang="es">Se añadió una Biblioteca de fotos no destructiva con valoraciones, marcas de conservar o rechazar, etiquetas de color, palabras clave, álbumes, álbumes inteligentes, pilas, detección de duplicados, exportación por lotes e importación de solo lectura de catálogos Lightroom.</li>
+          <li xml:lang="fr">Ajout d'une photothèque non destructive avec notes, marqueurs Conserver ou Rejeter, libellés de couleur, mots-clés, albums, albums intelligents, piles, détection des doublons, export par lots et import en lecture seule des catalogues Lightroom.</li>
+          <li xml:lang="ja">レーティング、採用・不採用フラグ、カラーラベル、キーワード、アルバム、スマートアルバム、スタック、重複検出、一括書き出し、Lightroom カタログの読み取り専用取り込みを備えた非破壊写真ライブラリを追加しました。</li>
+          <li xml:lang="ko">평점, 채택 및 제외 표시, 색상 라벨, 키워드, 앨범, 스마트 앨범, 스택, 중복 찾기, 일괄 내보내기, 읽기 전용 Lightroom 카탈로그 가져오기를 갖춘 비파괴 사진 라이브러리를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增无损照片库，支持星级评分、保留或拒绝标记、颜色标签、关键词、相册、智能相册、堆叠、重复检测、批量导出以及 Lightroom 目录只读导入。</li>
+          <li>Expanded Develop tools with curves, color mixer, point color, color wheels, detail, optics, perspective, retouch, red eye, combined masks, presets, snapshots, and before-and-after comparison.</li>
+          <li xml:lang="de">Entwicklungswerkzeuge um Kurven, Farbmischer, Punktfarbe, Farbräder, Details, Optik, Perspektive, Retusche, Rote-Augen-Korrektur, kombinierte Masken, Presets, Schnappschüsse und Vorher-Nachher-Vergleich erweitert.</li>
+          <li xml:lang="es">Se ampliaron las herramientas de revelado con curvas, mezclador de color, color puntual, ruedas de color, detalle, óptica, perspectiva, retoque, ojos rojos, máscaras combinadas, ajustes preestablecidos, instantáneas y comparación de antes y después.</li>
+          <li xml:lang="fr">Enrichissement des outils de développement avec courbes, mélangeur de couleurs, couleur ponctuelle, roues chromatiques, détail, optique, perspective, retouche, yeux rouges, masques combinés, préréglages, instantanés et comparaison avant-après.</li>
+          <li xml:lang="ja">現像ツールを拡充し、トーンカーブ、カラーミキサー、ポイントカラー、カラーホイール、ディテール、光学補正、遠近法、レタッチ、赤目補正、複合マスク、プリセット、スナップショット、ビフォーアフター比較に対応しました。</li>
+          <li xml:lang="ko">커브, 컬러 믹서, 포인트 컬러, 컬러 휠, 디테일, 광학 보정, 원근 교정, 리터칭, 적목 보정, 결합 마스크, 프리셋, 스냅샷, 전후 비교 등 현상 도구를 대폭 확장했습니다.</li>
+          <li xml:lang="zh-Hans">扩展照片修图工具，新增曲线、混色器、点选颜色、色轮、细节、镜头光学、透视校正、修复、去红眼、组合蒙版、预设、快照与前后对比。</li>
+          <li>Added RAW development for DNG, ARW, CR2, and lossless camera formats with custom DCP and lens profiles, plus EXIF, IPTC, GPS, and XMP metadata controls.</li>
+          <li xml:lang="de">RAW-Entwicklung für DNG, ARW, CR2 und verlustfreie Kameraformate mit eigenen DCP- und Objektivprofilen sowie EXIF-, IPTC-, GPS- und XMP-Metadatensteuerung ergänzt.</li>
+          <li xml:lang="es">Se añadió revelado RAW para DNG, ARW, CR2 y formatos de cámara sin pérdida con perfiles DCP y de lente personalizados, además de controles de metadatos EXIF, IPTC, GPS y XMP.</li>
+          <li xml:lang="fr">Ajout du développement RAW pour les formats DNG, ARW, CR2 et appareils sans perte avec profils DCP et d'objectif personnalisés, ainsi que le contrôle des métadonnées EXIF, IPTC, GPS et XMP.</li>
+          <li xml:lang="ja">DNG、ARW、CR2 や可逆カメラ形式の RAW 現像とカスタム DCP・レンズプロファイル対応、EXIF・IPTC・GPS・XMP メタデータ管理を追加しました。</li>
+          <li xml:lang="ko">DNG, ARW, CR2 및 무손실 카메라 포맷의 RAW 현상과 사용자 지정 DCP 및 렌즈 프로필, EXIF·IPTC·GPS·XMP 메타데이터 제어를 추가했습니다.</li>
+          <li xml:lang="zh-Hans">新增 DNG、ARW、CR2 与无损相机格式的 RAW 显影并支持自定义 DCP 与镜头配置文件，同时提供 EXIF、IPTC、GPS 与 XMP 元数据控制。</li>
+          <li>Fixed Linux font map refreshes after registering fonts, expanded CLI and agent commands, and improved undo, CPU text rendering, and WebP export.</li>
+          <li xml:lang="de">Aktualisierung der Linux-Schriftartenkarten nach dem Registrieren neuer Schriften behoben, CLI- und Agentenbefehle erweitert sowie Rückgängig, CPU-Textdarstellung und WebP-Export verbessert.</li>
+          <li xml:lang="es">Se corrigió la actualización de mapas de fuentes en Linux al registrar tipografías, se ampliaron los comandos de CLI y agentes y se mejoraron deshacer, el texto renderizado por CPU y la exportación WebP.</li>
+          <li xml:lang="fr">Correction du rafraîchissement des polices sous Linux après leur enregistrement, enrichissement des commandes CLI et agents, et améliorations de l'annulation, du rendu texte CPU et de l'export WebP.</li>
+          <li xml:lang="ja">Linux でのフォント登録後のフォントマップ更新を修正し、CLI・エージェントコマンドを拡充するとともに、元に戻す動作、CPU テキスト描画、WebP 書き出しを改善しました。</li>
+          <li xml:lang="ko">Linux에서 폰트 등록 후 폰트 맵이 갱신되지 않던 문제를 수정하고 CLI 및 에이전트 명령을 확장했으며 실행 취소, CPU 텍스트 렌더링, WebP 내보내기를 개선했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 Linux 注册字体后字体映射未刷新的问题，扩展了 CLI 与智能体命令，并改进了撤销、CPU 文本渲染与 WebP 导出。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0-alpha.14" date="2027-01-01">
       <url type="details">https://github.com/anomalyco/bleed/releases/tag/v0.1.0-alpha.14</url>
       <description>

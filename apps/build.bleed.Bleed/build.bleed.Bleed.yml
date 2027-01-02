@@ -150,8 +150,8 @@ modules:
     sources:
       - type: archive
         dest: appdir
-        url: https://github.com/anomalyco/bleed/releases/download/v0.1.0-alpha.14/Bleed-linux-x86_64.tar.gz
-        sha256: a5cc72ebc91912754966d9d088b3d6ad77bcb33bbb3ac203b684a4408e48f7a7
+        url: https://github.com/anomalyco/bleed/releases/download/v0.1.0-alpha.15/Bleed-linux-x86_64.tar.gz
+        sha256: d8dcf0a5861a37bdd5064aced32d1112488a1ed21a8323047ebdfc17df044aea
         x-checker-data:
           type: json
           url: https://api.github.com/repos/anomalyco/bleed/releases
@@ -175,8 +175,8 @@ modules:
         only-arches:
           - aarch64
         url: https://github.com/anomalyco/bleed.git
-        tag: v0.1.0-alpha.14
-        commit: 2bc698013abeacb0d1023ad70e3f9f0f9f2bfd2b
+        tag: v0.1.0-alpha.15
+        commit: 2e7b9c9fc69d24ca00e39725c62d4be072f9033d
         dest: bleed-src
         x-checker-data:
           type: json

@@ -109,6 +109,41 @@
     <binary>motty</binary>
   </provides>
   <releases>
+    <release version="0.5.25" date="2027-01-02">
+      <url type="details">https://github.com/t8y2/motty/releases/tag/v0.5.25</url>
+      <description>
+        <ul>
+          <li>Added saving and viewing passphrases in the keychain when pasting encrypted SSH private keys.</li>
+          <li xml:lang="de">Passphrasen beim Einfügen verschlüsselter SSH-Privatschlüssel lassen sich jetzt im Schlüsselbund speichern und dort anzeigen.</li>
+          <li xml:lang="es">Ahora se pueden guardar y consultar en el llavero las frases de paso al pegar claves privadas SSH cifradas.</li>
+          <li xml:lang="fr">Ajout de l'enregistrement et de la consultation des phrases secrètes dans le trousseau lors du collage de clés privées SSH chiffrées.</li>
+          <li xml:lang="ja">暗号化された SSH 秘密鍵を貼り付ける際にパスフレーズをキーチェーンへ保存し、後から確認できる機能を追加しました。</li>
+          <li xml:lang="ko">암호화된 SSH 개인 키를 붙여넣을 때 암호 문구를 키체인에 저장하고 저장된 암호 문구를 확인할 수 있는 기능을 추가했습니다.</li>
+          <li xml:lang="zh-Hans">粘贴加密 SSH 私钥时支持保存口令到密钥库，并可随时查看已保存的口令。</li>
+          <li>Preserved supported FTP and FTPS sites from WinSCP imports, kept local private key paths when importing WindTerm and XPipe sessions, and kept multiline notes and snippet bindings on import.</li>
+          <li xml:lang="de">Unterstützte FTP- und FTPS-Verbindungen aus WinSCP-Importen, lokale Schlüsselpfade aus WindTerm und XPipe sowie mehrzeilige Notizen und Snippet-Zuordnungen bleiben beim Import erhalten.</li>
+          <li xml:lang="es">Se conservan los sitios FTP y FTPS compatibles al importar desde WinSCP, las rutas locales de claves privadas de WindTerm y XPipe, y las notas multilínea y vínculos de fragmentos al importar.</li>
+          <li xml:lang="fr">Conservation des sites FTP et FTPS pris en charge depuis WinSCP, des chemins locaux de clés privées lors de l'import WindTerm et XPipe, ainsi que des notes multilignes et associations d'extraits.</li>
+          <li xml:lang="ja">WinSCP からのインポート時に FTP・FTPS サイトを保持し、WindTerm・XPipe セッションのローカル鍵パスや複数行メモ、スニペットの紐付けも維持するよう改善しました。</li>
+          <li xml:lang="ko">WinSCP 가져오기에서 지원되는 FTP 및 FTPS 사이트를 유지하고 WindTerm과 XPipe 세션의 로컬 개인 키 경로, 여러 줄 메모, 스니펫 연결 설정도 함께 보존하도록 개선했습니다.</li>
+          <li xml:lang="zh-Hans">导入 WinSCP 时保留受支持的 FTP 与 FTPS 站点，导入 WindTerm 与 XPipe 会话时保留本地私钥路径，并完整保留多行备注与命令片段绑定设置。</li>
+          <li>Improved terminal completion for home directory paths and interactive prompts, sanitized bracketed paste boundaries, and kept window resize edges accessible behind transparent scrollbars.</li>
+          <li xml:lang="de">Terminal-Vervollständigung für Home-Verzeichnispfade und interaktive Eingabeaufforderungen verbessert, Einfügegrenzen bereinigt und Fenster-Ziehränder hinter transparenten Bildlaufleisten erreichbar gehalten.</li>
+          <li xml:lang="es">Se mejoró el autocompletado del terminal para rutas del directorio personal e indicaciones interactivas, se sanearon los límites del pegado entre corchetes y se mantuvieron accesibles los bordes de redimensionado tras barras transparentes.</li>
+          <li xml:lang="fr">Amélioration de la complétion du terminal pour les chemins personnels et les invites interactives, fiabilisation des limites de collage et maintien des bords de redimensionnement derrière les barres transparentes.</li>
+          <li xml:lang="ja">ホームディレクトリパスや対話プロンプトでのターミナル補完精度を高め、ブラケット貼り付け境界の誤判定と透過スクロールバー背後のウィンドウ端リサイズを改善しました。</li>
+          <li xml:lang="ko">홈 디렉터리 경로와 대화형 프롬프트에 대한 터미널 자동 완성을 개선하고 붙여넣기 경계 처리와 투명 스크롤바 뒤 창 크기 조절 가장자리 접근성을 수정했습니다.</li>
+          <li xml:lang="zh-Hans">改进了主目录路径与交互式提示符的终端补全，修复括号粘贴边界误判以及透明滚动条遮挡窗口缩放边缘的问题。</li>
+          <li>Fixed YMODEM receive stalls, workspace switching with AI assistant model settings, escaped spreadsheet text handling, and tagged YAML block indentation.</li>
+          <li xml:lang="de">Hänger beim YMODEM-Empfang, KI-Modellanzeige beim Arbeitsbereichswechsel, maskierten Text beim Tabellenimport sowie Einrückung getaggter YAML-Blöcke behoben.</li>
+          <li xml:lang="es">Se corrigieron bloqueos al recibir por YMODEM, ajustes de modelos del asistente de IA al cambiar de espacio de trabajo, texto escapado en hojas de cálculo y la sangría de bloques YAML con etiquetas.</li>
+          <li xml:lang="fr">Correction des blocages en réception YMODEM, des réglages de modèle de l'assistant IA au changement d'espace de travail, du texte échappé dans les feuilles de calcul et de l'indentation des blocs YAML balisés.</li>
+          <li xml:lang="ja">YMODEM 受信の停止、ワークスペース切替時の AI モデル設定表示、表計算テキストのエスケープ処理、タグ付き YAML ブロックのインデント不具合を修正しました。</li>
+          <li xml:lang="ko">YMODEM 수신 멈춤, 작업 공간 전환 시 AI 모델 설정 표시, 스프레드시트 이스케이프 문자 처리, 태그가 붙은 YAML 블록 들여쓰기 오류를 수정했습니다.</li>
+          <li xml:lang="zh-Hans">修复了 YMODEM 接收卡顿、切换工作区后 AI 助手模型设置异常、电子表格转义字符显示以及带标签 YAML 多行文本缩进错误。</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.5.24" date="2027-01-01">
       <url>https://github.com/t8y2/motty/releases/tag/v0.5.24</url>
       <description>
