@@ -580,6 +580,70 @@ def read_published_apps() -> dict[str, list[str]] | None:
         return None
 
 
+def read_published_versions() -> dict[str, dict[str, str]] | None:
+    if os.environ.get("FLATPORT_INCLUDE_UNPUBLISHED") == "1":
+        return None
+    if not PROVENANCE_PATH.is_file():
+        return None
+    try:
+        parsed = json.loads(PROVENANCE_PATH.read_text(encoding="utf-8"))
+        raw = parsed.get("published_versions")
+        if not isinstance(raw, dict):
+            return None
+        out: dict[str, dict[str, str]] = {}
+        for app_id, arch_map in raw.items():
+            if isinstance(app_id, str) and isinstance(arch_map, dict):
+                clean = {
+                    str(arch): str(ver).strip()
+                    for arch, ver in arch_map.items()
+                    if isinstance(arch, str) and isinstance(ver, str) and ver.strip()
+                }
+                if clean:
+                    out[app_id] = clean
+        return out or None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def reconcile_published_releases(
+    app_id: str,
+    releases: list[dict],
+    published_versions: dict[str, dict[str, str]] | None,
+    effective_arches: list[str],
+    pinned_log: list[str],
+) -> list[dict]:
+    if not published_versions:
+        return releases
+    live_by_arch = published_versions.get(app_id)
+    if not live_by_arch:
+        return releases
+    relevant = [live_by_arch[a] for a in effective_arches if live_by_arch.get(a)]
+    live_versions = relevant or [v for v in live_by_arch.values() if v]
+    if not live_versions:
+        return releases
+
+    version_to_idx = {r.get("version", ""): idx for idx, r in enumerate(releases)}
+    if all(v in version_to_idx for v in live_versions):
+        start_idx = max(version_to_idx[v] for v in live_versions)
+        if start_idx > 0:
+            git_v = releases[0].get("version", "?") if releases else "?"
+            live_v = releases[start_idx].get("version", "?")
+            pinned_log.append(f"{app_id} (git={git_v} -> live={live_v})")
+            return releases[start_idx:]
+        return releases
+
+    primary_live = live_by_arch.get("x86_64") or live_by_arch.get("aarch64") or live_versions[0]
+    if primary_live in version_to_idx:
+        idx = version_to_idx[primary_live]
+        if idx > 0:
+            git_v = releases[0].get("version", "?") if releases else "?"
+            pinned_log.append(f"{app_id} (git={git_v} -> live={primary_live})")
+        return releases[idx:]
+    git_v = releases[0].get("version", "?") if releases else "?"
+    pinned_log.append(f"{app_id} (git={git_v} -> live={primary_live} [unlisted in metainfo])")
+    return [{"version": primary_live, "date": "", "notes": [], "notes_i18n": {}}]
+
+
 def _size_bytes_or_none(raw: object) -> int | None:
     if isinstance(raw, int) and not isinstance(raw, bool) and raw > 0:
         return raw
@@ -974,7 +1038,9 @@ def main() -> int:
     github_stars_map = read_github_stars()
     provenance_map = read_provenance()
     published_apps_map = read_published_apps()
+    published_versions_map = read_published_versions()
     skipped_unpublished: list[str] = []
+    pinned_versions: list[str] = []
     if MEDIA_DIR.exists():
         shutil.rmtree(MEDIA_DIR)
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
@@ -1156,6 +1222,14 @@ def main() -> int:
         build_reports = ordered_build_reports(provenance_map.get(app_id))
         installed_size, download_size = primary_app_sizes(build_reports)
 
+        live_releases = reconcile_published_releases(
+            app_id,
+            info["releases"],
+            published_versions_map,
+            effective_arches,
+            pinned_versions,
+        )
+
         catalog_apps.append({
             "id": app_id,
             "slug": slug,
@@ -1196,9 +1270,9 @@ def main() -> int:
             "screenshots": shots_out,
             "videos": videos_out,
             "included_apps": included_apps,
-            "latest_release": info["releases"][0] if info["releases"] else None,
-            "latest_release_date": (info["releases"][0].get("date") or None) if info["releases"] else None,
-            "releases": info["releases"],
+            "latest_release": live_releases[0] if live_releases else None,
+            "latest_release_date": (live_releases[0].get("date") or None) if live_releases else None,
+            "releases": live_releases,
         })
 
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1222,6 +1296,11 @@ def main() -> int:
         print(
             f"Skipped {len(skipped_unpublished)} unpublished app(s) not yet in OSTree repo: "
             f"{', '.join(skipped_unpublished)}"
+        )
+    if pinned_versions:
+        print(
+            f"Pinned {len(pinned_versions)} app(s) to live OSTree repo version(s): "
+            f"{', '.join(pinned_versions)}"
         )
     print(
         f"Synced {len(catalog_apps)} app(s) -> {out_file.relative_to(ROOT)} + "

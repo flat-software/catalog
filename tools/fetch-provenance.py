@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import configparser
+import gzip
 import http.client
 import json
 import ssl
@@ -22,6 +23,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+import zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -53,6 +56,7 @@ _GV_FIXED_BASIC: dict[str, tuple[int, int, str]] = {
 }
 _OSTREE_SUMMARY_SIG = "(a(s(taya{sv}))a{sv})"
 _OSTREE_COMMIT_SIG = "(a{sv}aya(say)sstayay)"
+_OSTREE_DIRTREE_SIG = "(a(say)a(sayay))"
 
 
 def _gv_round_up(value: int, align: int) -> int:
@@ -502,6 +506,118 @@ def fetch_commit_sizes(
         return (None, None), f"Failed to decode commit {commit_hash[:12]}: {exc}"
 
 
+def _decode_ostree_filez(raw: bytes, filename: str) -> bytes:
+    """Extract file content bytes from an OSTree archive-z2 `.filez` object."""
+    if len(raw) < 8:
+        raise ValueError(f"Truncated OSTree .filez object ({len(raw)} bytes)")
+    hdr_size = int.from_bytes(raw[:4], "big")
+    pos = 8 + hdr_size
+    if pos >= len(raw):
+        raise ValueError(f"Invalid OSTree .filez header length ({hdr_size} >= {len(raw)})")
+    compressed = raw[pos:]
+    # OSTree archive-z2 stores raw deflate stream (wbits=-15); fall back to zlib header (15) if needed.
+    try:
+        payload = zlib.decompress(compressed, -15)
+    except zlib.error:
+        payload = zlib.decompress(compressed)
+    if filename.endswith(".gz"):
+        payload = gzip.decompress(payload)
+    return payload
+
+
+def fetch_live_appstream_versions(
+    repo_base_url: str,
+    timeout: float,
+) -> tuple[dict[str, dict[str, str]], str | None]:
+    """Read authoritative published app versions directly from live OSTree `appstream2/{arch}`."""
+    base = repo_base_url.rstrip("/")
+    versions: dict[str, dict[str, str]] = {}
+    total_components = 0
+
+    for arch in ARCH_ORDER:
+        ref_url = f"{base}/refs/heads/appstream2/{arch}"
+        ref_raw, status, err = fetch_bytes(ref_url, timeout=timeout)
+        if err is not None or ref_raw is None:
+            return {}, f"Failed to fetch appstream2/{arch} ref (status={status}): {err}"
+        commit_hex = ref_raw.decode("utf-8", errors="replace").strip()
+        if len(commit_hex) != 64:
+            return {}, f"Invalid commit hash for appstream2/{arch}: {commit_hex!r}"
+
+        commit_raw, _, err = fetch_bytes(f"{base}/objects/{commit_hex[:2]}/{commit_hex[2:]}.commit", timeout=timeout)
+        if err is not None or commit_raw is None:
+            return {}, f"Failed to fetch appstream2/{arch} commit {commit_hex[:12]}: {err}"
+        try:
+            commit_obj = decode_gvariant(_OSTREE_COMMIT_SIG, commit_raw)
+            if not isinstance(commit_obj, tuple) or len(commit_obj) < 7 or not isinstance(commit_obj[6], bytes):
+                raise ValueError("unexpected commit tuple shape")
+            root_tree_hex = commit_obj[6].hex()
+        except ValueError as exc:
+            return {}, f"Failed to decode appstream2/{arch} commit {commit_hex[:12]}: {exc}"
+
+        dirtree_raw, _, err = fetch_bytes(
+            f"{base}/objects/{root_tree_hex[:2]}/{root_tree_hex[2:]}.dirtree",
+            timeout=timeout,
+        )
+        if err is not None or dirtree_raw is None:
+            return {}, f"Failed to fetch appstream2/{arch} dirtree {root_tree_hex[:12]}: {err}"
+        try:
+            dirtree = decode_gvariant(_OSTREE_DIRTREE_SIG, dirtree_raw)
+            if not isinstance(dirtree, tuple) or len(dirtree) < 1 or not isinstance(dirtree[0], list):
+                raise ValueError("unexpected dirtree tuple shape")
+            files = dirtree[0]
+        except ValueError as exc:
+            return {}, f"Failed to decode appstream2/{arch} dirtree {root_tree_hex[:12]}: {exc}"
+
+        appstream_entry: tuple[str, str] | None = None
+        for entry in files:
+            if not isinstance(entry, tuple) or len(entry) < 2:
+                continue
+            fname, fhash = entry[0], entry[1]
+            if fname in ("appstream.xml", "appstream.xml.gz") and isinstance(fhash, bytes):
+                appstream_entry = (fname, fhash.hex())
+                if fname == "appstream.xml":
+                    break
+        if appstream_entry is None:
+            return {}, f"appstream2/{arch} commit {commit_hex[:12]} has no appstream.xml(.gz)"
+
+        fname, file_hex = appstream_entry
+        filez_raw, _, err = fetch_bytes(f"{base}/objects/{file_hex[:2]}/{file_hex[2:]}.filez", timeout=timeout)
+        if err is not None or filez_raw is None:
+            return {}, f"Failed to fetch appstream2/{arch} {fname} ({file_hex[:12]}): {err}"
+        try:
+            xml_bytes = _decode_ostree_filez(filez_raw, fname)
+            root = ET.fromstring(xml_bytes)
+        except (ValueError, zlib.error, OSError, ET.ParseError) as exc:
+            return {}, f"Failed to parse appstream2/{arch} {fname}: {exc}"
+
+        arch_components = 0
+        for comp in root.findall("component"):
+            cid = (comp.findtext("id") or "").strip()
+            if not cid:
+                continue
+            if cid.endswith(".desktop"):
+                cid = cid[:-8]
+            arch_components += 1
+            rel = comp.find("./releases/release")
+            ver = (rel.attrib.get("version") or "").strip() if rel is not None else ""
+            if ver:
+                versions.setdefault(cid, {})[arch] = ver
+        if arch_components == 0:
+            return {}, f"appstream2/{arch} contains 0 AppStream components"
+        total_components += arch_components
+
+    if total_components == 0:
+        return {}, "Live OSTree appstream2 contains 0 components"
+
+    ordered_versions: dict[str, dict[str, str]] = {}
+    for app_id in sorted(versions):
+        arch_map = versions[app_id]
+        ordered_arches = [a for a in ARCH_ORDER if a in arch_map]
+        ordered_arches.extend(sorted(a for a in arch_map if a not in ARCH_ORDER))
+        ordered_versions[app_id] = {a: arch_map[a] for a in ordered_arches}
+    return ordered_versions, None
+
+
 def build_report(
     commit_hash: str,
     commit_meta: dict,
@@ -742,9 +858,18 @@ def main() -> int:
                 if inst_sz is not None or dl_sz is not None:
                     sized_reports += 1
 
+    published_versions, appstream_err = fetch_live_appstream_versions(args.repo_base_url, timeout=args.timeout)
+    if appstream_err is not None or not published_versions:
+        print(
+            f"ERROR: {appstream_err or 'Empty published_versions from live appstream2'}; aborting without overwriting output.",
+            file=sys.stderr,
+        )
+        return 1
+
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "published_apps": published_apps,
+        "published_versions": published_versions,
         "apps": apps_out,
     }
     serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"

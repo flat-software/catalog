@@ -1190,6 +1190,98 @@ function readPublishedApps(websiteRoot: string): Record<string, string[]> | null
   }
 }
 
+function readPublishedVersions(websiteRoot: string): Record<string, Record<string, string>> | null {
+  if (process.env.FLATPORT_INCLUDE_UNPUBLISHED === "1") {
+    return null;
+  }
+  const provenancePath = path.join(websiteRoot, "src", "data", "provenance.json");
+  if (!fs.existsSync(provenancePath)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(provenancePath, "utf-8")) as {
+      published_versions?: unknown;
+    };
+    const raw = parsed?.published_versions;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return null;
+    }
+    const out: Record<string, Record<string, string>> = {};
+    for (const [appId, archMap] of Object.entries(raw as Record<string, unknown>)) {
+      if (!archMap || typeof archMap !== "object" || Array.isArray(archMap)) continue;
+      const clean: Record<string, string> = {};
+      for (const [arch, ver] of Object.entries(archMap as Record<string, unknown>)) {
+        if (typeof ver === "string" && ver.trim().length > 0) {
+          clean[arch] = ver.trim();
+        }
+      }
+      if (Object.keys(clean).length > 0) {
+        out[appId] = clean;
+      }
+    }
+    return Object.keys(out).length > 0 ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+function reconcilePublishedReleases(
+  appId: string,
+  releases: CatalogRelease[],
+  publishedVersionsMap: Record<string, Record<string, string>> | null,
+  effectiveArches: string[],
+  pinnedVersionsLog: string[]
+): CatalogRelease[] {
+  if (!publishedVersionsMap) {
+    return releases;
+  }
+  const liveByArch = publishedVersionsMap[appId];
+  if (!liveByArch) {
+    return releases;
+  }
+  const relevantVersions = effectiveArches
+    .map((arch) => liveByArch[arch])
+    .filter((v): v is string => typeof v === "string" && v.length > 0);
+  const liveVersions =
+    relevantVersions.length > 0 ? relevantVersions : Object.values(liveByArch).filter(Boolean);
+  if (liveVersions.length === 0) {
+    return releases;
+  }
+
+  const indices = liveVersions.map((ver) => releases.findIndex((rel) => rel.version === ver));
+  if (indices.every((idx) => idx >= 0)) {
+    const startIdx = Math.max(...indices);
+    if (startIdx > 0) {
+      pinnedVersionsLog.push(
+        `${appId} (git=${releases[0]?.version ?? "?"} -> live=${releases[startIdx]?.version ?? "?"})`
+      );
+      return releases.slice(startIdx);
+    }
+    return releases;
+  }
+
+  // Fallback if live OSTree version is absent from git metainfo <releases>:
+  // never advertise an unbuilt newer git version.
+  const primaryLiveVer =
+    liveByArch.x86_64 ?? liveByArch.aarch64 ?? liveVersions[0] ?? "";
+  if (!primaryLiveVer) {
+    return releases;
+  }
+  const matchedIdx = releases.findIndex((rel) => rel.version === primaryLiveVer);
+  if (matchedIdx >= 0) {
+    if (matchedIdx > 0) {
+      pinnedVersionsLog.push(
+        `${appId} (git=${releases[0]?.version ?? "?"} -> live=${primaryLiveVer})`
+      );
+    }
+    return releases.slice(matchedIdx);
+  }
+  pinnedVersionsLog.push(
+    `${appId} (git=${releases[0]?.version ?? "?"} -> live=${primaryLiveVer} [unlisted in metainfo])`
+  );
+  return [{version: primaryLiveVer, date: "", notes: [], notes_i18n: {}}];
+}
+
 function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -1411,8 +1503,10 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   const installStatsMap = readInstallStats(publicDir);
   const buildReportsMap = readBuildReports(websiteRoot);
   const publishedAppsMap = readPublishedApps(websiteRoot);
+  const publishedVersionsMap = readPublishedVersions(websiteRoot);
   const addedAtMap = readAddedAtMap(appsDir);
   const skippedUnpublished: string[] = [];
+  const pinnedVersionsLog: string[] = [];
   let gpgKey = "";
 
   if (copyMedia) {
@@ -1915,6 +2009,14 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
         ? primarySizeReport.download_size
         : null;
 
+    const liveReleases = reconcilePublishedReleases(
+      meta.id,
+      info.releases,
+      publishedVersionsMap,
+      effectiveArches,
+      pinnedVersionsLog
+    );
+
     apps.push({
       id: meta.id,
       slug,
@@ -1956,11 +2058,11 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
       screenshots: shotsOut,
       videos: videosOut,
       included_apps: includedApps,
-      latest_release: info.releases[0] ?? null,
-      releases: info.releases,
+      latest_release: liveReleases[0] ?? null,
+      releases: liveReleases,
       ...(addedAtMap[meta.id] ? {added_at: addedAtMap[meta.id]} : {}),
-      ...(computeMaintenanceActivity(info.releases)
-        ? {maintenance: computeMaintenanceActivity(info.releases)}
+      ...(computeMaintenanceActivity(liveReleases)
+        ? {maintenance: computeMaintenanceActivity(liveReleases)}
         : {}),
       ...(installedSize !== null ? {installed_size: installedSize} : {}),
       ...(downloadSize !== null ? {download_size: downloadSize} : {}),
@@ -1974,6 +2076,11 @@ export function loadAllCatalogApps(copyMedia = false): CatalogApp[] {
   if (copyMedia && skippedUnpublished.length > 0) {
     console.log(
       `[flatport] Skipped ${skippedUnpublished.length} unpublished app(s) not yet in OSTree repo: ${skippedUnpublished.join(", ")}`
+    );
+  }
+  if (copyMedia && pinnedVersionsLog.length > 0) {
+    console.log(
+      `[flatport] Pinned ${pinnedVersionsLog.length} app(s) to live OSTree repo version(s): ${pinnedVersionsLog.join(", ")}`
     );
   }
 
