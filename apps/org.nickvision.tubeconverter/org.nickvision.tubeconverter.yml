@@ -40,7 +40,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/aria2/aria2.git
-        commit: 412d435b8421915ee5442111c8a6417b2241348d
+        commit: 9e7273583f83e881e3ec067b523ba88724088d2f
         x-checker-data:
           type: json
           url: https://api.github.com/repos/aria2/aria2/commits/HEAD
@@ -108,8 +108,8 @@ modules:
       - install -Dm755 bin/* /app/bin/
     sources:
       - type: archive
-        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-31-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linux64-gpl-8.1.tar.xz
-        sha256: 6c59f665cfd0ecb0c02bb6946464ce1f8b197899480c6de2a39073e5346a1832
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2027-01-01-12-40/ffmpeg-n8.1.4-55-g7a270aa3e4-linux64-gpl-8.1.tar.xz
+        sha256: 739b008add494213900858a797762db9391e815de48af2bdcd082545f0d8011f
         only-arches:
           - x86_64
         x-checker-data:
@@ -118,8 +118,8 @@ modules:
           version-query: '[.[] | select(.tag_name | startswith("autobuild-"))][0].tag_name'
           url-query: '[.[] | select(.tag_name == $version)][0].assets[] | select(.name | test("^ffmpeg-n8\\.1.*-linux64-gpl-8\\.1\\.tar\\.xz$")) | .browser_download_url'
       - type: archive
-        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-31-12-43/ffmpeg-n8.1.4-54-gc9f829d653-linuxarm64-gpl-8.1.tar.xz
-        sha256: 90625b09cee8947ccaa2c636c58043b66bf3159743c33f56fe140a65ac1665a5
+        url: https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2027-01-01-12-40/ffmpeg-n8.1.4-55-g7a270aa3e4-linuxarm64-gpl-8.1.tar.xz
+        sha256: dd02a631b446962ca16902f252b13ee75599b3248fcbf0eb7ac4e26f397c37bb
         only-arches:
           - aarch64
         x-checker-data:
