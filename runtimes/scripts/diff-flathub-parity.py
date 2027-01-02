@@ -125,7 +125,7 @@ def ostree_cat_text(repo: Path, ref: str, path: str) -> str | None:
 def parse_ini(text: str | None) -> dict[str, dict[str, str]]:
     if not text:
         return {}
-    cp = configparser.RawConfigParser(interpolation=None)
+    cp = configparser.RawConfigParser(interpolation=None, strict=False)
     cp.optionxform = str  # preserve exact key case
     cp.read_string(text)
     return {sec: dict(cp.items(sec)) for sec in cp.sections()}
