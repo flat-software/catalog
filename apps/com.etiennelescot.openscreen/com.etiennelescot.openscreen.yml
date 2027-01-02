@@ -44,8 +44,8 @@ modules:
       - /share/man
     sources:
       - type: archive
-        url: https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0.tar.gz
-        sha256: 64de10e4c6b8b8379db7e87f58030f336ea747c0515f381132e810dbf84a86e7
+        url: https://github.com/NixOS/patchelf/releases/download/0.19.3/patchelf-0.19.3.tar.gz
+        sha256: fac76a3c0b730e8d53ea1d10cd6015322d78c9900af91736f2cca51d5837b612
         x-checker-data:
           type: json
           url: https://api.github.com/repos/NixOS/patchelf/releases/latest
@@ -61,8 +61,8 @@ modules:
       - /lib/pkgconfig
     sources:
       - type: archive
-        url: https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
-        sha256: 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+        url: https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz
+        sha256: 5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d
         x-checker-data:
           type: json
           url: https://api.github.com/repos/cisco/openh264/releases/latest
@@ -94,8 +94,8 @@ modules:
       - make install
     sources:
       - type: archive
-        url: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
-        sha256: 464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+        url: https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz
+        sha256: 8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac
         x-checker-data:
           type: anitya
           project-id: 5405
@@ -112,8 +112,8 @@ modules:
       - /share/pkgconfig
     sources:
       - type: archive
-        url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz
-        sha256: 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07
+        url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz
+        sha256: 81774784df75dbb93a5eb0561e66e90f656bf412f5ddd232cce7360e13fe0263
         x-checker-data:
           type: json
           url: https://api.github.com/repos/KhronosGroup/SPIRV-Headers/tags?per_page=100
@@ -204,8 +204,8 @@ modules:
           url-query: '"https://github.com/getopenscreen/openscreen/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: archive
         dest: thirdparty-src/whisper
-        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.1.tar.gz
-        sha256: 147267177eef7b22ec3d2476dd514d1b12e160e176230b740e3d1bd600118447
+        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
+        sha256: 7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445
         x-checker-data:
           type: json
           url: https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest
@@ -213,8 +213,8 @@ modules:
           url-query: '"https://github.com/ggml-org/whisper.cpp/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: archive
         dest: thirdparty-src/httplib
-        url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.18.1.tar.gz
-        sha256: 405abd8170f2a446fc8612ac635d0db5947c0d2e156e32603403a4496255ff00
+        url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.73.0.tar.gz
+        sha256: edb729bc92a6df6ccc803fca25177a051cc3263397a8e234d12ca1520651da69
         x-checker-data:
           type: json
           url: https://api.github.com/repos/yhirose/cpp-httplib/releases/latest
@@ -222,8 +222,8 @@ modules:
           url-query: '"https://github.com/yhirose/cpp-httplib/archive/refs/tags/" + .tag_name + ".tar.gz"'
       - type: archive
         dest: thirdparty-src/json
-        url: https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.tar.gz
-        sha256: 0d8ef5af7f9794e3263480193c491549b2ba6cc74bb018906202ada498a79406
+        url: https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
+        sha256: 4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187
         x-checker-data:
           type: json
           url: https://api.github.com/repos/nlohmann/json/releases/latest
